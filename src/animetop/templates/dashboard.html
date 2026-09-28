@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аудит аниме лета 2026 | Адаптивный CQI 2.0 (Smart Dashboard)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --background: #080d19;
+      --card: #121a2d;
+      --card-hover: #19243d;
+      --border: #212e4a;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #f59e0b;
+      --emerald: #10b981;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    .badge-masterpiece {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.1));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+    }
+    .badge-gem {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(14, 165, 233, 0.1));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #38bdf8;
+    }
+    .badge-solid {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+    }
+    .badge-polar {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(185, 28, 28, 0.08));
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #f87171;
+    }
+    .badge-ongoing {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(109, 40, 217, 0.08));
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #a78bfa;
+    }
+    .card-transition {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-transition:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.45);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080d19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #212e4a;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-white">
+
+  <!-- Header Navigation -->
+  <header class="border-b border-[var(--border)] bg-[#0b1220]/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
+        <span class="p-2 bg-gradient-to-tr from-cyan-600 to-blue-600 rounded-xl text-white shadow-md shadow-cyan-500/20">
+          <i class="fa-solid fa-chart-line text-base"></i>
+        </span>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-black tracking-tight text-white">MAL Seasonal Audit</h1>
+            <span class="px-2 py-0.2 text-[10px] font-black uppercase tracking-wider bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 rounded">Лето 2026 • CQI 2.0</span>
+          </div>
+          <p class="text-[11px] text-[var(--muted-foreground)]">Адаптивный байесовский скоринг, защита от ревью-бомбинга и глубокий аудит 50 тайтлов</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center flex-wrap gap-2">
+        <!-- Bookmark Quick Filter -->
+        <button id="headerBookmarkBtn" onclick="toggleBookmarkOnlyFilter()" class="px-3 py-1.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-bookmark text-amber-400"></i> Закладки <span id="bookmarkBadge" class="bg-amber-500/30 text-amber-200 px-1.5 py-0.2 rounded-full text-[10px]">0</span>
+        </button>
+
+        <!-- Export Button -->
+        <button onclick="exportMALXml()" title="Экспорт XML, совместимого с MyAnimeList и Shikimori" class="px-3 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/40 rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-file-arrow-down"></i> Экспорт (.xml)
+        </button>
+
+        <!-- Methodology Modal Button -->
+        <button onclick="openMethodologyModal()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/60 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-calculator"></i> Формула
+        </button>
+
+        <!-- Collapse Hero Button -->
+        <button onclick="toggleHero()" class="px-2.5 py-1.5 bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-lg text-xs font-medium transition flex items-center gap-1" title="Свернуть / развернуть верхнюю сводку сезона">
+          <span id="heroToggleText">Свернуть сводку</span> <i id="heroToggleIcon" class="fa-solid fa-chevron-up text-[10px]"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Collapsible Hero Seasonal Stats -->
+  <section id="heroStatsSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-1 transition-all duration-300">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] flex items-center justify-between">
+          <span>🏆 Топ-1 Сезона</span>
+          <i class="fa-solid fa-crown text-amber-400"></i>
+        </div>
+        <div class="mt-1.5">
+          <div class="text-sm font-extrabold text-white truncate" title="False Memory (2026)">False Memory (2026)</div>
+          <div class="text-xs text-amber-400 font-bold mt-0.5">CQI 9.236 • 100% одобрение (N=19)</div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] flex items-center justify-between">
+          <span>💎 Главная жемчужина</span>
+          <i class="fa-solid fa-gem text-cyan-400"></i>
+        </div>
+        <div class="mt-1.5">
+          <div class="text-sm font-extrabold text-white truncate" title="Draw This, Then Die!">Draw This, Then Die!</div>
+          <div class="text-xs text-cyan-400 font-bold mt-0.5">+1.11 над MAL • Рецензии 9.10</div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] flex items-center justify-between">
+          <span>⚖️ Адаптивный баланс</span>
+          <i class="fa-solid fa-scale-balanced text-emerald-400"></i>
+        </div>
+        <div class="mt-1.5">
+          <div class="text-sm font-extrabold text-white">50 тайтлов в базе</div>
+          <div class="text-xs text-emerald-400 font-bold mt-0.5">W_rev от 33% до 57% по числу N</div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] flex items-center justify-between">
+          <span>🛡️ Защита от спама</span>
+          <i class="fa-solid fa-shield-halved text-purple-400"></i>
+        </div>
+        <div class="mt-1.5">
+          <div class="text-sm font-extrabold text-white">Кейс Bleach очищен</div>
+          <div class="text-xs text-purple-300 font-bold mt-0.5">Исключены 1/10 за перенос серии</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart Command Toolbar -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 space-y-2.5">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 shadow-md space-y-3">
+      
+      <!-- Row 1: Mode Switchers, Search, Layout & Sort -->
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+        
+        <!-- View Tabs & Layout Switchers -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Pool Size: Top 20 vs Top 50 -->
+          <div class="inline-flex p-1 bg-slate-900/90 rounded-xl border border-slate-700/60">
+            <button id="tabTop20" onclick="setViewMode('top20')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow flex items-center gap-1.5">
+              <i class="fa-solid fa-fire text-amber-400"></i> Топ-20
+            </button>
+            <button id="tabTop50" onclick="setViewMode('top50')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white flex items-center gap-1.5">
+              <i class="fa-solid fa-list-ol text-cyan-400"></i> Топ-50
+            </button>
+          </div>
+
+          <!-- Display Mode: Cards vs Table -->
+          <div class="inline-flex p-1 bg-slate-900/90 rounded-xl border border-slate-700/60">
+            <button id="layoutCardsBtn" onclick="setLayoutMode('cards')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-cyan-600 text-white shadow flex items-center gap-1.5" title="Вид карточками">
+              <i class="fa-solid fa-table-cells-large"></i> Карточки
+            </button>
+            <button id="layoutTableBtn" onclick="setLayoutMode('table')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white flex items-center gap-1.5" title="Компактная таблица лидеров">
+              <i class="fa-solid fa-table-list"></i> Таблица
+            </button>
+          </div>
+
+          <!-- Card Density Toggle (only relevant for cards view) -->
+          <div id="densityControlGroup" class="inline-flex p-1 bg-slate-900/90 rounded-xl border border-slate-700/60 items-center">
+            <button id="densityCompactBtn" onclick="setCardDensity('compact')" class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-700 text-white transition" title="Компактные карточки">
+              Компактно
+            </button>
+            <button id="densityDetailedBtn" onclick="setCardDensity('detailed')" class="px-2.5 py-1 rounded-md text-xs text-slate-300 hover:text-white transition" title="Развернутые карточки">
+              Подробно
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Instant Search -->
+        <div class="relative flex-1 max-w-md">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+          </div>
+          <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Поиск (JoJo, Bind, комедия, ONA)..." class="w-full pl-9 pr-9 py-1.5 bg-slate-900/90 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition">
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-white">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Sort & Studio Dropdowns -->
+        <div class="flex items-center gap-2">
+          <!-- Sort Dropdown -->
+          <div class="relative">
+            <select id="sortSelect" onchange="setSortMode(this.value)" class="bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-cyan-400 cursor-pointer">
+              <option value="cqi">🎯 По индексу CQI</option>
+              <option value="mal">⭐ По скору MAL</option>
+              <option value="delta">🚀 Скрытые жемчужины (+Δ)</option>
+              <option value="consensus">🤝 По консенсусу (мин. σ)</option>
+              <option value="members">👥 По популярности (Members)</option>
+            </select>
+          </div>
+
+          <!-- Studio Dropdown -->
+          <div>
+            <select id="studioSelect" onchange="handleStudioFilter(this.value)" class="bg-slate-900 border border-slate-700 text-white rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:border-cyan-400 cursor-pointer">
+              <option value="all">Все студии</option>
+              __STUDIO_OPTIONS__
+            </select>
+          </div>
+
+          <!-- Counter -->
+          <div class="text-xs text-slate-400 font-mono bg-slate-900 px-2 py-1 rounded-lg border border-slate-700 whitespace-nowrap">
+            <span id="itemsCounter" class="font-bold text-cyan-400">20 из 20</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Compact Filter Chips Ribbon -->
+      <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-3 text-xs overflow-hidden">
+        <div class="flex items-center gap-1.5 flex-nowrap overflow-x-auto no-scrollbar py-0.5">
+          <span class="text-slate-400 font-bold uppercase text-[10px] tracking-wider whitespace-nowrap mr-1">Категории:</span>
+          <button onclick="setCategoryFilter('all')" id="cat-all" class="chip-btn px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-cyan-400 active-filter font-bold transition whitespace-nowrap">Все</button>
+          <button onclick="setCategoryFilter('gems')" id="cat-gems" class="chip-btn px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">💎 Жемчужины</button>
+          <button onclick="setCategoryFilter('titans')" id="cat-titans" class="chip-btn px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">🔥 Франшизы</button>
+          <button onclick="setCategoryFilter('romance')" id="cat-romance" class="chip-btn px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">☕ Романтика</button>
+          <button onclick="setCategoryFilter('action')" id="cat-action" class="chip-btn px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">⚔️ Экшен</button>
+          <button onclick="setCategoryFilter('donghua')" id="cat-donghua" class="chip-btn px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">🐉 Дунхуа</button>
+
+          <span class="text-slate-600 font-bold px-1">•</span>
+
+          <span class="text-slate-400 font-bold uppercase text-[10px] tracking-wider whitespace-nowrap mr-1">Настроение:</span>
+          <button onclick="setMoodFilter('all')" id="mood-all" class="mood-chip px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-cyan-400 active-filter font-bold transition whitespace-nowrap">Любое</button>
+          <button onclick="setMoodFilter('story')" id="mood-story" class="mood-chip px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">🎬 Сюжет</button>
+          <button onclick="setMoodFilter('comedy')" id="mood-comedy" class="mood-chip px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">😂 Комедия</button>
+          <button onclick="setMoodFilter('sakuga')" id="mood-sakuga" class="mood-chip px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">⚡ Сакуга</button>
+          <button onclick="setMoodFilter('dark')" id="mood-dark" class="mood-chip px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">🗡️ Тёмное</button>
+          <button onclick="setMoodFilter('chill')" id="mood-chill" class="mood-chip px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">☕ Чилл</button>
+        </div>
+
+        <button onclick="resetAllFilters()" class="text-[11px] text-slate-400 hover:text-cyan-300 font-medium whitespace-nowrap transition">
+          <i class="fa-solid fa-rotate-left mr-0.5"></i> Сбросить
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Main Content Area: Cards Grid or Leaderboard Table -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5 mb-16 flex-1">
+    
+    <!-- View Mode: Cards Grid -->
+    <div id="animeGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Injected via JS -->
+    </div>
+
+    <!-- View Mode: Table Leaderboard -->
+    <div id="animeTableView" class="hidden overflow-x-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-xl">
+      <table class="w-full text-left text-xs border-collapse">
+        <thead class="bg-slate-900/90 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800 sticky top-14 backdrop-blur z-20">
+          <tr>
+            <th class="py-3 px-3 cursor-pointer hover:text-white" onclick="setSortMode('cqi')"># <i class="fa-solid fa-sort"></i></th>
+            <th class="py-3 px-2 text-center">🔖</th>
+            <th class="py-3 px-2 text-center">⚖️</th>
+            <th class="py-3 px-2">Постер</th>
+            <th class="py-3 px-4">Официальное название / Студия</th>
+            <th class="py-3 px-3 cursor-pointer hover:text-white" onclick="setSortMode('mal')">MAL <i class="fa-solid fa-sort"></i></th>
+            <th class="py-3 px-3">Рецензии</th>
+            <th class="py-3 px-3 cursor-pointer hover:text-white" onclick="setSortMode('cqi')">CQI 2.0 <i class="fa-solid fa-sort"></i></th>
+            <th class="py-3 px-3 cursor-pointer hover:text-white" onclick="setSortMode('delta')">Δ к MAL <i class="fa-solid fa-sort"></i></th>
+            <th class="py-3 px-3 cursor-pointer hover:text-white" onclick="setSortMode('consensus')">Консенсус (σ) <i class="fa-solid fa-sort"></i></th>
+            <th class="py-3 px-3 cursor-pointer hover:text-white" onclick="setSortMode('members')">Хайп vs Качество <i class="fa-solid fa-sort"></i></th>
+            <th class="py-3 px-3">Главные плюсы</th>
+            <th class="py-3 px-3 text-right">Действия</th>
+          </tr>
+        </thead>
+        <tbody id="animeTableBody" class="divide-y divide-slate-800/80">
+          <!-- Injected via JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-[var(--card)] rounded-2xl border border-[var(--border)] mt-4">
+      <i class="fa-solid fa-filter-circle-xmark text-3xl text-slate-500 mb-2"></i>
+      <h3 class="text-sm font-bold text-white">Ничего не найдено</h3>
+      <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">Попробуйте изменить поисковый запрос или сбросить фильтры.</p>
+      <button onclick="resetAllFilters()" class="mt-3 px-3.5 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold rounded-lg transition">Сбросить фильтры</button>
+    </div>
+  </main>
+
+  <!-- Floating Side-by-Side Compare Bar -->
+  <div id="floatingCompareBar" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-[#0d1527]/95 border border-cyan-500/40 rounded-2xl px-5 py-3 shadow-2xl backdrop-blur flex items-center gap-4 text-xs">
+    <div class="flex items-center gap-2">
+      <span class="p-1.5 bg-cyan-500/20 text-cyan-400 rounded-lg"><i class="fa-solid fa-scale-balanced"></i></span>
+      <div>
+        <div class="text-[10px] uppercase font-bold text-cyan-400">Сравнение тайтлов (1 на 1)</div>
+        <div id="compareItemsLabel" class="text-xs font-bold text-white truncate max-w-xs sm:max-w-md">Выберите 2 аниме</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="compareLaunchBtn" onclick="openCompareModal()" class="px-4 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold rounded-xl shadow transition disabled:opacity-50 disabled:cursor-not-allowed">
+        Сравнить ⚖️
+      </button>
+      <button onclick="clearCompareSelection()" class="text-slate-400 hover:text-white text-xs px-2 py-1">
+        Очистить
+      </button>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Compare Modal -->
+  <div id="compareModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#121a2d] border border-slate-700 rounded-2xl max-w-4xl w-full p-6 shadow-2xl relative text-slate-200">
+      <button onclick="closeCompareModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-base font-extrabold text-white flex items-center gap-2 mb-4">
+        <i class="fa-solid fa-scale-balanced text-cyan-400"></i> Прямое сопоставление (Side-by-Side Compare)
+      </h3>
+      <div id="compareModalContent">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Audit Modal -->
+  <div id="auditModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#121a2d] border border-slate-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative text-slate-200">
+      <button onclick="closeAuditModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modalContent">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Methodology Modal -->
+  <div id="methodologyModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#121a2d] border border-slate-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative text-slate-200">
+      <button onclick="closeMethodologyModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+        <i class="fa-solid fa-calculator text-cyan-400"></i> Методология CQI 2.0 (Composite Quality Index)
+      </h3>
+      <p class="text-xs text-slate-300 mt-2">
+        Композитный индекс качества решает ключевую проблему сезонных оценок: устраняет манипуляции инертного скора MAL и защищает от перекосов малой выборки рецензий через адаптивную байесовскую функцию.
+      </p>
+
+      <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 my-3 space-y-1.5 text-xs font-mono text-cyan-300">
+        <div>W_rev(N) = 0.25 + 0.40 * (N / (N + 10))</div>
+        <div>W_mal(N) = 0.90 - W_rev(N)</div>
+        <div>W_appr = 0.10</div>
+        <div class="text-amber-400 font-bold pt-1 border-t border-slate-800">
+          CQI = W_mal * MAL + W_rev * Rev + 0.10 * (Approval% / 10)
+        </div>
+      </div>
+
+      <div class="space-y-2 text-xs text-slate-300">
+        <div><strong class="text-cyan-400">1. Адаптивные веса:</strong> При $N=4$ вес рецензий $\approx 36\%$, при $N=41$ критика возрастает до $\approx 57\%$.</div>
+        <div><strong class="text-purple-400">2. Индекс поляризации &sigma;:</strong> Стандартное отклонение оценок критиков. При $\sigma \le 0.90$ — устойчивый консенсус, при $\sigma > 1.40$ — поляризующий тайтл.</div>
+        <div><strong class="text-indigo-400">3. Вес авторитетности (Helpfulness):</strong> Разборы с 100-300+ положительными апвоутами на MAL получают повышающий приоритет над однострочниками.</div>
+        <div><strong class="text-emerald-400">4. Защита от ревью-бомбинга:</strong> Исключены эмоциональные 1/10 за перенос графика трансляции (кейс Bleach).</div>
+      </div>
+
+      <div class="mt-5 pt-3 border-t border-slate-800 text-right">
+        <button onclick="closeMethodologyModal()" class="px-4 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg text-xs font-bold">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--border)] bg-[#0b1220] py-5 text-center text-xs text-[var(--muted-foreground)]">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>MyAnimeList Summer 2026 Audit • Адаптивный байесовский скоринг CQI 2.0</div>
+      <div class="flex items-center gap-4">
+        <span>Данные: MyAnimeList (Лето 2026)</span>
+        <span>•</span>
+        <span class="text-cyan-400 font-semibold">100% официальные названия MAL</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic & Data -->
+  <script>
+    const ANIME_DATA = __ANIME_DATA_JSON__;
+
+    // State
+    let currentView = 'top20'; // 'top20' or 'top50'
+    let layoutMode = 'cards';  // 'cards' or 'table'
+    let cardDensity = 'compact'; // 'compact' or 'detailed'
+    let currentSort = 'cqi';   // 'cqi', 'mal', 'delta', 'consensus', 'members'
+    let currentCategory = 'all';
+    let currentMood = 'all';
+    let currentStudio = 'all';
+    let onlyBookmarks = false;
+    let searchQuery = '';
+
+    // Local Storage Bookmarks
+    let bookmarks = JSON.parse(localStorage.getItem('mal_cqi_bookmarks') || '[]');
+
+    // Side-by-Side Compare selection (array of 2 ids)
+    let selectedForCompare = [];
+
+    // Track manually toggled cards in compact mode
+    let expandedCards = new Set();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateBookmarkCounter();
+      render();
+    });
+
+    function updateBookmarkCounter() {
+      const badge = document.getElementById('bookmarkBadge');
+      if (badge) badge.textContent = bookmarks.length;
+    }
+
+    function toggleBookmark(id, event) {
+      if (event) event.stopPropagation();
+      if (bookmarks.includes(id)) {
+        bookmarks = bookmarks.filter(x => x !== id);
+      } else {
+        bookmarks.push(id);
+      }
+      localStorage.setItem('mal_cqi_bookmarks', JSON.stringify(bookmarks));
+      updateBookmarkCounter();
+      render();
+    }
+
+    function toggleBookmarkOnlyFilter() {
+      onlyBookmarks = !onlyBookmarks;
+      const btn = document.getElementById('headerBookmarkBtn');
+      if (onlyBookmarks) {
+        btn.classList.add('bg-amber-500/30', 'border-amber-400', 'text-amber-200');
+      } else {
+        btn.classList.remove('bg-amber-500/30', 'border-amber-400', 'text-amber-200');
+      }
+      render();
+    }
+
+    function toggleCompare(id, event) {
+      if (event) event.stopPropagation();
+      if (selectedForCompare.includes(id)) {
+        selectedForCompare = selectedForCompare.filter(x => x !== id);
+      } else {
+        if (selectedForCompare.length >= 2) {
+          selectedForCompare.shift(); // keep max 2
+        }
+        selectedForCompare.push(id);
+      }
+      updateCompareBar();
+      render();
+    }
+
+    function clearCompareSelection() {
+      selectedForCompare = [];
+      updateCompareBar();
+      render();
+    }
+
+    function updateCompareBar() {
+      const bar = document.getElementById('floatingCompareBar');
+      const label = document.getElementById('compareItemsLabel');
+      const launchBtn = document.getElementById('compareLaunchBtn');
+
+      if (selectedForCompare.length === 0) {
+        bar.classList.add('hidden');
+      } else {
+        bar.classList.remove('hidden');
+        const names = selectedForCompare.map(id => {
+          const item = ANIME_DATA.find(x => x.id === id);
+          return item ? item.en : id;
+        });
+        label.textContent = names.join('  ⚡  ');
+        launchBtn.disabled = selectedForCompare.length < 2;
+      }
+    }
+
+    function openCompareModal() {
+      if (selectedForCompare.length < 2) return;
+      const itemA = ANIME_DATA.find(x => x.id === selectedForCompare[0]);
+      const itemB = ANIME_DATA.find(x => x.id === selectedForCompare[1]);
+      if (!itemA || !itemB) return;
+
+      const modal = document.getElementById('compareModal');
+      const content = document.getElementById('compareModalContent');
+
+      content.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 divide-y md:divide-y-0 md:divide-x divide-slate-800">
+          <!-- Item A -->
+          <div class="space-y-3">
+            <div class="flex items-start gap-3">
+              <img src="${itemA.image}" class="w-20 h-28 object-cover rounded-xl border border-slate-700 shadow flex-shrink-0">
+              <div>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-bold uppercase">${itemA.category} • ${itemA.studio}</span>
+                <h4 class="text-sm font-extrabold text-white mt-1 leading-snug">${itemA.en}</h4>
+                <div class="text-[11px] text-cyan-300/90 font-medium">${itemA.ru || ''}</div>
+                <div class="text-[10px] text-slate-400 italic">${itemA.jp}</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 space-y-2 text-xs">
+              <div class="flex justify-between items-center"><span class="text-slate-400">Индекс качества CQI:</span> <strong class="text-amber-400 font-mono text-sm">${itemA.cqi.toFixed(3)}</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Скор сообщества MAL:</span> <strong class="text-slate-200">${itemA.mal_score.toFixed(2)}</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Оценка критиков:</span> <strong class="text-cyan-400">${itemA.rev_score.toFixed(2)} (${itemA.n_revs} рец.)</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Консенсус (σ):</span> <strong class="text-white">${itemA.consensus_status} (${itemA.std_dev.toFixed(2)})</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Авторитетность рецензий:</span> <strong class="text-cyan-300">${itemA.helpfulness_factor.toFixed(2)}x</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Популярность (Хайп):</span> <strong class="text-indigo-300">#${itemA.hype_rank} (${itemA.members_str})</strong></div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Главные плюсы:</div>
+              <div class="flex flex-wrap gap-1">${itemA.pros.map(p => `<span class="px-2 py-0.5 rounded text-[10px] bg-emerald-950/60 text-emerald-300 border border-emerald-800/60">+ ${p}</span>`).join('')}</div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Оговорки:</div>
+              <div class="flex flex-wrap gap-1">${itemA.cons.map(c => `<span class="px-2 py-0.5 rounded text-[10px] bg-amber-950/60 text-amber-300 border border-amber-800/60">- ${c}</span>`).join('')}</div>
+            </div>
+          </div>
+
+          <!-- Item B -->
+          <div class="space-y-3 pt-4 md:pt-0 md:pl-6">
+            <div class="flex items-start gap-3">
+              <img src="${itemB.image}" class="w-20 h-28 object-cover rounded-xl border border-slate-700 shadow flex-shrink-0">
+              <div>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-bold uppercase">${itemB.category} • ${itemB.studio}</span>
+                <h4 class="text-sm font-extrabold text-white mt-1 leading-snug">${itemB.en}</h4>
+                <div class="text-[11px] text-cyan-300/90 font-medium">${itemB.ru || ''}</div>
+                <div class="text-[10px] text-slate-400 italic">${itemB.jp}</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 space-y-2 text-xs">
+              <div class="flex justify-between items-center"><span class="text-slate-400">Индекс качества CQI:</span> <strong class="text-amber-400 font-mono text-sm">${itemB.cqi.toFixed(3)}</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Скор сообщества MAL:</span> <strong class="text-slate-200">${itemB.mal_score.toFixed(2)}</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Оценка критиков:</span> <strong class="text-cyan-400">${itemB.rev_score.toFixed(2)} (${itemB.n_revs} рец.)</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Консенсус (σ):</span> <strong class="text-white">${itemB.consensus_status} (${itemB.std_dev.toFixed(2)})</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Авторитетность рецензий:</span> <strong class="text-cyan-300">${itemB.helpfulness_factor.toFixed(2)}x</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Популярность (Хайп):</span> <strong class="text-indigo-300">#${itemB.hype_rank} (${itemB.members_str})</strong></div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Главные плюсы:</div>
+              <div class="flex flex-wrap gap-1">${itemB.pros.map(p => `<span class="px-2 py-0.5 rounded text-[10px] bg-emerald-950/60 text-emerald-300 border border-emerald-800/60">+ ${p}</span>`).join('')}</div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Оговорки:</div>
+              <div class="flex flex-wrap gap-1">${itemB.cons.map(c => `<span class="px-2 py-0.5 rounded text-[10px] bg-amber-950/60 text-amber-300 border border-amber-800/60">- ${c}</span>`).join('')}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-3 border-t border-slate-800 flex justify-between items-center text-xs">
+          <div class="text-slate-400">Вердикт CQI: <strong class="text-cyan-300">${itemA.cqi > itemB.cqi ? itemA.en + ' лидирует по художественному качеству' : itemB.en + ' лидирует по художественному качеству'}</strong></div>
+          <button onclick="closeCompareModal()" class="px-4 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-bold">Закрыть</button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeCompareModal() {
+      document.getElementById('compareModal').classList.add('hidden');
+    }
+
+    function toggleHero() {
+      const hero = document.getElementById('heroStatsSection');
+      const btnText = document.getElementById('heroToggleText');
+      const btnIcon = document.getElementById('heroToggleIcon');
+      if (hero.classList.contains('hidden')) {
+        hero.classList.remove('hidden');
+        btnText.textContent = 'Свернуть сводку';
+        btnIcon.className = 'fa-solid fa-chevron-up text-[10px]';
+      } else {
+        hero.classList.add('hidden');
+        btnText.textContent = 'Показать сводку';
+        btnIcon.className = 'fa-solid fa-chevron-down text-[10px]';
+      }
+    }
+
+    function setViewMode(mode) {
+      currentView = mode;
+      document.getElementById('tabTop20').className = mode === 'top20' ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow flex items-center gap-1.5' : 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white flex items-center gap-1.5';
+      document.getElementById('tabTop50').className = mode === 'top50' ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow flex items-center gap-1.5' : 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white flex items-center gap-1.5';
+      render();
+    }
+
+    function setLayoutMode(mode) {
+      layoutMode = mode;
+      document.getElementById('layoutCardsBtn').className = mode === 'cards' ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-cyan-600 text-white shadow flex items-center gap-1.5' : 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white flex items-center gap-1.5';
+      document.getElementById('layoutTableBtn').className = mode === 'table' ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-cyan-600 text-white shadow flex items-center gap-1.5' : 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white flex items-center gap-1.5';
+      
+      const densityGroup = document.getElementById('densityControlGroup');
+      if (mode === 'table') {
+        densityGroup.classList.add('hidden');
+        document.getElementById('animeGrid').classList.add('hidden');
+        document.getElementById('animeTableView').classList.remove('hidden');
+      } else {
+        densityGroup.classList.remove('hidden');
+        document.getElementById('animeGrid').classList.remove('hidden');
+        document.getElementById('animeTableView').classList.add('hidden');
+      }
+      render();
+    }
+
+    function setCardDensity(density) {
+      cardDensity = density;
+      document.getElementById('densityCompactBtn').className = density === 'compact' ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-slate-700 text-white transition' : 'px-2.5 py-1 rounded-md text-xs text-slate-300 hover:text-white transition';
+      document.getElementById('densityDetailedBtn').className = density === 'detailed' ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-slate-700 text-white transition' : 'px-2.5 py-1 rounded-md text-xs text-slate-300 hover:text-white transition';
+      render();
+    }
+
+    function setSortMode(mode) {
+      currentSort = mode;
+      document.getElementById('sortSelect').value = mode;
+      render();
+    }
+
+    function setCategoryFilter(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.classList.remove('active-filter', 'text-cyan-400', 'font-bold');
+        btn.classList.add('text-slate-300');
+      });
+      const activeBtn = document.getElementById('cat-' + cat);
+      if (activeBtn) {
+        activeBtn.classList.add('active-filter', 'text-cyan-400', 'font-bold');
+        activeBtn.classList.remove('text-slate-300');
+      }
+      render();
+    }
+
+    function setMoodFilter(mood) {
+      currentMood = mood;
+      document.querySelectorAll('.mood-chip').forEach(btn => {
+        btn.classList.remove('active-filter', 'text-cyan-400', 'font-bold');
+        btn.classList.add('text-slate-300');
+      });
+      const activeBtn = document.getElementById('mood-' + mood);
+      if (activeBtn) {
+        activeBtn.classList.add('active-filter', 'text-cyan-400', 'font-bold');
+        activeBtn.classList.remove('text-slate-300');
+      }
+      render();
+    }
+
+    function handleStudioFilter(val) {
+      currentStudio = val;
+      render();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      render();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      searchQuery = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      render();
+    }
+
+    function resetAllFilters() {
+      currentCategory = 'all';
+      currentMood = 'all';
+      currentStudio = 'all';
+      onlyBookmarks = false;
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('studioSelect').value = 'all';
+      document.getElementById('sortSelect').value = 'cqi';
+      currentSort = 'cqi';
+      const bBtn = document.getElementById('headerBookmarkBtn');
+      if (bBtn) bBtn.classList.remove('bg-amber-500/30', 'border-amber-400', 'text-amber-200');
+      setCategoryFilter('all');
+      setMoodFilter('all');
+      render();
+    }
+
+    function toggleCardDetails(id, event) {
+      if (event) event.stopPropagation();
+      if (expandedCards.has(id)) {
+        expandedCards.delete(id);
+      } else {
+        expandedCards.add(id);
+      }
+      render();
+    }
+
+    function getFilteredList() {
+      let list = [...ANIME_DATA];
+
+      // Pool filter: Top 20 vs Top 50
+      if (currentView === 'top20') {
+        list = list.filter(item => item.is_curated_top20 || item.quality_rank <= 20);
+      }
+
+      // Bookmarks only filter
+      if (onlyBookmarks) {
+        list = list.filter(item => bookmarks.includes(item.id));
+      }
+
+      // Studio filter
+      if (currentStudio !== 'all') {
+        list = list.filter(item => item.studio === currentStudio);
+      }
+
+      // Category filter
+      if (currentCategory !== 'all') {
+        if (currentCategory === 'gems') {
+          list = list.filter(item => item.delta >= 0.20 || item.badge_type === 'gem');
+        } else if (currentCategory === 'titans') {
+          list = list.filter(item => item.members >= 100000 || item.en.includes('Season') || item.en.includes('II') || item.en.includes('3'));
+        } else if (currentCategory === 'romance') {
+          list = list.filter(item => item.genres.includes('Romance') || item.genres.includes('Slice of Life'));
+        } else if (currentCategory === 'action') {
+          list = list.filter(item => item.genres.includes('Action') || item.genres.includes('Fantasy') || item.genres.includes('Supernatural'));
+        } else if (currentCategory === 'donghua') {
+          list = list.filter(item => item.category === 'ONA' || item.studio.includes('Bilibili') || item.studio.includes('Tencent') || item.studio.includes('Sparkly') || item.studio.includes('BUILD') || item.studio.includes('Motion') || item.studio.includes('Shenman'));
+        }
+      }
+
+      // Mood filter
+      if (currentMood !== 'all') {
+        list = list.filter(item => item.moods && item.moods.includes(currentMood));
+      }
+
+      // Search filter
+      if (searchQuery) {
+        list = list.filter(item => {
+          const text = (item.en + ' ' + item.jp + ' ' + (item.ru || '') + ' ' + item.studio + ' ' + item.genres.join(' ')).toLowerCase();
+          return text.includes(searchQuery);
+        });
+      }
+
+      // Sorting
+      if (currentSort === 'cqi') {
+        list.sort((a, b) => b.cqi - a.cqi);
+      } else if (currentSort === 'mal') {
+        list.sort((a, b) => b.mal_score - a.mal_score);
+      } else if (currentSort === 'delta') {
+        list.sort((a, b) => b.delta - a.delta);
+      } else if (currentSort === 'consensus') {
+        list.sort((a, b) => {
+          if (a.n_revs === 0 && b.n_revs > 0) return 1;
+          if (b.n_revs === 0 && a.n_revs > 0) return -1;
+          return a.std_dev - b.std_dev;
+        });
+      } else if (currentSort === 'members') {
+        list.sort((a, b) => b.members - a.members);
+      }
+
+      return list;
+    }
+
+    function render() {
+      const list = getFilteredList();
+      const grid = document.getElementById('animeGrid');
+      const tableBody = document.getElementById('animeTableBody');
+      const empty = document.getElementById('emptyState');
+      const counter = document.getElementById('itemsCounter');
+
+      const totalPool = currentView === 'top20' ? 20 : 50;
+      counter.textContent = `${list.length} из ${totalPool}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        tableBody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+
+      if (layoutMode === 'cards') {
+        grid.innerHTML = list.map((item, index) => renderCard(item, index + 1)).join('');
+      } else {
+        tableBody.innerHTML = list.map((item, index) => renderTableRow(item, index + 1)).join('');
+      }
+    }
+
+    function renderCard(item, dynamicRank) {
+      const isBookmarked = bookmarks.includes(item.id);
+      const isCompared = selectedForCompare.includes(item.id);
+      const isExpanded = cardDensity === 'detailed' || expandedCards.has(item.id);
+
+      const deltaClass = item.delta > 0 ? 'text-emerald-400' : (item.delta < 0 ? 'text-rose-400' : 'text-slate-400');
+      const deltaSign = item.delta > 0 ? '+' : '';
+
+      // Consensus badge
+      let consensusBadge = '';
+      if (item.consensus_type === 'high') {
+        consensusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"><i class="fa-solid fa-circle-check"></i> ${item.consensus_status} (σ=${item.std_dev.toFixed(2)})</span>`;
+      } else if (item.consensus_type === 'mid') {
+        consensusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/15 text-blue-300 border border-blue-500/30"><i class="fa-solid fa-scale-balanced"></i> ${item.consensus_status} (σ=${item.std_dev.toFixed(2)})</span>`;
+      } else {
+        consensusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30"><i class="fa-solid fa-triangle-exclamation"></i> ${item.consensus_status} (σ=${item.std_dev.toFixed(2)})</span>`;
+      }
+
+      const helpfulBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-950/60 text-cyan-300 border border-cyan-800/60" title="${item.helpfulness_note}"><i class="fa-solid fa-medal text-cyan-400"></i> ${item.helpfulness_factor.toFixed(2)}x</span>`;
+      const gSign = item.genre_delta >= 0 ? '+' : '';
+      const genreBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-cyan-300 border border-slate-700/80">${gSign}${item.genre_delta.toFixed(2)} к ${item.primary_genre}</span>`;
+
+      const prosPills = item.pros.map(p => `<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] bg-emerald-950/60 text-emerald-300 border border-emerald-800/60 font-medium">+ ${p}</span>`).join(' ');
+      const consPills = item.cons.map(c => `<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] bg-amber-950/60 text-amber-300 border border-amber-800/60 font-medium">- ${c}</span>`).join(' ');
+
+      // Expandable section (Hype progress bar + Quote + Verdict)
+      let expandedSection = '';
+      if (isExpanded) {
+        expandedSection = `
+          <div class="mt-2.5 pt-2.5 border-t border-slate-800 space-y-2 text-xs">
+            <!-- Hype vs Reality Progress Bars -->
+            <div class="bg-slate-950/60 p-2 rounded-xl border border-slate-800/90 space-y-1.5">
+              <div class="flex items-center justify-between text-[10px] text-slate-400 font-semibold">
+                <span class="flex items-center gap-1"><i class="fa-solid fa-users text-indigo-400"></i> Хайп: #${item.hype_rank} • ${item.members_str}</span>
+                <span class="text-slate-300 font-mono">${item.hype_pct}%</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-indigo-500 h-1.5 rounded-full" style="width: ${item.hype_pct}%"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-[10px] text-slate-400 font-semibold pt-0.5">
+                <span class="flex items-center gap-1"><i class="fa-solid fa-award text-amber-400"></i> CQI Качество: #${item.quality_rank} • ${item.cqi.toFixed(3)}</span>
+                <span class="text-amber-400 font-mono font-bold">${item.quality_pct}%</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-500 to-cyan-400 h-1.5 rounded-full" style="width: ${item.quality_pct}%"></div>
+              </div>
+              <div class="text-[9px] text-right font-medium text-cyan-300/80">${item.hype_vs_quality}</div>
+            </div>
+
+            ${item.quote ? `
+            <div class="bg-slate-950/50 p-2 rounded-xl border border-slate-800/80 text-xs">
+              <div class="italic text-slate-300 line-clamp-2">"${item.quote}"</div>
+              <div class="mt-1 text-[10px] font-semibold text-slate-400 flex items-center justify-between">
+                <span>— ${item.quote_user}</span>
+                <span class="text-cyan-400">${item.approval.toFixed(1)}% одобрения</span>
+              </div>
+            </div>` : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <article class="anime-card bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-lg card-transition flex flex-col justify-between" id="card-${item.id}">
+          <div class="p-4 flex flex-col sm:flex-row gap-4">
+            
+            <!-- Left: Poster + Rank + Quick Actions -->
+            <div class="relative w-full sm:w-36 flex-shrink-0 flex flex-col items-center">
+              <div class="relative w-full h-52 rounded-xl overflow-hidden shadow bg-slate-800">
+                <img src="${item.image}" alt="${item.en}" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/225x320/1e293b/94a3b8?text=No+Poster'">
+                
+                <!-- Rank Badge -->
+                <div class="absolute top-2 left-2 bg-slate-950/90 backdrop-blur px-2 py-0.5 rounded-md text-xs font-black text-white border border-white/10 shadow">
+                  #${dynamicRank}
+                </div>
+
+                <!-- Bookmark Button -->
+                <button onclick="toggleBookmark(${item.id}, event)" class="absolute top-2 right-2 p-1.5 rounded-md bg-slate-950/80 hover:bg-slate-900 border border-white/10 text-xs transition ${isBookmarked ? 'text-amber-400' : 'text-slate-400 hover:text-amber-300'}" title="${isBookmarked ? 'Удалить из закладок' : 'Добавить в закладки'}">
+                  <i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark"></i>
+                </button>
+
+                <!-- Media Format & Studio -->
+                <div class="absolute bottom-1.5 left-1.5 right-1.5 text-center bg-slate-950/90 backdrop-blur py-0.5 px-1 rounded text-[10px] font-semibold text-slate-300 border border-white/5 truncate">
+                  ${item.category} • ${item.studio}
+                </div>
+              </div>
+
+              <!-- Quick Compare Toggle -->
+              <label class="mt-2 text-[10px] text-slate-400 flex items-center gap-1.5 cursor-pointer hover:text-white select-none">
+                <input type="checkbox" onchange="toggleCompare(${item.id}, event)" ${isCompared ? 'checked' : ''} class="rounded border-slate-700 text-cyan-500 focus:ring-0">
+                <span>Сравнить ⚖️</span>
+              </label>
+            </div>
+
+            <!-- Right: Details Area -->
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <!-- Top Tags -->
+                <div class="flex items-start justify-between gap-1.5 flex-wrap">
+                  <span class="inline-block px-2 py-0.2 rounded text-[10px] font-bold badge-${item.badge_type || 'solid'}">
+                    ${item.badge}
+                  </span>
+                  <span class="text-[10px] font-medium text-[var(--muted-foreground)]">
+                    ${item.n_revs} рец. • ${item.members_str}
+                  </span>
+                </div>
+
+                <!-- Titles -->
+                <h2 class="text-base font-bold text-white mt-1 leading-snug hover:text-cyan-400 transition cursor-pointer" onclick="openAuditModal(${item.id})">
+                  ${item.en}
+                </h2>
+                <div class="text-[11px] text-cyan-300/90 font-medium">${item.ru || ''}</div>
+                <div class="text-[10px] text-[var(--muted-foreground)] italic truncate">${item.jp}</div>
+
+                <!-- Scores Pill -->
+                <div class="bg-slate-900/80 p-2 rounded-xl border border-slate-700/60 mt-2">
+                  <div class="grid grid-cols-3 gap-1 text-center">
+                    <div>
+                      <div class="text-[9px] uppercase text-[var(--muted-foreground)]">MAL</div>
+                      <div class="text-sm font-extrabold text-slate-200">${item.mal_score.toFixed(2)}</div>
+                    </div>
+                    <div class="border-x border-slate-800">
+                      <div class="text-[9px] uppercase text-[var(--muted-foreground)]">Критики</div>
+                      <div class="text-sm font-black text-cyan-400">${item.rev_score.toFixed(2)} ⭐</div>
+                    </div>
+                    <div>
+                      <div class="text-[9px] uppercase text-amber-300/90 font-bold">CQI 2.0</div>
+                      <div class="text-sm font-black text-amber-400">${item.cqi.toFixed(3)}</div>
+                    </div>
+                  </div>
+                  <div class="mt-1 pt-1 border-t border-slate-800/80 flex items-center justify-between text-[9px] text-[var(--muted-foreground)] px-1">
+                    <span>Веса: MAL ${Math.round(item.w_mal*100)}% • Рец. ${Math.round(item.w_rev*100)}%</span>
+                    <span class="font-mono font-bold ${deltaClass}">Δ ${deltaSign}${item.delta.toFixed(2)}</span>
+                  </div>
+                </div>
+
+                <!-- Analytical Badges -->
+                <div class="flex items-center gap-1 flex-wrap mt-2">
+                  ${consensusBadge}
+                  ${helpfulBadge}
+                  ${genreBadge}
+                </div>
+
+                <!-- Pros & Cons -->
+                <div class="mt-2 space-y-0.5">
+                  <div class="flex flex-wrap gap-1">${prosPills}</div>
+                  <div class="flex flex-wrap gap-1">${consPills}</div>
+                </div>
+
+                <!-- Expandable Details Section -->
+                ${expandedSection}
+              </div>
+
+              <!-- Footer Buttons -->
+              <div class="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                <button onclick="toggleCardDetails(${item.id}, event)" class="text-[11px] text-slate-400 hover:text-cyan-300 font-semibold flex items-center gap-1 transition">
+                  ${isExpanded ? '<i class="fa-solid fa-chevron-up text-[9px]"></i> Меньше' : '<i class="fa-solid fa-chevron-down text-[9px]"></i> Детали & Хайп'}
+                </button>
+                <div class="flex items-center gap-2">
+                  <button onclick="openAuditModal(${item.id})" class="text-cyan-400 hover:text-cyan-300 font-semibold text-[11px] flex items-center gap-1">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> Аудит
+                  </button>
+                  <a href="https://myanimelist.net/anime/${item.id}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded text-[11px] font-semibold transition">
+                    MAL <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </article>
+      `;
+    }
+
+    function renderTableRow(item, dynamicRank) {
+      const isBookmarked = bookmarks.includes(item.id);
+      const isCompared = selectedForCompare.includes(item.id);
+      const deltaClass = item.delta > 0 ? 'text-emerald-400' : (item.delta < 0 ? 'text-rose-400' : 'text-slate-400');
+      const deltaSign = item.delta > 0 ? '+' : '';
+
+      return `
+        <tr class="hover:bg-slate-800/50 transition">
+          <td class="py-2.5 px-3 font-mono font-bold text-slate-300">#${dynamicRank}</td>
+          
+          <td class="py-2.5 px-2 text-center">
+            <button onclick="toggleBookmark(${item.id}, event)" class="text-xs ${isBookmarked ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'} transition">
+              <i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark"></i>
+            </button>
+          </td>
+
+          <td class="py-2.5 px-2 text-center">
+            <input type="checkbox" onchange="toggleCompare(${item.id}, event)" ${isCompared ? 'checked' : ''} class="rounded border-slate-700 text-cyan-500 focus:ring-0">
+          </td>
+
+          <td class="py-2 px-2">
+            <img src="${item.image}" alt="${item.en}" class="w-9 h-12 object-cover rounded shadow bg-slate-800 flex-shrink-0" loading="lazy">
+          </td>
+
+          <td class="py-2.5 px-4 max-w-xs">
+            <div class="font-bold text-white hover:text-cyan-400 cursor-pointer truncate" onclick="openAuditModal(${item.id})">${item.en}</div>
+            <div class="text-[10px] text-cyan-300/80 truncate">${item.ru || ''}</div>
+            <div class="text-[10px] text-slate-400">${item.category} • ${item.studio}</div>
+          </td>
+
+          <td class="py-2.5 px-3 font-semibold text-slate-200">${item.mal_score.toFixed(2)}</td>
+          <td class="py-2.5 px-3 text-cyan-400 font-semibold">${item.rev_score.toFixed(2)} <span class="text-[10px] text-slate-400">(${item.n_revs})</span></td>
+          <td class="py-2.5 px-3 font-mono font-black text-amber-400 text-sm">${item.cqi.toFixed(3)}</td>
+          <td class="py-2.5 px-3 font-mono font-bold ${deltaClass}">${deltaSign}${item.delta.toFixed(2)}</td>
+
+          <td class="py-2.5 px-3 whitespace-nowrap">
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${item.consensus_type === 'high' ? 'bg-emerald-500/15 text-emerald-400' : (item.consensus_type === 'mid' ? 'bg-blue-500/15 text-blue-300' : 'bg-rose-500/15 text-rose-400')}">
+              ${item.consensus_status} (${item.std_dev.toFixed(2)})
+            </span>
+          </td>
+
+          <td class="py-2.5 px-3 whitespace-nowrap">
+            <div class="w-24 bg-slate-800 rounded-full h-1.5 overflow-hidden">
+              <div class="bg-gradient-to-r from-amber-500 to-cyan-400 h-1.5 rounded-full" style="width: ${item.quality_pct}%"></div>
+            </div>
+            <div class="text-[9px] text-slate-400 mt-0.5">${item.hype_vs_quality}</div>
+          </td>
+
+          <td class="py-2.5 px-3 max-w-[180px] truncate text-[10px] text-slate-300">
+            ${item.pros.slice(0, 2).map(p => `+ ${p}`).join(', ')}
+          </td>
+
+          <td class="py-2.5 px-3 text-right whitespace-nowrap">
+            <button onclick="openAuditModal(${item.id})" class="text-cyan-400 hover:text-cyan-300 px-2 py-1 font-semibold text-[11px]">
+              Аудит
+            </button>
+            <a href="https://myanimelist.net/anime/${item.id}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white px-1">
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </td>
+        </tr>
+      `;
+    }
+
+    function openAuditModal(id) {
+      const item = ANIME_DATA.find(x => x.id === id);
+      if (!item) return;
+
+      const modal = document.getElementById('auditModal');
+      const content = document.getElementById('modalContent');
+      const isBookmarked = bookmarks.includes(item.id);
+
+      content.innerHTML = `
+        <div class="flex items-start gap-4">
+          <img src="${item.image}" class="w-24 h-36 object-cover rounded-xl border border-slate-700 shadow flex-shrink-0">
+          <div>
+            <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider">${item.category} • ${item.studio}</div>
+            <h3 class="text-base font-extrabold text-white mt-0.5">${item.en}</h3>
+            <div class="text-xs text-slate-400 italic">${item.jp}</div>
+            <div class="flex items-center gap-2 mt-2">
+              <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold">CQI: ${item.cqi.toFixed(3)}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">Ранг: #${item.quality_rank}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">Хайп: #${item.hype_rank} (${item.members_str})</span>
+            </div>
+            <div class="mt-2">
+              <button onclick="toggleBookmark(${item.id})" class="px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${isBookmarked ? 'bg-amber-500/30 text-amber-200 border border-amber-400' : 'bg-slate-800 text-slate-300 hover:text-white border border-slate-700'}">
+                <i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark"></i> ${isBookmarked ? 'В закладках' : 'Добавить в закладки'}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 space-y-3 text-xs">
+          <!-- Weights Breakdown -->
+          <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+            <div class="font-bold text-slate-300 mb-1 flex items-center justify-between">
+              <span>Расчет байесовских весов:</span>
+              <span class="text-cyan-400 font-mono">N = ${item.n_revs} рецензий</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center pt-1.5">
+              <div class="bg-slate-950/60 p-2 rounded-lg">
+                <div class="text-[10px] text-slate-400">Вес скора MAL</div>
+                <div class="text-sm font-bold text-slate-200">${(item.w_mal * 100).toFixed(1)}%</div>
+                <div class="text-[10px] text-slate-400">${item.mal_score.toFixed(2)}</div>
+              </div>
+              <div class="bg-slate-950/60 p-2 rounded-lg">
+                <div class="text-[10px] text-slate-400">Вес рецензий</div>
+                <div class="text-sm font-bold text-cyan-400">${(item.w_rev * 100).toFixed(1)}%</div>
+                <div class="text-[10px] text-cyan-400">${item.rev_score.toFixed(2)}</div>
+              </div>
+              <div class="bg-slate-950/60 p-2 rounded-lg">
+                <div class="text-[10px] text-slate-400">Вес одобрения</div>
+                <div class="text-sm font-bold text-amber-400">10.0%</div>
+                <div class="text-[10px] text-amber-400">${item.approval.toFixed(1)}%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Helpfulness & Consensus Details -->
+          <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800 space-y-1">
+            <div class="font-bold text-slate-300 flex items-center justify-between">
+              <span>Авторитетность и консенсус мнений:</span>
+              <span class="text-cyan-400 font-semibold">${item.helpfulness_factor.toFixed(2)}x множитель</span>
+            </div>
+            <p class="text-slate-400">Полезность отзывов: <strong class="text-slate-200">${item.helpfulness_note}</strong>. Отсечен спам и накрутки.</p>
+            <p class="text-slate-400">Стандартное отклонение оценок &sigma; = <strong class="text-white">${item.std_dev.toFixed(2)}</strong>. Статус: <span class="text-cyan-300 font-bold">${item.consensus_status}</span>.</p>
+            <p class="text-slate-400">Отклонение от нормы жанра (${item.primary_genre}): <strong class="text-white">${item.genre_delta >= 0 ? '+' : ''}${item.genre_delta.toFixed(2)}</strong>.</p>
+          </div>
+
+          ${item.analysis ? `
+          <div class="bg-cyan-950/20 p-2.5 rounded-xl border border-cyan-800/40">
+            <div class="font-bold text-cyan-300 mb-0.5">Критический вердикт:</div>
+            <div class="text-slate-300">${item.analysis}</div>
+          </div>` : ''}
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between items-center text-xs">
+          <a href="https://myanimelist.net/anime/${item.id}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline flex items-center gap-1 font-semibold">
+            Открыть на MyAnimeList <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+          <button onclick="closeAuditModal()" class="px-4 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-bold">Закрыть</button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeAuditModal() {
+      document.getElementById('auditModal').classList.add('hidden');
+    }
+
+    function openMethodologyModal() {
+      document.getElementById('methodologyModal').classList.remove('hidden');
+    }
+
+    function closeMethodologyModal() {
+      document.getElementById('methodologyModal').classList.add('hidden');
+    }
+
+    function exportMALXml() {
+      let list = getFilteredList();
+      const exportType = onlyBookmarks ? 'bookmarks_only' : 'current_view';
+
+      let xml = '<?xml version="1.0" encoding="UTF-8"?>\\n';
+      xml += '<myanimelist>\\n';
+      xml += '  <myinfo>\\n';
+      xml += '    <user_export_type>1</user_export_type>\\n';
+      xml += '    <user_total_anime>' + list.length + '</user_total_anime>\\n';
+      xml += '  </myinfo>\\n';
+
+      list.forEach((item, idx) => {
+        xml += '  <anime>\\n';
+        xml += '    <series_animedb_id>' + item.id + '</series_animedb_id>\\n';
+        xml += '    <series_title><![CDATA[' + item.en + ']]></series_title>\\n';
+        xml += '    <series_type>' + item.category + '</series_type>\\n';
+        xml += '    <my_status>Plan to Watch</my_status>\\n';
+        xml += '    <my_comments><![CDATA[CQI Rank #' + (idx + 1) + ' (CQI: ' + item.cqi.toFixed(3) + ' | MAL: ' + item.mal_score.toFixed(2) + ') | Summer 2026 Audit]]></my_comments>\\n';
+        xml += '  </anime>\\n';
+      });
+
+      xml += '</myanimelist>\\n';
+
+      const blob = new Blob([xml], { type: 'application/xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = onlyBookmarks ? 'myanimelist_bookmarks_export.xml' : 'myanimelist_summer_2026_cqi_export.xml';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

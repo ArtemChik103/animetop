@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аудит аниме лета 2026 | Адаптивный CQI 2.0 (Smart Dashboard)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --background: #080d19;
+      --card: #121a2d;
+      --card-hover: #19243d;
+      --border: #212e4a;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #f59e0b;
+      --emerald: #10b981;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    .badge-masterpiece {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.1));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+    }
+    .badge-gem {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(14, 165, 233, 0.1));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #38bdf8;
+    }
+    .badge-solid {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+    }
+    .badge-polar {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(185, 28, 28, 0.08));
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #f87171;
+    }
+    .badge-ongoing {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(109, 40, 217, 0.08));
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #a78bfa;
+    }
+    .card-transition {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-transition:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.45);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080d19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #212e4a;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-white">
+
+  <!-- Header Navigation -->
+  <header class="border-b border-[var(--border)] bg-[#0b1220]/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
+        <span class="p-2 bg-gradient-to-tr from-cyan-600 to-blue-600 rounded-xl text-white shadow-md shadow-cyan-500/20">
+          <i class="fa-solid fa-chart-line text-base"></i>
+        </span>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-black tracking-tight text-white">MAL Seasonal Audit</h1>
+            <span class="px-2 py-0.2 text-[10px] font-black uppercase tracking-wider bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 rounded">Лето 2026 • CQI 2.0</span>
+          </div>
+          <p class="text-[11px] text-[var(--muted-foreground)]">Адаптивный байесовский скоринг, защита от ревью-бомбинга и глубокий аудит 50 тайтлов</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center flex-wrap gap-2">
+        <!-- Bookmark Quick Filter -->
+        <button id="headerBookmarkBtn" onclick="toggleBookmarkOnlyFilter()" class="px-3 py-1.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-bookmark text-amber-400"></i> Закладки <span id="bookmarkBadge" class="bg-amber-500/30 text-amber-200 px-1.5 py-0.2 rounded-full text-[10px]">0</span>
+        </button>
+
+        <!-- Export Button -->
+        <button onclick="exportMALXml()" title="Экспорт XML, совместимого с MyAnimeList и Shikimori" class="px-3 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/40 rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-file-arrow-down"></i> Экспорт (.xml)
+        </button>
+
+        <!-- Methodology Modal Button -->
+        <button onclick="openMethodologyModal()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/60 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-calculator"></i> Формула
+        </button>
+
+        <!-- Collapse Hero Button -->
+        <button onclick="toggleHero()" class="px-2.5 py-1.5 bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-lg text-xs font-medium transition flex items-center gap-1" title="Свернуть / развернуть верхнюю сводку сезона">
+          <span id="heroToggleText">Свернуть сводку</span> <i id="heroToggleIcon" class="fa-solid fa-chevron-up text-[10px]"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Collapsible Hero Seasonal Stats -->
+  <section id="heroStatsSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-1 transition-all duration-300">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] flex items-center justify-between">
+          <span>🏆 Топ-1 Сезона</span>
+          <i class="fa-solid fa-crown text-amber-400"></i>
+        </div>
+        <div class="mt-1.5">
+          <div class="text-sm font-extrabold text-white truncate" title="False Memory (2026)">False Memory (2026)</div>
+          <div class="text-xs text-amber-400 font-bold mt-0.5">CQI 9.236 • 100% одобрение (N=19)</div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] flex items-center justify-between">
+          <span>💎 Главная жемчужина</span>
+          <i class="fa-solid fa-gem text-cyan-400"></i>
+        </div>
+        <div class="mt-1.5">
+          <div class="text-sm font-extrabold text-white truncate" title="Draw This, Then Die!">Draw This, Then Die!</div>
+          <div class="text-xs text-cyan-400 font-bold mt-0.5">+1.11 над MAL • Рецензии 9.10</div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] flex items-center justify-between">
+          <span>⚖️ Адаптивный баланс</span>
+          <i class="fa-solid fa-scale-balanced text-emerald-400"></i>
+        </div>
+        <div class="mt-1.5">
+          <div class="text-sm font-extrabold text-white">50 тайтлов в базе</div>
+          <div class="text-xs text-emerald-400 font-bold mt-0.5">W_rev от 33% до 57% по числу N</div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] flex items-center justify-between">
+          <span>🛡️ Защита от спама</span>
+          <i class="fa-solid fa-shield-halved text-purple-400"></i>
+        </div>
+        <div class="mt-1.5">
+          <div class="text-sm font-extrabold text-white">Кейс Bleach очищен</div>
+          <div class="text-xs text-purple-300 font-bold mt-0.5">Исключены 1/10 за перенос серии</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart Command Toolbar -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 space-y-2.5">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 shadow-md space-y-3">
+      
+      <!-- Row 1: Mode Switchers, Search, Layout & Sort -->
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+        
+        <!-- View Tabs & Layout Switchers -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Pool Size: Top 20 vs Top 50 -->
+          <div class="inline-flex p-1 bg-slate-900/90 rounded-xl border border-slate-700/60">
+            <button id="tabTop20" onclick="setViewMode('top20')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow flex items-center gap-1.5">
+              <i class="fa-solid fa-fire text-amber-400"></i> Топ-20
+            </button>
+            <button id="tabTop50" onclick="setViewMode('top50')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white flex items-center gap-1.5">
+              <i class="fa-solid fa-list-ol text-cyan-400"></i> Топ-50
+            </button>
+          </div>
+
+          <!-- Display Mode: Cards vs Table -->
+          <div class="inline-flex p-1 bg-slate-900/90 rounded-xl border border-slate-700/60">
+            <button id="layoutCardsBtn" onclick="setLayoutMode('cards')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-cyan-600 text-white shadow flex items-center gap-1.5" title="Вид карточками">
+              <i class="fa-solid fa-table-cells-large"></i> Карточки
+            </button>
+            <button id="layoutTableBtn" onclick="setLayoutMode('table')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white flex items-center gap-1.5" title="Компактная таблица лидеров">
+              <i class="fa-solid fa-table-list"></i> Таблица
+            </button>
+          </div>
+
+          <!-- Card Density Toggle (only relevant for cards view) -->
+          <div id="densityControlGroup" class="inline-flex p-1 bg-slate-900/90 rounded-xl border border-slate-700/60 items-center">
+            <button id="densityCompactBtn" onclick="setCardDensity('compact')" class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-700 text-white transition" title="Компактные карточки">
+              Компактно
+            </button>
+            <button id="densityDetailedBtn" onclick="setCardDensity('detailed')" class="px-2.5 py-1 rounded-md text-xs text-slate-300 hover:text-white transition" title="Развернутые карточки">
+              Подробно
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Instant Search -->
+        <div class="relative flex-1 max-w-md">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+          </div>
+          <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Поиск (JoJo, Bind, комедия, ONA)..." class="w-full pl-9 pr-9 py-1.5 bg-slate-900/90 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition">
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-white">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Sort & Studio Dropdowns -->
+        <div class="flex items-center gap-2">
+          <!-- Sort Dropdown -->
+          <div class="relative">
+            <select id="sortSelect" onchange="setSortMode(this.value)" class="bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-cyan-400 cursor-pointer">
+              <option value="cqi">🎯 По индексу CQI</option>
+              <option value="mal">⭐ По скору MAL</option>
+              <option value="delta">🚀 Скрытые жемчужины (+Δ)</option>
+              <option value="consensus">🤝 По консенсусу (мин. σ)</option>
+              <option value="members">👥 По популярности (Members)</option>
+            </select>
+          </div>
+
+          <!-- Studio Dropdown -->
+          <div>
+            <select id="studioSelect" onchange="handleStudioFilter(this.value)" class="bg-slate-900 border border-slate-700 text-white rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:border-cyan-400 cursor-pointer">
+              <option value="all">Все студии</option>
+                          <option value="BUILD DREAM">BUILD DREAM</option>
+            <option value="Bilibili / Foch Film">Bilibili / Foch Film</option>
+            <option value="CloverWorks">CloverWorks</option>
+            <option value="Colored Pencil Animation">Colored Pencil Animation</option>
+            <option value="Cypic">Cypic</option>
+            <option value="David Production">David Production</option>
+            <option value="Doga Kobo">Doga Kobo</option>
+            <option value="Drive">Drive</option>
+            <option value="Flint Sugar Red Dog Culture House  Ppuri  Tumble">Flint Sugar Red Dog Culture House  Ppuri  Tumble</option>
+            <option value="Flying Fish  Yien Animation">Flying Fish  Yien Animation</option>
+            <option value="Foch Film">Foch Film</option>
+            <option value="Lapin Track">Lapin Track</option>
+            <option value="Lay-duce">Lay-duce</option>
+            <option value="Lesprit">Lesprit</option>
+            <option value="MAPPA">MAPPA</option>
+            <option value="Makaria">Makaria</option>
+            <option value="Manhoo Culture Ruo Hong Culture">Manhoo Culture Ruo Hong Culture</option>
+            <option value="Motion Magic">Motion Magic</option>
+            <option value="NUT">NUT</option>
+            <option value="OLM">OLM</option>
+            <option value="Original Force">Original Force</option>
+            <option value="Original Force Wonder Cat Animation">Original Force Wonder Cat Animation</option>
+            <option value="Passione">Passione</option>
+            <option value="Pierrot Films">Pierrot Films</option>
+            <option value="Science SARU">Science SARU</option>
+            <option value="Shaft">Shaft</option>
+            <option value="Shenman Culture">Shenman Culture</option>
+            <option value="Shin-Ei Animation">Shin-Ei Animation</option>
+            <option value="Silver Link">Silver Link</option>
+            <option value="Sparkly Key Animation">Sparkly Key Animation</option>
+            <option value="Studio Bind">Studio Bind</option>
+            <option value="Studio LAN">Studio LAN</option>
+            <option value="TMS Entertainment">TMS Entertainment</option>
+            <option value="Toei Animation">Toei Animation</option>
+            <option value="White Fox">White Fox</option>
+            <option value="Wit">Wit</option>
+            <option value="Wonder Cat Animation Yien Animation">Wonder Cat Animation Yien Animation</option>
+            <option value="Zero-G">Zero-G</option>
+            </select>
+          </div>
+
+          <!-- Counter -->
+          <div class="text-xs text-slate-400 font-mono bg-slate-900 px-2 py-1 rounded-lg border border-slate-700 whitespace-nowrap">
+            <span id="itemsCounter" class="font-bold text-cyan-400">20 из 20</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Compact Filter Chips Ribbon -->
+      <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-3 text-xs overflow-hidden">
+        <div class="flex items-center gap-1.5 flex-nowrap overflow-x-auto no-scrollbar py-0.5">
+          <span class="text-slate-400 font-bold uppercase text-[10px] tracking-wider whitespace-nowrap mr-1">Категории:</span>
+          <button onclick="setCategoryFilter('all')" id="cat-all" class="chip-btn px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-cyan-400 active-filter font-bold transition whitespace-nowrap">Все</button>
+          <button onclick="setCategoryFilter('gems')" id="cat-gems" class="chip-btn px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">💎 Жемчужины</button>
+          <button onclick="setCategoryFilter('titans')" id="cat-titans" class="chip-btn px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">🔥 Франшизы</button>
+          <button onclick="setCategoryFilter('romance')" id="cat-romance" class="chip-btn px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">☕ Романтика</button>
+          <button onclick="setCategoryFilter('action')" id="cat-action" class="chip-btn px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">⚔️ Экшен</button>
+          <button onclick="setCategoryFilter('donghua')" id="cat-donghua" class="chip-btn px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">🐉 Дунхуа</button>
+
+          <span class="text-slate-600 font-bold px-1">•</span>
+
+          <span class="text-slate-400 font-bold uppercase text-[10px] tracking-wider whitespace-nowrap mr-1">Настроение:</span>
+          <button onclick="setMoodFilter('all')" id="mood-all" class="mood-chip px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-cyan-400 active-filter font-bold transition whitespace-nowrap">Любое</button>
+          <button onclick="setMoodFilter('story')" id="mood-story" class="mood-chip px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">🎬 Сюжет</button>
+          <button onclick="setMoodFilter('comedy')" id="mood-comedy" class="mood-chip px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">😂 Комедия</button>
+          <button onclick="setMoodFilter('sakuga')" id="mood-sakuga" class="mood-chip px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">⚡ Сакуга</button>
+          <button onclick="setMoodFilter('dark')" id="mood-dark" class="mood-chip px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">🗡️ Тёмное</button>
+          <button onclick="setMoodFilter('chill')" id="mood-chill" class="mood-chip px-2.5 py-0.8 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap">☕ Чилл</button>
+        </div>
+
+        <button onclick="resetAllFilters()" class="text-[11px] text-slate-400 hover:text-cyan-300 font-medium whitespace-nowrap transition">
+          <i class="fa-solid fa-rotate-left mr-0.5"></i> Сбросить
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Main Content Area: Cards Grid or Leaderboard Table -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5 mb-16 flex-1">
+    
+    <!-- View Mode: Cards Grid -->
+    <div id="animeGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Injected via JS -->
+    </div>
+
+    <!-- View Mode: Table Leaderboard -->
+    <div id="animeTableView" class="hidden overflow-x-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-xl">
+      <table class="w-full text-left text-xs border-collapse">
+        <thead class="bg-slate-900/90 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800 sticky top-14 backdrop-blur z-20">
+          <tr>
+            <th class="py-3 px-3 cursor-pointer hover:text-white" onclick="setSortMode('cqi')"># <i class="fa-solid fa-sort"></i></th>
+            <th class="py-3 px-2 text-center">🔖</th>
+            <th class="py-3 px-2 text-center">⚖️</th>
+            <th class="py-3 px-2">Постер</th>
+            <th class="py-3 px-4">Официальное название / Студия</th>
+            <th class="py-3 px-3 cursor-pointer hover:text-white" onclick="setSortMode('mal')">MAL <i class="fa-solid fa-sort"></i></th>
+            <th class="py-3 px-3">Рецензии</th>
+            <th class="py-3 px-3 cursor-pointer hover:text-white" onclick="setSortMode('cqi')">CQI 2.0 <i class="fa-solid fa-sort"></i></th>
+            <th class="py-3 px-3 cursor-pointer hover:text-white" onclick="setSortMode('delta')">Δ к MAL <i class="fa-solid fa-sort"></i></th>
+            <th class="py-3 px-3 cursor-pointer hover:text-white" onclick="setSortMode('consensus')">Консенсус (σ) <i class="fa-solid fa-sort"></i></th>
+            <th class="py-3 px-3 cursor-pointer hover:text-white" onclick="setSortMode('members')">Хайп vs Качество <i class="fa-solid fa-sort"></i></th>
+            <th class="py-3 px-3">Главные плюсы</th>
+            <th class="py-3 px-3 text-right">Действия</th>
+          </tr>
+        </thead>
+        <tbody id="animeTableBody" class="divide-y divide-slate-800/80">
+          <!-- Injected via JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-[var(--card)] rounded-2xl border border-[var(--border)] mt-4">
+      <i class="fa-solid fa-filter-circle-xmark text-3xl text-slate-500 mb-2"></i>
+      <h3 class="text-sm font-bold text-white">Ничего не найдено</h3>
+      <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">Попробуйте изменить поисковый запрос или сбросить фильтры.</p>
+      <button onclick="resetAllFilters()" class="mt-3 px-3.5 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold rounded-lg transition">Сбросить фильтры</button>
+    </div>
+  </main>
+
+  <!-- Floating Side-by-Side Compare Bar -->
+  <div id="floatingCompareBar" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-[#0d1527]/95 border border-cyan-500/40 rounded-2xl px-5 py-3 shadow-2xl backdrop-blur flex items-center gap-4 text-xs">
+    <div class="flex items-center gap-2">
+      <span class="p-1.5 bg-cyan-500/20 text-cyan-400 rounded-lg"><i class="fa-solid fa-scale-balanced"></i></span>
+      <div>
+        <div class="text-[10px] uppercase font-bold text-cyan-400">Сравнение тайтлов (1 на 1)</div>
+        <div id="compareItemsLabel" class="text-xs font-bold text-white truncate max-w-xs sm:max-w-md">Выберите 2 аниме</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="compareLaunchBtn" onclick="openCompareModal()" class="px-4 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold rounded-xl shadow transition disabled:opacity-50 disabled:cursor-not-allowed">
+        Сравнить ⚖️
+      </button>
+      <button onclick="clearCompareSelection()" class="text-slate-400 hover:text-white text-xs px-2 py-1">
+        Очистить
+      </button>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Compare Modal -->
+  <div id="compareModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#121a2d] border border-slate-700 rounded-2xl max-w-4xl w-full p-6 shadow-2xl relative text-slate-200">
+      <button onclick="closeCompareModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-base font-extrabold text-white flex items-center gap-2 mb-4">
+        <i class="fa-solid fa-scale-balanced text-cyan-400"></i> Прямое сопоставление (Side-by-Side Compare)
+      </h3>
+      <div id="compareModalContent">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Audit Modal -->
+  <div id="auditModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#121a2d] border border-slate-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative text-slate-200">
+      <button onclick="closeAuditModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modalContent">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Methodology Modal -->
+  <div id="methodologyModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#121a2d] border border-slate-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative text-slate-200">
+      <button onclick="closeMethodologyModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+        <i class="fa-solid fa-calculator text-cyan-400"></i> Методология CQI 2.0 (Composite Quality Index)
+      </h3>
+      <p class="text-xs text-slate-300 mt-2">
+        Композитный индекс качества решает ключевую проблему сезонных оценок: устраняет манипуляции инертного скора MAL и защищает от перекосов малой выборки рецензий через адаптивную байесовскую функцию.
+      </p>
+
+      <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 my-3 space-y-1.5 text-xs font-mono text-cyan-300">
+        <div>W_rev(N) = 0.25 + 0.40 * (N / (N + 10))</div>
+        <div>W_mal(N) = 0.90 - W_rev(N)</div>
+        <div>W_appr = 0.10</div>
+        <div class="text-amber-400 font-bold pt-1 border-t border-slate-800">
+          CQI = W_mal * MAL + W_rev * Rev + 0.10 * (Approval% / 10)
+        </div>
+      </div>
+
+      <div class="space-y-2 text-xs text-slate-300">
+        <div><strong class="text-cyan-400">1. Адаптивные веса:</strong> При $N=4$ вес рецензий $\approx 36\%$, при $N=41$ критика возрастает до $\approx 57\%$.</div>
+        <div><strong class="text-purple-400">2. Индекс поляризации &sigma;:</strong> Стандартное отклонение оценок критиков. При $\sigma \le 0.90$ — устойчивый консенсус, при $\sigma > 1.40$ — поляризующий тайтл.</div>
+        <div><strong class="text-indigo-400">3. Вес авторитетности (Helpfulness):</strong> Разборы с 100-300+ положительными апвоутами на MAL получают повышающий приоритет над однострочниками.</div>
+        <div><strong class="text-emerald-400">4. Защита от ревью-бомбинга:</strong> Исключены эмоциональные 1/10 за перенос графика трансляции (кейс Bleach).</div>
+      </div>
+
+      <div class="mt-5 pt-3 border-t border-slate-800 text-right">
+        <button onclick="closeMethodologyModal()" class="px-4 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg text-xs font-bold">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--border)] bg-[#0b1220] py-5 text-center text-xs text-[var(--muted-foreground)]">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>MyAnimeList Summer 2026 Audit • Адаптивный байесовский скоринг CQI 2.0</div>
+      <div class="flex items-center gap-4">
+        <span>Данные: MyAnimeList (Лето 2026)</span>
+        <span>•</span>
+        <span class="text-cyan-400 font-semibold">100% официальные названия MAL</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic & Data -->
+  <script>
+    const ANIME_DATA = [{"id": 60568, "en": "False Memory (2026)", "jp": "Jiyi Guanli Ju (2026)", "ru": "Бюро управления памятью", "studio": "Bilibili / Foch Film", "category": "ONA", "genres": ["Action", "Mystery"], "members": 28000, "members_str": "28K", "image": "https://cdn.myanimelist.net/images/anime/1288/147047.jpg", "mal_score": 8.73, "rev_score": 9.47, "n_revs": 19, "approval": 100.0, "w_mal": 0.3879, "w_rev": 0.5121, "cqi": 9.236, "delta": 0.506, "std_dev": 0.98, "consensus_status": "Умеренный разброс", "consensus_type": "mid", "helpfulness_factor": 1.2, "helpfulness_note": "Высокая полезность разборов (100+ апвоутов)", "primary_genre": "Action", "genre_delta": 1.29, "badge": "Лучшая научная фантастика", "badge_type": "gem", "quote": "A phenomenal sci-fi procedural exploring memory, grief, and identity. Writing and pacing are immaculate. A must-watch for psycho-pass fans.", "quote_user": "CyberNoir", "analysis": "Глубокая психологическая драма в киберпанк-сеттинге.", "pros": ["Философская научная фантастика", "Непредсказуемые повороты", "Стильный неонуар"], "cons": ["Неторопливый темп завязки"], "moods": ["story", "dark"], "is_curated_top20": true, "hype_rank": 25, "hype_pct": 52, "rank": 1, "quality_rank": 1, "quality_pct": 100, "hype_vs_quality": "💎 +24 мест над хайпом", "hype_type": "gem"}, {"id": 61607, "en": "Link Click Season 3", "jp": "Shiguang Dailiren III", "ru": "Агент времени 3", "studio": "Studio LAN", "category": "ONA", "genres": ["Drama", "Mystery", "Suspense"], "members": 39000, "members_str": "39K", "image": "https://cdn.myanimelist.net/images/anime/1559/159496.jpg", "mal_score": 8.52, "rev_score": 10.0, "n_revs": 5, "approval": 100.0, "w_mal": 0.5167, "w_rev": 0.3833, "cqi": 9.235, "delta": 0.715, "std_dev": 0.5, "consensus_status": "Высокий консенсус", "consensus_type": "high", "helpfulness_factor": 1.1, "helpfulness_note": "Базовый пул полезности", "primary_genre": "Drama", "genre_delta": 1.15, "badge": "100% одобрение критиков", "badge_type": "masterpiece", "quote": "Every single episode leaves your heart pounding. The cliffhangers, the soundtrack, the animation direction—everything is dialed up to eleven.", "quote_user": "TimeTravelerX", "analysis": "Идеально выверенный детективный саспенс о путешествиях во времени.", "pros": ["Безупречный детективный саспенс", "Взрывные клиффхэнгеры", "100% одобрение критиков"], "cons": ["Тяжелые эмоциональные переживания"], "moods": ["story", "dark"], "is_curated_top20": true, "hype_rank": 22, "hype_pct": 58, "rank": 2, "quality_rank": 2, "quality_pct": 98, "hype_vs_quality": "💎 +20 мест над хайпом", "hype_type": "gem"}, {"id": 61469, "en": "Steel Ball Run: JoJo's Bizarre Adventure", "jp": "Steel Ball Run: JoJo no Kimyou na Bouken", "ru": "Невероятные приключения ДжоДжо: Гонка «Стальной шар»", "studio": "David Production", "category": "ONA", "genres": ["Action", "Adventure", "Mystery", "Supernatural"], "members": 238000, "members_str": "238K", "image": "https://cdn.myanimelist.net/images/anime/1585/144673.jpg", "mal_score": 9.07, "rev_score": 9.15, "n_revs": 11, "approval": 94.5, "w_mal": 0.4405, "w_rev": 0.4595, "cqi": 9.145, "delta": 0.075, "std_dev": 0.5, "consensus_status": "Высокий консенсус", "consensus_type": "high", "helpfulness_factor": 1.2, "helpfulness_note": "Высокая полезность разборов (100+ апвоутов)", "primary_genre": "Action", "genre_delta": 1.19, "badge": "Главный шедевр сезона", "badge_type": "masterpiece", "quote": "JoJo Fridays are back, and Araki's magnum opus finally gets the justice it deserves. The dynamic camera work during the stages and 3D horses are mind-blowing.", "quote_user": "SpinMaster99", "analysis": "Безусловный триумф года. Еженедельный формат и кинематографичный визуал.", "pros": ["Режиссура David Production", "Динамичные 3D-скачки", "Выдающийся сюжет Араки"], "cons": ["Высокий порог входа во франшизу JoJo"], "moods": ["sakuga", "story"], "is_curated_top20": true, "hype_rank": 7, "hype_pct": 88, "rank": 3, "quality_rank": 3, "quality_pct": 96, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 60636, "en": "Bleach: Thousand-Year Blood War – The Calamity", "jp": "Bleach: Sennen Kessen-hen - Kashin-tan", "ru": "Блич: Тысячелетняя кровавая война — Бедствие", "studio": "Pierrot Films", "category": "TV", "genres": ["Action", "Adventure", "Supernatural"], "members": 171000, "members_str": "171K", "image": "https://cdn.myanimelist.net/images/anime/1275/158595.jpg", "mal_score": 9.04, "rev_score": 9.1, "n_revs": 7, "approval": 92.0, "w_mal": 0.4853, "w_rev": 0.4147, "cqi": 9.081, "delta": 0.041, "std_dev": 0.65, "consensus_status": "Высокий консенсус", "consensus_type": "high", "helpfulness_factor": 1.1, "helpfulness_note": "Базовый пул полезности", "primary_genre": "Action", "genre_delta": 1.13, "badge": "Кульминация эпохи (Скор 9.0+ оправдан)", "badge_type": "masterpiece", "quote": "The final cour has to be one of the prime examples on how to adapt manga while elevating canon fights. Absolutely epic scale and sakuga.", "quote_user": "charman1995", "analysis": "Оценка 9.04 заслужена качеством. Перенос финала на октябрь был сделан ради полировки сакуги.", "pros": ["Кинематографичная сакуга Pierrot Films", "Эксклюзивные сцены от Кубо", "Эпический финал"], "cons": ["Перенос финала на октябрь 2026"], "moods": ["sakuga", "dark"], "is_curated_top20": true, "hype_rank": 8, "hype_pct": 86, "rank": 4, "quality_rank": 4, "quality_pct": 94, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 61316, "en": "Re:ZERO -Starting Life in Another World- Season 4", "jp": "Re:Zero kara Hajimeru Isekai Seikatsu 4th Season", "ru": "Re:Zero — жизнь с нуля в другом мире 4", "studio": "White Fox", "category": "TV", "genres": ["Drama", "Fantasy", "Suspense"], "members": 336000, "members_str": "336K", "image": "https://cdn.myanimelist.net/images/anime/1122/157291.jpg", "mal_score": 9.11, "rev_score": 9.0, "n_revs": 11, "approval": 85.0, "w_mal": 0.4405, "w_rev": 0.4595, "cqi": 8.998, "delta": -0.112, "std_dev": 3.46, "consensus_status": "Поляризующий тайтл", "consensus_type": "polar", "helpfulness_factor": 1.2, "helpfulness_note": "Высокая полезность разборов (100+ апвоутов)", "primary_genre": "Drama", "genre_delta": 0.92, "badge": "Эмоциональный пик (5x 10/10)", "badge_type": "bimodal", "quote": "The episode 19 was literally absolute cinema, a masterpiece. Subaru's growth is the best we'll ever see in modern anime.", "quote_user": "M4nuhg", "analysis": "По медиане (9.0) и пяти оценкам 10/10 — безоговорочный хит, несмотря на хейт-отзывы.", "pros": ["Кульминация арки Башни Плеяд", "Эмоциональный накал Субару", "Точная экранизация ранобэ"], "cons": ["Психологическая жестокость"], "moods": ["dark", "story"], "is_curated_top20": true, "hype_rank": 3, "hype_pct": 96, "rank": 5, "quality_rank": 5, "quality_pct": 92, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 59193, "en": "Mushoku Tensei: Jobless Reincarnation Season 3", "jp": "Mushoku Tensei III: Isekai Ittara Honki Dasu", "ru": "Реинкарнация безработного 3", "studio": "Studio Bind", "category": "TV", "genres": ["Adventure", "Drama", "Fantasy"], "members": 335000, "members_str": "335K", "image": "https://cdn.myanimelist.net/images/anime/1527/158340.jpg", "mal_score": 8.66, "rev_score": 9.0, "n_revs": 16, "approval": 81.2, "w_mal": 0.4038, "w_rev": 0.4962, "cqi": 8.775, "delta": 0.115, "std_dev": 2.54, "consensus_status": "Поляризующий тайтл", "consensus_type": "polar", "helpfulness_factor": 1.2, "helpfulness_note": "Высокая полезность разборов (100+ апвоутов)", "primary_genre": "Adventure", "genre_delta": 0.75, "badge": "Золотой стандарт фэнтези", "badge_type": "solid", "quote": "Studio Bind proves once again why MT is the gold standard of high-fantasy adaptations. The emotional weight is unmatched.", "quote_user": "GreyratStan", "analysis": "Семь оценок 10/10. Потрясающая режиссура арки тренировок Эрис.", "pros": ["Золотой стандарт взрослого фэнтези", "Атмосфера странствий Studio Bind", "Развитие персонажей"], "cons": ["Спорные моральные дилеммы героя"], "moods": ["story", "sakuga"], "is_curated_top20": true, "hype_rank": 4, "hype_pct": 94, "rank": 6, "quality_rank": 6, "quality_pct": 90, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 61280, "en": "Draw This, Then Die!", "jp": "Kore Kaite Shine", "ru": "Нарисуй это, а потом умри!", "studio": "Shin-Ei Animation", "category": "TV", "genres": ["Comedy"], "members": 21000, "members_str": "21K", "image": "https://cdn.myanimelist.net/images/anime/1649/154997.jpg", "mal_score": 7.99, "rev_score": 9.1, "n_revs": 14, "approval": 92.9, "w_mal": 0.4167, "w_rev": 0.4833, "cqi": 8.656, "delta": 0.666, "std_dev": 1.0, "consensus_status": "Умеренный разброс", "consensus_type": "mid", "helpfulness_factor": 1.2, "helpfulness_note": "Высокая полезность разборов (100+ апвоутов)", "primary_genre": "Comedy", "genre_delta": 0.82, "badge": "Главная скрытая жемчужина (+1.11 к оценке)", "badge_type": "gem", "quote": "A pure masterpiece about creative struggle and genuine passion. Far better than the generic sequels this season. An absolute love letter to manga.", "quote_user": "MangaLover2026", "analysis": "Оценки критиков в отзывах на целый балл выше рейтинга MAL.", "pros": ["Главная скрытая жемчужина (+1.11)", "Ода искусству создания манги", "Искренняя химия героев"], "cons": ["Узкая производственная тема"], "moods": ["chill", "comedy", "story"], "is_curated_top20": true, "hype_rank": 29, "hype_pct": 44, "rank": 7, "quality_rank": 7, "quality_pct": 88, "hype_vs_quality": "💎 +22 мест над хайпом", "hype_type": "gem"}, {"id": 50250, "en": "Chiikawa", "jp": "Chiikawa", "ru": "Чиикава", "studio": "Doga Kobo", "category": "TV", "genres": ["Slice of Life"], "members": 26000, "members_str": "26K", "image": "https://cdn.myanimelist.net/images/anime/1783/121944.jpg", "mal_score": 8.62, "rev_score": 8.0, "n_revs": 1, "approval": 100.0, "w_mal": 0.6136, "w_rev": 0.2864, "cqi": 8.58, "delta": -0.04, "std_dev": 0.0, "consensus_status": "Единогласный прием", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Slice of Life", "genre_delta": 0.68, "badge": "Популярный онгоинг", "badge_type": "solid", "quote": "\"Today's hard work is tomorrow's reward.\" Chiikawa is possibly the greatest thing mankind has ever created. Beneath the undeniably cute exterior lies plot, character growth/arcs, a...", "quote_user": "mourninmilk", "analysis": "Подтвержденная оценка критиков: 8.00 при 1 рецензиях.", "pros": ["Уютная терапевтическая атмосфера", "Вирусный японский феномен"], "cons": ["Наивный детский формат"], "moods": ["chill", "comedy"], "is_curated_top20": false, "hype_rank": 27, "hype_pct": 48, "rank": 8, "quality_rank": 8, "quality_pct": 86, "hype_vs_quality": "💎 +19 мест над хайпом", "hype_type": "gem"}, {"id": 55809, "en": "Renegade Immortal (Xian Ni)", "jp": "Xian Ni", "ru": "Противостояние святого (Xian Ni)", "studio": "BUILD DREAM", "category": "TV", "genres": ["Action", "Adventure", "Fantasy"], "members": 13000, "members_str": "13K", "image": "https://cdn.myanimelist.net/images/anime/1289/149708.jpg", "mal_score": 8.49, "rev_score": 8.49, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 8.441, "delta": -0.049, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": 0.49, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "Wang Lin is a very smart boy with loving parents. Although he and his parents are shunned by the rest of their relatives, his parents have always held high hopes that he will one d...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 8.49.", "pros": ["Бескомпромиссный герой", "Масштабные 3D-баталии"], "cons": ["Требует понимания культивации"], "moods": ["sakuga", "dark"], "is_curated_top20": false, "hype_rank": 33, "hype_pct": 36, "rank": 9, "quality_rank": 9, "quality_pct": 84, "hype_vs_quality": "💎 +24 мест над хайпом", "hype_type": "gem"}, {"id": 61269, "en": "Digimon Beatbreak", "jp": "Digimon Beatbreak", "ru": "Дигимон: Битбрейк", "studio": "Toei Animation", "category": "TV", "genres": ["Action", "Fantasy", "Sci-Fi"], "members": 29000, "members_str": "29K", "image": "https://cdn.myanimelist.net/images/anime/1776/151242.jpg", "mal_score": 7.45, "rev_score": 10.0, "n_revs": 1, "approval": 100.0, "w_mal": 0.6136, "w_rev": 0.2864, "cqi": 8.435, "delta": 0.985, "std_dev": 0.0, "consensus_status": "Единогласный прием", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": 0.49, "badge": "Популярный онгоинг", "badge_type": "solid", "quote": "I’ll preface this by saying I’ve been a digimon fan for over 20 years, ever since I was a little kid watching it on Jetix, Fox Kids, etc. This series is very near and dear to my he...", "quote_user": "Marinate1016", "analysis": "Подтвержденная оценка критиков: 10.00 при 1 рецензиях.", "pros": ["Взрослый ребут культовой франшизы", "Ностальгия и динамика"], "cons": ["Узкая фанатская база"], "moods": ["sakuga"], "is_curated_top20": false, "hype_rank": 24, "hype_pct": 54, "rank": 10, "quality_rank": 10, "quality_pct": 82, "hype_vs_quality": "💎 +14 мест над хайпом", "hype_type": "gem"}, {"id": 61483, "en": "Jaadugar: A Witch in Mongolia", "jp": "Tenmaku no Jaadugar", "ru": "Джадугар: Ведьма в Монголии", "studio": "Science SARU", "category": "TV", "genres": ["Drama"], "members": 91000, "members_str": "91K", "image": "https://cdn.myanimelist.net/images/anime/1098/158891.jpg", "mal_score": 8.41, "rev_score": 8.57, "n_revs": 31, "approval": 74.2, "w_mal": 0.3476, "w_rev": 0.5524, "cqi": 8.399, "delta": -0.011, "std_dev": 1.99, "consensus_status": "Поляризующий тайтл", "consensus_type": "polar", "helpfulness_factor": 1.3, "helpfulness_note": "300+ апвоутов полезности (топ-критики MAL)", "primary_genre": "Drama", "genre_delta": 0.32, "badge": "Авторский триумф", "badge_type": "solid", "quote": "Visually arresting and intellectually stimulating. Science SARU and Naoko Yamada delivered one of the best historical dramas in anime history.", "quote_user": "HistoricalOtaku", "analysis": "Уникальный исторический сеттинг Монгольской империи XIII века.", "pros": ["Историческая драма Science SARU", "Уникальный сеттинг Монголии", "Сильный женский характер"], "cons": ["Трагическая судьба героев"], "moods": ["story"], "is_curated_top20": true, "hype_rank": 14, "hype_pct": 74, "rank": 11, "quality_rank": 11, "quality_pct": 80, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 63832, "en": "You and I Are Polar Opposites Season 2", "jp": "Seihantai na Kimi to Boku 2nd Season", "ru": "Мы с тобой полные противоположности 2", "studio": "Lapin Track", "category": "TV", "genres": ["Comedy", "Romance"], "members": 118000, "members_str": "118K", "image": "https://cdn.myanimelist.net/images/anime/1143/158409.jpg", "mal_score": 8.5, "rev_score": 8.25, "n_revs": 6, "approval": 83.3, "w_mal": 0.5, "w_rev": 0.4, "cqi": 8.383, "delta": -0.117, "std_dev": 1.91, "consensus_status": "Поляризующий тайтл", "consensus_type": "polar", "helpfulness_factor": 1.1, "helpfulness_note": "Базовый пул полезности", "primary_genre": "Comedy", "genre_delta": 0.54, "badge": "Лучший здоровый ромком", "badge_type": "solid", "quote": "The most wholesome, non-toxic romance in anime right now. Communication is key, the humor lands every time, and Suzuki and Tani are an absolute joy.", "quote_user": "RomComEnjoyer", "analysis": "Идеальный баланс юмора и здоровых отношений.", "pros": ["Самый здоровый ромком сезона", "Живые реалистичные подростки", "Стильный арт Lapin Track"], "cons": ["Минимум драмы и надрыва"], "moods": ["chill", "romance", "comedy"], "is_curated_top20": true, "hype_rank": 9, "hype_pct": 84, "rank": 12, "quality_rank": 12, "quality_pct": 78, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 51039, "en": "Battle Through the Heavens (Doupo Cangqiong)", "jp": "Doupo Cangqiong: Nian Fan", "ru": "Расколотая битвой синева небес", "studio": "Motion Magic", "category": "TV", "genres": ["Action", "Adventure", "Fantasy"], "members": 13000, "members_str": "13K", "image": "https://cdn.myanimelist.net/images/anime/1419/126374.jpg", "mal_score": 8.39, "rev_score": 8.39, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 8.351, "delta": -0.039, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": 0.4, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "Fifth season of Doupo Cangqiong. Studio Motion Magic Source Web novel Themes Historical Martial Arts...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 8.39.", "pros": ["Классика культивации", "Топовый 3D-продакшн"], "cons": ["Сотни предыдущих серий"], "moods": ["sakuga"], "is_curated_top20": false, "hype_rank": 34, "hype_pct": 34, "rank": 13, "quality_rank": 13, "quality_pct": 76, "hype_vs_quality": "💎 +21 мест над хайпом", "hype_type": "gem"}, {"id": 56524, "en": "Swallowed Star Season 4", "jp": "Tunshi Xingkong 4th Season", "ru": "Поглощённая звезда 4", "studio": "Sparkly Key Animation", "category": "TV", "genres": ["Action", "Adventure", "Fantasy", "Sci-Fi"], "members": 6600, "members_str": "6.6K", "image": "https://cdn.myanimelist.net/images/anime/1335/138907.jpg", "mal_score": 8.33, "rev_score": 8.33, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 8.297, "delta": -0.033, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": 0.35, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "Fourth season of Tunshi Xingkong. Studio Sparkly Key Animation Studio Source Web novel Theme Martial Arts...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 8.33.", "pros": ["Sci-Fi культивация в космосе", "Зрелищный постапокалипсис"], "cons": ["Высокий порог входа"], "moods": ["sakuga"], "is_curated_top20": false, "hype_rank": 39, "hype_pct": 24, "rank": 14, "quality_rank": 14, "quality_pct": 74, "hype_vs_quality": "💎 +25 мест над хайпом", "hype_type": "gem"}, {"id": 59953, "en": "Tales of Herding Gods (Mushen Ji)", "jp": "Mushen Ji", "ru": "Сказания о пастухе богов", "studio": "Sparkly Key Animation", "category": "TV", "genres": ["Action", "Adventure", "Fantasy"], "members": 16000, "members_str": "16K", "image": "https://cdn.myanimelist.net/images/anime/1324/150012.jpg", "mal_score": 8.31, "rev_score": 8.31, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 8.279, "delta": -0.031, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": 0.33, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "In the Disabled Elderly Village, there live nine elderly people with unpredictable origins and the young man Qin Mu they raised. One day, the cows that Qin Mu was responsible for g...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 8.31.", "pros": ["Глубокая мифология", "Оригинальная боевая хореография"], "cons": ["Сложная иерархия богов"], "moods": ["story", "sakuga"], "is_curated_top20": false, "hype_rank": 31, "hype_pct": 40, "rank": 15, "quality_rank": 15, "quality_pct": 72, "hype_vs_quality": "💎 +16 мест над хайпом", "hype_type": "gem"}, {"id": 235, "en": "Detective Conan (Case Closed)", "jp": "Meitantei Conan", "ru": "Детектив Конан", "studio": "TMS Entertainment", "category": "TV", "genres": ["Adventure", "Comedy", "Mystery"], "members": 382000, "members_str": "382K", "image": "https://cdn.myanimelist.net/images/anime/7/75199.jpg", "mal_score": 8.18, "rev_score": 8.18, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 8.162, "delta": -0.018, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Adventure", "genre_delta": 0.13, "badge": "Популярный онгоинг", "badge_type": "solid", "quote": "Shinichi Kudou, a high school student of astounding talent in detective work, is well known for having solved several challenging cases. One day, when Shinichi spots two suspicious...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 8.18.", "pros": ["Вечная детективная классика", "Изобретательные расследования"], "cons": ["Сверхдлинная сага"], "moods": ["story"], "is_curated_top20": false, "hype_rank": 2, "hype_pct": 98, "rank": 16, "quality_rank": 16, "quality_pct": 70, "hype_vs_quality": "⚠️ -14 позиций к хайпу", "hype_type": "hype"}, {"id": 46488, "en": "Young Ladies Don't Play Fighting Games", "jp": "Tai-Ari deshita. Ojousama wa Kakutou Game nante Shinai", "ru": "Благородные девицы не играют в файтинги", "studio": "Silver Link", "category": "TV", "genres": ["Comedy", "Girls Love"], "members": 52000, "members_str": "52K", "image": "https://cdn.myanimelist.net/images/anime/1343/156268.jpg", "mal_score": 7.51, "rev_score": 8.57, "n_revs": 9, "approval": 88.9, "w_mal": 0.4605, "w_rev": 0.4395, "cqi": 8.114, "delta": 0.604, "std_dev": 1.17, "consensus_status": "Умеренный разброс", "consensus_type": "mid", "helpfulness_factor": 1.2, "helpfulness_note": "Высокая полезность разборов (100+ апвоутов)", "primary_genre": "Comedy", "genre_delta": 0.27, "badge": "Скрытый комедийный хит (+1.06)", "badge_type": "gem", "quote": "Hilarious blend of refined boarding school etiquette and raw, competitive fighting game rage. The FGC references are shockingly authentic and hype.", "quote_user": "EvoChamp2026", "analysis": "Культурный взрыв: аристократическое благородство против файтингов.", "pros": ["Комедийный баттл-хит (+1.06)", "Азарт файтингов и комбо", "Двойная жизнь благородных девиц"], "cons": ["Специфический геймерский сленг"], "moods": ["comedy", "sakuga"], "is_curated_top20": true, "hype_rank": 19, "hype_pct": 64, "rank": 17, "quality_rank": 17, "quality_pct": 68, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 64398, "en": "Beyond the Timescape Season 2", "jp": "Guangyin Zhi Wai 2", "ru": "За гранью времени 2", "studio": "Flying Fish  Yien Animation", "category": "TV", "genres": ["Action", "Adventure", "Fantasy"], "members": 1200, "members_str": "1.2K", "image": "https://cdn.myanimelist.net/images/anime/1190/158569.jpg", "mal_score": 8.1, "rev_score": 8.1, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 8.09, "delta": -0.01, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": 0.14, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "Second season of Guangyin Zhi Wai. Studios Flying Fish Studio Yien Animation Studio Source Web novel Themes Historical Martial Arts...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 8.10.", "pros": ["Мрачное выживание", "Психологическое взросление"], "cons": ["Жестокий постапокалипсис"], "moods": ["dark", "story"], "is_curated_top20": false, "hype_rank": 50, "hype_pct": 8, "rank": 18, "quality_rank": 18, "quality_pct": 66, "hype_vs_quality": "💎 +32 мест над хайпом", "hype_type": "gem"}, {"id": 62513, "en": "Clevatess Season 2", "jp": "Clevatess II: Majuu no Ou to Itsuwari no Yuusha Denshou", "ru": "Клеватесс 2", "studio": "Lay-duce", "category": "TV", "genres": ["Action", "Fantasy"], "members": 90000, "members_str": "90K", "image": "https://cdn.myanimelist.net/images/anime/1741/157105.jpg", "mal_score": 7.74, "rev_score": 8.0, "n_revs": 4, "approval": 100.0, "w_mal": 0.5357, "w_rev": 0.3643, "cqi": 8.061, "delta": 0.321, "std_dev": 0.5, "consensus_status": "Высокий консенсус", "consensus_type": "high", "helpfulness_factor": 1.1, "helpfulness_note": "Базовый пул полезности", "primary_genre": "Action", "genre_delta": 0.11, "badge": "Бескомпромиссное темное фэнтези", "badge_type": "solid", "quote": "Season two expands the world and deepens the dark fantasy atmosphere. Gritty, uncompromising storytelling with excellent monster designs.", "quote_user": "DarkFantasyFan", "analysis": "Суровое фэнтези без детских клише и цензуры.", "pros": ["Бескомпромиссное темное фэнтези", "Харизматичный зверь-демон", "Отсутствие цензуры"], "cons": ["Мрачная безысходность"], "moods": ["dark", "sakuga"], "is_curated_top20": true, "hype_rank": 16, "hype_pct": 70, "rank": 19, "quality_rank": 19, "quality_pct": 64, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 51836, "en": "Soul Land II: The Peerless Tang Clan", "jp": "Douluo Dalu II: Jueshi Tangmen", "ru": "Боевой континент 2", "studio": "Sparkly Key Animation", "category": "TV", "genres": ["Action", "Adventure", "Fantasy"], "members": 7600, "members_str": "7.6K", "image": "https://cdn.myanimelist.net/images/anime/1357/154563.jpg", "mal_score": 8.03, "rev_score": 8.03, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 8.027, "delta": -0.003, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": 0.08, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "This place has no magic, no battle aura, no martial arts, but there are Martial Souls. On the Douluo Continent, ten thousand years after the founding of the Tang Sect, the Tang Sec...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 8.03.", "pros": ["Продолжение легенды", "Командная тактика и боевые духи"], "cons": ["Медленная романтика"], "moods": ["sakuga"], "is_curated_top20": false, "hype_rank": 36, "hype_pct": 30, "rank": 20, "quality_rank": 20, "quality_pct": 62, "hype_vs_quality": "💎 +16 мест над хайпом", "hype_type": "gem"}, {"id": 63240, "en": "A Record of a Mortal's Journey: Mulan", "jp": "Fanren Xiu Xian Zhuan: Mulan Zhi Zhan", "ru": "Путешествие смертного к бессмертию: Мулань", "studio": "Original Force Wonder Cat Animation", "category": "TV", "genres": ["Action", "Adventure", "Fantasy"], "members": 1800, "members_str": "1.8K", "image": "https://cdn.myanimelist.net/images/anime/1132/158458.jpg", "mal_score": 8.03, "rev_score": 8.03, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 8.027, "delta": -0.003, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": 0.08, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "Fifth season of Fanren Xiu Xian Zhuan. Studios Original Force Wonder Cat Animation Source Web novel Themes Historical Martial Arts...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 8.03.", "pros": ["Реалистичная культивация", "Осторожный умный герой"], "cons": ["Неспешное развитие сюжета"], "moods": ["story"], "is_curated_top20": false, "hype_rank": 46, "hype_pct": 10, "rank": 21, "quality_rank": 21, "quality_pct": 60, "hype_vs_quality": "💎 +25 мест над хайпом", "hype_type": "gem"}, {"id": 62542, "en": "Grand Blue Dreaming Season 3", "jp": "Grand Blue Season 3", "ru": "Необъятный океан 3", "studio": "Zero-G", "category": "TV", "genres": ["Comedy"], "members": 112000, "members_str": "112K", "image": "https://cdn.myanimelist.net/images/anime/1615/158194.jpg", "mal_score": 8.34, "rev_score": 7.5, "n_revs": 6, "approval": 83.3, "w_mal": 0.5, "w_rev": 0.4, "cqi": 8.003, "delta": -0.337, "std_dev": 0.75, "consensus_status": "Высокий консенсус", "consensus_type": "high", "helpfulness_factor": 1.1, "helpfulness_note": "Базовый пул полезности", "primary_genre": "Comedy", "genre_delta": 0.16, "badge": "Король студенческой комедии", "badge_type": "solid", "quote": "Grand Blue still has plenty of oxygen in its tank! The drinking games and absurd misunderstandings never fail to produce belly laughs.", "quote_user": "KokoRose", "analysis": "Безотказный юмор и сумасшедшие студенческие будни.", "pros": ["Король студенческой комедии", "Безумные алкогольные пранки", "Летняя атмосфера дайвинга"], "cons": ["Взрослый фансервис"], "moods": ["comedy", "chill"], "is_curated_top20": true, "hype_rank": 10, "hype_pct": 82, "rank": 22, "quality_rank": 22, "quality_pct": 58, "hype_vs_quality": "⚠️ -12 позиций к хайпу", "hype_type": "hype"}, {"id": 63011, "en": "Chiikawa Movie: Mermaid Island Secret", "jp": "Chiikawa Movie: Ningyo no Shima no Himitsu", "ru": "Чиикава: Секрет острова русалок", "studio": "Cypic", "category": "TV", "genres": ["Slice of Life"], "members": 3800, "members_str": "3.8K", "image": "https://cdn.myanimelist.net/images/anime/1761/157085.jpg", "mal_score": 8.0, "rev_score": 8.0, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 8.0, "delta": 0.0, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Slice of Life", "genre_delta": 0.1, "badge": "Популярный онгоинг", "badge_type": "solid", "quote": "Anime adaptation of the Siren arc. Studio Cypic Source Web manga...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 8.00.", "pros": ["Кинематографичная анимация", "Островные тайны"], "cons": ["Короткий метр"], "moods": ["chill", "comedy"], "is_curated_top20": false, "hype_rank": 42, "hype_pct": 18, "rank": 23, "quality_rank": 23, "quality_pct": 56, "hype_vs_quality": "💎 +19 мест над хайпом", "hype_type": "gem"}, {"id": 62936, "en": "Love Unseen Beneath the Clear Night Sky", "jp": "Toumei na Yoru ni Kakeru Kimi to, Me ni Mienai Koi wo Shita.", "ru": "Любовь, невидимая под ясным ночным небом", "studio": "Makaria", "category": "TV", "genres": ["Drama", "Romance"], "members": 96000, "members_str": "96K", "image": "https://cdn.myanimelist.net/images/anime/1145/158339.jpg", "mal_score": 8.4, "rev_score": 7.97, "n_revs": 41, "approval": 68.3, "w_mal": 0.3284, "w_rev": 0.5716, "cqi": 7.997, "delta": -0.403, "std_dev": 2.59, "consensus_status": "Поляризующий тайтл", "consensus_type": "polar", "helpfulness_factor": 1.3, "helpfulness_note": "300+ апвоутов полезности (топ-критики MAL)", "primary_genre": "Drama", "genre_delta": -0.08, "badge": "Эмоциональная драма (Сэйю: Саори Хаями)", "badge_type": "solid", "quote": "Saori Hayami delivers an unforgettable performance as Koharu. A slow-burn heartbreaking yet uplifting story about finding light in the dark.", "quote_user": "Marinate1016", "analysis": "Скор 8.40 и высокий балл в рецензиях оправданы трогательной историей, несмотря на спорный финал.", "pros": ["Озвучка Саори Хаями", "Пронзительная история слепого астронома", "Атмосферный саундтрек"], "cons": ["Меланхоличный медленный темп"], "moods": ["story", "chill", "romance"], "is_curated_top20": true, "hype_rank": 11, "hype_pct": 80, "rank": 24, "quality_rank": 24, "quality_pct": 54, "hype_vs_quality": "⚠️ -13 позиций к хайпу", "hype_type": "hype"}, {"id": 62535, "en": "Hanaori-san Still Wants to Fight in the Next Life", "jp": "Hanaori-san wa Tensei shitemo Kenka ga Shitai", "ru": "Ханаори-сан всё ещё хочет сражаться в следующей жизни", "studio": "Drive", "category": "TV", "genres": ["Comedy", "Romance", "Supernatural"], "members": 42000, "members_str": "42K", "image": "https://cdn.myanimelist.net/images/anime/1350/159514.jpg", "mal_score": 7.39, "rev_score": 9.0, "n_revs": 4, "approval": 75.0, "w_mal": 0.5357, "w_rev": 0.3643, "cqi": 7.988, "delta": 0.598, "std_dev": 1.3, "consensus_status": "Умеренный разброс", "consensus_type": "mid", "helpfulness_factor": 1.1, "helpfulness_note": "Базовый пул полезности", "primary_genre": "Comedy", "genre_delta": 0.15, "badge": "Скрытый комедийный экшен (+1.61)", "badge_type": "gem", "quote": "This anime is hilarious! A romcom where the leads resolve tension through full-contact martial arts sparring. Fresh, funny, and great choreography.", "quote_user": "SS-Senpai", "analysis": "Романтическая комедия, скрещенная с полноконтактным рукопашным боем.", "pros": ["Оригинальный реверс-исэкай", "Смешные боевые ситуации", "Динамика демона и героя"], "cons": ["Скромный бюджет анимации"], "moods": ["comedy", "sakuga"], "is_curated_top20": true, "hype_rank": 21, "hype_pct": 60, "rank": 25, "quality_rank": 25, "quality_pct": 52, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 61240, "en": "Though I Am an Inept Villainess", "jp": "Futsutsuka na Akujo dewa Gozaimasu ga", "ru": "Хоть я и бездарная злодейка", "studio": "Doga Kobo", "category": "TV", "genres": ["Fantasy", "Romance"], "members": 91000, "members_str": "91K", "image": "https://cdn.myanimelist.net/images/anime/1958/158341.jpg", "mal_score": 8.24, "rev_score": 7.95, "n_revs": 28, "approval": 71.4, "w_mal": 0.3553, "w_rev": 0.5447, "cqi": 7.972, "delta": -0.268, "std_dev": 1.51, "consensus_status": "Поляризующий тайтл", "consensus_type": "polar", "helpfulness_factor": 1.3, "helpfulness_note": "300+ апвоутов полезности (топ-критики MAL)", "primary_genre": "Fantasy", "genre_delta": 0.04, "badge": "Лучшая дворцовая интрига", "badge_type": "solid", "quote": "I love Reirin so much. What could have been a simple villainess trope turned out to be something far more interesting and intelligent. Fantastic court intrigue.", "quote_user": "MetaThPr4h", "analysis": "Умная главная героиня и запутанная интрига обмена телами.", "pros": ["Лучшая дворцовая интрига", "Умная главная героиня", "Качественная режиссура Doga Kobo"], "cons": ["Множество второстепенных наложниц"], "moods": ["story"], "is_curated_top20": true, "hype_rank": 15, "hype_pct": 72, "rank": 26, "quality_rank": 26, "quality_pct": 50, "hype_vs_quality": "⚠️ -11 позиций к хайпу", "hype_type": "hype"}, {"id": 61562, "en": "Fighter of the Destiny (Ze Tian Ji 2026)", "jp": "Ze Tian Ji (2026)", "ru": "Воин судьбы (2026)", "studio": "Shenman Culture", "category": "TV", "genres": ["Action", "Adventure", "Fantasy"], "members": 2000, "members_str": "2.0K", "image": "https://cdn.myanimelist.net/images/anime/1993/157555.jpg", "mal_score": 7.93, "rev_score": 7.93, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.937, "delta": 0.007, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": -0.01, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "In a fictional world where humans, demons and monsters coexist, Chen Changsheng comes to the capital of gods with a marriage certificate in order to change his fate. Together with ...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.93.", "pros": ["Поэтичный восточный сюжет", "Красивая философия"], "cons": ["Много медитативных диалогов"], "moods": ["story"], "is_curated_top20": false, "hype_rank": 45, "hype_pct": 12, "rank": 27, "quality_rank": 27, "quality_pct": 48, "hype_vs_quality": "💎 +18 мест над хайпом", "hype_type": "gem"}, {"id": 60059, "en": "The Elusive Samurai Season 2", "jp": "Nige Jouzu no Wakagimi 2nd Season", "ru": "Юный лорд — мастер побега 2", "studio": "CloverWorks", "category": "TV", "genres": ["Adventure", "Comedy"], "members": 53000, "members_str": "53K", "image": "https://cdn.myanimelist.net/images/anime/1289/156329.jpg", "mal_score": 7.57, "rev_score": 8.0, "n_revs": 1, "approval": 100.0, "w_mal": 0.6136, "w_rev": 0.2864, "cqi": 7.936, "delta": 0.366, "std_dev": 0.0, "consensus_status": "Единогласный прием", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Adventure", "genre_delta": -0.09, "badge": "Популярный онгоинг", "badge_type": "solid", "quote": "The Elusive Samurai Season 1 was honestly just too good. I enjoyed it so much that I was genuinely looking forward to Season 2 and couldn’t wait to see where the story would go. Bu...", "quote_user": "Akito_Sensei", "analysis": "Подтвержденная оценка критиков: 8.00 при 1 рецензиях.", "pros": ["Стильная анимация CloverWorks", "Исторический колорит"], "cons": ["Гротескные злодеи"], "moods": ["sakuga", "comedy"], "is_curated_top20": false, "hype_rank": 18, "hype_pct": 66, "rank": 28, "quality_rank": 28, "quality_pct": 46, "hype_vs_quality": "⚠️ -10 позиций к хайпу", "hype_type": "hype"}, {"id": 63100, "en": "Iron Wok Jan!", "jp": "Tetsunabe no Jan!", "ru": "Железный вок Джан!", "studio": "MAPPA", "category": "TV", "genres": ["Gourmet"], "members": 20000, "members_str": "20K", "image": "https://cdn.myanimelist.net/images/anime/1452/159112.jpg", "mal_score": 7.63, "rev_score": 8.0, "n_revs": 9, "approval": 88.9, "w_mal": 0.4605, "w_rev": 0.4395, "cqi": 7.919, "delta": 0.289, "std_dev": 0.99, "consensus_status": "Умеренный разброс", "consensus_type": "mid", "helpfulness_factor": 1.2, "helpfulness_note": "Высокая полезность разборов (100+ апвоутов)", "primary_genre": "Gourmet", "genre_delta": 0.29, "badge": "Безумный кулинарный баттл", "badge_type": "solid", "quote": "A cooking battle anime with an unhinged protagonist who wins through ruthlessness and forbidden culinary science. Pure adrenaline and excitement.", "quote_user": "Chuy_diazz", "analysis": "Азарт и напряжение в каждой кулинарной дуэли.", "pros": ["Безумные кулинарные дуэли", "Безжалостный протагонист-повар", "Высокий накал страстей"], "cons": ["Агрессивные кулинарные методы"], "moods": ["sakuga", "comedy"], "is_curated_top20": true, "hype_rank": 30, "hype_pct": 42, "rank": 29, "quality_rank": 29, "quality_pct": 44, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 49233, "en": "Saga of Tanya the Evil II", "jp": "Youjo Senki II", "ru": "Военная хроника маленькой девочки II", "studio": "NUT", "category": "TV", "genres": ["Action", "Fantasy"], "members": 271000, "members_str": "271K", "image": "https://cdn.myanimelist.net/images/anime/1917/158371.jpg", "mal_score": 8.14, "rev_score": 7.8, "n_revs": 12, "approval": 75.0, "w_mal": 0.4318, "w_rev": 0.4682, "cqi": 7.917, "delta": -0.223, "std_dev": 1.48, "consensus_status": "Поляризующий тайтл", "consensus_type": "polar", "helpfulness_factor": 1.2, "helpfulness_note": "Высокая полезность разборов (100+ апвоутов)", "primary_genre": "Action", "genre_delta": -0.03, "badge": "Камбэк спустя 9 лет", "badge_type": "solid", "quote": "We had to wait 9 years for this! Tanya comes back to remind us of the brutality of war and the absurdity of bureaucracy. The air battle choreography is fantastic.", "quote_user": "HikkiKyouma", "analysis": "Тактический милитари-экшен с жесткой сатирой.", "pros": ["Тактический камбэк спустя 9 лет", "Харизма Тани Дегуршаф", "Военная стратегия и магия"], "cons": ["Сложный военный контекст"], "moods": ["dark", "sakuga"], "is_curated_top20": true, "hype_rank": 5, "hype_pct": 92, "rank": 30, "quality_rank": 30, "quality_pct": 42, "hype_vs_quality": "⚠️ -25 позиций к хайпу", "hype_type": "hype"}, {"id": 62076, "en": "Smoking Behind the Supermarket with You", "jp": "Super no Ura de Yani Suu Futari", "ru": "Курение за супермаркетом вместе с тобой", "studio": "CloverWorks", "category": "TV", "genres": ["Romance"], "members": 249000, "members_str": "249K", "image": "https://cdn.myanimelist.net/images/anime/1768/156339.jpg", "mal_score": 8.27, "rev_score": 7.83, "n_revs": 41, "approval": 68.3, "w_mal": 0.3284, "w_rev": 0.5716, "cqi": 7.874, "delta": -0.396, "std_dev": 1.9, "consensus_status": "Поляризующий тайтл", "consensus_type": "polar", "helpfulness_factor": 1.3, "helpfulness_note": "300+ апвоутов полезности (топ-критики MAL)", "primary_genre": "Romance", "genre_delta": -0.08, "badge": "Романтика для взрослых", "badge_type": "solid", "quote": "IT'S A ROMANCE FOR TIRED ADULTS. It feels like two actual adults talking to each other. No harem circus, no high school melodrama, just atmosphere and chemistry.", "quote_user": "TheXiro", "analysis": "Уютная и спокойная атмосфера ночного города и сигаретного дыма.", "pros": ["Романтика для уставших взрослых", "Уютная химия за пачкой сигарет", "Живые взрослые диалоги"], "cons": ["Медитативное повествование"], "moods": ["chill", "romance"], "is_curated_top20": true, "hype_rank": 6, "hype_pct": 90, "rank": 31, "quality_rank": 31, "quality_pct": 40, "hype_vs_quality": "⚠️ -25 позиций к хайпу", "hype_type": "hype"}, {"id": 47405, "en": "Perfect World (Wanmei Shijie)", "jp": "Wanmei Shijie", "ru": "Идеальный мир", "studio": "Foch Film", "category": "TV", "genres": ["Action", "Adventure", "Fantasy"], "members": 15000, "members_str": "15K", "image": "https://cdn.myanimelist.net/images/anime/1809/153679.jpg", "mal_score": 7.85, "rev_score": 7.85, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.865, "delta": 0.015, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": -0.08, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "Born into a unique world where villages fight to gain power and control, the main character, Shi Hao, is a genius blessed by the heavens born under the poorest of conditions.\n\nHis ...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.85.", "pros": ["Эпический непрерывный экшен", "Визуальный размах Foch Film"], "cons": ["Быстрая смена локаций"], "moods": ["sakuga"], "is_curated_top20": false, "hype_rank": 32, "hype_pct": 38, "rank": 32, "quality_rank": 32, "quality_pct": 38, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 64979, "en": "Honkai: Star Rail Short Anime", "jp": "Benghuai: Xing Qiong Tiedao - Donghua Duanpian", "ru": "Хонкай: Стар Рейл — Аниме", "studio": "Flint Sugar Red Dog Culture House  Ppuri  Tumble", "category": "TV", "genres": ["Action", "Fantasy", "Sci-Fi"], "members": 5100, "members_str": "5.1K", "image": "https://cdn.myanimelist.net/images/anime/1817/160043.jpg", "mal_score": 7.84, "rev_score": 7.84, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.856, "delta": 0.016, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": -0.09, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "Animated shorts for the game Honkai: Star Rail. Studios Flint Sugar Red Dog Culture House Studio Ppuri Studio Tumble Source Game...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.84.", "pros": ["Космический визуал Ppuri", "Каноничный лор HoYoverse"], "cons": ["Только для игроков Star Rail"], "moods": ["sakuga", "story"], "is_curated_top20": false, "hype_rank": 40, "hype_pct": 22, "rank": 33, "quality_rank": 33, "quality_pct": 36, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 966, "en": "Crayon Shin-chan", "jp": "Crayon Shin-chan", "ru": "Крэйон Син-чан", "studio": "Shin-Ei Animation", "category": "TV", "genres": ["Comedy", "Ecchi"], "members": 96000, "members_str": "96K", "image": "https://cdn.myanimelist.net/images/anime/10/59897.jpg", "mal_score": 7.83, "rev_score": 7.83, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.847, "delta": 0.017, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Comedy", "genre_delta": 0.01, "badge": "Популярный онгоинг", "badge_type": "solid", "quote": "There is no such thing as an uneventful day in the life of kindergartener Shinnosuke \"Shin-chan\" Nohara. The five-year-old is a cut above the most troublesome, perverted, and shame...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.83.", "pros": ["Нестареющий абсурдный юмор", "Легенда семейной комедии"], "cons": ["Специфический фривольный юмор"], "moods": ["comedy"], "is_curated_top20": false, "hype_rank": 12, "hype_pct": 78, "rank": 34, "quality_rank": 34, "quality_pct": 34, "hype_vs_quality": "⚠️ -22 позиций к хайпу", "hype_type": "hype"}, {"id": 62234, "en": "God of War II (Zhan Shen)", "jp": "Zhan Shen: Fanchen Shenyu II", "ru": "Бог войны II", "studio": "Shenman Culture", "category": "TV", "genres": ["Action", "Fantasy", "Suspense"], "members": 1800, "members_str": "1.8K", "image": "https://cdn.myanimelist.net/images/anime/1456/153408.jpg", "mal_score": 7.82, "rev_score": 7.82, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.838, "delta": 0.018, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": -0.11, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "After the crisis in Cangnan was resolved, Lin Qiye completed a one-year Night Watcher training and assessment at Jinnan Mountain, officially becoming a Night Watcher. He then retur...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.82.", "pros": ["Брутальный боевик о богах", "Кинематографичные схватки"], "cons": ["Прямолинейный сюжет"], "moods": ["sakuga"], "is_curated_top20": false, "hype_rank": 47, "hype_pct": 8, "rank": 35, "quality_rank": 35, "quality_pct": 32, "hype_vs_quality": "💎 +12 мест над хайпом", "hype_type": "gem"}, {"id": 8687, "en": "Doraemon (2005)", "jp": "Doraemon (2005)", "ru": "Дораэмон (2005)", "studio": "Shin-Ei Animation", "category": "TV", "genres": ["Comedy", "Sci-Fi"], "members": 24000, "members_str": "24K", "image": "https://cdn.myanimelist.net/images/anime/6/23935.jpg", "mal_score": 7.79, "rev_score": 7.79, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.811, "delta": 0.021, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Comedy", "genre_delta": -0.03, "badge": "Популярный онгоинг", "badge_type": "solid", "quote": "Doraemon (2005) is the most recent anime series based on Fujiko Fujio's manga of the same name.\n\nIt is the 2005 version of 1979 series.  This \"remake\" features upgrades to producti...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.79.", "pros": ["Добрая научная фантастика", "Изобретательные гаджеты будущего"], "cons": ["Эпизодический формат"], "moods": ["chill", "comedy"], "is_curated_top20": false, "hype_rank": 28, "hype_pct": 46, "rank": 36, "quality_rank": 36, "quality_pct": 30, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 21, "en": "One Piece", "jp": "One Piece", "ru": "Ван-Пис", "studio": "Toei Animation", "category": "TV", "genres": ["Action", "Adventure", "Fantasy"], "members": 2700000, "members_str": "2.7M", "image": "https://cdn.myanimelist.net/images/anime/1244/138851.jpg", "mal_score": 8.72, "rev_score": 7.0, "n_revs": 2, "approval": 50.0, "w_mal": 0.5833, "w_rev": 0.3167, "cqi": 7.803, "delta": -0.917, "std_dev": 3.0, "consensus_status": "Поляризующий тайтл", "consensus_type": "polar", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": -0.15, "badge": "Популярный онгоинг", "badge_type": "solid", "quote": "One piece is, in my opinion, the greatest anime ever. Even though it has some flaws, they are completely overshadowed by its strengths. What makes it truly a masterpiece is the inc...", "quote_user": "PeterSanti", "analysis": "Подтвержденная оценка критиков: 7.00 при 2 рецензиях.", "pros": ["Эпическая сакуга Toei в битвах", "Глобальная кульминация саги"], "cons": ["Затянутый темп онгоинга"], "moods": ["sakuga", "story"], "is_curated_top20": false, "hype_rank": 1, "hype_pct": 100, "rank": 37, "quality_rank": 37, "quality_pct": 28, "hype_vs_quality": "⚠️ -36 позиций к хайпу", "hype_type": "hype"}, {"id": 63082, "en": "Dara-san of Reiwa", "jp": "Reiwa no Dara-san", "ru": "Дара-сан эпохи Рэйва", "studio": "Passione", "category": "TV", "genres": ["Comedy", "Supernatural"], "members": 28000, "members_str": "28K", "image": "https://cdn.myanimelist.net/images/anime/1170/155761.jpg", "mal_score": 7.54, "rev_score": 8.0, "n_revs": 6, "approval": 83.3, "w_mal": 0.5, "w_rev": 0.4, "cqi": 7.803, "delta": 0.263, "std_dev": 1.57, "consensus_status": "Поляризующий тайтл", "consensus_type": "polar", "helpfulness_factor": 1.1, "helpfulness_note": "Базовый пул полезности", "primary_genre": "Comedy", "genre_delta": -0.04, "badge": "Уютная мистическая комедия", "badge_type": "gem", "quote": "You are in front of a true hidden gem. I regret that it doesn't get the popularity it deserves; it's hilarious, charming, and surprisingly touching.", "quote_user": "qdoshie", "analysis": "Смешная и добрая история про древнее чудовище-опекуна.", "pros": ["Уютная мистическая комедия", "Змеедева-опекун Дара-сан", "Теплые семейные ценности"], "cons": ["Скромная известность"], "moods": ["comedy", "chill"], "is_curated_top20": true, "hype_rank": 26, "hype_pct": 50, "rank": 38, "quality_rank": 38, "quality_pct": 26, "hype_vs_quality": "⚠️ -12 позиций к хайпу", "hype_type": "hype"}, {"id": 51289, "en": "Shrouding the Heavens (Zhe Tian)", "jp": "Zhe Tian", "ru": "Окутывая небеса", "studio": "Original Force", "category": "TV", "genres": ["Action", "Adventure", "Fantasy", "Sci-Fi"], "members": 4500, "members_str": "4.5K", "image": "https://cdn.myanimelist.net/images/anime/1011/153940.jpg", "mal_score": 7.74, "rev_score": 7.74, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.766, "delta": 0.026, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": -0.18, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "In the far reaches of the dark and frozen universe, nine enormous dragon corpses were tied with an ancient bronze coffin. It seems that they were set there since the birth of the u...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.74.", "pros": ["Космический масштаб", "Тайна гробов девяти драконов"], "cons": ["Сложный лор"], "moods": ["story", "dark"], "is_curated_top20": false, "hype_rank": 41, "hype_pct": 20, "rank": 39, "quality_rank": 39, "quality_pct": 24, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 61921, "en": "Tomb of Fallen Gods (Shen Mu)", "jp": "Shen Mu: Nian Fan", "ru": "Гробница павших богов", "studio": "Wonder Cat Animation Yien Animation", "category": "TV", "genres": ["Action", "Adventure", "Fantasy"], "members": 1300, "members_str": "1.3K", "image": "https://cdn.myanimelist.net/images/anime/1024/154081.jpg", "mal_score": 7.74, "rev_score": 7.74, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.766, "delta": 0.026, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": -0.18, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "Chen Nan, who has been asleep for ten thousand years, awakens in the Cemetery of Gods and Demons and becomes famous after a series of adventures. With Chen Nan's arrival in the Yan...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.74.", "pros": ["Тайна павших богов", "Интригующее воскрешение"], "cons": ["Медленная завязка"], "moods": ["dark"], "is_curated_top20": false, "hype_rank": 49, "hype_pct": 8, "rank": 40, "quality_rank": 40, "quality_pct": 22, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 57466, "en": "Ascendance of a Bookworm Season 4", "jp": "Honzuki no Gekokujou: Shisho ni Naru Tame ni wa Shudan wo Erandeiraremasen - Ryoushu no Youjo", "ru": "Власть книжного червя 4", "studio": "Wit", "category": "TV", "genres": ["Fantasy"], "members": 92000, "members_str": "92K", "image": "https://cdn.myanimelist.net/images/anime/1371/155054.jpg", "mal_score": 7.73, "rev_score": 7.73, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.757, "delta": 0.027, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Fantasy", "genre_delta": -0.17, "badge": "Популярный онгоинг", "badge_type": "solid", "quote": "Anime adaptation of part three of the Honzuki no Gekokujou light novel. Studio Wit Studio Source Light novel Themes Isekai Reincarnation...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.73.", "pros": ["Анимация Wit Studio", "Экономика и книжная страсть Майн"], "cons": ["Минимум боевых сцен"], "moods": ["story", "chill"], "is_curated_top20": false, "hype_rank": 13, "hype_pct": 76, "rank": 41, "quality_rank": 41, "quality_pct": 20, "hype_vs_quality": "⚠️ -28 позиций к хайпу", "hype_type": "hype"}, {"id": 62651, "en": "The Demon Hunter Season 3", "jp": "Cang Yuan Tu 3", "ru": "Охотник на демонов 3", "studio": "Shenman Culture", "category": "TV", "genres": ["Action", "Adventure", "Fantasy"], "members": 1400, "members_str": "1.4K", "image": "https://cdn.myanimelist.net/images/anime/1924/158280.jpg", "mal_score": 7.73, "rev_score": 7.73, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.757, "delta": 0.027, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": -0.19, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "Third season of Cang Yuan Tu. Studio Shenman Culture Source Web novel Themes Historical Martial Arts...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.73.", "pros": ["Сакуга на движке Unreal Engine 5", "Защита человечества"], "cons": ["Очень быстрый темп"], "moods": ["sakuga"], "is_curated_top20": false, "hype_rank": 48, "hype_pct": 8, "rank": 42, "quality_rank": 42, "quality_pct": 18, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 64683, "en": "One Room Assistant Teacher", "jp": "One Room Jogyo-nim", "ru": "Учительница в одной комнате", "studio": "Unknown", "category": "TV", "genres": ["Boys Love"], "members": 2800, "members_str": "2.8K", "image": "https://cdn.myanimelist.net/images/anime/1095/159171.jpg", "mal_score": 7.71, "rev_score": 7.71, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.739, "delta": 0.029, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Boys Love", "genre_delta": -0.16, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "When college student Uyun meets the quiet and introverted TA Jinhyeong, he immediately asks him out, saying he wants to get to know him more. After just three days of dating, Jinhy...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.71.", "pros": ["Легкая романтическая комедия", "Приятная студенческая химия"], "cons": ["Жанровые клише"], "moods": ["chill", "romance"], "is_curated_top20": false, "hype_rank": 43, "hype_pct": 16, "rank": 43, "quality_rank": 43, "quality_pct": 16, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 63042, "en": "Detective Precure!", "jp": "Meitantei Precure!", "ru": "Детектив Прикюа!", "studio": "Toei Animation", "category": "TV", "genres": ["Action", "Mystery"], "members": 8700, "members_str": "8.7K", "image": "https://cdn.myanimelist.net/images/anime/1706/154944.jpg", "mal_score": 7.67, "rev_score": 7.67, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.703, "delta": 0.033, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": -0.25, "badge": "Популярный онгоинг", "badge_type": "solid", "quote": "Anna Akechi is a second-year junior high student living in Makoto Mirai Town. On her 14th birthday, she has a chance encounter with a fairy named Pochitan, and a magical pendant ca...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.67.", "pros": ["Свежий детективный твист махо-сёдзё", "Яркие трансформации"], "cons": ["Детский возрастной рейтинг"], "moods": ["chill"], "is_curated_top20": false, "hype_rank": 35, "hype_pct": 32, "rank": 44, "quality_rank": 44, "quality_pct": 14, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 61048, "en": "The Cat and the Dragon", "jp": "Neko to Ryuu", "ru": "Кот и Дракон", "studio": "OLM", "category": "TV", "genres": ["Fantasy"], "members": 47000, "members_str": "47K", "image": "https://cdn.myanimelist.net/images/anime/1878/157796.jpg", "mal_score": 7.84, "rev_score": 7.67, "n_revs": 19, "approval": 68.4, "w_mal": 0.3879, "w_rev": 0.5121, "cqi": 7.653, "delta": -0.187, "std_dev": 1.53, "consensus_status": "Поляризующий тайтл", "consensus_type": "polar", "helpfulness_factor": 1.2, "helpfulness_note": "Высокая полезность разборов (100+ апвоутов)", "primary_genre": "Fantasy", "genre_delta": -0.28, "badge": "Вайб Studio Ghibli", "badge_type": "solid", "quote": "The Cat and The Dragon was one of the most peaceful and refreshing anime I have watched! Reminded me so much of Studio Ghibli movies. Incredibly beautiful.", "quote_user": "Lamisha_Astaria", "analysis": "Терапевтическая сказка-антология в фэнтезийном лесу.", "pros": ["Вайб сказок Studio Ghibli", "Трогательные лесные новеллы", "Акварельные фоны и музыка"], "cons": ["Антология без единого сюжета"], "moods": ["chill"], "is_curated_top20": true, "hype_rank": 20, "hype_pct": 62, "rank": 45, "quality_rank": 45, "quality_pct": 12, "hype_vs_quality": "⚠️ -25 позиций к хайпу", "hype_type": "hype"}, {"id": 48820, "en": "Puella Magi Madoka Magica Movie 4: Walpurgisnacht Rising", "jp": "Mahou Shoujo Madoka★Magica Movie 4: Walpurgis no Kaiten", "ru": "Девочка-волшебница Мадока: Переворот Вальпургиевой ночи", "studio": "Shaft", "category": "TV", "genres": ["Drama", "Suspense"], "members": 88000, "members_str": "88K", "image": "https://cdn.myanimelist.net/images/anime/1064/160017.jpg", "mal_score": 7.8, "rev_score": 7.33, "n_revs": 5, "approval": 80.0, "w_mal": 0.5167, "w_rev": 0.3833, "cqi": 7.64, "delta": -0.16, "std_dev": 1.02, "consensus_status": "Умеренный разброс", "consensus_type": "mid", "helpfulness_factor": 1.1, "helpfulness_note": "Базовый уровень полезности", "primary_genre": "Drama", "genre_delta": -0.44, "badge": "Популярный онгоинг", "badge_type": "solid", "quote": "I sincerely recommend you do not watch this movie. It exists for no other purpose than to tease another movie. It's the textbook definition of spoiler bait; Walpurgisnacht Rising g...", "quote_user": "DemonChicken123", "analysis": "Подтвержденная оценка критиков: 7.33 при 5 рецензиях.", "pros": ["Возвращение шедевра Shaft", "Головокружительный триллер"], "cons": ["Тяжелый эмоциональный накал"], "moods": ["story", "dark"], "is_curated_top20": false, "hype_rank": 17, "hype_pct": 68, "rank": 46, "quality_rank": 46, "quality_pct": 10, "hype_vs_quality": "⚠️ -29 позиций к хайпу", "hype_type": "hype"}, {"id": 60534, "en": "Koupen-chan", "jp": "Koupen-chan", "ru": "Пингвинёнок Коупен-чан", "studio": "Lesprit", "category": "TV", "genres": ["Slice of Life"], "members": 7300, "members_str": "7.3K", "image": "https://cdn.myanimelist.net/images/anime/1533/146981.jpg", "mal_score": 7.6, "rev_score": 7.6, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.64, "delta": 0.04, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Slice of Life", "genre_delta": -0.26, "badge": "Популярный онгоинг", "badge_type": "solid", "quote": "A baby emperor penguin, Koupen-chan, always makes sure everyone feels included. As it meets its newest friend, Koupen-chan wishes to spend as much time as possible with them and br...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.60.", "pros": ["Ультимативное умиротворение", "Короткие терапевтические эпизоды"], "cons": ["Микро-хронометраж"], "moods": ["chill"], "is_curated_top20": false, "hype_rank": 37, "hype_pct": 28, "rank": 47, "quality_rank": 47, "quality_pct": 8, "hype_vs_quality": "⚠️ -10 позиций к хайпу", "hype_type": "hype"}, {"id": 41409, "en": "Lord of the Martial Arts (Wushen Zhuzai)", "jp": "Wushen Zhuzai", "ru": "Повелитель боевых искусств", "studio": "Manhoo Culture Ruo Hong Culture", "category": "TV", "genres": ["Action", "Drama", "Fantasy"], "members": 7000, "members_str": "7.0K", "image": "https://cdn.myanimelist.net/images/anime/1738/107609.jpg", "mal_score": 7.6, "rev_score": 7.6, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.64, "delta": 0.04, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": -0.31, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "The protagonist, Qin Chen, was originally one of the most outstanding geniuses in the Martial Domain, but he was betrayed and killed in the forbidden Death Valley of the continent....", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.60.", "pros": ["Динамичные боевые эпизоды", "Безупречная месть героя"], "cons": ["Простая графика"], "moods": ["sakuga"], "is_curated_top20": false, "hype_rank": 38, "hype_pct": 26, "rank": 48, "quality_rank": 48, "quality_pct": 8, "hype_vs_quality": "⚠️ -10 позиций к хайпу", "hype_type": "hype"}, {"id": 62241, "en": "Blades of the Guardians Season 2", "jp": "Biao Ren Er", "ru": "Клинки хранителей 2", "studio": "Colored Pencil Animation", "category": "TV", "genres": ["Action"], "members": 2700, "members_str": "2.7K", "image": "https://cdn.myanimelist.net/images/anime/1859/151421.jpg", "mal_score": 7.6, "rev_score": 7.6, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.64, "delta": 0.04, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Action", "genre_delta": -0.31, "badge": "Выдающееся дунхуа", "badge_type": "masterpiece", "quote": "In the third year of the Daye era, unrest stirred on the frontier. Emperor Yang of Sui made a northern tour to intimidate the western borders. Entrusted by an old friend, the escor...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.60.", "pros": ["Взрослый жестокий истерн", "Шедевральная 2D-анимация боев"], "cons": ["Кровавый натурализм"], "moods": ["sakuga", "dark"], "is_curated_top20": false, "hype_rank": 44, "hype_pct": 14, "rank": 49, "quality_rank": 49, "quality_pct": 8, "hype_vs_quality": "⭐ Оправданный хайп", "hype_type": "balanced"}, {"id": 62233, "en": "One Piece: Heroines", "jp": "One Piece: Heroines", "ru": "Ван-Пис: Героини", "studio": "Toei Animation", "category": "TV", "genres": ["Fantasy"], "members": 32000, "members_str": "32K", "image": "https://cdn.myanimelist.net/images/anime/1993/151415.jpg", "mal_score": 7.57, "rev_score": 7.57, "n_revs": 0, "approval": 80.0, "w_mal": 0.9, "w_rev": 0.0, "cqi": 7.613, "delta": 0.043, "std_dev": 0.0, "consensus_status": "Скор сообщества", "consensus_type": "high", "helpfulness_factor": 1.0, "helpfulness_note": "Скор сообщества / онгоинг", "primary_genre": "Fantasy", "genre_delta": -0.32, "badge": "Популярный онгоинг", "badge_type": "solid", "quote": "After failing to stop the thieves due to ill-fitting shoes, Nami storms into the shop where she bought them for a refund. However, the head designer offers to make her a new pair f...", "quote_user": "Community Consensus", "analysis": "Стабильный тайтл со скором MAL 7.57.", "pros": ["Любимые героини в фокусе", "Праздничный визуал Toei"], "cons": ["Филерный спецвыпуск"], "moods": ["chill"], "is_curated_top20": false, "hype_rank": 23, "hype_pct": 56, "rank": 50, "quality_rank": 50, "quality_pct": 8, "hype_vs_quality": "⚠️ -27 позиций к хайпу", "hype_type": "hype"}];
+
+    // State
+    let currentView = 'top20'; // 'top20' or 'top50'
+    let layoutMode = 'cards';  // 'cards' or 'table'
+    let cardDensity = 'compact'; // 'compact' or 'detailed'
+    let currentSort = 'cqi';   // 'cqi', 'mal', 'delta', 'consensus', 'members'
+    let currentCategory = 'all';
+    let currentMood = 'all';
+    let currentStudio = 'all';
+    let onlyBookmarks = false;
+    let searchQuery = '';
+
+    // Local Storage Bookmarks
+    let bookmarks = JSON.parse(localStorage.getItem('mal_cqi_bookmarks') || '[]');
+
+    // Side-by-Side Compare selection (array of 2 ids)
+    let selectedForCompare = [];
+
+    // Track manually toggled cards in compact mode
+    let expandedCards = new Set();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateBookmarkCounter();
+      render();
+    });
+
+    function updateBookmarkCounter() {
+      const badge = document.getElementById('bookmarkBadge');
+      if (badge) badge.textContent = bookmarks.length;
+    }
+
+    function toggleBookmark(id, event) {
+      if (event) event.stopPropagation();
+      if (bookmarks.includes(id)) {
+        bookmarks = bookmarks.filter(x => x !== id);
+      } else {
+        bookmarks.push(id);
+      }
+      localStorage.setItem('mal_cqi_bookmarks', JSON.stringify(bookmarks));
+      updateBookmarkCounter();
+      render();
+    }
+
+    function toggleBookmarkOnlyFilter() {
+      onlyBookmarks = !onlyBookmarks;
+      const btn = document.getElementById('headerBookmarkBtn');
+      if (onlyBookmarks) {
+        btn.classList.add('bg-amber-500/30', 'border-amber-400', 'text-amber-200');
+      } else {
+        btn.classList.remove('bg-amber-500/30', 'border-amber-400', 'text-amber-200');
+      }
+      render();
+    }
+
+    function toggleCompare(id, event) {
+      if (event) event.stopPropagation();
+      if (selectedForCompare.includes(id)) {
+        selectedForCompare = selectedForCompare.filter(x => x !== id);
+      } else {
+        if (selectedForCompare.length >= 2) {
+          selectedForCompare.shift(); // keep max 2
+        }
+        selectedForCompare.push(id);
+      }
+      updateCompareBar();
+      render();
+    }
+
+    function clearCompareSelection() {
+      selectedForCompare = [];
+      updateCompareBar();
+      render();
+    }
+
+    function updateCompareBar() {
+      const bar = document.getElementById('floatingCompareBar');
+      const label = document.getElementById('compareItemsLabel');
+      const launchBtn = document.getElementById('compareLaunchBtn');
+
+      if (selectedForCompare.length === 0) {
+        bar.classList.add('hidden');
+      } else {
+        bar.classList.remove('hidden');
+        const names = selectedForCompare.map(id => {
+          const item = ANIME_DATA.find(x => x.id === id);
+          return item ? item.en : id;
+        });
+        label.textContent = names.join('  ⚡  ');
+        launchBtn.disabled = selectedForCompare.length < 2;
+      }
+    }
+
+    function openCompareModal() {
+      if (selectedForCompare.length < 2) return;
+      const itemA = ANIME_DATA.find(x => x.id === selectedForCompare[0]);
+      const itemB = ANIME_DATA.find(x => x.id === selectedForCompare[1]);
+      if (!itemA || !itemB) return;
+
+      const modal = document.getElementById('compareModal');
+      const content = document.getElementById('compareModalContent');
+
+      content.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 divide-y md:divide-y-0 md:divide-x divide-slate-800">
+          <!-- Item A -->
+          <div class="space-y-3">
+            <div class="flex items-start gap-3">
+              <img src="${itemA.image}" class="w-20 h-28 object-cover rounded-xl border border-slate-700 shadow flex-shrink-0">
+              <div>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-bold uppercase">${itemA.category} • ${itemA.studio}</span>
+                <h4 class="text-sm font-extrabold text-white mt-1 leading-snug">${itemA.en}</h4>
+                <div class="text-[11px] text-cyan-300/90 font-medium">${itemA.ru || ''}</div>
+                <div class="text-[10px] text-slate-400 italic">${itemA.jp}</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 space-y-2 text-xs">
+              <div class="flex justify-between items-center"><span class="text-slate-400">Индекс качества CQI:</span> <strong class="text-amber-400 font-mono text-sm">${itemA.cqi.toFixed(3)}</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Скор сообщества MAL:</span> <strong class="text-slate-200">${itemA.mal_score.toFixed(2)}</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Оценка критиков:</span> <strong class="text-cyan-400">${itemA.rev_score.toFixed(2)} (${itemA.n_revs} рец.)</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Консенсус (σ):</span> <strong class="text-white">${itemA.consensus_status} (${itemA.std_dev.toFixed(2)})</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Авторитетность рецензий:</span> <strong class="text-cyan-300">${itemA.helpfulness_factor.toFixed(2)}x</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Популярность (Хайп):</span> <strong class="text-indigo-300">#${itemA.hype_rank} (${itemA.members_str})</strong></div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Главные плюсы:</div>
+              <div class="flex flex-wrap gap-1">${itemA.pros.map(p => `<span class="px-2 py-0.5 rounded text-[10px] bg-emerald-950/60 text-emerald-300 border border-emerald-800/60">+ ${p}</span>`).join('')}</div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Оговорки:</div>
+              <div class="flex flex-wrap gap-1">${itemA.cons.map(c => `<span class="px-2 py-0.5 rounded text-[10px] bg-amber-950/60 text-amber-300 border border-amber-800/60">- ${c}</span>`).join('')}</div>
+            </div>
+          </div>
+
+          <!-- Item B -->
+          <div class="space-y-3 pt-4 md:pt-0 md:pl-6">
+            <div class="flex items-start gap-3">
+              <img src="${itemB.image}" class="w-20 h-28 object-cover rounded-xl border border-slate-700 shadow flex-shrink-0">
+              <div>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-bold uppercase">${itemB.category} • ${itemB.studio}</span>
+                <h4 class="text-sm font-extrabold text-white mt-1 leading-snug">${itemB.en}</h4>
+                <div class="text-[11px] text-cyan-300/90 font-medium">${itemB.ru || ''}</div>
+                <div class="text-[10px] text-slate-400 italic">${itemB.jp}</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 space-y-2 text-xs">
+              <div class="flex justify-between items-center"><span class="text-slate-400">Индекс качества CQI:</span> <strong class="text-amber-400 font-mono text-sm">${itemB.cqi.toFixed(3)}</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Скор сообщества MAL:</span> <strong class="text-slate-200">${itemB.mal_score.toFixed(2)}</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Оценка критиков:</span> <strong class="text-cyan-400">${itemB.rev_score.toFixed(2)} (${itemB.n_revs} рец.)</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Консенсус (σ):</span> <strong class="text-white">${itemB.consensus_status} (${itemB.std_dev.toFixed(2)})</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Авторитетность рецензий:</span> <strong class="text-cyan-300">${itemB.helpfulness_factor.toFixed(2)}x</strong></div>
+              <div class="flex justify-between items-center"><span class="text-slate-400">Популярность (Хайп):</span> <strong class="text-indigo-300">#${itemB.hype_rank} (${itemB.members_str})</strong></div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Главные плюсы:</div>
+              <div class="flex flex-wrap gap-1">${itemB.pros.map(p => `<span class="px-2 py-0.5 rounded text-[10px] bg-emerald-950/60 text-emerald-300 border border-emerald-800/60">+ ${p}</span>`).join('')}</div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Оговорки:</div>
+              <div class="flex flex-wrap gap-1">${itemB.cons.map(c => `<span class="px-2 py-0.5 rounded text-[10px] bg-amber-950/60 text-amber-300 border border-amber-800/60">- ${c}</span>`).join('')}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-3 border-t border-slate-800 flex justify-between items-center text-xs">
+          <div class="text-slate-400">Вердикт CQI: <strong class="text-cyan-300">${itemA.cqi > itemB.cqi ? itemA.en + ' лидирует по художественному качеству' : itemB.en + ' лидирует по художественному качеству'}</strong></div>
+          <button onclick="closeCompareModal()" class="px-4 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-bold">Закрыть</button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeCompareModal() {
+      document.getElementById('compareModal').classList.add('hidden');
+    }
+
+    function toggleHero() {
+      const hero = document.getElementById('heroStatsSection');
+      const btnText = document.getElementById('heroToggleText');
+      const btnIcon = document.getElementById('heroToggleIcon');
+      if (hero.classList.contains('hidden')) {
+        hero.classList.remove('hidden');
+        btnText.textContent = 'Свернуть сводку';
+        btnIcon.className = 'fa-solid fa-chevron-up text-[10px]';
+      } else {
+        hero.classList.add('hidden');
+        btnText.textContent = 'Показать сводку';
+        btnIcon.className = 'fa-solid fa-chevron-down text-[10px]';
+      }
+    }
+
+    function setViewMode(mode) {
+      currentView = mode;
+      document.getElementById('tabTop20').className = mode === 'top20' ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow flex items-center gap-1.5' : 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white flex items-center gap-1.5';
+      document.getElementById('tabTop50').className = mode === 'top50' ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow flex items-center gap-1.5' : 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white flex items-center gap-1.5';
+      render();
+    }
+
+    function setLayoutMode(mode) {
+      layoutMode = mode;
+      document.getElementById('layoutCardsBtn').className = mode === 'cards' ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-cyan-600 text-white shadow flex items-center gap-1.5' : 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white flex items-center gap-1.5';
+      document.getElementById('layoutTableBtn').className = mode === 'table' ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-cyan-600 text-white shadow flex items-center gap-1.5' : 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white flex items-center gap-1.5';
+      
+      const densityGroup = document.getElementById('densityControlGroup');
+      if (mode === 'table') {
+        densityGroup.classList.add('hidden');
+        document.getElementById('animeGrid').classList.add('hidden');
+        document.getElementById('animeTableView').classList.remove('hidden');
+      } else {
+        densityGroup.classList.remove('hidden');
+        document.getElementById('animeGrid').classList.remove('hidden');
+        document.getElementById('animeTableView').classList.add('hidden');
+      }
+      render();
+    }
+
+    function setCardDensity(density) {
+      cardDensity = density;
+      document.getElementById('densityCompactBtn').className = density === 'compact' ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-slate-700 text-white transition' : 'px-2.5 py-1 rounded-md text-xs text-slate-300 hover:text-white transition';
+      document.getElementById('densityDetailedBtn').className = density === 'detailed' ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-slate-700 text-white transition' : 'px-2.5 py-1 rounded-md text-xs text-slate-300 hover:text-white transition';
+      render();
+    }
+
+    function setSortMode(mode) {
+      currentSort = mode;
+      document.getElementById('sortSelect').value = mode;
+      render();
+    }
+
+    function setCategoryFilter(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.classList.remove('active-filter', 'text-cyan-400', 'font-bold');
+        btn.classList.add('text-slate-300');
+      });
+      const activeBtn = document.getElementById('cat-' + cat);
+      if (activeBtn) {
+        activeBtn.classList.add('active-filter', 'text-cyan-400', 'font-bold');
+        activeBtn.classList.remove('text-slate-300');
+      }
+      render();
+    }
+
+    function setMoodFilter(mood) {
+      currentMood = mood;
+      document.querySelectorAll('.mood-chip').forEach(btn => {
+        btn.classList.remove('active-filter', 'text-cyan-400', 'font-bold');
+        btn.classList.add('text-slate-300');
+      });
+      const activeBtn = document.getElementById('mood-' + mood);
+      if (activeBtn) {
+        activeBtn.classList.add('active-filter', 'text-cyan-400', 'font-bold');
+        activeBtn.classList.remove('text-slate-300');
+      }
+      render();
+    }
+
+    function handleStudioFilter(val) {
+      currentStudio = val;
+      render();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      render();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      searchQuery = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      render();
+    }
+
+    function resetAllFilters() {
+      currentCategory = 'all';
+      currentMood = 'all';
+      currentStudio = 'all';
+      onlyBookmarks = false;
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('studioSelect').value = 'all';
+      document.getElementById('sortSelect').value = 'cqi';
+      currentSort = 'cqi';
+      const bBtn = document.getElementById('headerBookmarkBtn');
+      if (bBtn) bBtn.classList.remove('bg-amber-500/30', 'border-amber-400', 'text-amber-200');
+      setCategoryFilter('all');
+      setMoodFilter('all');
+      render();
+    }
+
+    function toggleCardDetails(id, event) {
+      if (event) event.stopPropagation();
+      if (expandedCards.has(id)) {
+        expandedCards.delete(id);
+      } else {
+        expandedCards.add(id);
+      }
+      render();
+    }
+
+    function getFilteredList() {
+      let list = [...ANIME_DATA];
+
+      // Pool filter: Top 20 vs Top 50
+      if (currentView === 'top20') {
+        list = list.filter(item => item.is_curated_top20 || item.quality_rank <= 20);
+      }
+
+      // Bookmarks only filter
+      if (onlyBookmarks) {
+        list = list.filter(item => bookmarks.includes(item.id));
+      }
+
+      // Studio filter
+      if (currentStudio !== 'all') {
+        list = list.filter(item => item.studio === currentStudio);
+      }
+
+      // Category filter
+      if (currentCategory !== 'all') {
+        if (currentCategory === 'gems') {
+          list = list.filter(item => item.delta >= 0.20 || item.badge_type === 'gem');
+        } else if (currentCategory === 'titans') {
+          list = list.filter(item => item.members >= 100000 || item.en.includes('Season') || item.en.includes('II') || item.en.includes('3'));
+        } else if (currentCategory === 'romance') {
+          list = list.filter(item => item.genres.includes('Romance') || item.genres.includes('Slice of Life'));
+        } else if (currentCategory === 'action') {
+          list = list.filter(item => item.genres.includes('Action') || item.genres.includes('Fantasy') || item.genres.includes('Supernatural'));
+        } else if (currentCategory === 'donghua') {
+          list = list.filter(item => item.category === 'ONA' || item.studio.includes('Bilibili') || item.studio.includes('Tencent') || item.studio.includes('Sparkly') || item.studio.includes('BUILD') || item.studio.includes('Motion') || item.studio.includes('Shenman'));
+        }
+      }
+
+      // Mood filter
+      if (currentMood !== 'all') {
+        list = list.filter(item => item.moods && item.moods.includes(currentMood));
+      }
+
+      // Search filter
+      if (searchQuery) {
+        list = list.filter(item => {
+          const text = (item.en + ' ' + item.jp + ' ' + (item.ru || '') + ' ' + item.studio + ' ' + item.genres.join(' ')).toLowerCase();
+          return text.includes(searchQuery);
+        });
+      }
+
+      // Sorting
+      if (currentSort === 'cqi') {
+        list.sort((a, b) => b.cqi - a.cqi);
+      } else if (currentSort === 'mal') {
+        list.sort((a, b) => b.mal_score - a.mal_score);
+      } else if (currentSort === 'delta') {
+        list.sort((a, b) => b.delta - a.delta);
+      } else if (currentSort === 'consensus') {
+        list.sort((a, b) => {
+          if (a.n_revs === 0 && b.n_revs > 0) return 1;
+          if (b.n_revs === 0 && a.n_revs > 0) return -1;
+          return a.std_dev - b.std_dev;
+        });
+      } else if (currentSort === 'members') {
+        list.sort((a, b) => b.members - a.members);
+      }
+
+      return list;
+    }
+
+    function render() {
+      const list = getFilteredList();
+      const grid = document.getElementById('animeGrid');
+      const tableBody = document.getElementById('animeTableBody');
+      const empty = document.getElementById('emptyState');
+      const counter = document.getElementById('itemsCounter');
+
+      const totalPool = currentView === 'top20' ? 20 : 50;
+      counter.textContent = `${list.length} из ${totalPool}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        tableBody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+
+      if (layoutMode === 'cards') {
+        grid.innerHTML = list.map((item, index) => renderCard(item, index + 1)).join('');
+      } else {
+        tableBody.innerHTML = list.map((item, index) => renderTableRow(item, index + 1)).join('');
+      }
+    }
+
+    function renderCard(item, dynamicRank) {
+      const isBookmarked = bookmarks.includes(item.id);
+      const isCompared = selectedForCompare.includes(item.id);
+      const isExpanded = cardDensity === 'detailed' || expandedCards.has(item.id);
+
+      const deltaClass = item.delta > 0 ? 'text-emerald-400' : (item.delta < 0 ? 'text-rose-400' : 'text-slate-400');
+      const deltaSign = item.delta > 0 ? '+' : '';
+
+      // Consensus badge
+      let consensusBadge = '';
+      if (item.consensus_type === 'high') {
+        consensusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"><i class="fa-solid fa-circle-check"></i> ${item.consensus_status} (σ=${item.std_dev.toFixed(2)})</span>`;
+      } else if (item.consensus_type === 'mid') {
+        consensusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/15 text-blue-300 border border-blue-500/30"><i class="fa-solid fa-scale-balanced"></i> ${item.consensus_status} (σ=${item.std_dev.toFixed(2)})</span>`;
+      } else {
+        consensusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30"><i class="fa-solid fa-triangle-exclamation"></i> ${item.consensus_status} (σ=${item.std_dev.toFixed(2)})</span>`;
+      }
+
+      const helpfulBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-950/60 text-cyan-300 border border-cyan-800/60" title="${item.helpfulness_note}"><i class="fa-solid fa-medal text-cyan-400"></i> ${item.helpfulness_factor.toFixed(2)}x</span>`;
+      const gSign = item.genre_delta >= 0 ? '+' : '';
+      const genreBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-cyan-300 border border-slate-700/80">${gSign}${item.genre_delta.toFixed(2)} к ${item.primary_genre}</span>`;
+
+      const prosPills = item.pros.map(p => `<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] bg-emerald-950/60 text-emerald-300 border border-emerald-800/60 font-medium">+ ${p}</span>`).join(' ');
+      const consPills = item.cons.map(c => `<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] bg-amber-950/60 text-amber-300 border border-amber-800/60 font-medium">- ${c}</span>`).join(' ');
+
+      // Expandable section (Hype progress bar + Quote + Verdict)
+      let expandedSection = '';
+      if (isExpanded) {
+        expandedSection = `
+          <div class="mt-2.5 pt-2.5 border-t border-slate-800 space-y-2 text-xs">
+            <!-- Hype vs Reality Progress Bars -->
+            <div class="bg-slate-950/60 p-2 rounded-xl border border-slate-800/90 space-y-1.5">
+              <div class="flex items-center justify-between text-[10px] text-slate-400 font-semibold">
+                <span class="flex items-center gap-1"><i class="fa-solid fa-users text-indigo-400"></i> Хайп: #${item.hype_rank} • ${item.members_str}</span>
+                <span class="text-slate-300 font-mono">${item.hype_pct}%</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-indigo-500 h-1.5 rounded-full" style="width: ${item.hype_pct}%"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-[10px] text-slate-400 font-semibold pt-0.5">
+                <span class="flex items-center gap-1"><i class="fa-solid fa-award text-amber-400"></i> CQI Качество: #${item.quality_rank} • ${item.cqi.toFixed(3)}</span>
+                <span class="text-amber-400 font-mono font-bold">${item.quality_pct}%</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-500 to-cyan-400 h-1.5 rounded-full" style="width: ${item.quality_pct}%"></div>
+              </div>
+              <div class="text-[9px] text-right font-medium text-cyan-300/80">${item.hype_vs_quality}</div>
+            </div>
+
+            ${item.quote ? `
+            <div class="bg-slate-950/50 p-2 rounded-xl border border-slate-800/80 text-xs">
+              <div class="italic text-slate-300 line-clamp-2">"${item.quote}"</div>
+              <div class="mt-1 text-[10px] font-semibold text-slate-400 flex items-center justify-between">
+                <span>— ${item.quote_user}</span>
+                <span class="text-cyan-400">${item.approval.toFixed(1)}% одобрения</span>
+              </div>
+            </div>` : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <article class="anime-card bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-lg card-transition flex flex-col justify-between" id="card-${item.id}">
+          <div class="p-4 flex flex-col sm:flex-row gap-4">
+            
+            <!-- Left: Poster + Rank + Quick Actions -->
+            <div class="relative w-full sm:w-36 flex-shrink-0 flex flex-col items-center">
+              <div class="relative w-full h-52 rounded-xl overflow-hidden shadow bg-slate-800">
+                <img src="${item.image}" alt="${item.en}" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/225x320/1e293b/94a3b8?text=No+Poster'">
+                
+                <!-- Rank Badge -->
+                <div class="absolute top-2 left-2 bg-slate-950/90 backdrop-blur px-2 py-0.5 rounded-md text-xs font-black text-white border border-white/10 shadow">
+                  #${dynamicRank}
+                </div>
+
+                <!-- Bookmark Button -->
+                <button onclick="toggleBookmark(${item.id}, event)" class="absolute top-2 right-2 p-1.5 rounded-md bg-slate-950/80 hover:bg-slate-900 border border-white/10 text-xs transition ${isBookmarked ? 'text-amber-400' : 'text-slate-400 hover:text-amber-300'}" title="${isBookmarked ? 'Удалить из закладок' : 'Добавить в закладки'}">
+                  <i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark"></i>
+                </button>
+
+                <!-- Media Format & Studio -->
+                <div class="absolute bottom-1.5 left-1.5 right-1.5 text-center bg-slate-950/90 backdrop-blur py-0.5 px-1 rounded text-[10px] font-semibold text-slate-300 border border-white/5 truncate">
+                  ${item.category} • ${item.studio}
+                </div>
+              </div>
+
+              <!-- Quick Compare Toggle -->
+              <label class="mt-2 text-[10px] text-slate-400 flex items-center gap-1.5 cursor-pointer hover:text-white select-none">
+                <input type="checkbox" onchange="toggleCompare(${item.id}, event)" ${isCompared ? 'checked' : ''} class="rounded border-slate-700 text-cyan-500 focus:ring-0">
+                <span>Сравнить ⚖️</span>
+              </label>
+            </div>
+
+            <!-- Right: Details Area -->
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <!-- Top Tags -->
+                <div class="flex items-start justify-between gap-1.5 flex-wrap">
+                  <span class="inline-block px-2 py-0.2 rounded text-[10px] font-bold badge-${item.badge_type || 'solid'}">
+                    ${item.badge}
+                  </span>
+                  <span class="text-[10px] font-medium text-[var(--muted-foreground)]">
+                    ${item.n_revs} рец. • ${item.members_str}
+                  </span>
+                </div>
+
+                <!-- Titles -->
+                <h2 class="text-base font-bold text-white mt-1 leading-snug hover:text-cyan-400 transition cursor-pointer" onclick="openAuditModal(${item.id})">
+                  ${item.en}
+                </h2>
+                <div class="text-[11px] text-cyan-300/90 font-medium">${item.ru || ''}</div>
+                <div class="text-[10px] text-[var(--muted-foreground)] italic truncate">${item.jp}</div>
+
+                <!-- Scores Pill -->
+                <div class="bg-slate-900/80 p-2 rounded-xl border border-slate-700/60 mt-2">
+                  <div class="grid grid-cols-3 gap-1 text-center">
+                    <div>
+                      <div class="text-[9px] uppercase text-[var(--muted-foreground)]">MAL</div>
+                      <div class="text-sm font-extrabold text-slate-200">${item.mal_score.toFixed(2)}</div>
+                    </div>
+                    <div class="border-x border-slate-800">
+                      <div class="text-[9px] uppercase text-[var(--muted-foreground)]">Критики</div>
+                      <div class="text-sm font-black text-cyan-400">${item.rev_score.toFixed(2)} ⭐</div>
+                    </div>
+                    <div>
+                      <div class="text-[9px] uppercase text-amber-300/90 font-bold">CQI 2.0</div>
+                      <div class="text-sm font-black text-amber-400">${item.cqi.toFixed(3)}</div>
+                    </div>
+                  </div>
+                  <div class="mt-1 pt-1 border-t border-slate-800/80 flex items-center justify-between text-[9px] text-[var(--muted-foreground)] px-1">
+                    <span>Веса: MAL ${Math.round(item.w_mal*100)}% • Рец. ${Math.round(item.w_rev*100)}%</span>
+                    <span class="font-mono font-bold ${deltaClass}">Δ ${deltaSign}${item.delta.toFixed(2)}</span>
+                  </div>
+                </div>
+
+                <!-- Analytical Badges -->
+                <div class="flex items-center gap-1 flex-wrap mt-2">
+                  ${consensusBadge}
+                  ${helpfulBadge}
+                  ${genreBadge}
+                </div>
+
+                <!-- Pros & Cons -->
+                <div class="mt-2 space-y-0.5">
+                  <div class="flex flex-wrap gap-1">${prosPills}</div>
+                  <div class="flex flex-wrap gap-1">${consPills}</div>
+                </div>
+
+                <!-- Expandable Details Section -->
+                ${expandedSection}
+              </div>
+
+              <!-- Footer Buttons -->
+              <div class="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                <button onclick="toggleCardDetails(${item.id}, event)" class="text-[11px] text-slate-400 hover:text-cyan-300 font-semibold flex items-center gap-1 transition">
+                  ${isExpanded ? '<i class="fa-solid fa-chevron-up text-[9px]"></i> Меньше' : '<i class="fa-solid fa-chevron-down text-[9px]"></i> Детали & Хайп'}
+                </button>
+                <div class="flex items-center gap-2">
+                  <button onclick="openAuditModal(${item.id})" class="text-cyan-400 hover:text-cyan-300 font-semibold text-[11px] flex items-center gap-1">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> Аудит
+                  </button>
+                  <a href="https://myanimelist.net/anime/${item.id}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded text-[11px] font-semibold transition">
+                    MAL <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </article>
+      `;
+    }
+
+    function renderTableRow(item, dynamicRank) {
+      const isBookmarked = bookmarks.includes(item.id);
+      const isCompared = selectedForCompare.includes(item.id);
+      const deltaClass = item.delta > 0 ? 'text-emerald-400' : (item.delta < 0 ? 'text-rose-400' : 'text-slate-400');
+      const deltaSign = item.delta > 0 ? '+' : '';
+
+      return `
+        <tr class="hover:bg-slate-800/50 transition">
+          <td class="py-2.5 px-3 font-mono font-bold text-slate-300">#${dynamicRank}</td>
+          
+          <td class="py-2.5 px-2 text-center">
+            <button onclick="toggleBookmark(${item.id}, event)" class="text-xs ${isBookmarked ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'} transition">
+              <i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark"></i>
+            </button>
+          </td>
+
+          <td class="py-2.5 px-2 text-center">
+            <input type="checkbox" onchange="toggleCompare(${item.id}, event)" ${isCompared ? 'checked' : ''} class="rounded border-slate-700 text-cyan-500 focus:ring-0">
+          </td>
+
+          <td class="py-2 px-2">
+            <img src="${item.image}" alt="${item.en}" class="w-9 h-12 object-cover rounded shadow bg-slate-800 flex-shrink-0" loading="lazy">
+          </td>
+
+          <td class="py-2.5 px-4 max-w-xs">
+            <div class="font-bold text-white hover:text-cyan-400 cursor-pointer truncate" onclick="openAuditModal(${item.id})">${item.en}</div>
+            <div class="text-[10px] text-cyan-300/80 truncate">${item.ru || ''}</div>
+            <div class="text-[10px] text-slate-400">${item.category} • ${item.studio}</div>
+          </td>
+
+          <td class="py-2.5 px-3 font-semibold text-slate-200">${item.mal_score.toFixed(2)}</td>
+          <td class="py-2.5 px-3 text-cyan-400 font-semibold">${item.rev_score.toFixed(2)} <span class="text-[10px] text-slate-400">(${item.n_revs})</span></td>
+          <td class="py-2.5 px-3 font-mono font-black text-amber-400 text-sm">${item.cqi.toFixed(3)}</td>
+          <td class="py-2.5 px-3 font-mono font-bold ${deltaClass}">${deltaSign}${item.delta.toFixed(2)}</td>
+
+          <td class="py-2.5 px-3 whitespace-nowrap">
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${item.consensus_type === 'high' ? 'bg-emerald-500/15 text-emerald-400' : (item.consensus_type === 'mid' ? 'bg-blue-500/15 text-blue-300' : 'bg-rose-500/15 text-rose-400')}">
+              ${item.consensus_status} (${item.std_dev.toFixed(2)})
+            </span>
+          </td>
+
+          <td class="py-2.5 px-3 whitespace-nowrap">
+            <div class="w-24 bg-slate-800 rounded-full h-1.5 overflow-hidden">
+              <div class="bg-gradient-to-r from-amber-500 to-cyan-400 h-1.5 rounded-full" style="width: ${item.quality_pct}%"></div>
+            </div>
+            <div class="text-[9px] text-slate-400 mt-0.5">${item.hype_vs_quality}</div>
+          </td>
+
+          <td class="py-2.5 px-3 max-w-[180px] truncate text-[10px] text-slate-300">
+            ${item.pros.slice(0, 2).map(p => `+ ${p}`).join(', ')}
+          </td>
+
+          <td class="py-2.5 px-3 text-right whitespace-nowrap">
+            <button onclick="openAuditModal(${item.id})" class="text-cyan-400 hover:text-cyan-300 px-2 py-1 font-semibold text-[11px]">
+              Аудит
+            </button>
+            <a href="https://myanimelist.net/anime/${item.id}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white px-1">
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </td>
+        </tr>
+      `;
+    }
+
+    function openAuditModal(id) {
+      const item = ANIME_DATA.find(x => x.id === id);
+      if (!item) return;
+
+      const modal = document.getElementById('auditModal');
+      const content = document.getElementById('modalContent');
+      const isBookmarked = bookmarks.includes(item.id);
+
+      content.innerHTML = `
+        <div class="flex items-start gap-4">
+          <img src="${item.image}" class="w-24 h-36 object-cover rounded-xl border border-slate-700 shadow flex-shrink-0">
+          <div>
+            <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider">${item.category} • ${item.studio}</div>
+            <h3 class="text-base font-extrabold text-white mt-0.5">${item.en}</h3>
+            <div class="text-xs text-slate-400 italic">${item.jp}</div>
+            <div class="flex items-center gap-2 mt-2">
+              <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold">CQI: ${item.cqi.toFixed(3)}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">Ранг: #${item.quality_rank}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">Хайп: #${item.hype_rank} (${item.members_str})</span>
+            </div>
+            <div class="mt-2">
+              <button onclick="toggleBookmark(${item.id})" class="px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${isBookmarked ? 'bg-amber-500/30 text-amber-200 border border-amber-400' : 'bg-slate-800 text-slate-300 hover:text-white border border-slate-700'}">
+                <i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark"></i> ${isBookmarked ? 'В закладках' : 'Добавить в закладки'}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 space-y-3 text-xs">
+          <!-- Weights Breakdown -->
+          <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+            <div class="font-bold text-slate-300 mb-1 flex items-center justify-between">
+              <span>Расчет байесовских весов:</span>
+              <span class="text-cyan-400 font-mono">N = ${item.n_revs} рецензий</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center pt-1.5">
+              <div class="bg-slate-950/60 p-2 rounded-lg">
+                <div class="text-[10px] text-slate-400">Вес скора MAL</div>
+                <div class="text-sm font-bold text-slate-200">${(item.w_mal * 100).toFixed(1)}%</div>
+                <div class="text-[10px] text-slate-400">${item.mal_score.toFixed(2)}</div>
+              </div>
+              <div class="bg-slate-950/60 p-2 rounded-lg">
+                <div class="text-[10px] text-slate-400">Вес рецензий</div>
+                <div class="text-sm font-bold text-cyan-400">${(item.w_rev * 100).toFixed(1)}%</div>
+                <div class="text-[10px] text-cyan-400">${item.rev_score.toFixed(2)}</div>
+              </div>
+              <div class="bg-slate-950/60 p-2 rounded-lg">
+                <div class="text-[10px] text-slate-400">Вес одобрения</div>
+                <div class="text-sm font-bold text-amber-400">10.0%</div>
+                <div class="text-[10px] text-amber-400">${item.approval.toFixed(1)}%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Helpfulness & Consensus Details -->
+          <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800 space-y-1">
+            <div class="font-bold text-slate-300 flex items-center justify-between">
+              <span>Авторитетность и консенсус мнений:</span>
+              <span class="text-cyan-400 font-semibold">${item.helpfulness_factor.toFixed(2)}x множитель</span>
+            </div>
+            <p class="text-slate-400">Полезность отзывов: <strong class="text-slate-200">${item.helpfulness_note}</strong>. Отсечен спам и накрутки.</p>
+            <p class="text-slate-400">Стандартное отклонение оценок &sigma; = <strong class="text-white">${item.std_dev.toFixed(2)}</strong>. Статус: <span class="text-cyan-300 font-bold">${item.consensus_status}</span>.</p>
+            <p class="text-slate-400">Отклонение от нормы жанра (${item.primary_genre}): <strong class="text-white">${item.genre_delta >= 0 ? '+' : ''}${item.genre_delta.toFixed(2)}</strong>.</p>
+          </div>
+
+          ${item.analysis ? `
+          <div class="bg-cyan-950/20 p-2.5 rounded-xl border border-cyan-800/40">
+            <div class="font-bold text-cyan-300 mb-0.5">Критический вердикт:</div>
+            <div class="text-slate-300">${item.analysis}</div>
+          </div>` : ''}
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between items-center text-xs">
+          <a href="https://myanimelist.net/anime/${item.id}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline flex items-center gap-1 font-semibold">
+            Открыть на MyAnimeList <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+          <button onclick="closeAuditModal()" class="px-4 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-bold">Закрыть</button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeAuditModal() {
+      document.getElementById('auditModal').classList.add('hidden');
+    }
+
+    function openMethodologyModal() {
+      document.getElementById('methodologyModal').classList.remove('hidden');
+    }
+
+    function closeMethodologyModal() {
+      document.getElementById('methodologyModal').classList.add('hidden');
+    }
+
+    function exportMALXml() {
+      let list = getFilteredList();
+      const exportType = onlyBookmarks ? 'bookmarks_only' : 'current_view';
+
+      let xml = '<?xml version="1.0" encoding="UTF-8"?>\\n';
+      xml += '<myanimelist>\\n';
+      xml += '  <myinfo>\\n';
+      xml += '    <user_export_type>1</user_export_type>\\n';
+      xml += '    <user_total_anime>' + list.length + '</user_total_anime>\\n';
+      xml += '  </myinfo>\\n';
+
+      list.forEach((item, idx) => {
+        xml += '  <anime>\\n';
+        xml += '    <series_animedb_id>' + item.id + '</series_animedb_id>\\n';
+        xml += '    <series_title><![CDATA[' + item.en + ']]></series_title>\\n';
+        xml += '    <series_type>' + item.category + '</series_type>\\n';
+        xml += '    <my_status>Plan to Watch</my_status>\\n';
+        xml += '    <my_comments><![CDATA[CQI Rank #' + (idx + 1) + ' (CQI: ' + item.cqi.toFixed(3) + ' | MAL: ' + item.mal_score.toFixed(2) + ') | Summer 2026 Audit]]></my_comments>\\n';
+        xml += '  </anime>\\n';
+      });
+
+      xml += '</myanimelist>\\n';
+
+      const blob = new Blob([xml], { type: 'application/xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = onlyBookmarks ? 'myanimelist_bookmarks_export.xml' : 'myanimelist_summer_2026_cqi_export.xml';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

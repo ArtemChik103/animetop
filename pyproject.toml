@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "animetop"
+version = "2.0.0"
+description = "MyAnimeList Seasonal Audit & Adaptive CQI 2.0 Ranking System"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+    { name = "Antigravity Team" }
+]
+dependencies = [
+    "beautifulsoup4>=4.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+animetop = "animetop.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

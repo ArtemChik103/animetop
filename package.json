@@ -1,0 +1,25 @@
+{
+  "name": "animetop",
+  "version": "2.0.0",
+  "description": "MyAnimeList Season Audit & Adaptive CQI 2.0 Ranking System",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python src/main.py serve",
+    "serve": "python src/main.py serve",
+    "build": "python src/main.py build",
+    "test": "pytest",
+    "export:xml": "python src/main.py export --format xml",
+    "export:json": "python src/main.py export --format json"
+  },
+  "keywords": [
+    "myanimelist",
+    "anime",
+    "ranking",
+    "cqi",
+    "audit",
+    "statistics"
+  ],
+  "author": "Antigravity Team",
+  "license": "MIT"
+}
