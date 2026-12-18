@@ -1,0 +1,216 @@
+"""End-to-end headless Chrome browser verification against the built Astro dist/ bundle."""
+
+import functools
+import http.server
+import os
+import re
+import threading
+
+import pytest
+from playwright.sync_api import sync_playwright
+
+from animetop.cli import _StaticDashboardHandler
+
+pytestmark = pytest.mark.e2e
+
+DIST_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "dist"))
+
+
+class _QuietStaticHandler(_StaticDashboardHandler):
+    def log_message(self, format: str, *args) -> None:
+        return
+
+
+class _ReusableServer(http.server.ThreadingHTTPServer):
+    allow_reuse_address = True
+
+
+@pytest.fixture(scope="module")
+def static_site_url():
+    assert os.path.exists(os.path.join(DIST_DIR, "index.html")), "dist/index.html must exist before running browser E2E"
+    handler = functools.partial(_QuietStaticHandler, directory=DIST_DIR)
+    server = _ReusableServer(("127.0.0.1", 0), handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{port}/"
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_e2e_dashboard_modals_switching_and_images(static_site_url):
+    console_errors = []
+    page_errors = []
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome", headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+        page.goto(static_site_url, wait_until="networkidle")
+        assert "Honest CQI" in page.title()
+
+        # Hero metadata and initial Summer 2026 top entries
+        body_text = page.locator("body").inner_text()
+        assert "Лето 2026" in body_text
+        assert "Re:ZERO" in body_text
+        assert "False Memory" in body_text
+
+        # First 10 visible poster thumbnails must load cleanly
+        loaded_count = page.evaluate(
+            """() => {
+                const imgs = Array.from(document.querySelectorAll('tbody tr img')).slice(0, 10);
+                return imgs.filter(img => img.complete && img.naturalWidth > 0).length;
+            }"""
+        )
+        assert loaded_count == 10, f"Expected first 10 poster images to load cleanly, got {loaded_count}"
+
+        # Open AnimeModal on top-ranked entry and verify key tabs
+        page.locator("tbody tr button[aria-label^='Открыть']").first.click()
+        dialog = page.locator("[role='dialog']").first
+        dialog.wait_for(state="visible")
+
+        dialog.get_by_role("button", name="5-Осевой профиль (ABSA)").click()
+        assert "Честный ABSA" in dialog.inner_text()
+
+        dialog.get_by_role("button", name="Гистограмма 1–10 и Удержание").click()
+        assert "Гистограмма" in dialog.inner_text()
+
+        dialog.get_by_role("button", name="Кросс-платформа и Отзывы").click()
+        cultural_text = dialog.inner_text()
+        assert "Observed-Only" in cultural_text
+        assert "MAL" in cultural_text
+
+        page.keyboard.press("Escape")
+        dialog.wait_for(state="hidden")
+
+        # Open FormulaModal and switch honest methodology tabs
+        page.locator("#openFormulaBtn").click()
+        formula_dialog = page.locator("[role='dialog']").first
+        formula_dialog.wait_for(state="visible")
+        assert "Математическая спецификация Honest CQI" in formula_dialog.inner_text()
+        formula_dialog.get_by_role("button", name="OOT Валидация и Ablation").click()
+        assert "Out-of-Time" in formula_dialog.inner_text() or "RMSE" in formula_dialog.inner_text()
+        page.keyboard.press("Escape")
+        formula_dialog.wait_for(state="hidden")
+
+        # Switch collection asynchronously via SeasonSelector to All-Time Top 250
+        page.locator("button[title='Сменить сезон или год']").click()
+        page.get_by_role("button", name="Топ-250 всех времён").click()
+        page.wait_for_function("() => document.body.innerText.includes('250 тайтлов') && document.body.innerText.includes('Legend of the Galactic Heroes')")
+
+        # Verify 3-preset lens switcher works on All-Time Top 100
+        page.get_by_role("button", name="Выбор критиков").click()
+        assert page.get_by_role("button", name="Выбор критиков").get_attribute("aria-pressed") == "true"
+        page.get_by_role("button", name="Зал славы").click()
+        assert page.get_by_role("button", name="Зал славы").get_attribute("aria-pressed") == "true"
+        page.get_by_role("button", name="Кураторский").click()
+        assert page.get_by_role("button", name="Кураторский").get_attribute("aria-pressed") == "true"
+
+        # Verify "1 запись на франшизу" is automatically enabled for All-Time Top 100 and deduplicates Gintama
+        franchise_btn = page.get_by_role("button", name="1 запись на франшизу")
+        assert franchise_btn.get_attribute("aria-pressed") == "true"
+        gintama_dedup_count = page.locator("tbody tr", has_text="Gintama").count()
+        assert gintama_dedup_count == 1, f"Expected 1 deduplicated Gintama entry, got {gintama_dedup_count}"
+        franchise_btn.click()
+        assert franchise_btn.get_attribute("aria-pressed") == "false"
+        assert page.locator("tbody tr", has_text="Gintama").count() >= 5
+
+        # Switch interactive views cleanly (Grid -> Topology -> What-If -> Analytics -> Table)
+        page.get_by_role("button", name="Карточки").click()
+        assert page.locator("main img").count() >= 20
+
+        page.get_by_role("button", name="Топология 2D/3D").click()
+        assert page.locator("main svg").count() >= 1
+
+        page.get_by_role("button", name="What-If").click()
+        assert "What-If" in page.locator("main").inner_text()
+
+        page.get_by_role("button", name="Аналитика").click()
+        analytics_text = page.locator("main").inner_text()
+        assert "Сравнение эпох" in analytics_text
+        assert "Рейтинг студий" in analytics_text
+
+        page.get_by_role("button", name="Таблица").click()
+        page.locator("tbody tr").first.wait_for(state="visible")
+        # Verify URL deep-link reflects active collection
+        assert "col=all-time" in page.url
+
+        # WatchlistDrawer: open, add IDs, verify alignment/hide-watched controls, close
+        page.get_by_role("button", name=re.compile(r"^Мои просмотры")).click()
+        wl_dialog = page.locator("[role='dialog']").first
+        wl_dialog.wait_for(state="visible")
+        assert "Мои просмотры" in wl_dialog.inner_text()
+        wl_dialog.locator("input[type='text']").fill("820, 5114")
+        wl_dialog.get_by_role("button", name="Добавить").click()
+        assert "В базе: 2" in wl_dialog.inner_text()
+        wl_dialog.get_by_role("button", name="Закрыть", exact=True).click()
+        wl_dialog.wait_for(state="hidden")
+
+        # BookmarksDrawer: bookmark top entry, inspect drawer, close via button
+        page.locator("tbody tr button[title='В закладки']").first.click()
+        page.get_by_role("button", name=re.compile(r"^Закладки")).click()
+        bookmarks_dialog = page.locator("[role='dialog']").first
+        bookmarks_dialog.wait_for(state="visible")
+        assert "Закладки (1)" in bookmarks_dialog.inner_text()
+        bookmarks_dialog.get_by_role("button", name="Закрыть", exact=True).click()
+        bookmarks_dialog.wait_for(state="hidden")
+
+        # CompareModal: selecting 2 entries auto-opens comparison dialog; verify reopen via toolbar too
+        page.locator("tbody tr button[title='Сравнить 1v1']").first.click()
+        page.locator("tbody tr button[title='Сравнить 1v1']").first.click()
+        compare_dialog = page.locator("[role='dialog']").first
+        compare_dialog.wait_for(state="visible")
+        assert "Сравнение тайтлов 1v1" in compare_dialog.inner_text()
+        assert "Honest CQI" in compare_dialog.inner_text()
+        page.keyboard.press("Escape")
+        compare_dialog.wait_for(state="hidden")
+
+        page.get_by_role("button", name=re.compile(r"^Сравнить(\s+\d+)?$")).click()
+        compare_dialog.wait_for(state="visible")
+        page.keyboard.press("Escape")
+        compare_dialog.wait_for(state="hidden")
+
+        # FranchiseDagViewer
+        page.get_by_role("button", name="Граф франшиз").click()
+        dag_dialog = page.locator("[role='dialog']").first
+        dag_dialog.wait_for(state="visible")
+        assert "Интерактивный граф франшиз сезона" in dag_dialog.inner_text()
+        page.keyboard.press("Escape")
+        dag_dialog.wait_for(state="hidden")
+
+        # RadarCompatibilityOverlay
+        page.get_by_role("button", name="Радар 5D").click()
+        radar_dialog = page.locator("[role='dialog']").first
+        radar_dialog.wait_for(state="visible")
+        assert radar_dialog.locator("svg polygon").count() >= 2
+        page.keyboard.press("Escape")
+        radar_dialog.wait_for(state="hidden")
+
+        # TasteBanditQuiz: answer 3 pairwise questions and apply personal ranking
+        page.get_by_role("button", name="Квиз вкусов").click()
+        quiz_dialog = page.locator("[role='dialog']").first
+        quiz_dialog.wait_for(state="visible")
+        for _ in range(3):
+            quiz_dialog.locator(".grid button").first.click()
+        apply_btn = quiz_dialog.get_by_role("button", name="Применить персональный рейтинг сезона →")
+        apply_btn.wait_for(state="visible")
+        apply_btn.click()
+        quiz_dialog.wait_for(state="hidden")
+
+        # Verify JSON & XML export downloads trigger cleanly
+        with page.expect_download() as dl_json:
+            page.locator("button[title='Скачать данные текущей коллекции в JSON']").click()
+        assert dl_json.value.suggested_filename.endswith(".json")
+
+        with page.expect_download() as dl_xml:
+            page.locator("button[title='Скачать XML экспорт текущей коллекции для MyAnimeList']").click()
+        assert dl_xml.value.suggested_filename.endswith(".xml")
+
+        browser.close()
+
+    assert console_errors == [], f"Unexpected browser console errors: {console_errors}"
+    assert page_errors == [], f"Unexpected uncaught page errors: {page_errors}"

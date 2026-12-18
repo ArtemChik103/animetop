@@ -4,9 +4,10 @@ Extracts anime metadata, categories, scores, member counts, genres, and synopsis
 """
 
 import re
-import json
-from typing import List, Dict, Any, Optional
+from typing import Any, Dict, List
+
 from bs4 import BeautifulSoup
+
 from .titles_db import get_official_title
 
 
@@ -32,7 +33,8 @@ class SeasonParser:
                 if not title_elem:
                     continue
                 title_jp = title_elem.get_text(strip=True)
-                link = title_elem.get("href", "")
+                raw_href = title_elem.get("href", "")
+                link = str(raw_href[0] if isinstance(raw_href, list) else raw_href or "")
 
                 m = re.search(r"/anime/(\d+)", link)
                 anime_id = int(m.group(1)) if m else None
@@ -76,10 +78,10 @@ class SeasonParser:
                 })
 
         # Deduplicate by ID
-        unique_items = {}
+        unique_items: Dict[int, Dict[str, Any]] = {}
         for it in items:
             aid = it["id"]
-            if aid and (aid not in unique_items or (it["score"] is not None and unique_items[aid]["score"] is None)):
+            if isinstance(aid, int) and (aid not in unique_items or (it["score"] is not None and unique_items[aid]["score"] is None)):
                 unique_items[aid] = it
 
         return list(unique_items.values())

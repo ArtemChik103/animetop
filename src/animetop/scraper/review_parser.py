@@ -4,8 +4,7 @@ Filters out broadcast schedule delays (e.g. Bleach TYBW hiatus case)
 and defends against review-bombing and unhelpful troll 1/10 scores.
 """
 
-import re
-from typing import List, Dict, Any, Tuple
+from typing import Any, Dict, List
 
 
 class ReviewParser:
@@ -25,7 +24,7 @@ class ReviewParser:
         """
         if score > 4.0:
             return False
-        
+
         text_lower = review_text.lower()
         bias_count = sum(1 for kw in cls.SCHEDULE_BIAS_KEYWORDS if kw in text_lower)
         # If review is short or heavily mentions delays with a 1-3 score

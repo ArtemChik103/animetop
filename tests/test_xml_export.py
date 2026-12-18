@@ -3,10 +3,8 @@ Unit tests for XML export compatibility with MyAnimeList and Shikimori.
 """
 
 import os
-import json
-import xml.etree.ElementTree as ET
-import pytest
 import sys
+import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
 

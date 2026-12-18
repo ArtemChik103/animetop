@@ -1,0 +1,162 @@
+<script>
+  import SeasonSelector from './SeasonSelector.svelte';
+  import { pluralizeTitles } from '../utils/formatters.js';
+
+  let {
+    animeList = [],
+    manifest = [],
+    activeCollectionId = '2026-summer',
+    activeCollectionLabel = 'Лето 2026',
+    onSelectCollection = () => {},
+    onPrefetchCollection = () => {},
+    onOpenFormula = () => {}
+  } = $props();
+
+  function triggerBlobDownload(content, mimeType, filename) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = filename;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function escapeXml(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+
+  function safeCdata(val) {
+    return String(val ?? '').replace(/\]\]>/g, ']]]]><![CDATA[>');
+  }
+
+  function exportXml() {
+    const total = animeList.length;
+    const now = Math.floor(Date.now() / 1000);
+    const lines = [
+      '<?xml version="1.0" encoding="UTF-8" ?>',
+      '<myanimelist>',
+      ' <myinfo>',
+      ' <user_id>0</user_id>',
+      ' <user_name>AnimeTopUser</user_name>',
+      ' <user_export_type>1</user_export_type>',
+      ` <user_total_anime>${total}</user_total_anime>`,
+      ' <user_total_watching>0</user_total_watching>',
+      ' <user_total_completed>0</user_total_completed>',
+      ' <user_total_onhold>0</user_total_onhold>',
+      ' <user_total_dropped>0</user_total_dropped>',
+      ` <user_total_plantowatch>${total}</user_total_plantowatch>`,
+      ' </myinfo>'
+    ];
+    for (const item of animeList) {
+      const aid = item.id ?? 0;
+      const title = item.en || item.title_en || item.title || 'Unknown';
+      const cat = item.category || 'TV';
+      const cqi = item.cqi ?? 0.0;
+      const rank = item.rank ?? 0;
+      const tags = `AnimeTop ${activeCollectionLabel} Rank #${rank} | CQI: ${cqi}`;
+      lines.push(
+        ' <anime>',
+        ` <series_animedb_id>${escapeXml(aid)}</series_animedb_id>`,
+        ` <series_title><![CDATA[${safeCdata(title)}]]></series_title>`,
+        ` <series_type>${escapeXml(cat)}</series_type>`,
+        ' <series_episodes>0</series_episodes>',
+        ' <my_id>0</my_id>',
+        ' <my_watched_episodes>0</my_watched_episodes>',
+        ' <my_start_date>0000-00-00</my_start_date>',
+        ' <my_finish_date>0000-00-00</my_finish_date>',
+        ' <my_score>0</my_score>',
+        ' <my_status>Plan to Watch</my_status>',
+        ' <my_rewatching>0</my_rewatching>',
+        ' <my_rewatching_ep>0</my_rewatching_ep>',
+        ` <my_last_updated>${now}</my_last_updated>`,
+        ` <my_tags><![CDATA[${safeCdata(tags)}]]></my_tags>`,
+        ' </anime>'
+      );
+    }
+    lines.push('</myanimelist>');
+    triggerBlobDownload(lines.join('\n'), 'application/xml;charset=utf-8', `animetop_${activeCollectionId}.xml`);
+  }
+
+  function exportJson() {
+    triggerBlobDownload(JSON.stringify(animeList, null, 2), 'application/json;charset=utf-8', `animetop_${activeCollectionId}.json`);
+  }
+</script>
+
+<header class="sticky top-0 z-40 border-b border-slate-800 bg-[#090d16]/90 backdrop-blur-xl">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+ <!-- Brand / Title -->
+ <div class="flex items-center gap-3">
+ <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 text-white font-black text-lg shadow-lg shadow-indigo-500/25">
+        A
+ </div>
+ <div>
+ <div class="flex items-center gap-2">
+ <h1 class="text-base sm:text-lg font-black tracking-tight text-white">AnimeTop</h1>
+ <span class="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold text-emerald-300 border border-emerald-500/40">
+            Honest CQI
+ </span>
+ <span class="rounded-full bg-purple-500/20 px-2 py-0.5 text-[10px] font-bold text-purple-300 border border-purple-500/40 hidden sm:inline-block">
+            Astro + Svelte 5
+ </span>
+ </div>
+ <p class="text-[11px] text-slate-400">Сезонный психометрический аудит и рейтинг качества</p>
+ </div>
+ </div>
+
+ <!-- Season selector & Quick Stats -->
+ <div class="flex items-center gap-3">
+      <SeasonSelector
+        {manifest}
+        {activeCollectionId}
+        {onSelectCollection}
+        {onPrefetchCollection}
+      />
+
+      <div class="hidden xl:flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-400">
+        <span>Аудит: <strong class="text-white font-mono">{animeList.length}</strong> {pluralizeTitles(animeList.length)}</span>
+      </div>
+ </div>
+
+ <!-- Action Buttons -->
+ <div class="flex items-center gap-2">
+ <!-- Formula Button -->
+ <button
+        id="openFormulaBtn"
+        onclick={onOpenFormula}
+        class="flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 px-3 py-1.5 text-xs font-bold text-amber-300 transition shadow-sm"
+        title="Открыть методологию и формулы Honest CQI"
+      >
+ <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+ </svg>
+ <span>Методология CQI</span>
+ </button>
+
+ <button
+        onclick={exportJson}
+        class="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition shadow-sm"
+        title="Скачать данные текущей коллекции в JSON"
+      >
+ <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+ <span>JSON</span>
+ </button>
+
+ <button
+        onclick={exportXml}
+        class="flex items-center gap-1.5 rounded-xl border border-indigo-700/60 bg-indigo-950/60 px-3 py-1.5 text-xs font-semibold text-indigo-300 hover:bg-indigo-900/80 transition shadow-sm"
+        title="Скачать XML экспорт текущей коллекции для MyAnimeList"
+      >
+ <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+ <span>XML Экспорт</span>
+ </button>
+ </div>
+ </div>
+</header>

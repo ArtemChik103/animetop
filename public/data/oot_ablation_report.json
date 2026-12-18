@@ -1,0 +1,60 @@
+{
+  "sample_size": 118,
+  "years": "2019-2022",
+  "benchmark_note": "Evaluates predictions from early post-finale MAL text reviews (endDate + 45d) against 2026 MAL+AniList consensus.",
+  "variants": {
+    "baseline_raw_mean": {
+      "rmse": 1.2892,
+      "mae": 0.9786,
+      "spearman_rho": 0.1264
+    },
+    "full_model": {
+      "rmse": 0.893,
+      "mae": 0.6231,
+      "spearman_rho": 0.2097
+    },
+    "without_student_t": {
+      "rmse": 0.9054,
+      "mae": 0.675,
+      "spearman_rho": 0.1383
+    },
+    "without_exog_weights": {
+      "rmse": 0.9299,
+      "mae": 0.6433,
+      "spearman_rho": 0.2221
+    },
+    "without_eb_shrinkage": {
+      "rmse": 1.3114,
+      "mae": 0.971,
+      "spearman_rho": 0.2123
+    },
+    "without_cooling": {
+      "rmse": 0.9008,
+      "mae": 0.6357,
+      "spearman_rho": 0.2103
+    }
+  },
+  "rmse_improvement_pct": 30.7,
+  "spearman_gain": 0.0833,
+  "bootstrap_full_vs_baseline": {
+    "delta_rmse_ci95": [
+      -0.4522,
+      -0.3363
+    ],
+    "delta_spearman_ci95": [
+      0.013,
+      0.1584
+    ]
+  },
+  "structural_validation": {
+    "franchise_funnel_pairs": 854,
+    "mean_sequel_bias_raw": 0.0663,
+    "mean_sequel_bias_after_funnel": -0.0907,
+    "high_rated_funnel_pairs": 416,
+    "high_rated_bias_raw": -0.0602,
+    "high_rated_bias_after_funnel": -0.2158,
+    "retention_series_n": 1598,
+    "spearman_raw_cr_vs_score": 0.5843,
+    "spearman_excess_cr_vs_score": 0.6205
+  }
+}

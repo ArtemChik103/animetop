@@ -1,25 +1,163 @@
 """
-Core analytical and mathematical models for CQI 2.0
+Clean, data-grounded analytical core for AnimeTop.
 """
 
-from .cqi import (
-    calculate_cqi,
-    calculate_cqi_weights,
-    calculate_sigma,
-    calculate_trimmed_mean,
-    calculate_helpfulness_weighted_mean,
+from .aspects import (
+    ASPECT_KEYS,
+    ASPECT_LABELS_RU,
+    DEFAULT_ASPECT_WEIGHTS,
+    analyze_aspect_breakdown,
+    calculate_aspect_score,
+    calibrate_cohort_aspects,
+    extract_aspect_profile_honest,
+    extract_aspect_sentiments,
+    normalize_aspect_weights,
+    regularize_aspect_ceiling,
+    validate_aspects,
 )
-from .delta import calculate_genre_delta, calculate_hype_vs_quality
+from .conformal_prediction import (
+    compute_split_conformal_interval,
+    run_conformal_prediction_pipeline,
+)
+from .cqi import (
+    calculate_bimodality_coefficient,
+    calculate_cqi_honest,
+    calculate_cqi_weights,
+    calculate_gem_bonus,
+    calculate_histogram_war_metrics,
+    calculate_length_adjusted_retention,
+    calculate_niche_lift,
+    calculate_sigma,
+    calculate_temporal_recency_shrinkage,
+    calculate_trimmed_mean,
+    compute_cohort_passion_scores,
+    compute_cohort_peak_intensity,
+    compute_passion_ratio,
+    compute_risk_adjusted_cqi,
+    detect_bimodality,
+    expected_completion_baseline,
+    fit_passion_gateway_model,
+    fit_peak_10_curve,
+    smooth_bound,
+)
+from .cultural import (
+    aggregate_cross_platform_zero_drift,
+    calculate_cultural_resonance,
+    calculate_platform_z,
+    calibrate_score_to_mal_scale,
+    get_global_reference_stats,
+    percentile_to_score,
+    quantile_mapping,
+    score_to_ecdf_percentile,
+)
+from .deep_absa import DeepMultilingualABSA, run_deep_absa
+from .delta import calculate_genre_delta, calculate_hype_vs_quality, compute_cohort_genre_means
+from .edt import apply_cohort_edt_quantiles, calculate_edt, calculate_expectation_baseline
+from .franchise_dag import (
+    FranchiseDAG,
+    FranchiseNode,
+    calculate_sequel_funnel_discount,
+    optimize_franchise_watch_order,
+    resolve_franchise_dag_discount,
+)
+from .kemeny_young import kemeny_young_aggregate, run_seasonal_kemeny_young
+from .preference import (
+    BayesianPreferenceLearner,
+    calculate_personalized_cqi,
+    compute_personalized_cqi,
+    dpp_diverse_recommendation,
+    extract_title_taste_features,
+)
 from .sentiment import determine_moods, extract_pros_and_cons
+from .strategy_proof_aggregation import (
+    aggregate_strategy_proof_score,
+    compute_reviewer_truthfulness_weight,
+    moulin_generalized_median,
+)
+from .student_bayes import (
+    calculate_hdi_95,
+    calculate_lexical_entropy,
+    compute_robust_bayesian_summary,
+    estimate_student_t_location_scale,
+    estimate_weighted_student_t,
+)
+from .topology import compute_season_topological_map
+from .validation import run_oot_ablation_study
+from .xai_shap import compute_cqi_shap_waterfall
 
 __all__ = [
-    "calculate_cqi",
+    "ASPECT_KEYS",
+    "ASPECT_LABELS_RU",
+    "DEFAULT_ASPECT_WEIGHTS",
+    "LENGTH_COMPLETION_BASELINES",
+    "BayesianPreferenceLearner",
+    "DeepMultilingualABSA",
+    "FranchiseDAG",
+    "FranchiseNode",
+    "aggregate_cross_platform_zero_drift",
+    "aggregate_strategy_proof_score",
+    "analyze_aspect_breakdown",
+    "apply_cohort_edt_quantiles",
+    "calculate_aspect_score",
+    "calculate_bimodality_coefficient",
+    "calculate_cqi_honest",
     "calculate_cqi_weights",
-    "calculate_sigma",
-    "calculate_trimmed_mean",
-    "calculate_helpfulness_weighted_mean",
+    "calculate_cultural_resonance",
+    "calculate_edt",
+    "calculate_expectation_baseline",
+    "calculate_gem_bonus",
     "calculate_genre_delta",
+    "calculate_hdi_95",
+    "calculate_histogram_war_metrics",
     "calculate_hype_vs_quality",
+    "calculate_length_adjusted_retention",
+    "calculate_lexical_entropy",
+    "calculate_niche_lift",
+    "calculate_personalized_cqi",
+    "calculate_platform_z",
+    "calculate_sequel_funnel_discount",
+    "calculate_sigma",
+    "calculate_temporal_recency_shrinkage",
+    "calculate_trimmed_mean",
+    "calibrate_cohort_aspects",
+    "calibrate_score_to_mal_scale",
+    "compute_cohort_genre_means",
+    "compute_cohort_passion_scores",
+    "compute_cohort_peak_intensity",
+    "compute_cqi_shap_waterfall",
+    "compute_passion_ratio",
+    "compute_personalized_cqi",
+    "compute_risk_adjusted_cqi",
+    "compute_robust_bayesian_summary",
+    "compute_season_topological_map",
+    "compute_split_conformal_interval",
+    "compute_reviewer_truthfulness_weight",
+    "detect_bimodality",
     "determine_moods",
+    "dpp_diverse_recommendation",
+    "estimate_student_t_location_scale",
+    "estimate_weighted_student_t",
+    "expected_completion_baseline",
+    "extract_aspect_profile_honest",
+    "extract_aspect_sentiments",
     "extract_pros_and_cons",
+    "extract_title_taste_features",
+    "fit_passion_gateway_model",
+    "fit_peak_10_curve",
+    "get_global_reference_stats",
+    "kemeny_young_aggregate",
+    "moulin_generalized_median",
+    "normalize_aspect_weights",
+    "optimize_franchise_watch_order",
+    "percentile_to_score",
+    "quantile_mapping",
+    "regularize_aspect_ceiling",
+    "resolve_franchise_dag_discount",
+    "run_conformal_prediction_pipeline",
+    "run_deep_absa",
+    "run_oot_ablation_study",
+    "run_seasonal_kemeny_young",
+    "score_to_ecdf_percentile",
+    "smooth_bound",
+    "validate_aspects",
 ]

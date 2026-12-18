@@ -3,8 +3,8 @@
 AnimeTop Top-Level Application Entry Point.
 """
 
-import sys
 import os
+import sys
 
 # Add src to python path so animetop can be imported directly
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

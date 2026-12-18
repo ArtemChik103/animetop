@@ -1,0 +1,592 @@
+"""
+Master Build Script for AnimeTop All-Time Top 100 and Multi-Season Collections (2020-2026).
+Runs all 12 collections through the Honest CQI statistical pipeline.
+Outputs to data/collections/ and public/data/collections/.
+"""
+
+import concurrent.futures
+import json
+import os
+import re
+import sys
+import time
+from typing import Any, Dict, List, Optional
+
+try:
+    import orjson as _orjson
+except ImportError:
+    _orjson = None  # type: ignore[assignment]
+
+# Ensure src is in python path
+base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+src_dir = os.path.join(base_dir, "src")
+if src_dir not in sys.path:
+    sys.path.insert(0, src_dir)
+if base_dir not in sys.path:
+    sys.path.insert(0, base_dir)
+
+from animetop.core.edt import apply_cohort_edt_quantiles
+from animetop.core.enricher import enrich_dataset, strip_heavy_frontend_fields
+from animetop.data_catalog.all_time_catalog import get_all_time_top100_raw
+from animetop.data_catalog.raw_historical_catalog import (
+    get_fall_2026_ongoing_raw,
+    get_spring_2026_raw,
+    get_summer_2026_candidates,
+    get_winter_2026_raw,
+    get_year_top_raw,
+)
+from animetop.generator.xml_exporter import generate_mal_xml
+
+CANDIDATE_FILE_MAP = {
+    "all-time": "candidates_all_time.json",
+    "2026-winter": "candidates_2026_winter.json",
+    "2026-spring": "candidates_2026_spring.json",
+    "2026-summer": "candidates_2026_summer.json",
+    "2026-fall": "candidates_2026_fall.json",
+    "2026-year": "candidates_2026_year.json",
+    "2025-year": "candidates_2025_year.json",
+    "2024-year": "candidates_2024_year.json",
+    "2023-year": "candidates_2023_year.json",
+    "2022-year": "candidates_2022_year.json",
+    "2021-year": "candidates_2021_year.json",
+    "2020-year": "candidates_2020_year.json",
+}
+
+
+def ensure_dirs(dirs: List[str]):
+    for d in dirs:
+        os.makedirs(d, exist_ok=True)
+
+
+def _norm_title_key(title: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (title or "").lower())
+
+
+def deduplicate_and_validate_candidates(
+    raw_items: List[Dict[str, Any]],
+    season: Optional[str],
+    target_year: Optional[int],
+    collection_id: str,
+) -> List[Dict[str, Any]]:
+    """Enforce zero duplicates and accurate season/year membership without dropping 2-cour carryovers."""
+    seen_ids = set()
+    seen_mal = set()
+    seen_al = set()
+    seen_titles = set()
+    cleaned: List[Dict[str, Any]] = []
+
+    for it in raw_items:
+        eid = it.get("id")
+        if not eid:
+            continue
+        mal_id = it.get("mal_id")
+        al_id = it.get("anilist_id")
+        title = str(it.get("en") or it.get("title") or "").strip()
+        tkey = _norm_title_key(title)
+
+        if eid in seen_ids or (mal_id and mal_id in seen_mal) or (al_id and al_id in seen_al) or (tkey and tkey in seen_titles):
+            continue
+
+        # Validate release year strictly on annual collections (all-time & 2026 seasons allow cross-year/2-cour)
+        rel_year = it.get("release_year") or it.get("year")
+        if collection_id.endswith("-year") and target_year and rel_year and int(rel_year) != int(target_year):
+            continue
+
+        # Ensure 2026 seasonal carryovers specify this season when airing_seasons_2026 is attached
+        airing_2026 = it.get("airing_seasons_2026")
+        if season and isinstance(airing_2026, list) and airing_2026 and season not in airing_2026:
+            continue
+
+        seen_ids.add(eid)
+        if mal_id:
+            seen_mal.add(mal_id)
+        if al_id:
+            seen_al.add(al_id)
+        if tkey:
+            seen_titles.add(tkey)
+        cleaned.append(it)
+
+    return cleaned
+
+
+def build_collection(collection_id: str, raw_items: List[Dict[str, Any]], max_items: int = 50, posters_cache: Dict[str, str] = None, season: Optional[str] = None, year: Any = None, max_workers: int = 1) -> List[Dict[str, Any]]:
+    print(f"Building collection '{collection_id}' ({len(raw_items)} candidates, target {max_items})...")
+    target_year = year if isinstance(year, int) else None
+    sanitized = deduplicate_and_validate_candidates(raw_items, season, target_year, collection_id)
+
+    # Full enrichment through the Honest CQI pipeline on ALL candidates
+    enriched = enrich_dataset(sanitized, max_workers=max_workers)
+
+    # Sort monotonically by conservative ranking score CQI_rank (= mu - k * SE_total)
+    enriched.sort(key=lambda x: (x.get("cqi_rank", x.get("cqi", 0)), x.get("cqi", 0), x.get("mal_score", 0)), reverse=True)
+    selected = enriched[:max_items]
+    apply_cohort_edt_quantiles(selected, top_fraction=0.12)
+
+    for idx, it in enumerate(selected, 1):
+        it["rank"] = idx
+        it["quality_rank"] = idx
+        it["is_curated_top20"] = bool(idx <= 20)
+        it["collection_id"] = collection_id
+        if not it.get("ru"):
+            it["ru"] = it.get("en") or it.get("title") or ""
+
+        # Preserve true release_season & release_year while setting collection context season/year
+        if season:
+            if not it.get("release_season"):
+                it["release_season"] = season
+            if not it.get("release_year"):
+                it["release_year"] = target_year or 2026
+            it["season"] = season
+            it["year"] = target_year or 2026
+        elif target_year:
+            it["year"] = target_year
+            if not it.get("release_year"):
+                it["release_year"] = target_year
+            if not it.get("season"):
+                it["season"] = it.get("release_season") or "annual"
+            if not it.get("release_season"):
+                it["release_season"] = "annual"
+        else:
+            # all-time: ensure year aligns with actual release_year rather than leaking 2026
+            ry = it.get("release_year") or it.get("year")
+            if ry and ry != "All-Time":
+                it["year"] = ry
+                it["release_year"] = ry
+
+        # Assign verified authentic local poster first, then cache/CDN fallback
+        title = it.get("en", "")
+        eid = it.get("id")
+        local_rel = f"/posters/{eid}.jpg"
+        local_abs = os.path.join(base_dir, "public", "posters", f"{eid}.jpg")
+
+        if os.path.exists(local_abs) and os.path.getsize(local_abs) > 1500:
+            it["poster"] = local_rel
+            it["image"] = local_rel
+        elif it.get("poster") and str(it.get("poster")).startswith("/posters/"):
+            existing_local = os.path.join(base_dir, "public", str(it.get("poster")).lstrip("/"))
+            if os.path.exists(existing_local) and os.path.getsize(existing_local) > 1500:
+                it["image"] = it["poster"]
+        elif posters_cache and title in posters_cache and posters_cache[title]:
+            it["poster"] = posters_cache[title]
+            it["image"] = posters_cache[title]
+        elif it.get("poster") and ("anilistcdn" in str(it.get("poster")) or "cdn.myanimelist.net" in str(it.get("poster"))):
+            it["image"] = it["poster"]
+
+    return selected
+
+
+def _dump_json_fast(path: str, payload: Any, pretty: bool = False) -> None:
+    if _orjson is not None:
+        opts = _orjson.OPT_INDENT_2 if pretty else 0
+        with open(path, "wb") as bf:
+            bf.write(_orjson.dumps(payload, option=opts))
+        return
+    with open(path, "w", encoding="utf-8") as f:
+        if pretty:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+        else:
+            json.dump(payload, f, ensure_ascii=False)
+
+
+def _load_json_fast(path: str) -> Any:
+    if _orjson is not None:
+        with open(path, "rb") as bf:
+            return _orjson.loads(bf.read())
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _load_raw_candidates_for_spec(spec: Dict[str, Any], cand_dir: str) -> List[Dict[str, Any]]:
+    cid = spec["id"]
+    cand_name = CANDIDATE_FILE_MAP.get(cid)
+    cand_path = os.path.join(cand_dir, cand_name) if cand_name else None
+    if cand_path and os.path.exists(cand_path):
+        raw = _load_json_fast(cand_path)
+        print(f"Loaded {len(raw)} candidates from {cand_name}")
+        return raw
+    if cid == "all-time":
+        return get_all_time_top100_raw()
+    if cid == "2026-winter":
+        return get_winter_2026_raw()
+    if cid == "2026-spring":
+        return get_spring_2026_raw()
+    if cid == "2026-summer":
+        return get_summer_2026_candidates()
+    if cid == "2026-fall":
+        return get_fall_2026_ongoing_raw()
+    return get_year_top_raw(int(spec["year"]))
+
+
+def _process_single_collection_worker(args: tuple[Dict[str, Any], Dict[str, str], str, str, str, int]) -> Dict[str, Any]:
+    spec, posters_cache, cand_dir, data_coll_dir, public_coll_dir, item_workers = args
+    cid = spec["id"]
+    fname = spec["file_name"]
+    raw = _load_raw_candidates_for_spec(spec, cand_dir)
+    enriched = build_collection(
+        cid,
+        raw,
+        max_items=spec["target_count"],
+        posters_cache=posters_cache,
+        season=spec.get("season"),
+        year=spec.get("year"),
+        max_workers=item_workers,
+    )
+
+    # Save full audit dataset to data/collections/
+    data_out_path = os.path.join(data_coll_dir, fname)
+    _dump_json_fast(data_out_path, enriched, pretty=True)
+
+    # Save lean UI-ready copy to public/data/collections/
+    lean_enriched = strip_heavy_frontend_fields(enriched)
+    pub_out_path = os.path.join(public_coll_dir, fname)
+    _dump_json_fast(pub_out_path, lean_enriched, pretty=False)
+
+    # Sync canonical Summer 2026 to data/anime_top50_enriched.json and export assets
+    if cid == "2026-summer":
+        canonical_path = os.path.join(base_dir, "data", "anime_top50_enriched.json")
+        _dump_json_fast(canonical_path, enriched, pretty=True)
+        pub_export_json = os.path.join(base_dir, "public", "animetop_export.json")
+        _dump_json_fast(pub_export_json, lean_enriched, pretty=False)
+        pub_export_xml = os.path.join(base_dir, "public", "animetop_export.xml")
+        xml_content = generate_mal_xml(enriched, collection_label=spec["label"])
+        with open(pub_export_xml, "w", encoding="utf-8") as xf:
+            xf.write(xml_content)
+
+    avg_cqi = round(sum(x.get("cqi", 0) for x in enriched) / len(enriched), 3) if enriched else 0.0
+    top_title = enriched[0].get("en", "Unknown") if enriched else ""
+    print(f"[OK] Saved {len(enriched)} items for {cid} -> {fname} (Top 1: {top_title}, Avg CQI: {avg_cqi})")
+
+    return {
+        "id": cid,
+        "file_name": fname,
+        "url": f"/data/collections/{fname}",
+        "label": spec["label"],
+        "group": spec["group"],
+        "type": spec["type"],
+        "icon": spec["icon"],
+        "year": spec["year"],
+        "season": spec["season"],
+        "status": spec["status"],
+        "status_badge": spec["status_badge"],
+        "description": spec["description"],
+        "items_count": len(enriched),
+        "avg_cqi": avg_cqi,
+        "top_title": top_title,
+    }
+
+
+def main():
+    data_coll_dir = os.path.join(base_dir, "data", "collections")
+    public_coll_dir = os.path.join(base_dir, "public", "data", "collections")
+    ensure_dirs([data_coll_dir, public_coll_dir])
+
+    # 1. Define all 12 collections specifications
+    collections_specs = [
+        # 1. All-Time Top 250
+        {
+            "id": "all-time",
+            "file_name": "all_time_top100.json",
+            "label": "Топ-250 всех времён",
+            "group": "all_time",
+            "type": "all_time",
+            "icon": "",
+            "year": "All-Time",
+            "season": None,
+            "status": "Hall of Fame",
+            "status_badge": "Золотой фонд аниме",
+            "description": "250 лучших аниме в истории по версии Honest CQI v1.3 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и LLM-ABSA.",
+            "target_count": 250,
+            "raw_loader": get_all_time_top100_raw,
+        },
+        # 2. 2026 Seasons (Winter, Spring, Summer, Fall)
+        {
+            "id": "2026-winter",
+            "file_name": "season_2026_winter.json",
+            "label": "Зима 2026",
+            "group": "season_2026",
+            "type": "season",
+            "icon": "",
+            "year": 2026,
+            "season": "winter",
+            "status": "Finished Airing",
+            "status_badge": "Сезон завершён",
+            "description": "Аудит сезона Зима 2026: Вечная ведьма (Journal with Witch), Звёздное дитя 3, Медалистка 2, Адский рай 2, Фрирен 2 и Магическая битва 3.",
+            "target_count": 50,
+            "raw_loader": get_winter_2026_raw,
+        },
+        {
+            "id": "2026-spring",
+            "file_name": "season_2026_spring.json",
+            "label": "Весна 2026",
+            "group": "season_2026",
+            "type": "season",
+            "icon": "",
+            "year": 2026,
+            "season": "spring",
+            "status": "Finished Airing",
+            "status_badge": "Сезон завершён",
+            "description": "Аудит сезона Весна 2026: Re:ZERO 4 (старт 2-кура), Ателье колдовских колпаков, Повелитель тайн: Спешлы, Ледяная стена, Демоны загробного мира.",
+            "target_count": 50,
+            "raw_loader": get_spring_2026_raw,
+        },
+        {
+            "id": "2026-summer",
+            "file_name": "season_2026_summer.json",
+            "label": "Лето 2026",
+            "group": "season_2026",
+            "type": "season",
+            "icon": "",
+            "year": 2026,
+            "season": "summer",
+            "status": "Finished Airing",
+            "status_badge": "Канонический аудит",
+            "description": "Канонический аудит сезона Лето 2026: Re:ZERO 4, Steel Ball Run, Блич ТКВ: Бедствие, Неправильная память, Реинкарнация безработного 3, Агент времени 3.",
+            "target_count": 50,
+            "raw_loader": get_summer_2026_candidates,
+        },
+        {
+            "id": "2026-fall",
+            "file_name": "season_2026_fall.json",
+            "label": "Осень 2026",
+            "group": "season_2026",
+            "type": "season",
+            "icon": "",
+            "year": 2026,
+            "season": "fall",
+            "status": "Currently Airing",
+            "status_badge": "Онгоинг (эп. 10–12)",
+            "description": "Аудит сезона Осень 2026 на 16.12.2026 (в эфире 10–12 серий + осенний блок 2-куров): Steel Ball Run, Блич ТКВ (финал), Чёрный клевер 2, Монолог фармацевта 3, Агент времени 3.",
+            "target_count": 50,
+            "raw_loader": get_fall_2026_ongoing_raw,
+        },
+        # 3. Annual Tops (2026 down to 2020)
+        {
+            "id": "2026-year",
+            "file_name": "year_2026.json",
+            "label": "Топ 2026 года",
+            "group": "years_archive",
+            "type": "year",
+            "icon": "",
+            "year": 2026,
+            "season": None,
+            "status": "Year Summary",
+            "status_badge": "Итоговый топ 2026",
+            "description": "Итоговый взвешенный кросс-сезонный баланс лучших аниме-релизов 2026 года: Re:ZERO 4, Вечная ведьма, Steel Ball Run, Jaadugar, Блич ТКВ.",
+            "target_count": 50,
+            "raw_loader": lambda: get_year_top_raw(2026),
+        },
+        {
+            "id": "2025-year",
+            "file_name": "year_2025.json",
+            "label": "Топ 2025 года",
+            "group": "years_archive",
+            "type": "year",
+            "icon": "",
+            "year": 2025,
+            "season": None,
+            "status": "Year Summary",
+            "status_badge": "Итоговый топ 2025",
+            "description": "Итоговый рейтинг 2025 года: Монолог фармацевта 2, Девушка-пони: Золушка Грей, Царство 6, Необъятный океан 2, Моя геройская академия: Финал, Первородный грех Такопи.",
+            "target_count": 50,
+            "raw_loader": lambda: get_year_top_raw(2025),
+        },
+        {
+            "id": "2024-year",
+            "file_name": "year_2024.json",
+            "label": "Топ 2024 года",
+            "group": "years_archive",
+            "type": "year",
+            "icon": "",
+            "year": 2024,
+            "season": None,
+            "status": "Year Summary",
+            "status_badge": "Итоговый топ 2024",
+            "description": "Итоговый рейтинг 2024 года: О движении Земли (Orb), Опасность в моём сердце 2, Царство 5, Тетрадь дружбы Нацумэ 7, Подземелье вкусностей.",
+            "target_count": 50,
+            "raw_loader": lambda: get_year_top_raw(2024),
+        },
+        {
+            "id": "2023-year",
+            "file_name": "year_2023.json",
+            "label": "Топ 2023 года",
+            "group": "years_archive",
+            "type": "year",
+            "icon": "",
+            "year": 2023,
+            "season": None,
+            "status": "Year Summary",
+            "status_badge": "Итоговый топ 2023",
+            "description": "Итоговый рейтинг 2023 года: Провожающая в последний путь Фрирен, Агент времени 2, Монолог фармацевта, BanG Dream! It's MyGO!!!!!, Благословение небожителей 2.",
+            "target_count": 50,
+            "raw_loader": lambda: get_year_top_raw(2023),
+        },
+        {
+            "id": "2022-year",
+            "file_name": "year_2022.json",
+            "label": "Топ 2022 года",
+            "group": "years_archive",
+            "type": "year",
+            "icon": "",
+            "year": 2022,
+            "season": None,
+            "status": "Year Summary",
+            "status_badge": "Итоговый топ 2022",
+            "description": "Итоговый рейтинг 2022 года: Госпожа Кагуя 3: Ультра-романтика, Первый слэм-данк, Одинокий рокер!, Сделано в Бездне 2, Семья шпиона, Летнее время.",
+            "target_count": 50,
+            "raw_loader": lambda: get_year_top_raw(2022),
+        },
+        {
+            "id": "2021-year",
+            "file_name": "year_2021.json",
+            "label": "Топ 2021 года",
+            "group": "years_archive",
+            "type": "year",
+            "icon": "",
+            "year": 2021,
+            "season": None,
+            "status": "Year Summary",
+            "status_badge": "Итоговый топ 2021",
+            "description": "Итоговый рейтинг 2021 года: Корзинка фруктов: Финал, Гинтама: Финал, Агент времени, Необычное такси, 86: Восемьдесят шесть (ч. 2).",
+            "target_count": 50,
+            "raw_loader": lambda: get_year_top_raw(2021),
+        },
+        {
+            "id": "2020-year",
+            "file_name": "year_2020.json",
+            "label": "Топ 2020 года",
+            "group": "years_archive",
+            "type": "year",
+            "icon": "",
+            "year": 2020,
+            "season": None,
+            "status": "Year Summary",
+            "status_badge": "Итоговый топ 2020",
+            "description": "Итоговый рейтинг 2020 года: Царство 3, Госпожа Кагуя 2, Благословение небожителей, Корзинка фруктов 2, Волейбол!! К вершине, Атака титанов: Финал.",
+            "target_count": 50,
+            "raw_loader": lambda: get_year_top_raw(2020),
+        },
+    ]
+
+    manifest = []
+    total_built = 0
+
+    # Load posters cache if available
+    posters_cache_path = os.path.join(base_dir, "data", "posters_cache.json")
+    posters_cache = {}
+    if os.path.exists(posters_cache_path):
+        posters_cache = _load_json_fast(posters_cache_path)
+        print(f"Loaded {len(posters_cache)} verified posters from cache.")
+
+    cand_dir = os.path.join(base_dir, "data", "candidates")
+    t_start = time.perf_counter()
+
+    cpu_n = max(1, (os.cpu_count() or 4))
+    worker_specs = [
+        ({k: v for k, v in spec.items() if k != "raw_loader"}, posters_cache, cand_dir, data_coll_dir, public_coll_dir, 1)
+        for spec in collections_specs
+    ]
+
+    max_workers = min(len(worker_specs), cpu_n)
+    results_by_id: Dict[str, Dict[str, Any]] = {}
+    if max_workers > 1 and os.environ.get("ANIMETOP_BUILD_SEQUENTIAL") != "1":
+        heavy_specs = [ws for ws in worker_specs if ws[0]["id"] == "all-time"]
+        balanced_specs = [ws for ws in worker_specs if ws[0]["id"] != "all-time"]
+
+        if balanced_specs:
+            with concurrent.futures.ProcessPoolExecutor(max_workers=min(len(balanced_specs), cpu_n)) as pool:
+                for res in pool.map(_process_single_collection_worker, balanced_specs):
+                    results_by_id[res["id"]] = res
+
+        for hw in heavy_specs:
+            # Spread 410 all-time candidates across all cores so no single worker bottlenecks
+            hw_parallel = (hw[0], hw[1], hw[2], hw[3], hw[4], min(8, cpu_n))
+            res = _process_single_collection_worker(hw_parallel)
+            results_by_id[res["id"]] = res
+
+        manifest = [results_by_id[ws[0]["id"]] for ws in worker_specs]
+    else:
+        manifest = [_process_single_collection_worker(ws) for ws in worker_specs]
+
+    total_built = sum(item["items_count"] for item in manifest)
+    elapsed_s = time.perf_counter() - t_start
+
+    # Save manifest
+    manifest_data_path = os.path.join(base_dir, "data", "collections_manifest.json")
+    manifest_pub_path = os.path.join(base_dir, "public", "data", "collections_manifest.json")
+    _dump_json_fast(manifest_data_path, manifest, pretty=True)
+    _dump_json_fast(manifest_pub_path, manifest, pretty=True)
+
+    # Emit compact global catalog index across ALL 12 collections for global search,
+    # cross-year 1v1 comparison, and full-archive MAL XML watchlist alignment.
+    catalog_by_id: Dict[str, Dict[str, Any]] = {}
+    for ws in worker_specs:
+        cid = ws[0]["id"]
+        cpath = os.path.join(public_coll_dir, ws[0]["file_name"])
+        if not os.path.exists(cpath):
+            continue
+        for it in _load_json_fast(cpath):
+            key = str(it.get("mal_id") or it.get("id") or "")
+            if not key:
+                continue
+            existing = catalog_by_id.get(key)
+            if existing is None or cid == "all-time":
+                catalog_by_id[key] = {
+                    "id": it.get("id"),
+                    "mal_id": it.get("mal_id") or it.get("id"),
+                    "en": it.get("en") or it.get("title"),
+                    "ru": it.get("ru") or "",
+                    "jp": it.get("jp") or "",
+                    "poster": it.get("poster") or "",
+                    "studio": it.get("studio") or "Unknown",
+                    "genres": it.get("genres") or [],
+                    "primary_genre": it.get("primary_genre") or "",
+                    "year": it.get("year") or it.get("release_year"),
+                    "country": it.get("country") or "JP",
+                    "is_donghua": bool(it.get("is_donghua")),
+                    "format_type": it.get("format_type") or it.get("category") or "TV",
+                    "mal_score": it.get("mal_score"),
+                    "cqi": it.get("cqi"),
+                    "cqi_rank": it.get("cqi_rank"),
+                    "delta": it.get("delta"),
+                    "ci_95": it.get("ci_95"),
+                    "kemeny_rank": it.get("kemeny_rank"),
+                    "aspects": it.get("aspects"),
+                    "aspect_score": it.get("aspect_score"),
+                    "absa_source": it.get("absa_source"),
+                    "cultural": it.get("cultural"),
+                    "retention": {"retention_rate": (it.get("retention") or {}).get("retention_rate")},
+                    "sequel_info": {
+                        "is_sequel": bool((it.get("sequel_info") or {}).get("is_sequel")),
+                        "franchise_id": (it.get("sequel_info") or {}).get("franchise_id"),
+                        "root_title": (it.get("sequel_info") or {}).get("root_title"),
+                        "depth": (it.get("sequel_info") or {}).get("depth", 0),
+                        "discount": (it.get("sequel_info") or {}).get("discount", 0.0),
+                    },
+                    "preset_scores": it.get("preset_scores"),
+                    "collection_id": cid,
+                }
+            if existing is not None and cid not in existing.get("collections", []):
+                existing.setdefault("collections", [existing.get("collection_id")]).append(cid)
+            elif key in catalog_by_id:
+                catalog_by_id[key].setdefault("collections", [cid])
+
+    catalog_index = sorted(
+        catalog_by_id.values(),
+        key=lambda x: (x.get("cqi_rank") or x.get("cqi") or 0.0, x.get("mal_score") or 0.0),
+        reverse=True,
+    )
+    for r_idx, row in enumerate(catalog_index, 1):
+        row["global_rank"] = r_idx
+    cat_pub_path = os.path.join(base_dir, "public", "data", "catalog_index.json")
+    _dump_json_fast(cat_pub_path, catalog_index, pretty=False)
+    print(f"Global catalog index written: {len(catalog_index)} unique titles -> {cat_pub_path}")
+
+    print("\n==========================================")
+    print(f"All {len(manifest)} collections successfully built in {elapsed_s:.2f}s (workers={max_workers})!")
+    print(f"Total anime titles processed: {total_built}")
+    print(f"Manifest written to {manifest_pub_path}")
+    print("==========================================")
+
+
+if __name__ == "__main__":
+    main()

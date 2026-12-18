@@ -1,85 +1,60 @@
-# Полный аналитический аудит аниме лета 2026: Рейтинг CQI 2.0 (MyAnimeList)
+# Аудит сезона Лето 2026: Индекс Honest CQI v1.3 — 5 платформ и LLM-ABSA (`season_2026_summer.json`)
 
-## 1. Методология Adaptive Bayesian Composite Quality Index (CQI 2.0)
-
-В аналитическую модель интегрированы 4 математических компонента:
-
-1. **Адаптивные веса выборки:** $W_{\text{rev}}(N) = 0.25 + 0.40 \times \left(\frac{N}{N + 10}\right)$, $W_{\text{mal}}(N) = 0.90 - W_{\text{rev}}(N)$, $W_{\text{appr}} = 0.10$.
-2. **Индекс поляризации мнений ($\sigma$):** стандартное отклонение оценок критиков. Разделяет тайтлы на *Высокий консенсус* ($\sigma \le 0.90$), *Умеренный разброс* ($0.90 < \sigma \le 1.40$) и *Поляризующие* ($\sigma > 1.40$).
-3. **Жанровое смещение ($\Delta_{\text{genre}}$):** отклонение от медианы жанра (комедии $\mu=7.84$, фэнтези $\mu=7.93$, саспенс $\mu=8.22$).
-4. **Дельта «Ожидание vs Реальность»:** сравнение ранга популярности по участникам на MAL и ранга качества по CQI.
-
-$$\text{CQI} = W_{\text{mal}}(N) \times \text{MAL} + W_{\text{rev}}(N) \times \text{Rev} + 0.10 \times \left(\frac{\text{Approval \%}}{10}\right)$$
+Итоговый отчёт по 50 лучшим релизам летней коллекции 2026 года на всех **5 реальных платформах**: **MAL** (`50/50`), **AniList** (`50/50`), **Bangumi** (`44/50`, `api.bgm.tv`), **AniDB** (`31/50`, официальный клиент `animetop` v1, `votes >= 50`) и **Filmarks** (`29/50`, JP), плюс **`20/50`** оффлайн LLM-ABSA профилей (**Groq `qwen/qwen3.8-27b`**).
 
 ---
 
-## 2. Итоговая таблица Топ-50 аниме лета 2026 (CQI 2.0)
+## 1. Таблица Топ-50 сезона Лето 2026 (пресет «Кураторский», по $\text{CQI}_{\text{rank}}$)
 
-| № | Официальное английское название | Студия | MAL | Рец. | N | CQI | Δ к MAL | Консенсус (σ) | Хайп vs Качество |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | **False Memory (2026)** | Bilibili / Foch Film | 8.73 | 9.47 | 19 | **9.236** | +0.51 | Умеренный разброс (0.98) | 💎 +24 мест над хайпом |
-| 2 | **Link Click Season 3** | Studio LAN | 8.52 | 10.00 | 5 | **9.235** | +0.71 | Высокий консенсус (0.50) | 💎 +20 мест над хайпом |
-| 3 | **Steel Ball Run: JoJo's Bizarre Adventure** | David Production | 9.07 | 9.15 | 11 | **9.145** | +0.07 | Высокий консенсус (0.50) | ⭐ Оправданный хайп |
-| 4 | **Bleach: Thousand-Year Blood War – The Calamity** | Pierrot Films | 9.04 | 9.10 | 7 | **9.081** | +0.04 | Высокий консенсус (0.65) | ⭐ Оправданный хайп |
-| 5 | **Re:ZERO -Starting Life in Another World- Season 4** | White Fox | 9.11 | 9.00 | 11 | **8.998** | -0.11 | Поляризующий тайтл (3.46) | ⭐ Оправданный хайп |
-| 6 | **Mushoku Tensei: Jobless Reincarnation Season 3** | Studio Bind | 8.66 | 9.00 | 16 | **8.775** | +0.12 | Поляризующий тайтл (2.54) | ⭐ Оправданный хайп |
-| 7 | **Draw This, Then Die!** | Shin-Ei Animation | 7.99 | 9.10 | 14 | **8.656** | +0.67 | Умеренный разброс (1.00) | 💎 +22 мест над хайпом |
-| 8 | **Chiikawa** | Doga Kobo | 8.62 | 8.00 | 1 | **8.580** | -0.04 | Единогласный прием (0.00) | 💎 +19 мест над хайпом |
-| 9 | **Renegade Immortal (Xian Ni)** | BUILD DREAM | 8.49 | 8.49 | 0 | **8.441** | -0.05 | Скор сообщества (0.00) | 💎 +24 мест над хайпом |
-| 10 | **Digimon Beatbreak** | Toei Animation | 7.45 | 10.00 | 1 | **8.435** | +0.98 | Единогласный прием (0.00) | 💎 +14 мест над хайпом |
-| 11 | **Jaadugar: A Witch in Mongolia** | Science SARU | 8.41 | 8.57 | 31 | **8.399** | -0.01 | Поляризующий тайтл (1.99) | ⭐ Оправданный хайп |
-| 12 | **You and I Are Polar Opposites Season 2** | Lapin Track | 8.50 | 8.25 | 6 | **8.383** | -0.12 | Поляризующий тайтл (1.91) | ⭐ Оправданный хайп |
-| 13 | **Battle Through the Heavens (Doupo Cangqiong)** | Motion Magic | 8.39 | 8.39 | 0 | **8.351** | -0.04 | Скор сообщества (0.00) | 💎 +21 мест над хайпом |
-| 14 | **Swallowed Star Season 4** | Sparkly Key Animation | 8.33 | 8.33 | 0 | **8.297** | -0.03 | Скор сообщества (0.00) | 💎 +25 мест над хайпом |
-| 15 | **Tales of Herding Gods (Mushen Ji)** | Sparkly Key Animation | 8.31 | 8.31 | 0 | **8.279** | -0.03 | Скор сообщества (0.00) | 💎 +16 мест над хайпом |
-| 16 | **Detective Conan (Case Closed)** | TMS Entertainment | 8.18 | 8.18 | 0 | **8.162** | -0.02 | Скор сообщества (0.00) | ⚠️ -14 позиций к хайпу |
-| 17 | **Young Ladies Don't Play Fighting Games** | Silver Link | 7.51 | 8.57 | 9 | **8.114** | +0.60 | Умеренный разброс (1.17) | ⭐ Оправданный хайп |
-| 18 | **Beyond the Timescape Season 2** | Flying Fish  Yien Animation | 8.10 | 8.10 | 0 | **8.090** | -0.01 | Скор сообщества (0.00) | 💎 +32 мест над хайпом |
-| 19 | **Clevatess Season 2** | Lay-duce | 7.74 | 8.00 | 4 | **8.061** | +0.32 | Высокий консенсус (0.50) | ⭐ Оправданный хайп |
-| 20 | **Soul Land II: The Peerless Tang Clan** | Sparkly Key Animation | 8.03 | 8.03 | 0 | **8.027** | -0.00 | Скор сообщества (0.00) | 💎 +16 мест над хайпом |
-| 21 | **A Record of a Mortal's Journey: Mulan** | Original Force Wonder Cat Animation | 8.03 | 8.03 | 0 | **8.027** | -0.00 | Скор сообщества (0.00) | 💎 +25 мест над хайпом |
-| 22 | **Grand Blue Dreaming Season 3** | Zero-G | 8.34 | 7.50 | 6 | **8.003** | -0.34 | Высокий консенсус (0.75) | ⚠️ -12 позиций к хайпу |
-| 23 | **Chiikawa Movie: Mermaid Island Secret** | Cypic | 8.00 | 8.00 | 0 | **8.000** | 0.00 | Скор сообщества (0.00) | 💎 +19 мест над хайпом |
-| 24 | **Love Unseen Beneath the Clear Night Sky** | Makaria | 8.40 | 7.97 | 41 | **7.997** | -0.40 | Поляризующий тайтл (2.59) | ⚠️ -13 позиций к хайпу |
-| 25 | **Hanaori-san Still Wants to Fight in the Next Life** | Drive | 7.39 | 9.00 | 4 | **7.988** | +0.60 | Умеренный разброс (1.30) | ⭐ Оправданный хайп |
-| 26 | **Though I Am an Inept Villainess** | Doga Kobo | 8.24 | 7.95 | 28 | **7.972** | -0.27 | Поляризующий тайтл (1.51) | ⚠️ -11 позиций к хайпу |
-| 27 | **Fighter of the Destiny (Ze Tian Ji 2026)** | Shenman Culture | 7.93 | 7.93 | 0 | **7.937** | +0.01 | Скор сообщества (0.00) | 💎 +18 мест над хайпом |
-| 28 | **The Elusive Samurai Season 2** | CloverWorks | 7.57 | 8.00 | 1 | **7.936** | +0.37 | Единогласный прием (0.00) | ⚠️ -10 позиций к хайпу |
-| 29 | **Iron Wok Jan!** | MAPPA | 7.63 | 8.00 | 9 | **7.919** | +0.29 | Умеренный разброс (0.99) | ⭐ Оправданный хайп |
-| 30 | **Saga of Tanya the Evil II** | NUT | 8.14 | 7.80 | 12 | **7.917** | -0.22 | Поляризующий тайтл (1.48) | ⚠️ -25 позиций к хайпу |
-| 31 | **Smoking Behind the Supermarket with You** | CloverWorks | 8.27 | 7.83 | 41 | **7.874** | -0.40 | Поляризующий тайтл (1.90) | ⚠️ -25 позиций к хайпу |
-| 32 | **Perfect World (Wanmei Shijie)** | Foch Film | 7.85 | 7.85 | 0 | **7.865** | +0.01 | Скор сообщества (0.00) | ⭐ Оправданный хайп |
-| 33 | **Honkai: Star Rail Short Anime** | Flint Sugar Red Dog Culture House  Ppuri  Tumble | 7.84 | 7.84 | 0 | **7.856** | +0.02 | Скор сообщества (0.00) | ⭐ Оправданный хайп |
-| 34 | **Crayon Shin-chan** | Shin-Ei Animation | 7.83 | 7.83 | 0 | **7.847** | +0.02 | Скор сообщества (0.00) | ⚠️ -22 позиций к хайпу |
-| 35 | **God of War II (Zhan Shen)** | Shenman Culture | 7.82 | 7.82 | 0 | **7.838** | +0.02 | Скор сообщества (0.00) | 💎 +12 мест над хайпом |
-| 36 | **Doraemon (2005)** | Shin-Ei Animation | 7.79 | 7.79 | 0 | **7.811** | +0.02 | Скор сообщества (0.00) | ⭐ Оправданный хайп |
-| 37 | **One Piece** | Toei Animation | 8.72 | 7.00 | 2 | **7.803** | -0.92 | Поляризующий тайтл (3.00) | ⚠️ -36 позиций к хайпу |
-| 38 | **Dara-san of Reiwa** | Passione | 7.54 | 8.00 | 6 | **7.803** | +0.26 | Поляризующий тайтл (1.57) | ⚠️ -12 позиций к хайпу |
-| 39 | **Shrouding the Heavens (Zhe Tian)** | Original Force | 7.74 | 7.74 | 0 | **7.766** | +0.03 | Скор сообщества (0.00) | ⭐ Оправданный хайп |
-| 40 | **Tomb of Fallen Gods (Shen Mu)** | Wonder Cat Animation Yien Animation | 7.74 | 7.74 | 0 | **7.766** | +0.03 | Скор сообщества (0.00) | ⭐ Оправданный хайп |
-| 41 | **Ascendance of a Bookworm Season 4** | Wit | 7.73 | 7.73 | 0 | **7.757** | +0.03 | Скор сообщества (0.00) | ⚠️ -28 позиций к хайпу |
-| 42 | **The Demon Hunter Season 3** | Shenman Culture | 7.73 | 7.73 | 0 | **7.757** | +0.03 | Скор сообщества (0.00) | ⭐ Оправданный хайп |
-| 43 | **One Room Assistant Teacher** | Unknown | 7.71 | 7.71 | 0 | **7.739** | +0.03 | Скор сообщества (0.00) | ⭐ Оправданный хайп |
-| 44 | **Detective Precure!** | Toei Animation | 7.67 | 7.67 | 0 | **7.703** | +0.03 | Скор сообщества (0.00) | ⭐ Оправданный хайп |
-| 45 | **The Cat and the Dragon** | OLM | 7.84 | 7.67 | 19 | **7.653** | -0.19 | Поляризующий тайтл (1.53) | ⚠️ -25 позиций к хайпу |
-| 46 | **Puella Magi Madoka Magica Movie 4: Walpurgisnacht Rising** | Shaft | 7.80 | 7.33 | 5 | **7.640** | -0.16 | Умеренный разброс (1.02) | ⚠️ -29 позиций к хайпу |
-| 47 | **Koupen-chan** | Lesprit | 7.60 | 7.60 | 0 | **7.640** | +0.04 | Скор сообщества (0.00) | ⚠️ -10 позиций к хайпу |
-| 48 | **Lord of the Martial Arts (Wushen Zhuzai)** | Manhoo Culture Ruo Hong Culture | 7.60 | 7.60 | 0 | **7.640** | +0.04 | Скор сообщества (0.00) | ⚠️ -10 позиций к хайпу |
-| 49 | **Blades of the Guardians Season 2** | Colored Pencil Animation | 7.60 | 7.60 | 0 | **7.640** | +0.04 | Скор сообщества (0.00) | ⭐ Оправданный хайп |
-| 50 | **One Piece: Heroines** | Toei Animation | 7.57 | 7.57 | 0 | **7.613** | +0.04 | Скор сообщества (0.00) | ⚠️ -27 позиций к хайпу |
-
----
-
-## 3. Ключевые аналитические выводы сезона
-
-1. **Триумф качества над инертностью:** Топ-1 сезона занял ONA-шедевр **False Memory (2026)** с рекордным CQI **9.236** и 100% одобрением критиков (19 рецензий со средним баллом 9.47).
-2. **Главные скрытые жемчужины сезона:**
-   - **Draw This, Then Die!** (+1.11 к скору MAL, CQI 8.656) — трогательная производственная драма о создании манги с рангом хайпа всего #32.
-   - **Young Ladies Don't Play Fighting Games** (+1.06 к скору MAL, CQI 8.114) — скрытый комедийный баттл-хит с высоким одобрением критиков (88.9%).
-3. **Поляризующий хит:** **Re:ZERO Season 4** демонстрирует высокий разброс оценок ($\sigma = 3.46$), разделяя зрителей на восторженных фанатов психологической драмы и хейтеров темпа.
-4. **Интерактивный Smart-дашборд:** Доступен локально по адресу [http://localhost:8080/](http://localhost:8080/). Включает:
-   - **Режим таблицы лидеров (Leaderboard Table):** Мгновенный просмотр всего Топ-50 в компактных строках с кликабельной сортировкой по колонкам.
-   - **Разгрузка карточек (Compact Density):** Чистый вид без визуального шума с раскрытием цитат и прогресс-баров по кнопке `Детали & Хайп`.
-   - **Smart Toolbar:** Сворачиваемая сезонная сводка (`Свернуть сводку ▲`) и эргономичные выпадающие списки фильтров.
-   - **Закладки (My Watchlist 🔖):** Сохранение персонального списка в `localStorage` браузера и точечный экспорт в MAL / Shikimori XML только выбранных тайтлов.
-   - **Сравнение 1 на 1 (Side-by-Side Compare ⚖️):** Прямое сопоставление любых двух тайтлов в отдельном модальном окне с вердиктом модели.
+| № | Официальное английское название | Студия | MAL | BGM | AniDB | FM | Прогноз CQI | $\text{CQI}_{\text{rank}}$ | Kemeny | Удержание | ABSA | Статус |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 1 | **ONE PIECE** | Toei Animation | 8.72 | 8.3 | 8.34 | — | **8.95** | **8.95** | #3 | 84.7% | LLM | currently_airing |
+| 2 | **False Memory (2026)** | Studio Tumble, Flint Sugar | 8.71 | 7.2 | — | — | **8.76** | **8.70** | #5 | 93.5% | LLM | finished_airing |
+| 3 | **Chiikawa** | Doga Kobo | 8.64 | 7.2 | — | 4.4 | **8.68** | **8.68** | #7 | 86.7% | LLM | currently_airing |
+| 4 | **Re:ZERO -Starting Life in Another World- Season 4** | WHITE FOX | 9.04 | 7.7 | 8.58 | 4.1 | **8.58** | **8.52** | #1 | 97.3% | LLM | finished_airing |
+| 5 | **You and I Are Polar Opposites Season 2** | Lapin Track | 8.50 | 8.1 | 8.31 | 4.3 | **8.56** | **8.49** | #8 | 97.2% | LLM | finished_airing |
+| 6 | **Mushoku Tensei: Jobless Reincarnation Season 3** | Studio Bind | 8.65 | 8.0 | 9.03 | 4.2 | **8.55** | **8.49** | #6 | 97.6% | LLM | finished_airing |
+| 7 | **Heaven Official's Blessing Short Film** | Red Dog Culture House | 8.46 | — | — | — | **8.49** | **8.47** | #10 | 89.0% | Lex | currently_airing |
+| 8 | **Detective Conan** | TMS Entertainment | 8.18 | 7.5 | 7.49 | 4.2 | **8.48** | **8.47** | #18 | 67.9% | LLM | currently_airing |
+| 9 | **Draw This, Then Die!** | Shin-Ei Animation | 8.05 | 8.1 | 7.07 | 4.1 | **8.45** | **8.39** | #22 | 88.1% | Lex | finished_airing |
+| 10 | **Jaadugar: A Witch in Mongolia** | Science SARU | 8.34 | 7.9 | 7.96 | 4.2 | **8.43** | **8.37** | #13 | 91.8% | Lex | finished_airing |
+| 11 | **Renegade Immortal** | Build Dream | 8.48 | 6.7 | — | — | **8.37** | **8.36** | #16 | 91.1% | LLM | currently_airing |
+| 12 | **Steel Ball Run: JoJo's Bizarre Adventure** | David Production | 9.00 | — | 8.88 | — | **8.45** | **8.36** | #4 | 99.0% | LLM | currently_airing |
+| 13 | **Shin Chan** | Shin-Ei Animation | 7.83 | 8.1 | 6.21 | — | **8.30** | **8.29** | #35 | 60.9% | LLM | currently_airing |
+| 14 | **Bleach: Thousand-Year Blood War – The Calamity** | PIERROT FILMS | 8.76 | 6.9 | 7.59 | 4.3 | **8.35** | **8.28** | #2 | 98.4% | LLM | finished_airing |
+| 15 | **Love Unseen Beneath the Clear Night Sky** | Makaria | 8.43 | 7.3 | 6.93 | 3.7 | **8.33** | **8.27** | #12 | 92.3% | Lex | finished_airing |
+| 16 | **Chiikawa Movie: Mermaid Island Secret** | Cypic | 8.17 | 7.2 | — | — | **8.31** | **8.26** | #14 | 94.7% | Lex | finished_airing |
+| 17 | **Link Click Season 3 Part 1** | Studio LAN | 8.45 | — | — | — | **8.21** | **8.14** | #11 | 94.8% | LLM | finished_airing |
+| 18 | **Doraemon (2005)** | Shin-Ei Animation | 7.79 | 8.5 | 6.62 | 4.0 | **8.14** | **8.14** | #39 | 66.8% | LLM | currently_airing |
+| 19 | **All Wishes Come True!** | Studio LAN | 7.84 | 7.1 | — | — | **8.16** | **8.11** | #20 | 93.1% | Lex | finished_airing |
+| 20 | **Fanren Xiu Xian Zhuan Di Wu Ji** | Original Force, Wonder Cat Animation | 8.10 | 7.1 | — | — | **8.12** | **8.09** | #15 | 94.0% | Lex | currently_airing |
+| 21 | **Though I Am an Inept Villainess** | Doga Kobo | 8.18 | 7.0 | 8.00 | — | **8.12** | **8.07** | #24 | 96.9% | Lex | finished_airing |
+| 22 | **Smoking Behind the Supermarket with You** | Asahi Production | 8.16 | 6.8 | 7.35 | 3.9 | **8.11** | **8.05** | #26 | 95.2% | Lex | finished_airing |
+| 23 | **Beyond Time's Gaze 2** | Yien Animation | 8.25 | 7.3 | — | — | **8.05** | **8.02** | #9 | 95.2% | Lex | currently_airing |
+| 24 | **Star Detective Precure!** | Toei Animation | 7.68 | 6.7 | — | 4.1 | **8.02** | **8.01** | #46 | 90.7% | LLM | currently_airing |
+| 25 | **Wareware wa Uchuujin** | NOTHING NEW, Miyu Productions | 7.69 | 8.0 | — | — | **8.07** | **8.00** | #29 | 83.4% | Lex | finished_airing |
+| 26 | **THE GHOST IN THE SHELL** | Science SARU | 7.80 | 7.1 | 8.37 | 4.0 | **8.04** | **7.98** | #42 | 87.4% | Lex | finished_airing |
+| 27 | **The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You Season 3** | Bibury Animation Studios | 8.02 | 7.5 | 6.36 | 3.9 | **8.00** | **7.94** | #31 | 93.5% | Lex | finished_airing |
+| 28 | **Saga of Tanya the Evil Season 2** | Nut | 8.09 | 7.1 | 7.64 | 4.0 | **7.96** | **7.91** | #25 | 94.6% | Lex | finished_airing |
+| 29 | **Puella Magi Madoka Magica the Movie -Walpurgisnacht: Rising-** | Shaft | 8.13 | 7.1 | — | — | **7.95** | **7.89** | #19 | 94.0% | Lex | finished_airing |
+| 30 | **One-Room TA** | Unknown Studio | 7.72 | — | — | — | **7.93** | **7.87** | #40 | 94.1% | Lex | finished_airing |
+| 31 | **Grand Blue Dreaming Season 3** | Zero-G, Saber Works | 8.32 | 7.0 | 7.34 | 4.0 | **7.91** | **7.86** | #21 | 96.9% | Lex | finished_airing |
+| 32 | **Daemons of the Shadow Realm** | bones film | 7.79 | 6.9 | 6.89 | 4.0 | **7.90** | **7.84** | #38 | 87.3% | LLM | finished_airing |
+| 33 | **Playing Sister** | Studio Gohan | 7.35 | 7.2 | — | — | **7.93** | **7.84** | #61 | 84.5% | LLM | currently_airing |
+| 34 | **The Cat and the Dragon** | OLM | 7.81 | 6.8 | 6.94 | 3.6 | **7.89** | **7.83** | #43 | 86.7% | Lex | finished_airing |
+| 35 | **That Time I Got Reincarnated as a Slime Season 4** | 8-bit | 8.21 | 6.3 | 7.55 | 4.0 | **7.87** | **7.81** | #23 | 97.1% | LLM | finished_airing |
+| 36 | **Clevatess Season 2** | Lay-duce | 7.80 | 6.9 | 7.23 | 3.6 | **7.84** | **7.78** | #37 | 96.0% | Lex | finished_airing |
+| 37 | **Slay The Gods 2** | Shenman Entertainment | 8.05 | 6.0 | — | — | **7.84** | **7.78** | #28 | 85.2% | Lex | finished_airing |
+| 38 | **Pokémon Horizons: The Series** | OLM | 7.38 | 6.9 | 5.97 | 3.9 | **7.76** | **7.75** | #70 | 73.6% | LLM | currently_airing |
+| 39 | **Welcome to Demon School! Iruma-kun Season 4** | Bandai Namco Pictures | 8.08 | 6.6 | 6.38 | 4.2 | **7.80** | **7.74** | #30 | 91.9% | LLM | finished_airing |
+| 40 | **Young Ladies Don't Play Fighting Games** | diomedéa | 7.47 | 7.4 | 5.67 | 3.6 | **7.78** | **7.72** | #54 | 86.4% | Lex | finished_airing |
+| 41 | **Iron Wok Jan!** | TROYCA | 7.61 | 7.4 | 5.18 | 3.9 | **7.77** | **7.71** | #48 | 87.3% | Lex | finished_airing |
+| 42 | **mofusand** | Monster's Egg | 6.83 | — | — | 4.1 | **7.72** | **7.67** | #96 | 83.0% | Lex | currently_airing |
+| 43 | **Ascendance of a Bookworm: Adopted Daughter of an Archduke** | WIT STUDIO | 7.72 | — | 7.34 | — | **7.73** | **7.67** | #44 | 89.3% | Lex | finished_airing |
+| 44 | **Dara-san of the Reiwa Era** | Asahi Production | 7.59 | 6.4 | 6.41 | 3.7 | **7.71** | **7.66** | #56 | 81.7% | Lex | finished_airing |
+| 45 | **I Want to Love You Till Your Dying Day** | ROLL2 | 7.54 | 6.6 | 6.06 | 3.7 | **7.71** | **7.65** | #53 | 84.1% | Lex | finished_airing |
+| 46 | **GuAn** | Shenman Entertainment | 7.24 | 6.4 | — | — | **7.69** | **7.65** | #62 | 91.2% | Lex | currently_airing |
+| 47 | **Grow Up Show** | A-1 Pictures, Psyde Kick Studio | 7.39 | 7.2 | 6.00 | 3.7 | **7.68** | **7.62** | #69 | 83.5% | Lex | finished_airing |
+| 48 | **Goodbye, Lara** | Kinema Citrus | 7.60 | 6.4 | 6.62 | 3.8 | **7.68** | **7.62** | #50 | 90.2% | Lex | finished_airing |
+| 49 | **Shixiong A Shixiong Final** | Sparkly Key Animation | 8.60 | 6.7 | — | — | **7.65** | **7.58** | #27 | 87.3% | Lex | finished_airing |
+| 50 | **Dou Po Cangqiong: Nian Fan 4** | Motion Magic | 8.52 | 4.9 | — | — | **7.64** | **7.57** | #17 | 90.0% | LLM | finished_airing |

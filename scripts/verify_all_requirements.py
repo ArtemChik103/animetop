@@ -1,0 +1,127 @@
+import glob
+import json
+import os
+
+DATA_DIR = "data"
+COLL_DIR = os.path.join(DATA_DIR, "collections")
+PUB_COLL_DIR = os.path.join("public", "data", "collections")
+
+def run_deep_audit():
+    print("=" * 60)
+    print("RUNNING DEEP AUDIT OF ALL REQUIREMENTS")
+    print("=" * 60)
+
+    # 1. Check all collections exist in both data/ and public/data/
+    colls = sorted(glob.glob(os.path.join(COLL_DIR, "*.json")))
+    print(f"Found {len(colls)} collections in {COLL_DIR}.")
+    assert len(colls) == 12, f"Expected 12 collections, got {len(colls)}"
+
+    total_titles = 0
+    missing_scores = []
+    suspicious_reviews = []
+    season_year_mismatches = []
+    poster_issues = []
+
+    for cpath in colls:
+        fname = os.path.basename(cpath)
+        pub_path = os.path.join(PUB_COLL_DIR, fname)
+        assert os.path.exists(pub_path), f"Missing public collection copy: {pub_path}"
+
+        with open(cpath, encoding="utf-8") as f:
+            items = json.load(f)
+
+        expected_count = 100 if "all_time" in fname else 50
+        assert len(items) == expected_count, f"{fname}: expected {expected_count} items, got {len(items)}"
+        total_titles += len(items)
+
+        # Check collection internal uniqueness
+        seen_cids = set()
+        seen_ctitles = set()
+        for _idx, it in enumerate(items, 1):
+            cid = it.get("id")
+            title = it.get("en") or it.get("title")
+
+            # Duplicates within collection
+            if cid in seen_cids:
+                print(f"DUPLICATE ID in {fname}: ID {cid}, title '{title}'")
+            seen_cids.add(cid)
+
+            t_clean = title.lower().strip()
+            if t_clean in seen_ctitles:
+                print(f"DUPLICATE TITLE in {fname}: title '{title}'")
+            seen_ctitles.add(t_clean)
+
+            # Score check
+            mal_score = it.get("mal_score")
+            cqi = it.get("cqi")
+            if mal_score is None or mal_score <= 0 or not isinstance(mal_score, (int, float)):
+                missing_scores.append((fname, title, mal_score))
+            if cqi is None or cqi <= 0 or not isinstance(cqi, (int, float)):
+                missing_scores.append((fname, title, f"CQI={cqi}"))
+
+            # Season & Year check
+            year = it.get("year")
+            season = it.get("season")
+            if "season_2026_winter" in fname:
+                if year != 2026 or season != "winter":
+                    season_year_mismatches.append((fname, title, year, season))
+            elif "season_2026_spring" in fname:
+                if year != 2026 or season != "spring":
+                    season_year_mismatches.append((fname, title, year, season))
+            elif "season_2026_summer" in fname:
+                if year != 2026 or season != "summer":
+                    season_year_mismatches.append((fname, title, year, season))
+            elif "season_2026_fall" in fname:
+                if year != 2026 or season != "fall":
+                    season_year_mismatches.append((fname, title, year, season))
+            elif fname.startswith("year_"):
+                y_expected = int(fname.split("_")[1].split(".")[0])
+                if year != y_expected:
+                    season_year_mismatches.append((fname, title, year, season))
+
+            # Poster check
+            poster = it.get("poster")
+            if not poster or not isinstance(poster, str) or len(poster) < 5:
+                poster_issues.append((fname, title, poster))
+
+            # Review texts check for synthetic templates
+            for r in it.get("reviews", []):
+                t = str(r.get("text", "")).lower()
+                if "japanese traveler" in t or "famous pizza" in t:
+                    suspicious_reviews.append((fname, title, r.get("username"), t[:80]))
+
+    print(f"\n1. TOTAL PROCESSED ITEMS: {total_titles} across {len(colls)} collections")
+    print(f"2. MISSING SCORES: {len(missing_scores)}")
+    print(f"3. SUSPICIOUS / SYNTHETIC REVIEWS: {len(suspicious_reviews)}")
+    print(f"4. SEASON/YEAR MISMATCHES: {len(season_year_mismatches)}")
+    print(f"5. POSTER ISSUES: {len(poster_issues)}")
+
+    # 6. Check full_aggregated_reviews.json
+    rev_path = os.path.join(DATA_DIR, "full_aggregated_reviews.json")
+    with open(rev_path, encoding="utf-8") as f:
+        rev_db = json.load(f)
+    print(f"\n6. FULL AGGREGATED REVIEWS DB: {len(rev_db)} entries")
+    zero_score_in_db = sum(1 for e in rev_db if not e.get("mal_score") or e.get("mal_score") <= 0)
+    print(f"   Entries with missing mal_score in reviews DB: {zero_score_in_db}")
+
+    pizza_count = 0
+    for e in rev_db:
+        for r in e.get("reviews", []):
+            t = str(r.get("text", "")).lower()
+            if "japanese traveler" in t or "famous pizza" in t:
+                pizza_count += 1
+    print(f"   Synthetic pizza review count in reviews DB: {pizza_count}")
+
+    assert len(missing_scores) == 0, f"Found missing scores: {missing_scores[:5]}"
+    assert len(suspicious_reviews) == 0, f"Found suspicious reviews: {suspicious_reviews[:5]}"
+    assert len(season_year_mismatches) == 0, f"Found season/year mismatches: {season_year_mismatches[:5]}"
+    assert len(poster_issues) == 0, f"Found poster issues: {poster_issues[:5]}"
+    assert zero_score_in_db == 0, f"Found zero scores in reviews DB: {zero_score_in_db}"
+    assert pizza_count == 0, f"Found synthetic reviews in reviews DB: {pizza_count}"
+
+    print("\n" + "=" * 60)
+    print("ALL AUDIT CHECKS PASSED WITH ZERO VIOLATIONS!")
+    print("=" * 60)
+
+if __name__ == "__main__":
+    run_deep_audit()

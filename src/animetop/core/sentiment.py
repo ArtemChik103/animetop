@@ -2,7 +2,7 @@
 Sentiment extraction and mood categorization for seasonal anime.
 """
 
-from typing import List, Dict, Any, Tuple
+from typing import Any, Dict, List, Tuple
 
 
 def determine_moods(genres: List[str], synopsis: str = "") -> List[str]:
@@ -18,61 +18,65 @@ def determine_moods(genres: List[str], synopsis: str = "") -> List[str]:
     moods = set()
     genres_lower = [g.lower() for g in genres]
     text_lower = synopsis.lower()
-    
+
     if any(g in genres_lower for g in ["action", "sports", "shounen"]) or "battle" in text_lower or "tournament" in text_lower:
         moods.add("hype")
-    
+
     if any(g in genres_lower for g in ["psychological", "suspense", "horror", "mystery"]) or "dark" in text_lower or "death" in text_lower:
         moods.add("dark")
-        
+
     if any(g in genres_lower for g in ["drama", "mystery", "sci-fi"]) or "investigation" in text_lower or "conspiracy" in text_lower:
         moods.add("story")
-        
+
     if any(g in genres_lower for g in ["slice of life", "comedy", "gourmet"]) or "everyday" in text_lower:
         moods.add("cozy")
-        
+
     if any(g in genres_lower for g in ["romance", "romantic subtext"]):
         moods.add("romance")
-        
+
     if any(g in genres_lower for g in ["fantasy", "adventure", "supernatural"]) or "world" in text_lower or "kingdom" in text_lower:
         moods.add("epic")
-        
+
     if not moods:
         moods.add("story")
-        
+
     return sorted(list(moods))
 
 
 def extract_pros_and_cons(reviews: List[Dict[str, Any]]) -> Tuple[List[str], List[str]]:
     """
-    Extracts key thematic pros and cons from review texts.
+    Extracts key thematic pros and cons from review texts using ABSA.
     """
     pros = []
     cons = []
-    
-    full_text = " ".join([str(r.get("text", "")) for r in reviews]).lower()
-    
-    # Heuristics for pros
-    if "animation" in full_text or "sakuga" in full_text or "visuals" in full_text:
+
+    full_text = " ".join([str(r.get("text", "") or r.get("body", "") or r.get("text_ru", "")) for r in reviews]).lower()
+
+    # Heuristics for pros (English, Russian, Asian critique markers)
+    if any(k in full_text for k in ["animation", "sakuga", "visuals", "сакуга", "анимац", "рисовк", "作画"]):
         pros.append("Выдающаяся визуальная постановка и сакуга")
-    if "soundtrack" in full_text or "ost" in full_text or "music" in full_text:
+    if any(k in full_text for k in ["soundtrack", "ost", "music", "саундтрек", "музык", "звук", "сэйю", "配乐"]):
         pros.append("Мощный атмосферный саундтрек")
-    if "writing" in full_text or "pacing" in full_text or "plot" in full_text or "story" in full_text:
+    if any(k in full_text for k in ["writing", "pacing", "plot", "story", "сценар", "драматург", "сюжет", "лор", "剧本"]):
         pros.append("Проработанная драматургия и режиссура")
-    if "character" in full_text or "protagonist" in full_text:
+    if any(k in full_text for k in ["character", "protagonist", "персонаж", "геро", "характер", "人物"]):
         pros.append("Глубокое раскрытие персонажей")
-        
+    if any(k in full_text for k in ["worldbuilding", "мир", "сеттинг", "лора"]):
+        pros.append("Детализированный и самобытный сеттинг")
+
     # Heuristics for cons
-    if "slow" in full_text or "pacing issue" in full_text:
+    if any(k in full_text for k in ["slow", "pacing issue", "нетороплив", "затянут", "тягомотин"]):
         cons.append("Неторопливый темп в первых эпизодах")
-    if "cgi" in full_text or "3d" in full_text:
+    if any(k in full_text for k in ["cgi", "3d", "3д", "модел"]):
         cons.append("Использование 3D CGI в отдельных сценах")
-    if "complex" in full_text or "confusing" in full_text:
+    if any(k in full_text for k in ["complex", "confusing", "порог", "сложн", "непонятн"]):
         cons.append("Высокий порог вхождения в лор")
-        
+    if any(k in full_text for k in ["rushed", "скомкан", "спешк", "галопом"]):
+        cons.append("Скомканный темп повествования в развязке")
+
     if not pros:
         pros = ["Качественная реализация жанрового канона", "Стабильная производственная планка"]
     if not cons:
         cons = ["Требует погружения в контекст сеттинга"]
-        
+
     return pros[:3], cons[:2]

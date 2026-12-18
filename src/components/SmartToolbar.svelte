@@ -1,0 +1,367 @@
+<script>
+  import { pluralizeTitles } from '../utils/formatters.js';
+
+  let {
+    searchQuery = $bindable(''),
+    selectedGenre = $bindable('all'),
+    selectedStudio = $bindable('all'),
+    selectedOrigin = $bindable('all'),
+    selectedTier = $bindable('all'),
+    onePerFranchise = $bindable(false),
+    activePreset = $bindable('curator'),
+    viewMode = $bindable('table'), // 'table' | 'grid' | 'topology' | 'whatif' | 'analytics'
+    density = $bindable('comfortable'), // 'compact' | 'comfortable' | 'detailed'
+    genres = [],
+    studios = [],
+    totalCount = 0,
+    filteredCount = 0,
+    bookmarkCount = 0,
+    compareCount = 0,
+    watchlistCount = 0,
+    shareToast = '',
+    onOpenBookmarks = null,
+    onOpenCompare = null,
+    onOpenQuiz = null,
+    onOpenDag = null,
+    onOpenRadar = null,
+    onOpenBinge = null,
+    onOpenWatchlist = null,
+    onShareLink = null,
+  } = $props();
+
+  let hasActiveFilters = $derived(
+    selectedGenre !== 'all' ||
+    selectedStudio !== 'all' ||
+    selectedOrigin !== 'all' ||
+    selectedTier !== 'all' ||
+    searchQuery.trim().length > 0
+  );
+
+  function resetFilters() {
+    searchQuery = '';
+    selectedGenre = 'all';
+    selectedStudio = 'all';
+    selectedOrigin = 'all';
+    selectedTier = 'all';
+  }
+</script>
+
+<div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-3.5 sm:p-4 shadow-xl backdrop-blur-md space-y-3.5">
+  <!-- Row 1: Search Bar + View Mode Switcher -->
+  <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+    <!-- Search Bar -->
+    <div class="relative flex-1 min-w-0">
+      <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+      </div>
+      <input
+        type="text"
+        bind:value={searchQuery}
+        placeholder="Быстрый поиск по названию, студии или жанру..."
+        class="w-full pl-10 pr-9 py-2.5 text-xs rounded-xl border border-slate-700/80 bg-slate-950/70 text-slate-200 placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 transition"
+      />
+      {#if searchQuery}
+        <button
+          type="button"
+          aria-label="Очистить поиск"
+          onclick={() => searchQuery = ''}
+          class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-300 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      {/if}
+    </div>
+
+    <!-- View Mode Switcher (responsive 2x2 grid on mobile, single row on sm+) -->
+    <div class="grid grid-cols-2 sm:inline-flex items-center rounded-xl border border-slate-700/80 bg-slate-950/70 p-1 gap-1 sm:gap-0.5 shrink-0">
+      <button
+        type="button"
+        onclick={() => viewMode = 'table'}
+        class="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'table' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" /></svg>
+        <span>Таблица</span>
+      </button>
+
+      <button
+        type="button"
+        onclick={() => viewMode = 'grid'}
+        class="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'grid' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+        <span>Карточки</span>
+      </button>
+
+      <button
+        type="button"
+        onclick={() => viewMode = 'topology'}
+        class="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'topology' ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+        <span>Топология 2D/3D</span>
+      </button>
+
+      <button
+        type="button"
+        onclick={() => viewMode = 'whatif'}
+        class="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'whatif' ? 'bg-amber-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+        <span>What-If</span>
+      </button>
+
+      <button
+        type="button"
+        onclick={() => viewMode = 'analytics'}
+        class="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'analytics' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 13h4v8H3v-8zm7-9h4v17h-4V4zm7 5h4v12h-4V9z" /></svg>
+        <span>Аналитика</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Row 2: CQI Analytical Tools & Personal Drawers -->
+  <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-800/80">
+    <div class="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        onclick={onOpenQuiz}
+        class="flex items-center gap-1.5 rounded-xl border border-indigo-700/60 bg-indigo-950/70 px-3 py-1.5 text-xs font-semibold text-indigo-300 hover:text-white hover:bg-indigo-900/60 transition shadow-sm cursor-pointer"
+        title="Настроить личные предпочтения через байесовский бандит"
+      >
+        <span>Квиз вкусов</span>
+      </button>
+
+      <button
+        type="button"
+        onclick={onOpenDag}
+        class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-600 transition cursor-pointer"
+        title="Открыть граф франшиз и дисконт сиквелов"
+      >
+        <span>Граф франшиз</span>
+      </button>
+
+      <button
+        type="button"
+        onclick={onOpenRadar}
+        class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-600 transition cursor-pointer"
+        title="Открыть 5D радар совместимости вкусов"
+      >
+        <span>Радар 5D</span>
+      </button>
+
+      <button
+        type="button"
+        onclick={onOpenBinge}
+        class="flex items-center gap-1.5 rounded-xl border border-indigo-700/60 bg-indigo-950/70 px-3 py-1.5 text-xs font-semibold text-indigo-300 hover:text-white hover:bg-indigo-900/60 transition shadow-sm cursor-pointer"
+        title="Выбрать режим просмотра: залпом или по серии в неделю"
+      >
+        <span>Режим просмотра</span>
+      </button>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        onclick={onOpenWatchlist}
+        class="flex items-center gap-1.5 rounded-xl border border-emerald-700/60 bg-emerald-950/50 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:text-white hover:bg-emerald-900/60 transition cursor-pointer"
+        title="Импорт MAL XML и скрытие просмотренных тайтлов (локально)"
+      >
+        <span>Мои просмотры</span>
+        {#if watchlistCount > 0}
+          <span class="rounded-full bg-emerald-500/20 text-emerald-300 px-1.5 py-0.2 text-[10px] font-bold border border-emerald-500/40">
+            {watchlistCount}
+          </span>
+        {/if}
+      </button>
+
+      <button
+        type="button"
+        onclick={onShareLink}
+        class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-600 transition cursor-pointer"
+        title="Скопировать ссылку на текущий вид, пресет и фильтры"
+      >
+        <span>{shareToast || 'Поделиться'}</span>
+      </button>
+
+      <button
+        type="button"
+        onclick={onOpenBookmarks}
+        class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-600 transition cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
+        <span>Закладки</span>
+        {#if bookmarkCount > 0}
+          <span class="rounded-full bg-amber-500/20 text-amber-300 px-1.5 py-0.2 text-[10px] font-bold border border-amber-500/40">
+            {bookmarkCount}
+          </span>
+        {/if}
+      </button>
+
+      <button
+        type="button"
+        onclick={onOpenCompare}
+        class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-600 transition cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+        <span>Сравнить</span>
+        {#if compareCount > 0}
+          <span class="rounded-full bg-indigo-500/20 text-indigo-300 px-1.5 py-0.2 text-[10px] font-bold border border-indigo-500/40">
+            {compareCount}
+          </span>
+        {/if}
+      </button>
+    </div>
+  </div>
+
+  <!-- Row 3: Dropdowns (Genre, Studio, Origin, Tier) + Density Toggle + Filter Status -->
+  <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-800/80">
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- Genre filter -->
+      <select
+        aria-label="Фильтр по жанру"
+        bind:value={selectedGenre}
+        class="max-w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-300 focus:border-indigo-500 focus:outline-none"
+      >
+        <option value="all">Все жанры</option>
+        {#each genres as g}
+          <option value={g}>{g}</option>
+        {/each}
+      </select>
+
+      <!-- Studio filter -->
+      <select
+        aria-label="Фильтр по студии"
+        bind:value={selectedStudio}
+        class="max-w-[180px] sm:max-w-[220px] rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-300 focus:border-indigo-500 focus:outline-none"
+      >
+        <option value="all">Все студии</option>
+        {#each studios as s}
+          <option value={s}>{s}</option>
+        {/each}
+      </select>
+
+      <!-- Origin filter (Anime vs Donghua) -->
+      <select
+        aria-label="Фильтр по стране релиза"
+        bind:value={selectedOrigin}
+        class="max-w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-300 focus:border-indigo-500 focus:outline-none"
+      >
+        <option value="all">Все релизы</option>
+        <option value="anime">Только аниме (JP)</option>
+        <option value="donghua">Только дунхуа (CN)</option>
+      </select>
+
+      <!-- 3-Preset Scoring Lens Switcher -->
+      <div class="inline-flex flex-wrap items-center rounded-xl border border-slate-700/80 bg-slate-950/80 p-0.5 gap-0.5" role="group" aria-label="Пресет формулы рейтинга">
+        <button
+          type="button"
+          aria-pressed={activePreset === 'curator'}
+          onclick={() => (activePreset = 'curator')}
+          title="Кураторский CQI v1.3 (ядро v1.2): Знатоки 65% (до 75%) / Запад 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (до +0.28), критики до 28%, живой ранг (0.40·SE)"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer whitespace-nowrap {activePreset === 'curator'
+            ? 'bg-emerald-600/90 text-white shadow'
+            : 'text-slate-400 hover:text-slate-200'}"
+        >
+          Кураторский
+        </button>
+        <button
+          type="button"
+          aria-pressed={activePreset === 'critics'}
+          onclick={() => (activePreset = 'critics')}
+          title="Выбор критиков: Знатоки 75% (до 82%) / Запад 25%, усиленные CultResidual, Excess 10s и Δ_niche, критики до 38%, мягкий α_seq=0.06"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer whitespace-nowrap {activePreset === 'critics'
+            ? 'bg-cyan-600/90 text-white shadow'
+            : 'text-slate-400 hover:text-slate-200'}"
+        >
+          Выбор критиков
+        </button>
+        <button
+          type="button"
+          aria-pressed={activePreset === 'hall_of_fame'}
+          onclick={() => (activePreset = 'hall_of_fame')}
+          title="Строгий Зал славы (v1.0): 50/50 Запад/Восток, без нишевых/культовых надбавок, 1.25·SE, полный сиквел-штраф α_seq=0.18"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer whitespace-nowrap {activePreset === 'hall_of_fame'
+            ? 'bg-amber-600/90 text-white shadow'
+            : 'text-slate-400 hover:text-slate-200'}"
+        >
+          Зал славы
+        </button>
+      </div>
+
+      <!-- 1 entry per franchise toggle -->
+      <button
+        type="button"
+        aria-pressed={onePerFranchise}
+        onclick={() => (onePerFranchise = !onePerFranchise)}
+        title="Оставить по одному лучшему тайтлу на каждую франшизу (скрывает дублирующиеся сиквелы)"
+        class="rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition {onePerFranchise
+          ? 'border-emerald-500/60 bg-emerald-500/20 text-emerald-300 shadow-sm shadow-emerald-950'
+          : 'border-slate-700 bg-slate-950 text-slate-400 hover:border-slate-600 hover:text-slate-200'}"
+      >
+        1 запись на франшизу
+      </button>
+
+      <!-- Tier / Category filter -->
+      <select
+        aria-label="Фильтр по категории качества"
+        bind:value={selectedTier}
+        class="max-w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-300 focus:border-indigo-500 focus:outline-none"
+      >
+        <option value="all">Все категории качества</option>
+        <option value="top10">Топ-10</option>
+        <option value="curated">Кураторский Топ-20</option>
+        <option value="gems">Скрытые самородки (Gems)</option>
+        <option value="dpp">DPP-подборка (Разнообразие)</option>
+        <option value="wars">Поляризованные тайтлы (WAR)</option>
+      </select>
+
+      {#if hasActiveFilters}
+        <button
+          type="button"
+          onclick={resetFilters}
+          class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 hover:text-white hover:bg-slate-700 transition cursor-pointer"
+        >
+          Сбросить фильтры
+        </button>
+      {/if}
+    </div>
+
+    <div class="flex items-center gap-2.5 ml-auto">
+      {#if hasActiveFilters && (viewMode === 'table' || viewMode === 'grid')}
+        <span class="text-[11px] font-mono text-slate-400">
+          Найдено: <strong class="text-indigo-300">{filteredCount}</strong> {pluralizeTitles(filteredCount)} из {totalCount}
+        </span>
+      {/if}
+
+      <!-- Density toggle (visible in grid mode) -->
+      {#if viewMode === 'grid'}
+        <div class="flex items-center gap-1 bg-slate-950 rounded-lg p-1 border border-slate-800">
+          <span class="text-[10px] text-slate-500 px-1 font-semibold uppercase">Плотность:</span>
+          <button
+            type="button"
+            onclick={() => density = 'compact'}
+            class="px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer {density === 'compact' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'}"
+          >
+            Компакт
+          </button>
+          <button
+            type="button"
+            onclick={() => density = 'comfortable'}
+            class="px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer {density === 'comfortable' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'}"
+          >
+            Комфорт
+          </button>
+          <button
+            type="button"
+            onclick={() => density = 'detailed'}
+            class="px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer {density === 'detailed' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'}"
+          >
+            Детально
+          </button>
+        </div>
+      {/if}
+    </div>
+  </div>
+</div>

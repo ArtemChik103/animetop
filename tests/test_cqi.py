@@ -3,21 +3,14 @@ Unit tests for CQI 2.0 mathematical model, Bayesian weights,
 polarization index (sigma), and ranking monotonicity.
 """
 
-import os
 import json
-import pytest
+import os
 import sys
 
 # Ensure src is in python path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
 
-from animetop.core.cqi import (
-    calculate_cqi,
-    calculate_cqi_weights,
-    calculate_sigma,
-    calculate_trimmed_mean,
-    calculate_helpfulness_weighted_mean
-)
+from animetop.core.cqi import calculate_cqi_weights, calculate_sigma, calculate_trimmed_mean
 
 
 def test_weights_sum_to_one():
@@ -38,21 +31,25 @@ def test_bayesian_growth():
 
 
 def test_cqi_monotonicity_top50():
-    """Verify that the enriched dataset is strictly monotonic by CQI descending."""
+    """Verify that the enriched dataset is strictly monotonic by CQI_rank descending."""
     data_path = os.path.abspath(
         os.path.join(os.path.dirname(__file__), "..", "data", "anime_top50_enriched.json")
     )
-    with open(data_path, "r", encoding="utf-8") as f:
+    with open(data_path, encoding="utf-8") as f:
         data = json.load(f)
 
     assert len(data) == 50, f"Expected 50 anime items, got {len(data)}"
 
-    prev_cqi = float("inf")
+    prev_rank_score = float("inf")
     for i, item in enumerate(data, 1):
+        rank_score = float(item.get("cqi_rank", item["cqi"]))
         cqi = float(item["cqi"])
         assert item["rank"] == i, f"Rank mismatch at index {i}: {item['rank']}"
-        assert cqi <= prev_cqi, f"Monotonicity violation at rank #{i}: {cqi} > {prev_cqi}"
-        prev_cqi = cqi
+        assert 1.0 <= cqi <= 10.0, f"Out-of-bounds CQI at rank #{i}: {cqi}"
+        assert rank_score <= prev_rank_score + 1e-6, (
+            f"Monotonicity violation at rank #{i}: {rank_score} > {prev_rank_score}"
+        )
+        prev_rank_score = rank_score
 
 
 def test_sigma_consensus_thresholds():

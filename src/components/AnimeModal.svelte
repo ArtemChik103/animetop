@@ -1,0 +1,174 @@
+<script>
+  import { handleImageError } from '../utils/imageFallback.js';
+  import ModalAspectsTab from './modal/ModalAspectsTab.svelte';
+  import ModalConsensusTab from './modal/ModalConsensusTab.svelte';
+  import ModalCulturalTab from './modal/ModalCulturalTab.svelte';
+  import ModalMetrologyTab from './modal/ModalMetrologyTab.svelte';
+  import ModalOverviewTab from './modal/ModalOverviewTab.svelte';
+
+  let { anime = null, animeList = [], onSelectAnime = null, onClose = null } = $props();
+  let activeTab = $state('overview');
+  let lastAnimeId = null;
+
+  $effect(() => {
+    const curId = anime?.id ?? null;
+    if (curId && curId !== lastAnimeId) {
+      lastAnimeId = curId;
+      activeTab = 'overview';
+    }
+  });
+
+  const TABS = [
+    { id: 'overview', label: 'Обзор и Водопад CQI', accent: 'indigo' },
+    { id: 'aspects', label: '5-Осевой профиль (ABSA)' },
+    { id: 'stats', label: 'Гистограмма 1–10 и Удержание', accent: 'cyan' },
+    { id: 'franchise', label: 'Франшиза и Ожидания (EDT)' },
+    { id: 'cultural', label: 'Кросс-платформа и Отзывы' },
+  ];
+
+  function tabClass(tab) {
+    const isActive = activeTab === tab.id;
+    if (tab.accent === 'cyan') {
+      return isActive
+        ? 'bg-gradient-to-r from-cyan-600 to-indigo-600 text-white font-bold shadow-md'
+        : 'bg-cyan-950/40 text-cyan-300 border border-cyan-700/40 hover:bg-cyan-900/60';
+    }
+    if (tab.accent === 'indigo') {
+      return isActive
+        ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold shadow-md'
+        : 'bg-indigo-950/40 text-indigo-300 border border-indigo-700/40 hover:bg-indigo-900/60';
+    }
+    return isActive
+      ? 'bg-indigo-600 text-white'
+      : 'bg-slate-800/70 text-slate-400 hover:text-slate-200';
+  }
+
+  function handleKeydown(e) {
+    if (anime && e.key === 'Escape') {
+      onClose?.();
+    }
+  }
+</script>
+
+<svelte:window onkeydown={handleKeydown} />
+
+{#if anime}
+  <div class="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+    <button
+      type="button"
+      class="fixed inset-0 w-full h-full cursor-default -z-10 bg-transparent border-0"
+      onclick={() => onClose?.()}
+      aria-label="Закрыть карточку"
+    ></button>
+    <div
+      role="dialog"
+      aria-modal="true"
+      class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-700/80 bg-slate-900 shadow-2xl text-slate-100 flex flex-col"
+    >
+      <button
+        onclick={onClose}
+        aria-label="Закрыть карточку"
+        class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-800/80 text-slate-400 hover:bg-slate-700 hover:text-white transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Hero Header -->
+      <div class="p-6 sm:p-8 bg-gradient-to-b from-indigo-950/40 to-transparent border-b border-slate-800">
+        <div class="flex flex-col sm:flex-row gap-5 items-start">
+          <img
+            src={anime.poster || anime.image}
+            alt={anime.en}
+            class="h-44 w-32 shrink-0 rounded-2xl object-cover border-2 border-slate-700 shadow-2xl bg-slate-900"
+            referrerpolicy="no-referrer"
+            onerror={(e) => handleImageError(e, anime.en, anime.primary_genre, anime.studio)}
+          />
+
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="rounded-lg bg-indigo-500/20 text-indigo-300 font-mono text-xs font-bold px-2.5 py-1 border border-indigo-500/30">
+                Ранг #{anime.rank}
+              </span>
+              {#if anime.is_donghua || anime.country === 'CN'}
+                <span class="rounded bg-rose-500/20 text-rose-300 text-xs font-bold px-2 py-0.5 border border-rose-500/40">ДУНХУА (CN)</span>
+              {/if}
+              <span class="text-xs text-slate-400 font-semibold uppercase">{anime.studio}</span>
+              <span class="text-slate-600">•</span>
+              <span class="text-xs text-slate-400">{anime.episodes_label || `${anime.episodes_total || 12} эп.`}</span>
+              {#if anime.is_dpp_diverse_pick}
+                <span class="rounded bg-indigo-500/20 text-indigo-300 text-xs font-bold px-2 py-0.5 border border-indigo-500/40">DPP PICK</span>
+              {/if}
+              {#if anime.is_hidden_gem}
+                <span class="rounded bg-emerald-500/20 text-emerald-400 text-xs font-bold px-2 py-0.5 border border-emerald-500/40">GEM</span>
+              {/if}
+              {#if anime.is_review_bombed}
+                <span class="rounded bg-rose-500/20 text-rose-400 text-xs font-bold px-2 py-0.5 border border-rose-500/40">WAR</span>
+              {/if}
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">{anime.en}</h2>
+            {#if anime.ru}
+              <div class="text-sm text-slate-400 mt-0.5 font-medium">{anime.ru}</div>
+            {/if}
+
+            <div class="mt-4 flex flex-wrap gap-3">
+              <div class="rounded-xl bg-emerald-950/80 border border-emerald-700/60 px-3 py-1.5 text-center">
+                <div class="text-[10px] uppercase font-bold text-emerald-300">Honest CQI</div>
+                <div class="text-xl font-black text-emerald-400 font-mono">{anime.cqi?.toFixed(3)}</div>
+              </div>
+              <div class="rounded-xl bg-cyan-950/70 border border-cyan-700/50 px-3 py-1.5 text-center" title="Консервативный ранг-скор с поправкой на возраст">
+                <div class="text-[10px] uppercase font-bold text-cyan-300">CQI_rank</div>
+                <div class="text-xl font-black text-cyan-300 font-mono">{(anime.cqi_rank ?? anime.cqi)?.toFixed(3)}</div>
+              </div>
+              {#if anime.kemeny_rank}
+                <div class="rounded-xl bg-purple-950/80 border border-purple-700/60 px-3 py-1.5 text-center" title="Ранг Кондорсе Kemeny-Young">
+                  <div class="text-[10px] uppercase font-bold text-purple-300">Kemeny</div>
+                  <div class="text-xl font-black text-purple-300 font-mono">#{anime.kemeny_rank}</div>
+                </div>
+              {/if}
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-1.5 text-center">
+                <div class="text-[10px] uppercase font-bold text-slate-400">MAL</div>
+                <div class="text-xl font-bold text-slate-200 font-mono">{anime.mal_score?.toFixed(2)}</div>
+              </div>
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-1.5 text-center">
+                <div class="text-[10px] uppercase font-bold text-slate-400">Дельта</div>
+                <div class="text-xl font-bold font-mono {anime.delta > 0 ? 'text-emerald-400' : anime.delta < 0 ? 'text-rose-400' : 'text-slate-300'}">
+                  {anime.delta > 0 ? '+' : ''}{anime.delta?.toFixed(3)}
+                </div>
+              </div>
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-1.5 text-center">
+                <div class="text-[10px] uppercase font-bold text-slate-400">Удержание</div>
+                <div class="text-xl font-bold text-slate-200 font-mono">{anime.retention?.retention_rate}%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-2 border-t border-slate-800/80 pt-4 text-xs font-semibold">
+          {#each TABS as tab}
+            <button onclick={() => activeTab = tab.id} class="rounded-lg px-3 py-1.5 transition cursor-pointer {tabClass(tab)}">
+              {tab.label}
+            </button>
+          {/each}
+        </div>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="p-6 sm:p-8 space-y-6">
+        {#if activeTab === 'overview'}
+          <ModalOverviewTab {anime} />
+        {:else if activeTab === 'aspects'}
+          <ModalAspectsTab {anime} />
+        {:else if activeTab === 'stats'}
+          <ModalMetrologyTab {anime} />
+        {:else if activeTab === 'franchise'}
+          <ModalConsensusTab {anime} {animeList} {onSelectAnime} />
+        {:else if activeTab === 'cultural'}
+          <ModalCulturalTab {anime} />
+        {/if}
+      </div>
+    </div>
+  </div>
+{/if}

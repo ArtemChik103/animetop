@@ -3,7 +3,7 @@ Official titles database and resolution rules for MyAnimeList.
 Enforces Rule #2: ZERO manual machine translations; use strictly official licensed names.
 """
 
-from typing import Dict, Optional
+from typing import Dict
 
 # Official English licensed names map
 OFFICIAL_TITLES_MAP: Dict[int, str] = {

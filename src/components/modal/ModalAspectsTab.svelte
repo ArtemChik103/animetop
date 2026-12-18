@@ -1,0 +1,66 @@
+<script>
+  import { formatAspectLabel } from '../../utils/formatters.js';
+
+  let { anime } = $props();
+  const AXES = ['plot', 'animation', 'sound', 'characters', 'pacing'];
+</script>
+
+<div class="space-y-6">
+  <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div>
+        <h3 class="text-base font-bold text-white">5-Осевой профиль аспектов (Честный ABSA)</h3>
+        <p class="text-xs text-slate-400 mt-0.5">
+          Оценки выводятся только из реальных текстов рецензий при наличии ≥ 5 упоминаний аспекта; среднее аспектов не подгоняется под CQI тайтла.
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        {#if anime.absa_source?.startsWith('llm:')}
+          <span class="rounded-lg bg-emerald-500/20 px-2 py-1 text-[10px] font-mono font-bold text-emerald-300 border border-emerald-500/40" title={anime.absa_source}>
+            LLM ABSA
+          </span>
+        {/if}
+        {#if anime.aspect_score !== null && anime.aspect_score !== undefined}
+          <span class="rounded-lg bg-indigo-500/20 px-2.5 py-1 text-xs font-mono font-bold text-indigo-300 border border-indigo-500/40">
+            Среднее: {Number(anime.aspect_score).toFixed(2)}
+          </span>
+        {/if}
+      </div>
+    </div>
+
+    {#if anime.aspects}
+      <div class="space-y-3.5">
+        {#each AXES as k}
+          {@const rawVal = anime.aspects[k]}
+          {@const score = rawVal === null || rawVal === undefined ? null : Number(typeof rawVal === 'object' ? rawVal.score : rawVal)}
+          {@const mentions = anime.aspect_mentions?.[k] ?? 0}
+          {@const conf = anime.aspect_confidence?.[k] || (score === null ? 'insufficient' : 'medium')}
+          <div>
+            <div class="flex justify-between items-center text-xs font-semibold mb-1 gap-2">
+              <div class="flex items-center gap-2">
+                <span class="{score === null ? 'text-slate-500' : 'text-slate-200'} tracking-wide">
+                  {formatAspectLabel(k)}
+                </span>
+                <span class="text-[10px] font-mono px-1.5 py-0.2 rounded border {score === null ? 'bg-slate-900 text-slate-500 border-slate-800' : conf === 'high' ? 'bg-emerald-950/50 text-emerald-400 border-emerald-800/50' : 'bg-slate-900 text-slate-400 border-slate-700'}">
+                  {mentions} упом.
+                </span>
+              </div>
+              {#if score === null}
+                <span class="font-mono text-slate-500 text-xs">Недостаточно данных (&lt; 5 упом.)</span>
+              {:else}
+                <span class="font-mono text-indigo-400 font-bold">{score.toFixed(2)} / 10.0</span>
+              {/if}
+            </div>
+            <div class="h-2 w-full rounded-full bg-slate-800/90 overflow-hidden">
+              {#if score === null}
+                <div class="h-full bg-slate-700/40 rounded-full w-full"></div>
+              {:else}
+                <div class="h-full bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full" style="width: {Math.min(100, score * 10)}%"></div>
+              {/if}
+            </div>
+          </div>
+        {/each}
+      </div>
+    {/if}
+  </div>
+</div>

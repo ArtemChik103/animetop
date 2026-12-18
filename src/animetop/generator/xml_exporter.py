@@ -5,10 +5,14 @@ Allows 1-click importing of top titles and bookmarks directly into MAL / Shikimo
 
 import time
 import xml.sax.saxutils as saxutils
-from typing import List, Dict, Any
+from typing import Any, Dict, List
 
 
-def generate_mal_xml(anime_items: List[Dict[str, Any]], user_name: str = "AnimeTopUser") -> str:
+def generate_mal_xml(
+    anime_items: List[Dict[str, Any]],
+    user_name: str = "AnimeTopUser",
+    collection_label: str = "Summer 2026",
+) -> str:
     """
     Generates standard MyAnimeList XML export file.
     """
@@ -37,13 +41,14 @@ def generate_mal_xml(anime_items: List[Dict[str, Any]], user_name: str = "AnimeT
         cat = item.get("category", "TV")
         cqi = item.get("cqi", 0.0)
         rank = item.get("rank", 0)
-        tags = f"AnimeTop Summer 2026 Rank #{rank} | CQI: {cqi}"
+        label = item.get("collection_id") or collection_label
+        tags = f"AnimeTop {label} Rank #{rank} | CQI: {cqi}"
 
         xml_lines.extend([
             '  <anime>',
             f'    <series_animedb_id>{aid}</series_animedb_id>',
             f'    <series_title><![CDATA[{title}]]></series_title>',
-            f'    <series_type>{cat}</series_type>',
+            f'    <series_type>{saxutils.escape(str(cat))}</series_type>',
             '    <series_episodes>0</series_episodes>',
             '    <my_id>0</my_id>',
             '    <my_watched_episodes>0</my_watched_episodes>',

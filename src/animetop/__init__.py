@@ -1,6 +1,6 @@
 """
-AnimeTop: MyAnimeList Season Audit & Adaptive CQI 2.0 Ranking System
+AnimeTop: MyAnimeList Season Audit & Honest CQI v1.3 Ranking System
 """
 
-__version__ = "2.0.0"
+__version__ = "1.3.0"
 __author__ = "Antigravity Team"

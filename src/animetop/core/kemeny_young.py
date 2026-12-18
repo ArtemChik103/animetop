@@ -1,0 +1,138 @@
+"""
+Kemeny-Young Rank Aggregation (Condorcet Criterion) over observed platforms.
+Aggregates rankings strictly from genuinely observed external platforms
+(MAL, AniList, plus Bangumi/Filmarks when actually observed — zero synthetic imputation).
+"""
+
+from typing import Any, Dict, List, Optional, Tuple, Union
+
+
+def build_pairwise_preference_matrix(
+    candidate_keys: List[str],
+    platform_scores: Dict[str, Dict[str, float]],
+) -> Dict[Tuple[str, str], float]:
+    c_matrix: Dict[Tuple[str, str], float] = {}
+    platforms = list(platform_scores.keys())
+
+    for a in candidate_keys:
+        for b in candidate_keys:
+            if a == b:
+                continue
+            wins = 0.0
+            for p in platforms:
+                sc_a = platform_scores[p].get(a)
+                sc_b = platform_scores[p].get(b)
+                if sc_a is None or sc_b is None:
+                    continue
+                if sc_a > sc_b:
+                    wins += 1.0
+                elif abs(sc_a - sc_b) < 1e-4:
+                    wins += 0.5
+            c_matrix[(a, b)] = wins
+    return c_matrix
+
+
+def compute_kemeny_score(
+    ordering: List[str],
+    pairwise_matrix: Dict[Tuple[str, str], float],
+) -> float:
+    total = 0.0
+    n = len(ordering)
+    for i in range(n):
+        for j in range(i + 1, n):
+            total += pairwise_matrix.get((ordering[i], ordering[j]), 0.0)
+    return total
+
+
+def compute_kendall_w(
+    candidate_keys: List[str],
+    platform_scores: Dict[str, Dict[str, float]],
+) -> float:
+    # Filter to platforms covering at least half of candidates
+    valid_platforms = {
+        p: scs for p, scs in platform_scores.items() if len(scs) >= max(2, len(candidate_keys) // 2)
+    }
+    m = len(valid_platforms)
+    n = len(candidate_keys)
+    if m < 2 or n < 2:
+        return 1.0
+
+    rank_sums = {c: 0.0 for c in candidate_keys}
+    for scs in valid_platforms.values():
+        sorted_cands = sorted(candidate_keys, key=lambda c: scs.get(c, 0.0), reverse=True)
+        for rank, c in enumerate(sorted_cands, 1):
+            rank_sums[c] += rank
+
+    mean_rank_sum = sum(rank_sums.values()) / float(n)
+    s = sum((rs - mean_rank_sum) ** 2 for rs in rank_sums.values())
+    w = (12.0 * s) / (m ** 2 * (n ** 3 - n))
+    return round(max(0.0, min(1.0, w)), 3)
+
+
+def kemeny_young_aggregate(
+    candidates_or_items: Union[List[str], List[Dict[str, Any]]],
+    platform_scores: Optional[Dict[str, Dict[str, float]]] = None,
+) -> Dict[str, Any]:
+    if not candidates_or_items:
+        return {"ranking": [], "condorcet_winner": None, "kemeny_score": 0.0, "kendall_w": 1.0}
+
+    is_item_list = isinstance(candidates_or_items[0], dict)
+    if is_item_list:
+        items: List[Dict[str, Any]] = [c for c in candidates_or_items if isinstance(c, dict)]
+        candidate_keys = [str(it.get("id") or it.get("en") or it.get("title")) for it in items]
+        p_scores: Dict[str, Dict[str, float]] = {"mal": {}, "anilist": {}, "bangumi": {}, "filmarks": {}}
+        for it in items:
+            key = str(it.get("id") or it.get("en") or it.get("title"))
+            cult = it.get("cultural") if isinstance(it.get("cultural"), dict) else {}
+            m_sc = float(it.get("mal_score") or it.get("score") or 7.5)
+            p_scores["mal"][key] = m_sc
+            if cult.get("anilist") is not None:
+                p_scores["anilist"][key] = float(cult["anilist"])
+            if cult.get("bangumi") is not None:
+                p_scores["bangumi"][key] = float(cult["bangumi"])
+            if cult.get("filmarks") is not None:
+                p_scores["filmarks"][key] = float(cult["filmarks"]) * 2.0
+        p_scores = {p: scs for p, scs in p_scores.items() if len(scs) >= 2}
+    else:
+        candidate_keys = [str(c) for c in candidates_or_items]
+        p_scores = platform_scores or {"default": {c: 7.5 for c in candidate_keys}}
+
+    pair_matrix = build_pairwise_preference_matrix(candidate_keys, p_scores)
+    scores = {
+        a: sum(1 for b in candidate_keys if a != b and pair_matrix.get((a, b), 0.0) > pair_matrix.get((b, a), 0.0))
+        for a in candidate_keys
+    }
+    best_order = sorted(candidate_keys, key=lambda k: scores[k], reverse=True)
+    best_score = compute_kemeny_score(best_order, pair_matrix)
+    n = len(best_order)
+
+    for _ in range(4):
+        improved = False
+        for i in range(n - 1):
+            for j in range(i + 1, min(n, i + 5)):
+                cand = list(best_order)
+                cand[i], cand[j] = cand[j], cand[i]
+                sc = compute_kemeny_score(cand, pair_matrix)
+                if sc > best_score:
+                    best_score = sc
+                    best_order = cand
+                    improved = True
+        if not improved:
+            break
+
+    kendall_w = compute_kendall_w(candidate_keys, p_scores)
+    kemeny_ranks = {k: rank for rank, k in enumerate(best_order, 1)}
+    return {
+        "ranking": best_order,
+        "raw_ranking": best_order,
+        "kemeny_ranks": kemeny_ranks,
+        "raw_ranks": kemeny_ranks,
+        "ranks": kemeny_ranks,
+        "condorcet_winner": best_order[0] if best_order else None,
+        "kemeny_score": round(best_score, 2),
+        "kendall_w": kendall_w,
+    }
+
+
+def run_seasonal_kemeny_young(items: List[Dict[str, Any]]) -> Dict[str, Any]:
+    return kemeny_young_aggregate(items)

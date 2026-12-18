@@ -1,14 +1,23 @@
 {
   "name": "animetop",
-  "version": "2.0.0",
-  "description": "MyAnimeList Season Audit & Adaptive CQI 2.0 Ranking System",
+  "version": "1.3.0",
+  "description": "MyAnimeList Season Audit & Honest CQI v1.3 Ranking System (5 Platforms + LLM ABSA + Astro + Svelte 5)",
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "python src/main.py serve",
-    "serve": "python src/main.py serve",
-    "build": "python src/main.py build",
-    "test": "pytest",
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "start": "astro preview --host 127.0.0.1 --port 4321",
+    "serve": "astro preview --host 127.0.0.1 --port 4321",
+    "build": "python src/main.py enrich && astro build",
+    "build:collections": "python scripts/build_all_collections.py",
+    "astro:build": "astro build",
+    "check": "astro check && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test:frontend": "node --test tests/frontend/*.test.mjs",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "enrich": "python src/main.py enrich",
+    "test": "pytest -n auto",
+    "test:fast": "pytest -n auto -m \"not e2e\"",
     "export:xml": "python src/main.py export --format xml",
     "export:json": "python src/main.py export --format json"
   },
@@ -18,8 +27,21 @@
     "ranking",
     "cqi",
     "audit",
-    "statistics"
+    "statistics",
+    "astro",
+    "svelte5",
+    "tailwindcss"
   ],
   "author": "Antigravity Team",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/svelte": "^9.1.7",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.5.2",
+    "lucide-svelte": "^1.0.1",
+    "svelte": "^5.57.1",
+    "svelte-check": "^4.7.8",
+    "tailwindcss": "^4.3.3"
+  }
 }

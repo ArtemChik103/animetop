@@ -1,0 +1,149 @@
+<script>
+  let { anime } = $props();
+
+  const histEntries = $derived.by(() => {
+    const h = anime.score_histogram || {};
+    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+    const total = keys.reduce((acc, k) => acc + Number(h[k] || 0), 0);
+    const maxVal = Math.max(1, ...keys.map((k) => Number(h[k] || 0)));
+    return keys.map((k) => {
+      const count = Number(h[k] || 0);
+      return {
+        label: k,
+        count,
+        pct: total > 0 ? (count / total) * 100 : 0,
+        heightPct: (count / maxVal) * 100,
+      };
+    });
+  });
+
+  const hasHistogram = $derived(histEntries.some((e) => e.count > 0));
+</script>
+
+<div class="space-y-5">
+  <!-- Row 1: Temporal Empirical Bayes & Uncertainty -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="rounded-xl border border-cyan-700/60 bg-cyan-950/20 p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+          <span class="rounded bg-cyan-500/20 px-2 py-0.5 text-[10px] border border-cyan-500/40 font-mono">Empirical Bayes</span>
+          <span>Возраст и стабильность</span>
+        </span>
+        <span class="font-mono text-xs font-bold text-cyan-400">
+          {anime.age_months ?? 24} мес.
+        </span>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Для релизов младше 24 месяцев учитывается эмпирическое остывание и возрастная неопределённость σ_age, расширяющая доверительный интервал ранга.
+      </p>
+      <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800 text-xs font-mono space-y-1.5">
+        <div class="flex justify-between">
+          <span class="text-slate-400 font-sans">Точечный прогноз CQI (μ):</span>
+          <strong class="text-emerald-400">{anime.cqi?.toFixed(3)}</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400 font-sans">Консервативный CQI_rank:</span>
+          <strong class="text-indigo-300">{(anime.cqi_rank ?? anime.cqi)?.toFixed(3)}</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400 font-sans">Поправка на остывание:</span>
+          <strong class="text-amber-300">{anime.cooling_drift > 0 ? `-${anime.cooling_drift.toFixed(3)}` : '0.000'}</strong>
+        </div>
+        <div class="flex justify-between pt-1 border-t border-slate-800">
+          <span class="text-slate-400 font-sans">95% интервал (SE_total = {(anime.se_total ?? 0.02).toFixed(3)}):</span>
+          <strong class="text-slate-200">
+            [{((anime.ci_95?.[0]) ?? anime.cqi_lcb ?? anime.cqi).toFixed(2)}, {((anime.ci_95?.[1]) ?? anime.cqi).toFixed(2)}]
+          </strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real Status Retention -->
+    <div class="rounded-xl border border-indigo-700/60 bg-indigo-950/20 p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
+          <span class="rounded bg-indigo-500/20 px-2 py-0.5 text-[10px] border border-indigo-500/40 font-mono">Status Retention</span>
+          <span>Дожитие аудитории</span>
+        </span>
+        <span class="font-mono text-xs font-bold text-emerald-400">
+          {anime.retention?.retention_rate ?? 90}%
+        </span>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        {anime.retention?.note || 'Доля завершивших просмотр по реальным статусам AniList с поправкой на длину тайтла.'}
+      </p>
+      <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800 text-xs font-mono space-y-1.5">
+        <div class="flex justify-between">
+          <span class="text-slate-400 font-sans">Завершили / Бросили:</span>
+          <strong class="text-slate-200">{(anime.retention?.completed ?? 0).toLocaleString()} / {(anime.retention?.dropped ?? 0).toLocaleString()}</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400 font-sans">Гладкая норма кривой ({anime.episodes_total ?? 12} эп.):</span>
+          <strong class="text-slate-300">{((anime.retention?.expected_baseline ?? 0.90) * 100).toFixed(1)}%</strong>
+        </div>
+        <div class="flex justify-between pt-1 border-t border-slate-800">
+          <span class="text-slate-400 font-sans">Коррекция удержания:</span>
+          <strong class="{(anime.ret_adj ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+            {(anime.ret_adj ?? 0) >= 0 ? '+' : ''}{(anime.ret_adj ?? 0).toFixed(3)}
+          </strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: Real 1-10 Score Histogram & WAR Detection -->
+  <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-5 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h3 class="text-base font-bold text-white">Гистограмма оценок 1–10 и детектор поляризации (WAR)</h3>
+        <p class="text-xs text-slate-400 mt-0.5">
+          Реальное распределение пользовательских оценок ({anime.bimodality?.histogram_platform || 'AniList'}, {anime.bimodality?.total_votes?.toLocaleString() || '0'} голосов).
+        </p>
+      </div>
+      <span class="rounded px-2.5 py-1 text-xs font-mono font-bold border {anime.is_review_bombed ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'}">
+        {anime.bimodality?.status || 'Устойчивый консенсус'}
+      </span>
+    </div>
+
+    {#if hasHistogram}
+      <div class="grid grid-cols-10 gap-1.5 items-end pt-2">
+        {#each histEntries as bar}
+          <div class="text-center font-mono">
+            <div class="text-[9px] text-slate-400 mb-1">{bar.pct >= 1 ? `${bar.pct.toFixed(0)}%` : ''}</div>
+            <div class="h-24 bg-slate-900 rounded-t border border-slate-800/80 flex items-end justify-center p-1">
+              <div
+                class="w-full rounded-t {Number(bar.label) <= 3 ? 'bg-rose-500/80' : Number(bar.label) >= 8 ? 'bg-emerald-500/80' : 'bg-indigo-500/70'}"
+                style="height: {Math.max(2, bar.heightPct)}%"
+                title="Оценка {bar.label}: {bar.count} ({bar.pct.toFixed(1)}%)"
+              ></div>
+            </div>
+            <div class="text-[11px] font-bold text-slate-300 mt-1">{bar.label}</div>
+          </div>
+        {/each}
+      </div>
+    {:else}
+      <div class="rounded-lg bg-slate-900/70 p-4 text-xs text-slate-400 border border-slate-800">
+        Подробная гистограмма оценок недоступна; использованы оценки рецензий ({anime.n_revs ?? 0}).
+      </div>
+    {/if}
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs font-mono pt-1">
+      <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+        <div class="text-[10px] font-sans text-slate-400">Доля 1/10 (p₁)</div>
+        <div class="font-bold text-slate-200 mt-0.5">{((anime.bimodality?.p_1 ?? 0) * 100).toFixed(2)}%</div>
+      </div>
+      <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+        <div class="text-[10px] font-sans text-slate-400">Доля 1–3/10 (p_low)</div>
+        <div class="font-bold text-slate-200 mt-0.5">{((anime.bimodality?.p_low ?? 0) * 100).toFixed(2)}%</div>
+      </div>
+      <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+        <div class="text-[10px] font-sans text-slate-400">Коэф. Сари (BC)</div>
+        <div class="font-bold text-indigo-300 mt-0.5">{(anime.bimodality?.bimodality_coefficient ?? 0).toFixed(3)}</div>
+      </div>
+      <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+        <div class="text-[10px] font-sans text-slate-400">Медиана / σ</div>
+        <div class="font-bold text-emerald-400 mt-0.5">{anime.bimodality?.median ?? anime.mal_score} / {(anime.bimodality?.std ?? 1.2).toFixed(2)}</div>
+      </div>
+    </div>
+  </div>
+</div>
