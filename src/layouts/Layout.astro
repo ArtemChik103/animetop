@@ -11,6 +11,8 @@ const {
   preloadPoster = "",
 } = Astro.props;
 
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const resolvedPreloadPoster = preloadPoster && preloadPoster.startsWith('/posters/') ? `${basePrefix}${preloadPoster}` : preloadPoster;
 import '../styles/global.css';
 ---
 
@@ -20,8 +22,8 @@ import '../styles/global.css';
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  <meta name="referrer" content="no-referrer" />
- <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
- {preloadPoster && <link rel="preload" as="image" href={preloadPoster} fetchpriority="high" />}
+ <link rel="icon" type="image/svg+xml" href={`${basePrefix}/favicon.svg`} />
+ {resolvedPreloadPoster && <link rel="preload" as="image" href={resolvedPreloadPoster} fetchpriority="high" />}
  <meta name="generator" content={Astro.generator} />
  <title>{title}</title>
  <meta name="description" content={description} />

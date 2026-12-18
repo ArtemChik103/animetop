@@ -6,6 +6,9 @@ import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
 import tailwindcss from '@tailwindcss/vite';
 
+const BASE = (process.env.ASTRO_BASE || '/').replace(/\/+$/, '');
+const BASE_PREFIX = BASE ? `${BASE}` : '';
+
 /**
  * Prunes unreferenced candidate posters in dist/posters/, strips duplicate dist JSON,
  * and converts active dist posters to WebP while rewriting dist references.
@@ -45,10 +48,12 @@ function optimizeDistAssets() {
 
         // Convert active dist JPEG posters to compact WebP via Pillow and update dist JSON/HTML refs
         try {
+          const posterPrefix = `${BASE_PREFIX}/posters/`;
           const pyScript = [
             'import glob, os, re',
             'from PIL import Image',
             `pdir = ${JSON.stringify(distPostersDir)}`,
+            `prefix = ${JSON.stringify(posterPrefix)}`,
             'converted = set()',
             'for p in glob.glob(os.path.join(pdir, "*.jpg")):',
             '    out = os.path.splitext(p)[0] + ".webp"',
@@ -64,7 +69,7 @@ function optimizeDistAssets() {
             `    for fpath in [${JSON.stringify(path.join(distDir, 'index.html'))}, ${JSON.stringify(path.join(distDir, 'animetop_export.json'))}, ${JSON.stringify(path.join(distDir, 'data', 'catalog_index.json'))}] + glob.glob(os.path.join(${JSON.stringify(path.join(distDir, 'data', 'collections'))}, "*.json")):`,
             '        if os.path.exists(fpath):',
             '            txt = open(fpath, "r", encoding="utf-8").read()',
-            '            new_txt = rx.sub(r"/posters/\\1.webp", txt)',
+            '            new_txt = rx.sub(lambda m: prefix + m.group(1) + ".webp", txt)',
             '            if new_txt != txt:',
             '                open(fpath, "w", encoding="utf-8").write(new_txt)',
           ].join('\n');
@@ -79,6 +84,7 @@ function optimizeDistAssets() {
 
 // https://astro.build/config
 export default defineConfig({
+  base: process.env.ASTRO_BASE || '/',
   integrations: [svelte(), optimizeDistAssets()],
   output: 'static',
   server: {

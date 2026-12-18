@@ -24,9 +24,9 @@ jobs:
       - uses: pnpm/action-setup@v4
         with:
           version: 9
-      - uses: setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
       - uses: actions/setup-python@v5
         with:
@@ -36,6 +36,8 @@ jobs:
       - name: Install JS dependencies
         run: pnpm install --frozen-lockfile
       - name: Build Astro static bundle
+        env:
+          ASTRO_BASE: /animetop
         run: pnpm run astro:build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

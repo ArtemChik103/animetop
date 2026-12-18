@@ -34,10 +34,12 @@
   let globalCatalogLoaded = $state(false);
   let useGlobalSearch = $state(false);
 
+  const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
   async function ensureGlobalCatalog() {
     if (globalCatalogLoaded) return globalCatalog;
     try {
-      const res = await fetch('/data/catalog_index.json');
+      const res = await fetch(`${basePrefix}/data/catalog_index.json`);
       if (res.ok) {
         const data = await res.json();
         globalCatalog = Array.isArray(data) ? data : [];
@@ -85,7 +87,8 @@
     if (pendingPrefetches.has(id)) return pendingPrefetches.get(id);
 
     const meta = manifest.find(c => c.id === id);
-    const url = meta?.url || `/data/collections/${id}.json`;
+    const rawUrl = meta?.url || `/data/collections/${id}.json`;
+    const url = rawUrl.startsWith('/') ? `${basePrefix}${rawUrl}` : rawUrl;
     const p = fetch(url)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
