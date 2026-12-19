@@ -400,10 +400,10 @@
     "cross_sigma": 1.263,
     "approval": 98.3,
     "aspects": {
-      "plot": 8.24,
-      "animation": 8.17,
-      "sound": 8.01,
-      "characters": 8.4,
+      "plot": 8.27,
+      "animation": 8.16,
+      "sound": 7.9,
+      "characters": 8.23,
       "pacing": 7.96
     },
     "aspect_mentions": {
@@ -420,7 +420,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 8.156,
+    "aspect_score": 8.104,
     "bayesian_core": {
       "student_t_mean": 8.469,
       "student_t_scale": 0.5,
@@ -566,7 +566,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       -0.4,
-      -0.04,
+      -0.05,
       0.5,
       0.0
     ],
@@ -714,9 +714,9 @@
       ]
     },
     "topology": {
-      "x": 63.04,
-      "y": 17.97,
-      "z": 26.98,
+      "x": 62.08,
+      "y": 17.37,
+      "z": 25.85,
       "cluster_id": "auteur_classics",
       "cluster_name": "Культовые авторские шедевры 🌟",
       "cluster_color": "#8b5cf6"
@@ -1185,10 +1185,10 @@
     "cross_sigma": 1.247,
     "approval": 96.3,
     "aspects": {
-      "plot": 8.24,
-      "animation": 8.55,
-      "sound": 7.4,
-      "characters": 8.61,
+      "plot": 8.27,
+      "animation": 8.51,
+      "sound": 7.34,
+      "characters": 8.42,
       "pacing": 7.96
     },
     "aspect_mentions": {
@@ -1205,7 +1205,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 8.152,
+    "aspect_score": 8.1,
     "bayesian_core": {
       "student_t_mean": 8.604,
       "student_t_scale": 0.628,
@@ -1352,7 +1352,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      0.16,
+      0.12,
       -0.4,
       -0.5
     ],
@@ -1500,9 +1500,9 @@
       ]
     },
     "topology": {
-      "x": 63.11,
-      "y": 61.66,
-      "z": 15.37,
+      "x": 62.17,
+      "y": 61.06,
+      "z": 13.01,
       "cluster_id": "auteur_classics",
       "cluster_name": "Культовые авторские шедевры 🌟",
       "cluster_color": "#8b5cf6"
@@ -1730,10 +1730,10 @@
     "cross_sigma": 1.787,
     "approval": 86.7,
     "aspects": {
-      "plot": 7.47,
-      "animation": 7.95,
-      "sound": 7.4,
-      "characters": 8.4,
+      "plot": 7.6,
+      "animation": 7.96,
+      "sound": 7.34,
+      "characters": 8.23,
       "pacing": 7.96
     },
     "aspect_mentions": {
@@ -1750,7 +1750,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.836,
+    "aspect_score": 7.818,
     "bayesian_core": {
       "student_t_mean": 8.188,
       "student_t_scale": 0.918,
@@ -1897,7 +1897,7 @@
     "airing_status": "currently_airing",
     "taste_features": [
       0.6,
-      0.24,
+      0.18,
       0.9,
       -0.5
     ],
@@ -2045,9 +2045,9 @@
       ]
     },
     "topology": {
-      "x": 49.11,
-      "y": -6.68,
-      "z": 35.11,
+      "x": 48.94,
+      "y": -7.01,
+      "z": 37.52,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -2519,11 +2519,11 @@
     "cross_sigma": 1.44,
     "approval": 97.8,
     "aspects": {
-      "plot": 8.68,
-      "animation": 8.3,
+      "plot": 8.67,
+      "animation": 8.27,
       "sound": null,
-      "characters": 8.4,
-      "pacing": 8.39
+      "characters": 8.23,
+      "pacing": 8.27
     },
     "aspect_mentions": {
       "plot": 10,
@@ -2539,7 +2539,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 8.443,
+    "aspect_score": 8.36,
     "bayesian_core": {
       "student_t_mean": 9.624,
       "student_t_scale": 0.727,
@@ -2686,7 +2686,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.2,
-      0.31,
+      0.3,
       -0.4,
       0.6
     ],
@@ -2842,8 +2842,8 @@
     },
     "topology": {
       "x": 80.0,
-      "y": 68.63,
-      "z": -12.84,
+      "y": 68.07,
+      "z": -13.92,
       "cluster_id": "auteur_classics",
       "cluster_name": "Культовые авторские шедевры 🌟",
       "cluster_color": "#8b5cf6"
@@ -3031,15 +3031,15 @@
     "cross_platform_estimated": false,
     "favourites": 161,
     "passion_ratio": 0.03666,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Восхитительная визуальная подача и анимация",
+      "Глубокая эмоциональная сложность персонажей и сюжет",
+      "Теплая и качественная музыкальная составляющая"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Использование 3D CGI в отдельных сценах"
+      "Отсутствие оригинальных сцен из старой адаптации 80-х",
+      "Некоторые фанаты считают новую версию пустой по сравнению с оригиналом"
     ],
     "moods": [
       "epic",
@@ -3065,27 +3065,27 @@
     "cross_sigma": 1.295,
     "approval": 95.5,
     "aspects": {
-      "plot": 8.33,
-      "animation": 8.04,
-      "sound": 8.3,
-      "characters": 8.28,
-      "pacing": 8.24
+      "plot": 8.51,
+      "animation": 8.27,
+      "sound": 7.9,
+      "characters": 8.23,
+      "pacing": null
     },
     "aspect_mentions": {
-      "plot": 36,
-      "animation": 26,
-      "sound": 14,
-      "characters": 35,
-      "pacing": 20
+      "plot": 10,
+      "animation": 10,
+      "sound": 10,
+      "characters": 10,
+      "pacing": 0
     },
     "aspect_confidence": {
       "plot": "high",
       "animation": "high",
-      "sound": "medium",
+      "sound": "high",
       "characters": "high",
-      "pacing": "high"
+      "pacing": "insufficient"
     },
-    "aspect_score": 8.238,
+    "aspect_score": 8.227,
     "bayesian_core": {
       "student_t_mean": 9.399,
       "student_t_scale": 0.5,
@@ -3231,7 +3231,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.2,
-      0.35,
+      0.38,
       0.5,
       0.6
     ],
@@ -3393,9 +3393,9 @@
       ]
     },
     "topology": {
-      "x": 70.91,
-      "y": -9.59,
-      "z": -5.51,
+      "x": 71.01,
+      "y": -10.26,
+      "z": -6.64,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -3639,15 +3639,15 @@
     "cross_platform_estimated": false,
     "favourites": 596,
     "passion_ratio": 0.05071,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Улучшенная анимация и сюжет по сравнению с предыдущими сезонами",
+      "Непредсказуемые повороты сюжета и раскрытие истин",
+      "Глубокая проработка второстепенных персонажей и политических интриг"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Использование 3D CGI в отдельных сценах"
+      "Критика за упущенный потенциал исторического материала",
+      "Некоторые зрители считают, что шоу не находит свою целевую аудиторию"
     ],
     "moods": [
       "hype"
@@ -3671,27 +3671,27 @@
     "cross_sigma": 1.268,
     "approval": 96.6,
     "aspects": {
-      "plot": 8.56,
-      "animation": 8.35,
-      "sound": 8.6,
-      "characters": 8.43,
+      "plot": 8.51,
+      "animation": 7.96,
+      "sound": null,
+      "characters": 8.01,
       "pacing": null
     },
     "aspect_mentions": {
-      "plot": 32,
-      "animation": 19,
-      "sound": 10,
-      "characters": 49,
-      "pacing": 4
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 0
     },
     "aspect_confidence": {
       "plot": "high",
       "animation": "high",
-      "sound": "medium",
+      "sound": "insufficient",
       "characters": "high",
       "pacing": "insufficient"
     },
-    "aspect_score": 8.485,
+    "aspect_score": 8.16,
     "bayesian_core": {
       "student_t_mean": 8.664,
       "student_t_scale": 0.5,
@@ -3838,7 +3838,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       -0.2,
-      0.39,
+      0.23,
       0.5,
       0.0
     ],
@@ -3993,9 +3993,9 @@
       ]
     },
     "topology": {
-      "x": 70.68,
-      "y": 21.44,
-      "z": 29.19,
+      "x": 66.56,
+      "y": 20.43,
+      "z": 24.51,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -4136,14 +4136,15 @@
     "cross_platform_estimated": false,
     "favourites": 263,
     "passion_ratio": 0.07786,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Глубокий и эмоционально насыщенный сюжет с элементами мистики и драмы",
+      "Сильная музыкальная составляющая и вокальные номера",
+      "Развитие большого количества персонажей и их отношений"
     ],
     "cons": [
-      "Использование 3D CGI в отдельных сценах"
+      "Сюжет может быть слишком эмоционально тяжёлым для некоторых зрителей",
+      "Некоторые новые персонажи сезона вызывают смешанные чувства"
     ],
     "moods": [
       "dark",
@@ -4168,27 +4169,27 @@
     "cross_sigma": 1.571,
     "approval": 92.8,
     "aspects": {
-      "plot": 8.38,
-      "animation": 7.87,
-      "sound": null,
-      "characters": 8.31,
+      "plot": 8.58,
+      "animation": null,
+      "sound": 8.2,
+      "characters": 8.01,
       "pacing": null
     },
     "aspect_mentions": {
-      "plot": 16,
-      "animation": 12,
-      "sound": 4,
-      "characters": 14,
-      "pacing": 1
+      "plot": 10,
+      "animation": 0,
+      "sound": 10,
+      "characters": 10,
+      "pacing": 0
     },
     "aspect_confidence": {
       "plot": "high",
-      "animation": "medium",
-      "sound": "insufficient",
-      "characters": "medium",
+      "animation": "insufficient",
+      "sound": "high",
+      "characters": "high",
       "pacing": "insufficient"
     },
-    "aspect_score": 8.187,
+    "aspect_score": 8.263,
     "bayesian_core": {
       "student_t_mean": 8.749,
       "student_t_scale": 1.012,
@@ -4335,7 +4336,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      -0.26,
+      0.0,
       0.5,
       0.6
     ],
@@ -4497,9 +4498,9 @@
       ]
     },
     "topology": {
-      "x": 63.8,
-      "y": -15.76,
-      "z": 22.41,
+      "x": 65.55,
+      "y": -16.03,
+      "z": 25.75,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -4886,15 +4887,15 @@
     "cross_platform_estimated": false,
     "favourites": 1534,
     "passion_ratio": 0.0453,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Милые и очаровательные персонажи с хорошей химией",
+      "Лёгкий и уютный тон, идеально подходящий для расслабления",
+      "Хорошее развитие отношений по сравнению с предыдущими сезонами"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Высокий порог вхождения в лор"
+      "Сюжет может казаться повторяющимся для тех, кто смотрел предыдущие сезоны",
+      "Мало нового в плане развития сюжета по сравнению с ожиданиями"
     ],
     "moods": [
       "cozy",
@@ -4919,27 +4920,27 @@
     "cross_sigma": 1.334,
     "approval": 95.1,
     "aspects": {
-      "plot": 8.39,
-      "animation": 8.19,
-      "sound": 8.29,
-      "characters": 8.25,
-      "pacing": 8.45
+      "plot": 7.6,
+      "animation": 7.75,
+      "sound": null,
+      "characters": 8.01,
+      "pacing": 7.82
     },
     "aspect_mentions": {
-      "plot": 56,
-      "animation": 47,
-      "sound": 23,
-      "characters": 77,
-      "pacing": 55
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
       "animation": "high",
-      "sound": "high",
+      "sound": "insufficient",
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 8.314,
+    "aspect_score": 7.795,
     "bayesian_core": {
       "student_t_mean": 9.412,
       "student_t_scale": 0.888,
@@ -5085,7 +5086,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      -0.1,
+      0.08,
       0.0,
       0.6
     ],
@@ -5240,9 +5241,9 @@
       ]
     },
     "topology": {
-      "x": 69.96,
-      "y": 28.3,
-      "z": -15.84,
+      "x": 65.2,
+      "y": 26.33,
+      "z": -21.1,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -5559,11 +5560,11 @@
     "cross_sigma": 1.26,
     "approval": 98.0,
     "aspects": {
-      "plot": 7.47,
+      "plot": 7.6,
       "animation": null,
       "sound": null,
-      "characters": 7.74,
-      "pacing": 6.62
+      "characters": 7.75,
+      "pacing": 6.93
     },
     "aspect_mentions": {
       "plot": 10,
@@ -5579,7 +5580,7 @@
       "characters": "medium",
       "pacing": "medium"
     },
-    "aspect_score": 7.277,
+    "aspect_score": 7.427,
     "bayesian_core": {
       "student_t_mean": 7.711,
       "student_t_scale": 0.5,
@@ -5881,9 +5882,9 @@
       ]
     },
     "topology": {
-      "x": 52.07,
-      "y": 60.33,
-      "z": 44.52,
+      "x": 53.78,
+      "y": 61.01,
+      "z": 50.84,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -6303,10 +6304,10 @@
     "cross_sigma": 1.161,
     "approval": 97.1,
     "aspects": {
-      "plot": 8.68,
-      "animation": 8.3,
+      "plot": 8.67,
+      "animation": 8.27,
       "sound": null,
-      "characters": 8.7,
+      "characters": 8.51,
       "pacing": null
     },
     "aspect_mentions": {
@@ -6323,7 +6324,7 @@
       "characters": "high",
       "pacing": "insufficient"
     },
-    "aspect_score": 8.56,
+    "aspect_score": 8.483,
     "bayesian_core": {
       "student_t_mean": 8.652,
       "student_t_scale": 0.932,
@@ -6469,7 +6470,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.2,
-      0.31,
+      0.3,
       -0.4,
       0.6
     ],
@@ -6624,9 +6625,9 @@
       ]
     },
     "topology": {
-      "x": 69.53,
-      "y": 63.83,
-      "z": 16.36,
+      "x": 68.79,
+      "y": 63.54,
+      "z": 13.94,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -7355,11 +7356,11 @@
     "cross_sigma": 1.195,
     "approval": 97.5,
     "aspects": {
-      "plot": 8.68,
-      "animation": 7.95,
-      "sound": 8.47,
-      "characters": 8.11,
-      "pacing": 7.43
+      "plot": 8.67,
+      "animation": 7.96,
+      "sound": 8.37,
+      "characters": 8.01,
+      "pacing": 7.6
     },
     "aspect_mentions": {
       "plot": 10,
@@ -7375,7 +7376,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 8.128,
+    "aspect_score": 8.122,
     "bayesian_core": {
       "student_t_mean": 7.197,
       "student_t_scale": 1.934,
@@ -7522,7 +7523,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      -0.36,
+      -0.35,
       -0.4,
       0.6
     ],
@@ -7677,9 +7678,9 @@
       ]
     },
     "topology": {
-      "x": 49.1,
-      "y": 75.04,
-      "z": 59.24,
+      "x": 48.18,
+      "y": 74.93,
+      "z": 58.11,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -8411,11 +8412,11 @@
     "cross_sigma": 1.356,
     "approval": 97.7,
     "aspects": {
-      "plot": 6.78,
-      "animation": 8.55,
-      "sound": 8.47,
-      "characters": 8.11,
-      "pacing": 6.35
+      "plot": 6.93,
+      "animation": 8.51,
+      "sound": 8.37,
+      "characters": 8.01,
+      "pacing": 6.53
     },
     "aspect_mentions": {
       "plot": 10,
@@ -8431,7 +8432,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.652,
+    "aspect_score": 7.67,
     "bayesian_core": {
       "student_t_mean": 7.188,
       "student_t_scale": 1.352,
@@ -8726,9 +8727,9 @@
       ]
     },
     "topology": {
-      "x": 40.27,
-      "y": 68.23,
-      "z": 48.58,
+      "x": 40.44,
+      "y": 69.28,
+      "z": 53.83,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -9194,10 +9195,10 @@
     "approval": 90.5,
     "aspects": {
       "plot": 8.58,
-      "animation": 7.95,
-      "sound": 8.31,
-      "characters": 7.89,
-      "pacing": 8.39
+      "animation": 7.96,
+      "sound": 8.2,
+      "characters": 7.85,
+      "pacing": 8.27
     },
     "aspect_mentions": {
       "plot": 10,
@@ -9213,7 +9214,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 8.224,
+    "aspect_score": 8.172,
     "bayesian_core": {
       "student_t_mean": 8.2,
       "student_t_scale": 0.634,
@@ -9508,9 +9509,9 @@
       ]
     },
     "topology": {
-      "x": 52.9,
-      "y": 55.26,
-      "z": 15.72,
+      "x": 52.61,
+      "y": 54.89,
+      "z": 14.25,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -9680,14 +9681,15 @@
     "cross_platform_estimated": false,
     "favourites": 574,
     "passion_ratio": 0.06822,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Уникальный визуальный стиль с использованием акварели",
+      "Глубокая тематика самовыражения и принятия себя",
+      "Мощное музыкальное сопровождение и вокальные исполнения"
     ],
     "cons": [
-      "Использование 3D CGI в отдельных сценах"
+      "Сюжет может быть слишком абстрактным для некоторых зрителей",
+      "Некоторые зрители ожидают более традиционной структуры истории"
     ],
     "moods": [
       "epic"
@@ -9711,27 +9713,27 @@
     "cross_sigma": 1.51,
     "approval": 98.0,
     "aspects": {
-      "plot": 8.04,
-      "animation": 7.78,
-      "sound": null,
-      "characters": null,
-      "pacing": null
+      "plot": 8.42,
+      "animation": 8.51,
+      "sound": 8.5,
+      "characters": 8.01,
+      "pacing": 8.27
     },
     "aspect_mentions": {
-      "plot": 12,
-      "animation": 13,
-      "sound": 0,
-      "characters": 0,
-      "pacing": 1
+      "plot": 10,
+      "animation": 10,
+      "sound": 10,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
-      "plot": "medium",
-      "animation": "medium",
-      "sound": "insufficient",
-      "characters": "insufficient",
-      "pacing": "insufficient"
+      "plot": "high",
+      "animation": "high",
+      "sound": "high",
+      "characters": "high",
+      "pacing": "high"
     },
-    "aspect_score": 7.91,
+    "aspect_score": 8.342,
     "bayesian_core": {
       "student_t_mean": 8.332,
       "student_t_scale": 0.854,
@@ -9877,7 +9879,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.0,
-      0.37,
+      0.54,
       0.5,
       0.0
     ],
@@ -10025,9 +10027,9 @@
       ]
     },
     "topology": {
-      "x": 50.2,
-      "y": -6.21,
-      "z": 12.02,
+      "x": 55.54,
+      "y": -5.3,
+      "z": 19.17,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -10166,14 +10168,16 @@
     "cross_platform_estimated": false,
     "favourites": 120,
     "passion_ratio": 0.03457,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Глубокий и увлекательный политический сюжет, достойный оригинала",
+      "Высокое качество анимации и визуального исполнения",
+      "Хорошая адаптация для новых зрителей и фанатов OVA"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах"
+      "Мало экшн-сцен по сравнению с предыдущим сезоном",
+      "Некоторые проблемы с темпом в начале сезона",
+      "Современный дизайн персонажей может шокировать давних фанатов"
     ],
     "moods": [
       "hype",
@@ -10198,27 +10202,27 @@
     "cross_sigma": 1.27,
     "approval": 95.0,
     "aspects": {
-      "plot": 8.23,
-      "animation": 8.21,
+      "plot": 8.51,
+      "animation": 7.96,
       "sound": null,
-      "characters": 8.08,
-      "pacing": 8.18
+      "characters": 8.01,
+      "pacing": 7.6
     },
     "aspect_mentions": {
-      "plot": 12,
-      "animation": 6,
-      "sound": 1,
-      "characters": 11,
-      "pacing": 6
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
-      "plot": "medium",
-      "animation": "medium",
+      "plot": "high",
+      "animation": "high",
       "sound": "insufficient",
-      "characters": "medium",
-      "pacing": "medium"
+      "characters": "high",
+      "pacing": "high"
     },
-    "aspect_score": 8.175,
+    "aspect_score": 8.02,
     "bayesian_core": {
       "student_t_mean": 8.319,
       "student_t_scale": 0.5,
@@ -10364,7 +10368,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.2,
-      0.49,
+      0.23,
       0.5,
       0.6
     ],
@@ -10519,9 +10523,9 @@
       ]
     },
     "topology": {
-      "x": 57.63,
-      "y": -11.05,
-      "z": 29.34,
+      "x": 57.54,
+      "y": -10.99,
+      "z": 29.4,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -11260,11 +11264,11 @@
     "cross_sigma": 1.349,
     "approval": 96.4,
     "aspects": {
-      "plot": 7.47,
-      "animation": 7.95,
+      "plot": 7.6,
+      "animation": 7.96,
       "sound": null,
-      "characters": 6.99,
-      "pacing": 6.62
+      "characters": 7.22,
+      "pacing": 6.93
     },
     "aspect_mentions": {
       "plot": 10,
@@ -11280,7 +11284,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.257,
+    "aspect_score": 7.428,
     "bayesian_core": {
       "student_t_mean": 7.944,
       "student_t_scale": 1.514,
@@ -11427,7 +11431,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      0.74,
+      0.68,
       0.0,
       0.6
     ],
@@ -11582,14 +11586,14 @@
       ]
     },
     "topology": {
-      "x": 40.28,
-      "y": 48.88,
-      "z": 8.82,
+      "x": 43.31,
+      "y": 49.4,
+      "z": 14.63,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
     },
-    "is_dpp_diverse_pick": true,
+    "is_dpp_diverse_pick": false,
     "kemeny_rank": 9,
     "image": "/posters/41084.jpg"
   },
@@ -12050,10 +12054,10 @@
     "cross_sigma": 1.306,
     "approval": 92.8,
     "aspects": {
-      "plot": 8.24,
+      "plot": 8.27,
       "animation": null,
       "sound": null,
-      "characters": 7.34,
+      "characters": 7.48,
       "pacing": 7.96
     },
     "aspect_mentions": {
@@ -12070,7 +12074,7 @@
       "characters": "medium",
       "pacing": "medium"
     },
-    "aspect_score": 7.847,
+    "aspect_score": 7.903,
     "bayesian_core": {
       "student_t_mean": 8.414,
       "student_t_scale": 0.562,
@@ -12365,14 +12369,14 @@
       ]
     },
     "topology": {
-      "x": 52.43,
-      "y": 36.18,
-      "z": 9.93,
+      "x": 54.27,
+      "y": 36.21,
+      "z": 13.28,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
     },
-    "is_dpp_diverse_pick": true,
+    "is_dpp_diverse_pick": false,
     "kemeny_rank": 31,
     "image": "/posters/49052.jpg"
   },
@@ -12666,15 +12670,15 @@
     "cross_platform_estimated": false,
     "favourites": 887,
     "passion_ratio": 0.0501,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Прекрасная эмоциональная кульминация франшизы",
+      "Глубокая проработка и развитие персонажей",
+      "Красивая анимация и трогательная атмосфера"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Высокий порог вхождения в лор"
+      "Оставляет чувство пустоты после завершения",
+      "Требует просмотра предыдущих сезонов для полного понимания"
     ],
     "moods": [
       "cozy",
@@ -12699,27 +12703,27 @@
     "cross_sigma": 1.331,
     "approval": 98.4,
     "aspects": {
-      "plot": 8.22,
-      "animation": 8.13,
-      "sound": 8.41,
-      "characters": 8.17,
-      "pacing": 8.21
+      "plot": 8.27,
+      "animation": 8.27,
+      "sound": null,
+      "characters": 8.42,
+      "pacing": 8.27
     },
     "aspect_mentions": {
-      "plot": 35,
-      "animation": 17,
-      "sound": 10,
-      "characters": 23,
-      "pacing": 8
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
       "animation": "high",
-      "sound": "medium",
+      "sound": "insufficient",
       "characters": "high",
-      "pacing": "medium"
+      "pacing": "high"
     },
-    "aspect_score": 8.228,
+    "aspect_score": 8.307,
     "bayesian_core": {
       "student_t_mean": 8.422,
       "student_t_scale": 1.191,
@@ -12865,7 +12869,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      -0.04,
+      0.0,
       0.5,
       0.6
     ],
@@ -13013,9 +13017,9 @@
       ]
     },
     "topology": {
-      "x": 57.42,
-      "y": 17.63,
-      "z": 17.03,
+      "x": 59.42,
+      "y": 17.92,
+      "z": 19.44,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -13396,15 +13400,15 @@
     "cross_platform_estimated": false,
     "favourites": 483,
     "passion_ratio": 0.05222,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Уникальная и захватывающая концепция сюжета",
+      "Ностальгическая атмосфера для фанатов оригинала",
+      "Сильные визуальные эффекты и стиль"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Высокий порог вхождения в лор"
+      "Зависимость от знания предыдущих работ автора",
+      "Сложность восприятия без контекста оригинальной серии"
     ],
     "moods": [
       "cozy",
@@ -13431,27 +13435,27 @@
     "cross_sigma": 1.269,
     "approval": 96.0,
     "aspects": {
-      "plot": 8.29,
-      "animation": 8.05,
-      "sound": 8.01,
-      "characters": 8.13,
-      "pacing": 8.28
+      "plot": 8.27,
+      "animation": 7.96,
+      "sound": null,
+      "characters": 8.01,
+      "pacing": 7.96
     },
     "aspect_mentions": {
-      "plot": 69,
-      "animation": 28,
-      "sound": 25,
-      "characters": 68,
-      "pacing": 34
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
-      "plot": "high",
-      "animation": "high",
-      "sound": "high",
-      "characters": "high",
-      "pacing": "high"
+      "plot": "medium",
+      "animation": "medium",
+      "sound": "insufficient",
+      "characters": "medium",
+      "pacing": "medium"
     },
-    "aspect_score": 8.152,
+    "aspect_score": 8.05,
     "bayesian_core": {
       "student_t_mean": 8.404,
       "student_t_scale": 0.69,
@@ -13598,7 +13602,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      0.38,
+      0.35,
       0.5,
       0.6
     ],
@@ -13753,9 +13757,9 @@
       ]
     },
     "topology": {
-      "x": 53.01,
-      "y": 8.7,
-      "z": 9.04,
+      "x": 53.93,
+      "y": 8.56,
+      "z": 9.41,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -14184,10 +14188,10 @@
     "cross_sigma": 1.341,
     "approval": 95.3,
     "aspects": {
-      "plot": 8.03,
-      "animation": 8.36,
+      "plot": 8.09,
+      "animation": 8.33,
       "sound": null,
-      "characters": 8.11,
+      "characters": 8.01,
       "pacing": 7.96
     },
     "aspect_mentions": {
@@ -14204,7 +14208,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 8.115,
+    "aspect_score": 8.097,
     "bayesian_core": {
       "student_t_mean": 8.025,
       "student_t_scale": 1.353,
@@ -14351,7 +14355,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.2,
-      0.67,
+      0.62,
       -0.4,
       -0.5
     ],
@@ -14499,9 +14503,9 @@
       ]
     },
     "topology": {
-      "x": 50.5,
-      "y": 75.25,
-      "z": 19.44,
+      "x": 50.76,
+      "y": 75.51,
+      "z": 20.32,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -14881,15 +14885,14 @@
     "cross_platform_estimated": false,
     "favourites": 2262,
     "passion_ratio": 0.05029,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Глубокое и трогательное развитие персонажей, особенно Котаро",
+      "Тёплая и уютная атмосфера, которая успокаивает зрителя",
+      "Эффективное сочетание лёгкости и более глубоких эмоциональных тем"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Высокий порог вхождения в лор"
+      "Отсутствие значимых критических замечаний в предоставленных отзывах"
     ],
     "moods": [
       "cozy",
@@ -14914,27 +14917,27 @@
     "cross_sigma": 1.441,
     "approval": 94.7,
     "aspects": {
-      "plot": 8.18,
-      "animation": 7.62,
-      "sound": 7.58,
-      "characters": 7.98,
-      "pacing": 7.81
+      "plot": 8.27,
+      "animation": 7.6,
+      "sound": null,
+      "characters": 8.23,
+      "pacing": null
     },
     "aspect_mentions": {
-      "plot": 56,
-      "animation": 26,
-      "sound": 8,
-      "characters": 69,
-      "pacing": 15
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 0
     },
     "aspect_confidence": {
       "plot": "high",
       "animation": "high",
-      "sound": "medium",
+      "sound": "insufficient",
       "characters": "high",
-      "pacing": "high"
+      "pacing": "insufficient"
     },
-    "aspect_score": 7.834,
+    "aspect_score": 8.033,
     "bayesian_core": {
       "student_t_mean": 8.339,
       "student_t_scale": 0.695,
@@ -15080,7 +15083,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      -0.28,
+      -0.33,
       0.0,
       0.6
     ],
@@ -15235,9 +15238,9 @@
       ]
     },
     "topology": {
-      "x": 45.98,
-      "y": 31.28,
-      "z": 11.68,
+      "x": 52.06,
+      "y": 32.02,
+      "z": 19.76,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -15345,14 +15348,16 @@
     "cross_platform_estimated": false,
     "favourites": 104,
     "passion_ratio": 0.05277,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Высокое качество визуалов и анимации",
+      "Более зрелый и серьёзный подход к главному герою по сравнению с первым сезоном",
+      "Сильное начало сезона с аркой Blood Stream Sect"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах"
+      "Крупномасштабные бои и развязки сюжетных линий кажутся разочаровывающими",
+      "Снижение доли комедии может не понравиться фанатам первого сезона",
+      "Неидеальное качество субтитров"
     ],
     "moods": [
       "epic",
@@ -15377,27 +15382,27 @@
     "cross_sigma": 1.57,
     "approval": 93.8,
     "aspects": {
-      "plot": 8.05,
-      "animation": 8.02,
+      "plot": 7.6,
+      "animation": 7.96,
       "sound": null,
-      "characters": 7.99,
-      "pacing": null
+      "characters": 7.22,
+      "pacing": 7.24
     },
     "aspect_mentions": {
-      "plot": 6,
+      "plot": 10,
       "animation": 10,
       "sound": 0,
-      "characters": 15,
-      "pacing": 3
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
-      "plot": "medium",
-      "animation": "medium",
+      "plot": "high",
+      "animation": "high",
       "sound": "insufficient",
       "characters": "high",
-      "pacing": "insufficient"
+      "pacing": "high"
     },
-    "aspect_score": 8.02,
+    "aspect_score": 7.505,
     "bayesian_core": {
       "student_t_mean": 7.779,
       "student_t_scale": 1.482,
@@ -15541,7 +15546,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       -0.2,
-      0.48,
+      0.68,
       0.5,
       0.0
     ],
@@ -15703,9 +15708,9 @@
       ]
     },
     "topology": {
-      "x": 44.48,
-      "y": -27.72,
-      "z": 36.71,
+      "x": 38.89,
+      "y": -29.32,
+      "z": 32.8,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -15782,12 +15787,14 @@
     "cross_platform_estimated": false,
     "favourites": 483,
     "passion_ratio": 0.04405,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Мощный атмосферный саундтрек"
+      "Эффективная передача мрачной и жестокой атмосферы вселенной Berserk",
+      "Удачное визуальное воплощение средневековой эстетики и дизайна существ",
+      "Мощные визуальные моменты, особенно в сценах сверхъестественного ужаса"
     ],
     "cons": [
-      "Требует погружения в контекст сеттинга"
+      "Отзывы ограничены только оценкой визуального ряда, другие аспекты не обсуждаются"
     ],
     "moods": [
       "dark",
@@ -15815,26 +15822,26 @@
     "approval": 91.2,
     "aspects": {
       "plot": null,
-      "animation": null,
+      "animation": 7.96,
       "sound": null,
       "characters": null,
       "pacing": null
     },
     "aspect_mentions": {
       "plot": 0,
-      "animation": 2,
+      "animation": 10,
       "sound": 0,
-      "characters": 1,
+      "characters": 0,
       "pacing": 0
     },
     "aspect_confidence": {
       "plot": "insufficient",
-      "animation": "insufficient",
+      "animation": "medium",
       "sound": "insufficient",
       "characters": "insufficient",
       "pacing": "insufficient"
     },
-    "aspect_score": null,
+    "aspect_score": 7.96,
     "bayesian_core": {
       "student_t_mean": 7.506,
       "student_t_scale": 0.75,
@@ -16129,9 +16136,9 @@
       ]
     },
     "topology": {
-      "x": 40.98,
-      "y": 2.32,
-      "z": 37.97,
+      "x": 39.51,
+      "y": 2.45,
+      "z": 36.17,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -16386,11 +16393,11 @@
     "cross_sigma": 1.468,
     "approval": 90.1,
     "aspects": {
-      "plot": 7.88,
+      "plot": 7.96,
       "animation": null,
       "sound": null,
-      "characters": 8.11,
-      "pacing": 7.43
+      "characters": 8.01,
+      "pacing": 7.6
     },
     "aspect_mentions": {
       "plot": 10,
@@ -16406,7 +16413,7 @@
       "characters": "medium",
       "pacing": "medium"
     },
-    "aspect_score": 7.807,
+    "aspect_score": 7.857,
     "bayesian_core": {
       "student_t_mean": 8.465,
       "student_t_scale": 1.075,
@@ -16694,9 +16701,9 @@
       ]
     },
     "topology": {
-      "x": 50.84,
-      "y": 51.99,
-      "z": 7.33,
+      "x": 51.46,
+      "y": 52.13,
+      "z": 9.45,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -17083,15 +17090,16 @@
     "cross_platform_estimated": false,
     "favourites": 4313,
     "passion_ratio": 0.09167,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Ностальгическая атмосфера в стиле классических BL-аниме от Studio Deen",
+      "Эмоционально значимый опыт для зрителей, ищущих репрезентацию",
+      "Чёткое и понятное установление отношений между главными героями"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Скомканный темп повествования в развязке"
+      "Сюжет кажется затянутым и статичным на протяжении 12 эпизодов",
+      "Медленный темп развития событий, напоминающий бесконечный урок",
+      "Небольшое разнообразие в развитии нарратива"
     ],
     "moods": [
       "cozy",
@@ -17116,27 +17124,27 @@
     "cross_sigma": 1.578,
     "approval": 91.8,
     "aspects": {
-      "plot": 7.87,
-      "animation": 7.73,
-      "sound": 7.8,
-      "characters": 7.84,
-      "pacing": 7.69
+      "plot": 6.93,
+      "animation": 7.96,
+      "sound": null,
+      "characters": 7.75,
+      "pacing": 6.53
     },
     "aspect_mentions": {
-      "plot": 84,
-      "animation": 44,
-      "sound": 19,
-      "characters": 121,
-      "pacing": 52
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
       "animation": "high",
-      "sound": "high",
+      "sound": "insufficient",
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.786,
+    "aspect_score": 7.293,
     "bayesian_core": {
       "student_t_mean": 8.29,
       "student_t_scale": 0.942,
@@ -17283,7 +17291,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      -0.07,
+      0.4,
       0.0,
       0.6
     ],
@@ -17431,9 +17439,9 @@
       ]
     },
     "topology": {
-      "x": 46.07,
-      "y": 35.28,
-      "z": 24.7,
+      "x": 45.95,
+      "y": 33.98,
+      "z": 31.15,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -17763,15 +17771,16 @@
     "cross_platform_estimated": false,
     "favourites": 840,
     "passion_ratio": 0.04497,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Тёплая и уютная атмосфера, идеально подходящая для релаксации",
+      "Удачное возвращение персонажей во взрослом возрасте с сохранением их характеров",
+      "Красивая визуализация природы и процесса кемпинга"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Высокий порог вхождения в лор"
+      "Критики отмечают медленный и блуждающий темп повествования",
+      "Некоторые зрители находят фильм скучным по сравнению с сериалом",
+      "Ощущение некоторой предсказуемости и отсутствия новых сюжетных поворотов"
     ],
     "moods": [
       "cozy"
@@ -17795,27 +17804,27 @@
     "cross_sigma": 1.296,
     "approval": 98.4,
     "aspects": {
-      "plot": 8.2,
-      "animation": 7.95,
-      "sound": 8.21,
-      "characters": 8.11,
-      "pacing": 8.07
+      "plot": 7.6,
+      "animation": 7.96,
+      "sound": null,
+      "characters": 7.75,
+      "pacing": 6.93
     },
     "aspect_mentions": {
-      "plot": 27,
-      "animation": 22,
-      "sound": 7,
-      "characters": 39,
-      "pacing": 25
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
       "animation": "high",
-      "sound": "medium",
+      "sound": "insufficient",
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 8.108,
+    "aspect_score": 7.56,
     "bayesian_core": {
       "student_t_mean": 8.137,
       "student_t_scale": 0.984,
@@ -17961,7 +17970,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      -0.12,
+      0.18,
       0.5,
       -0.5
     ],
@@ -18109,9 +18118,9 @@
       ]
     },
     "topology": {
-      "x": 51.22,
-      "y": 19.0,
-      "z": 24.98,
+      "x": 46.98,
+      "y": 17.46,
+      "z": 21.95,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -18531,15 +18540,16 @@
     "cross_platform_estimated": false,
     "favourites": 1021,
     "passion_ratio": 0.03981,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Эмоционально насыщенный финал для фанатов франшизы",
+      "Хорошо проработанные отношения между Тоору и Кё",
+      "Качественная анимация в новых сценах"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Использование 3D CGI в отдельных сценах"
+      "Первая половина фильма состоит из плохо смонтированного резюме предыдущих сезонов",
+      "Быстрый темп ретроспективы снижает эмоциональное воздействие",
+      "Критика за использование переработанного материала для достижения хронометража"
     ],
     "moods": [
       "romance",
@@ -18564,27 +18574,27 @@
     "cross_sigma": 1.523,
     "approval": 98.2,
     "aspects": {
-      "plot": 8.26,
-      "animation": 8.13,
-      "sound": 8.23,
-      "characters": 8.08,
-      "pacing": 8.54
+      "plot": 7.24,
+      "animation": 7.6,
+      "sound": null,
+      "characters": 8.01,
+      "pacing": 6.69
     },
     "aspect_mentions": {
-      "plot": 41,
-      "animation": 20,
-      "sound": 5,
-      "characters": 37,
-      "pacing": 8
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
       "animation": "high",
-      "sound": "medium",
+      "sound": "insufficient",
       "characters": "high",
-      "pacing": "medium"
+      "pacing": "high"
     },
-    "aspect_score": 8.248,
+    "aspect_score": 7.385,
     "bayesian_core": {
       "student_t_mean": 7.604,
       "student_t_scale": 1.531,
@@ -18728,7 +18738,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      -0.06,
+      0.18,
       0.5,
       0.6
     ],
@@ -18876,14 +18886,14 @@
       ]
     },
     "topology": {
-      "x": 43.18,
-      "y": 22.48,
-      "z": 32.43,
+      "x": 34.77,
+      "y": 20.48,
+      "z": 23.6,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
     },
-    "is_dpp_diverse_pick": false,
+    "is_dpp_diverse_pick": true,
     "kemeny_rank": 19,
     "image": "/posters/49310.jpg"
   },
@@ -19505,15 +19515,16 @@
     "cross_platform_estimated": false,
     "favourites": 37776,
     "passion_ratio": 0.07927,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Глубокая проработка второстепенных персонажей и нетипичный, реалистичный главный герой",
+      "Выдающийся саундтрек и качественная адаптация сюжета",
+      "Интересное сочетание безумного экшена с заземлённой драмой"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Использование 3D CGI в отдельных сценах"
+      "Художественный стиль критикуют за излишнюю детализацию, напоминающую CGI",
+      "Слабое впечатление от последних эпизодов сезона",
+      "Некоторые зрители предпочитают более динамичный темп фильма по сравнению с сериалом"
     ],
     "moods": [
       "dark",
@@ -19540,18 +19551,18 @@
     "cross_sigma": 1.33,
     "approval": 96.4,
     "aspects": {
-      "plot": 8.09,
-      "animation": 8.07,
-      "sound": 8.42,
-      "characters": 7.99,
-      "pacing": 8.06
+      "plot": 8.27,
+      "animation": 7.6,
+      "sound": 7.9,
+      "characters": 8.23,
+      "pacing": 7.6
     },
     "aspect_mentions": {
-      "plot": 149,
-      "animation": 118,
-      "sound": 39,
-      "characters": 209,
-      "pacing": 84
+      "plot": 10,
+      "animation": 10,
+      "sound": 10,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
@@ -19560,7 +19571,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 8.126,
+    "aspect_score": 7.92,
     "bayesian_core": {
       "student_t_mean": 7.371,
       "student_t_scale": 1.67,
@@ -19707,7 +19718,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.2,
-      0.49,
+      0.17,
       -0.4,
       0.6
     ],
@@ -19855,9 +19866,9 @@
       ]
     },
     "topology": {
-      "x": 42.03,
+      "x": 38.26,
       "y": 80.0,
-      "z": 41.61,
+      "z": 36.37,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -19932,7 +19943,7 @@
     "cross_platform_estimated": false,
     "favourites": 615,
     "passion_ratio": 0.04138,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
       "Проработанная драматургия и режиссура",
       "Глубокое раскрытие персонажей"
@@ -19970,11 +19981,11 @@
       "pacing": null
     },
     "aspect_mentions": {
-      "plot": 1,
+      "plot": 0,
       "animation": 0,
       "sound": 0,
-      "characters": 2,
-      "pacing": 2
+      "characters": 0,
+      "pacing": 0
     },
     "aspect_confidence": {
       "plot": "insufficient",
@@ -20285,9 +20296,9 @@
       ]
     },
     "topology": {
-      "x": 69.82,
-      "y": 4.26,
-      "z": -32.04,
+      "x": 70.9,
+      "y": 3.66,
+      "z": -30.52,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -20376,14 +20387,15 @@
     "cross_platform_estimated": false,
     "favourites": 1262,
     "passion_ratio": 0.08921,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Создаёт ощущение уюта и тепла, идеально подходит для релаксации",
+      "Забавные и жизненные моменты взаимодействия персонажей",
+      "Обаяние неловких, но милых главных героев"
     ],
     "cons": [
-      "Требует погружения в контекст сеттинга"
+      "Сюжет может показаться слишком простым для тех, кто ищет динамику",
+      "Отсутствие глубокого конфликта характерно для жанра, но может не устроить всех"
     ],
     "moods": [
       "cozy"
@@ -20407,27 +20419,27 @@
     "cross_sigma": 1.52,
     "approval": 84.0,
     "aspects": {
-      "plot": null,
+      "plot": 7.96,
       "animation": null,
       "sound": null,
-      "characters": null,
+      "characters": 8.01,
       "pacing": null
     },
     "aspect_mentions": {
-      "plot": 2,
-      "animation": 2,
-      "sound": 1,
-      "characters": 3,
+      "plot": 10,
+      "animation": 0,
+      "sound": 0,
+      "characters": 10,
       "pacing": 0
     },
     "aspect_confidence": {
-      "plot": "insufficient",
+      "plot": "medium",
       "animation": "insufficient",
       "sound": "insufficient",
-      "characters": "insufficient",
+      "characters": "medium",
       "pacing": "insufficient"
     },
-    "aspect_score": null,
+    "aspect_score": 7.985,
     "bayesian_core": {
       "student_t_mean": 9.218,
       "student_t_scale": 0.5,
@@ -20715,9 +20727,9 @@
       ]
     },
     "topology": {
-      "x": 60.17,
-      "y": 13.98,
-      "z": -5.16,
+      "x": 59.96,
+      "y": 13.31,
+      "z": -3.6,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -20856,14 +20868,15 @@
     "cross_platform_estimated": false,
     "favourites": 589,
     "passion_ratio": 0.03943,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Глубокое и реалистичное исследование темы токсичной маскулинности и страсти к искусству",
+      "Сильная проработка персонажей, вызывающая эмпатию и сопереживание",
+      "Удачное раскрытие темы страха не соответствовать ожиданиям общества"
     ],
     "cons": [
-      "Требует погружения в контекст сеттинга"
+      "Отсутствие значимых обсуждений качества анимации или саундтрека в предоставленных отзывах",
+      "Сюжет может восприниматься как слишком тяжелый или депрессивный из-за акцента на самоотвержении"
     ],
     "moods": [
       "cozy",
@@ -20890,27 +20903,27 @@
     "cross_sigma": 1.484,
     "approval": 87.9,
     "aspects": {
-      "plot": 7.94,
-      "animation": 7.4,
+      "plot": 8.27,
+      "animation": null,
       "sound": null,
-      "characters": 7.82,
+      "characters": 8.23,
       "pacing": null
     },
     "aspect_mentions": {
-      "plot": 8,
-      "animation": 10,
+      "plot": 10,
+      "animation": 0,
       "sound": 0,
-      "characters": 7,
-      "pacing": 3
+      "characters": 10,
+      "pacing": 0
     },
     "aspect_confidence": {
       "plot": "medium",
-      "animation": "medium",
+      "animation": "insufficient",
       "sound": "insufficient",
       "characters": "medium",
       "pacing": "insufficient"
     },
-    "aspect_score": 7.72,
+    "aspect_score": 8.25,
     "bayesian_core": {
       "student_t_mean": 8.791,
       "student_t_scale": 0.959,
@@ -21057,7 +21070,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.2,
-      -0.27,
+      0.0,
       0.5,
       0.6
     ],
@@ -21198,9 +21211,9 @@
       ]
     },
     "topology": {
-      "x": 46.68,
-      "y": 10.65,
-      "z": -14.08,
+      "x": 54.73,
+      "y": 11.73,
+      "z": -4.48,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -21626,15 +21639,16 @@
     "cross_platform_estimated": false,
     "favourites": 7336,
     "passion_ratio": 0.05379,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Визуально безупречная анимация, которая мгновенно погружает в атмосферу",
+      "Высокое качество музыки, компенсирующее слабости сценария",
+      "Атмосферное и загадочное повествование о самопознании"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Использование 3D CGI в отдельных сценах"
+      "Сюжет критикуют за шаблонность и повторение мотивов предыдущих работ Синкай",
+      "Слабое развитие истории по сравнению с визуальным рядом",
+      "Отсутствие новаторства в концепции для фанатов студии"
     ],
     "moods": [
       "dark",
@@ -21660,27 +21674,27 @@
     "cross_sigma": 1.413,
     "approval": 99.3,
     "aspects": {
-      "plot": 7.89,
-      "animation": 7.97,
-      "sound": 7.59,
-      "characters": 7.83,
-      "pacing": 7.63
+      "plot": 6.93,
+      "animation": 8.51,
+      "sound": 8.37,
+      "characters": 7.48,
+      "pacing": 7.24
     },
     "aspect_mentions": {
-      "plot": 103,
-      "animation": 48,
-      "sound": 25,
-      "characters": 99,
-      "pacing": 7
+      "plot": 10,
+      "animation": 10,
+      "sound": 10,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
       "animation": "high",
       "sound": "high",
       "characters": "high",
-      "pacing": "medium"
+      "pacing": "high"
     },
-    "aspect_score": 7.782,
+    "aspect_score": 7.706,
     "bayesian_core": {
       "student_t_mean": 7.779,
       "student_t_scale": 0.923,
@@ -21826,7 +21840,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      0.54,
+      0.9,
       0.0,
       0.0
     ],
@@ -21967,14 +21981,14 @@
       ]
     },
     "topology": {
-      "x": 38.81,
-      "y": 50.69,
-      "z": 26.12,
+      "x": 41.66,
+      "y": 50.03,
+      "z": 35.83,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
     },
-    "is_dpp_diverse_pick": false,
+    "is_dpp_diverse_pick": true,
     "kemeny_rank": 28,
     "image": "/posters/50594.jpg"
   },
@@ -22401,14 +22415,15 @@
     "cross_platform_estimated": false,
     "favourites": 2797,
     "passion_ratio": 0.04736,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Уникальная и захватывающая концепция изекай-идол-музыки с глубоким погружением в индустрию",
+      "Отличная химия и проработка динамики между Конмингом и Эйко",
+      "Высокое качество музыкальных композиций и саундтрека"
     ],
     "cons": [
-      "Высокий порог вхождения в лор"
+      "Сюжет может показаться слишком абсурдным или нелепым для части аудитории",
+      "Быстрый темп первых эпизодов может быть сложным для восприятия без контекста"
     ],
     "moods": [
       "cozy",
@@ -22434,18 +22449,18 @@
     "cross_sigma": 1.312,
     "approval": 91.1,
     "aspects": {
-      "plot": 8.03,
-      "animation": 7.93,
-      "sound": 7.94,
-      "characters": 8.05,
-      "pacing": 8.24
+      "plot": 8.27,
+      "animation": 7.6,
+      "sound": 8.66,
+      "characters": 8.23,
+      "pacing": 8.27
     },
     "aspect_mentions": {
-      "plot": 85,
-      "animation": 46,
-      "sound": 31,
-      "characters": 100,
-      "pacing": 41
+      "plot": 10,
+      "animation": 10,
+      "sound": 10,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
@@ -22454,7 +22469,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 8.038,
+    "aspect_score": 8.206,
     "bayesian_core": {
       "student_t_mean": 8.307,
       "student_t_scale": 0.809,
@@ -22601,7 +22616,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      -0.05,
+      -0.33,
       0.0,
       0.6
     ],
@@ -22742,9 +22757,9 @@
       ]
     },
     "topology": {
-      "x": 48.12,
-      "y": 40.75,
-      "z": 13.12,
+      "x": 53.15,
+      "y": 41.88,
+      "z": 20.11,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -23171,15 +23186,15 @@
     "cross_platform_estimated": false,
     "favourites": 6815,
     "passion_ratio": 0.03457,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Возвращение к высокому уровню после слабых предыдущих сезонов",
+      "Множество неожиданных поворотов и сюжетных твистов",
+      "Динамичное развитие событий во время штурма больницы"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Высокий порог вхождения в лор"
+      "Опасения зрителей относительно затянутости сюжета",
+      "Некоторые считают, что история всё же уступает лучшим сезонам"
     ],
     "moods": [
       "epic",
@@ -23204,27 +23219,27 @@
     "cross_sigma": 1.378,
     "approval": 96.4,
     "aspects": {
-      "plot": 8.17,
-      "animation": 8.21,
-      "sound": 8.12,
-      "characters": 8.09,
-      "pacing": 8.11
+      "plot": 8.27,
+      "animation": null,
+      "sound": null,
+      "characters": null,
+      "pacing": 7.6
     },
     "aspect_mentions": {
-      "plot": 57,
-      "animation": 46,
-      "sound": 19,
-      "characters": 133,
-      "pacing": 45
+      "plot": 10,
+      "animation": 0,
+      "sound": 0,
+      "characters": 0,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
-      "animation": "high",
-      "sound": "high",
-      "characters": "high",
+      "animation": "insufficient",
+      "sound": "insufficient",
+      "characters": "insufficient",
       "pacing": "high"
     },
-    "aspect_score": 8.14,
+    "aspect_score": 7.935,
     "bayesian_core": {
       "student_t_mean": 8.482,
       "student_t_scale": 0.879,
@@ -23368,7 +23383,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       -0.2,
-      0.52,
+      0.5,
       -0.4,
       0.0
     ],
@@ -23530,9 +23545,9 @@
       ]
     },
     "topology": {
-      "x": 53.06,
-      "y": 57.64,
-      "z": 7.94,
+      "x": 52.29,
+      "y": 57.48,
+      "z": 6.79,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -23749,15 +23764,14 @@
     "cross_platform_estimated": false,
     "favourites": 3738,
     "passion_ratio": 0.05212,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Великолепный и уникальный стиль анимации",
+      "Глубокая и качественная проработка персонажей",
+      "Исключительно удачное и смешное чувство юмора"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Использование 3D CGI в отдельных сценах"
+      "Отсутствие значительных недостатков в отзывах"
     ],
     "moods": [
       "cozy",
@@ -23783,26 +23797,26 @@
     "approval": 94.5,
     "aspects": {
       "plot": 7.96,
-      "animation": 7.89,
-      "sound": 7.5,
-      "characters": 8.07,
-      "pacing": 7.9
+      "animation": 8.27,
+      "sound": null,
+      "characters": 8.01,
+      "pacing": null
     },
     "aspect_mentions": {
-      "plot": 18,
-      "animation": 11,
-      "sound": 7,
-      "characters": 30,
-      "pacing": 10
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 0
     },
     "aspect_confidence": {
       "plot": "high",
-      "animation": "medium",
-      "sound": "medium",
+      "animation": "high",
+      "sound": "insufficient",
       "characters": "high",
-      "pacing": "medium"
+      "pacing": "insufficient"
     },
-    "aspect_score": 7.864,
+    "aspect_score": 8.08,
     "bayesian_core": {
       "student_t_mean": 7.926,
       "student_t_scale": 0.694,
@@ -23949,7 +23963,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.0,
-      -0.04,
+      0.15,
       0.0,
       0.6
     ],
@@ -24097,9 +24111,9 @@
       ]
     },
     "topology": {
-      "x": 38.61,
-      "y": 34.89,
-      "z": 20.44,
+      "x": 44.16,
+      "y": 35.61,
+      "z": 29.39,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -24286,15 +24300,15 @@
     "cross_platform_estimated": false,
     "favourites": 643,
     "passion_ratio": 0.03301,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Углубление сюжетных линий и раскрытие манипуляций Тсуруми",
+      "Развитие отношений между Сугимото и Асирпой",
+      "Сохранение качества истории несмотря на смену студии"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Скомканный темп повествования в развязке"
+      "Критика анимации за потерю уникальных фишек предыдущих сезонов",
+      "Чувство, что сезон стал менее захватывающим по сравнению с предыдущими"
     ],
     "moods": [
       "cozy",
@@ -24320,27 +24334,27 @@
     "cross_sigma": 1.195,
     "approval": 93.8,
     "aspects": {
-      "plot": 8.14,
-      "animation": 8.1,
+      "plot": 7.96,
+      "animation": 7.24,
       "sound": null,
-      "characters": 7.91,
-      "pacing": 8.27
+      "characters": 7.75,
+      "pacing": null
     },
     "aspect_mentions": {
-      "plot": 24,
-      "animation": 12,
-      "sound": 2,
-      "characters": 17,
-      "pacing": 9
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 0
     },
     "aspect_confidence": {
-      "plot": "high",
+      "plot": "medium",
       "animation": "medium",
       "sound": "insufficient",
-      "characters": "high",
-      "pacing": "medium"
+      "characters": "medium",
+      "pacing": "insufficient"
     },
-    "aspect_score": 8.105,
+    "aspect_score": 7.65,
     "bayesian_core": {
       "student_t_mean": 7.844,
       "student_t_scale": 0.926,
@@ -24484,7 +24498,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       -0.4,
-      0.48,
+      0.14,
       0.5,
       -0.5
     ],
@@ -24646,9 +24660,9 @@
       ]
     },
     "topology": {
-      "x": 43.72,
-      "y": 23.55,
-      "z": 22.16,
+      "x": 37.51,
+      "y": 22.47,
+      "z": 13.69,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -25279,15 +25293,16 @@
     "cross_platform_estimated": false,
     "favourites": 20656,
     "passion_ratio": 0.06171,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Тёплая и уютная атмосфера без серьёзных драматических поворотов",
+      "Интересная подсюжетная линия о свободе самовыражения и идентичности",
+      "Целостное и милое развитие отношений между главными героями"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Использование 3D CGI в отдельных сценах"
+      "Скучный и безликий главный герой, не вызывающий интереса",
+      "Сюжет предсказуем и опирается на избитые тропы гарема",
+      "Отсутствие глубокой проработки эмоций персонажей"
     ],
     "moods": [
       "cozy",
@@ -25312,27 +25327,27 @@
     "cross_sigma": 1.497,
     "approval": 95.6,
     "aspects": {
-      "plot": 7.89,
-      "animation": 7.73,
-      "sound": 7.34,
-      "characters": 7.79,
-      "pacing": 7.82
+      "plot": 6.93,
+      "animation": null,
+      "sound": null,
+      "characters": 6.65,
+      "pacing": 6.69
     },
     "aspect_mentions": {
-      "plot": 121,
-      "animation": 82,
-      "sound": 35,
-      "characters": 238,
-      "pacing": 59
+      "plot": 10,
+      "animation": 0,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
-      "animation": "high",
-      "sound": "high",
+      "animation": "insufficient",
+      "sound": "insufficient",
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.714,
+    "aspect_score": 6.757,
     "bayesian_core": {
       "student_t_mean": 6.37,
       "student_t_scale": 1.484,
@@ -25479,7 +25494,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      -0.08,
+      0.0,
       -0.4,
       0.6
     ],
@@ -25627,9 +25642,9 @@
       ]
     },
     "topology": {
-      "x": 15.16,
-      "y": 68.95,
-      "z": 46.68,
+      "x": 11.61,
+      "y": 67.48,
+      "z": 46.79,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -26332,15 +26347,16 @@
     "cross_platform_estimated": false,
     "favourites": 17077,
     "passion_ratio": 0.07789,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Удачные и различимые дизайны персонажей с яркими чертами характера",
+      "Смешные недоразумения и стилистическое сочетание комедии с экшеном",
+      "Некоторые эпизоды (например, 20-й) отличаются высоким качеством подачи"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Высокий порог вхождения в лор"
+      "Главный герой быстро надоедает своим однообразным поведением",
+      "Сюжет строится на клише и чрезмерной драматизации",
+      "Постоянное повторение одних и тех же шуток снижает интерес к сезону"
     ],
     "moods": [
       "cozy",
@@ -26366,27 +26382,27 @@
     "cross_sigma": 1.543,
     "approval": 94.2,
     "aspects": {
-      "plot": 7.78,
+      "plot": 6.69,
       "animation": 7.6,
-      "sound": 7.39,
-      "characters": 7.64,
-      "pacing": 7.86
+      "sound": null,
+      "characters": 7.22,
+      "pacing": 6.93
     },
     "aspect_mentions": {
-      "plot": 185,
-      "animation": 94,
-      "sound": 46,
-      "characters": 207,
-      "pacing": 77
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
       "animation": "high",
-      "sound": "high",
+      "sound": "insufficient",
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.654,
+    "aspect_score": 7.11,
     "bayesian_core": {
       "student_t_mean": 6.508,
       "student_t_scale": 1.73,
@@ -26533,7 +26549,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       -0.4,
-      0.41,
+      0.9,
       -0.4,
       -0.5
     ],
@@ -26688,9 +26704,9 @@
       ]
     },
     "topology": {
-      "x": 17.73,
-      "y": 63.56,
-      "z": 56.68,
+      "x": 15.01,
+      "y": 62.26,
+      "z": 59.49,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -26764,14 +26780,16 @@
     "cross_platform_estimated": false,
     "favourites": 73,
     "passion_ratio": 0.0433,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Хороший визуальный ряд и анимация, соответствующие ожиданиям",
+      "Вторая половина сезона значительно улучшает качество просмотра",
+      "Интересная концепция фантастического будущего с мехами и монстрами"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах"
+      "Сценарий и режиссура портят хороший исходный материал",
+      "Избыток ненужной драмы в ущерб научной фантастике",
+      "Слабая проработка сюжета в первой половине сезона"
     ],
     "moods": [
       "hype",
@@ -26796,27 +26814,27 @@
     "cross_sigma": 1.603,
     "approval": 96.9,
     "aspects": {
-      "plot": 7.67,
-      "animation": null,
+      "plot": 6.69,
+      "animation": 7.6,
       "sound": null,
       "characters": null,
-      "pacing": null
+      "pacing": 6.69
     },
     "aspect_mentions": {
-      "plot": 8,
-      "animation": 4,
+      "plot": 10,
+      "animation": 10,
       "sound": 0,
-      "characters": 4,
-      "pacing": 4
+      "characters": 0,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "medium",
-      "animation": "insufficient",
+      "animation": "medium",
       "sound": "insufficient",
       "characters": "insufficient",
-      "pacing": "insufficient"
+      "pacing": "medium"
     },
-    "aspect_score": 7.67,
+    "aspect_score": 6.993,
     "bayesian_core": {
       "student_t_mean": 7.512,
       "student_t_scale": 0.75,
@@ -26961,7 +26979,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       -0.2,
-      0.5,
+      0.9,
       0.5,
       0.0
     ],
@@ -27123,9 +27141,9 @@
       ]
     },
     "topology": {
-      "x": 42.06,
-      "y": -30.25,
-      "z": 72.91,
+      "x": 35.98,
+      "y": -32.09,
+      "z": 73.81,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -27297,15 +27315,16 @@
     "cross_platform_estimated": false,
     "favourites": 214,
     "passion_ratio": 0.10005,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Спектаккулярные и плавные сцены боев",
+      "Харизматичные и интересные персонажи",
+      "Яркая и контрастная визуальная стилистика"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Использование 3D CGI в отдельных сценах"
+      "Слишком сильный и идеальный главный герой",
+      "Плоские фоны и недостаток деталей в окружении",
+      "Сюжет может показаться клишированным"
     ],
     "moods": [
       "epic",
@@ -27330,27 +27349,27 @@
     "cross_sigma": 1.681,
     "approval": 93.0,
     "aspects": {
-      "plot": 7.85,
-      "animation": 7.6,
-      "sound": 7.53,
-      "characters": 7.79,
-      "pacing": 7.81
+      "plot": 7.96,
+      "animation": 7.96,
+      "sound": null,
+      "characters": 8.01,
+      "pacing": 7.96
     },
     "aspect_mentions": {
-      "plot": 29,
-      "animation": 16,
-      "sound": 7,
-      "characters": 35,
-      "pacing": 17
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
       "animation": "high",
-      "sound": "medium",
+      "sound": "insufficient",
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.716,
+    "aspect_score": 7.973,
     "bayesian_core": {
       "student_t_mean": 7.854,
       "student_t_scale": 1.054,
@@ -27496,7 +27515,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       -0.2,
-      0.38,
+      0.5,
       0.9,
       0.0
     ],
@@ -27651,9 +27670,9 @@
       ]
     },
     "topology": {
-      "x": 40.37,
-      "y": -18.42,
-      "z": 60.34,
+      "x": 47.01,
+      "y": -17.7,
+      "z": 75.24,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -28037,15 +28056,16 @@
     "cross_platform_estimated": false,
     "favourites": 4605,
     "passion_ratio": 0.04756,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Уникальный и запоминающийся арт-стиль",
+      "Напряженные и динамичные сцены боев",
+      "Эмоциональные моменты и сильные персонажи"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Использование 3D CGI в отдельных сценах"
+      "Сюжет не раскрывает весь потенциал концепции Стэндов",
+      "Длинные задержки между выпусками эпизодов",
+      "Сложность понимания без просмотра предыдущих частей"
     ],
     "moods": [
       "epic",
@@ -28071,27 +28091,27 @@
     "cross_sigma": 1.344,
     "approval": 97.4,
     "aspects": {
-      "plot": 8.06,
-      "animation": 7.73,
-      "sound": 8.05,
-      "characters": 7.93,
-      "pacing": 7.94
+      "plot": 7.96,
+      "animation": 8.27,
+      "sound": 7.9,
+      "characters": 8.23,
+      "pacing": 7.96
     },
     "aspect_mentions": {
-      "plot": 60,
-      "animation": 36,
+      "plot": 10,
+      "animation": 10,
       "sound": 10,
-      "characters": 89,
-      "pacing": 52
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
       "animation": "high",
-      "sound": "medium",
+      "sound": "high",
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.942,
+    "aspect_score": 8.064,
     "bayesian_core": {
       "student_t_mean": 7.508,
       "student_t_scale": 1.174,
@@ -28238,7 +28258,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.2,
-      0.33,
+      0.65,
       0.0,
       0.6
     ],
@@ -28386,9 +28406,9 @@
       ]
     },
     "topology": {
-      "x": 35.79,
-      "y": 44.22,
-      "z": 28.89,
+      "x": 39.15,
+      "y": 44.72,
+      "z": 34.06,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -28590,14 +28610,16 @@
     "cross_platform_estimated": false,
     "favourites": 3878,
     "passion_ratio": 0.06683,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Глубокая и трогательная эмоциональная история",
+      "Выдающаяся анимация и визуальное исполнение",
+      "Прекрасный саундтрек, усиливающий атмосферу"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах"
+      "Сюжет может показаться предсказуемым или банальным",
+      "Не всем зрителям заходят медленные романтические линии",
+      "Тема смерти и прощания может быть слишком тяжелой"
     ],
     "moods": [
       "epic",
@@ -28623,27 +28645,27 @@
     "cross_sigma": 1.447,
     "approval": 98.9,
     "aspects": {
-      "plot": 7.76,
-      "animation": 7.51,
-      "sound": 7.34,
-      "characters": 7.69,
-      "pacing": null
+      "plot": 8.27,
+      "animation": 8.27,
+      "sound": 8.37,
+      "characters": 8.01,
+      "pacing": 8.27
     },
     "aspect_mentions": {
-      "plot": 16,
-      "animation": 7,
-      "sound": 5,
-      "characters": 21,
-      "pacing": 4
+      "plot": 10,
+      "animation": 10,
+      "sound": 10,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
-      "animation": "medium",
-      "sound": "medium",
+      "animation": "high",
+      "sound": "high",
       "characters": "high",
-      "pacing": "insufficient"
+      "pacing": "high"
     },
-    "aspect_score": 7.575,
+    "aspect_score": 8.238,
     "bayesian_core": {
       "student_t_mean": 7.712,
       "student_t_scale": 1.224,
@@ -28789,7 +28811,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      -0.12,
+      0.0,
       0.0,
       0.6
     ],
@@ -28937,9 +28959,9 @@
       ]
     },
     "topology": {
-      "x": 31.83,
-      "y": 34.63,
-      "z": 31.0,
+      "x": 46.98,
+      "y": 37.31,
+      "z": 53.59,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -29308,15 +29330,15 @@
     "cross_platform_estimated": false,
     "favourites": 912,
     "passion_ratio": 0.03505,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Уникальный готический стиль и удачное сочетание мрачной мистики с комедией",
+      "Сильное развитие сюжета и персонажей, продолжающее историю манги",
+      "Высокое качество анимации и визуального исполнения"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Скомканный темп повествования в развязке"
+      "Некоторые зрители опасались качества после оригинального финала первого сезона",
+      "Сюжет поднимает больше вопросов, чем дает ответов, что может раздражать"
     ],
     "moods": [
       "cozy",
@@ -29343,27 +29365,27 @@
     "cross_sigma": 1.271,
     "approval": 93.7,
     "aspects": {
-      "plot": 7.98,
-      "animation": 7.72,
-      "sound": 8.02,
-      "characters": 7.91,
-      "pacing": 7.74
+      "plot": 8.27,
+      "animation": 7.96,
+      "sound": null,
+      "characters": 8.01,
+      "pacing": 7.96
     },
     "aspect_mentions": {
-      "plot": 101,
-      "animation": 43,
-      "sound": 15,
-      "characters": 104,
-      "pacing": 52
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
       "animation": "high",
-      "sound": "high",
+      "sound": "insufficient",
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.874,
+    "aspect_score": 8.05,
     "bayesian_core": {
       "student_t_mean": 7.656,
       "student_t_scale": 0.79,
@@ -29510,7 +29532,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      0.37,
+      0.35,
       0.5,
       -0.5
     ],
@@ -29665,9 +29687,9 @@
       ]
     },
     "topology": {
-      "x": 37.56,
-      "y": 26.14,
-      "z": 28.32,
+      "x": 39.9,
+      "y": 26.7,
+      "z": 31.38,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -30370,15 +30392,15 @@
     "cross_platform_estimated": false,
     "favourites": 7388,
     "passion_ratio": 0.03149,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Отличная химия и развитие персонажей семьи Форджер",
+      "Улучшенный баланс между экшеном и комедией по сравнению с первой частью",
+      "Забавные ситуации, возникающие из-за секретов членов семьи"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Высокий порог вхождения в лор"
+      "Наличие нескольких эпизодов, похожих на филлер",
+      "Сюжетная формула остается схожей с первой частью"
     ],
     "moods": [
       "cozy",
@@ -30404,27 +30426,27 @@
     "cross_sigma": 1.285,
     "approval": 95.0,
     "aspects": {
-      "plot": 7.95,
-      "animation": 7.76,
-      "sound": 7.96,
-      "characters": 7.85,
-      "pacing": 7.84
+      "plot": 7.96,
+      "animation": 7.6,
+      "sound": null,
+      "characters": 8.01,
+      "pacing": 7.96
     },
     "aspect_mentions": {
-      "plot": 128,
-      "animation": 64,
-      "sound": 18,
-      "characters": 152,
-      "pacing": 150
+      "plot": 10,
+      "animation": 10,
+      "sound": 0,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
       "animation": "high",
-      "sound": "high",
+      "sound": "insufficient",
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.872,
+    "aspect_score": 7.883,
     "bayesian_core": {
       "student_t_mean": 7.103,
       "student_t_scale": 1.669,
@@ -30570,7 +30592,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.2,
-      0.4,
+      0.32,
       -0.4,
       -0.5
     ],
@@ -30732,9 +30754,9 @@
       ]
     },
     "topology": {
-      "x": 29.58,
-      "y": 67.21,
-      "z": 34.51,
+      "x": 28.81,
+      "y": 67.42,
+      "z": 33.4,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -30953,14 +30975,16 @@
     "cross_platform_estimated": false,
     "favourites": 2558,
     "passion_ratio": 0.05735,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Впечатляющие сцены экшена и красивые анимационные эффекты",
+      "Качественная музыка и дизайн мех",
+      "Надежное качество производства студии Sunrise"
     ],
     "cons": [
-      "Скомканный темп повествования в развязке"
+      "Персонажи (Сулетта, Миорине) воспринимаются как одномерные и нелогичные",
+      "Сюжет не оправдал ожиданий фанатов классического Гандама",
+      "Критика за попытку сделать шоу более «модным» в ущерб серьезности"
     ],
     "moods": [
       "hype",
@@ -30985,27 +31009,27 @@
     "cross_sigma": 1.405,
     "approval": 93.4,
     "aspects": {
-      "plot": 7.58,
-      "animation": 7.48,
-      "sound": null,
-      "characters": 7.62,
-      "pacing": 7.73
+      "plot": 7.6,
+      "animation": 7.96,
+      "sound": 7.34,
+      "characters": 6.99,
+      "pacing": 7.6
     },
     "aspect_mentions": {
-      "plot": 19,
-      "animation": 9,
-      "sound": 1,
-      "characters": 25,
-      "pacing": 9
+      "plot": 10,
+      "animation": 10,
+      "sound": 10,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
-      "plot": "high",
+      "plot": "medium",
       "animation": "medium",
-      "sound": "insufficient",
-      "characters": "high",
+      "sound": "medium",
+      "characters": "medium",
       "pacing": "medium"
     },
-    "aspect_score": 7.603,
+    "aspect_score": 7.498,
     "bayesian_core": {
       "student_t_mean": 7.712,
       "student_t_scale": 1.076,
@@ -31152,7 +31176,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.2,
-      0.45,
+      0.68,
       0.0,
       0.6
     ],
@@ -31300,9 +31324,9 @@
       ]
     },
     "topology": {
-      "x": 31.77,
-      "y": 28.81,
-      "z": 26.14,
+      "x": 29.41,
+      "y": 27.79,
+      "z": 26.65,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -31375,7 +31399,7 @@
     "cross_platform_estimated": false,
     "favourites": 404,
     "passion_ratio": 0.01353,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
       "Проработанная драматургия и режиссура",
       "Глубокое раскрытие персонажей"
@@ -31412,11 +31436,11 @@
       "pacing": null
     },
     "aspect_mentions": {
-      "plot": 2,
+      "plot": 0,
       "animation": 0,
-      "sound": 2,
-      "characters": 1,
-      "pacing": 3
+      "sound": 0,
+      "characters": 0,
+      "pacing": 0
     },
     "aspect_confidence": {
       "plot": "insufficient",
@@ -31720,9 +31744,9 @@
       ]
     },
     "topology": {
-      "x": 48.57,
-      "y": 2.33,
-      "z": -6.76,
+      "x": 49.33,
+      "y": 1.94,
+      "z": -5.15,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -32120,9 +32144,9 @@
       ]
     },
     "topology": {
-      "x": 36.23,
-      "y": -44.84,
-      "z": 48.45,
+      "x": 36.41,
+      "y": -44.94,
+      "z": 52.72,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -32214,11 +32238,11 @@
     "cross_sigma": 2.078,
     "approval": 90.3,
     "aspects": {
-      "plot": 7.47,
-      "animation": 7.53,
+      "plot": 7.6,
+      "animation": 7.6,
       "sound": null,
-      "characters": 7.74,
-      "pacing": 6.94
+      "characters": 7.75,
+      "pacing": 7.24
     },
     "aspect_mentions": {
       "plot": 10,
@@ -32234,7 +32258,7 @@
       "characters": "medium",
       "pacing": "medium"
     },
-    "aspect_score": 7.42,
+    "aspect_score": 7.548,
     "bayesian_core": {
       "student_t_mean": 7.5,
       "student_t_scale": 1.0,
@@ -32378,7 +32402,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       -0.2,
-      0.53,
+      0.5,
       0.5,
       0.0
     ],
@@ -32533,9 +32557,9 @@
       ]
     },
     "topology": {
-      "x": 49.89,
-      "y": -17.02,
-      "z": 62.31,
+      "x": 51.95,
+      "y": -17.3,
+      "z": 74.84,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -32754,15 +32778,16 @@
     "cross_platform_estimated": false,
     "favourites": 6352,
     "passion_ratio": 0.05171,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Харизматичные персонажи и их динамика",
+      "Качественная анимация и саундтрек",
+      "Эмоциональная драма в рамках романтической линии"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Высокий порог вхождения в лор"
+      "Сюжетная линия 'брачной практики' кажется фарсом",
+      "Использование заезженной модели любовного треугольника",
+      "Некоторые зрители считают историю тривиальной"
     ],
     "moods": [
       "cozy",
@@ -32788,27 +32813,27 @@
     "cross_sigma": 1.637,
     "approval": 95.4,
     "aspects": {
-      "plot": 7.91,
-      "animation": 7.4,
-      "sound": null,
-      "characters": 7.77,
-      "pacing": 7.73
+      "plot": 7.6,
+      "animation": 7.6,
+      "sound": 7.34,
+      "characters": 8.01,
+      "pacing": 7.24
     },
     "aspect_mentions": {
-      "plot": 26,
-      "animation": 7,
-      "sound": 1,
-      "characters": 21,
-      "pacing": 12
+      "plot": 10,
+      "animation": 10,
+      "sound": 10,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
-      "animation": "medium",
-      "sound": "insufficient",
+      "animation": "high",
+      "sound": "high",
       "characters": "high",
-      "pacing": "medium"
+      "pacing": "high"
     },
-    "aspect_score": 7.703,
+    "aspect_score": 7.558,
     "bayesian_core": {
       "student_t_mean": 8.198,
       "student_t_scale": 0.851,
@@ -32953,7 +32978,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.6,
-      -0.25,
+      0.0,
       0.0,
       0.6
     ],
@@ -33108,9 +33133,9 @@
       ]
     },
     "topology": {
-      "x": 35.1,
-      "y": 37.65,
-      "z": 4.37,
+      "x": 33.54,
+      "y": 36.75,
+      "z": 3.74,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -33541,15 +33566,16 @@
     "cross_platform_estimated": false,
     "favourites": 9979,
     "passion_ratio": 0.08115,
-    "absa_source": "lexicon",
+    "absa_source": "llm:qwen/qwen3.8-27b",
     "pros": [
-      "Выдающаяся визуальная постановка и сакуга",
-      "Мощный атмосферный саундтрек",
-      "Проработанная драматургия и режиссура"
+      "Выдающаяся анимация и звук",
+      "Яркие и харизматичные персонажи",
+      "Качественное голосовое озвучивание"
     ],
     "cons": [
-      "Неторопливый темп в первых эпизодах",
-      "Скомканный темп повествования в развязке"
+      "Слабое написание сценария и сюжета",
+      "Приоритет экшена над логикой истории",
+      "Сюжетные нестыковки раздражают зрителей"
     ],
     "moods": [
       "cozy",
@@ -33574,18 +33600,18 @@
     "cross_sigma": 1.418,
     "approval": 92.5,
     "aspects": {
-      "plot": 7.72,
-      "animation": 7.53,
-      "sound": 7.5,
-      "characters": 7.68,
-      "pacing": 7.6
+      "plot": 6.93,
+      "animation": 7.96,
+      "sound": 7.9,
+      "characters": 8.01,
+      "pacing": 7.24
     },
     "aspect_mentions": {
-      "plot": 85,
-      "animation": 55,
-      "sound": 30,
-      "characters": 116,
-      "pacing": 29
+      "plot": 10,
+      "animation": 10,
+      "sound": 10,
+      "characters": 10,
+      "pacing": 10
     },
     "aspect_confidence": {
       "plot": "high",
@@ -33594,7 +33620,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.606,
+    "aspect_score": 7.608,
     "bayesian_core": {
       "student_t_mean": 7.174,
       "student_t_scale": 1.266,
@@ -33739,7 +33765,7 @@
     "airing_status": "finished_airing",
     "taste_features": [
       0.2,
-      0.41,
+      0.9,
       0.0,
       -0.5
     ],
@@ -33887,9 +33913,9 @@
       ]
     },
     "topology": {
-      "x": 26.0,
-      "y": 56.04,
-      "z": 42.47,
+      "x": 29.43,
+      "y": 55.93,
+      "z": 52.44,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
