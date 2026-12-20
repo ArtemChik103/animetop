@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GlobalCatalogView from '../components/GlobalCatalogView.svelte';
+import catalogIndex from '../../public/data/catalog_index.json';
+
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+---
+
+<Layout
+  title={`Глобальный каталог ${catalogIndex.length} аниме — Honest CQI v1.4 | AnimeTop`}
+  description={`Полный кросс-эпоховый каталог AnimeTop (${catalogIndex.length} уникальных тайтлов от 1970-х до 2026 года) с фильтрами по годам, жанрам, мульти-тегам AniList и пресетам Honest CQI.`}
+>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a
+        href={`${basePrefix}/`}
+        class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition"
+      >
+        ← Назад к дашборду сезонов
+      </a>
+      <span class="text-xs font-mono text-emerald-400">AnimeTop • Honest CQI v1.4</span>
+    </div>
+
+    <div class="rounded-3xl border border-slate-800/80 bg-gradient-to-r from-indigo-950/40 via-purple-950/20 to-slate-900/70 p-6 sm:p-8 shadow-2xl">
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+        Глобальный каталог ({catalogIndex.length} уникальных аниме)
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl">
+        Все тайтлы из Топ-250 всех времён, классических эпох (1970–2019), годовых топов (2020–2026) и сезонов 2026 года в одном фильтруемом архиве с мульти-тегами и вайбами AniList.
+      </p>
+    </div>
+
+    <GlobalCatalogView client:load items={catalogIndex} />
+  </main>
+</Layout>

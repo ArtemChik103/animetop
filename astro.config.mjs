@@ -46,9 +46,11 @@ function optimizeDistAssets() {
           fs.rmSync(dupDistJson, { force: true });
         }
 
-        // Convert active dist JPEG posters to compact WebP via Pillow and update dist JSON/HTML refs
+        // Convert active dist JPEG posters to compact WebP via Pillow and update dist JSON/HTML refs.
+        // If Pillow is unavailable, still prefix /posters/*.jpg with BASE_PREFIX for subpath deployments.
+        const posterPrefix = `${BASE_PREFIX}/posters/`;
+        let webpConverted = false;
         try {
-          const posterPrefix = `${BASE_PREFIX}/posters/`;
           const pyScript = [
             'import glob, os, re',
             'from PIL import Image',
@@ -62,21 +64,61 @@ function optimizeDistAssets() {
             '            im.convert("RGB").save(out, "WEBP", quality=82, method=4)',
             '        os.remove(p)',
             '        converted.add(os.path.splitext(os.path.basename(p))[0])',
-            '    except Exception:',
-            '        pass',
+            '    except Exception as exc:',
+            '        print(f"WARN: WebP conversion failed for {p}: {exc}")',
             'if converted:',
             '    rx = re.compile(r"/posters/(" + "|".join(re.escape(x) for x in converted) + r")\\.jpg")',
-            `    for fpath in [${JSON.stringify(path.join(distDir, 'index.html'))}, ${JSON.stringify(path.join(distDir, 'animetop_export.json'))}, ${JSON.stringify(path.join(distDir, 'data', 'catalog_index.json'))}] + glob.glob(os.path.join(${JSON.stringify(path.join(distDir, 'data', 'collections'))}, "*.json")):`,
+            `    anime_htmls = glob.glob(os.path.join(${JSON.stringify(path.join(distDir, 'anime'))}, "**", "*.html"), recursive=True)`,
+            `    cat_html = [${JSON.stringify(path.join(distDir, 'catalog', 'index.html'))}]`,
+            `    for fpath in [${JSON.stringify(path.join(distDir, 'index.html'))}, ${JSON.stringify(path.join(distDir, 'animetop_export.json'))}, ${JSON.stringify(path.join(distDir, 'data', 'catalog_index.json'))}] + glob.glob(os.path.join(${JSON.stringify(path.join(distDir, 'data', 'collections'))}, "*.json")) + anime_htmls + cat_html:`,
             '        if os.path.exists(fpath):',
             '            txt = open(fpath, "r", encoding="utf-8").read()',
             '            new_txt = rx.sub(lambda m: prefix + m.group(1) + ".webp", txt)',
             '            if new_txt != txt:',
             '                open(fpath, "w", encoding="utf-8").write(new_txt)',
           ].join('\n');
-          execFileSync('python', ['-c', pyScript], { stdio: 'ignore' });
-        } catch {
-          // Keep pruned .jpg files if Pillow is unavailable
+          execFileSync('python', ['-c', pyScript], { stdio: 'inherit' });
+          webpConverted = true;
+        } catch (err) {
+          console.warn('[optimizeDistAssets] Pillow unavailable; keeping pruned .jpg posters:', err?.message || err);
         }
+        if (!webpConverted && BASE_PREFIX) {
+          const rx = /"\/posters\/([^"]+\.jpg)"/g;
+          const animeDir = path.join(distDir, 'anime');
+          const animeHtmls = fs.existsSync(animeDir)
+            ? fs.readdirSync(animeDir, { recursive: true }).filter((f) => String(f).endsWith('.html')).map((f) => path.join(animeDir, String(f)))
+            : [];
+          const targets = [
+            path.join(distDir, 'index.html'),
+            path.join(distDir, 'animetop_export.json'),
+            path.join(distDir, 'data', 'catalog_index.json'),
+            ...fs.readdirSync(path.join(distDir, 'data', 'collections')).filter((f) => f.endsWith('.json')).map((f) => path.join(distDir, 'data', 'collections', f)),
+            ...animeHtmls,
+          ];
+          for (const fpath of targets) {
+            if (!fs.existsSync(fpath)) continue;
+            const txt = fs.readFileSync(fpath, 'utf-8');
+            const next = txt.replace(rx, `"${posterPrefix}$1"`);
+            if (next !== txt) fs.writeFileSync(fpath, next, 'utf-8');
+          }
+        }
+
+        // Generate sitemap.xml for /, /catalog/, and all static /anime/[id]/ pages
+        const siteOrigin = (process.env.SITE_URL || 'https://artemchik103.github.io').replace(/\/+$/, '');
+        const urlBase = `${siteOrigin}${BASE_PREFIX}`;
+        const urls = [`${urlBase}/`, `${urlBase}/catalog/`];
+        const animeOutDir = path.join(distDir, 'anime');
+        if (fs.existsSync(animeOutDir)) {
+          for (const d of fs.readdirSync(animeOutDir).sort()) {
+            if (fs.existsSync(path.join(animeOutDir, d, 'index.html'))) {
+              urls.push(`${urlBase}/anime/${d}/`);
+            }
+          }
+        }
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+          .map((u) => `  <url><loc>${u}</loc></url>`)
+          .join('\n')}\n</urlset>\n`;
+        fs.writeFileSync(path.join(distDir, 'sitemap.xml'), xml, 'utf-8');
       },
     },
   };

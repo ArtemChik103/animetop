@@ -1,6 +1,6 @@
 <script>
   import { handleImageError } from '../utils/imageFallback.js';
-  import { cleanBadgeText } from '../utils/formatters.js';
+  import { cleanBadgeText, formatReleaseType } from '../utils/formatters.js';
 
   let {
     animeList = [],
@@ -8,11 +8,21 @@
     compareIds = [],
     malRankMap = new Map(),
     hofRankMap = new Map(),
+    activePreset = 'curator',
+    isGlobalSearch = false,
+    dedupActive = false,
     onSelectAnime = null,
     onToggleBookmark = null,
     onToggleCompare = null,
     onResetFilters = null
   } = $props();
+
+  let kRankLabel = $derived(
+    activePreset === 'critics' ? '0.30'
+      : activePreset === 'reviews_first' ? '0.35'
+      : activePreset === 'hall_of_fame' ? '1.25'
+      : '0.40'
+  );
 
   let sortColumn = $state('rank');
   let sortAsc = $state(true);
@@ -61,6 +71,10 @@
         vb = b.kemeny_rank ?? 999;
       }
 
+      if (sortColumn === 'en') {
+        const cmp = String(a.en || '').localeCompare(String(b.en || ''));
+        return sortAsc ? cmp : -cmp;
+      }
       if (va < vb) return sortAsc ? -1 : 1;
       if (va > vb) return sortAsc ? 1 : -1;
       return 0;
@@ -74,28 +88,28 @@
     <table class="w-full text-left text-xs border-collapse">
       <thead>
         <tr class="border-b border-slate-800 bg-slate-950/80 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-          <th scope="col" class="py-3.5 px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('rank')}>
+          <th scope="col" aria-sort={sortColumn === 'rank' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="sticky left-0 z-10 bg-slate-950/95 py-3.5 px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('rank')}>
             Ранг {sortColumn === 'rank' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
-          <th scope="col" class="py-3.5 px-3 cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('en')}>
+          <th scope="col" aria-sort={sortColumn === 'en' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-3 cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('en')}>
             Тайтл / Студия {sortColumn === 'en' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
-          <th scope="col" class="py-3.5 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('cqi')} title="Консервативный ранжирующий скор Honest CQI_rank (точечный прогноз − 1.25·SE_total)">
-            Ранг CQI {sortColumn === 'cqi' ? (sortAsc ? '▲' : '▼') : ''}
+          <th scope="col" aria-sort={sortColumn === 'cqi' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('cqi')} title={`Консервативный ранжирующий скор Honest CQI_rank (точечный прогноз − ${kRankLabel}·SE_total)`}>
+            CQI {sortColumn === 'cqi' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
-          <th scope="col" class="py-3.5 px-2 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('kemeny_rank')}>
+          <th scope="col" aria-sort={sortColumn === 'kemeny_rank' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('kemeny_rank')}>
             Kemeny {sortColumn === 'kemeny_rank' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
-          <th scope="col" class="py-3.5 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('mal_score')}>
+          <th scope="col" aria-sort={sortColumn === 'mal_score' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('mal_score')}>
             MAL {sortColumn === 'mal_score' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
-          <th scope="col" class="py-3.5 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('delta')}>
+          <th scope="col" aria-sort={sortColumn === 'delta' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('delta')}>
             Δ Дельта {sortColumn === 'delta' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
-          <th scope="col" class="py-3.5 px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('retention')}>
+          <th scope="col" aria-sort={sortColumn === 'retention' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('retention')}>
             Удержание {sortColumn === 'retention' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
-          <th scope="col" class="py-3.5 px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('cri')}>
+          <th scope="col" aria-sort={sortColumn === 'cri' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('cri')}>
             CRI Резонанс {sortColumn === 'cri' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
           <th scope="col" class="py-3.5 px-2.5 text-center whitespace-nowrap">
@@ -127,21 +141,22 @@
           {#each sortedList as item, idx (item.id)}
             {@const isBookmarked = bookmarks.includes(item.id)}
             {@const isCompared = compareIds.includes(item.id)}
-            {@const mRank = malRankMap.get(item.id)}
-            {@const hRank = hofRankMap.get(item.id)}
+            {@const displayRank = (dedupActive && sortColumn === 'rank' && sortAsc) ? idx + 1 : item.rank}
+            {@const mRank = isGlobalSearch ? null : malRankMap.get(item.id)}
+            {@const hRank = isGlobalSearch ? null : hofRankMap.get(item.id)}
             {@const shift = mRank != null ? mRank - item.rank : 0}
             <tr class="perf-row group hover:bg-slate-800/40 transition duration-150">
               <!-- Rank + shift badge vs MAL -->
-              <td class="py-3 px-2.5 text-center font-mono whitespace-nowrap">
-                <div class="inline-flex flex-col items-center leading-tight" title={mRank != null ? `Ранг здесь: #${item.rank} | MAL в коллекции: #${mRank}${hRank != null ? ` | Зал славы: #${hRank}` : ''}` : ''}>
-                  {#if item.rank === 1}
+              <td class="sticky left-0 z-10 bg-slate-900/95 group-hover:bg-slate-800/95 py-3 px-2.5 text-center font-mono whitespace-nowrap">
+                <div class="inline-flex flex-col items-center leading-tight" title={mRank != null ? `Ранг в коллекции: #${item.rank} | MAL в коллекции: #${mRank}${hRank != null ? ` | Зал славы: #${hRank}` : ''}` : `Ранг: #${item.rank}`}>
+                  {#if displayRank === 1}
                     <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-amber-400/20 text-amber-300 font-bold border border-amber-400/40 shadow-sm shadow-amber-500/20">1</span>
-                  {:else if item.rank === 2}
+                  {:else if displayRank === 2}
                     <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-300/20 text-slate-200 font-bold border border-slate-300/40">2</span>
-                  {:else if item.rank === 3}
+                  {:else if displayRank === 3}
                     <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-amber-700/20 text-amber-500 font-bold border border-amber-600/40">3</span>
                   {:else}
-                    <span class="text-slate-300 font-semibold">{item.rank}</span>
+                    <span class="text-slate-300 font-semibold">{displayRank}</span>
                   {/if}
                   {#if mRank != null && Math.abs(shift) >= 2}
                     <span class="text-[9px] font-bold mt-0.5 {shift > 0 ? 'text-emerald-400' : 'text-rose-400'}">
@@ -177,7 +192,7 @@
                     <div class="flex flex-wrap items-center gap-1 mb-0.5">
                       <span class="text-[10px] font-semibold text-slate-400 uppercase truncate max-w-[130px]">{item.studio || 'Unknown'}</span>
                       <span class="text-[10px] text-slate-600">•</span>
-                      <span class="text-[10px] text-slate-400">{item.format_type || item.category || 'TV'}</span>
+                      <span class="text-[10px] text-slate-400">{formatReleaseType(item.format_type || item.category)}</span>
                       {#if item.is_donghua || item.country === 'CN'}
                         <span class="rounded bg-rose-500/20 px-1.5 py-0.2 text-[9px] font-bold text-rose-300 border border-rose-500/40" title="Китайская анимация (Дунхуа)">ДУНХУА</span>
                       {/if}
@@ -199,9 +214,18 @@
                     >
                       {item.en}
                     </button>
-                    {#if item.ru}
+                    {#if item.ru && item.ru.trim().toLowerCase() !== String(item.en || '').trim().toLowerCase()}
                       <div class="text-[11px] text-slate-400 truncate mt-0.5" title={item.ru}>{item.ru}</div>
                     {/if}
+                    <div class="sm:hidden mt-1 flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                      <span class="rounded bg-indigo-500/20 border border-indigo-500/40 px-1.5 py-0.5 font-extrabold text-indigo-300">
+                        CQI {(item.cqi_rank ?? item.cqi)?.toFixed(2)}
+                      </span>
+                      <span class="text-slate-400">MAL {item.mal_score?.toFixed(2)}</span>
+                      <span class={displayDelta(item) > 0.001 ? 'text-emerald-400 font-semibold' : displayDelta(item) < -0.001 ? 'text-rose-400 font-semibold' : 'text-slate-500'}>
+                        {displayDelta(item) > 0.001 ? '+' : ''}{displayDelta(item).toFixed(2)}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </td>

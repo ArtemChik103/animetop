@@ -62,7 +62,7 @@ export function getPosterPlaceholder(title = 'Anime', genre = 'Default', studio 
     <text x="150" y="325" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#f8fafc" text-anchor="middle">${cleanTitle}</text>
     <text x="150" y="348" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="${accent}" text-anchor="middle" letter-spacing="1">${cleanStudio.toUpperCase()}</text>
     <rect x="95" y="372" width="110" height="18" rx="9" fill="#0f172a" fill-opacity="0.8" stroke="${accent}" stroke-opacity="0.3" stroke-width="1" />
-    <text x="150" y="384.5" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#94a3b8" text-anchor="middle">CQI 14.0 AUDIT</text>
+    <text x="150" y="384.5" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#94a3b8" text-anchor="middle">HONEST CQI v1.3</text>
   </svg>`;
 
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;

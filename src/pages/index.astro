@@ -35,7 +35,14 @@ const ssrInitialData = animeData.map((it: any) => ({
   passion_z: it.passion_z,
   peak_excess: it.peak_excess,
   niche_adj: it.niche_adj,
-  preset_scores: it.preset_scores,
+  preset_scores: it.preset_scores
+    ? Object.fromEntries(
+        Object.entries(it.preset_scores).map(([k, v]: [string, any]) => [
+          k,
+          { cqi: v?.cqi, cqi_rank: v?.cqi_rank, delta: v?.delta },
+        ])
+      )
+    : undefined,
   kemeny_rank: it.kemeny_rank,
   mal_score: it.mal_score,
   delta: it.delta,

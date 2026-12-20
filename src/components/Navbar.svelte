@@ -56,9 +56,10 @@
       ' </myinfo>'
     ];
     for (const item of animeList) {
-      const aid = item.id ?? 0;
+      const aid = item.mal_id ?? item.id ?? 0;
       const title = item.en || item.title_en || item.title || 'Unknown';
       const cat = item.category || 'TV';
+      const eps = Math.max(0, Math.trunc(Number(item.episodes_total ?? item.episodes ?? 0) || 0));
       const cqi = item.cqi ?? 0.0;
       const rank = item.rank ?? 0;
       const tags = `AnimeTop ${activeCollectionLabel} Rank #${rank} | CQI: ${cqi}`;
@@ -67,7 +68,7 @@
         ` <series_animedb_id>${escapeXml(aid)}</series_animedb_id>`,
         ` <series_title><![CDATA[${safeCdata(title)}]]></series_title>`,
         ` <series_type>${escapeXml(cat)}</series_type>`,
-        ' <series_episodes>0</series_episodes>',
+        ` <series_episodes>${eps}</series_episodes>`,
         ' <my_id>0</my_id>',
         ' <my_watched_episodes>0</my_watched_episodes>',
         ' <my_start_date>0000-00-00</my_start_date>',
@@ -91,28 +92,28 @@
 </script>
 
 <header class="sticky top-0 z-40 border-b border-slate-800 bg-[#090d16]/90 backdrop-blur-xl">
- <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+ <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-3.5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
  <!-- Brand / Title -->
- <div class="flex items-center gap-3">
- <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 text-white font-black text-lg shadow-lg shadow-indigo-500/25">
+ <div class="flex items-center gap-2 sm:gap-3">
+ <div class="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 text-white font-black text-base sm:text-lg shadow-lg shadow-indigo-500/25 shrink-0">
         A
  </div>
  <div>
- <div class="flex items-center gap-2">
- <h1 class="text-base sm:text-lg font-black tracking-tight text-white">AnimeTop</h1>
- <span class="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold text-emerald-300 border border-emerald-500/40">
+ <div class="flex items-center gap-1.5 sm:gap-2">
+ <h1 class="text-sm sm:text-lg font-black tracking-tight text-white">AnimeTop</h1>
+ <span class="rounded-full bg-emerald-500/20 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold text-emerald-300 border border-emerald-500/40 whitespace-nowrap">
             Honest CQI
  </span>
  <span class="rounded-full bg-purple-500/20 px-2 py-0.5 text-[10px] font-bold text-purple-300 border border-purple-500/40 hidden sm:inline-block">
             Astro + Svelte 5
  </span>
  </div>
- <p class="text-[11px] text-slate-400">Сезонный психометрический аудит и рейтинг качества</p>
+ <p class="hidden sm:block text-[11px] text-slate-400">Кураторский аудит аниме-сезонов и кросс-платформенный рейтинг</p>
  </div>
  </div>
 
  <!-- Season selector & Quick Stats -->
- <div class="flex items-center gap-3">
+ <div class="flex items-center gap-2 sm:gap-3">
       <SeasonSelector
         {manifest}
         {activeCollectionId}
@@ -126,35 +127,38 @@
  </div>
 
  <!-- Action Buttons -->
- <div class="flex items-center gap-2">
+ <div class="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-end">
  <!-- Formula Button -->
  <button
         id="openFormulaBtn"
+        type="button"
         onclick={onOpenFormula}
-        class="flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 px-3 py-1.5 text-xs font-bold text-amber-300 transition shadow-sm"
+        class="flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold text-amber-300 transition shadow-sm whitespace-nowrap cursor-pointer"
         title="Открыть методологию и формулы Honest CQI"
       >
- <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
  </svg>
  <span>Методология CQI</span>
  </button>
 
  <button
+        type="button"
         onclick={exportJson}
-        class="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition shadow-sm"
+        class="flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800/80 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-slate-700 transition shadow-sm whitespace-nowrap cursor-pointer"
         title="Скачать данные текущей коллекции в JSON"
       >
- <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+ <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
  <span>JSON</span>
  </button>
 
  <button
+        type="button"
         onclick={exportXml}
-        class="flex items-center gap-1.5 rounded-xl border border-indigo-700/60 bg-indigo-950/60 px-3 py-1.5 text-xs font-semibold text-indigo-300 hover:bg-indigo-900/80 transition shadow-sm"
+        class="flex items-center gap-1 rounded-xl border border-indigo-700/60 bg-indigo-950/60 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-indigo-300 hover:bg-indigo-900/80 transition shadow-sm whitespace-nowrap cursor-pointer"
         title="Скачать XML экспорт текущей коллекции для MyAnimeList"
       >
- <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+ <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
  <span>XML Экспорт</span>
  </button>
  </div>

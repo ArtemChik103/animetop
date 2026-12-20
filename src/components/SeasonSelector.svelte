@@ -13,6 +13,7 @@
   let allTimeColls = $derived.by(() => manifest.filter(c => c.group === 'all_time'));
   let seasons2026 = $derived.by(() => manifest.filter(c => c.group === 'season_2026'));
   let yearsArchive = $derived.by(() => manifest.filter(c => c.group === 'years_archive'));
+  let classicEras = $derived.by(() => manifest.filter(c => c.group === 'classic_eras'));
 
   let activeItem = $derived.by(() => {
     return manifest.find(c => c.id === activeCollectionId) || {
@@ -158,6 +159,30 @@
           {/each}
         </div>
       </div>
+      <!-- Section 4: Classic Eras -->
+      {#if classicEras.length > 0}
+        <div class="pt-2 border-t border-slate-800">
+          <div class="text-[10px] uppercase font-bold tracking-wider text-cyan-400 mb-1.5 px-1">
+            Классические эпохи
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            {#each classicEras as col (col.id)}
+              {@const isActive = col.id === activeCollectionId}
+              <button
+                type="button"
+                onclick={() => select(col.id)}
+                onmouseenter={() => onPrefetchCollection(col.id)}
+                onfocus={() => onPrefetchCollection(col.id)}
+                class="p-1.5 rounded-lg border text-center transition cursor-pointer {isActive ? 'bg-cyan-600/30 border-cyan-500 text-cyan-200 font-bold shadow-sm' : 'bg-slate-900/50 border-slate-800 hover:bg-slate-800 text-slate-300'}"
+                title="{col.label} (#1: {col.top_title})"
+              >
+                <div class="text-[11px] font-bold text-slate-100 leading-tight">{col.year}</div>
+                <div class="text-[9px] text-slate-400 font-mono">Топ-{col.items_count}</div>
+              </button>
+            {/each}
+          </div>
+        </div>
+      {/if}
     </div>
   {/if}
 </div>

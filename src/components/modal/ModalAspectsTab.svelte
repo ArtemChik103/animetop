@@ -11,7 +11,7 @@
       <div>
         <h3 class="text-base font-bold text-white">5-Осевой профиль аспектов (Честный ABSA)</h3>
         <p class="text-xs text-slate-400 mt-0.5">
-          Оценки выводятся только из реальных текстов рецензий при наличии ≥ 5 упоминаний аспекта; среднее аспектов не подгоняется под CQI тайтла.
+          Профиль строится по реальным текстам рецензий (оффлайн LLM ABSA или лексикон с порогом ≥ 5 упоминаний) и не подгоняется под итоговый CQI.
         </p>
       </div>
       <div class="flex items-center gap-2">
@@ -33,7 +33,8 @@
         {#each AXES as k}
           {@const rawVal = anime.aspects[k]}
           {@const score = rawVal === null || rawVal === undefined ? null : Number(typeof rawVal === 'object' ? rawVal.score : rawVal)}
-          {@const mentions = anime.aspect_mentions?.[k] ?? 0}
+          {@const mentions = anime.aspect_mentions?.[k]}
+          {@const isLlm = Boolean(anime.absa_is_llm || anime.absa_source?.startsWith('llm:'))}
           {@const conf = anime.aspect_confidence?.[k] || (score === null ? 'insufficient' : 'medium')}
           <div>
             <div class="flex justify-between items-center text-xs font-semibold mb-1 gap-2">
@@ -41,9 +42,17 @@
                 <span class="{score === null ? 'text-slate-500' : 'text-slate-200'} tracking-wide">
                   {formatAspectLabel(k)}
                 </span>
-                <span class="text-[10px] font-mono px-1.5 py-0.2 rounded border {score === null ? 'bg-slate-900 text-slate-500 border-slate-800' : conf === 'high' ? 'bg-emerald-950/50 text-emerald-400 border-emerald-800/50' : 'bg-slate-900 text-slate-400 border-slate-700'}">
-                  {mentions} упом.
-                </span>
+                {#if score !== null}
+                  {#if isLlm || mentions === null || mentions === undefined}
+                    <span class="text-[10px] font-mono px-1.5 py-0.2 rounded border {conf === 'high' ? 'bg-emerald-950/50 text-emerald-400 border-emerald-800/50' : 'bg-slate-900 text-slate-400 border-slate-700'}">
+                      LLM · {conf === 'high' ? 'выс.' : conf === 'medium' ? 'сред.' : 'низ.'}
+                    </span>
+                  {:else}
+                    <span class="text-[10px] font-mono px-1.5 py-0.2 rounded border {conf === 'high' ? 'bg-emerald-950/50 text-emerald-400 border-emerald-800/50' : 'bg-slate-900 text-slate-400 border-slate-700'}">
+                      {mentions} упом.
+                    </span>
+                  {/if}
+                {/if}
               </div>
               {#if score === null}
                 <span class="font-mono text-slate-500 text-xs">Недостаточно данных (&lt; 5 упом.)</span>

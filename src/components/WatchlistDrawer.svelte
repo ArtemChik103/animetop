@@ -1,5 +1,5 @@
 <script>
-  import { parseMalXmlExport, parseQuickIds, computePresetAlignment } from '../utils/watchlist.js';
+  import { parseMalXmlExport, parseQuickIds, parseShikimoriRatesJson, fetchShikimoriWatchlist, fetchAniListWatchlist, computePresetAlignment, computeFiveDimRecommendations } from '../utils/watchlist.js';
   import { downloadPlanToWatchXml, downloadTasteCardPng } from '../utils/exportCard.js';
 
   let {
@@ -14,12 +14,17 @@
   } = $props();
 
   let pasteText = $state('');
+  let syncSource = $state('shikimori'); // 'shikimori' | 'anilist'
+  let syncUsername = $state('');
+  let isSyncing = $state(false);
   let statusMsg = $state('');
   let errorMsg = $state('');
 
   let analysisPool = $derived(globalCatalog?.length > animeList.length ? globalCatalog : animeList);
   let entryCount = $derived(Object.keys(watchlist?.entries || {}).length);
   let stats = $derived.by(() => computePresetAlignment(analysisPool, watchlist?.entries || {}));
+  let fiveDimRecs = $derived.by(() => computeFiveDimRecommendations(analysisPool, watchlist?.entries || {}, 8));
+  const DIM_LABELS = { plot: 'Сюжет', animation: 'Анимация', sound: 'Звук', characters: 'Персонажи', pacing: 'Темп' };
   let unwatchedTop = $derived.by(() => {
     const entries = watchlist?.entries || {};
     return analysisPool
@@ -38,18 +43,48 @@
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = parseMalXmlExport(String(reader.result || ''));
+        const text = String(reader.result || '');
+        const isJson = file.name.toLowerCase().endsWith('.json') || text.trim().startsWith('[');
+        const parsed = isJson ? parseShikimoriRatesJson(text) : parseMalXmlExport(text);
         if (parsed.count === 0) {
-          errorMsg = 'В файле не найдено ни одной записи <anime>.';
+          errorMsg = isJson
+            ? 'В JSON-файле не найдено ни одной записи Shikimori.'
+            : 'В файле не найдено ни одной записи <anime>.';
           return;
         }
         onUpdateWatchlist({ entries: parsed.entries, updatedAt: parsed.updatedAt });
         statusMsg = `Импортировано ${parsed.count} тайтлов из ${file.name}.`;
       } catch (err) {
-        errorMsg = err?.message || 'Ошибка чтения MAL XML.';
+        errorMsg = err?.message || 'Ошибка чтения файла экспорта.';
       }
     };
     reader.readAsText(file, 'utf-8');
+  }
+
+  async function handleRemoteSync() {
+    errorMsg = '';
+    statusMsg = '';
+    const nick = syncUsername.trim();
+    if (!nick) {
+      errorMsg = 'Введите публичный никнейм.';
+      return;
+    }
+    isSyncing = true;
+    try {
+      const parsed = syncSource === 'shikimori'
+        ? await fetchShikimoriWatchlist(nick)
+        : await fetchAniListWatchlist(nick);
+      if (parsed.count === 0) {
+        errorMsg = `Список пользователя «${nick}» пуст или скрыт настройками приватности.`;
+        return;
+      }
+      onUpdateWatchlist({ entries: parsed.entries, updatedAt: parsed.updatedAt });
+      statusMsg = `Загружено ${parsed.count} тайтлов из ${syncSource === 'shikimori' ? 'Shikimori' : 'AniList'} (${nick}).`;
+    } catch (err) {
+      errorMsg = err?.message || 'Не удалось загрузить список.';
+    } finally {
+      isSyncing = false;
+    }
   }
 
   function handlePasteImport() {
@@ -108,10 +143,36 @@
       <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-3">
         <div class="text-xs font-bold uppercase tracking-wider text-indigo-300">Импорт списка</div>
         <label class="block w-full rounded-xl border border-dashed border-indigo-500/50 bg-indigo-950/20 hover:bg-indigo-950/40 p-4 text-center cursor-pointer transition">
-          <span class="block text-xs font-semibold text-indigo-200">Загрузить файл экспорта MAL (.xml)</span>
-          <span class="block text-[10px] text-slate-400 mt-1">MAL → List → Export (формат &lt;myanimelist&gt;)</span>
-          <input type="file" accept=".xml,text/xml" onchange={handleFile} class="sr-only" />
+          <span class="block text-xs font-semibold text-indigo-200">Загрузить MAL XML (.xml) или Shikimori JSON (.json)</span>
+          <span class="block text-[10px] text-slate-400 mt-1">MAL → Export (&lt;myanimelist&gt;) или Shikimori → anime_rates.json</span>
+          <input type="file" accept=".xml,text/xml,.json,application/json" onchange={handleFile} class="sr-only" />
         </label>
+
+        <div class="rounded-lg border border-slate-800 bg-slate-900/60 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-200">Прямой импорт по нику (Shikimori / AniList)</span>
+            <div class="inline-flex rounded-md border border-slate-700 bg-slate-950 p-0.5 text-[10px]">
+              <button type="button" onclick={() => (syncSource = 'shikimori')} class="px-2 py-0.5 rounded font-semibold cursor-pointer {syncSource === 'shikimori' ? 'bg-indigo-600 text-white' : 'text-slate-400'}">Shikimori</button>
+              <button type="button" onclick={() => (syncSource = 'anilist')} class="px-2 py-0.5 rounded font-semibold cursor-pointer {syncSource === 'anilist' ? 'bg-cyan-600 text-white' : 'text-slate-400'}">AniList</button>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <input
+              type="text"
+              bind:value={syncUsername}
+              placeholder={syncSource === 'shikimori' ? 'Ник на shikimori.one...' : 'Username на anilist.co...'}
+              class="flex-1 min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+            />
+            <button
+              type="button"
+              disabled={isSyncing}
+              onclick={handleRemoteSync}
+              class="rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 px-3 py-1.5 text-xs font-bold text-white cursor-pointer shrink-0"
+            >
+              {isSyncing ? 'Загрузка...' : 'Импорт'}
+            </button>
+          </div>
+        </div>
 
         <div class="flex gap-2">
           <input
@@ -183,6 +244,40 @@
                   <div class="h-full rounded-full {idx === 0 ? 'bg-emerald-400' : 'bg-indigo-500/70'}" style="width: {pct}%"></div>
                 </div>
               </div>
+            {/each}
+          </div>
+        </div>
+      {/if}
+
+      <!-- 5D Aspect Cosine Recommendations -->
+      {#if fiveDimRecs.recs.length > 0 && fiveDimRecs.profile}
+        <div class="rounded-xl border border-indigo-800/60 bg-indigo-950/25 p-4 space-y-2.5">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-300">По моему 5D-вкусу</div>
+            <p class="text-[10px] text-slate-400 mt-0.5">
+              Профиль построен по {fiveDimRecs.favCount} вашим фаворитам (9–10/10), подбор по косинусному сходству аспектов:
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-2 font-mono text-[10px]">
+              {#each Object.entries(fiveDimRecs.profile) as [dim, val]}
+                <span class="rounded bg-slate-900/90 border border-slate-700/80 px-1.5 py-0.5 text-slate-200">
+                  {DIM_LABELS[dim] || dim}: <strong class="text-indigo-300">{val.toFixed(1)}</strong>
+                </span>
+              {/each}
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            {#each fiveDimRecs.recs as rec (rec.id)}
+              <button
+                type="button"
+                onclick={() => { onSelectAnime(rec); onClose(); }}
+                class="w-full flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/70 hover:bg-slate-800 px-3 py-2 text-left transition cursor-pointer"
+              >
+                <span class="text-xs font-semibold text-white truncate">{rec.en}</span>
+                <span class="shrink-0 flex items-center gap-1.5 font-mono text-[11px]">
+                  <span class="rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-1.5 py-0.5 font-bold">{rec.matchPct}%</span>
+                  <span class="text-indigo-300 font-bold">{(rec.cqi_rank ?? rec.cqi)?.toFixed(2)}</span>
+                </span>
+              </button>
             {/each}
           </div>
         </div>

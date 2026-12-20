@@ -1,0 +1,369 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../../layouts/Layout.astro';
+
+export function getStaticPaths() {
+  const collDir = path.resolve('public/data/collections');
+  const byId = new Map();
+  if (fs.existsSync(collDir)) {
+    const files = fs.readdirSync(collDir).filter((f) => f.endsWith('.json')).sort((a, b) => {
+      if (a === 'all_time_top100.json') return -1;
+      if (b === 'all_time_top100.json') return 1;
+      return a.localeCompare(b);
+    });
+    for (const f of files) {
+      const colId = f
+        .replace('all_time_top100.json', 'all-time')
+        .replace('season_2026_', '2026-')
+        .replace('year_', '')
+        .replace('.json', '');
+      try {
+        const items = JSON.parse(fs.readFileSync(path.join(collDir, f), 'utf-8'));
+        if (!Array.isArray(items)) continue;
+        for (const it of items) {
+          const mid = String(it.mal_id || it.id || '');
+          if (!mid) continue;
+          if (!byId.has(mid)) {
+            byId.set(mid, { ...it, _collection_id: colId });
+          }
+        }
+      } catch {
+        // skip unreadable file
+      }
+    }
+  }
+  return Array.from(byId.entries()).map(([id, anime]) => ({
+    params: { id },
+    props: { anime },
+  }));
+}
+
+const { anime } = Astro.props;
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const mid = String(anime.mal_id || anime.id);
+
+// Build-time 5D cosine + genre + LLM similar_to internal links
+const catalogPath = path.resolve('public/data/catalog_index.json');
+let similarTitles: Array<any> = [];
+if (fs.existsSync(catalogPath)) {
+  try {
+    const allItems = JSON.parse(fs.readFileSync(catalogPath, 'utf-8'));
+    const dims = ['plot', 'animation', 'sound', 'characters', 'pacing'];
+    const vecOf = (it: any) => {
+      const asp = it?.aspects;
+      if (!asp) return null;
+      const vals = dims.map((k) => asp[k]);
+      const valid = vals.filter((v: any) => v != null && Number.isFinite(Number(v)));
+      if (valid.length < 3) return null;
+      const avg = valid.reduce((a: number, b: number) => a + Number(b), 0) / valid.length;
+      return vals.map((v: any) => (v != null && Number.isFinite(Number(v)) ? Number(v) : avg));
+    };
+    const tVec = vecOf(anime);
+    const tMean = tVec ? tVec.reduce((a: number, b: number) => a + b, 0) / 5 : 0;
+    const tCent = tVec ? tVec.map((v: number) => v - tMean) : null;
+    const tNorm = tCent ? Math.sqrt(tCent.reduce((a: number, b: number) => a + b * b, 0)) : 0;
+    const tGenres = new Set<string>(anime.genres || []);
+    const tHints = new Set<string>((anime.similar_to || []).map((s: string) => String(s).toLowerCase()));
+    const scored: Array<any> = [];
+    for (const c of allItems) {
+      const cid = String(c.mal_id || c.id || '');
+      if (!cid || cid === mid) continue;
+      let cos = 0;
+      if (tCent && tNorm > 1e-4) {
+        const cVec = vecOf(c);
+        if (cVec) {
+          const cMean = cVec.reduce((a: number, b: number) => a + b, 0) / 5;
+          const cCent = cVec.map((v: number) => v - cMean);
+          const cNorm = Math.sqrt(cCent.reduce((a: number, b: number) => a + b * b, 0));
+          if (cNorm > 1e-4) {
+            cos = cCent.reduce((a: number, b: number, i: number) => a + b * tCent[i], 0) / (cNorm * tNorm);
+          }
+        }
+      }
+      const cGenres = new Set<string>(c.genres || []);
+      let overlap = 0;
+      for (const g of cGenres) if (tGenres.has(g)) overlap++;
+      const union = new Set([...tGenres, ...cGenres]).size || 1;
+      const jaccard = overlap / union;
+      const llmHit = tHints.has(String(c.en || '').toLowerCase()) ? 0.45 : 0;
+      const cqiBoost = (Number(c.cqi_rank ?? c.cqi ?? 7.5) - 7.5) * 0.08;
+      const total = 0.5 * Math.max(0, cos) + 0.4 * jaccard + llmHit + cqiBoost;
+      if (total > 0.25) {
+        scored.push({
+          ...c,
+          _matchPct: Math.max(55, Math.min(98, Math.round(52 + total * 45))),
+          _sim: total,
+        });
+      }
+    }
+    scored.sort((a, b) => b._sim - a._sim);
+    similarTitles = scored.slice(0, 6);
+  } catch {
+    similarTitles = [];
+  }
+}
+const enTitle = String(anime.en || anime.title || mid);
+const ruTitle = String(anime.ru || '').trim();
+const showRu = ruTitle && ruTitle.toLowerCase() !== enTitle.toLowerCase();
+const cqiRank = Number(anime.cqi_rank ?? anime.cqi ?? 0);
+const cqi = Number(anime.cqi ?? cqiRank);
+const mal = Number(anime.mal_score ?? 0);
+const delta = Number(anime.delta ?? (cqiRank - mal));
+const poster = String(anime.poster || '');
+const resolvedPoster = poster.startsWith('/posters/') ? `${basePrefix}${poster}` : poster;
+const ogDesc = `${showRu ? ruTitle + ' — ' : ''}Honest CQI_rank ${cqiRank.toFixed(2)} (MAL ${mal.toFixed(2)}, Δ ${delta >= 0 ? '+' : ''}${delta.toFixed(2)}). ${anime.studio || ''} • ${(anime.genres || []).slice(0, 3).join(', ')}.`;
+
+const aspects = anime.aspects || {};
+const aspectRows = [
+  ['Сюжет', aspects.plot],
+  ['Анимация', aspects.animation],
+  ['Звук и OST', aspects.sound],
+  ['Персонажи', aspects.characters],
+  ['Темп', aspects.pacing],
+];
+
+const cult = anime.cultural || {};
+const platforms = [
+  ['MAL (Запад)', cult.mal != null ? Number(cult.mal).toFixed(2) : (mal ? mal.toFixed(2) : '—')],
+  ['AniList', cult.anilist != null ? Number(cult.anilist).toFixed(2) : 'Нет данных'],
+  ['Bangumi (CN)', cult.bangumi != null ? Number(cult.bangumi).toFixed(2) : 'Нет данных'],
+  ['AniDB', cult.anidb != null ? Number(cult.anidb).toFixed(2) : 'Нет данных'],
+  ['Filmarks (JP)', cult.filmarks != null ? `${Number(cult.filmarks).toFixed(2)} / 5` : 'Нет данных'],
+];
+
+const timeline = Array.isArray(anime.rating_timeline) ? anime.rating_timeline : [];
+const trend = anime.timeline_trend;
+const isMovie = String(anime.format_type || anime.category || '').toLowerCase().includes('movie');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': isMovie ? 'Movie' : 'TVSeries',
+  name: enTitle,
+  alternateName: showRu ? ruTitle : undefined,
+  genre: Array.isArray(anime.genres) ? anime.genres : undefined,
+  datePublished: anime.year ? String(anime.year) : undefined,
+  image: resolvedPoster || undefined,
+  description: ogDesc,
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: cqiRank.toFixed(2),
+    bestRating: '10',
+    worstRating: '1',
+    ratingCount: Math.max(1, Number(anime.members || anime.bimodality?.total_votes || 1000)),
+  },
+};
+---
+
+<Layout
+  title={`${enTitle}${showRu ? ` (${ruTitle})` : ''} — Honest CQI ${cqiRank.toFixed(2)} | AnimeTop`}
+  description={ogDesc}
+  preloadPoster={poster}
+  ogImage={resolvedPoster}
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href={`${basePrefix}/?col=${encodeURIComponent(anime._collection_id || 'all-time')}&anime=${encodeURIComponent(anime.id || mid)}`}
+          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition"
+        >
+          ← В дашборд
+        </a>
+        <a
+          href={`${basePrefix}/catalog/`}
+          class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3 py-2 text-xs font-semibold text-cyan-200 transition"
+        >
+          Глобальный каталог
+        </a>
+      </div>
+      <a href={`${basePrefix}/`} class="text-xs font-mono text-indigo-400 hover:text-indigo-300">
+        AnimeTop • Honest CQI v1.4
+      </a>
+    </div>
+
+    <article class="rounded-3xl border border-slate-800 bg-slate-900/90 p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex flex-col sm:flex-row gap-6 items-start">
+        {resolvedPoster && (
+          <img
+            src={resolvedPoster}
+            alt={enTitle}
+            width="160"
+            height="224"
+            class="w-36 sm:w-40 h-52 sm:h-56 shrink-0 rounded-2xl object-cover border border-slate-700 shadow-xl bg-slate-950"
+            referrerpolicy="no-referrer"
+          />
+        )}
+        <div class="flex-1 min-w-0 space-y-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="rounded-lg bg-indigo-500/20 text-indigo-300 font-mono font-bold px-2.5 py-1 border border-indigo-500/30">
+              MAL ID #{mid}
+            </span>
+            <span class="text-slate-400 font-semibold uppercase">{anime.studio || 'Unknown'}</span>
+            {anime.year && <span class="text-slate-500">• {anime.year}</span>}
+            {anime.is_hidden_gem && (
+              <span class="rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 border border-emerald-500/40">GEM</span>
+            )}
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">{enTitle}</h1>
+          {showRu && <div class="text-base text-slate-300 font-medium">{ruTitle}</div>}
+          {Array.isArray(anime.genres) && anime.genres.length > 0 && (
+            <div class="flex flex-wrap gap-1.5">
+              {anime.genres.map((g: string) => (
+                <span class="rounded-full bg-slate-800 border border-slate-700 px-2.5 py-0.5 text-[11px] text-slate-300">{g}</span>
+              ))}
+            </div>
+          )}
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="rounded-xl bg-emerald-950/60 border border-emerald-700/50 p-3 text-center">
+              <div class="text-[10px] uppercase font-bold text-emerald-300">CQI_rank</div>
+              <div class="text-2xl font-black text-emerald-400 font-mono">{cqiRank.toFixed(2)}</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-center">
+              <div class="text-[10px] uppercase font-bold text-slate-400">Прогноз CQI</div>
+              <div class="text-2xl font-black text-indigo-300 font-mono">{cqi.toFixed(2)}</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-center">
+              <div class="text-[10px] uppercase font-bold text-slate-400">MAL</div>
+              <div class="text-2xl font-bold text-slate-200 font-mono">{mal.toFixed(2)}</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-center">
+              <div class="text-[10px] uppercase font-bold text-slate-400">Дельта Δ</div>
+              <div class={`text-2xl font-bold font-mono ${delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                {delta >= 0 ? '+' : ''}{delta.toFixed(2)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Platforms -->
+      <section class="border-t border-slate-800 pt-5 space-y-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">Оценки на 5 платформах (Observed-Only)</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+          {platforms.map(([lbl, val]) => (
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+              <div class="text-[10px] font-bold uppercase text-slate-400">{lbl}</div>
+              <div class="text-base font-black text-slate-100 font-mono mt-1">{val}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 5D ABSA Aspects -->
+      <section class="border-t border-slate-800 pt-5 space-y-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">
+          5-осевой профиль ({anime.absa_is_llm ? 'LLM-ABSA' : 'Лексикон'})
+        </h2>
+        <div class="space-y-2">
+          {aspectRows.map(([lbl, val]) => (
+            <div class="flex items-center gap-3 text-xs">
+              <span class="w-28 text-slate-400 font-medium">{lbl}</span>
+              <div class="flex-1 h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                {val != null && (
+                  <div
+                    class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400"
+                    style={`width: ${Math.max(5, Math.min(100, Number(val) * 10))}%`}
+                  />
+                )}
+              </div>
+              <span class="w-12 text-right font-mono font-bold text-slate-200">
+                {val != null ? Number(val).toFixed(1) : 'Н/Д'}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- LLM Summary + Pros/Cons -->
+      <section class="border-t border-slate-800 pt-5 space-y-4">
+        {(anime.why_loved || anime.main_complaint) && (
+          <div class="rounded-xl border border-indigo-900/50 bg-indigo-950/20 p-4 space-y-2 text-xs">
+            {anime.why_loved && <p class="text-slate-200"><strong class="text-emerald-300">За что любят:</strong> {anime.why_loved}</p>}
+            {anime.main_complaint && <p class="text-slate-200"><strong class="text-rose-300">Главная претензия:</strong> {anime.main_complaint}</p>}
+          </div>
+        )}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-emerald-900/40 bg-emerald-950/20 p-4">
+            <div class="text-xs font-bold uppercase text-emerald-400 mb-2">Сильные стороны</div>
+            <ul class="space-y-1 text-xs text-slate-300 list-disc pl-4">
+              {(anime.pros || ['Нет данных']).map((p: string) => <li>{p}</li>)}
+            </ul>
+          </div>
+          <div class="rounded-xl border border-rose-900/40 bg-rose-950/20 p-4">
+            <div class="text-xs font-bold uppercase text-rose-400 mb-2">Замеченные недостатки</div>
+            <ul class="space-y-1 text-xs text-slate-300 list-disc pl-4">
+              {(anime.cons || ['Нет данных']).map((c: string) => <li>{c}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timeline table for SEO/static view -->
+      {timeline.length >= 2 && (
+        <section class="border-t border-slate-800 pt-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-cyan-300">
+              Машина времени (оценки рецензий по годам)
+            </h2>
+            {trend != null && (
+              <span class="rounded border border-slate-700 bg-slate-950 px-2 py-0.5 text-[11px] font-mono text-slate-200">
+                тренд: {Number(trend) >= 0 ? '+' : ''}{Number(trend).toFixed(2)}
+              </span>
+            )}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {timeline.map((pt: { year: number; mean: number; count: number }) => (
+              <div class="rounded-lg bg-slate-950/80 border border-slate-800 px-2.5 py-1.5 text-[11px] font-mono text-center">
+                <div class="text-slate-400">{pt.year}</div>
+                <div class="text-cyan-300 font-bold">{Number(pt.mean).toFixed(2)}</div>
+                <div class="text-[9px] text-slate-500">n={pt.count}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      <!-- Similar by 5D Profile -->
+      {similarTitles.length > 0 && (
+        <section class="border-t border-slate-800 pt-5 space-y-3">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-indigo-300">
+            Похожие по 5D-профилю и жанрам
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {similarTitles.map((sim: any) => {
+              const sPoster = String(sim.poster || '');
+              const sResPoster = sPoster.startsWith('/posters/') ? `${basePrefix}${sPoster}` : sPoster;
+              return (
+                <a
+                  href={`${basePrefix}/anime/${sim.mal_id || sim.id}/`}
+                  class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/70 hover:border-indigo-500/60 p-2.5 transition"
+                >
+                  {sResPoster && (
+                    <img
+                      src={sResPoster}
+                      alt={sim.en}
+                      width="44"
+                      height="62"
+                      loading="lazy"
+                      class="w-11 h-[62px] shrink-0 rounded-lg object-cover border border-slate-700 bg-slate-900"
+                      referrerpolicy="no-referrer"
+                    />
+                  )}
+                  <div class="min-w-0 flex-1">
+                    <div class="text-xs font-bold text-slate-100 truncate">{sim.en}</div>
+                    <div class="flex items-center gap-1.5 text-[10px] font-mono mt-0.5">
+                      <span class="text-emerald-300 font-bold">{sim._matchPct}%</span>
+                      <span class="text-indigo-300">CQI {Number(sim.cqi_rank ?? sim.cqi ?? 0).toFixed(2)}</span>
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </article>
+  </main>
+</Layout>

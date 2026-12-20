@@ -1,0 +1,18 @@
+{
+  "name": "AnimeTop — Honest CQI",
+  "short_name": "AnimeTop",
+  "description": "Кураторский аудит аниме по 5 реальным платформам (MAL, AniList, Bangumi, AniDB, Filmarks) и индексу Honest CQI.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080c14",
+  "theme_color": "#090d16",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,16 +1,8 @@
 <script>
-  let { shapData = null, title = "" } = $props();
+  let { shapData = null } = $props();
 
   let steps = $derived(shapData?.waterfall_steps || []);
-  let baseValue = $derived(shapData?.base_value || 7.50);
   let finalCqi = $derived(shapData?.final_cqi || 7.50);
-
-  function getStepColor(type) {
-    if (type === 'base') return 'bg-slate-500 text-slate-100 border-slate-400';
-    if (type === 'positive') return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50';
-    if (type === 'negative') return 'bg-rose-500/20 text-rose-300 border-rose-500/50';
-    return 'bg-indigo-500 text-white border-indigo-400 font-bold';
-  }
 
   function getBarWidth(impact) {
     const absVal = Math.abs(impact);

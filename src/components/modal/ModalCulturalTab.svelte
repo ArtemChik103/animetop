@@ -1,4 +1,5 @@
 <script>
+  import RatingTimelineChart from '../RatingTimelineChart.svelte';
   let { anime } = $props();
 
   const LABELS = { mal: 'MAL', anilist: 'AniList', bangumi: 'Bangumi', anidb: 'AniDB', filmarks: 'Filmarks' };
@@ -22,7 +23,7 @@
       {/if}
     </div>
     <p class="text-xs text-slate-400 mb-3">
-      Недостающие внешние платформы никогда не додумываются формулой из рейтинга MAL. При наличии обеих культурных групп применяется равноправный баланс <strong>Запад / Восток</strong> (без двойного счёта MAL + AniList).
+      Недостающие внешние платформы никогда не додумываются формулой из рейтинга MAL. При наличии обеих групп применяется кураторский баланс <strong>Запад / Знатоки</strong> (по умолчанию 35% / 65% с ростом до 75% при более высокой оценке знатоков; в «Зале славы» — симметрично 50/50).
     </p>
     {#if anime.cultural?.z_west != null || anime.cultural?.z_east != null}
       <div class="mb-4 flex flex-wrap gap-2 text-[11px] font-mono">
@@ -93,6 +94,8 @@
       </div>
     </div>
   </div>
+
+  <RatingTimelineChart timeline={anime.rating_timeline || []} trend={anime.timeline_trend ?? null} />
 
   {#if anime.multicultural_quotes?.western}
     <div class="space-y-3">

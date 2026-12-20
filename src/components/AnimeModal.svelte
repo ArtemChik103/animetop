@@ -7,6 +7,7 @@
   import ModalOverviewTab from './modal/ModalOverviewTab.svelte';
 
   let { anime = null, animeList = [], onSelectAnime = null, onClose = null } = $props();
+  const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
   let activeTab = $state('overview');
   let lastAnimeId = null;
 
@@ -28,19 +29,9 @@
 
   function tabClass(tab) {
     const isActive = activeTab === tab.id;
-    if (tab.accent === 'cyan') {
-      return isActive
-        ? 'bg-gradient-to-r from-cyan-600 to-indigo-600 text-white font-bold shadow-md'
-        : 'bg-cyan-950/40 text-cyan-300 border border-cyan-700/40 hover:bg-cyan-900/60';
-    }
-    if (tab.accent === 'indigo') {
-      return isActive
-        ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold shadow-md'
-        : 'bg-indigo-950/40 text-indigo-300 border border-indigo-700/40 hover:bg-indigo-900/60';
-    }
     return isActive
-      ? 'bg-indigo-600 text-white'
-      : 'bg-slate-800/70 text-slate-400 hover:text-slate-200';
+      ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold shadow-md'
+      : 'bg-slate-800/70 text-slate-400 hover:text-slate-200 hover:bg-slate-800';
   }
 
   function handleKeydown(e) {
@@ -63,6 +54,7 @@
     <div
       role="dialog"
       aria-modal="true"
+      aria-labelledby="anime-modal-title"
       class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-700/80 bg-slate-900 shadow-2xl text-slate-100 flex flex-col"
     >
       <button
@@ -106,9 +98,18 @@
               {#if anime.is_review_bombed}
                 <span class="rounded bg-rose-500/20 text-rose-400 text-xs font-bold px-2 py-0.5 border border-rose-500/40">WAR</span>
               {/if}
+              {#if anime.mal_id || anime.id}
+                <a
+                  href={`${basePrefix}/anime/${anime.mal_id || anime.id}/`}
+                  class="rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white text-[10px] font-mono px-2 py-0.5 border border-slate-700 transition"
+                  title="Открыть постоянную SEO-страницу тайтла"
+                >
+                  Страница /anime/{anime.mal_id || anime.id} ↗
+                </a>
+              {/if}
             </div>
 
-            <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">{anime.en}</h2>
+            <h2 id="anime-modal-title" class="text-xl sm:text-2xl font-black text-white tracking-tight">{anime.en}</h2>
             {#if anime.ru}
               <div class="text-sm text-slate-400 mt-0.5 font-medium">{anime.ru}</div>
             {/if}
@@ -146,9 +147,9 @@
           </div>
         </div>
 
-        <div class="mt-6 flex flex-wrap gap-2 border-t border-slate-800/80 pt-4 text-xs font-semibold">
+        <div class="mt-6 flex flex-wrap gap-1.5 border-t border-slate-800/80 pt-4 text-[11px] font-semibold">
           {#each TABS as tab}
-            <button onclick={() => activeTab = tab.id} class="rounded-lg px-3 py-1.5 transition cursor-pointer {tabClass(tab)}">
+            <button type="button" onclick={() => activeTab = tab.id} class="rounded-lg px-2.5 py-1.5 transition cursor-pointer whitespace-nowrap {tabClass(tab)}">
               {tab.label}
             </button>
           {/each}
@@ -158,7 +159,7 @@
       <!-- Tab Content Area -->
       <div class="p-6 sm:p-8 space-y-6">
         {#if activeTab === 'overview'}
-          <ModalOverviewTab {anime} />
+          <ModalOverviewTab {anime} {animeList} {onSelectAnime} />
         {:else if activeTab === 'aspects'}
           <ModalAspectsTab {anime} />
         {:else if activeTab === 'stats'}

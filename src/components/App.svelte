@@ -1,6 +1,6 @@
 <script>
   import { onMount, untrack } from 'svelte';
-  import { pluralizeTitles } from '../utils/formatters.js';
+  import { pluralizeTitles, rebuildShapWaterfall } from '../utils/formatters.js';
   import { readUrlState, writeUrlState } from '../utils/urlState.js';
   import { loadWatchlist, saveWatchlist } from '../utils/watchlist.js';
   import Navbar from './Navbar.svelte';
@@ -23,8 +23,10 @@
   let selectedOrigin = $state('all');
   let selectedTier = $state('all');
   let onePerFranchise = $state(false);
-  let activePreset = $state('curator'); // 'curator' | 'critics' | 'hall_of_fame'
-  let viewMode = $state('table'); // 'table' | 'grid' | 'topology' | 'whatif' | 'analytics'
+  let newOnly = $state(false);
+  let customWeights = $state(null); // { wRev, wCur, wSeq } | null
+  let activePreset = $state('curator'); // 'curator' | 'critics' | 'reviews_first' | 'hall_of_fame'
+  let viewMode = $state('table'); // 'table' | 'grid' | 'gems' | 'topology' | 'whatif' | 'analytics'
   let density = $state('comfortable');
   let hideWatched = $state(false);
   let watchlist = $state({ entries: {}, updatedAt: null });
@@ -57,6 +59,12 @@
     selectedStudio = 'all';
     selectedOrigin = 'all';
     selectedTier = 'all';
+    newOnly = false;
+  }
+
+  function hasCustomWeights(cw) {
+    if (!cw) return false;
+    return Math.abs((cw.wRev ?? 1) - 1) > 0.01 || Math.abs((cw.wCur ?? 1) - 1) > 0.01 || Math.abs((cw.wSeq ?? 1) - 1) > 0.01;
   }
 
   function resetPersonalizedRanking() {
@@ -129,13 +137,38 @@
     }
   }
 
+  let shareToastTimer = null;
+
   function openAnimeDetail(item) {
     inspectedAnime = item;
+    if (useGlobalSearch && item?.collection_id && item.collection_id !== activeCollectionId && manifest.some((c) => c.id === item.collection_id)) {
+      fetchCollectionData(item.collection_id, true)
+        .then((data) => {
+          const hit = data.find((d) => String(d.id) === String(item.id) || String(d.mal_id) === String(item.mal_id));
+          if (hit && inspectedAnime && String(inspectedAnime.id) === String(item.id)) {
+            const ps = hit.preset_scores?.[activePreset];
+            inspectedAnime = ps && activePreset !== 'curator'
+              ? { ...hit, ...ps, cultural: { ...(hit.cultural || {}), west_share: ps.west_share ?? hit.cultural?.west_share, east_share: ps.east_share ?? hit.cultural?.east_share }, shap: rebuildShapWaterfall(hit, ps) }
+              : hit;
+          }
+        })
+        .catch(() => {});
+      return;
+    }
     ensureActiveFullData();
   }
 
   onMount(async () => {
     watchlist = loadWatchlist();
+    try {
+      const saved = localStorage.getItem('animetop_bookmarks');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) bookmarks = parsed;
+      }
+    } catch (e) {
+      console.warn("Could not load bookmarks from localStorage", e);
+    }
     const initial = readUrlState();
     if (initial.preset) activePreset = initial.preset;
     if (initial.view) viewMode = initial.view;
@@ -144,6 +177,14 @@
     if (initial.studio) selectedStudio = initial.studio;
     if (initial.origin) selectedOrigin = initial.origin;
     if (initial.hideWatched) hideWatched = true;
+    if (initial.newOnly) newOnly = true;
+    if (initial.wRev != null || initial.wCur != null || initial.wSeq != null) {
+      customWeights = {
+        wRev: initial.wRev ?? 1.0,
+        wCur: initial.wCur ?? 1.0,
+        wSeq: initial.wSeq ?? 1.0,
+      };
+    }
     if (initial.col && initial.col !== activeCollectionId && manifest.some((c) => c.id === initial.col)) {
       await handleSelectCollection(initial.col);
     } else {
@@ -155,6 +196,7 @@
       if (target) inspectedAnime = target;
     }
     if (initial.compare?.length === 2) {
+      await ensureGlobalCatalog();
       compareIds = initial.compare.map((cid) => {
         const hit = animeList.find((it) => String(it.id) === String(cid) || String(it.mal_id) === String(cid));
         return hit ? hit.id : cid;
@@ -162,6 +204,9 @@
       isCompareOpen = true;
     }
     urlReady = true;
+    return () => {
+      if (shareToastTimer) clearTimeout(shareToastTimer);
+    };
   });
 
   $effect(() => {
@@ -171,7 +216,11 @@
       preset: activePreset,
       view: viewMode,
       dedup: onePerFranchise,
+      newOnly,
       hideWatched,
+      wRev: customWeights?.wRev ?? null,
+      wCur: customWeights?.wCur ?? null,
+      wSeq: customWeights?.wSeq ?? null,
       q: searchQuery.trim(),
       genre: selectedGenre,
       studio: selectedStudio,
@@ -187,7 +236,11 @@
       preset: activePreset,
       view: viewMode,
       dedup: onePerFranchise,
+      newOnly,
       hideWatched,
+      wRev: customWeights?.wRev ?? null,
+      wCur: customWeights?.wCur ?? null,
+      wSeq: customWeights?.wSeq ?? null,
       q: searchQuery.trim(),
       genre: selectedGenre,
       studio: selectedStudio,
@@ -199,7 +252,8 @@
       navigator.clipboard.writeText(url).catch(() => {});
     }
     shareToast = 'Ссылка скопирована!';
-    setTimeout(() => { shareToast = ''; }, 2400);
+    if (shareToastTimer) clearTimeout(shareToastTimer);
+    shareToastTimer = setTimeout(() => { shareToast = ''; }, 2400);
   }
 
   function handleUpdateWatchlist(nextWl) {
@@ -208,8 +262,12 @@
   }
 
   $effect(() => {
-    if (viewMode === 'topology' || viewMode === 'whatif') {
+    if (viewMode === 'topology' || viewMode === 'whatif' || viewMode === 'gems') {
       ensureActiveFullData();
+    }
+    if (viewMode === 'clash' || viewMode === 'timetest') {
+      ensureActiveFullData();
+      ensureGlobalCatalog();
     }
   });
 
@@ -217,6 +275,7 @@
     if (activeCollectionId === id) return;
     activeCollectionId = id;
     onePerFranchise = id === 'all-time';
+    newOnly = false;
     loadError = '';
     inspectedAnime = null;
     compareIds = [];
@@ -253,19 +312,7 @@
   let isBingeOpen = $state(false);
   let isWatchlistOpen = $state(false);
 
-  // Load bookmarks from localStorage on mount
-  $effect(() => {
-    try {
-      const saved = localStorage.getItem('animetop_bookmarks');
-      if (saved) {
-        bookmarks = JSON.parse(saved);
-      }
-    } catch (e) {
-      console.warn("Could not load bookmarks from localStorage", e);
-    }
-  });
-
-  // Save bookmarks to localStorage
+  // Save bookmarks to localStorage (loaded once in onMount)
   function toggleBookmark(id) {
     if (bookmarks.includes(id)) {
       bookmarks = bookmarks.filter(b => b !== id);
@@ -327,25 +374,50 @@
     return map;
   });
 
-  // Apply selected scoring preset (instant re-ranking with 100% Python parity)
+  // Apply selected scoring preset + optional custom What-If slider weights
   let presetRankedList = $derived.by(() => {
-    if (isPersonalized || activePreset === 'curator') {
+    const applyCw = hasCustomWeights(customWeights);
+    if (isPersonalized || (activePreset === 'curator' && !applyCw)) {
       return animeList;
     }
     const mapped = animeList.map(item => {
-      const ps = item.preset_scores?.[activePreset];
-      if (!ps) return item;
-      return {
+      const ps = activePreset !== 'curator' ? item.preset_scores?.[activePreset] : null;
+      let next = ps ? {
         ...item,
         cqi: ps.cqi,
         cqi_rank: ps.cqi_rank,
         delta: ps.delta,
         ci_95: ps.ci_95 ?? item.ci_95,
+        calibrated_base: ps.calibrated_base ?? item.calibrated_base,
         rev_adj: ps.rev_adj ?? item.rev_adj,
+        ret_adj: ps.ret_adj ?? item.ret_adj,
         passion_adj: ps.passion_adj ?? item.passion_adj,
         peak_adj: ps.peak_adj ?? item.peak_adj,
         niche_adj: ps.niche_adj ?? item.niche_adj,
-      };
+        curatorial_adj: ps.curatorial_adj ?? item.curatorial_adj,
+        curatorial_compression: ps.curatorial_compression ?? item.curatorial_compression,
+        cooling_drift: ps.cooling_drift ?? item.cooling_drift,
+        sigma_age: ps.sigma_age ?? item.sigma_age,
+        se_total: ps.se_total ?? item.se_total,
+        sequel_info: item.sequel_info ? { ...item.sequel_info, discount: ps.b_seq ?? item.sequel_info.discount } : item.sequel_info,
+        cultural: item.cultural ? { ...item.cultural, west_share: ps.west_share ?? item.cultural.west_share, east_share: ps.east_share ?? item.cultural.east_share } : item.cultural,
+        shap: rebuildShapWaterfall(item, ps),
+      } : { ...item };
+
+      if (applyCw && customWeights) {
+        const revAdj = Number(next.rev_adj ?? 0);
+        const curAdj = Number(next.curatorial_adj ?? (Number(next.passion_adj ?? 0) + Number(next.peak_adj ?? 0) + Number(next.niche_adj ?? 0)));
+        const bSeq = Number(next.sequel_info?.discount ?? 0);
+        const capC = 0.42;
+        const effCur = Math.abs(customWeights.wCur - 1.0) < 1e-6 ? curAdj : capC * Math.tanh((curAdj * customWeights.wCur) / capC);
+        const shift = revAdj * (customWeights.wRev - 1.0) + (effCur - curAdj) + bSeq * (1.0 - customWeights.wSeq);
+        const newCqi = Math.max(1.0, Math.min(10.0, Number(next.cqi ?? 7.5) + shift));
+        const newRank = Math.max(1.0, Number(next.cqi_rank ?? next.cqi ?? 7.5) + shift);
+        next.cqi = Number(newCqi.toFixed(3));
+        next.cqi_rank = Number(newRank.toFixed(3));
+        next.delta = Number((newCqi - Number(next.mal_score ?? 7.5)).toFixed(3));
+      }
+      return next;
     });
     mapped.sort((a, b) => {
       const ra = a.cqi_rank ?? a.cqi ?? 0;
@@ -356,7 +428,7 @@
       if (cb !== ca) return cb - ca;
       return (b.mal_score ?? 0) - (a.mal_score ?? 0);
     });
-    return mapped.map((it, idx) => ({ ...it, rank: idx + 1 }));
+    return mapped.map((it, idx) => ({ ...it, rank: idx + 1, is_curated_top20: idx < 20 }));
   });
 
   // Reference rank maps for ▲/▼ rank-shift badges vs MAL and Hall of Fame
@@ -374,30 +446,51 @@
     return new Map(sorted.map((it, idx) => [it.id, idx + 1]));
   });
 
-  // Filtered dataset (supports global search across all 12 collections when toggled)
-  let globalSearchMatches = $derived.by(() => {
-    const q = searchQuery.toLowerCase().trim();
-    if (!useGlobalSearch || !globalCatalog.length) return null;
-    if (!q) return globalCatalog.map((it, idx) => ({ ...it, rank: it.global_rank || idx + 1 }));
-    return globalCatalog
-      .filter((it) => `${it.en || ''} ${it.ru || ''} ${it.jp || ''} ${it.studio || ''} ${(it.genres || []).join(' ')}`.toLowerCase().includes(q))
-      .map((it, idx) => ({ ...it, rank: it.global_rank || idx + 1 }));
+  let activeAvgCqi = $derived.by(() => {
+    if (!presetRankedList.length) return activeManifestItem.avg_cqi ? activeManifestItem.avg_cqi.toFixed(2) : '8.00';
+    return (presetRankedList.reduce((acc, a) => acc + (a.cqi || 0), 0) / presetRankedList.length).toFixed(2);
   });
 
+  let seasonalLongRunningList = $derived.by(() => {
+    if (activeManifestItem.group !== 'season_2026' || !newOnly) return [];
+    return presetRankedList.filter((item) =>
+      item.format_type === 'long_running' ||
+      (item.airing_status === 'currently_airing' && Number(item.age_months ?? 0) >= 12)
+    );
+  });
+
+  // Filtered dataset (supports global search across all 12 collections with full filter parity)
   let filteredList = $derived.by(() => {
-    if (globalSearchMatches) return globalSearchMatches;
     const q = searchQuery.toLowerCase().trim();
     const wlEntries = watchlist?.entries || {};
-    const filtered = presetRankedList.filter(item => {
+    const sourceList = (useGlobalSearch && globalCatalog.length)
+      ? globalCatalog.map((it, idx) => {
+          const ps = activePreset !== 'curator' ? it.preset_scores?.[activePreset] : null;
+          return ps
+            ? { ...it, cqi: ps.cqi, cqi_rank: ps.cqi_rank, delta: ps.delta, rank: it.global_rank || idx + 1 }
+            : { ...it, rank: it.global_rank || idx + 1 };
+        })
+      : presetRankedList;
+    const isGlobal = useGlobalSearch && globalCatalog.length > 0;
+    const filtered = sourceList.filter(item => {
       // Hide already watched (from local MAL XML import)
       if (hideWatched) {
         const w = wlEntries[String(item.mal_id ?? item.id)];
         if (w && w.status !== 'Plan to Watch') return false;
       }
 
+      // Seasonal "new releases only" filter (hides long-running titles >12 months)
+      if (newOnly && !isGlobal && activeManifestItem.group === 'season_2026') {
+        const isLongRunning = (item.format_type === 'long_running') || (item.airing_status === 'currently_airing' && Number(item.age_months ?? 0) >= 12);
+        if (isLongRunning) return false;
+      }
+
       // Search filter
-      if (q && !(searchIndex.get(item.id) || '').includes(q)) {
-        return false;
+      if (q) {
+        const blob = isGlobal
+          ? `${item.en || ''} ${item.ru || ''} ${item.jp || ''} ${item.studio || ''} ${(item.genres || []).join(' ')}`.toLowerCase()
+          : (searchIndex.get(item.id) || '');
+        if (!blob.includes(q)) return false;
       }
 
       // Genre filter
@@ -418,16 +511,16 @@
         if (!(item.is_donghua || item.country === 'CN')) return false;
       }
 
-      // Tier filter
+      // Tier filter (skipped only for fields absent from compact globalCatalog)
       if (selectedTier === 'top10') {
         if (item.rank > 10) return false;
       } else if (selectedTier === 'curated') {
-        if (!item.is_curated_top20) return false;
-      } else if (selectedTier === 'gems') {
+        if (item.rank > 20) return false;
+      } else if (!isGlobal && selectedTier === 'gems') {
         if (!item.is_hidden_gem) return false;
-      } else if (selectedTier === 'dpp') {
+      } else if (!isGlobal && selectedTier === 'dpp') {
         if (!item.is_dpp_diverse_pick) return false;
-      } else if (selectedTier === 'wars') {
+      } else if (!isGlobal && selectedTier === 'wars') {
         if (!item.is_review_bombed && (item.cross_sigma || 0) < 1.6) return false;
       }
 
@@ -507,8 +600,8 @@
     </div>
     <div class="rounded-xl bg-slate-950/60 p-3 border border-slate-800/80">
       <div class="text-[10px] uppercase font-bold text-slate-400">#1 Лидер коллекции</div>
-      <div class="text-sm font-black text-amber-400 mt-1 font-mono truncate" title={animeList[0]?.ru || animeList[0]?.en || activeManifestItem.top_title}>
-        {animeList[0]?.ru || animeList[0]?.en || activeManifestItem.top_title || 'N/A'}
+      <div class="text-sm font-black text-amber-400 mt-1 font-mono truncate" title={presetRankedList[0]?.ru || presetRankedList[0]?.en || activeManifestItem.top_title}>
+        {presetRankedList[0]?.ru || presetRankedList[0]?.en || activeManifestItem.top_title || 'N/A'}
       </div>
     </div>
     <div class="rounded-xl bg-slate-950/60 p-3 border border-slate-800/80">
@@ -520,7 +613,7 @@
     <div class="rounded-xl bg-slate-950/60 p-3 border border-slate-800/80">
       <div class="text-[10px] uppercase font-bold text-slate-400">Средний Honest CQI</div>
       <div class="text-xl font-black text-indigo-400 mt-0.5 font-mono">
-        {activeManifestItem.avg_cqi ? activeManifestItem.avg_cqi.toFixed(2) : (animeList.length ? (animeList.reduce((acc, a) => acc + (a.cqi || 0), 0) / animeList.length).toFixed(2) : '8.00')} / 10
+        {activeAvgCqi} / 10
       </div>
     </div>
   </div>
@@ -534,6 +627,8 @@
       bind:selectedOrigin
       bind:selectedTier
       bind:onePerFranchise
+      bind:newOnly
+      isSeasonalCollection={activeManifestItem.group === 'season_2026'}
       bind:activePreset
       bind:viewMode
       bind:density
@@ -584,6 +679,21 @@
     </div>
   {/if}
 
+  {#if hasCustomWeights(customWeights) && customWeights}
+    <div class="rounded-2xl border border-amber-600/50 bg-amber-950/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="text-amber-200 font-medium font-mono">
+        Кастомные веса What-If: рецензии {customWeights.wRev.toFixed(2)}× • кураторство {customWeights.wCur.toFixed(2)}× • воронка сиквелов {Math.round(customWeights.wSeq * 100)}%
+      </span>
+      <button
+        type="button"
+        onclick={() => { customWeights = null; }}
+        class="rounded-lg border border-amber-500/50 bg-amber-900/60 hover:bg-amber-800 px-3 py-1 text-[11px] font-semibold text-white transition cursor-pointer"
+      >
+        Сбросить к пресету
+      </button>
+    </div>
+  {/if}
+
   {#if isPersonalized}
     <div class="rounded-2xl border border-indigo-600/50 bg-indigo-950/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
       <span class="text-indigo-200 font-medium">
@@ -607,11 +717,50 @@
         {compareIds}
         {malRankMap}
         {hofRankMap}
+        {activePreset}
+        isGlobalSearch={useGlobalSearch}
+        dedupActive={onePerFranchise}
         onSelectAnime={openAnimeDetail}
         onToggleBookmark={toggleBookmark}
         onToggleCompare={toggleCompare}
         onResetFilters={resetFilters}
       />
+      {#if seasonalLongRunningList.length > 0}
+        <section class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-100">
+                Продолжающиеся долгострои сезона ({seasonalLongRunningList.length})
+              </h3>
+              <p class="text-[11px] text-slate-400">
+                Сериалы в эфире больше 12 месяцев — вынесены отдельно, чтобы не перекрывать новинки сезона.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick={() => { newOnly = false; }}
+              class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1.5 text-[11px] font-semibold text-slate-300 cursor-pointer"
+            >
+              Вернуть в общую таблицу
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {#each seasonalLongRunningList as lr (lr.id)}
+              <button
+                type="button"
+                onclick={() => openAnimeDetail(lr)}
+                class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 hover:border-cyan-600/50 px-3 py-2 text-left transition cursor-pointer"
+              >
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-100 truncate">{lr.en}</div>
+                  <div class="text-[10px] text-slate-400 truncate">{lr.studio || 'Unknown'} • {lr.age_months ? `${Math.round(lr.age_months)} мес.` : 'онгоинг'}</div>
+                </div>
+                <span class="shrink-0 font-mono text-xs font-extrabold text-cyan-300">{(lr.cqi_rank ?? lr.cqi ?? 0).toFixed(2)}</span>
+              </button>
+            {/each}
+          </div>
+        </section>
+      {/if}
     {:else if viewMode === 'grid'}
       {#await import('./AnimeGrid.svelte') then { default: AnimeGrid }}
         <AnimeGrid
@@ -624,20 +773,76 @@
           onToggleCompare={toggleCompare}
           onResetFilters={resetFilters}
         />
+      {:catch}
+        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
+          Не удалось загрузить модуль карточек. Проверьте соединение и обновите страницу.
+        </div>
+      {/await}
+    {:else if viewMode === 'gems'}
+      {#await import('./GemRadarView.svelte') then { default: GemRadarView }}
+        <GemRadarView
+          animeList={filteredList}
+          {compareIds}
+          onSelectAnime={openAnimeDetail}
+          onToggleCompare={toggleCompare}
+        />
+      {:catch}
+        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
+          Не удалось загрузить «Радар находок». Обновите страницу.
+        </div>
+      {/await}
+    {:else if viewMode === 'clash'}
+      {#await import('./EastWestClashView.svelte') then { default: EastWestClashView }}
+        <EastWestClashView
+          animeList={presetRankedList}
+          {globalCatalog}
+          {compareIds}
+          onSelectAnime={openAnimeDetail}
+          onToggleCompare={toggleCompare}
+        />
+      {:catch}
+        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
+          Не удалось загрузить витрину «Восток vs Запад». Обновите страницу.
+        </div>
+      {/await}
+    {:else if viewMode === 'timetest'}
+      {#await import('./TimeTestView.svelte') then { default: TimeTestView }}
+        <TimeTestView
+          animeList={presetRankedList}
+          {globalCatalog}
+          onSelectAnime={openAnimeDetail}
+        />
+      {:catch}
+        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
+          Не удалось загрузить витрину «Проверка временем». Обновите страницу.
+        </div>
       {/await}
     {:else if viewMode === 'topology'}
       {#await import('./TopologicalMap.svelte') then { default: TopologicalMap }}
         <TopologicalMap
-          animeList={animeList}
+          animeList={presetRankedList}
           onSelectAnime={openAnimeDetail}
         />
+      {:catch}
+        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
+          Не удалось загрузить топологическую карту. Обновите страницу.
+        </div>
       {/await}
     {:else if viewMode === 'whatif'}
       {#await import('./WhatIfSimulator.svelte') then { default: WhatIfSimulator }}
         <WhatIfSimulator
-          animeList={animeList}
+          animeList={presetRankedList}
+          initialWeights={customWeights}
           onSelectAnime={openAnimeDetail}
+          onApplyWeights={(w) => {
+            customWeights = w;
+            viewMode = 'table';
+          }}
         />
+      {:catch}
+        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
+          Не удалось загрузить симулятор What-If. Обновите страницу.
+        </div>
       {/await}
     {:else if viewMode === 'analytics'}
       {#await import('./StudioDecadeAnalytics.svelte') then { default: StudioDecadeAnalytics }}
@@ -645,6 +850,10 @@
           animeList={presetRankedList}
           onSelectAnime={openAnimeDetail}
         />
+      {:catch}
+        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
+          Не удалось загрузить вкладку аналитики. Обновите страницу.
+        </div>
       {/await}
     {/if}
  </main>

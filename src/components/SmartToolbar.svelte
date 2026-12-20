@@ -8,8 +8,10 @@
     selectedOrigin = $bindable('all'),
     selectedTier = $bindable('all'),
     onePerFranchise = $bindable(false),
+    newOnly = $bindable(false),
+    isSeasonalCollection = false,
     activePreset = $bindable('curator'),
-    viewMode = $bindable('table'), // 'table' | 'grid' | 'topology' | 'whatif' | 'analytics'
+    viewMode = $bindable('table'), // 'table' | 'grid' | 'gems' | 'clash' | 'timetest' | 'topology' | 'whatif' | 'analytics'
     density = $bindable('comfortable'), // 'compact' | 'comfortable' | 'detailed'
     genres = [],
     studios = [],
@@ -94,6 +96,33 @@
 
       <button
         type="button"
+        onclick={() => viewMode = 'gems'}
+        class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'gems' ? 'bg-teal-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>
+        <span>Находки</span>
+      </button>
+
+      <button
+        type="button"
+        onclick={() => viewMode = 'clash'}
+        class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'clash' ? 'bg-amber-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
+        title="Витрина «Восток vs Запад» — главные расхождения знатоков и MAL"
+      >
+        <span>Восток/Запад</span>
+      </button>
+
+      <button
+        type="button"
+        onclick={() => viewMode = 'timetest'}
+        class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'timetest' ? 'bg-cyan-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
+        title="Проверка временем — кто вырос и кто остыл на реальных рецензиях 2006–2026"
+      >
+        <span>Время</span>
+      </button>
+
+      <button
+        type="button"
         onclick={() => viewMode = 'topology'}
         class="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'topology' ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
       >
@@ -113,7 +142,7 @@
       <button
         type="button"
         onclick={() => viewMode = 'analytics'}
-        class="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'analytics' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
+        class="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'analytics' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
       >
         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 13h4v8H3v-8zm7-9h4v17h-4V4zm7 5h4v12h-4V9z" /></svg>
         <span>Аналитика</span>
@@ -159,6 +188,14 @@
       >
         <span>Режим просмотра</span>
       </button>
+
+      <a
+        href={`${(import.meta.env.BASE_URL || '/').replace(/\/+$/, '')}/catalog/`}
+        class="flex items-center gap-1.5 rounded-xl border border-cyan-700/60 bg-cyan-950/50 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:text-white hover:bg-cyan-900/60 transition shadow-sm"
+        title="Открыть полный глобальный каталог с фильтром по годам и мульти-тегам"
+      >
+        <span>Глобальный каталог ↗</span>
+      </a>
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
@@ -279,6 +316,17 @@
         </button>
         <button
           type="button"
+          aria-pressed={activePreset === 'reviews_first'}
+          onclick={() => (activePreset = 'reviews_first')}
+          title="Голос критиков: вес авторских рецензий до 58% (EB k=4.0, cap ±0.60), Знатоки 60% / Запад 40%, 0.35·SE"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer whitespace-nowrap {activePreset === 'reviews_first'
+            ? 'bg-purple-600/90 text-white shadow'
+            : 'text-slate-400 hover:text-slate-200'}"
+        >
+          Голос критиков
+        </button>
+        <button
+          type="button"
           aria-pressed={activePreset === 'hall_of_fame'}
           onclick={() => (activePreset = 'hall_of_fame')}
           title="Строгий Зал славы (v1.0): 50/50 Запад/Восток, без нишевых/культовых надбавок, 1.25·SE, полный сиквел-штраф α_seq=0.18"
@@ -302,6 +350,20 @@
       >
         1 запись на франшизу
       </button>
+
+      {#if isSeasonalCollection}
+        <button
+          type="button"
+          aria-pressed={newOnly}
+          onclick={() => (newOnly = !newOnly)}
+          title="Скрыть долгие онгоинги старше 12 месяцев (оставить только новинки сезона)"
+          class="rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer {newOnly
+            ? 'border-cyan-500/60 bg-cyan-500/20 text-cyan-200 shadow-sm shadow-cyan-950'
+            : 'border-slate-700 bg-slate-950 text-slate-400 hover:border-slate-600 hover:text-slate-200'}"
+        >
+          Только новинки сезона
+        </button>
+      {/if}
 
       <!-- Tier / Category filter -->
       <select

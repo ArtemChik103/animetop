@@ -1,0 +1,284 @@
+<script>
+  import { handleImageError } from '../utils/imageFallback.js';
+  import { formatReleaseType } from '../utils/formatters.js';
+
+  let { items = [] } = $props();
+  const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
+  const TROPE_LABELS = {
+    time_loop: 'Таймлуп',
+    political_drama: 'Политика и интриги',
+    coming_of_age: 'Взросление',
+    iyashikei_comfort: 'Уют / ияшикей',
+    philosophical: 'Философия',
+    found_family: 'Обретённая семья',
+    historical_epic: 'Исторический эпос',
+    anti_hero: 'Антигерой',
+    mystery_detective: 'Детектив',
+    grounded_sports: 'Реалистичный спорт',
+    workplace_adult: 'Взрослые герои / работа',
+    surreal_comedy: 'Сюрреализм / мета-юмор',
+    war_military: 'Военная драма',
+    cultivation_donghua: 'Культивация',
+    isekai_cheat: 'Исекай',
+    harem_fanservice: 'Гарем / этти',
+    magic_school: 'Магическая академия',
+    edgy_grimdark: 'Гримдарк',
+    dense_protagonist: 'Наивный ГГ',
+  };
+
+  let query = $state('');
+  let preset = $state('curator');
+  let selectedGenre = $state('all');
+  let selectedOrigin = $state('all');
+  let yearMin = $state(1970);
+  let yearMax = $state(2026);
+  let gemsOnly = $state(false);
+  let selectedTags = $state(/** @type {string[]} */ ([]));
+  let sortBy = $state('cqi'); // 'cqi' | 'mal' | 'delta' | 'year' | 'rev'
+  let visibleLimit = $state(60);
+
+  let genres = $derived.by(() => {
+    const s = new Set();
+    for (const it of items) {
+      for (const g of it.genres || []) s.add(g);
+    }
+    return Array.from(s).sort();
+  });
+
+  let availableTropes = $derived.by(() => {
+    /** @type {Map<string, number>} */
+    const cnt = new Map();
+    for (const it of items) {
+      for (const t of it.tropes || []) {
+        cnt.set(t, (cnt.get(t) || 0) + 1);
+      }
+    }
+    return Array.from(cnt.entries())
+      .filter(([, n]) => n >= 3)
+      .sort((a, b) => b[1] - a[1]);
+  });
+
+  /** @param {string} tag */
+  function toggleTag(tag) {
+    if (selectedTags.includes(tag)) {
+      selectedTags = selectedTags.filter((t) => t !== tag);
+    } else {
+      selectedTags = [...selectedTags, tag];
+    }
+    visibleLimit = 60;
+  }
+
+  function resetAll() {
+    query = '';
+    selectedGenre = 'all';
+    selectedOrigin = 'all';
+    yearMin = 1970;
+    yearMax = 2026;
+    gemsOnly = false;
+    selectedTags = [];
+    sortBy = 'cqi';
+    visibleLimit = 60;
+  }
+
+  let filtered = $derived.by(() => {
+    const q = query.trim().toLowerCase();
+    const out = [];
+    for (const it of items) {
+      const yr = Number(it.year || 0);
+      if (yr > 0 && (yr < yearMin || yr > yearMax)) continue;
+      if (selectedGenre !== 'all' && !(it.genres || []).includes(selectedGenre)) continue;
+      if (selectedOrigin === 'anime' && (it.is_donghua || it.country === 'CN')) continue;
+      if (selectedOrigin === 'donghua' && !(it.is_donghua || it.country === 'CN')) continue;
+      if (gemsOnly && !it.is_hidden_gem) continue;
+      if (selectedTags.length > 0) {
+        const itSet = new Set([...(it.tropes || []), ...(it.tags_top || [])]);
+        if (!selectedTags.every((t) => itSet.has(t))) continue;
+      }
+      if (q) {
+        const blob = `${it.en || ''} ${it.ru || ''} ${it.jp || ''} ${it.studio || ''} ${(it.genres || []).join(' ')} ${(it.tags_top || []).join(' ')}`.toLowerCase();
+        if (!blob.includes(q)) continue;
+      }
+      const ps = preset !== 'curator' ? it.preset_scores?.[preset] : null;
+      out.push({
+        ...it,
+        _cqiRank: Number(ps?.cqi_rank ?? it.cqi_rank ?? it.cqi ?? 0),
+        _delta: Number(ps?.delta ?? it.delta ?? 0),
+      });
+    }
+
+    out.sort((a, b) => {
+      if (sortBy === 'mal') return Number(b.mal_score ?? 0) - Number(a.mal_score ?? 0);
+      if (sortBy === 'delta') return b._delta - a._delta;
+      if (sortBy === 'year') return Number(b.year ?? 0) - Number(a.year ?? 0);
+      if (sortBy === 'rev') return Number(b.rev_adj ?? -9) - Number(a.rev_adj ?? -9);
+      return b._cqiRank - a._cqiRank;
+    });
+    return out;
+  });
+</script>
+
+<div class="space-y-5">
+  <!-- Filters panel -->
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 sm:p-5 shadow-xl space-y-4">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+      <input
+        type="text"
+        bind:value={query}
+        placeholder="Поиск по EN / RU / JP названию, студии или тегу..."
+        class="md:col-span-5 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+      />
+      <select
+        aria-label="Пресет"
+        bind:value={preset}
+        class="md:col-span-2 rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
+      >
+        <option value="curator">Кураторский</option>
+        <option value="critics">Выбор критиков</option>
+        <option value="reviews_first">Голос критиков</option>
+        <option value="hall_of_fame">Зал славы</option>
+      </select>
+      <select
+        aria-label="Жанр"
+        bind:value={selectedGenre}
+        class="md:col-span-2 rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
+      >
+        <option value="all">Все жанры</option>
+        {#each genres as g}
+          <option value={g}>{g}</option>
+        {/each}
+      </select>
+      <select
+        aria-label="Сортировка"
+        bind:value={sortBy}
+        class="md:col-span-3 rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
+      >
+        <option value="cqi">Сортировать: Honest CQI_rank</option>
+        <option value="delta">Сортировать: Лифт Δ к MAL</option>
+        <option value="rev">Сортировать: Сила рецензий</option>
+        <option value="mal">Сортировать: Оценка MAL</option>
+        <option value="year">Сортировать: Сначала новые</option>
+      </select>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 text-xs">
+      <div class="flex items-center gap-1.5 font-mono text-slate-300">
+        <span>Годы:</span>
+        <input type="number" min="1970" max="2026" bind:value={yearMin} aria-label="Год от" class="w-16 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white" />
+        <span>—</span>
+        <input type="number" min="1970" max="2026" bind:value={yearMax} aria-label="Год до" class="w-16 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white" />
+      </div>
+
+      <select
+        aria-label="Страна"
+        bind:value={selectedOrigin}
+        class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-slate-200"
+      >
+        <option value="all">JP + CN</option>
+        <option value="anime">Только аниме (JP)</option>
+        <option value="donghua">Только дунхуа (CN)</option>
+      </select>
+
+      <button
+        type="button"
+        aria-pressed={gemsOnly}
+        onclick={() => (gemsOnly = !gemsOnly)}
+        class="rounded-lg border px-2.5 py-1 text-xs font-semibold cursor-pointer {gemsOnly ? 'border-emerald-500 bg-emerald-600/25 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
+      >
+        Только GEM
+      </button>
+
+      <button
+        type="button"
+        onclick={resetAll}
+        class="rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 px-2.5 py-1 text-xs text-slate-300 cursor-pointer ml-auto"
+      >
+        Сбросить
+      </button>
+    </div>
+
+    <!-- Multi-tag vibes & tropes -->
+    {#if availableTropes.length > 0}
+      <div class="pt-3 border-t border-slate-800/80">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+          Мульти-фильтр по вайбам и тропам (AniList tags + рецензии):
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          {#each availableTropes as [tKey, count] (tKey)}
+            {@const active = selectedTags.includes(tKey)}
+            <button
+              type="button"
+              aria-pressed={active}
+              onclick={() => toggleTag(tKey)}
+              class="rounded-full border px-2.5 py-0.5 text-[11px] font-medium cursor-pointer transition {active ? 'border-indigo-400 bg-indigo-600/40 text-white' : 'border-slate-700/80 bg-slate-950/80 text-slate-300 hover:border-slate-500'}"
+            >
+              {TROPE_LABELS[tKey] || tKey} <span class="text-slate-500 font-mono text-[10px]">{count}</span>
+            </button>
+          {/each}
+        </div>
+      </div>
+    {/if}
+
+    <div class="text-[11px] font-mono text-slate-400">
+      Найдено: <strong class="text-indigo-300">{filtered.length}</strong> из {items.length} уникальных тайтлов
+    </div>
+  </div>
+
+  <!-- Results Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+    {#each filtered.slice(0, visibleLimit) as it, idx (it.mal_id || it.id)}
+      <a
+        href={`${basePrefix}/anime/${it.mal_id || it.id}/`}
+        class="group flex gap-3 rounded-2xl border border-slate-800/90 hover:border-indigo-500/60 bg-slate-900/80 p-3 transition shadow-lg"
+      >
+        <img
+          src={it.poster && it.poster.startsWith('/posters/') ? `${basePrefix}${it.poster}` : (it.poster || '')}
+          alt={it.en}
+          width="64"
+          height="92"
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+          onerror={(e) => handleImageError(e, it.en, it.primary_genre, it.studio)}
+          class="w-16 h-[92px] shrink-0 object-cover rounded-xl border border-slate-700 bg-slate-950"
+        />
+        <div class="flex-1 min-w-0 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
+              <span class="text-slate-400">#{idx + 1} • {it.year || '—'}</span>
+              <span class="font-bold text-indigo-300">CQI {it._cqiRank.toFixed(2)}</span>
+            </div>
+            <h3 class="font-bold text-sm text-white group-hover:text-indigo-300 truncate mt-0.5">{it.en}</h3>
+            {#if it.ru && it.ru !== it.en}
+              <div class="text-[11px] text-slate-400 truncate">{it.ru}</div>
+            {/if}
+            <div class="text-[10px] text-slate-500 truncate mt-0.5">
+              {it.studio || 'Unknown'} • {formatReleaseType(it.format_type)}
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[10px] font-mono">
+            <span class="text-slate-400">MAL {Number(it.mal_score ?? 0).toFixed(2)}</span>
+            <span class={it._delta >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
+              {it._delta >= 0 ? '+' : ''}{it._delta.toFixed(2)}
+            </span>
+            {#if it.is_hidden_gem}
+              <span class="rounded bg-emerald-500/20 text-emerald-300 px-1 py-0.2 border border-emerald-500/30">GEM</span>
+            {/if}
+          </div>
+        </div>
+      </a>
+    {/each}
+  </div>
+
+  {#if filtered.length > visibleLimit}
+    <div class="text-center pt-2">
+      <button
+        type="button"
+        onclick={() => (visibleLimit += 60)}
+        class="rounded-xl border border-indigo-500/50 bg-indigo-950/60 hover:bg-indigo-900/70 px-5 py-2 text-xs font-bold text-indigo-200 cursor-pointer transition"
+      >
+        Показать ещё ({filtered.length - visibleLimit} осталось)
+      </button>
+    </div>
+  {/if}
+</div>

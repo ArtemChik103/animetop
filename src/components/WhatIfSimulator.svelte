@@ -1,7 +1,12 @@
 <script>
   import { handleImageError } from '../utils/imageFallback.js';
 
-  let { animeList = [], onSelectAnime = null } = $props();
+  let {
+    animeList = [],
+    onSelectAnime = null,
+    onApplyWeights = null,
+    initialWeights = null,
+  } = $props();
 
   let selectedId = $state(null);
 
@@ -15,400 +20,278 @@
     animeList.find(a => String(a.id) === String(selectedId)) || animeList[0] || {}
   );
 
-  // Counterfactual parameter states
-  let dropRate = $state(9.0);
-  let hasBrigade = $state(false);
-  let hasStaffTurnover = $state(false);
-  let isSequel = $state(false);
-  let hasFinaleCrash = $state(false);
+  // Real Honest CQI v1.3 counterfactual levers (default = current item's baseline -> 0.000 delta)
+  let reviewScale = $state(1.0);      // 0x..2.5x weight on reviewer signal (rev_adj)
+  let curatorialScale = $state(1.0);  // 0x..1.5x weight on CultResidual + Excess 10s + Δ_niche
+  let sequelScale = $state(1.0);      // 0x..1.5x weight on Franchise Funnel discount (b_seq)
+  let retentionDelta = $state(0.0);   // -15%..+10% shift in completion rate vs baseline
+  let kRankMult = $state(0.40);       // 0.00..1.50 * SE_total conservatism
 
-  // Creative Swap Profiles
-  const DIRECTOR_OPTIONS = [
-    { id: 'original', name: 'Исходный режиссер' },
-    { id: 'Satoshi Kon', name: 'Сатоси Кон (Психологический сюрреализм +0.32)', bonus: 0.32 },
-    { id: 'Shinichiro Watanabe', name: 'Синъитиро Ватанабэ (Джаз, стиль +0.38)', bonus: 0.38 },
-    { id: 'Masaaki Yuasa', name: 'Масааки Юаса (Авангардная сакуга +0.30)', bonus: 0.30 },
-    { id: 'Tetsuro Araki', name: 'Тэцуро Араки (Экшен, темп +0.28)', bonus: 0.28 },
-    { id: 'Akiyuki Shinbo', name: 'Акиюки Симбо (Shaft-стиль +0.26)', bonus: 0.26 },
-    { id: 'Naoko Yamada', name: 'Наоко Ямада (Эмоциональная глубина +0.40)', bonus: 0.40 },
-  ];
+  function resetLevers() {
+    reviewScale = 1.0;
+    curatorialScale = 1.0;
+    sequelScale = 1.0;
+    retentionDelta = 0.0;
+    const baseK = selectedAnime?.se_total > 0 && selectedAnime?.cqi != null && selectedAnime?.cqi_rank != null
+      ? Number(((selectedAnime.cqi - selectedAnime.cqi_rank) / selectedAnime.se_total).toFixed(2))
+      : 0.40;
+    kRankMult = Math.max(0.0, Math.min(1.5, Number.isFinite(baseK) ? baseK : 0.40));
+  }
 
-  const STUDIO_OPTIONS = [
-    { id: 'original', name: 'Исходная студия' },
-    { id: 'Kyoto Animation', name: 'Kyoto Animation (Эталонная сакуга, без кранча +0.36)', bonus: 0.36 },
-    { id: 'Ufotable', name: 'Ufotable (3D-композитинг, VFX +0.38)', bonus: 0.38 },
-    { id: 'MAPPA', name: 'MAPPA (Кинематографичность, риск кранча +0.22)', bonus: 0.22 },
-    { id: 'Bones', name: 'Bones (Боевая анимация +0.30)', bonus: 0.30 },
-    { id: 'Wit Studio', name: 'Wit Studio (Живописные фоны +0.28)', bonus: 0.28 },
-  ];
-
-  const COMPOSER_OPTIONS = [
-    { id: 'original', name: 'Исходный композитор' },
-    { id: 'Hiroyuki Sawano', name: 'Хироюки Савано (Эпический хор +0.18)', bonus: 0.18 },
-    { id: 'Yoko Kanno', name: 'Йоко Канно (Мультижанровый шедевр +0.22)', bonus: 0.22 },
-    { id: 'Yuki Kajiura', name: 'Юки Кадзиура (Мистическое темное фэнтези +0.17)', bonus: 0.17 },
-    { id: 'Kensuke Ushio', name: 'Кэнсукэ Усио (Электронный эмбиент и драйв +0.20)', bonus: 0.20 },
-  ];
-
-  let selectedDirector = $state('original');
-  let selectedStudio = $state('original');
-  let selectedComposer = $state('original');
-
-  // Sync initial values when anime changes
   $effect(() => {
     if (selectedAnime && selectedAnime.id) {
-      dropRate = selectedAnime.retention?.drop_rate ?? 9.0;
-      hasBrigade = Boolean(selectedAnime.bimodality?.review_bombing || (selectedAnime.brigade_restoration > 0));
-      hasStaffTurnover = Boolean(selectedAnime.staff_turnover?.risk_level === 'RED' || selectedAnime.staff_turnover?.risk_level === 'AMBER');
-      isSequel = Boolean(selectedAnime.sequel_info?.is_sequel);
-      hasFinaleCrash = Boolean(selectedAnime.episodic?.has_crash_penalty);
-      selectedDirector = 'original';
-      selectedStudio = 'original';
-      selectedComposer = 'original';
+      reviewScale = initialWeights?.wRev ?? 1.0;
+      curatorialScale = initialWeights?.wCur ?? 1.0;
+      sequelScale = initialWeights?.wSeq ?? 1.0;
+      retentionDelta = 0.0;
+      const se = Number(selectedAnime.se_total || 0);
+      const diff = Number(selectedAnime.cqi || 0) - Number(selectedAnime.cqi_rank ?? selectedAnime.cqi ?? 0);
+      kRankMult = se > 0.005 ? Math.max(0.0, Math.min(1.5, Number((diff / se).toFixed(2)))) : 0.40;
     }
   });
 
-  let originalCqi = $derived(selectedAnime.cqi || 7.50);
+  /**
+   * Computes exact retention adjustment matching src/animetop/core/cqi.py
+   * @param {number} cr
+   * @param {number} expectedCr
+   */
+  function calcRetentionAdj(cr, expectedCr) {
+    const d = cr - expectedCr;
+    if (d < -0.04) return Math.max(-0.15, 0.80 * (d + 0.04));
+    if (d > 0.02) return Math.min(0.04, 0.40 * (d - 0.02));
+    return 0.0;
+  }
 
-  // Pure counterfactual delta computation: guarantees 0.00 delta at baseline
-  let simulatedCqi = $derived.by(() => {
-    if (!selectedAnime || selectedAnime.cqi === undefined) return 7.50;
+  /**
+   * Evaluates an item under current slider parameters using exact Honest CQI v1.3 components.
+   * @param {any} item
+   */
+  function simulateItem(item) {
+    if (!item || item.cqi == null) return { cqi: 7.5, cqiRank: 7.5 };
+    const baseCqi = Number(item.cqi ?? 7.5);
+    const revAdj = Number(item.rev_adj ?? 0);
+    const curAdj = Number(item.curatorial_adj ?? (Number(item.passion_adj ?? 0) + Number(item.peak_adj ?? 0) + Number(item.niche_adj ?? 0)));
+    const bSeq = Number(item.sequel_info?.discount ?? 0);
+    const seTotal = Number(item.se_total ?? 0);
 
-    const baseCqi = selectedAnime.cqi;
-    let delta = 0.0;
+    const origRet = Number(item.retention?.retention_rate ?? 90) / 100.0;
+    const expRet = Number(item.retention?.expected_baseline ?? 0.90);
+    const origRetAdj = calcRetentionAdj(origRet, expRet);
+    const newRetAdj = calcRetentionAdj(Math.max(0.1, Math.min(1.0, origRet + retentionDelta / 100.0)), expRet);
 
-    // 1. Drop rate variation from baseline
-    const origDrop = selectedAnime.retention?.drop_rate ?? 10.0;
-    const origPen = Math.max(0.0, (origDrop / 100.0) - 0.10) * 1.25;
-    const newPen = Math.max(0.0, (dropRate / 100.0) - 0.10) * 1.25;
-    delta += (origPen - newPen);
+    const rawCur = (curAdj * curatorialScale);
+    const capC = 0.42;
+    const effCur = Math.abs(curatorialScale - 1.0) < 1e-6 ? curAdj : capC * Math.tanh(rawCur / capC);
 
-    // 2. Fandom brigade review-bombing filter
-    const origBrigade = Boolean(selectedAnime.bimodality?.review_bombing || (selectedAnime.brigade_restoration > 0));
-    if (hasBrigade && !origBrigade) {
-      delta += 0.28;
-    } else if (!hasBrigade && origBrigade) {
-      delta -= (selectedAnime.brigade_restoration || 0.28);
-    }
+    const delta =
+      (revAdj * (reviewScale - 1.0)) +
+      (effCur - curAdj) +
+      (bSeq * (1.0 - sequelScale)) +
+      (newRetAdj - origRetAdj);
 
-    // 3. Staff turnover
-    const origTurnover = Boolean(selectedAnime.staff_turnover?.risk_level === 'RED' || selectedAnime.staff_turnover?.risk_level === 'AMBER');
-    if (hasStaffTurnover && !origTurnover) {
-      delta -= 0.25;
-    } else if (!hasStaffTurnover && origTurnover) {
-      delta += (selectedAnime.staff_turnover?.predicted_quality_drop || 0.25);
-    }
+    const simCqi = Math.max(1.0, Math.min(10.0, baseCqi + delta));
+    const simRank = Math.max(1.0, simCqi - kRankMult * seTotal);
+    return { cqi: Number(simCqi.toFixed(3)), cqiRank: Number(simRank.toFixed(3)) };
+  }
 
-    // 4. Sequel discount
-    const origSequel = Boolean(selectedAnime.sequel_info?.is_sequel);
-    const seqDiscount = selectedAnime.sequel_info?.discount || 0.16;
-    if (!isSequel && origSequel) {
-      delta += seqDiscount;
-    } else if (isSequel && !origSequel) {
-      delta -= seqDiscount;
-    }
+  let originalCqi = $derived(Number(selectedAnime.cqi ?? 7.50));
+  let originalRankScore = $derived(Number(selectedAnime.cqi_rank ?? selectedAnime.cqi ?? 7.50));
+  let simResult = $derived(simulateItem(selectedAnime));
+  let simulatedCqi = $derived(simResult.cqi);
+  let simulatedRankScore = $derived(simResult.cqiRank);
+  let cqiDelta = $derived(Number((simulatedRankScore - originalRankScore).toFixed(3)));
 
-    // 5. Finale crash
-    const origCrash = Boolean(selectedAnime.episodic?.has_crash_penalty);
-    const crashPen = selectedAnime.episodic?.crash_penalty || 0.35;
-    if (hasFinaleCrash && !origCrash) {
-      delta -= crashPen;
-    } else if (!hasFinaleCrash && origCrash) {
-      delta += crashPen;
-    }
-
-    // 6. Director swap
-    if (selectedDirector !== 'original') {
-      const dir = DIRECTOR_OPTIONS.find(d => d.id === selectedDirector);
-      if (dir) delta += dir.bonus;
-    }
-
-    // 7. Studio swap
-    if (selectedStudio !== 'original') {
-      const st = STUDIO_OPTIONS.find(s => s.id === selectedStudio);
-      if (st) delta += st.bonus;
-    }
-
-    // 8. Composer swap
-    if (selectedComposer !== 'original') {
-      const cp = COMPOSER_OPTIONS.find(c => c.id === selectedComposer);
-      if (cp) delta += cp.bonus;
-    }
-
-    const simScore = Math.max(1.0, Math.min(10.0, baseCqi + delta));
-    return Number(simScore.toFixed(3));
-  });
-
-  let cqiDelta = $derived(Number((simulatedCqi - originalCqi).toFixed(3)));
-
-  // Simulated rank in dataset
   let simulatedRank = $derived.by(() => {
-    const scores = animeList.map(a => (String(a.id) === String(selectedAnime?.id) ? simulatedCqi : (a.cqi || 7.0)));
-    scores.sort((a, b) => b - a);
-    return scores.indexOf(simulatedCqi) + 1;
+    const selId = String(selectedAnime?.id ?? '');
+    const scored = animeList.map((a) => ({
+      id: String(a.id),
+      score: simulateItem(a).cqiRank,
+    }));
+    scored.sort((x, y) => y.score - x.score);
+    const idx = scored.findIndex((x) => x.id === selId);
+    return idx >= 0 ? idx + 1 : 1;
   });
 
-  let originalRank = $derived(selectedAnime?.rank || 1);
-  let rankDiff = $derived(originalRank - simulatedRank); // Positive = improved rank
-
-  let simulatedAspects = $derived.by(() => {
-    const aspects = { ...(selectedAnime?.aspects || { plot: 8.0, animation: 8.0, sound: 8.0, characters: 8.0, pacing: 8.0 }) };
-    if (selectedDirector !== 'original') {
-      if (selectedDirector === 'Satoshi Kon') { aspects.plot += 0.55; aspects.animation += 0.35; aspects.characters += 0.45; }
-      else if (selectedDirector === 'Shinichiro Watanabe') { aspects.sound += 0.85; aspects.animation += 0.45; aspects.pacing += 0.30; }
-      else if (selectedDirector === 'Masaaki Yuasa') { aspects.animation += 0.70; aspects.characters += 0.40; }
-      else if (selectedDirector === 'Tetsuro Araki') { aspects.animation += 0.60; aspects.pacing += 0.50; }
-      else if (selectedDirector === 'Akiyuki Shinbo') { aspects.animation += 0.55; aspects.characters += 0.45; }
-      else if (selectedDirector === 'Naoko Yamada') { aspects.characters += 0.75; aspects.animation += 0.70; aspects.sound += 0.45; }
-    }
-    if (selectedStudio !== 'original') {
-      if (selectedStudio === 'Kyoto Animation') { aspects.animation += 0.75; aspects.characters += 0.50; }
-      else if (selectedStudio === 'Ufotable') { aspects.animation += 0.85; aspects.sound += 0.50; }
-      else if (selectedStudio === 'MAPPA') { aspects.animation += 0.55; aspects.pacing += 0.35; }
-      else if (selectedStudio === 'Bones') { aspects.animation += 0.65; aspects.characters += 0.35; }
-      else if (selectedStudio === 'Wit Studio') { aspects.animation += 0.60; aspects.sound += 0.35; }
-    }
-    if (selectedComposer !== 'original') {
-      if (selectedComposer === 'Hiroyuki Sawano') aspects.sound += 0.80;
-      else if (selectedComposer === 'Yoko Kanno') aspects.sound += 0.90;
-      else if (selectedComposer === 'Yuki Kajiura') aspects.sound += 0.80;
-      else if (selectedComposer === 'Kensuke Ushio') aspects.sound += 0.85;
-    }
-    for (const k of Object.keys(aspects)) {
-      aspects[k] = Math.min(10.0, Number(aspects[k].toFixed(2)));
-    }
-    return aspects;
-  });
+  let originalRank = $derived(Number(selectedAnime?.rank || 1));
+  let rankDiff = $derived(originalRank - simulatedRank);
+  let baseReviewShare = $derived(Math.round(28 * reviewScale));
 </script>
 
 <div class="rounded-2xl border border-indigo-900/50 bg-slate-900/90 p-6 shadow-2xl backdrop-blur-md">
- <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
- <div>
- <div class="flex items-center gap-2.5">
- <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
- <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
- </div>
- <h2 class="text-xl font-bold text-white tracking-tight">Контрфактуальный симулятор («What-If» режим)</h2>
- </div>
- <p class="text-xs text-slate-400 mt-1">
-        Проверяйте сценарии изменения дроп-рейта, смены режиссера, ревью-бомбинга и провала финала.
- </p>
- </div>
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+        </div>
+        <h2 class="text-xl font-bold text-white tracking-tight">Симулятор весов Honest CQI v1.3 («What-If»)</h2>
+      </div>
+      <p class="text-xs text-slate-400 mt-1">
+        Живой пересчёт позиции по реальным компонентам формулы: голос рецензий, кураторский лифт, воронка сиквелов, удержание и консервативность ранжирования.
+      </p>
+    </div>
 
- <!-- Title Selector -->
- <div class="w-full sm:w-72">
- <label for="title-select" class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Выберите тайтл для аудита</label>
- <select
+    <div class="w-full sm:w-72">
+      <label for="title-select" class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Выберите тайтл</label>
+      <select
         id="title-select"
         bind:value={selectedId}
         class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-medium text-slate-200 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
       >
         {#each animeList as item}
- <option value={item.id}>#{item.rank} {item.en || item.title}</option>
+          <option value={item.id}>#{item.rank} {item.en || item.title}</option>
         {/each}
- </select>
- </div>
- </div>
+      </select>
+    </div>
+  </div>
 
- <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
- <!-- Sliders and Toggles -->
- <div class="lg:col-span-7 space-y-5">
- <!-- Drop rate slider -->
- <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
- <div class="flex items-center justify-between mb-2">
- <label for="drop-rate-slider" class="text-xs font-semibold text-slate-200">
-            Дроп-рейт аудитории (Drop-off rate):
- </label>
- <span class="font-mono text-xs font-bold text-indigo-400 bg-indigo-950/60 border border-indigo-800/60 px-2 py-0.5 rounded">
-            {dropRate}%
- </span>
- </div>
- <input
-          id="drop-rate-slider"
-          type="range"
-          min="0"
-          max="40"
-          step="0.5"
-          bind:value={dropRate}
-          class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500"
-        />
- <div class="flex justify-between text-[10px] text-slate-500 mt-1 font-mono">
- <span>0% (идеал)</span>
- <span>10% (порог без штрафа)</span>
- <span>40% (массовый дроп)</span>
- </div>
- </div>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Real Honest CQI Levers -->
+    <div class="lg:col-span-7 space-y-4">
+      <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="review-scale" class="text-xs font-semibold text-slate-200">
+            Множитель голоса рецензий (Student-t + Mean-Centering):
+          </label>
+          <span class="font-mono text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded">
+            {reviewScale.toFixed(2)}× (~{Math.min(70, baseReviewShare)}% макс.)
+          </span>
+        </div>
+        <input id="review-scale" type="range" min="0" max="2.5" step="0.05" bind:value={reviewScale} class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500" />
+        <div class="flex justify-between text-[10px] text-slate-500 mt-1 font-mono">
+          <span>0× (только score)</span>
+          <span>1.0× (Кураторский)</span>
+          <span>2.5× (критики доминируют)</span>
+        </div>
+      </div>
 
- <!-- Toggles Grid -->
- <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
- <!-- Fandom war brigade toggle -->
- <label class="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 cursor-pointer hover:border-slate-700 transition">
- <input type="checkbox" bind:checked={hasBrigade} class="mt-0.5 rounded border-slate-700 bg-slate-900 text-indigo-500 focus:ring-indigo-500 focus:ring-offset-0" />
- <div>
- <div class="text-xs font-semibold text-slate-200">Фандомная атака (Ревью-бомбинг)</div>
- <div class="text-[11px] text-slate-400 mt-0.5">Фильтрация ревью-бомбинга через Signed Graph (+0.28)</div>
- </div>
- </label>
+      <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="curatorial-scale" class="text-xs font-semibold text-slate-200">
+            Кураторский лифт (CultResidual + Excess 10s + Δ_niche):
+          </label>
+          <span class="font-mono text-xs font-bold text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2 py-0.5 rounded">
+            {curatorialScale.toFixed(2)}×
+          </span>
+        </div>
+        <input id="curatorial-scale" type="range" min="0" max="1.5" step="0.05" bind:value={curatorialScale} class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500" />
+        <div class="flex justify-between text-[10px] text-slate-500 mt-1 font-mono">
+          <span>0× (Зал славы)</span>
+          <span>1.0× (Кураторский)</span>
+          <span>1.5× (усиленный нишевый лифт)</span>
+        </div>
+      </div>
 
- <!-- Staff turnover collapse toggle -->
- <label class="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 cursor-pointer hover:border-slate-700 transition">
- <input type="checkbox" bind:checked={hasStaffTurnover} class="mt-0.5 rounded border-slate-700 bg-slate-900 text-rose-500 focus:ring-rose-500 focus:ring-offset-0" />
- <div>
- <div class="text-xs font-semibold text-slate-200">Смена ведущего режиссера</div>
- <div class="text-[11px] text-slate-400 mt-0.5">Штраф за срыв преемственности состава (-0.25)</div>
- </div>
- </label>
+      <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="sequel-scale" class="text-xs font-semibold text-slate-200">
+            Сила штрафа воронки сиквелов (B_seq):
+          </label>
+          <span class="font-mono text-xs font-bold text-amber-400 bg-amber-950/60 border border-amber-800/60 px-2 py-0.5 rounded">
+            {Math.round(sequelScale * 100)}%
+          </span>
+        </div>
+        <input id="sequel-scale" type="range" min="0" max="1.5" step="0.05" bind:value={sequelScale} class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500" />
+        <div class="flex justify-between text-[10px] text-slate-500 mt-1 font-mono">
+          <span>0% (без штрафа)</span>
+          <span>100% (база)</span>
+          <span>150% (жёсткая воронка)</span>
+        </div>
+      </div>
 
- <!-- Sequel bias deflation toggle -->
- <label class="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 cursor-pointer hover:border-slate-700 transition">
- <input type="checkbox" bind:checked={isSequel} class="mt-0.5 rounded border-slate-700 bg-slate-900 text-indigo-500 focus:ring-indigo-500 focus:ring-offset-0" />
- <div>
- <div class="text-xs font-semibold text-slate-200">Франшизный сиквел (Sequel Bias)</div>
- <div class="text-[11px] text-slate-400 mt-0.5">Применить дефляцию эффекта выжившего</div>
- </div>
- </label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="ret-delta" class="text-xs font-semibold text-slate-200">Сдвиг удержания:</label>
+            <span class="font-mono text-xs font-bold text-indigo-400">{retentionDelta >= 0 ? '+' : ''}{retentionDelta.toFixed(1)} п.п.</span>
+          </div>
+          <input id="ret-delta" type="range" min="-15" max="10" step="0.5" bind:value={retentionDelta} class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500" />
+        </div>
 
- <!-- Finale crash toggle -->
- <label class="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 cursor-pointer hover:border-slate-700 transition">
- <input type="checkbox" bind:checked={hasFinaleCrash} class="mt-0.5 rounded border-slate-700 bg-slate-900 text-rose-500 focus:ring-rose-500 focus:ring-offset-0" />
- <div>
- <div class="text-xs font-semibold text-slate-200">Провал финала (PELT Crash)</div>
- <div class="text-[11px] text-slate-400 mt-0.5">Резкое падение качества в кульминации (-0.35)</div>
- </div>
- </label>
- </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="k-rank-mult" class="text-xs font-semibold text-slate-200">Коэф. k_rank (SE):</label>
+            <span class="font-mono text-xs font-bold text-purple-400">{kRankMult.toFixed(2)}·SE</span>
+          </div>
+          <input id="k-rank-mult" type="range" min="0" max="1.5" step="0.05" bind:value={kRankMult} class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-purple-500" />
+        </div>
+      </div>
 
- <!-- What-If Director & Studio Swap Section -->
- <div class="rounded-xl border border-indigo-900/60 bg-slate-950/70 p-4 space-y-3">
- <div class="flex items-center gap-2">
- <span class="rounded bg-indigo-500/20 text-indigo-300 font-mono text-[10px] font-bold px-2 py-0.5 border border-indigo-500/30">
-            CREATIVE TALENT SWAP
- </span>
- <span class="text-xs font-bold text-white">Замена режиссера или студии</span>
- </div>
-
- <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
- <!-- Director Swap -->
- <div>
- <label for="swap-director" class="block text-[11px] font-semibold text-slate-400 mb-1">Режиссер:</label>
- <select
-              id="swap-director"
-              bind:value={selectedDirector}
-              class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
-            >
-              {#each DIRECTOR_OPTIONS as opt}
- <option value={opt.id}>{opt.name}</option>
-              {/each}
- </select>
- </div>
-
- <!-- Studio Swap -->
- <div>
- <label for="swap-studio" class="block text-[11px] font-semibold text-slate-400 mb-1">Студия:</label>
- <select
-              id="swap-studio"
-              bind:value={selectedStudio}
-              class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
-            >
-              {#each STUDIO_OPTIONS as opt}
- <option value={opt.id}>{opt.name}</option>
-              {/each}
- </select>
- </div>
-
- <!-- Composer Swap -->
- <div>
- <label for="swap-composer" class="block text-[11px] font-semibold text-slate-400 mb-1">Композитор:</label>
- <select
-              id="swap-composer"
-              bind:value={selectedComposer}
-              class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
-            >
-              {#each COMPOSER_OPTIONS as opt}
- <option value={opt.id}>{opt.name}</option>
-              {/each}
- </select>
- </div>
- </div>
-
- <!-- Active Swap Badge -->
-        {#if selectedDirector !== 'original' || selectedStudio !== 'original' || selectedComposer !== 'original'}
- <div class="text-[11px] text-indigo-300 bg-indigo-950/40 p-2.5 rounded-lg border border-indigo-800/40 flex items-center justify-between">
- <span>Симулированные аспекты: Сюжет {simulatedAspects.plot} • Анимация {simulatedAspects.animation} • Звук {simulatedAspects.sound} • Персонажи {simulatedAspects.characters}</span>
- </div>
-        {/if}
- </div>
-
- <!-- Action reset -->
- <div class="flex justify-end gap-3 pt-2">
- <button
-          onclick={() => {
-            if (selectedAnime && selectedAnime.id) {
-              dropRate = selectedAnime.retention?.drop_rate ?? 9.0;
-              hasBrigade = Boolean(selectedAnime.bimodality?.review_bombing || (selectedAnime.brigade_restoration > 0));
-              hasStaffTurnover = Boolean(selectedAnime.staff_turnover?.risk_level === 'RED' || selectedAnime.staff_turnover?.risk_level === 'AMBER');
-              isSequel = Boolean(selectedAnime.sequel_info?.is_sequel);
-              hasFinaleCrash = Boolean(selectedAnime.episodic?.has_crash_penalty);
-              selectedDirector = 'original';
-              selectedStudio = 'original';
-              selectedComposer = 'original';
-            }
-          }}
-          class="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-700 transition"
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+        <button
+          type="button"
+          onclick={resetLevers}
+          class="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-700 transition cursor-pointer"
         >
-          Сбросить к исходным
- </button>
- </div>
- </div>
+          Сбросить к текущему пресету
+        </button>
+        {#if onApplyWeights}
+          <button
+            type="button"
+            onclick={() => onApplyWeights({ wRev: reviewScale, wCur: curatorialScale, wSeq: sequelScale })}
+            class="rounded-lg border border-emerald-500/60 bg-emerald-600/80 hover:bg-emerald-500 px-3.5 py-1.5 text-xs font-bold text-white transition cursor-pointer shadow"
+          >
+            Применить к лидерборду
+          </button>
+        {/if}
+      </div>
+    </div>
 
- <!-- Live Simulation Result Cards -->
- <div class="lg:col-span-5 flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/90 p-5">
- <div>
- <div class="flex items-center gap-3 mb-4">
+    <!-- Live Simulation Result -->
+    <div class="lg:col-span-5 flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/90 p-5">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
           {#if selectedAnime.image || selectedAnime.poster}
- <img src={selectedAnime.poster || selectedAnime.image} alt={selectedAnime.en} class="w-14 h-20 rounded-md object-cover border border-slate-700 bg-slate-900" referrerpolicy="no-referrer" onerror={(e) => handleImageError(e, selectedAnime.en, selectedAnime.primary_genre, selectedAnime.studio)} />
+            <img src={selectedAnime.poster || selectedAnime.image} alt={selectedAnime.en} class="w-14 h-20 rounded-md object-cover border border-slate-700 bg-slate-900" referrerpolicy="no-referrer" onerror={(e) => handleImageError(e, selectedAnime.en, selectedAnime.primary_genre, selectedAnime.studio)} />
           {/if}
- <div>
- <div class="text-xs text-indigo-400 font-semibold">{selectedAnime.studio} • {selectedAnime.category || 'TV'}</div>
- <h4 class="text-sm font-bold text-white line-clamp-2">{selectedAnime.en}</h4>
- <div class="text-xs text-slate-400 mt-0.5">MAL: {selectedAnime.mal_score}</div>
- </div>
- </div>
+          <div class="min-w-0">
+            <div class="text-xs text-indigo-400 font-semibold truncate">{selectedAnime.studio} • MAL {Number(selectedAnime.mal_score ?? 0).toFixed(2)}</div>
+            <h4 class="text-sm font-bold text-white line-clamp-2">{selectedAnime.en}</h4>
+            <div class="text-[11px] font-mono text-slate-400 mt-0.5">
+              rev_adj: {(Number(selectedAnime.rev_adj ?? 0) >= 0 ? '+' : '')}{Number(selectedAnime.rev_adj ?? 0).toFixed(3)} • cur: {(Number(selectedAnime.curatorial_adj ?? 0) >= 0 ? '+' : '')}{Number(selectedAnime.curatorial_adj ?? 0).toFixed(3)}
+            </div>
+          </div>
+        </div>
 
- <!-- Score Comparison Grid -->
- <div class="grid grid-cols-2 gap-3 my-4">
- <div class="rounded-lg border border-slate-800 bg-slate-900/60 p-3 text-center">
- <div class="text-[11px] text-slate-400 font-medium">Исходный CQI</div>
- <div class="text-2xl font-black text-slate-200 mt-1">{originalCqi.toFixed(3)}</div>
- <div class="text-[11px] text-slate-400 mt-0.5">Ранг #{originalRank}</div>
- </div>
+        <div class="grid grid-cols-2 gap-3 my-4">
+          <div class="rounded-lg border border-slate-800 bg-slate-900/60 p-3 text-center">
+            <div class="text-[11px] text-slate-400 font-medium">Исходный CQI_rank</div>
+            <div class="text-2xl font-black text-slate-200 mt-1 font-mono">{originalRankScore.toFixed(3)}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">прогноз {originalCqi.toFixed(3)} • #{originalRank}</div>
+          </div>
 
- <div class="rounded-lg border border-indigo-700/60 bg-indigo-950/40 p-3 text-center">
- <div class="text-[11px] text-indigo-300 font-medium">Симулированный CQI</div>
- <div class="text-2xl font-black text-indigo-400 mt-1">{simulatedCqi.toFixed(3)}</div>
- <div class="text-[11px] font-semibold text-indigo-300 mt-0.5">Ранг #{simulatedRank}</div>
- </div>
- </div>
+          <div class="rounded-lg border border-indigo-700/60 bg-indigo-950/40 p-3 text-center">
+            <div class="text-[11px] text-indigo-300 font-medium">Симуляция</div>
+            <div class="text-2xl font-black text-indigo-400 mt-1 font-mono">{simulatedRankScore.toFixed(3)}</div>
+            <div class="text-[11px] font-semibold text-indigo-300 mt-0.5">прогноз {simulatedCqi.toFixed(3)} • #{simulatedRank}</div>
+          </div>
+        </div>
 
- <!-- Difference summary banner -->
- <div class="rounded-lg p-3 text-center border {cqiDelta > 0 ? 'bg-emerald-950/40 border-emerald-800/60 text-emerald-300' : cqiDelta < 0 ? 'bg-rose-950/40 border-rose-800/60 text-rose-300' : 'bg-slate-900 border-slate-800 text-slate-400'}">
- <div class="text-sm font-bold flex items-center justify-center gap-2">
- <span>Изменение оценки: {cqiDelta >= 0 ? '+' : ''}{cqiDelta.toFixed(3)}</span>
- <span>•</span>
- <span>Позиция: {rankDiff > 0 ? `+${rankDiff} (вверх)` : rankDiff < 0 ? `${rankDiff} (вниз)` : 'без изменений'}</span>
- </div>
- </div>
- </div>
+        <div class="rounded-lg p-3 text-center border {cqiDelta > 0.001 ? 'bg-emerald-950/40 border-emerald-800/60 text-emerald-300' : cqiDelta < -0.001 ? 'bg-rose-950/40 border-rose-800/60 text-rose-300' : 'bg-slate-900 border-slate-800 text-slate-400'}">
+          <div class="text-sm font-bold flex flex-wrap items-center justify-center gap-2 font-mono">
+            <span>Δ {cqiDelta >= 0 ? '+' : ''}{cqiDelta.toFixed(3)}</span>
+            <span>•</span>
+            <span>{rankDiff > 0 ? `▲ +${rankDiff} мест` : rankDiff < 0 ? `▼ ${rankDiff} мест` : 'без изменений'}</span>
+          </div>
+        </div>
 
- <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 flex items-center justify-between">
- <span>Математическое ядро: Honest CQI</span>
- <button
+        <div class="mt-4 rounded-lg border border-slate-800/80 bg-slate-900/40 p-3 text-[11px] text-slate-400 space-y-1">
+          <div><strong class="text-slate-300">База (5 платформ):</strong> {Number(selectedAnime.calibrated_base ?? selectedAnime.mal_score ?? 0).toFixed(3)}</div>
+          <div><strong class="text-slate-300">Штраф воронки B_seq:</strong> −{Number(selectedAnime.sequel_info?.discount ?? 0).toFixed(3)} • <strong class="text-slate-300">SE_total:</strong> {Number(selectedAnime.se_total ?? 0).toFixed(3)}</div>
+          <div><strong class="text-slate-300">Удержание:</strong> {selectedAnime.retention?.retention_rate ?? '—'}% (норма {Math.round(Number(selectedAnime.retention?.expected_baseline ?? 0.9) * 100)}%)</div>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>Ядро: Honest CQI v1.3</span>
+        <button
+          type="button"
           onclick={() => onSelectAnime && onSelectAnime(selectedAnime)}
-          class="text-indigo-400 hover:text-indigo-300 font-medium underline"
+          class="text-indigo-400 hover:text-indigo-300 font-medium underline cursor-pointer"
         >
           Открыть карточку тайтла →
- </button>
- </div>
- </div>
- </div>
+        </button>
+      </div>
+    </div>
+  </div>
 </div>

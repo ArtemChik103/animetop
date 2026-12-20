@@ -144,7 +144,7 @@ def test_e2e_dashboard_modals_switching_and_images(static_site_url):
         wl_dialog = page.locator("[role='dialog']").first
         wl_dialog.wait_for(state="visible")
         assert "Мои просмотры" in wl_dialog.inner_text()
-        wl_dialog.locator("input[type='text']").fill("820, 5114")
+        wl_dialog.locator("input[placeholder*='MAL ID']").fill("820, 5114")
         wl_dialog.get_by_role("button", name="Добавить").click()
         assert "В базе: 2" in wl_dialog.inner_text()
         wl_dialog.get_by_role("button", name="Закрыть", exact=True).click()

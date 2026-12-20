@@ -120,13 +120,13 @@
  <div class="border-b border-slate-800 pb-5 mb-6">
  <div class="flex items-center gap-2">
  <span class="rounded bg-indigo-500/20 text-indigo-400 font-mono text-xs font-bold px-2 py-0.5 border border-indigo-500/30">
-            CQI 14.0 SMART UX
+            HONEST CQI v1.3
  </span>
  <span class="text-xs text-slate-400">Алгоритмический советник по формату просмотра</span>
  </div>
  <h2 class="text-2xl font-black text-white mt-1">Советник: Залпом vs По серии в неделю</h2>
  <p class="text-xs text-slate-400 mt-1">
-          Анализ учитывает нарративные арки (TDA), частоту клиффхэнгеров, график выхода и кривую остывания.
+          Анализ учитывает число эпизодов, статус выхода, темп (ABSA) и кривую остывания.
  </p>
 
  <!-- Title Selector -->

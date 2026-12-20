@@ -131,8 +131,39 @@ def test_dist_posters_pruned_and_favicon_present():
     assert expected_posters.issubset(actual_dist_posters)
     assert actual_dist_posters == expected_posters
     assert all(p.endswith(".webp") for p in actual_dist_posters), "Expected active dist/posters to be converted to .webp"
-    assert len(public_posters) >= 2400
+    # Active public posters remain available after archiving unused candidate JPGs (#13)
+    assert len(public_posters) >= 500
     assert len(actual_dist_posters) < 1000
+
+
+def test_static_seo_anime_pages_generated():
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    dist_dir = os.path.join(base_dir, "dist")
+    anime_dir = os.path.join(dist_dir, "anime")
+    assert os.path.isdir(anime_dir), "dist/anime directory must exist after astro build"
+    pages = [
+        d for d in os.listdir(anime_dir)
+        if os.path.isfile(os.path.join(anime_dir, d, "index.html"))
+    ]
+    assert len(pages) >= 500, f"Expected >=500 static SEO /anime/[id] pages, got {len(pages)}"
+    sample_html = open(os.path.join(anime_dir, "820", "index.html"), encoding="utf-8").read()
+    assert 'property="og:title"' in sample_html
+    assert 'property="og:description"' in sample_html
+    assert 'property="og:image"' in sample_html
+    assert 'application/ld+json' in sample_html
+    assert 'AggregateRating' in sample_html
+    assert ".webp" in sample_html
+    assert "Легенда о героях Галактики" in sample_html
+    assert "Похожие по 5D-профилю" in sample_html
+
+    # Check global catalog page, sitemap, robots, and PWA manifest/SW
+    assert os.path.isfile(os.path.join(dist_dir, "catalog", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "sitemap.xml"))
+    assert os.path.isfile(os.path.join(dist_dir, "robots.txt"))
+    assert os.path.isfile(os.path.join(dist_dir, "manifest.webmanifest"))
+    assert os.path.isfile(os.path.join(dist_dir, "sw.js"))
+    sm = open(os.path.join(dist_dir, "sitemap.xml"), encoding="utf-8").read()
+    assert "/catalog/" in sm and "/anime/820/" in sm
 
 
 

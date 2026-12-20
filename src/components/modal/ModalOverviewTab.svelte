@@ -1,10 +1,34 @@
 <script>
   import ShapWaterfall from '../ShapWaterfall.svelte';
-  let { anime } = $props();
+  import { computeSimilarTitles } from '../../utils/watchlist.js';
+  import { handleImageError } from '../../utils/imageFallback.js';
+
+  let { anime, animeList = [], onSelectAnime = null } = $props();
+  let similarTitles = $derived.by(() => computeSimilarTitles(anime, animeList, 6));
 </script>
 
 <div class="space-y-6">
-  <ShapWaterfall shapData={anime.shap} title={anime.en} />
+  <ShapWaterfall shapData={anime.shap} />
+
+  {#if anime.why_loved || anime.main_complaint || (anime.similar_to && anime.similar_to.length > 0)}
+    <div class="rounded-xl border border-indigo-900/40 bg-indigo-950/20 p-4 space-y-2.5 text-xs">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">Сводка LLM-критика (по сбалансированным отзывам)</div>
+      {#if anime.why_loved}
+        <p class="text-slate-200"><strong class="text-emerald-300">За что любят:</strong> {anime.why_loved}</p>
+      {/if}
+      {#if anime.main_complaint}
+        <p class="text-slate-200"><strong class="text-rose-300">Главная претензия:</strong> {anime.main_complaint}</p>
+      {/if}
+      {#if anime.similar_to && anime.similar_to.length > 0}
+        <div class="flex flex-wrap items-center gap-1.5 pt-1">
+          <span class="text-slate-400 font-semibold">Похоже на:</span>
+          {#each anime.similar_to as s}
+            <span class="rounded bg-slate-800/90 border border-slate-700 px-2 py-0.5 text-[11px] text-slate-200">{s}</span>
+          {/each}
+        </div>
+      {/if}
+    </div>
+  {/if}
 
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
     <div class="rounded-xl border border-emerald-900/40 bg-emerald-950/20 p-4">
@@ -35,4 +59,39 @@
       </ul>
     </div>
   </div>
+
+  {#if similarTitles.length > 0}
+    <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-3">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-300">
+        Похоже по 5D-профилю и жанрам
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        {#each similarTitles as sim (sim.id)}
+          <button
+            type="button"
+            onclick={() => onSelectAnime && onSelectAnime(sim)}
+            class="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/80 hover:border-indigo-500/60 p-2 text-left transition cursor-pointer"
+          >
+            <img
+              src={sim.poster || sim.image}
+              alt={sim.en}
+              width="36"
+              height="52"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror={(e) => handleImageError(e, sim.en, sim.primary_genre, sim.studio)}
+              class="w-9 h-[52px] shrink-0 rounded-md object-cover border border-slate-700 bg-slate-950"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-slate-100 truncate">{sim.en}</div>
+              <div class="flex items-center gap-1.5 text-[10px] font-mono mt-0.5">
+                <span class="text-emerald-300 font-bold">{sim.matchPct}%</span>
+                <span class="text-indigo-300">CQI {(sim.cqi_rank ?? sim.cqi ?? 0).toFixed(2)}</span>
+              </div>
+            </div>
+          </button>
+        {/each}
+      </div>
+    </div>
+  {/if}
 </div>
