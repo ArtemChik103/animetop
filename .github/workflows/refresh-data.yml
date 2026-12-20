@@ -35,10 +35,15 @@ jobs:
       - name: Polite Filmarks vote backfill (stops cleanly on 403/429)
         run: python scripts/fetch_filmarks_cache.py --backfill-votes --limit "${{ github.event.inputs.filmarks_limit || '40' }}" --delay 1.2 || true
 
-      - name: Rebuild rating timeline cache
-        run: python scripts/build_rating_timeline_cache.py
+      - name: Rebuild rating timeline cache (only when historical parquet is present)
+        run: |
+          if [ -f data/real_mal_reviews.parquet ]; then
+            python scripts/build_rating_timeline_cache.py
+          else
+            echo "Skipping timeline rebuild: data/real_mal_reviews.parquet not present (preserving committed cache)."
+          fi
 
-      - name: Rebuild all 12 Honest CQI collections
+      - name: Rebuild all 15 Honest CQI collections
         run: python scripts/build_all_collections.py
 
       - name: Run OOT validation & requirements check
@@ -46,8 +51,8 @@ jobs:
           python scripts/run_oot_ablation.py
           python scripts/verify_all_requirements.py
 
-      - name: Run non-E2E pytest suite
-        run: pytest -q -m "not e2e"
+      - name: Run data & core pytest suite (excluding Astro dist/ and Playwright E2E)
+        run: pytest -q -m "not e2e" --ignore=tests/test_browser_e2e.py --ignore=tests/test_astro_build.py
 
       - name: Open PR if data changed
         uses: peter-evans/create-pull-request@v6
@@ -60,5 +65,5 @@ jobs:
             - Shikimori RU titles batch
             - Filmarks `data-mark` vote backfill (rate-limited, zero bypass)
             - Rating timeline cache rebuild
-            - All 12 collections rebuilt and verified (`verify_all_requirements.py` + `pytest -m "not e2e"`)
+            - All 15 collections rebuilt and verified (`verify_all_requirements.py` + `pytest` core suite)
           delete-branch: true
