@@ -1,0 +1,64 @@
+name: Refresh Data (Weekly)
+
+on:
+  schedule:
+    - cron: '0 4 * * 1' # Mondays 04:00 UTC
+  workflow_dispatch:
+    inputs:
+      filmarks_limit:
+        description: 'Max Filmarks vote backfill entries per run'
+        required: false
+        default: '40'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Refresh canonical Russian titles (Shikimori batch)
+        run: python scripts/fetch_ru_titles_cache.py || true
+
+      - name: Polite Filmarks vote backfill (stops cleanly on 403/429)
+        run: python scripts/fetch_filmarks_cache.py --backfill-votes --limit "${{ github.event.inputs.filmarks_limit || '40' }}" --delay 1.2 || true
+
+      - name: Rebuild rating timeline cache
+        run: python scripts/build_rating_timeline_cache.py
+
+      - name: Rebuild all 12 Honest CQI collections
+        run: python scripts/build_all_collections.py
+
+      - name: Run OOT validation & requirements check
+        run: |
+          python scripts/run_oot_ablation.py
+          python scripts/verify_all_requirements.py
+
+      - name: Run non-E2E pytest suite
+        run: pytest -q -m "not e2e"
+
+      - name: Open PR if data changed
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: 'chore(data): weekly Honest CQI data refresh'
+          branch: chore/weekly-data-refresh
+          title: 'chore(data): Weekly Honest CQI data refresh'
+          body: |
+            Automated polite data refresh:
+            - Shikimori RU titles batch
+            - Filmarks `data-mark` vote backfill (rate-limited, zero bypass)
+            - Rating timeline cache rebuild
+            - All 12 collections rebuilt and verified (`verify_all_requirements.py` + `pytest -m "not e2e"`)
+          delete-branch: true

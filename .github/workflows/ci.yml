@@ -27,13 +27,16 @@ jobs:
           cache: pip
 
       - name: Install Python dependencies
-        run: python -m pip install -r requirements.txt pillow ruff pytest pytest-xdist
+        run: python -m pip install -r requirements.txt mypy ruff pytest pytest-xdist
 
       - name: Install JS dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Python lint (ruff)
         run: ruff check src tests scripts
+
+      - name: Python typecheck (mypy)
+        run: mypy src
 
       - name: Typecheck & Astro diagnostics
         run: pnpm run check
