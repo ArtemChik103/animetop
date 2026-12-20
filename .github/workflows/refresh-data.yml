@@ -9,6 +9,11 @@ on:
         description: 'Max Filmarks vote backfill entries per run'
         required: false
         default: '40'
+      dry_run:
+        description: 'Run verification without opening a Pull Request'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -55,6 +60,7 @@ jobs:
         run: pytest -q -m "not e2e" --ignore=tests/test_browser_e2e.py --ignore=tests/test_astro_build.py
 
       - name: Open PR if data changed
+        if: ${{ inputs.dry_run != true }}
         uses: peter-evans/create-pull-request@v6
         with:
           commit-message: 'chore(data): weekly Honest CQI data refresh'

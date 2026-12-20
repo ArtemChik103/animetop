@@ -42,11 +42,9 @@ def main() -> None:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         with sync_playwright() as p:
-            b = p.chromium.launch(channel="chrome", headless=True)
+            b = p.chromium.launch(channel="chrome", headless=True, args=["--headless=new", "--window-size=1440,900"])
             page = b.new_page(viewport={"width": 1440, "height": 900})
-            page.goto(f"http://127.0.0.1:{port}/", wait_until="networkidle")
-            perf = page.evaluate("""async () => {
-                // Ensure paint entries are flushed before reading FCP (never report fake 0ms)
+            measure_js = """async () => {
                 await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                 let fcpEntry = performance.getEntriesByName('first-contentful-paint')[0];
                 if (!fcpEntry && typeof PerformanceObserver !== 'undefined') {
@@ -78,9 +76,15 @@ def main() -> None:
                     resources: res.length,
                     imgKB: Math.round(imgBytes / 1024),
                 };
-            }""")
-            fcp_str = f"{perf['fcpMs']}ms" if perf["fcpMs"] is not None else "N/A"
-            print(f"Desktop timings: FCP={fcp_str} | DOMContentLoaded={perf['domReady']}ms | Load={perf['loadMs']}ms | resources={perf['resources']} | initialImages={perf['imgKB']} KB")
+            }"""
+            page.goto(f"http://127.0.0.1:{port}/", wait_until="networkidle")
+            cold = page.evaluate(measure_js)
+            cold_fcp = f"{cold['fcpMs']}ms" if cold["fcpMs"] is not None else "N/A"
+            print(f"Desktop cold (includes Chromium compositor init): FCP={cold_fcp} | DOMContentLoaded={cold['domReady']}ms | Load={cold['loadMs']}ms | resources={cold['resources']} | initialImages={cold['imgKB']} KB")
+            page.goto(f"http://127.0.0.1:{port}/", wait_until="networkidle")
+            warm = page.evaluate(measure_js)
+            warm_fcp = f"{warm['fcpMs']}ms" if warm["fcpMs"] is not None else "N/A"
+            print(f"Desktop warm (compositor ready): FCP={warm_fcp} | DOMContentLoaded={warm['domReady']}ms | Load={warm['loadMs']}ms")
             b.close()
     finally:
         server.shutdown()

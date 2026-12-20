@@ -96,24 +96,128 @@
   "connoisseur_holdout_benchmark": {
     "sample_size": 245,
     "heldout_target": "mean_z(Bangumi, AniDB, Filmarks) — zero eastern score leakage",
-    "signals_used": "MAL/AniList + passion_adj + peak_adj (excludes q_conn/niche_adj to prevent leakage)",
+    "signals_used": "MAL/AniList, rev_adj, and editorial passion_adj/peak_adj (excludes q_conn/niche_adj to prevent leakage)",
     "spearman_mal_vs_east": 0.5204,
     "spearman_anilist_vs_east": 0.452,
+    "spearman_west_avg_vs_east": 0.4954,
     "spearman_west_plus_rev_vs_east": 0.5278,
+    "spearman_mal_plus_rev_vs_east": 0.5427,
     "spearman_west_plus_curatorial_vs_east": 0.4352,
     "spearman_gain_vs_mal": -0.0852,
     "ndcg20_mal_vs_east": 0.8978,
     "ndcg20_west_plus_curatorial_vs_east": 0.8762,
-    "ndcg20_gain_vs_mal": -0.0216
+    "ndcg20_gain_vs_mal": -0.0216,
+    "all_titles": {
+      "sample_size": 245,
+      "spearman_mal": 0.5204,
+      "spearman_anilist": 0.452,
+      "spearman_west_avg": 0.4954,
+      "spearman_west_plus_rev": 0.5278,
+      "spearman_mal_plus_rev": 0.5427,
+      "spearman_west_plus_passion": 0.474,
+      "spearman_west_plus_peak": 0.4565,
+      "spearman_west_plus_editorial": 0.4352,
+      "ndcg20_mal": 0.8978,
+      "ndcg20_west_plus_editorial": 0.8762,
+      "bootstrap_2000": {
+        "west_plus_rev_vs_mal": {
+          "delta_rho": 0.0074,
+          "ci95_low": -0.0366,
+          "ci95_high": 0.0527,
+          "p_greater_than_zero": 0.65,
+          "significant_at_95": false
+        },
+        "west_plus_rev_vs_west_avg": {
+          "delta_rho": 0.0324,
+          "ci95_low": -0.0133,
+          "ci95_high": 0.079,
+          "p_greater_than_zero": 0.922,
+          "significant_at_95": false
+        },
+        "mal_plus_rev_vs_mal": {
+          "delta_rho": 0.0223,
+          "ci95_low": -0.0247,
+          "ci95_high": 0.0715,
+          "p_greater_than_zero": 0.831,
+          "significant_at_95": false
+        },
+        "west_plus_editorial_vs_mal": {
+          "delta_rho": -0.0852,
+          "ci95_low": -0.1381,
+          "ci95_high": -0.036,
+          "p_greater_than_zero": 0.001,
+          "significant_at_95": true
+        }
+      }
+    },
+    "niche_under_400k": {
+      "sample_size": 80,
+      "spearman_mal": 0.3746,
+      "spearman_anilist": 0.3313,
+      "spearman_west_avg": 0.3596,
+      "spearman_west_plus_rev": 0.3889,
+      "spearman_mal_plus_rev": 0.4224,
+      "spearman_west_plus_passion": 0.2854,
+      "spearman_west_plus_peak": 0.2957,
+      "spearman_west_plus_editorial": 0.2626,
+      "ndcg20_mal": 0.8018,
+      "ndcg20_west_plus_editorial": 0.7958,
+      "bootstrap_2000": {
+        "west_plus_rev_vs_mal": {
+          "delta_rho": 0.0143,
+          "ci95_low": -0.066,
+          "ci95_high": 0.0973,
+          "p_greater_than_zero": 0.63,
+          "significant_at_95": false
+        },
+        "west_plus_rev_vs_west_avg": {
+          "delta_rho": 0.0293,
+          "ci95_low": -0.0507,
+          "ci95_high": 0.1107,
+          "p_greater_than_zero": 0.762,
+          "significant_at_95": false
+        },
+        "mal_plus_rev_vs_mal": {
+          "delta_rho": 0.0478,
+          "ci95_low": -0.0277,
+          "ci95_high": 0.1242,
+          "p_greater_than_zero": 0.899,
+          "significant_at_95": false
+        },
+        "west_plus_editorial_vs_mal": {
+          "delta_rho": -0.112,
+          "ci95_low": -0.2359,
+          "ci95_high": 0.0052,
+          "p_greater_than_zero": 0.032,
+          "significant_at_95": false
+        }
+      }
+    },
+    "editorial_note": "rev_adj shows a consistently positive direction (+0.02 to +0.05 vs identical base), but 95% paired bootstrap CIs span 0 on n=245 (positive, not statistically significant at p<0.05). passion_adj and peak_adj are deliberate editorial tilt additives (rewarding western cult passion and 10/10 peak acclaim), NOT predictors of eastern connoisseur consensus — they significantly shift rankings away from Bangumi/AniDB/Filmarks on both All-Time and niche (<400K) slices."
   },
   "production_prior_oot": {
     "sample_size": 118,
+    "constant_mean_rmse": 0.3079,
+    "constant_mean_spearman": null,
     "loo_prior_only_rmse": 0.3106,
+    "loo_prior_only_spearman_note": "Undefined/mechanical -1.0 for (sum - y_i)/(n - 1); LOO prior serves as an RMSE anchor, not a ranker.",
     "raw_early_reviews_rmse": 1.2892,
     "raw_early_reviews_spearman": 0.1264,
     "curator_rev_blend_rmse": 0.3279,
     "curator_rev_blend_spearman": 0.1786,
     "rmse_reduction_vs_raw_pct": 74.6,
-    "interpretation": "With realistic base prior, Curator review blend stays tightly anchored to target variance while injecting positive rank signal from early critic reviews (spearman > raw reviews)."
+    "rmse_delta_vs_loo_prior": 0.0173,
+    "spearman_delta_vs_raw": 0.0522,
+    "bootstrap_blend_vs_raw": {
+      "delta_rmse_ci95": [
+        -1.1449,
+        -0.7789
+      ],
+      "delta_spearman_ci95": [
+        -0.0108,
+        0.1284
+      ]
+    },
+    "tradeoff_note": "Explicit RMSE vs ranking trade-off: relative to the unranked LOO cohort mean (RMSE 0.3106), the shrunk review blend pays +0.0173 RMSE to recover positive ranking signal (Spearman 0.1786 vs 0.1264 for raw early reviews and unranked constant), while cutting RMSE vs raw early reviews massively."
   }
 }

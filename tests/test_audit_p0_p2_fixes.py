@@ -248,12 +248,13 @@ def test_v14_classic_eras_tropes_and_global_catalog():
 
 
 def test_zero_synthetic_legacy_reviews_anywhere():
-    """Guardrail against regression of legacy hardcoded review names/templates in scripts, data, or public."""
+    """Guardrail against regression of legacy hardcoded review names/templates in scripts, data, ABSA cache, or public."""
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     banned = ("SpinMaster99", "GyroGoggles", "MangaPurist_Diego", "famous pizza", "japanese traveler")
     for rel in (
         os.path.join("scripts", "apply_episodes_data_driven.py"),
         os.path.join("data", "full_aggregated_reviews.json"),
+        os.path.join("data", "absa_llm_cache.json"),
         os.path.join("public", "data", "collections", "season_2026_summer.json"),
         os.path.join("public", "data", "collections", "all_time_top100.json"),
     ):
@@ -263,3 +264,15 @@ def test_zero_synthetic_legacy_reviews_anywhere():
         txt = open(fpath, encoding="utf-8", errors="ignore").read().lower()
         for token in banned:
             assert token.lower() not in txt, f"Banned synthetic review token '{token}' found in {rel}"
+
+
+def test_oot_report_has_bootstrap_cis_and_honest_tradeoff():
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    rep = json.load(open(os.path.join(base_dir, "public", "data", "oot_ablation_report.json"), encoding="utf-8"))
+    pp = rep.get("production_prior_oot") or {}
+    assert "constant_mean_rmse" in pp and "rmse_delta_vs_loo_prior" in pp and "tradeoff_note" in pp
+    ch = rep.get("connoisseur_holdout_benchmark") or {}
+    b = (ch.get("all_titles") or {}).get("bootstrap_2000") or {}
+    for k in ("west_plus_rev_vs_mal", "west_plus_rev_vs_west_avg", "mal_plus_rev_vs_mal", "west_plus_editorial_vs_mal"):
+        assert k in b and "ci95_low" in b[k] and "ci95_high" in b[k], f"Missing bootstrap CI for {k}"
+    assert "niche_under_400k" in ch and "editorial_note" in ch
