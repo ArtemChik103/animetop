@@ -205,6 +205,12 @@ def _load_jikan_supplement_cached() -> List[Dict[str, Any]]:
 
 
 @lru_cache(maxsize=1)
+def _load_anilist_reviews_supplement_cached() -> Dict[str, Any]:
+    data = _load_first_existing_json(os.path.join("data", "anilist_reviews_supplement.json"))
+    return data if isinstance(data, dict) else {}
+
+
+@lru_cache(maxsize=1)
 def _load_reviewer_baselines_cached() -> Dict[str, Any]:
     """
     Computes Empirical-Bayes-shrunk per-reviewer mean ratings from full_aggregated_reviews.json
@@ -245,11 +251,31 @@ def _load_reviewer_baselines_cached() -> Dict[str, Any]:
         for uk in user_sums
         if user_cnts[uk] >= 2
     }
+    user_counts_out: Dict[str, int] = {uk: user_cnts[uk] for uk in user_means}
+    # Merge verified AniList author baselines (al:<name> -> real statistics.anime.meanScore / 10)
+    al_sup = _load_anilist_reviews_supplement_cached()
+    al_user_means = al_sup.get("user_means") or {}
+    al_user_counts = al_sup.get("user_counts") or {}
+    al_merged = 0
+    for uk, val in al_user_means.items():
+        try:
+            fv = float(val)
+        except (TypeError, ValueError):
+            continue
+        if 1.0 <= fv <= 10.0:
+            user_means[str(uk)] = round(fv, 4)
+            user_counts_out[str(uk)] = int(al_user_counts.get(uk) or 10)
+            al_merged += 1
+    src_parts = ["full_aggregated_reviews"]
+    if jikan_sup:
+        src_parts.append("jikan_supplement")
+    if al_merged > 0:
+        src_parts.append(f"anilist_authors({al_merged})")
     return {
         "global_mean": round(global_mean, 4),
         "user_means": user_means,
-        "user_counts": {uk: user_cnts[uk] for uk in user_means},
-        "source_summary": "full_aggregated_reviews+jikan_supplement" if jikan_sup else "full_aggregated_reviews",
+        "user_counts": user_counts_out,
+        "source_summary": "+".join(src_parts),
     }
 
 
@@ -536,6 +562,8 @@ def attach_combined_reviews_detailed(
     mal_id = new_it.get("mal_id") or new_it.get("id")
     rev_entry = _pick_nonempty_review_entry(reviews_map, new_it, mal_id, en_title)
     hist_entry = hist_reviews_map.get(str(mal_id)) if mal_id else None
+    al_sup = _load_anilist_reviews_supplement_cached()
+    al_sup_revs = (al_sup.get("reviews_by_mal") or {}).get(str(mal_id)) if mal_id else None
 
     combined: List[Dict[str, Any]] = []
     combined_scores: List[float] = []
@@ -556,6 +584,7 @@ def attach_combined_reviews_detailed(
         ("item", new_it.get("reviews") or []),
         ("agg", (rev_entry.get("reviews") or []) if isinstance(rev_entry, dict) else []),
         ("hist", (hist_entry.get("reviews") or []) if isinstance(hist_entry, dict) else []),
+        ("anilist", al_sup_revs if isinstance(al_sup_revs, list) else []),
     ):
         for r in src_list:
             if not isinstance(r, dict):

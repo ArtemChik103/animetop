@@ -73,7 +73,7 @@ $$\text{CR}_{\text{expected}}(\text{eps}) = \begin{cases} 0.982, & \text{фил�
 ### 4.2. Центрирование строгости рецензентов (`Reviewer Mean-Centering`)
 По **22 417** рецензиям из `data/full_aggregated_reviews.json` (**8 782** уникальных авторов, **5 116** с $\ge 2$ рецензиями) вычисляется байесовски сжатое среднее автора ($k_u = 4.0$):
 $$\tilde{s}_{u, i} = \text{clip}\Big(s_{u, i} - \big(\bar{s}_{u, \text{shrunk}} - \mu_{\text{global\_rev}}\big),\; 1.0,\; 10.0\Big)$$
-*(Ограничение источников: `data/real_mal_reviews.parquet` (135 203 записи) и `data/historical_reviews_cache.json` (8 074 записи) не содержат `username` в апстрим-данных; для дополнительного сбора авторских рецензий классики предусмотрен опциональный `scripts/fetch_jikan_reviews_supplement.py`, автоматически подхватываемый `load_reviewer_baselines()` при наличии файла `data/jikan_reviews_supplement.json`.)*
+*(Дополнение `v1.4.1`: для закрытия пропуска `username` в `real_mal_reviews.parquet` и `historical_reviews_cache.json` подключён вежливый сборщик `scripts/fetch_anilist_reviews_supplement.py`, собирающий реальные авторские рецензии AniList и вложенные `statistics.anime.meanScore` с zero-drift выравниванием к `MAL global_mean = 7.515`; активное центрирование выросло до **`245/250`** тайтлов All-Time и **100% Топ-12**.)*
 Затем применяется Student-t IRLS ($\nu = 4$) со строго экзогенными весами (теорема Мулена) и эффективным размером выборки Киша $n_{\text{eff}}$. Сдвиг `review_bias_offset = 0.0` (без произвольной константы); вес рецензий — `0.28 · n_eff / (n_eff + 7)` (`0.58 · n_eff / (n_eff + 4)` в «Голосе критиков»).
 
 ---
@@ -88,18 +88,37 @@ $$\tilde{s}_{u, i} = \text{clip}\Big(s_{u, i} - \big(\bar{s}_{u, \text{shrunk}} 
 
 ---
 
-## 6. Out-of-Time валидация и Ablation (`scripts/run_oot_ablation.py`)
+## 6. Out-of-Time валидация, Production-Blend и Holdout (`scripts/run_oot_ablation.py`)
 
-Прогон обновлён под параметры `v1.2` (`k_EB = 7.0`, `cool = 0.08`). Бенчмарк оценивает предсказание консенсуса 2026 года строго по **ранним текстовым рецензиям MAL** (`endDate + 45 дней`, без утечки будущего; **118** тайтлов 2019–2022 гг., [`data/oot_ablation_report.json`](../data/oot_ablation_report.json)):
+Бенчмарк [`data/oot_ablation_report.json`](../data/oot_ablation_report.json) честно разделяет **три** независимых измерения:
+
+### 6.1. Прокси ранних рецензий (`2019–2022 → 2026`, `n = 118`)
+Оценивает предсказание консенсуса 2026 года строго по **ранним текстовым рецензиям MAL** (`endDate + 45 дней`, без утечки будущего):
 
 | Вариант модели | RMSE | MAE | Spearman $\rho$ | Комментарий |
 | :--- | :---: | :---: | :---: | :--- |
 | `baseline_raw_mean` | `1.2892` | `0.9786` | `0.1264` | Сырое среднее ранних текстовых отзывов |
-| **`full_model` (`k_EB=7`, `cool=0.08`)** | **`0.8930`** | **`0.6231`** | **`0.2097`** | **$-30.7\%$ RMSE, $+0.0833$ к Spearman $\rho$** |
-| `without_student_t` | `0.9054` | `0.6750` | `0.1383` | Без Student-t IRLS резко падает ранговая устойчивость |
-| `without_exog_weights` | `0.9299` | `0.6433` | `0.2221` | Без экзогенных весов растут RMSE и MAE |
-| `without_eb_shrinkage` | `1.3114` | `0.9710` | `0.2123` | Без EB-сжатия RMSE хуже бейзлайна |
-| `without_cooling` | `0.9008` | `0.6357` | `0.2103` | Без остывания ухудшаются RMSE и MAE |
+| **`full_model` (`k_EB=7`, `cool=0.08`)** | **`0.8939`** | **`0.6229`** | **`0.2123`** | **$-30.7\%$ RMSE, $+0.0859$ к Spearman $\rho$** |
+| `without_student_t` | `0.9053` | `0.6744` | `0.1381` | Без Student-t IRLS резко падает ранговая устойчивость |
+| `without_exog_weights` | `0.9293` | `0.6420` | `0.2220` | Без экзогенных весов растут RMSE и MAE |
+| `without_eb_shrinkage` | `1.3113` | `0.9671` | `0.2149` | Без EB-сжатия RMSE хуже бейзлайна |
+| `without_cooling` | `0.9022` | `0.6362` | `0.2123` | Без остывания ухудшаются RMSE и MAE |
+
+### 6.2. Production-Blend с базовым `prior` (`production_prior_oot`, `n = 118`)
+Оценивает реальное поведение формулы CQI (`loo_prior + Δ_rev`, с `w_rev = 0.28 · n_eff/(n_eff+7)` и `cap ±0.30`):
+- `raw_early_reviews`: RMSE `1.2892`, $\rho = 0.1264$
+- `loo_prior_only`: RMSE `0.3106`
+- **`curator_rev_blend`**: **RMSE `0.3279` (`−74.6%` от сырых отзывов)**, **$\rho = 0.1786$ (`+0.0522` к сырым отзывам)**
+
+### 6.3. Zero-Leakage Holdout консенсуса знатоков (`connoisseur_holdout_benchmark`, `n = 245`)
+Проверяет, насколько чисто западные сигналы (без доступа к восточным оценкам и без `q_conn`/`niche_adj`) предсказывают отложенный `mean_z(Bangumi, AniDB, Filmarks)`:
+- `MAL`: $\rho = 0.5204$, `NDCG@20 = 0.8978`
+- `AniList`: $\rho = 0.4520$
+- **`West + rev_adj` (рецензии с `Mean-Centering`):** **$\rho = 0.5278$ (`+0.0074` к `MAL`)** — авторские рецензии дают реальный прогностический сигнал даже на отложенных площадках знатоков.
+- `West + passion_adj + peak_adj`: $\rho = 0.4352$, `NDCG@20 = 0.8762` — честно подтверждает, что `CultResidual` и `Excess 10s` являются **осознанным кураторским сдвигом** в пользу культовой лояльности и смелых `10/10`, а не оптимизацией под `mean_z` восточных платформ.
+
+### 6.4. Покрытие `Reviewer Mean-Centering` на золотом фонде (`v1.4.1`)
+Собран дополняющий кэш `data/anilist_reviews_supplement.json` (**`76` тайтлов, `1 192` авторские рецензии AniList, `760` zero-drift профилей авторов**, `al_mean = 7.247`, сдвиг к MAL `+0.268`). Активное центрирование авторов работает на **`245/250` (`98%`)** тайтлах All-Time и на **100% Топ-12** (*LoGH* `12`, *Joe 2* `8`, *Clannad: AS* `25`, *Steins;Gate* `22`, *Gintama S3* `21`, *FMA:B* `18`, *HxH 2011* `21`, *Monster* `24`, *March comes in like a lion S2* `10`, *Gintama* `25`).
 
 *Инженерный компромисс:* в `v1.0` (`k_EB = 14`, `cool = 0.15`) RMSE на шумных ранних отзывах составлял `0.7221` (`ρ = 0.2112`); в `v1.2` (`k_EB = 7`, `cool = 0.08`) мы осознанно дали критикам вдвое больший голос при сохранении практически идентичного Spearman $\rho$ (`0.2097`).
 

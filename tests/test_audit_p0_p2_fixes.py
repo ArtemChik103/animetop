@@ -245,3 +245,21 @@ def test_v14_classic_eras_tropes_and_global_catalog():
     assert with_ru >= len(cat) - 5, f"Expected near-complete RU titles, got {with_ru}/{len(cat)}"
     assert with_tropes >= 250, f"Expected rich vibes/tropes across catalog, got {with_tropes}/{len(cat)}"
     assert with_tags >= 400, f"Expected AniList tags_top across catalog, got {with_tags}/{len(cat)}"
+
+
+def test_zero_synthetic_legacy_reviews_anywhere():
+    """Guardrail against regression of legacy hardcoded review names/templates in scripts, data, or public."""
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    banned = ("SpinMaster99", "GyroGoggles", "MangaPurist_Diego", "famous pizza", "japanese traveler")
+    for rel in (
+        os.path.join("scripts", "apply_episodes_data_driven.py"),
+        os.path.join("data", "full_aggregated_reviews.json"),
+        os.path.join("public", "data", "collections", "season_2026_summer.json"),
+        os.path.join("public", "data", "collections", "all_time_top100.json"),
+    ):
+        fpath = os.path.join(base_dir, rel)
+        if not os.path.exists(fpath):
+            continue
+        txt = open(fpath, encoding="utf-8", errors="ignore").read().lower()
+        for token in banned:
+            assert token.lower() not in txt, f"Banned synthetic review token '{token}' found in {rel}"

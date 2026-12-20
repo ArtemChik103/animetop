@@ -45,20 +45,42 @@ def main() -> None:
             b = p.chromium.launch(channel="chrome", headless=True)
             page = b.new_page(viewport={"width": 1440, "height": 900})
             page.goto(f"http://127.0.0.1:{port}/", wait_until="networkidle")
-            perf = page.evaluate("""() => {
+            perf = page.evaluate("""async () => {
+                // Ensure paint entries are flushed before reading FCP (never report fake 0ms)
+                await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                let fcpEntry = performance.getEntriesByName('first-contentful-paint')[0];
+                if (!fcpEntry && typeof PerformanceObserver !== 'undefined') {
+                    fcpEntry = await new Promise((resolve) => {
+                        const timer = setTimeout(() => resolve(null), 600);
+                        try {
+                            const obs = new PerformanceObserver((list) => {
+                                const hit = list.getEntriesByName('first-contentful-paint')[0];
+                                if (hit) {
+                                    clearTimeout(timer);
+                                    obs.disconnect();
+                                    resolve(hit);
+                                }
+                            });
+                            obs.observe({ type: 'paint', buffered: true });
+                        } catch {
+                            clearTimeout(timer);
+                            resolve(null);
+                        }
+                    });
+                }
                 const nav = performance.getEntriesByType('navigation')[0];
-                const fcp = performance.getEntriesByName('first-contentful-paint')[0];
                 const res = performance.getEntriesByType('resource');
                 const imgBytes = res.filter(r => r.initiatorType === 'img').reduce((a, r) => a + (r.transferSize || 0), 0);
                 return {
                     domReady: Math.round(nav ? nav.domContentLoadedEventEnd : 0),
                     loadMs: Math.round(nav ? nav.loadEventEnd : 0),
-                    fcpMs: Math.round(fcp ? fcp.startTime : 0),
+                    fcpMs: fcpEntry ? Math.round(fcpEntry.startTime) : null,
                     resources: res.length,
                     imgKB: Math.round(imgBytes / 1024),
                 };
             }""")
-            print(f"Desktop timings: FCP={perf['fcpMs']}ms | DOMContentLoaded={perf['domReady']}ms | Load={perf['loadMs']}ms | resources={perf['resources']} | initialImages={perf['imgKB']} KB")
+            fcp_str = f"{perf['fcpMs']}ms" if perf["fcpMs"] is not None else "N/A"
+            print(f"Desktop timings: FCP={fcp_str} | DOMContentLoaded={perf['domReady']}ms | Load={perf['loadMs']}ms | resources={perf['resources']} | initialImages={perf['imgKB']} KB")
             b.close()
     finally:
         server.shutdown()

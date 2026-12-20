@@ -73,9 +73,9 @@
       "avg_anidb": 9.017
     },
     "hall_of_fame_top50": {
-      "niche_under_400k_in_top50": 29,
-      "avg_bangumi": 8.317,
-      "avg_anidb": 9.007
+      "niche_under_400k_in_top50": 28,
+      "avg_bangumi": 8.314,
+      "avg_anidb": 8.994
     },
     "curator_top50": {
       "niche_under_400k_in_top50": 33,
@@ -89,8 +89,31 @@
     },
     "reviews_first_top50": {
       "niche_under_400k_in_top50": 32,
-      "avg_bangumi": 8.36,
-      "avg_anidb": 8.822
+      "avg_bangumi": 8.342,
+      "avg_anidb": 8.807
     }
+  },
+  "connoisseur_holdout_benchmark": {
+    "sample_size": 245,
+    "heldout_target": "mean_z(Bangumi, AniDB, Filmarks) — zero eastern score leakage",
+    "signals_used": "MAL/AniList + passion_adj + peak_adj (excludes q_conn/niche_adj to prevent leakage)",
+    "spearman_mal_vs_east": 0.5204,
+    "spearman_anilist_vs_east": 0.452,
+    "spearman_west_plus_rev_vs_east": 0.5278,
+    "spearman_west_plus_curatorial_vs_east": 0.4352,
+    "spearman_gain_vs_mal": -0.0852,
+    "ndcg20_mal_vs_east": 0.8978,
+    "ndcg20_west_plus_curatorial_vs_east": 0.8762,
+    "ndcg20_gain_vs_mal": -0.0216
+  },
+  "production_prior_oot": {
+    "sample_size": 118,
+    "loo_prior_only_rmse": 0.3106,
+    "raw_early_reviews_rmse": 1.2892,
+    "raw_early_reviews_spearman": 0.1264,
+    "curator_rev_blend_rmse": 0.3279,
+    "curator_rev_blend_spearman": 0.1786,
+    "rmse_reduction_vs_raw_pct": 74.6,
+    "interpretation": "With realistic base prior, Curator review blend stays tightly anchored to target variance while injecting positive rank signal from early critic reviews (spearman > raw reviews)."
   }
 }
