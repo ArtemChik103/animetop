@@ -168,6 +168,10 @@ def _predict_oot_cohort(
     use_cooling: bool = True,
     prior_mean: float = 7.95,
 ) -> Tuple[List[float], List[float]]:
+    """
+    Evaluates the early-review aggregation proxy aligned with production student_bayes.py
+    and cqi.py parameters (0.20 * log1p(upvotes), cooling above 8.10 at cool_factor=0.08).
+    """
     preds: List[float] = []
     targets: List[float] = []
     for row in cohort:
@@ -175,7 +179,7 @@ def _predict_oot_cohort(
         scores = [r["score"] for r in revs]
         if use_exog_weights:
             weights = [
-                (1.0 + 0.25 * math.log1p(max(0, r["upvotes"])))
+                (1.0 + 0.20 * math.log1p(max(0, r["upvotes"])))
                 * (1.15 if len(r["text"]) >= 300 else 1.0)
                 * (0.25 if r["is_funny_dominated"] else 1.0)
                 for r in revs
@@ -190,8 +194,9 @@ def _predict_oot_cohort(
             mu = sum(s * w for s, w in zip(scores, weights, strict=True)) / max(1e-6, sum(weights))
             n_eff = float(len(scores))
 
-        if use_cooling and mu > 8.40:
-            mu = mu - 0.08 * (mu - 8.40)
+        # Match production cqi.py cooling expectation at eff_age=1.5m (post-finale + 45d)
+        if use_cooling and mu > 8.10:
+            mu = mu - 0.08 * math.exp(-1.5 / 8.0) * min(1.5, mu - 8.10)
 
         if use_eb_shrinkage:
             w_eb = n_eff / (n_eff + 7.0)
@@ -251,7 +256,11 @@ def run_oot_ablation_study(year_min: int = 2019, year_max: int = 2022) -> Dict[s
     results: Dict[str, Any] = {
         "sample_size": len(cohort),
         "years": f"{year_min}-{year_max}",
-        "benchmark_note": "Evaluates predictions from early post-finale MAL text reviews (endDate + 45d) against 2026 MAL+AniList consensus.",
+        "benchmark_note": (
+            "Evaluates the early-review aggregation proxy (endDate + 45d MAL text reviews) against 2026 MAL+AniList consensus. "
+            "Curatorial ranking modules (CultResidual, Excess 10s, Niche Lift, asymmetric connoisseur share) are design choices "
+            "evaluated separately under curatorial_validation, not optimized to minimize RMSE to mass MAL scores."
+        ),
         "variants": {},
     }
     pred_cache: Dict[str, List[float]] = {}
@@ -266,6 +275,17 @@ def run_oot_ablation_study(year_min: int = 2019, year_max: int = 2022) -> Dict[s
             "spearman_rho": _spearman_corr(preds, targets),
         }
 
+    if targets_ref:
+        t_mean = sum(targets_ref) / float(len(targets_ref))
+        t_std = math.sqrt(sum((t - t_mean) ** 2 for t in targets_ref) / float(len(targets_ref)))
+        results["reference_baselines"] = {
+            "target_mean": round(t_mean, 4),
+            "target_std": round(t_std, 4),
+            "constant_prior_795_rmse": _rmse([7.95] * len(targets_ref), targets_ref),
+            "constant_oracle_mean_rmse": _rmse([t_mean] * len(targets_ref), targets_ref),
+            "note": "Constant predictor beats early-review text proxies on RMSE due to narrow elite target variance (std ~0.31); review shrinkage exists to stabilize noisy early critic signals.",
+        }
+
     base = results["variants"]["baseline_raw_mean"]
     full = results["variants"]["full_model"]
     results["rmse_improvement_pct"] = round((base["rmse"] - full["rmse"]) / max(1e-6, base["rmse"]) * 100.0, 1)
@@ -274,7 +294,41 @@ def run_oot_ablation_study(year_min: int = 2019, year_max: int = 2022) -> Dict[s
         pred_cache["full_model"], pred_cache["baseline_raw_mean"], targets_ref, n_boot=1000
     )
     results["structural_validation"] = run_funnel_and_retention_validation()
+    results["curatorial_validation"] = run_curatorial_lens_metrics()
     return results
+
+
+def run_curatorial_lens_metrics() -> Dict[str, Any]:
+    """
+    Measures how effectively the Curator preset advances its actual product objective
+    on All-Time Top-250: connoisseur alignment (Bangumi/AniDB/Filmarks) & niche classic lift.
+    """
+    at_path = os.path.join(_BASE_DIR, "public", "data", "collections", "all_time_top100.json")
+    if not os.path.exists(at_path):
+        return {}
+    with open(at_path, encoding="utf-8") as f:
+        items = json.load(f)
+    if not items:
+        return {}
+
+    def _top50_metrics(score_fn: Any) -> Dict[str, Any]:
+        top50 = sorted(items, key=score_fn, reverse=True)[:50]
+        niche_cnt = sum(1 for x in top50 if int((x.get("sequel_info") or {}).get("members_root") or x.get("members") or 0) < 400_000)
+        bgm_vals = [float(x["cultural"]["bangumi"]) for x in top50 if (x.get("cultural") or {}).get("bangumi") is not None]
+        adb_vals = [float(x["cultural"]["anidb"]) for x in top50 if (x.get("cultural") or {}).get("anidb") is not None]
+        return {
+            "niche_under_400k_in_top50": niche_cnt,
+            "avg_bangumi": round(sum(bgm_vals) / max(1, len(bgm_vals)), 3) if bgm_vals else None,
+            "avg_anidb": round(sum(adb_vals) / max(1, len(adb_vals)), 3) if adb_vals else None,
+        }
+
+    return {
+        "mal_top50": _top50_metrics(lambda x: float(x.get("mal_score") or 0)),
+        "hall_of_fame_top50": _top50_metrics(lambda x: float(((x.get("preset_scores") or {}).get("hall_of_fame") or {}).get("cqi_rank") or 0)),
+        "curator_top50": _top50_metrics(lambda x: float(x.get("cqi_rank") or x.get("cqi") or 0)),
+        "critics_top50": _top50_metrics(lambda x: float(((x.get("preset_scores") or {}).get("critics") or {}).get("cqi_rank") or 0)),
+        "reviews_first_top50": _top50_metrics(lambda x: float(((x.get("preset_scores") or {}).get("reviews_first") or {}).get("cqi_rank") or 0)),
+    }
 
 
 def run_funnel_and_retention_validation() -> Dict[str, Any]:
@@ -295,11 +349,13 @@ def run_funnel_and_retention_validation() -> Dict[str, Any]:
     with open(al_path, encoding="utf-8") as f:
         cache = json.load(f)
 
-    # 1. Funnel validation across direct and transitive prequel-root pairs
+    # 1. Funnel validation across direct and transitive prequel-root pairs (both Curator alpha=0.10 & HoF alpha=0.18)
     raw_gaps: List[float] = []
-    adj_gaps: List[float] = []
+    adj_gaps_hof: List[float] = []
+    adj_gaps_cur: List[float] = []
     high_raw_gaps: List[float] = []
-    high_adj_gaps: List[float] = []
+    high_adj_gaps_hof: List[float] = []
+    high_adj_gaps_cur: List[float] = []
     for key, entry in cache.items():
         if not key.isdigit() or not isinstance(entry, dict):
             continue
@@ -331,13 +387,20 @@ def run_funnel_and_retention_validation() -> Dict[str, Any]:
         root_pop = int(best_root.get("popularity") or 0)
         root_sc = exact_anilist_score_from_cache(best_root)
         if root_sc and root_pop > cur_pop:
-            disc, _ = calculate_sequel_funnel_discount(cur_pop, root_pop, alpha=0.18, is_sequel=True)
+            disc_hof, _ = calculate_sequel_funnel_discount(
+                cur_pop, root_pop, alpha=0.18, is_sequel=True, max_discount=0.35, deadzone_ratio=1.0
+            )
+            disc_cur, _ = calculate_sequel_funnel_discount(
+                cur_pop, root_pop, alpha=0.10, is_sequel=True, max_discount=0.14, deadzone_ratio=0.70
+            )
             gap = cur_sc - root_sc
             raw_gaps.append(gap)
-            adj_gaps.append(gap - disc)
+            adj_gaps_hof.append(gap - disc_hof)
+            adj_gaps_cur.append(gap - disc_cur)
             if root_sc >= 7.80:
                 high_raw_gaps.append(gap)
-                high_adj_gaps.append(gap - disc)
+                high_adj_gaps_hof.append(gap - disc_hof)
+                high_adj_gaps_cur.append(gap - disc_cur)
 
     # 2. Retention excess correlation with quality across finished TV/OVA/ONA series
     excess_crs: List[float] = []
@@ -368,10 +431,12 @@ def run_funnel_and_retention_validation() -> Dict[str, Any]:
     return {
         "franchise_funnel_pairs": len(raw_gaps),
         "mean_sequel_bias_raw": round(sum(raw_gaps) / max(1, len(raw_gaps)), 4),
-        "mean_sequel_bias_after_funnel": round(sum(adj_gaps) / max(1, len(adj_gaps)), 4),
+        "mean_sequel_bias_after_curator_alpha010": round(sum(adj_gaps_cur) / max(1, len(adj_gaps_cur)), 4),
+        "mean_sequel_bias_after_funnel": round(sum(adj_gaps_hof) / max(1, len(adj_gaps_hof)), 4),
         "high_rated_funnel_pairs": len(high_raw_gaps),
         "high_rated_bias_raw": round(sum(high_raw_gaps) / max(1, len(high_raw_gaps)), 4),
-        "high_rated_bias_after_funnel": round(sum(high_adj_gaps) / max(1, len(high_adj_gaps)), 4),
+        "high_rated_bias_after_curator_alpha010": round(sum(high_adj_gaps_cur) / max(1, len(high_adj_gaps_cur)), 4),
+        "high_rated_bias_after_funnel": round(sum(high_adj_gaps_hof) / max(1, len(high_adj_gaps_hof)), 4),
         "retention_series_n": len(scores_list),
         "spearman_raw_cr_vs_score": _spearman_corr(raw_crs, scores_list),
         "spearman_excess_cr_vs_score": _spearman_corr(excess_crs, scores_list),

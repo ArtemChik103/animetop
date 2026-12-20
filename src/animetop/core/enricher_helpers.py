@@ -9,6 +9,8 @@ Clean Helper Utilities for AnimeTop Enrichment Pipeline:
 import json
 import os
 import re
+from collections import Counter
+from datetime import datetime
 from functools import lru_cache
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -23,8 +25,9 @@ _BASE_DIR = os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 )
 
-_REF_YEAR = 2026
-_REF_MONTH = 12
+_DEFAULT_REF_DATE = datetime.now()
+_REF_YEAR = _DEFAULT_REF_DATE.year
+_REF_MONTH = _DEFAULT_REF_DATE.month
 
 _CN_STUDIOS = (
     "bilibili", "tencent", "sparkly", "foch", "motion magic", "studio lan",
@@ -82,9 +85,15 @@ def load_raw_anime_map() -> Dict[Any, Dict[str, Any]]:
 
 
 @lru_cache(maxsize=1)
-def _load_aggregated_reviews_map_cached() -> Dict[Any, Dict[str, Any]]:
+def _load_aggregated_reviews_raw_cached() -> List[Dict[str, Any]]:
     rev_data = _load_first_existing_json(os.path.join("data", "full_aggregated_reviews.json"))
-    if not isinstance(rev_data, list):
+    return rev_data if isinstance(rev_data, list) else []
+
+
+@lru_cache(maxsize=1)
+def _load_aggregated_reviews_map_cached() -> Dict[Any, Dict[str, Any]]:
+    rev_data = _load_aggregated_reviews_raw_cached()
+    if not rev_data:
         return {}
     rev_map: Dict[Any, Dict[str, Any]] = {}
     for entry in rev_data:
@@ -174,19 +183,43 @@ def load_absa_llm_cache() -> Dict[str, Dict[str, Any]]:
 
 
 @lru_cache(maxsize=1)
+def _load_rating_timeline_cache_cached() -> Dict[str, List[Dict[str, Any]]]:
+    data = _load_first_existing_json(os.path.join("data", "rating_timeline_cache.json"))
+    return data if isinstance(data, dict) else {}
+
+
+def load_rating_timeline_cache() -> Dict[str, List[Dict[str, Any]]]:
+    return _load_rating_timeline_cache_cached()
+
+
+@lru_cache(maxsize=1)
+def _load_jikan_supplement_cached() -> List[Dict[str, Any]]:
+    data = _load_first_existing_json(os.path.join("data", "jikan_reviews_supplement.json"))
+    if isinstance(data, dict):
+        return [
+            {"mal_id": int(k), "reviews": v}
+            for k, v in data.items()
+            if str(k).isdigit() and isinstance(v, list)
+        ]
+    return data if isinstance(data, list) else []
+
+
+@lru_cache(maxsize=1)
 def _load_reviewer_baselines_cached() -> Dict[str, Any]:
     """
     Computes Empirical-Bayes-shrunk per-reviewer mean ratings from full_aggregated_reviews.json
     (real author histories across 8,700+ reviewers, 5,100+ with >=2 reviews).
     """
-    rev_data = _load_first_existing_json(os.path.join("data", "full_aggregated_reviews.json"))
-    if not isinstance(rev_data, list):
-        return {"global_mean": 7.50, "user_means": {}, "user_counts": {}}
+    rev_data = _load_aggregated_reviews_raw_cached()
+    jikan_sup = _load_jikan_supplement_cached()
+    combined_sources = list(rev_data) + list(jikan_sup)
+    if not combined_sources:
+        return {"global_mean": 7.50, "user_means": {}, "user_counts": {}, "source_summary": "none"}
     user_sums: Dict[str, float] = {}
     user_cnts: Dict[str, int] = {}
     tot_sum = 0.0
     tot_cnt = 0
-    for ent in rev_data:
+    for ent in combined_sources:
         for rev in (ent.get("reviews") or []):
             u = rev.get("username") or rev.get("user") or rev.get("author")
             sc = rev.get("score") if rev.get("score") is not None else rev.get("rating")
@@ -216,6 +249,7 @@ def _load_reviewer_baselines_cached() -> Dict[str, Any]:
         "global_mean": round(global_mean, 4),
         "user_means": user_means,
         "user_counts": {uk: user_cnts[uk] for uk in user_means},
+        "source_summary": "full_aggregated_reviews+jikan_supplement" if jikan_sup else "full_aggregated_reviews",
     }
 
 
@@ -245,7 +279,17 @@ def parse_members(val: Any) -> int:
     return 50000
 
 
-def classify_origin(item: Dict[str, Any], studio: str, en_title: str) -> Tuple[str, bool]:
+def classify_origin(
+    item: Dict[str, Any],
+    studio: str,
+    en_title: str,
+    al_entry: Optional[Dict[str, Any]] = None,
+) -> Tuple[str, bool]:
+    al_country = str((al_entry or {}).get("countryOfOrigin") or "").upper().strip()
+    if al_country == "CN":
+        return "CN", True
+    if al_country == "JP" and not item.get("is_donghua") and item.get("country") != "CN":
+        return "JP", False
     studio_lower = (studio or "").lower()
     en_lower = (en_title or "").lower()
     is_cn = bool(
@@ -341,8 +385,8 @@ def resolve_anime_episodes(item: Dict[str, Any], raw_map: Dict[Any, Any], al_ent
 def compute_age_months(
     item: Dict[str, Any],
     al_entry: Optional[Dict[str, Any]] = None,
-    ref_year: int = _REF_YEAR,
-    ref_month: int = _REF_MONTH,
+    ref_year: Optional[int] = None,
+    ref_month: Optional[int] = None,
 ) -> Tuple[float, bool]:
     """
     Computes months elapsed since finale (or since startDate when ongoing) relative to reference date.
@@ -350,6 +394,10 @@ def compute_age_months(
     true age in months instead of being misclassified as 0.5-month fresh releases.
     Returns (age_months, is_ongoing).
     """
+    if ref_year is None or ref_month is None:
+        now = datetime.now()
+        ref_year = now.year if ref_year is None else ref_year
+        ref_month = now.month if ref_month is None else ref_month
     status_str = str(item.get("status") or "").lower()
     al_status = str((al_entry or {}).get("status") or "").upper()
     is_ongoing = (al_status == "RELEASING") or ("currently airing" in status_str)
@@ -399,7 +447,7 @@ def resolve_observed_cross_platform_scores(
     - mal: mal_score
     - anilist: exact histogram mean from AniList cache, or meanScore, or cross_platform_scores['anilist']
     - bangumi: real Bangumi API cache entry (votes >= 20) or explicit item field
-    - anidb: real AniDB HTTP API cache entry (votes >= 20) or explicit item field
+    - anidb: real AniDB HTTP API cache entry (votes >= 50) or explicit item field
     - filmarks: real Filmarks cache entry (1.0..5.0) or explicit item field
     """
     raw_cp = item.get("cross_platform_scores")
@@ -424,7 +472,10 @@ def resolve_observed_cross_platform_scores(
 
     film_val: Optional[float] = None
     if isinstance(filmarks_entry, dict) and 0.5 < float(filmarks_entry.get("score") or 0) <= 5.0:
-        film_val = float(filmarks_entry["score"])
+        fm_votes = int(filmarks_entry.get("votes") or 0)
+        # Gate noisy low-vote entries once real vote counts have been parsed (votes > 0)
+        if fm_votes == 0 or fm_votes >= 20:
+            film_val = float(filmarks_entry["score"])
     elif cp_scores.get("filmarks") is not None:
         film_val = float(cp_scores["filmarks"])
 
@@ -440,80 +491,126 @@ def resolve_observed_cross_platform_scores(
     return scores, observed, missing
 
 
+def _pick_nonempty_review_entry(
+    reviews_map: Dict[Any, Any],
+    item: Dict[str, Any],
+    mal_id: Any,
+    en_title: str,
+) -> Optional[Dict[str, Any]]:
+    """Returns the first review entry with actual reviews/count, skipping empty placeholder dicts."""
+    keys = (
+        item.get("id"),
+        str(item.get("id")) if item.get("id") is not None else None,
+        mal_id,
+        str(mal_id) if mal_id is not None else None,
+        en_title.lower().strip() if en_title else None,
+    )
+    fallback: Optional[Dict[str, Any]] = None
+    for k in keys:
+        if k is None or k == "":
+            continue
+        ent = reviews_map.get(k)
+        if not isinstance(ent, dict):
+            continue
+        if ent.get("reviews") or int(ent.get("review_count") or 0) > 0:
+            return ent
+        if fallback is None:
+            fallback = ent
+    return fallback
+
+
+def attach_combined_reviews_detailed(
+    new_it: Dict[str, Any],
+    reviews_map: Dict[Any, Any],
+    hist_reviews_map: Dict[str, Any],
+    en_title: str,
+) -> Tuple[List[Dict[str, Any]], List[float], List[float], int]:
+    """
+    Combines reviews from full_aggregated_reviews.json and historical_reviews_cache.json
+    (from real_mal_reviews.parquet), deduplicating by prefix while keeping
+    (combined_reviews, combined_scores) strictly 1-to-1 so Reviewer Mean-Centering and
+    credibility weights apply to EVERY authored review.
+    Unauthored extra ratings from historical_reviews_cache.json['all_ratings'] are
+    returned separately in extra_scores (deduplicated against included review scores).
+    """
+    mal_id = new_it.get("mal_id") or new_it.get("id")
+    rev_entry = _pick_nonempty_review_entry(reviews_map, new_it, mal_id, en_title)
+    hist_entry = hist_reviews_map.get(str(mal_id)) if mal_id else None
+
+    combined: List[Dict[str, Any]] = []
+    combined_scores: List[float] = []
+    seen_snippets = set()
+    hist_included_rating_counts: Counter[int] = Counter()
+
+    def _extract_score(r: Dict[str, Any]) -> Optional[float]:
+        sc = r.get("score") if r.get("score") is not None else r.get("rating")
+        if sc is None:
+            return None
+        try:
+            fv = float(sc)
+        except (TypeError, ValueError):
+            return None
+        return fv if 1.0 <= fv <= 10.0 else None
+
+    for src_tag, src_list in (
+        ("item", new_it.get("reviews") or []),
+        ("agg", (rev_entry.get("reviews") or []) if isinstance(rev_entry, dict) else []),
+        ("hist", (hist_entry.get("reviews") or []) if isinstance(hist_entry, dict) else []),
+    ):
+        for r in src_list:
+            if not isinstance(r, dict):
+                continue
+            txt = str(r.get("text") or "")
+            sig = txt[:60].lower().strip()
+            if sig and sig in seen_snippets:
+                continue
+            sc = _extract_score(r)
+            if sc is None:
+                continue
+            if sig:
+                seen_snippets.add(sig)
+            combined.append(r)
+            combined_scores.append(sc)
+            if src_tag == "hist":
+                hist_included_rating_counts[int(round(sc))] += 1
+
+    extra_scores: List[float] = []
+    if isinstance(hist_entry, dict) and hist_entry.get("all_ratings"):
+        remaining_to_subtract = Counter(hist_included_rating_counts)
+        for raw_sc in hist_entry["all_ratings"]:
+            try:
+                fv = float(raw_sc)
+            except (TypeError, ValueError):
+                continue
+            if not (1.0 <= fv <= 10.0):
+                continue
+            bucket = int(round(fv))
+            if remaining_to_subtract[bucket] > 0:
+                remaining_to_subtract[bucket] -= 1
+                continue
+            extra_scores.append(fv)
+
+    total_count = max(
+        len(combined) + len(extra_scores),
+        int((rev_entry or {}).get("review_count") or 0),
+        int((hist_entry or {}).get("total_parquet_reviews") or 0),
+    )
+    new_it["reviews"] = combined
+    new_it["n_revs"] = total_count
+    return combined, combined_scores, extra_scores, total_count
+
+
 def attach_combined_reviews(
     new_it: Dict[str, Any],
     reviews_map: Dict[Any, Any],
     hist_reviews_map: Dict[str, Any],
     en_title: str,
 ) -> Tuple[List[Dict[str, Any]], List[float], int]:
-    """
-    Combines reviews from full_aggregated_reviews.json and historical_reviews_cache.json
-    (from real_mal_reviews.parquet), deduplicating by prefix/date.
-    Returns (combined_reviews, all_numeric_ratings, total_review_count).
-    """
-    mal_id = new_it.get("mal_id") or new_it.get("id")
-    rev_entry = (
-        reviews_map.get(new_it.get("id"))
-        or reviews_map.get(str(new_it.get("id")))
-        or reviews_map.get(mal_id)
-        or reviews_map.get(str(mal_id))
-        or reviews_map.get(en_title.lower().strip())
+    """Backwards-compatible wrapper returning strictly aligned (combined, combined_scores, total_count)."""
+    combined, combined_scores, _extra_scores, total_count = attach_combined_reviews_detailed(
+        new_it, reviews_map, hist_reviews_map, en_title
     )
-    hist_entry = hist_reviews_map.get(str(mal_id)) if mal_id else None
-
-    combined: List[Dict[str, Any]] = []
-    seen_snippets = set()
-
-    for r in (new_it.get("reviews") or []):
-        txt = str(r.get("text") or "")
-        sig = txt[:60].lower().strip()
-        if sig:
-            seen_snippets.add(sig)
-        combined.append(r)
-
-    if isinstance(rev_entry, dict):
-        for r in (rev_entry.get("reviews") or []):
-            txt = str(r.get("text") or "")
-            sig = txt[:60].lower().strip()
-            if sig and sig in seen_snippets:
-                continue
-            if sig:
-                seen_snippets.add(sig)
-            combined.append(r)
-
-    if isinstance(hist_entry, dict):
-        for r in (hist_entry.get("reviews") or []):
-            txt = str(r.get("text") or "")
-            sig = txt[:60].lower().strip()
-            if sig and sig in seen_snippets:
-                continue
-            if sig:
-                seen_snippets.add(sig)
-            combined.append(r)
-
-    all_scores: List[float] = []
-    if isinstance(hist_entry, dict) and hist_entry.get("all_ratings"):
-        all_scores.extend(float(x) for x in hist_entry["all_ratings"])
-        # Also append non-overlapping agg scores
-        if isinstance(rev_entry, dict):
-            for r in (rev_entry.get("reviews") or []):
-                sc = r.get("score") if r.get("score") is not None else r.get("rating")
-                if sc is not None and str(r.get("date", ""))[:4] >= "2020":
-                    all_scores.append(float(sc))
-    else:
-        for r in combined:
-            sc = r.get("score") if r.get("score") is not None else r.get("rating")
-            if sc is not None:
-                all_scores.append(float(sc))
-
-    total_count = max(
-        len(combined),
-        int((rev_entry or {}).get("review_count") or 0),
-        int((hist_entry or {}).get("total_parquet_reviews") or 0),
-    )
-    new_it["reviews"] = combined
-    new_it["n_revs"] = total_count
-    return combined, all_scores, total_count
+    return combined, combined_scores, total_count
 
 
 def resolve_local_poster(new_it: Dict[str, Any]) -> None:

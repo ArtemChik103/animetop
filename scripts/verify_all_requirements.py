@@ -14,7 +14,7 @@ def run_deep_audit():
     # 1. Check all collections exist in both data/ and public/data/
     colls = sorted(glob.glob(os.path.join(COLL_DIR, "*.json")))
     print(f"Found {len(colls)} collections in {COLL_DIR}.")
-    assert len(colls) == 12, f"Expected 12 collections, got {len(colls)}"
+    assert len(colls) == 15, f"Expected 15 collections, got {len(colls)}"
 
     total_titles = 0
     missing_scores = []
@@ -30,7 +30,14 @@ def run_deep_audit():
         with open(cpath, encoding="utf-8") as f:
             items = json.load(f)
 
-        expected_count = 100 if "all_time" in fname else 50
+        if "all_time" in fname:
+            expected_count = 250
+        elif "era_2000s" in fname:
+            expected_count = 30
+        elif "era_1980_1999" in fname:
+            expected_count = 20
+        else:
+            expected_count = 50
         assert len(items) == expected_count, f"{fname}: expected {expected_count} items, got {len(items)}"
         total_titles += len(items)
 

@@ -36,20 +36,21 @@ def generate_mal_xml(
     ]
 
     for item in anime_items:
-        aid = item.get("id", 0)
-        title = item.get("en") or item.get("title_en") or item.get("title", "Unknown")
+        aid = item.get("mal_id") or item.get("id", 0)
+        title = str(item.get("en") or item.get("title_en") or item.get("title", "Unknown")).replace("]]>", "")
         cat = item.get("category", "TV")
+        eps = int(item.get("episodes_total") or item.get("episodes") or 0)
         cqi = item.get("cqi", 0.0)
         rank = item.get("rank", 0)
         label = item.get("collection_id") or collection_label
-        tags = f"AnimeTop {label} Rank #{rank} | CQI: {cqi}"
+        tags = f"AnimeTop {label} Rank #{rank} | CQI: {cqi}".replace("]]>", "")
 
         xml_lines.extend([
             '  <anime>',
-            f'    <series_animedb_id>{aid}</series_animedb_id>',
+            f'    <series_animedb_id>{saxutils.escape(str(aid))}</series_animedb_id>',
             f'    <series_title><![CDATA[{title}]]></series_title>',
             f'    <series_type>{saxutils.escape(str(cat))}</series_type>',
-            '    <series_episodes>0</series_episodes>',
+            f'    <series_episodes>{eps}</series_episodes>',
             '    <my_id>0</my_id>',
             '    <my_watched_episodes>0</my_watched_episodes>',
             '    <my_start_date>0000-00-00</my_start_date>',

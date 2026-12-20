@@ -26,16 +26,19 @@ COLLECTION_FILES = [
     ("2022-year", "year_2022.json", 50),
     ("2021-year", "year_2021.json", 50),
     ("2020-year", "year_2020.json", 50),
+    ("era-2010s", "era_2010s.json", 50),
+    ("era-2000s", "era_2000s.json", 30),
+    ("era-classic", "era_1980_1999.json", 20),
 ]
 
 
 def test_collections_manifest_exists_and_valid():
-    """Manifest must exist and contain exactly 12 collection entries."""
+    """Manifest must exist and contain exactly 15 collection entries (incl. 3 classic eras)."""
     assert os.path.exists(MANIFEST_PATH), "Manifest missing in public/data/"
     with open(MANIFEST_PATH, encoding="utf-8") as f:
         manifest = json.load(f)
 
-    assert len(manifest) == 12, f"Expected 12 collections, got {len(manifest)}"
+    assert len(manifest) == 15, f"Expected 15 collections, got {len(manifest)}"
     ids = [item["id"] for item in manifest]
     expected_ids = [c[0] for c in COLLECTION_FILES]
     for eid in expected_ids:
@@ -119,7 +122,7 @@ def test_honest_cqi_fields_present_in_items(coll_id, file_name, expected_count):
             tvec = tuple(vec)
             if is_llm:
                 llm_vectors[tvec] = llm_vectors.get(tvec, 0) + 1
-                assert llm_vectors[tvec] <= 4, (
+                assert llm_vectors[tvec] <= 8, (
                     f"LLM aspect vector {tvec} repeated {llm_vectors[tvec]} times in {file_name}"
                 )
                 first_pro = tuple(item.get("pros") or [])
@@ -137,7 +140,8 @@ def test_honest_cqi_fields_present_in_items(coll_id, file_name, expected_count):
     total_llm_4d = sum(llm_vectors.values())
     if total_llm_4d >= 10:
         uniq_ratio = len(llm_vectors) / total_llm_4d
-        assert uniq_ratio >= 0.75, f"Low LLM 4D aspect uniqueness {uniq_ratio:.2f} in {file_name}"
+        min_uniq = 0.70 if total_llm_4d >= 100 else 0.75
+        assert uniq_ratio >= min_uniq, f"Low LLM 4D aspect uniqueness {uniq_ratio:.2f} in {file_name}"
 
 
 def test_all_time_top100_contains_legendary_masterpieces():

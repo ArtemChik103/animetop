@@ -11,11 +11,17 @@ Orchestrates the 6 data-grounded analytical modules without math-washing:
 
 import concurrent.futures
 import copy
+import glob
+import json
 import math
-from typing import Any, Dict, List, Tuple
+import os
+import statistics
+from functools import lru_cache
+from typing import Any, Dict, List, Optional, Tuple
 
 from ..scraper.cross_platform_aggregator import CrossPlatformAggregator
 from .aspects import (
+    ASPECT_KEYS,
     calculate_aspect_score,
     calibrate_cohort_aspects,
     extract_aspect_profile_honest,
@@ -31,7 +37,9 @@ from .cqi import (
     compute_cohort_peak_intensity,
     compute_passion_ratio,
     fit_passion_gateway_model,
+    fit_passion_residual_norm,
     fit_peak_10_curve,
+    fit_peak_intensity_norm,
 )
 from .cultural import (
     aggregate_cross_platform_zero_drift,
@@ -41,7 +49,7 @@ from .cultural import (
 from .delta import calculate_genre_delta, calculate_hype_vs_quality, compute_cohort_genre_means
 from .edt import apply_cohort_edt_quantiles
 from .enricher_helpers import (
-    attach_combined_reviews,
+    attach_combined_reviews_detailed,
     classify_origin,
     compute_age_months,
     load_absa_llm_cache,
@@ -52,6 +60,7 @@ from .enricher_helpers import (
     load_filmarks_cache,
     load_historical_reviews_map,
     load_mal_statistics_cache,
+    load_rating_timeline_cache,
     load_raw_anime_map,
     load_reviewer_baselines,
     parse_members,
@@ -66,6 +75,13 @@ from .sentiment import determine_moods, extract_pros_and_cons
 from .strategy_proof_aggregation import aggregate_strategy_proof_score
 from .student_bayes import compute_robust_bayesian_summary
 from .topology import compute_season_topological_map
+from .tropes import (
+    extract_clean_al_tags,
+    infer_tropes_from_item,
+    load_anilist_tags_cache,
+    load_ru_titles_cache,
+    resolve_ru_title,
+)
 from .xai_shap import compute_cqi_shap_waterfall
 
 __all__ = [
@@ -102,6 +118,9 @@ def _enrich_single_item(
     filmarks_cache: Dict[str, Any],
     absa_llm_cache: Dict[str, Any],
     reviewer_baselines: Dict[str, Any],
+    timeline_cache: Dict[str, Any],
+    ru_cache: Dict[str, str],
+    tags_cache: Dict[str, Dict[str, Any]],
 ) -> Dict[str, Any]:
     new_it = copy.deepcopy(item)
     en_title = str(new_it.get("en") or new_it.get("title") or "")
@@ -115,6 +134,8 @@ def _enrich_single_item(
     mal_score = float(new_it.get("mal_score") or new_it.get("score") or 7.50)
     new_it["mal_score"] = mal_score
     new_it["score"] = mal_score
+    mal_id_early = new_it.get("mal_id") or new_it.get("id")
+    new_it["ru"] = resolve_ru_title(mal_id_early, new_it.get("ru"), en_title, ru_cache=ru_cache)
     resolve_local_poster(new_it)
 
     aid = new_it.get("anilist_id") or new_it.get("id")
@@ -130,7 +151,7 @@ def _enrich_single_item(
     new_it["_has_popular_franchise_rel"] = has_pop_rel
 
     # 1. Combined real reviews & Reviewer-Mean-Centered Student-t IRLS summary
-    combined_revs, all_rev_scores, n_revs = attach_combined_reviews(
+    combined_revs, all_rev_scores, extra_rev_scores, n_revs = attach_combined_reviews_detailed(
         new_it, reviews_map, hist_reviews_map, en_title
     )
     bayes_summary = compute_robust_bayesian_summary(
@@ -138,8 +159,14 @@ def _enrich_single_item(
         reviews_data=combined_revs,
         nu=4.0,
         reviewer_baselines=reviewer_baselines,
+        extra_scores=extra_rev_scores,
     )
-    sp_summary = aggregate_strategy_proof_score(all_rev_scores, reviews=combined_revs, prior_mean=mal_score)
+    sp_summary = aggregate_strategy_proof_score(
+        all_rev_scores,
+        reviews=combined_revs,
+        prior_mean=mal_score,
+        extra_scores=extra_rev_scores,
+    )
 
     # 2. Episodes & Age in months
     ep_cfg = resolve_anime_episodes(new_it, raw_map, al_entry=al_entry)
@@ -163,7 +190,7 @@ def _enrich_single_item(
     mal_score_dist = mal_stats_cache.get(mal_id_str) or {}
     war_info = calculate_histogram_war_metrics(
         score_distribution=score_dist,
-        review_scores=all_rev_scores,
+        review_scores=all_rev_scores + extra_rev_scores,
         mal_score_distribution=mal_score_dist,
     )
     total_votes = int(war_info.get("scoring_total_votes") or war_info.get("total_votes") or 0)
@@ -175,10 +202,11 @@ def _enrich_single_item(
     anidb_entry = anidb_cache.get(mal_id_str)
     filmarks_entry = filmarks_cache.get(mal_id_str)
     bgm_votes = int(bgm_entry.get("votes") or 0) if isinstance(bgm_entry, dict) else 0
-    if bgm_votes >= 20:
-        total_votes += bgm_votes
     anidb_votes = int(anidb_entry.get("votes") or 0) if isinstance(anidb_entry, dict) else 0
-    if anidb_votes >= 20:
+    # Do not double-count cross-platform voters into total_votes; keep max observed platform volume
+    if bgm_votes >= 20 and total_votes < 50:
+        total_votes += bgm_votes
+    if anidb_votes >= 50 and total_votes < 50:
         total_votes += anidb_votes
     cp_scores, observed_platforms, missing_platforms = resolve_observed_cross_platform_scores(
         new_it, mal_score, al_entry=al_entry, bgm_entry=bgm_entry, anidb_entry=anidb_entry, filmarks_entry=filmarks_entry
@@ -187,7 +215,7 @@ def _enrich_single_item(
     mal_parsed_hist = _parse_histogram_buckets(mal_score_dist, scale_100=False)
     al_parsed_hist = _parse_histogram_buckets(score_dist, scale_100=True)
     new_it["_peak_histogram"] = mal_parsed_hist if sum(mal_parsed_hist.values()) >= 200 else al_parsed_hist
-    country, is_donghua = classify_origin(new_it, studio, en_title)
+    country, is_donghua = classify_origin(new_it, studio, en_title, al_entry=al_entry)
     new_it["country"] = country
     new_it["is_donghua"] = is_donghua
     new_it["cross_platform_estimated"] = False
@@ -259,13 +287,14 @@ def _enrich_single_item(
         east_weight=0.90,
         asymmetric_connoisseur=False,
     )
+    has_any_reviews = bool(all_rev_scores or extra_rev_scores)
     q_conn_base = float(conn_cp["calibrated_base"]) if conn_cp.get("z_east") is not None else base_ref
-    if all_rev_scores and bayes_summary["effective_n"] >= 5.0:
+    if has_any_reviews and bayes_summary["effective_n"] >= 5.0:
         q_conn = 0.70 * q_conn_base + 0.30 * float(bayes_summary["student_t_mean"])
     else:
         q_conn = q_conn_base
 
-    # Stash exact WAR-independent inputs so cohort-level v1.2 signals + 3 presets evaluate with 100% parity
+    # Stash exact WAR-independent inputs so global Zero-Drift signals + 3 presets evaluate with 100% parity
     new_it["_scoring_inputs"] = {
         "cp_scores": cp_scores,
         "mal_score": mal_score,
@@ -274,7 +303,7 @@ def _enrich_single_item(
         "bgm_votes": bgm_votes,
         "is_donghua": is_donghua,
         "q_conn": round(q_conn, 4),
-        "review_mu": bayes_summary["student_t_mean"] if all_rev_scores else None,
+        "review_mu": bayes_summary["student_t_mean"] if has_any_reviews else None,
         "review_n_eff": bayes_summary["effective_n"],
         "b_seq_curator": b_seq,
         "b_seq_critics": round(b_seq * 0.60, 3),
@@ -286,12 +315,12 @@ def _enrich_single_item(
         "score_std": score_std_val,
     }
 
-    # 7. Initial Honest CQI v1.2 (recomputed at cohort level after Gateway Residual, PeakIntensity & Niche Lift)
+    # 7. Initial Honest CQI v1.2 (recomputed with global Zero-Drift params & 3 presets below)
     cqi_res = calculate_cqi_honest(
         observed_platform_scores=cp_scores,
         mal_score=mal_score,
         total_votes=total_votes,
-        review_mu=bayes_summary["student_t_mean"] if all_rev_scores else None,
+        review_mu=bayes_summary["student_t_mean"] if has_any_reviews else None,
         review_n_eff=bayes_summary["effective_n"],
         b_seq=b_seq,
         retention_adj=ret_info["retention_adjustment"],
@@ -306,16 +335,28 @@ def _enrich_single_item(
     llm_absa_entry = absa_llm_cache.get(mal_id_str)
     if isinstance(llm_absa_entry, dict) and isinstance(llm_absa_entry.get("aspects"), dict):
         llm_asp = llm_absa_entry["aspects"]
-        absa_prof = {
-            "aspects": {k: (round(float(llm_asp[k]), 2) if llm_asp.get(k) is not None else None) for k in ("plot", "animation", "sound", "characters", "pacing")},
-            "mentions": {k: (10 if llm_asp.get(k) is not None else 0) for k in ("plot", "animation", "sound", "characters", "pacing")},
-            "confidence": {k: (str(llm_absa_entry.get("confidence") or "high") if llm_asp.get(k) is not None else "insufficient") for k in ("plot", "animation", "sound", "characters", "pacing")},
+        llm_aspects_clean: Dict[str, Optional[float]] = {
+            k: (round(float(llm_asp[k]), 2) if llm_asp.get(k) is not None else None)
+            for k in ASPECT_KEYS
+        }
+        absa_prof: Dict[str, Any] = {
+            "aspects": llm_aspects_clean,
+            # LLM does not count exact keyword mentions; use None instead of fake hardcoded 10
+            "mentions": {k: None for k in ASPECT_KEYS},
+            "confidence": {
+                k: (str(llm_absa_entry.get("confidence") or "high") if llm_asp.get(k) is not None else "insufficient")
+                for k in ASPECT_KEYS
+            },
         }
         new_it["absa_source"] = f"llm:{llm_absa_entry.get('model', 'cached')}"
+        new_it["absa_is_llm"] = True
         if llm_absa_entry.get("pros"):
             new_it["pros"] = list(llm_absa_entry["pros"])[:3]
         if llm_absa_entry.get("cons"):
             new_it["cons"] = list(llm_absa_entry["cons"])[:3]
+        for extra_k in ("why_loved", "main_complaint", "similar_to"):
+            if llm_absa_entry.get(extra_k):
+                new_it[extra_k] = llm_absa_entry[extra_k]
     else:
         review_texts = [str(r.get("text") or r.get("body") or "") for r in combined_revs if r.get("text") or r.get("body")]
         review_ratings = [
@@ -332,14 +373,43 @@ def _enrich_single_item(
             genres=genres,
         )
         new_it["absa_source"] = "lexicon"
+        new_it["absa_is_llm"] = False
 
-    # Pros/Cons & Moods from real texts/genres
+    # Pros/Cons, Moods, Tropes & Rating Timeline ('Time Machine')
     if not new_it.get("pros") or not new_it.get("cons"):
         pros, cons = extract_pros_and_cons(combined_revs)
         new_it.setdefault("pros", pros)
         new_it.setdefault("cons", cons)
     if not new_it.get("moods"):
         new_it["moods"] = determine_moods(genres)
+    rev_txts_for_tropes = [str(r.get("text") or r.get("body") or "") for r in combined_revs if r.get("text") or r.get("body")]
+    al_tags_entry = tags_cache.get(str(aid)) if aid is not None else None
+    al_tags_raw = [
+        str(t.get("name") or "") if isinstance(t, dict) else str(t)
+        for t in ((al_tags_entry or {}).get("tags") or (al_entry or {}).get("tags") or [])
+    ]
+    new_it["tags_top"] = extract_clean_al_tags(aid, tags_cache=tags_cache, limit=6)
+    new_it["tropes"] = infer_tropes_from_item(
+        genres=genres,
+        en_title=en_title,
+        synopsis=str(new_it.get("synopsis") or new_it.get("description") or (al_entry or {}).get("description") or ""),
+        review_texts=rev_txts_for_tropes,
+        al_tags=[t for t in al_tags_raw if t],
+    )
+    tl_raw = timeline_cache.get(mal_id_str)
+    if isinstance(tl_raw, list) and tl_raw:
+        new_it["rating_timeline"] = tl_raw[-18:]
+        if len(tl_raw) >= 2:
+            early_pts = tl_raw[: min(2, len(tl_raw))]
+            late_pts = tl_raw[-min(2, len(tl_raw)) :]
+            e_cnt = sum(int(p.get("count") or 0) for p in early_pts)
+            l_cnt = sum(int(p.get("count") or 0) for p in late_pts)
+            if e_cnt >= 2 and l_cnt >= 2:
+                e_mu = sum(float(p["mean"]) * int(p["count"]) for p in early_pts) / float(e_cnt)
+                l_mu = sum(float(p["mean"]) * int(p["count"]) for p in late_pts) / float(l_cnt)
+                new_it["timeline_trend"] = round(l_mu - e_mu, 2)
+    else:
+        new_it["rating_timeline"] = []
 
     # Attach clean structured output fields
     new_it["cqi"] = cqi_res["cqi"]
@@ -355,21 +425,22 @@ def _enrich_single_item(
     new_it["age_months"] = cqi_res["age_months"]
     new_it["delta"] = cqi_res["delta"]
 
-    new_it["rev_score"] = bayes_summary["student_t_mean"] if all_rev_scores else mal_score
+    new_it["rev_score"] = bayes_summary["student_t_mean"] if has_any_reviews else mal_score
     new_it["cross_sigma"] = float(war_info.get("std") or consensus["cross_sigma"] or 0.90)
     new_it["approval"] = round(ret_info["retention_rate"], 1)
 
-    new_it["aspects"] = absa_prof["aspects"]
+    aspects_dict: Dict[str, Optional[float]] = absa_prof["aspects"]
+    new_it["aspects"] = aspects_dict
     new_it["aspect_mentions"] = absa_prof["mentions"]
     new_it["aspect_confidence"] = absa_prof["confidence"]
-    new_it["aspect_score"] = calculate_aspect_score(absa_prof["aspects"])
+    new_it["aspect_score"] = calculate_aspect_score(aspects_dict)
 
     new_it["bayesian_core"] = bayes_summary
     new_it["hdi_95"] = bayes_summary["hdi_95"]
     new_it["strategy_proof"] = sp_summary
     new_it["conformal_prediction"] = {
         **run_conformal_prediction_pipeline(new_it),
-        "conformal_interval_95": cqi_res["ci_95"],
+        "parametric_ci_95": cqi_res["ci_95"],
     }
 
     new_it["cultural"] = {
@@ -389,13 +460,9 @@ def _enrich_single_item(
     }
     new_it["multicultural_quotes"] = cp_profile["quotes"]
     new_it["bimodality"] = war_info
-    is_mal_disp = bool(war_info.get("histogram_platform") == "MAL" and mal_score_dist)
-    disp_dist = mal_score_dist if is_mal_disp else score_dist
-    new_it["score_histogram"] = {
-        str(int(k) if is_mal_disp else (int(k) // 10 if int(k) >= 10 and int(k) % 10 == 0 else int(k))): int(v)
-        for k, v in disp_dist.items()
-        if v is not None
-    }
+    is_mal_disp = bool(sum(mal_parsed_hist.values()) >= 200 and mal_score_dist)
+    disp_dist = mal_parsed_hist if is_mal_disp else al_parsed_hist
+    new_it["score_histogram"] = {str(int(k)): int(v) for k, v in sorted(disp_dist.items()) if int(v) > 0}
     new_it["is_review_bombed"] = bool(war_info["review_bombing"])
     new_it["fandom_war"] = bool(war_info["fandom_war"])
     new_it["retention"] = ret_info
@@ -450,9 +517,12 @@ def _enrich_chunk_worker(args: Tuple[List[Dict[str, Any]], Dict[str, Any]]) -> L
     filmarks_cache = load_filmarks_cache()
     absa_llm_cache = load_absa_llm_cache()
     reviewer_baselines = load_reviewer_baselines()
+    timeline_cache = load_rating_timeline_cache()
+    ru_cache = load_ru_titles_cache()
+    tags_cache = load_anilist_tags_cache()
     return [
         _enrich_single_item(
-            item, raw_map, reviews_map, hist_reviews_map, al_cache, ref_stats, mal_stats_cache, bgm_cache, anidb_cache, filmarks_cache, absa_llm_cache, reviewer_baselines
+            item, raw_map, reviews_map, hist_reviews_map, al_cache, ref_stats, mal_stats_cache, bgm_cache, anidb_cache, filmarks_cache, absa_llm_cache, reviewer_baselines, timeline_cache, ru_cache, tags_cache
         )
         for item in chunk
     ]
@@ -471,6 +541,12 @@ _PRESET_CONFIGS: Dict[str, Dict[str, Any]] = {
         "review_max_w": 0.38, "review_eb_k": 6.0, "review_cap": 0.38,
         "k_rank": 0.30, "cool_factor": 0.05,
     },
+    "reviews_first": {
+        "west_weight": 0.40, "east_weight": 0.60, "asymmetric": True,
+        "passion_scale": 0.85, "peak_scale": 0.85, "niche_gamma": 0.24, "curatorial_cap": 0.30,
+        "review_max_w": 0.58, "review_eb_k": 4.0, "review_cap": 0.60,
+        "k_rank": 0.35, "cool_factor": 0.06,
+    },
     "hall_of_fame": {
         "west_weight": 0.50, "east_weight": 0.50, "asymmetric": False,
         "passion_scale": 0.0, "peak_scale": 0.0, "niche_gamma": 0.0, "curatorial_cap": 0.0,
@@ -480,16 +556,145 @@ _PRESET_CONFIGS: Dict[str, Dict[str, Any]] = {
 }
 
 
-def enrich_dataset(
-    items: List[Dict[str, Any]],
-    cqi12_mode: bool = True,
-    cqi13_mode: bool = True,
-    cqi14_mode: bool = True,
-    max_workers: int = 1,
-) -> List[Dict[str, Any]]:
-    ref_stats = get_global_reference_stats()
+_BASE_DIR = os.path.dirname(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+)
+
+
+@lru_cache(maxsize=1)
+def _get_global_zero_drift_params() -> Dict[str, Any]:
+    """
+    Computes frozen global normalization parameters once across the cached universe
+    so identical titles receive IDENTICAL CQI, CultResidual, Excess 10s, niche_adj,
+    and LLM-ABSA aspect scores across every seasonal, annual, and all-time collection.
+    """
     al_cache = load_anilist_metadata_cache()
     mal_stats_cache = load_mal_statistics_cache()
+    bgm_cache = load_bangumi_cache()
+    absa_llm_cache = load_absa_llm_cache()
+    ref_stats = get_global_reference_stats()
+    kappa_bgm = float(ref_stats.get("kappa_bgm") or 73.0)
+
+    gateway_model = fit_passion_gateway_model(al_cache)
+    passion_norm = fit_passion_residual_norm(al_cache, gateway_model)
+    peak_curve = fit_peak_10_curve(mal_stats_cache)
+    peak_norm = fit_peak_intensity_norm(mal_stats_cache, peak_curve)
+
+    # Global aspect stats from LLM cache anchored to global MAL baseline median/std
+    mal_sorted = (ref_stats.get("sorted") or {}).get("mal") or []
+    if len(mal_sorted) >= 30:
+        cqi_med = statistics.median(mal_sorted)
+        cqi_std = max(0.15, statistics.stdev(mal_sorted))
+    else:
+        cqi_med, cqi_std = 7.90, 0.42
+    target_scale = max(0.32, min(0.55, 1.35 * cqi_std))
+
+    axis_params: Dict[str, Tuple[float, float]] = {}
+    all_llm_vals: List[float] = []
+    for ent in absa_llm_cache.values():
+        if isinstance(ent, dict) and isinstance(ent.get("aspects"), dict):
+            for ax in ASPECT_KEYS:
+                v = ent["aspects"].get(ax)
+                if v is not None:
+                    all_llm_vals.append(float(v))
+    if len(all_llm_vals) >= 30:
+        pool_med = statistics.median(all_llm_vals)
+        pool_mad = max(0.08, statistics.median([abs(x - pool_med) for x in all_llm_vals]))
+        for ax in ASPECT_KEYS:
+            vals = [
+                float(ent["aspects"][ax])
+                for ent in absa_llm_cache.values()
+                if isinstance(ent, dict) and isinstance(ent.get("aspects"), dict) and ent["aspects"].get(ax) is not None
+            ]
+            if len(vals) >= 20:
+                m_k = statistics.median(vals)
+                mad_k = max(0.08, statistics.median([abs(x - m_k) for x in vals]))
+                axis_params[ax] = (round(m_k, 4), round(1.4826 * mad_k, 4))
+            else:
+                axis_params[ax] = (round(pool_med, 4), round(1.4826 * pool_mad, 4))
+        ref_aspect_stats: Optional[Dict[str, Any]] = {
+            "cqi_med": round(float(cqi_med), 4),
+            "target_scale": round(float(target_scale), 4),
+            "axis_params": axis_params,
+        }
+    else:
+        ref_aspect_stats = None
+
+    # Global mean niche lift per preset across unique active candidate titles
+    cand_dir = os.path.join(_BASE_DIR, "data", "candidates")
+    seen_cands: Dict[str, Dict[str, Any]] = {}
+    for p in sorted(glob.glob(os.path.join(cand_dir, "candidates_*.json"))):
+        fname = os.path.basename(p)
+        if fname.startswith("candidates_year_"):
+            continue
+        try:
+            with open(p, encoding="utf-8") as cf:
+                rows = json.load(cf)
+        except Exception:
+            continue
+        for it in rows:
+            mid = str(it.get("mal_id") or it.get("id") or "")
+            if mid and mid not in seen_cands:
+                seen_cands[mid] = it
+
+    global_mean_niche: Dict[str, float] = {pname: 0.0 for pname in _PRESET_CONFIGS}
+    if len(seen_cands) >= 50:
+        buckets: Dict[str, List[float]] = {pname: [] for pname in _PRESET_CONFIGS}
+        for mid, it in seen_cands.items():
+            members = parse_members(it.get("members") or it.get("popularity", 50000))
+            aid = it.get("anilist_id") or it.get("id")
+            dag_i = resolve_franchise_dag_discount(
+                title=str(it.get("en") or ""),
+                members=members,
+                anilist_id=aid,
+                alpha=0.10,
+                al_cache=al_cache,
+            )
+            al_e = al_cache.get(str(aid)) if aid else None
+            bgm_e = bgm_cache.get(mid)
+            bgm_v = int(bgm_e.get("votes") or 0) if isinstance(bgm_e, dict) else 0
+            _, is_dn = classify_origin(it, str(it.get("studio") or ""), str(it.get("en") or ""), al_entry=al_e if isinstance(al_e, dict) else None)
+            ms = float(it.get("mal_score") or it.get("score") or 7.5)
+            votes = max(500, int(members * 0.40))
+            for pname, pcfg in _PRESET_CONFIGS.items():
+                if pcfg["niche_gamma"] <= 0.0:
+                    continue
+                buckets[pname].append(
+                    calculate_niche_lift(
+                        members_root=int(dag_i["root_members"]),
+                        connoisseur_score=ms,
+                        total_votes=votes,
+                        gamma=pcfg["niche_gamma"],
+                        bgm_votes=bgm_v,
+                        kappa_bgm=kappa_bgm,
+                        is_donghua=is_dn,
+                    )
+                )
+        for pname, vals in buckets.items():
+            if vals:
+                global_mean_niche[pname] = round(sum(vals) / float(len(vals)), 5)
+
+    return {
+        "gateway_model": gateway_model,
+        "passion_norm": passion_norm,
+        "peak_curve": peak_curve,
+        "peak_norm": peak_norm,
+        "mean_niche_by_preset": global_mean_niche,
+        "ref_aspect_stats": ref_aspect_stats,
+        "kappa_bgm": kappa_bgm,
+    }
+
+
+def enrich_dataset(
+    items: List[Dict[str, Any]],
+    cqi12_mode: bool = True,  # deprecated, kept for API compatibility
+    cqi13_mode: bool = True,  # deprecated, kept for API compatibility
+    cqi14_mode: bool = True,  # deprecated, kept for API compatibility
+    max_workers: int = 1,
+) -> List[Dict[str, Any]]:
+    _ = (cqi12_mode, cqi13_mode, cqi14_mode)
+    ref_stats = get_global_reference_stats()
+    zd_params = _get_global_zero_drift_params()
 
     if max_workers > 1 and len(items) >= 120:
         n_workers = min(max_workers, len(items))
@@ -503,47 +708,40 @@ def enrich_dataset(
         raw_map = load_raw_anime_map()
         reviews_map = load_aggregated_reviews_map()
         hist_reviews_map = load_historical_reviews_map()
+        al_cache = load_anilist_metadata_cache()
+        mal_stats_cache = load_mal_statistics_cache()
         bgm_cache = load_bangumi_cache()
         anidb_cache = load_anidb_cache()
         filmarks_cache = load_filmarks_cache()
         absa_llm_cache = load_absa_llm_cache()
         reviewer_baselines = load_reviewer_baselines()
+        timeline_cache = load_rating_timeline_cache()
+        ru_cache = load_ru_titles_cache()
+        tags_cache = load_anilist_tags_cache()
         enriched = [
             _enrich_single_item(
-                item, raw_map, reviews_map, hist_reviews_map, al_cache, ref_stats, mal_stats_cache, bgm_cache, anidb_cache, filmarks_cache, absa_llm_cache, reviewer_baselines
+                item, raw_map, reviews_map, hist_reviews_map, al_cache, ref_stats, mal_stats_cache, bgm_cache, anidb_cache, filmarks_cache, absa_llm_cache, reviewer_baselines, timeline_cache, ru_cache, tags_cache
             )
             for item in items
         ]
 
-    # Cohort-level global models: Gateway-Residual Cult/Passion & Excess-10s PeakIntensity
-    gateway_model = fit_passion_gateway_model(al_cache)
-    peak_curve = fit_peak_10_curve(mal_stats_cache)
-    compute_cohort_passion_scores(enriched, max_bonus=0.18, gateway_model=gateway_model)
-    compute_cohort_peak_intensity(enriched, max_bonus=0.18, peak_curve=peak_curve)
+    # Global Zero-Drift models: Gateway-Residual Cult/Passion & Excess-10s PeakIntensity
+    compute_cohort_passion_scores(
+        enriched,
+        max_bonus=0.18,
+        gateway_model=zd_params["gateway_model"],
+        ref_norm=zd_params["passion_norm"],
+    )
+    compute_cohort_peak_intensity(
+        enriched,
+        max_bonus=0.18,
+        peak_curve=zd_params["peak_curve"],
+        ref_norm=zd_params["peak_norm"],
+    )
 
-    # Recompute exact Honest CQI v1.2 + global-audience zero-centered niche + unified tanh cap
-    kappa_bgm = float(ref_stats.get("kappa_bgm") or 73.0)
-    raw_niche_by_preset: Dict[str, List[float]] = {pname: [] for pname in _PRESET_CONFIGS}
-    for it in enriched:
-        si = it.get("_scoring_inputs")
-        if not si:
-            continue
-        for pname, pcfg in _PRESET_CONFIGS.items():
-            nv = calculate_niche_lift(
-                members_root=si["members_root"],
-                connoisseur_score=si["q_conn"],
-                total_votes=si["total_votes"],
-                gamma=pcfg["niche_gamma"],
-                bgm_votes=si.get("bgm_votes", 0),
-                kappa_bgm=kappa_bgm,
-                is_donghua=bool(si.get("is_donghua", False)),
-            )
-            raw_niche_by_preset[pname].append(nv)
-
-    mean_niche_by_preset: Dict[str, float] = {
-        pname: (sum(vals) / float(len(vals))) if (vals and _PRESET_CONFIGS[pname]["niche_gamma"] > 0.0) else 0.0
-        for pname, vals in raw_niche_by_preset.items()
-    }
+    # Recompute exact Honest CQI v1.3 + global-centered niche + unified tanh cap
+    kappa_bgm = float(zd_params["kappa_bgm"])
+    mean_niche_by_preset: Dict[str, float] = zd_params["mean_niche_by_preset"]
 
     for it in enriched:
         si = it.pop("_scoring_inputs", None)
@@ -555,7 +753,11 @@ def enrich_dataset(
         preset_map: Dict[str, Dict[str, Any]] = {}
         cur_res: Dict[str, Any] = {}
         for pname, pcfg in _PRESET_CONFIGS.items():
-            b_seq_key = "b_seq_curator" if pname == "curator" else ("b_seq_critics" if pname == "critics" else "b_seq_hof")
+            b_seq_key = (
+                "b_seq_curator"
+                if pname == "curator"
+                else ("b_seq_critics" if pname in ("critics", "reviews_first") else "b_seq_hof")
+            )
             raw_niche = calculate_niche_lift(
                 members_root=si["members_root"],
                 connoisseur_score=si["q_conn"],
@@ -597,13 +799,20 @@ def enrich_dataset(
                 "cqi_rank": res["cqi_rank"],
                 "delta": res["delta"],
                 "ci_95": res["ci_95"],
+                "calibrated_base": res["calibrated_base"],
+                "west_share": res["west_share"],
+                "east_share": res["east_share"],
                 "rev_adj": res["rev_adj"],
+                "ret_adj": res["ret_adj"],
                 "passion_adj": res["passion_adj"],
                 "peak_adj": res["peak_adj"],
                 "niche_adj": res["niche_adj"],
                 "curatorial_adj": res["curatorial_adj"],
                 "curatorial_compression": res["curatorial_compression"],
                 "b_seq": res["b_seq"],
+                "cooling_drift": res["cooling_drift"],
+                "sigma_age": res["sigma_age"],
+                "se_total": res["se_total"],
             }
             if pname == "curator":
                 cur_res = res
@@ -632,10 +841,10 @@ def enrich_dataset(
                 it["cultural"]["west_share"] = cur_res.get("west_share")
                 it["cultural"]["east_share"] = cur_res.get("east_share")
             if isinstance(it.get("conformal_prediction"), dict):
-                it["conformal_prediction"]["conformal_interval_95"] = cur_res["ci_95"]
+                it["conformal_prediction"]["parametric_ci_95"] = cur_res["ci_95"]
 
-    # Global cohort calibration of valid aspects anchored to FIXED _base_ref (zero preset drift!)
-    calibrate_cohort_aspects(enriched, cqi_field="_base_ref")
+    # Global Zero-Drift calibration of valid aspects anchored to frozen LLM/catalog reference stats
+    calibrate_cohort_aspects(enriched, cqi_field="_base_ref", ref_aspect_stats=zd_params["ref_aspect_stats"])
     for it in enriched:
         it.pop("_base_ref", None)
 

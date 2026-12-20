@@ -33,9 +33,11 @@ SYSTEM_PROMPT = (
     "For Music-genre anime, judge 'sound' strictly by actual OST, audio production, vocals, and voice acting — "
     "never confuse plot drama (losing an audition, stage fright) with poor sound quality. "
     "Write 'pros' and 'cons' concisely in Russian (max 3 each, grounded strictly in the reviews). "
+    "Also provide 'why_loved' (1 short Russian sentence), 'main_complaint' (1 short Russian sentence or ''), "
+    "and 'similar_to' (list of up to 3 anime titles mentioned or closely matching in tone). "
     "Return ONLY valid JSON: "
     '{"aspects":{"plot":float|null,"animation":float|null,"sound":float|null,"characters":float|null,"pacing":float|null},'
-    '"pros":[string],"cons":[string],"confidence":"high"|"medium"|"low"}'
+    '"pros":[string],"cons":[string],"why_loved":string,"main_complaint":string,"similar_to":[string],"confidence":"high"|"medium"|"low"}'
 )
 
 BATCH_SYSTEM_PROMPT = (
@@ -45,9 +47,10 @@ BATCH_SYSTEM_PROMPT = (
     "For Music-genre anime, judge 'sound' strictly by actual OST, audio production, vocals, and voice acting — "
     "never confuse plot drama (losing an audition, stage fright) with poor sound quality. "
     "Write 'pros' and 'cons' concisely in Russian (max 3 each, grounded strictly in that anime's reviews). "
+    "Also include 'why_loved', 'main_complaint' (concise Russian strings), and 'similar_to' (up to 3 strings). "
     "Return ONLY valid JSON matching exactly: "
     '{"results":{"<mal_id>":{"aspects":{"plot":float|null,"animation":float|null,"sound":float|null,"characters":float|null,"pacing":float|null},'
-    '"pros":[string],"cons":[string],"confidence":"high"|"medium"|"low"}}}'
+    '"pros":[string],"cons":[string],"why_loved":string,"main_complaint":string,"similar_to":[string],"confidence":"high"|"medium"|"low"}}}'
 )
 
 _save_lock = threading.Lock()
@@ -63,13 +66,68 @@ def _sanitize_entry(parsed: Dict[str, Any], model: str) -> Dict[str, Any]:
         else:
             fv = float(v)
             clean_asp[k] = round(max(1.0, min(10.0, fv)), 2)
-    return {
+    out: Dict[str, Any] = {
         "aspects": clean_asp,
         "pros": [str(x).strip()[:140] for x in (parsed.get("pros") or []) if str(x).strip()][:3],
         "cons": [str(x).strip()[:140] for x in (parsed.get("cons") or []) if str(x).strip()][:3],
         "confidence": str(parsed.get("confidence") or "high"),
         "model": model,
     }
+    why_loved = str(parsed.get("why_loved") or "").strip()[:220]
+    main_complaint = str(parsed.get("main_complaint") or "").strip()[:220]
+    similar_to = [str(x).strip()[:80] for x in (parsed.get("similar_to") or []) if str(x).strip()][:3]
+    if why_loved:
+        out["why_loved"] = why_loved
+    if main_complaint:
+        out["main_complaint"] = main_complaint
+    if similar_to:
+        out["similar_to"] = similar_to
+    return out
+
+
+def select_balanced_reviews(reviews: List[Dict[str, Any]], max_chars: int = 650) -> List[str]:
+    """
+    Balanced review sampling: picks up to 2 highest-rated, 2 lowest-rated (critical),
+    and 2 most helpful reviews (deduplicated) to eliminate early/positive ordering bias.
+    """
+    usable = [
+        r for r in (reviews or [])
+        if isinstance(r, dict) and str(r.get("text") or "").strip()
+    ]
+    if not usable:
+        return []
+
+    def _score(r: Dict[str, Any]) -> float:
+        v = r.get("score") if r.get("score") is not None else r.get("rating")
+        try:
+            return float(v) if v is not None else 7.0
+        except (TypeError, ValueError):
+            return 7.0
+
+    def _helpful(r: Dict[str, Any]) -> int:
+        v = r.get("helpful_count") if r.get("helpful_count") is not None else r.get("upvotes")
+        try:
+            return int(v or 0)
+        except (TypeError, ValueError):
+            return 0
+
+    pos = sorted(usable, key=_score, reverse=True)[:2]
+    crit = sorted(usable, key=_score)[:2]
+    hlp = sorted(usable, key=_helpful, reverse=True)[:2]
+
+    picked: List[str] = []
+    seen_sigs: set[str] = set()
+    for r in pos + crit + hlp + usable:
+        txt = str(r.get("text") or "").strip()
+        sig = txt[:60].lower()
+        if sig in seen_sigs:
+            continue
+        seen_sigs.add(sig)
+        sc_lbl = f"[{_score(r):.0f}/10] " if (r.get("score") is not None or r.get("rating") is not None) else ""
+        picked.append((sc_lbl + txt)[:max_chars])
+        if len(picked) >= 6:
+            break
+    return picked
 
 
 def _load_dotenv() -> None:
@@ -127,22 +185,7 @@ def _call_one(url: str, model: str, api_key: str, user_prompt: str) -> Dict[str,
             text = resp["choices"][0]["message"]["content"]
             m = re.search(r"\{.*\}", text, re.S)
             parsed = json.loads(m.group(0) if m else text)
-            raw_asp = parsed.get("aspects") or {}
-            clean_asp: Dict[str, Optional[float]] = {}
-            for k in ("plot", "animation", "sound", "characters", "pacing"):
-                v = raw_asp.get(k)
-                if v is None:
-                    clean_asp[k] = None
-                else:
-                    fv = float(v)
-                    clean_asp[k] = round(max(1.0, min(10.0, fv)), 2)
-            return {
-                "aspects": clean_asp,
-                "pros": [str(x).strip()[:140] for x in (parsed.get("pros") or []) if str(x).strip()][:3],
-                "cons": [str(x).strip()[:140] for x in (parsed.get("cons") or []) if str(x).strip()][:3],
-                "confidence": str(parsed.get("confidence") or "high"),
-                "model": model,
-            }
+            return _sanitize_entry(parsed, model)
         except urllib.error.HTTPError as he:
             if he.code == 429:
                 wait_s = 6.0 + attempt * 6.0
@@ -244,6 +287,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--batch-size", type=int, default=3)
+    parser.add_argument("--no-ref-mal", action="store_true", help="Omit reference MAL score from prompt to prevent anchoring")
+    parser.add_argument("--reanalyze-top", type=int, default=0, help="Force re-analyze top N cached titles with balanced sampling")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -256,12 +301,12 @@ def main() -> None:
     rev_map: Dict[str, List[str]] = {}
     for ent in _load_json(REV_PATH, []):
         mid = str(ent.get("mal_id") or ent.get("id") or "")
-        txts = [str(r.get("text") or "")[:650] for r in (ent.get("reviews") or [])[:8] if r.get("text")]
+        txts = select_balanced_reviews(ent.get("reviews") or [], max_chars=650)
         if mid and txts:
             rev_map[mid] = txts
     for mid, ent in _load_json(HIST_REV_PATH, {}).items():
         if mid not in rev_map and isinstance(ent, dict):
-            txts = [str(r.get("text") or "")[:650] for r in (ent.get("reviews") or [])[:8] if r.get("text")]
+            txts = select_balanced_reviews(ent.get("reviews") or [], max_chars=650)
             if txts:
                 rev_map[mid] = txts
 
@@ -269,17 +314,26 @@ def main() -> None:
     targets: List[Dict[str, Any]] = []
     paths = [os.path.join(BASE_DIR, "public", "data", "collections", "all_time_top100.json")]
     paths += sorted(p for p in glob.glob(os.path.join(BASE_DIR, "public", "data", "collections", "*.json")) if not p.endswith("all_time_top100.json"))
+    reanalyze_remaining = max(0, int(args.reanalyze_top))
     for p in paths:
         for it in _load_json(p, []):
             mid = str(it.get("mal_id") or it.get("id") or "")
-            if mid.isdigit() and mid not in seen and mid not in cache and mid in rev_map:
-                seen.add(mid)
-                targets.append({
-                    "mal_id": mid,
-                    "title": str(it.get("en") or mid),
-                    "genres": it.get("genres") or [],
-                    "mal_score": it.get("mal_score"),
-                })
+            if not mid.isdigit() or mid in seen or mid not in rev_map:
+                continue
+            is_cached = mid in cache
+            if is_cached:
+                existing = cache[mid]
+                already_balanced = isinstance(existing, dict) and existing.get("sampling") == "balanced_v2"
+                if reanalyze_remaining <= 0 or already_balanced:
+                    continue
+                reanalyze_remaining -= 1
+            seen.add(mid)
+            targets.append({
+                "mal_id": mid,
+                "title": str(it.get("en") or mid),
+                "genres": it.get("genres") or [],
+                "mal_score": None if args.no_ref_mal else it.get("mal_score"),
+            })
     if args.limit > 0:
         targets = targets[: args.limit]
 
@@ -297,10 +351,11 @@ def main() -> None:
         per_title_char_limit = 1650 if len(batch) >= 3 else 2600
         sections = []
         for t in batch:
-            revs_clean = [txt[:430] for txt in rev_map[t["mal_id"]][:5]]
+            revs_clean = [txt[:430] for txt in rev_map[t["mal_id"]][:6]]
             revs_block = "\n---\n".join(revs_clean)[:per_title_char_limit]
+            ref_part = f" | Ref MAL: {t['mal_score']}" if t["mal_score"] is not None else ""
             sections.append(
-                f"=== MAL_ID: {t['mal_id']} | Anime: {t['title']} | Genres: {', '.join(t['genres'])} | Ref MAL: {t['mal_score']} ===\n"
+                f"=== MAL_ID: {t['mal_id']} | Anime: {t['title']} | Genres: {', '.join(t['genres'])}{ref_part} ===\n"
                 f"{revs_block}"
             )
         return "\n\n".join(sections)
@@ -317,8 +372,9 @@ def main() -> None:
                 if len(batch) == 1:
                     t = batch[0]
                     revs_block = "\n---\n".join(rev_map[t["mal_id"]])[:3800]
+                    ref_part = f" | Reference MAL Score: {t['mal_score']}" if t["mal_score"] is not None else ""
                     prompt = (
-                        f"Anime: {t['title']} | Genres: {', '.join(t['genres'])} | Reference MAL Score: {t['mal_score']}\n"
+                        f"Anime: {t['title']} | Genres: {', '.join(t['genres'])}{ref_part}\n"
                         f"Reviews:\n---\n{revs_block}"
                     )
                     res_map = {t["mal_id"]: _call_one(url, model, api_key, prompt)}
@@ -336,6 +392,9 @@ def main() -> None:
                     rem_info = f" | rem={hdrs.get('x-ratelimit-remaining-requests', '?')}"
                 with _save_lock:
                     for mid, res in res_map.items():
+                        res["sampling"] = "balanced_v2"
+                        if args.no_ref_mal:
+                            res["ref_mal_omitted"] = True
                         cache[mid] = res
                         done_cnt += 1
                     missing_ids = [mid for mid in expected_ids if mid not in res_map]

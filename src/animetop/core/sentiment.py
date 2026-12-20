@@ -2,6 +2,7 @@
 Sentiment extraction and mood categorization for seasonal anime.
 """
 
+import re
 from typing import Any, Dict, List, Tuple
 
 
@@ -52,20 +53,20 @@ def extract_pros_and_cons(reviews: List[Dict[str, Any]]) -> Tuple[List[str], Lis
 
     full_text = " ".join([str(r.get("text", "") or r.get("body", "") or r.get("text_ru", "")) for r in reviews]).lower()
 
-    # Heuristics for pros (English, Russian, Asian critique markers)
-    if any(k in full_text for k in ["animation", "sakuga", "visuals", "сакуга", "анимац", "рисовк", "作画"]):
+    # Heuristics for pros (English, Russian, Asian critique markers with negation guard)
+    if any(k in full_text for k in ["animation", "sakuga", "visuals", "сакуга", "анимац", "рисовк", "作画"]) and not re.search(r"\b(?:bad|poor|weak|terrible|awful)\s+(?:animation|visuals)\b", full_text):
         pros.append("Выдающаяся визуальная постановка и сакуга")
-    if any(k in full_text for k in ["soundtrack", "ost", "music", "саундтрек", "музык", "звук", "сэйю", "配乐"]):
+    if any(k in full_text for k in ["soundtrack", "ost", "music", "саундтрек", "музык", "звук", "сэйю", "配乐"]) and not re.search(r"\b(?:bad|poor|weak|generic|forgettable)\s+(?:soundtrack|ost|music)\b", full_text):
         pros.append("Мощный атмосферный саундтрек")
     if any(k in full_text for k in ["writing", "pacing", "plot", "story", "сценар", "драматург", "сюжет", "лор", "剧本"]):
         pros.append("Проработанная драматургия и режиссура")
     if any(k in full_text for k in ["character", "protagonist", "персонаж", "геро", "характер", "人物"]):
         pros.append("Глубокое раскрытие персонажей")
-    if any(k in full_text for k in ["worldbuilding", "мир", "сеттинг", "лора"]):
+    if "worldbuilding" in full_text or re.search(r"\bмир(?:а|у|ом)?\b", full_text) or "сеттинг" in full_text or "лора" in full_text:
         pros.append("Детализированный и самобытный сеттинг")
 
     # Heuristics for cons
-    if any(k in full_text for k in ["slow", "pacing issue", "нетороплив", "затянут", "тягомотин"]):
+    if re.search(r"\bslow\b", full_text) and not re.search(r"\bnot\s+slow\b", full_text) or any(k in full_text for k in ["pacing issue", "нетороплив", "затянут", "тягомотин"]):
         cons.append("Неторопливый темп в первых эпизодах")
     if any(k in full_text for k in ["cgi", "3d", "3д", "модел"]):
         cons.append("Использование 3D CGI в отдельных сценах")

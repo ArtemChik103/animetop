@@ -128,6 +128,12 @@ _CLAUSE_SPLIT_RE = re.compile(
 )
 _WORD_RE = re.compile(r"[\w\-]+")
 
+# Ambiguous short stems must match strictly (prevent e.g. 'drag'->'dragon', 'cast'->'castle', 'flow'->'flower', 'flat'->'flattering', 'good'->'goodbye')
+_EXACT_ONLY_STEMS: Set[str] = {
+    "drag", "cast", "flow", "flat", "good", "love", "slow", "plot", "hero", "lore", "rush", "slog", "peak", "cute",
+    "nice", "warm", "poor", "weak", "fast", "pace", "fine", "best", "draw", "edit", "song", "tune", "dark", "deep",
+}
+
 _ASPECT_EXACT: Dict[str, Tuple[str, ...]] = {}
 _ASPECT_PREFIX4: Dict[str, List[Tuple[str, str]]] = {}
 for _aspect_name, _kw_list in ASPECT_LEXICONS.items():
@@ -135,31 +141,31 @@ for _aspect_name, _kw_list in ASPECT_LEXICONS.items():
         _ASPECT_EXACT.setdefault(_kw, ())
         if _aspect_name not in _ASPECT_EXACT[_kw]:
             _ASPECT_EXACT[_kw] = _ASPECT_EXACT[_kw] + (_aspect_name,)
-        if len(_kw) >= 4:
+        if len(_kw) >= 5 and _kw not in _EXACT_ONLY_STEMS:
             _ASPECT_PREFIX4.setdefault(_kw[:4], []).append((_aspect_name, _kw))
 
 _POS_PREFIX4: Dict[str, List[Tuple[str, float]]] = {}
 for _pw, _pv in POSITIVE_VALENCE.items():
-    if len(_pw) >= 4:
+    if len(_pw) >= 5 and _pw not in _EXACT_ONLY_STEMS:
         _POS_PREFIX4.setdefault(_pw[:4], []).append((_pw, _pv))
 
 _NEG_PREFIX4: Dict[str, List[Tuple[str, float]]] = {}
 for _nw, _nv in NEGATIVE_VALENCE.items():
-    if len(_nw) >= 4:
+    if len(_nw) >= 5 and _nw not in _EXACT_ONLY_STEMS:
         _NEG_PREFIX4.setdefault(_nw[:4], []).append((_nw, _nv))
 
 
 @lru_cache(maxsize=65536)
 def _match_word_aspects(w: str) -> Tuple[str, ...]:
     exact = _ASPECT_EXACT.get(w, ())
-    if len(w) < 4:
+    if len(w) < 5:
         return exact
     bucket = _ASPECT_PREFIX4.get(w[:4])
     if not bucket:
         return exact
     matched_set = set(exact)
     for aspect, kw in bucket:
-        if aspect not in matched_set and (w.startswith(kw) or kw.startswith(w)):
+        if aspect not in matched_set and w.startswith(kw):
             matched_set.add(aspect)
     return tuple(matched_set)
 
@@ -167,14 +173,14 @@ def _match_word_aspects(w: str) -> Tuple[str, ...]:
 @lru_cache(maxsize=65536)
 def _match_word_valence(w: str) -> float:
     val = POSITIVE_VALENCE.get(w, 0.0) or NEGATIVE_VALENCE.get(w, 0.0)
-    if val != 0.0 or len(w) < 4:
+    if val != 0.0 or len(w) < 5:
         return val
     p4 = w[:4]
     for pos_word, p_val in _POS_PREFIX4.get(p4, ()):
-        if w.startswith(pos_word) or pos_word.startswith(w):
+        if w.startswith(pos_word):
             return p_val
     for neg_word, n_val in _NEG_PREFIX4.get(p4, ()):
-        if w.startswith(neg_word) or neg_word.startswith(w):
+        if w.startswith(neg_word):
             return n_val
     return 0.0
 
@@ -275,9 +281,11 @@ def extract_aspect_profile_honest(
         doc_str = str(doc)
         if title_rx is not None:
             doc_str = title_rx.sub(" ", re.sub(r"([a-zA-Z])!([a-zA-Z])", r"\1 \2", doc_str))
-        r_score = None
-        if review_ratings and idx < len(review_ratings) and review_ratings[idx] is not None:
-            r_score = float(review_ratings[idx])
+        r_score: Optional[float] = None
+        if review_ratings and idx < len(review_ratings):
+            raw_rs = review_ratings[idx]
+            if raw_rs is not None:
+                r_score = float(raw_rs)
 
         clauses = _CLAUSE_SPLIT_RE.split(doc_str)
         seen_in_doc: Set[str] = set()
@@ -298,24 +306,30 @@ def extract_aspect_profile_honest(
                 continue
 
             clause_val = 0.0
-            negated = False
+            neg_window = 0
             amplifier = 1.0
             for w in words:
                 w_clean = w.replace("'", "")
                 if w_clean in NEGATION_TOKENS:
-                    negated = not negated
+                    neg_window = 3
                     continue
                 if w_clean in AMPLIFIER_TOKENS:
                     amplifier = AMPLIFIER_TOKENS[w_clean]
+                    if neg_window > 0:
+                        neg_window -= 1
                     continue
                 # Avoid treating narrative 'slowly' as pacing drag unless clause actually mentions pacing
                 if w_clean == "slowly" and "pacing" not in mentioned:
+                    if neg_window > 0:
+                        neg_window -= 1
                     continue
                 val = _match_word_valence(w_clean)
                 if val != 0.0:
-                    clause_val += val * (-1.0 if negated else 1.0) * amplifier
+                    clause_val += val * (-1.0 if neg_window > 0 else 1.0) * amplifier
                     amplifier = 1.0
-                    negated = False
+                    neg_window = 0
+                elif neg_window > 0:
+                    neg_window -= 1
 
             for asp in mentioned:
                 aspect_mentions[asp] += 1
@@ -377,55 +391,60 @@ def extract_aspect_sentiments(
 def calibrate_cohort_aspects(
     items: List[Dict[str, Any]],
     cqi_field: str = "cqi",
+    ref_aspect_stats: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
     """
-    Per-axis Robust Z-norm calibration across the cohort:
-    - Normalizes each of the 5 aspect axes independently by its own cohort median & MAD
+    Per-axis Robust Z-norm calibration:
+    - Normalizes each of the 5 aspect axes independently by its own median & MAD
       (eliminating lexical bias toward 'animation' or systemic depression of 'pacing').
-    - Expands compressed aspect scales to preserve authentic within-title relief/contrast
-      without coupling any title's aspects to its own scalar CQI.
+    - When ref_aspect_stats is provided (computed once over the global catalog/LLM cache),
+      aspect scores are strictly Zero-Drift across seasonal, annual, and all-time collections.
     """
-    cqi_vals = [float(it.get(cqi_field) or it.get("mal_score") or 7.5) for it in items]
-    if len(cqi_vals) < 5:
-        return items
+    if ref_aspect_stats:
+        cqi_med = float(ref_aspect_stats["cqi_med"])
+        target_scale = float(ref_aspect_stats["target_scale"])
+        axis_params: Dict[str, Tuple[float, float]] = ref_aspect_stats["axis_params"]
+    else:
+        cqi_vals = [float(it.get(cqi_field) or it.get("mal_score") or 7.5) for it in items]
+        if len(cqi_vals) < 5:
+            return items
 
-    cqi_med = statistics.median(cqi_vals)
-    cqi_std = max(0.15, statistics.stdev(cqi_vals))
-    target_scale = max(0.32, min(0.55, 1.35 * cqi_std))
+        cqi_med = statistics.median(cqi_vals)
+        cqi_std = max(0.15, statistics.stdev(cqi_vals))
+        target_scale = max(0.32, min(0.55, 1.35 * cqi_std))
 
-    # Fallback pooled statistics for axes with very few observations (< 8)
-    pooled = [
-        float(it["aspects"][axis])
-        for it in items
-        if isinstance(it.get("aspects"), dict)
-        for axis in ASPECT_KEYS
-        if it["aspects"].get(axis) is not None
-    ]
-    if len(pooled) < 5:
-        return items
-    pool_med = statistics.median(pooled)
-    pool_mad = max(0.08, statistics.median([abs(v - pool_med) for v in pooled]))
-
-    axis_params: Dict[str, Tuple[float, float]] = {}
-    for axis in ASPECT_KEYS:
-        vals = [
+        pooled = [
             float(it["aspects"][axis])
             for it in items
-            if isinstance(it.get("aspects"), dict) and it["aspects"].get(axis) is not None
+            if isinstance(it.get("aspects"), dict)
+            for axis in ASPECT_KEYS
+            if it["aspects"].get(axis) is not None
         ]
-        if len(vals) >= 8:
-            med_k = statistics.median(vals)
-            mad_k = max(0.08, statistics.median([abs(v - med_k) for v in vals]))
-            axis_params[axis] = (med_k, 1.4826 * mad_k)
-        else:
-            axis_params[axis] = (pool_med, 1.4826 * pool_mad)
+        if len(pooled) < 5:
+            return items
+        pool_med = statistics.median(pooled)
+        pool_mad = max(0.08, statistics.median([abs(v - pool_med) for v in pooled]))
+
+        axis_params = {}
+        for axis in ASPECT_KEYS:
+            vals = [
+                float(it["aspects"][axis])
+                for it in items
+                if isinstance(it.get("aspects"), dict) and it["aspects"].get(axis) is not None
+            ]
+            if len(vals) >= 8:
+                med_k = statistics.median(vals)
+                mad_k = max(0.08, statistics.median([abs(v - med_k) for v in vals]))
+                axis_params[axis] = (med_k, 1.4826 * mad_k)
+            else:
+                axis_params[axis] = (pool_med, 1.4826 * pool_mad)
 
     for it in items:
         asp = it.get("aspects")
         if not isinstance(asp, dict):
             continue
         for axis in ASPECT_KEYS:
-            if asp.get(axis) is not None:
+            if asp.get(axis) is not None and axis in axis_params:
                 med_k, scale_k = axis_params[axis]
                 z_k = (float(asp[axis]) - med_k) / max(0.12, scale_k)
                 # Center slightly below ceiling so authentic peaks reach 9.2..9.6 cleanly

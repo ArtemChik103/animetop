@@ -249,7 +249,7 @@ def get_global_reference_stats() -> Dict[str, Any]:
     if film_cache and sorted_mal and len(sorted_mal) >= 50:
         n_m = len(sorted_mal)
         ov_fm: List[float] = []
-        ov_mz: List[float] = []
+        ov_fm_mz: List[float] = []
         for mid_s, entry in film_cache.items():
             if not isinstance(entry, dict) or not mid_s.isdigit():
                 continue
@@ -260,13 +260,13 @@ def get_global_reference_stats() -> Dict[str, Any]:
                 lo = bisect.bisect_left(sorted_mal, ms)
                 hi = bisect.bisect_right(sorted_mal, ms)
                 pct = min(0.9999, max(0.0001, (0.5 * (lo + hi) + 0.5) / (n_m + 1.0)))
-                ov_mz.append(_inv_norm(pct))
+                ov_fm_mz.append(_inv_norm(pct))
                 ov_fm.append(f_sc)
         if len(ov_fm) >= 30:
             f_med = statistics.median(ov_fm)
             f_mad = max(0.08, statistics.median([abs(x - f_med) for x in ov_fm]))
-            mz_med = statistics.median(ov_mz)
-            mz_mad = max(0.15, statistics.median([abs(x - mz_med) for x in ov_mz]))
+            mz_med = statistics.median(ov_fm_mz)
+            mz_mad = max(0.15, statistics.median([abs(x - mz_med) for x in ov_fm_mz]))
             stats["median"]["filmarks"] = round(f_med, 4)
             stats["mad"]["filmarks"] = round(f_mad, 4)
             stats["east_align"]["filmarks"] = {
@@ -541,13 +541,22 @@ def calculate_cultural_resonance(
 ) -> Dict[str, Any]:
     """
     Computes Cultural Resonance Index (CRI) strictly across observed platforms.
-    CRI = std(Z_observed) where Z_p uses robust Median/MAD normalization.
+    CRI = std(Z_observed) using selection-bias-aligned Z-scores for East/Connoisseur
+    platforms when available, matching aggregate_cross_platform_zero_drift().
     """
+    stats = ref_stats or get_global_reference_stats()
+    east_align = stats.get("east_align") or {}
     z_map: Dict[str, float] = {}
     for p, val in scores.items():
         p_low = p.lower()
         if p_low in PLATFORM_BASELINES and val is not None and float(val) > 0:
-            z_map[p_low] = round(calculate_platform_z(float(val), p_low, ref_stats=ref_stats), 3)
+            fv = float(val)
+            if p_low in ("bangumi", "anidb", "filmarks") and p_low in east_align:
+                ea = east_align[p_low]
+                z_raw = (fv - ea["bgm_med"]) / max(1e-4, ea["bgm_scale"])
+                z_map[p_low] = round(max(-3.5, min(3.5, ea["target_med"] + ea["target_scale"] * z_raw)), 3)
+            else:
+                z_map[p_low] = round(calculate_platform_z(fv, p_low, ref_stats=stats), 3)
 
     if len(z_map) < 2:
         return {

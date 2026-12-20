@@ -10,6 +10,7 @@ import json
 import math
 import os
 import re
+from collections import deque
 from functools import lru_cache
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -37,11 +38,12 @@ def calculate_sequel_funnel_discount(
     alpha: float = 0.10,
     is_sequel: bool = True,
     max_discount: float = 0.18,
+    deadzone_ratio: float = 0.70,
 ) -> Tuple[float, float]:
     """
     Computes Franchise Funnel Attrition discount:
         r_funnel = min(1.0, members_seq / members_root)
-        B_seq = -alpha * ln(r_funnel)
+        B_seq = 0 if r_funnel >= deadzone_ratio else -alpha * ln(r_funnel / deadzone_ratio)
     Returns (discount, r_funnel).
     """
     if not is_sequel or members_root <= 0 or members_seq <= 0:
@@ -49,7 +51,10 @@ def calculate_sequel_funnel_discount(
     if members_seq >= members_root:
         return 0.0, 1.0
     r_funnel = min(1.0, max(0.05, float(members_seq) / float(members_root)))
-    discount = -float(alpha) * math.log(r_funnel)
+    dz = max(0.20, min(1.0, float(deadzone_ratio)))
+    if r_funnel >= dz:
+        return 0.0, round(r_funnel, 4)
+    discount = -float(alpha) * math.log(r_funnel / dz)
     return round(min(max_discount, max(0.0, discount)), 3), round(r_funnel, 4)
 
 
@@ -219,12 +224,16 @@ class FranchiseDAG:
 
         root = max(roots, key=lambda r: r.members)
         root_members = max(node.members, root.members)
-        effective_alpha = (0.12 if alpha == 0.18 else alpha * (0.12 / 0.18)) if node.node_type in ("spin_off", "side_story") else alpha
+        effective_alpha = alpha * 0.60 if node.node_type in ("spin_off", "side_story") else alpha
+        max_disc = 0.14 if alpha <= 0.11 else 0.35
+        dz_ratio = 0.70 if alpha <= 0.11 else 1.0
         discount, r_funnel = calculate_sequel_funnel_discount(
             members_seq=node.members,
             members_root=root_members,
             alpha=effective_alpha,
             is_sequel=True,
+            max_discount=max_disc,
+            deadzone_ratio=dz_ratio,
         )
 
         return {
@@ -242,10 +251,10 @@ class FranchiseDAG:
     def get_all_connected_nodes(self, start_node_id: str) -> List[str]:
         if start_node_id not in self.nodes:
             return []
-        visited = set()
-        queue = [start_node_id]
+        visited: Set[str] = set()
+        queue: deque[str] = deque([start_node_id])
         while queue:
-            curr = queue.pop(0)
+            curr = queue.popleft()
             if curr not in visited:
                 visited.add(curr)
                 for child, _ in self.edges.get(curr, []):
@@ -341,17 +350,17 @@ def resolve_franchise_dag_discount(
     aid_str = str(anilist_id) if anilist_id is not None else None
     cur_entry = cache.get(aid_str) if aid_str else None
 
-    if isinstance(cur_entry, dict):
+    if isinstance(cur_entry, dict) and aid_str is not None:
         cur_pop = int(cur_entry.get("popularity") or members or 50000)
         visited: Set[str] = {aid_str}
-        stack: List[Tuple[str, int, str]] = []
+        queue: deque[Tuple[str, int, str]] = deque()
         direct_node_type = "root"
 
         for rel in cur_entry.get("relations") or []:
             rt = rel.get("relationType")
             rid = rel.get("id")
             if rt in ("PREQUEL", "PARENT") and rid:
-                stack.append((str(rid), 1, rt))
+                queue.append((str(rid), 1, rt))
                 if rt == "PARENT":
                     direct_node_type = "side_story"
                 elif direct_node_type == "root":
@@ -367,8 +376,8 @@ def resolve_franchise_dag_discount(
                     "popularity": int(rel.get("popularity") or 0),
                 }
 
-        while stack:
-            cid, dist, _ = stack.pop()
+        while queue:
+            cid, dist, _ = queue.popleft()
             if cid in visited:
                 continue
             visited.add(cid)
@@ -390,7 +399,7 @@ def resolve_franchise_dag_discount(
                             "title": rel.get("title") or "",
                             "popularity": int(rel.get("popularity") or 0),
                         }
-                    stack.append((rid_s, dist + 1, rt))
+                    queue.append((rid_s, dist + 1, rt))
 
         if not ancestors:
             return {
@@ -425,16 +434,16 @@ def resolve_franchise_dag_discount(
                 "franchise_id": str(cur_entry.get("id") or aid_str),
             }
 
-        if "steel ball run" in (title or "").lower():
-            direct_node_type = "spin_off"
         eff_alpha = (0.06 if alpha == 0.10 else alpha * 0.60) if direct_node_type in ("spin_off", "side_story") else alpha
-        max_disc = 0.18 if alpha <= 0.11 else 0.35
+        max_disc = 0.14 if alpha <= 0.11 else 0.35
+        dz_ratio = 0.70 if alpha <= 0.11 else 1.0
         discount, r_funnel = calculate_sequel_funnel_discount(
             members_seq=cur_pop,
             members_root=best_anc_pop,
             alpha=eff_alpha,
             is_sequel=True,
             max_discount=max_disc,
+            deadzone_ratio=dz_ratio,
         )
         return {
             "discount": discount,
@@ -478,7 +487,11 @@ def resolve_franchise_dag_discount(
         }
 
     eff_alpha = 0.12 if node_type == "spin_off" else alpha
-    discount, r_funnel = calculate_sequel_funnel_discount(members, members_root, alpha=eff_alpha, is_sequel=True)
+    max_disc = 0.14 if alpha <= 0.11 else 0.35
+    dz_ratio = 0.70 if alpha <= 0.11 else 1.0
+    discount, r_funnel = calculate_sequel_funnel_discount(
+        members, members_root, alpha=eff_alpha, is_sequel=True, max_discount=max_disc, deadzone_ratio=dz_ratio
+    )
     clean_root = re.sub(r"\b(?:season\s*\d+|part\s*\d+|\d+(?:st|nd|rd|th)\s*season)\b", "", lower_title).strip()
     return {
         "discount": discount,

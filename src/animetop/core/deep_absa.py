@@ -93,7 +93,7 @@ ASPECT_KEYWORDS = {
         "zh": ["作画", "动画", "视觉", "画面", "打戏"],
     },
     "sound": {
-        "en": ["sound", "ost", "music", "soundtrack", "voice", "voice acting", "va", "seiyuu", "op", "ed"],
+        "en": ["sound", "ost", "music", "soundtrack", "voice", "voice acting", "va", "seiyuu", "opening", "ending"],
         "ru": ["звук", "ост", "музыка", "саундтрек", "сейю", "озвучка", "опенинг", "эндинг"],
         "ja": ["音響", "劇伴", "声優", "音楽", "主題歌"],
         "zh": ["配乐", "声优", "音效", "音乐", "配音"],
@@ -126,24 +126,37 @@ _NEG_RE = re.compile("|".join(re.escape(w) for w in _NEG_WORDS))
 _ASPECT_CLAUSE_RES: Tuple[Tuple[str, re.Pattern[str]], ...] = tuple(
     (
         asp,
-        re.compile("|".join(re.escape(kw) for lang_kws in lang_dict.values() for kw in lang_kws)),
+        re.compile(
+            "|".join(
+                (rf"\b{re.escape(kw)}\b" if re.fullmatch(r"[a-z]+", kw) else re.escape(kw))
+                for lang_kws in lang_dict.values()
+                for kw in lang_kws
+            )
+        ),
     )
     for asp, lang_dict in ASPECT_KEYWORDS.items()
 )
 
 
+_IRONY_RES = tuple(re.compile(p, re.IGNORECASE) for p in IRONY_PATTERNS)
+_IRONY_ANY_RE = re.compile("|".join(f"(?:{p})" for p in IRONY_PATTERNS), re.IGNORECASE)
+_PURISM_RES = tuple(re.compile(p, re.IGNORECASE) for p in INDIRECT_PURISM_PATTERNS)
+_PURISM_ANY_RE = re.compile("|".join(f"(?:{p})" for p in INDIRECT_PURISM_PATTERNS), re.IGNORECASE)
+_CONTRAST_SPLIT_RE = re.compile("|".join(f"(?:{p})" for p in CONTRASTIVE_CONJUNCTIONS), re.IGNORECASE)
+
+
 @lru_cache(maxsize=8192)
-def _analyze_text_cached(analyzer: "DeepMultilingualABSA", text: str) -> Tuple[bool, bool, Tuple[str, ...], Tuple[str, ...], Tuple[Tuple[str, float], ...]]:
+def _analyze_text_cached(text: str) -> Tuple[bool, bool, Tuple[str, ...], Tuple[str, ...], Tuple[Tuple[str, float], ...]]:
     if not text or not text.strip():
         return False, False, (), (), tuple((a, 0.0) for a in ASPECT_CATEGORIES)
 
-    ironic_phrases = [m.group(0) for rx in analyzer.irony_regexes if (m := rx.search(text))] if analyzer.irony_any_regex.search(text) else []
+    ironic_phrases = [m.group(0) for rx in _IRONY_RES if (m := rx.search(text))] if _IRONY_ANY_RE.search(text) else []
     has_irony = len(ironic_phrases) > 0
 
-    purism_phrases = [m.group(0) for rx in analyzer.purism_regexes if (m := rx.search(text))] if analyzer.purism_any_regex.search(text) else []
+    purism_phrases = [m.group(0) for rx in _PURISM_RES if (m := rx.search(text))] if _PURISM_ANY_RE.search(text) else []
     has_indirect_purism = len(purism_phrases) > 0
 
-    clauses = analyzer.contrast_split.split(text)
+    clauses = _CONTRAST_SPLIT_RE.split(text)
     aspect_polarity = {a: 0.0 for a in ASPECT_CATEGORIES}
     aspect_counts = {a: 0 for a in ASPECT_CATEGORIES}
 
@@ -152,7 +165,9 @@ def _analyze_text_cached(analyzer: "DeepMultilingualABSA", text: str) -> Tuple[b
         pos_count = len(set(_POS_RE.findall(clause_lower)))
         neg_count = len(set(_NEG_RE.findall(clause_lower)))
 
-        if has_irony:
+        # Invert only the clause that actually contains an ironic phrase (not the entire review)
+        clause_is_ironic = has_irony and bool(_IRONY_ANY_RE.search(clause))
+        if clause_is_ironic:
             pos_count, neg_count = 0, max(neg_count, 1 + pos_count)
 
         score = 1.0 if pos_count > neg_count else (-1.0 if neg_count > pos_count else 0.0)
@@ -186,7 +201,7 @@ class DeepMultilingualABSA:
         """
         Parses a single review text across aspects, irony, and purism.
         """
-        has_irony, has_purism, ironic_tuple, purism_tuple, norm_pairs = _analyze_text_cached(self, text)
+        has_irony, has_purism, ironic_tuple, purism_tuple, norm_pairs = _analyze_text_cached(text)
         return {
             "irony_detected": has_irony,
             "indirect_purism_detected": has_purism,

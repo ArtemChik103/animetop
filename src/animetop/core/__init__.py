@@ -89,7 +89,6 @@ __all__ = [
     "ASPECT_KEYS",
     "ASPECT_LABELS_RU",
     "DEFAULT_ASPECT_WEIGHTS",
-    "LENGTH_COMPLETION_BASELINES",
     "BayesianPreferenceLearner",
     "DeepMultilingualABSA",
     "FranchiseDAG",

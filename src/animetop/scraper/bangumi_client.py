@@ -6,7 +6,6 @@ Provides bilingual localization (Chinese original + Russian analytical translati
 """
 
 import json
-import urllib.parse
 import urllib.request
 from typing import Any, Dict, Optional
 
@@ -68,7 +67,9 @@ class BangumiClient:
 
         for item in raw_items:
             user = item.get("user", {}).get("nickname") or item.get("user", {}).get("username", "BangumiOtaku")
-            rate = item.get("rate", 8)
+            rate = item.get("rate")
+            if rate is None or float(rate) <= 0:
+                continue
             comment_text = item.get("comment", "").strip()
             if not comment_text:
                 continue

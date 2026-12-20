@@ -43,11 +43,11 @@ def compute_cqi_shap_waterfall(
         running += cp_delta
         obs = ", ".join((item.get("cultural") or {}).get("observed_platforms") or ["mal", "anilist"])
         steps.append({
-            "feature": "Кросс-платформенная калибровка (MAD-Z)",
+            "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
             "impact": cp_delta,
             "running_total": round(running, 3),
             "type": "positive" if cp_delta >= 0 else "negative",
-            "description": f"Zero-Drift выравнивание по наблюдаемым платформам ({obs})",
+            "description": f"Выравнивание по наблюдаемым платформам ({obs})",
         })
 
     if abs(rev_adj) >= 0.002:
@@ -137,7 +137,7 @@ def compute_cqi_shap_waterfall(
             "description": f"Эмпирическое остывание нового релиза (возраст {item.get('age_months', 0)} мес.)",
         })
 
-    # Tiny rounding reconciliation if smooth_bound near extreme 9.65+ changed 0.001
+    # Tiny rounding reconciliation so waterfall running_total matches final_cqi exactly
     residual = round(final_cqi - running, 3)
     if abs(residual) >= 0.005:
         steps.append({
@@ -147,6 +147,11 @@ def compute_cqi_shap_waterfall(
             "type": "positive" if residual >= 0 else "negative",
             "description": "Гладкое ограничение шкалы [1.0, 10.0]",
         })
+    elif steps and steps[-1].get("type") != "base" and abs(residual) > 0:
+        # Absorb sub-0.005 rounding noise into the last adjustment step to avoid 9.300 -> 9.299 display jump
+        last = steps[-1]
+        last["impact"] = round(float(last["impact"]) + residual, 3)
+        last["running_total"] = round(final_cqi, 3)
 
     steps.append({
         "feature": "Итоговый CQI",

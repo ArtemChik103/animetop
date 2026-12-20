@@ -123,25 +123,40 @@ def compute_mds_projection(
         for j in range(n):
             b_mat[i][j] = -0.5 * (d_sq[i][j] - row_means[i] - row_means[j] + total_mean)
 
-    # Power iteration with Hotelling deflation to find top eigenvectors
+    # Exact classical MDS via numpy symmetric eigendecomposition (fast & accurate vs Python power iteration)
+    try:
+        import numpy as np
+
+        b_np = np.asarray(b_mat, dtype=np.float64)
+        eigvals, eigvecs = np.linalg.eigh(b_np)
+        order = np.argsort(eigvals)[::-1]
+        coordinates: List[List[float]] = [[0.0] * n_components for _ in range(n)]
+        for comp in range(n_components):
+            if comp < len(order) and eigvals[order[comp]] > 1e-12:
+                scale = float(math.sqrt(float(eigvals[order[comp]])))
+                vec = eigvecs[:, order[comp]]
+                for i in range(n):
+                    coordinates[i][comp] = float(vec[i]) * scale
+        return coordinates
+    except Exception:
+        pass
+
+    # Fallback power iteration with Hotelling deflation
     coordinates = [[0.0] * n_components for _ in range(n)]
     cur_b = [row[:] for row in b_mat]
 
     for comp in range(n_components):
-        # Initialize non-zero vector
         v = [math.sin(float(i + 1) * (comp + 1)) for i in range(n)]
         norm = math.sqrt(sum(x * x for x in v))
         v = [x / norm for x in v]
 
         lambda_val = 0.0
         for _ in range(max_iter):
-            # v_next = cur_b * v
             v_next = [sum(cur_b[i][j] * v[j] for j in range(n)) for i in range(n)]
             norm_next = math.sqrt(sum(x * x for x in v_next))
             if norm_next < 1e-9:
                 break
             v = [x / norm_next for x in v_next]
-            # Rayleigh quotient
             bv = [sum(cur_b[i][j] * v[j] for j in range(n)) for i in range(n)]
             lambda_val = sum(v[i] * bv[i] for i in range(n))
 
@@ -149,15 +164,9 @@ def compute_mds_projection(
             scale = math.sqrt(lambda_val)
             for i in range(n):
                 coordinates[i][comp] = v[i] * scale
-
-            # Deflate cur_b = cur_b - lambda * v * v^T
             for i in range(n):
                 for j in range(n):
                     cur_b[i][j] -= lambda_val * v[i] * v[j]
-        else:
-            # Fallback spread
-            for i in range(n):
-                coordinates[i][comp] = math.sin((i + 1) * (comp + 1)) * 5.0
 
     return coordinates
 
@@ -171,7 +180,6 @@ def classify_title_archetype(item: Dict[str, Any]) -> Dict[str, Any]:
     is_gem = bool(item.get("is_hidden_gem", False) or item.get("gem_bonus", 0.0) >= 0.03)
     sigma = float(item.get("cross_sigma", 1.20))
     is_bombed = bool(item.get("bimodality", {}).get("review_bombing", False))
-    str(item.get("timelessness", {}).get("status", "")).lower()
 
     if is_bombed or sigma >= 1.65:
         return ARCHETYPE_CLUSTERS[3]  # Polarized Battleground
@@ -195,15 +203,15 @@ def compute_season_topological_map(items: List[Dict[str, Any]]) -> Dict[str, Any
     vectors = [extract_feature_vector(it) for it in items]
     coords_3d = compute_mds_projection(vectors, n_components=3)
 
-    # Normalize each component to [-80, 80] range
+    # Normalize uniformly using max spread across axes to preserve Euclidean MDS aspect ratios
     n = len(items)
+    comp_mins = [min(coords_3d[i][c] for i in range(n)) for c in range(3)]
+    comp_maxs = [max(coords_3d[i][c] for i in range(n)) for c in range(3)]
+    comp_mids = [0.5 * (comp_mins[c] + comp_maxs[c]) for c in range(3)]
+    max_spread = max(1e-5, max(comp_maxs[c] - comp_mins[c] for c in range(3)))
     for comp in range(3):
-        vals = [coords_3d[i][comp] for i in range(n)]
-        min_v = min(vals)
-        max_v = max(vals)
-        spread = max(1e-5, max_v - min_v)
         for i in range(n):
-            normalized = ((coords_3d[i][comp] - min_v) / spread) * 160.0 - 80.0
+            normalized = ((coords_3d[i][comp] - comp_mids[comp]) / max_spread) * 160.0
             coords_3d[i][comp] = round(normalized, 2)
 
     nodes = []

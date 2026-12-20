@@ -32,6 +32,7 @@ class CrossPlatformAggregator:
         meta = cultural_meta or {}
         al_score = meta.get("anilist")
         bgm_score = meta.get("bangumi")
+        anidb_score = meta.get("anidb")
         film_score = meta.get("filmarks")
         effective_rev_score = float(rev_score) if rev_score is not None else mal_score
 
@@ -74,6 +75,9 @@ class CrossPlatformAggregator:
         if bgm_score is not None:
             platforms["bangumi"] = {"score": round(float(bgm_score), 2), "reviews_count": 0, "reviews": []}
             quotes["chinese_score"] = round(float(bgm_score), 2)
+        if anidb_score is not None:
+            platforms["anidb"] = {"score": round(float(anidb_score), 2), "reviews_count": 0, "reviews": []}
+            quotes["anidb_score"] = round(float(anidb_score), 2)
         if film_score is not None:
             platforms["filmarks"] = {
                 "score_5": round(float(film_score), 2),
@@ -116,7 +120,7 @@ class CrossPlatformAggregator:
                 "platform_averages": {},
             }
 
-        priors = {"mal": 0.45, "anilist": 0.35, "bangumi": 0.20, "filmarks": 0.20}
+        priors = {"mal": 0.45, "anilist": 0.35, "bangumi": 0.25, "anidb": 0.20, "filmarks": 0.20}
         avail_w = {k: priors.get(k, 0.25) for k in cal_scores}
         w_sum = sum(avail_w.values()) or 1.0
         norm_w = {k: v / w_sum for k, v in avail_w.items()}

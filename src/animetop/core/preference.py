@@ -425,17 +425,19 @@ def dpp_diverse_recommendation(
     # Exponentiate quality score for DPP quality factor q_i = exp(score / 2.5)
     qualities = [math.exp(c["pers_score"] / 2.5) for c in candidates]
 
-    # 2. Build pairwise similarity matrix
+    # 2. Build pairwise similarity matrix (PSD-safe multiplicative blend; higher diversity_tradeoff -> stronger repulsion)
     similarity_matrix = [[1.0] * n for _ in range(n)]
+    genre_factor = 0.85 if diversity_tradeoff > 0 else 1.0
+    exp_p = max(0.25, min(4.0, 2.0 * float(diversity_tradeoff)))
     for i in range(n):
         for j in range(i + 1, n):
             # Base similarity on aspect profile
             sim = _aspect_cosine_similarity(candidates[i]["vector"], candidates[j]["vector"])
-            # Extra similarity penalty if same genre
-            if candidates[i]["genre"] == candidates[j]["genre"]:
-                sim = min(1.0, sim + 0.15)
-            # Apply diversity tradeoff exponent
-            sim_dpp = sim ** (1.0 / max(0.1, diversity_tradeoff))
+            # Downweight cross-genre similarity slightly (preserves PSD better than additive +0.15)
+            if candidates[i]["genre"] != candidates[j]["genre"]:
+                sim *= genre_factor
+            # Higher diversity_tradeoff shrinks off-diagonal similarity^exp_p -> more diverse subset
+            sim_dpp = max(0.0, min(1.0, sim)) ** exp_p
             similarity_matrix[i][j] = sim_dpp
             similarity_matrix[j][i] = sim_dpp
 

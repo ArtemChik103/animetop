@@ -119,8 +119,6 @@ class _StaticDashboardHandler(http.server.SimpleHTTPRequestHandler):
             st = os.stat(fs_path)
             if st.st_size < 1024:
                 return super().send_head()
-            with open(fs_path, "rb") as src_f:
-                raw_bytes = src_f.read()
         except OSError:
             return super().send_head()
 
@@ -128,6 +126,11 @@ class _StaticDashboardHandler(http.server.SimpleHTTPRequestHandler):
         with self._GZIP_CACHE_LOCK:
             compressed = self._GZIP_CACHE.get(cache_key)
         if compressed is None:
+            try:
+                with open(fs_path, "rb") as src_f:
+                    raw_bytes = src_f.read()
+            except OSError:
+                return super().send_head()
             compressed = gzip.compress(raw_bytes, compresslevel=5)
             with self._GZIP_CACHE_LOCK:
                 if len(self._GZIP_CACHE) >= self._GZIP_CACHE_MAX_ENTRIES:
@@ -193,14 +196,17 @@ def cmd_export(args: argparse.Namespace) -> None:
                 f.write(xml_content)
         print(f"Exported {len(anime_data)} titles to XML: {target}")
     elif fmt == "json":
+        from .core.enricher import strip_heavy_frontend_fields
+
         default_out = os.path.join(base_dir, "public", "animetop_export.json")
         target = out_path or default_out
+        export_payload = strip_heavy_frontend_fields(anime_data) if not out_path else anime_data
         with open(target, "w", encoding="utf-8") as f:
-            json.dump(anime_data, f, ensure_ascii=False, indent=2)
+            json.dump(export_payload, f, ensure_ascii=False, indent=None if not out_path else 2)
         dist_out = os.path.join(base_dir, "dist", "animetop_export.json")
         if os.path.exists(os.path.dirname(dist_out)):
             with open(dist_out, "w", encoding="utf-8") as f:
-                json.dump(anime_data, f, ensure_ascii=False, indent=2)
+                json.dump(export_payload, f, ensure_ascii=False, indent=None if not out_path else 2)
         print(f"Exported {len(anime_data)} titles to JSON: {target}")
     else:
         print(f"Unsupported format: {fmt}", file=sys.stderr)
@@ -268,6 +274,10 @@ def cmd_enrich(args: argparse.Namespace) -> None:
             if os.path.exists(os.path.dirname(target_path)):
                 with open(target_path, "w", encoding="utf-8") as tf:
                     json.dump(compact, tf, ensure_ascii=False)
+        xml_path = os.path.join(base_dir, "public", "animetop_export.xml")
+        if os.path.exists(os.path.dirname(xml_path)):
+            with open(xml_path, "w", encoding="utf-8") as xf:
+                xf.write(generate_mal_xml(selected, collection_label="Лето 2026"))
 
     print(f"Enriched {len(selected)} items (from {len(items)} candidates) -> {out_file}")
 

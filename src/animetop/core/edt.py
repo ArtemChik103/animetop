@@ -114,7 +114,8 @@ def apply_cohort_edt_quantiles(items: List[Dict[str, Any]], top_fraction: float 
         edt = it["edt"]
         d = edt["disconfirmation_d"]
         p = edt["perceived_p"]
-        delta_vs_mal = float(it.get("delta") if it.get("delta") is not None else (p - float(it.get("mal_score") or p)))
+        raw_delta = it.get("delta")
+        delta_vs_mal = float(raw_delta) if raw_delta is not None else (p - float(it.get("mal_score") or p))
         mal_sc = float(it.get("mal_score") or p)
         edt["disconfirmation_z"] = round(z, 3)
 

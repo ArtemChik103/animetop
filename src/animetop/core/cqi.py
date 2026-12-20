@@ -146,18 +146,26 @@ def _histogram_stats_from_counts(hist_counts: Dict[int, int]) -> Optional[Dict[s
 def _parse_histogram_buckets(raw_dist: Optional[Dict[Any, int]], scale_100: Optional[bool] = None) -> Dict[int, int]:
     hist_counts: Dict[int, int] = {}
     if isinstance(raw_dist, dict) and raw_dist:
-        keys_int = [int(k) for k in raw_dist.keys() if raw_dist[k] is not None and int(raw_dist[k]) > 0]
-        if not keys_int:
+        parsed_pairs: List[Tuple[int, int]] = []
+        for k, v in raw_dist.items():
+            if v is None:
+                continue
+            try:
+                ki = int(k)
+                vi = int(v)
+            except (TypeError, ValueError):
+                continue
+            if vi > 0:
+                parsed_pairs.append((ki, vi))
+        if not parsed_pairs:
             return hist_counts
+        keys_int = [k for k, _ in parsed_pairs]
         # AniList histograms span 10..100 (multiples of 10), whereas MAL uses 1..10 directly!
         is_100 = (max(keys_int) > 10) if scale_100 is None else scale_100
-        for k, v in raw_dist.items():
-            if v is None or int(v) <= 0:
-                continue
-            bucket = int(k)
+        for bucket, vi in parsed_pairs:
             score_10 = bucket // 10 if (is_100 and bucket >= 10 and bucket % 10 == 0) else bucket
             score_10 = max(1, min(10, score_10))
-            hist_counts[score_10] = hist_counts.get(score_10, 0) + int(v)
+            hist_counts[score_10] = hist_counts.get(score_10, 0) + vi
     return hist_counts
 
 
@@ -228,12 +236,26 @@ def calculate_histogram_war_metrics(
     else:
         is_war = bool(al_war or mal_war)
 
-    # Report the stronger polarization stats when WAR triggers on MAL (or combined)
-    display_stats = mal_stats if (mal_war and not al_war and mal_stats is not None) else primary
-    if mal_war and not al_war:
+    # Prefer the largest observed histogram for display stats when WAR isn't exclusive to one platform
+    if mal_stats is not None and al_stats is not None:
+        larger_stats = mal_stats if mal_stats["total"] >= al_stats["total"] else al_stats
+        larger_label = "MAL" if mal_stats["total"] >= al_stats["total"] else "AniList"
+    else:
+        larger_stats = mal_stats or al_stats or primary
+        larger_label = "MAL" if mal_stats else ("AniList" if al_stats else hist_platform)
+
+    if mal_war and not al_war and mal_stats is not None:
+        display_stats = mal_stats
         hist_platform = "MAL"
+    elif al_war and not mal_war and al_stats is not None:
+        display_stats = al_stats
+        hist_platform = "AniList"
     elif mal_war and al_war:
+        display_stats = larger_stats
         hist_platform = "MAL + AniList"
+    else:
+        display_stats = larger_stats
+        hist_platform = larger_label
 
     max_p1 = max(al_stats["p_1"] if al_stats else 0.0, mal_stats["p_1"] if mal_stats else 0.0, primary["p_1"])
     max_plow = max(al_stats["p_low"] if al_stats else 0.0, mal_stats["p_low"] if mal_stats else 0.0, primary["p_low"])
@@ -244,15 +266,14 @@ def calculate_histogram_war_metrics(
         else ("Умеренный разброс" if display_stats["std"] >= 1.35 else "Устойчивый консенсус")
     )
 
-    # WAR-independent scoring statistics: sum observed vote counts across platforms
-    # and take std from the largest observed histogram so WAR never alters CQI/CQI_rank.
-    scoring_total_votes = (al_stats["total"] if al_stats else 0) + (mal_stats["total"] if mal_stats else 0)
-    if scoring_total_votes == 0:
-        scoring_total_votes = primary["total"]
+    # WAR-independent scoring statistics: use the largest observed histogram (avoid double-counting
+    # overlapping MAL+AniList users) so WAR never alters CQI/CQI_rank and SE_sample isn't artificially shrunk.
     if al_stats is not None and mal_stats is not None:
         scoring_std_src = mal_stats if mal_stats["total"] >= al_stats["total"] else al_stats
+        scoring_total_votes = max(al_stats["total"], mal_stats["total"])
     else:
         scoring_std_src = mal_stats or al_stats or primary
+        scoring_total_votes = scoring_std_src["total"]
 
     return {
         "is_bimodal": is_bimodal,
@@ -349,8 +370,11 @@ def calculate_length_adjusted_retention(
     drop_rate_pct = round((d / float(max(1.0, c + d + cur + p))) * 100.0, 1)
     retention_pct = round(cr * 100.0, 1)
 
-    # Centered adjustment: penalize excess drops beyond -0.04 of length norm; slight reward above +0.02
-    if is_ongoing and (c + d) < 500:
+    # Centered adjustment: penalize excess drops beyond -0.04 of length norm; slight reward above +0.02.
+    # For ongoing titles, require enough COMPLETED entries (>= 500) before rewarding completion rate.
+    if is_ongoing and c < 500 and delta_cr > 0.0:
+        adj = 0.0
+    elif is_ongoing and (c + d) < 500:
         adj = 0.0
     elif delta_cr < -0.04:
         adj = max(-0.15, 0.80 * (delta_cr + 0.04))
@@ -547,14 +571,15 @@ def compute_cohort_passion_scores(
     items: List[Dict[str, Any]],
     max_bonus: float = 0.18,
     gateway_model: Optional[Tuple[float, float, float]] = None,
+    ref_norm: Optional[Tuple[float, float]] = None,
 ) -> None:
     """
-    Computes Gateway-Adjusted Cult Residual across the cohort:
+    Computes Gateway-Adjusted Cult Residual across items:
         CultResidual_i = ln(Passion_i) - (a + b1 * ln(N_members_root) + b2 * Base_ref)
         passion_z = MAD_Z(CultResidual_i)
         passion_adj = max_bonus * tanh(passion_z / 2.2)
-    Neutralizes the 'first-anime' bias of mega-hits (FMA:B, Death Note, Steins;Gate) so cult
-    niche works (LoGH, Mononoke, Tatami Galaxy, Ping Pong, Joe 2) earn the devotion signal.
+    When ref_norm=(median, scale) is provided, normalization is strictly Zero-Drift
+    (identical scores across seasonal, annual, and all-time collections).
     """
     import statistics as _stats
 
@@ -578,7 +603,7 @@ def compute_cohort_passion_scores(
             ln_prs.append(math.log(max(1e-5, pr)))
             valid_idxs.append(idx)
 
-    if len(valid_idxs) < 5:
+    if len(valid_idxs) < (1 if ref_norm is not None else 5):
         for it in items:
             it["passion_z"] = 0.0
             it["cult_residual"] = 0.0
@@ -595,10 +620,13 @@ def compute_cohort_passion_scores(
         expected = a + b1 * lp + b2 * sc
         residuals[idx] = lpr - expected
 
-    res_vals = list(residuals.values())
-    med = _stats.median(res_vals)
-    mad = max(0.15, _stats.median([abs(x - med) for x in res_vals]))
-    scale = 1.4826 * mad
+    if ref_norm is not None:
+        med, scale = float(ref_norm[0]), max(0.15, float(ref_norm[1]))
+    else:
+        res_vals = list(residuals.values())
+        med = _stats.median(res_vals)
+        mad = max(0.15, _stats.median([abs(x - med) for x in res_vals]))
+        scale = 1.4826 * mad
 
     for idx, it in enumerate(items):
         if idx not in residuals:
@@ -648,12 +676,13 @@ def compute_cohort_peak_intensity(
     items: List[Dict[str, Any]],
     max_bonus: float = 0.18,
     peak_curve: Optional[Tuple[float, float, float]] = None,
+    ref_norm: Optional[Tuple[float, float]] = None,
 ) -> None:
     """
     Computes 'Excess 10s' PeakIntensity from real 1-10 histograms (excluding WAR 1/10 votes):
         PeakIntensity_i = p_10,i - p_10_hat(mean_clean_i)
         peak_adj = max_bonus * tanh(Z_MAD(PeakIntensity_i) / 2.0)
-    Rewards bold, polarizing 10/10 masterpieces over safe 'all 8-9s' consensus titles.
+    When ref_norm=(median, scale) is provided, normalization is strictly Zero-Drift across collections.
     """
     import statistics as _stats
 
@@ -678,7 +707,7 @@ def compute_cohort_peak_intensity(
         p10 = hist.get(10, 0) / float(clean_tot)
         raw_rows.append((idx, mean_clean, p10))
 
-    if len(raw_rows) < 5:
+    if len(raw_rows) < (1 if ref_norm is not None else 5):
         for it in items:
             it["peak_excess"] = 0.0
             it["peak_z"] = 0.0
@@ -699,10 +728,13 @@ def compute_cohort_peak_intensity(
         expected = max(0.0, min(0.95, a + b * mc + c * mc * mc))
         excess_map[idx] = p10 - expected
 
-    ex_vals = list(excess_map.values())
-    med = _stats.median(ex_vals)
-    mad = max(0.015, _stats.median([abs(x - med) for x in ex_vals]))
-    scale = 1.4826 * mad
+    if ref_norm is not None:
+        med, scale = float(ref_norm[0]), max(0.022, float(ref_norm[1]))
+    else:
+        ex_vals = list(excess_map.values())
+        med = _stats.median(ex_vals)
+        mad = max(0.015, _stats.median([abs(x - med) for x in ex_vals]))
+        scale = 1.4826 * mad
 
     for idx, it in enumerate(items):
         if idx not in excess_map:
@@ -715,6 +747,70 @@ def compute_cohort_peak_intensity(
         it["peak_excess"] = round(ex, 4)
         it["peak_z"] = round(pz, 3)
         it["peak_adj"] = round(float(max_bonus) * math.tanh(pz / 2.0), 4)
+
+
+def fit_passion_residual_norm(
+    al_cache: Optional[Dict[str, Any]],
+    gateway_model: Optional[Tuple[float, float, float]],
+) -> Optional[Tuple[float, float]]:
+    """Computes global (median, 1.4826*MAD) of CultResidual over AniList cache for Zero-Drift scoring."""
+    import statistics as _stats
+
+    if not isinstance(al_cache, dict) or gateway_model is None:
+        return None
+    a, b1, b2 = gateway_model
+    res_vals: List[float] = []
+    for ae in al_cache.values():
+        if not isinstance(ae, dict):
+            continue
+        fav = int(ae.get("favourites") or 0)
+        sd = ae.get("statusDistribution") or {}
+        comp = int(sd.get("COMPLETED") or 0)
+        cur = int(sd.get("CURRENT") or 0)
+        pop = int(ae.get("popularity") or 0)
+        sc = float(ae.get("meanScore") or ae.get("averageScore") or 0.0) / 10.0
+        if fav >= 5 and (comp + cur) >= 100 and pop >= 500 and sc >= 4.0:
+            denom = (comp + cur) if (ae.get("status") == "RELEASING" and comp < cur) else max(comp, 1)
+            pr = fav / (float(denom) + 500.0)
+            res_vals.append(math.log(max(1e-5, pr)) - (a + b1 * math.log(float(pop)) + b2 * sc))
+    if len(res_vals) < 50:
+        return None
+    med = _stats.median(res_vals)
+    mad = max(0.15, _stats.median([abs(x - med) for x in res_vals]))
+    return (round(float(med), 5), round(1.4826 * float(mad), 5))
+
+
+def fit_peak_intensity_norm(
+    mal_stats_cache: Optional[Dict[str, Dict[str, int]]],
+    peak_curve: Optional[Tuple[float, float, float]],
+) -> Optional[Tuple[float, float]]:
+    """Computes global (median, 1.4826*MAD) of Excess-10s PeakIntensity over cached MAL histograms."""
+    import statistics as _stats
+
+    if not isinstance(mal_stats_cache, dict) or peak_curve is None:
+        return None
+    a, b, c = peak_curve
+    ex_vals: List[float] = []
+    for raw_d in mal_stats_cache.values():
+        counts = _parse_histogram_buckets(raw_d, scale_100=False)
+        tot = sum(counts.values())
+        if tot < 200:
+            continue
+        p1 = counts.get(1, 0) / float(tot)
+        p2 = counts.get(2, 0) / float(tot)
+        is_war_tail = (p1 >= 0.021 and p1 >= 3.0 * max(0.001, p2))
+        clean_tot = sum(v for k, v in counts.items() if not (is_war_tail and k == 1))
+        if clean_tot < 100:
+            continue
+        mc = sum(k * v for k, v in counts.items() if not (is_war_tail and k == 1)) / float(clean_tot)
+        p10 = counts.get(10, 0) / float(clean_tot)
+        expected = max(0.0, min(0.95, a + b * mc + c * mc * mc))
+        ex_vals.append(p10 - expected)
+    if len(ex_vals) < 30:
+        return None
+    med = _stats.median(ex_vals)
+    mad = max(0.015, _stats.median([abs(x - med) for x in ex_vals]))
+    return (round(float(med), 5), round(1.4826 * float(mad), 5))
 
 
 def calculate_niche_lift(

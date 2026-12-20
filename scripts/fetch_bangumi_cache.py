@@ -21,12 +21,18 @@ _STRIP_RE = re.compile(r"[\s\W_]+", re.UNICODE)
 
 
 def _norm(s: str) -> str:
-    # Fullwidth ASCII -> ASCII digits/letters
+    # Fullwidth ASCII -> ASCII digits/letters + Roman numerals
+    roman_map = {
+        "Ⅰ": "i", "Ⅱ": "ii", "Ⅲ": "iii", "Ⅳ": "iv", "Ⅴ": "v",
+        "Ⅵ": "vi", "Ⅶ": "vii", "Ⅷ": "viii", "Ⅸ": "ix", "Ⅹ": "x",
+    }
     out = []
     for ch in s or "":
         code = ord(ch)
         if 0xFF01 <= code <= 0xFF5E:
             out.append(chr(code - 0xFEE0))
+        elif ch in roman_map:
+            out.append(roman_map[ch])
         else:
             out.append(ch)
     return _STRIP_RE.sub("", "".join(out)).lower()
@@ -164,22 +170,26 @@ def fetch_one(item: Dict[str, Any], al_cache: Dict[str, Any]) -> Tuple[str, Opti
         keywords.append(jp)
     if en and en != jp:
         keywords.append(en)
-    # Remove trailing season/fullwidth clutter as backup keyword
-    if jp and len(jp) > 5:
-        jp_base = re.sub(r"[（(][^）)]*[）)]", "", jp).strip()
-        if jp_base and jp_base not in keywords:
-            keywords.append(jp_base)
+    # Also retry without date filter when JP matches closely
+    jp_clean = re.sub(r"[（(][^）)]*[）)]", "", jp).strip()
+    if jp_clean and jp_clean not in keywords:
+        keywords.append(jp_clean)
+    if en and ":" in en:
+        en_short = en.split(":", 1)[0].strip()
+        if len(en_short) >= 4 and en_short not in keywords:
+            keywords.append(en_short)
 
-    for kw in keywords[:2]:
+    for kw in keywords[:3]:
         res = _bgm_query(kw, air_range)
         candidates.extend(res)
         if any(_score_candidate(c, en, jp, al_date, al_format) >= 120.0 for c in res):
             break
         time.sleep(0.10)
 
-    if not candidates and air_range:
-        for kw in keywords[:1]:
+    if not any(_score_candidate(c, en, jp, al_date, al_format) > 45.0 for c in candidates):
+        for kw in keywords[:2]:
             candidates.extend(_bgm_query(kw, None))
+            time.sleep(0.10)
 
     seen_ids = set()
     best_cand = None

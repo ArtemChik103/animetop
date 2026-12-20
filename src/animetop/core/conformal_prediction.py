@@ -1,6 +1,7 @@
 """
-Distribution-Free Split Conformal Prediction Intervals for Anime Quality Auditing.
-Provides finite-sample uncertainty intervals over observed review scores without IVDD path-dependency.
+Empirical Residual Quantile Uncertainty Intervals for Anime Quality Auditing.
+Note: computed in-sample over observed review scores (not strict held-out split conformal),
+so formal finite-sample distribution-free coverage guarantees are marked False.
 """
 
 import math
@@ -61,6 +62,7 @@ def run_conformal_prediction_pipeline(
         "conformal_interval_95": res_95["interval"],
         "conformal_interval_90": res_90["interval"],
         "margin_95": res_95["margin"],
-        "coverage_guaranteed": True,
+        "coverage_guaranteed": False,
         "empirical_coverage": res_95["empirical_coverage"],
+        "method": "in_sample_residual_quantile",
     }

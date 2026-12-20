@@ -110,18 +110,24 @@ def calculate_hdi_95(
 ) -> Tuple[float, float]:
     n_eff = effective_n if effective_n is not None and effective_n > 0 else float(max(1, sample_size))
     df = max(nu, n_eff - 1.0) if n_eff > 1 else nu
-    if df <= 2.0:
-        t_crit = 2.920
-    elif df <= 4.0:
-        t_crit = 2.776
-    elif df <= 10.0:
-        t_crit = 2.228
-    elif df <= 20.0:
-        t_crit = 2.086
-    else:
-        t_crit = 1.960
+    try:
+        from scipy.stats import t as _student_t_dist
+        t_crit = float(_student_t_dist.ppf(0.975, df))
+    except Exception:
+        if df <= 2.0:
+            t_crit = 4.303
+        elif df <= 4.0:
+            t_crit = 2.776
+        elif df <= 10.0:
+            t_crit = 2.228
+        elif df <= 20.0:
+            t_crit = 2.086
+        else:
+            t_crit = 1.960
 
-    se = sigma / math.sqrt(max(1.0, n_eff))
+    # Asymptotic MLE variance inflation factor for Student-t location: sqrt((nu + 3) / (nu + 1))
+    fisher_factor = math.sqrt((nu + 3.0) / (nu + 1.0)) if nu > 0 else 1.0
+    se = (sigma * fisher_factor) / math.sqrt(max(1.0, n_eff))
     margin = t_crit * se
     return round(max(1.0, mu - margin), 3), round(min(10.0, mu + margin), 3)
 
@@ -165,12 +171,15 @@ def compute_robust_bayesian_summary(
     reviews_data: Optional[List[Dict[str, Any]]] = None,
     nu: float = 4.0,
     reviewer_baselines: Optional[Dict[str, Any]] = None,
+    extra_scores: Optional[List[float]] = None,
 ) -> Dict[str, Any]:
     """
-    Computes robust Student-t summary with exogenous weights, optional Reviewer Mean-Centering
-    (from real repeat-author histories), and Kish effective N.
+    Computes robust Student-t summary with proxy credibility weights (helpfulness/length/meme),
+    optional Reviewer Mean-Centering (from real repeat-author histories), and Kish effective N.
+    Unauthored extra_scores (e.g. historical parquet ratings) are appended with neutral weight 1.0
+    so authored reviews never silently lose mean-centering or credibility weights.
     """
-    if not scores:
+    if not scores and not extra_scores:
         return {
             "student_t_mean": 7.50,
             "student_t_scale": 1.00,
@@ -213,10 +222,23 @@ def compute_robust_bayesian_summary(
             w *= 1.0 + 0.20 * math.log1p(max(0, upvotes))
             exog_w.append(w)
 
-    mu_t, sigma_t, kish_n, eff_weights = estimate_weighted_student_t(eff_scores, exogenous_weights=exog_w, nu=nu)
+    if extra_scores:
+        clean_extra = [float(x) for x in extra_scores if x is not None and 1.0 <= float(x) <= 10.0]
+        if clean_extra:
+            base_w_list = exog_w if exog_w is not None else [1.0] * len(eff_scores)
+            eff_scores = eff_scores + clean_extra
+            exog_w = base_w_list + [1.0] * len(clean_extra)
+
+    mu_t, sigma_t, kish_n, _eff_weights = estimate_weighted_student_t(eff_scores, exogenous_weights=exog_w, nu=nu)
     hdi_low, hdi_high = calculate_hdi_95(mu_t, sigma_t, sample_size=len(eff_scores), effective_n=kish_n, nu=nu)
-    outliers_count = sum(1 for w in eff_weights if w < 0.65)
-    outlier_ratio = round(outliers_count / float(len(eff_scores)), 3)
+    # Count genuine Student-t rating outliers independently of base credibility weights
+    # (so low-weight funny/meme reviews matching consensus are not falsely flagged as outliers).
+    outliers_count = sum(
+        1
+        for x in eff_scores
+        if ((nu + 1.0) / (nu + ((x - mu_t) / max(0.25, sigma_t)) ** 2)) < 0.65
+    )
+    outlier_ratio = round(outliers_count / float(max(1, len(eff_scores))), 3)
 
     entropy_vals = []
     if reviews_data:

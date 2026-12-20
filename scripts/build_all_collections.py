@@ -176,16 +176,26 @@ def build_collection(collection_id: str, raw_items: List[Dict[str, Any]], max_it
 
 
 def _dump_json_fast(path: str, payload: Any, pretty: bool = False) -> None:
+    tmp_path = f"{path}.{os.getpid()}.tmp"
     if _orjson is not None:
         opts = _orjson.OPT_INDENT_2 if pretty else 0
-        with open(path, "wb") as bf:
-            bf.write(_orjson.dumps(payload, option=opts))
-        return
-    with open(path, "w", encoding="utf-8") as f:
-        if pretty:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
-        else:
-            json.dump(payload, f, ensure_ascii=False)
+        raw = _orjson.dumps(payload, option=opts)
+        with open(tmp_path, "wb") as bf:
+            bf.write(raw)
+    else:
+        with open(tmp_path, "w", encoding="utf-8") as f:
+            if pretty:
+                json.dump(payload, f, ensure_ascii=False, indent=2)
+            else:
+                json.dump(payload, f, ensure_ascii=False)
+    for attempt in range(5):
+        try:
+            os.replace(tmp_path, path)
+            return
+        except OSError:
+            if attempt >= 4:
+                raise
+            time.sleep(0.2 * (attempt + 1))
 
 
 def _load_json_fast(path: str) -> Any:
@@ -214,6 +224,18 @@ def _load_raw_candidates_for_spec(spec: Dict[str, Any], cand_dir: str) -> List[D
         return get_summer_2026_candidates()
     if cid == "2026-fall":
         return get_fall_2026_ongoing_raw()
+    if cid in ("era-2010s", "era-2000s", "era-classic"):
+        al_cache = _load_json_fast(os.path.join(base_dir, "data", "anilist_metadata_cache.json"))
+        all_time_raw = _load_raw_candidates_for_spec({"id": "all-time"}, cand_dir)
+        y_min, y_max = (2010, 2019) if cid == "era-2010s" else ((2000, 2009) if cid == "era-2000s" else (1970, 1999))
+        filtered = []
+        for it in all_time_raw:
+            ae = al_cache.get(str(it.get("anilist_id") or it.get("id"))) or {}
+            y = (ae.get("startDate") or {}).get("year") or it.get("release_year") or it.get("year")
+            if y and str(y).isdigit() and y_min <= int(y) <= y_max:
+                filtered.append(it)
+        print(f"Loaded {len(filtered)} era candidates ({y_min}-{y_max}) for {cid}")
+        return filtered
     return get_year_top_raw(int(spec["year"]))
 
 
@@ -465,6 +487,52 @@ def main():
             "target_count": 50,
             "raw_loader": lambda: get_year_top_raw(2020),
         },
+        # 4. Classic Era Archives (derived cleanly from verified All-Time pool — zero drift)
+        {
+            "id": "era-2010s",
+            "file_name": "era_2010s.json",
+            "label": "Эпоха 2010–2019",
+            "group": "classic_eras",
+            "type": "era",
+            "icon": "",
+            "year": "2010–2019",
+            "season": None,
+            "status": "Classic Era",
+            "status_badge": "Золотая декада 2010-х",
+            "description": "Топ-50 лучших аниме десятилетия 2010–2019 по версии Honest CQI v1.4 (Врата Штейна, Hunter × Hunter 2011, Сказ о четырёх с половиной татами, Мартовский лев 2, Пинг-Понг, Моногатари).",
+            "target_count": 50,
+            "raw_loader": get_all_time_top100_raw,
+        },
+        {
+            "id": "era-2000s",
+            "file_name": "era_2000s.json",
+            "label": "Эпоха 2000–2009",
+            "group": "classic_eras",
+            "type": "era",
+            "icon": "",
+            "year": "2000–2009",
+            "season": None,
+            "status": "Classic Era",
+            "status_badge": "Культовые 2000-е",
+            "description": "Топ-30 главных шедевров 2000–2009 (Кланнад: Продолжение, Стальной алхимик: Братство, Монстр, НАНА, Гинтама, Гуррен-Лаганн, Мастер муси, Код Гиас).",
+            "target_count": 30,
+            "raw_loader": get_all_time_top100_raw,
+        },
+        {
+            "id": "era-classic",
+            "file_name": "era_1980_1999.json",
+            "label": "Классика 1970–1999",
+            "group": "classic_eras",
+            "type": "era",
+            "icon": "",
+            "year": "1970–1999",
+            "season": None,
+            "status": "Classic Era",
+            "status_badge": "Фундамент жанра",
+            "description": "Топ-20 вечной классики до 2000 года (Легенда о героях Галактики, Завтрашний Джо 2, Ковбой Бибоп, Крутой учитель Онидзука, Берсерк, Конец Евангелиона, Утэна).",
+            "target_count": 20,
+            "raw_loader": get_all_time_top100_raw,
+        },
     ]
 
     manifest = []
@@ -544,6 +612,11 @@ def main():
                     "country": it.get("country") or "JP",
                     "is_donghua": bool(it.get("is_donghua")),
                     "format_type": it.get("format_type") or it.get("category") or "TV",
+                    "tropes": it.get("tropes") or [],
+                    "tags_top": it.get("tags_top") or [],
+                    "rating_timeline": it.get("rating_timeline") or [],
+                    "timeline_trend": it.get("timeline_trend"),
+                    "members": it.get("members"),
                     "mal_score": it.get("mal_score"),
                     "cqi": it.get("cqi"),
                     "cqi_rank": it.get("cqi_rank"),
@@ -551,18 +624,34 @@ def main():
                     "ci_95": it.get("ci_95"),
                     "kemeny_rank": it.get("kemeny_rank"),
                     "aspects": it.get("aspects"),
+                    "aspect_mentions": it.get("aspect_mentions"),
+                    "aspect_confidence": it.get("aspect_confidence"),
                     "aspect_score": it.get("aspect_score"),
                     "absa_source": it.get("absa_source"),
+                    "absa_is_llm": bool(it.get("absa_is_llm")),
                     "cultural": it.get("cultural"),
                     "retention": {"retention_rate": (it.get("retention") or {}).get("retention_rate")},
                     "sequel_info": {
                         "is_sequel": bool((it.get("sequel_info") or {}).get("is_sequel")),
                         "franchise_id": (it.get("sequel_info") or {}).get("franchise_id"),
                         "root_title": (it.get("sequel_info") or {}).get("root_title"),
+                        "members_root": (it.get("sequel_info") or {}).get("members_root"),
                         "depth": (it.get("sequel_info") or {}).get("depth", 0),
                         "discount": (it.get("sequel_info") or {}).get("discount", 0.0),
                     },
-                    "preset_scores": it.get("preset_scores"),
+                    "why_loved": it.get("why_loved") or "",
+                    "main_complaint": it.get("main_complaint") or "",
+                    "similar_to": it.get("similar_to") or [],
+                    "rev_adj": it.get("rev_adj"),
+                    "passion_adj": it.get("passion_adj"),
+                    "peak_adj": it.get("peak_adj"),
+                    "niche_adj": it.get("niche_adj"),
+                    "is_hidden_gem": bool(it.get("is_hidden_gem")),
+                    "preset_scores": {
+                        pk: {"cqi": pv.get("cqi"), "cqi_rank": pv.get("cqi_rank"), "delta": pv.get("delta")}
+                        for pk, pv in (it.get("preset_scores") or {}).items()
+                        if isinstance(pv, dict)
+                    },
                     "collection_id": cid,
                 }
             if existing is not None and cid not in existing.get("collections", []):

@@ -141,11 +141,11 @@ def test_histogram_war_strict_and_edt_top_quantile():
     war_mal = calculate_histogram_war_metrics(score_distribution=calm_hist, mal_score_distribution=bombed_mal)
     assert war_mal["review_bombing"] is True
     assert war_mal["histogram_platform"] == "MAL"
-    # WAR flag must NOT change scoring_total_votes rule (always sum of observed platforms)
-    assert war_calm_mal["scoring_total_votes"] == sum(calm_hist.values()) + sum(calm_mal.values())
-    assert war_mal["scoring_total_votes"] == sum(calm_hist.values()) + sum(bombed_mal.values())
+    # WAR flag must NOT change scoring_total_votes rule (always max observed histogram, no double-counting)
+    assert war_calm_mal["scoring_total_votes"] == max(sum(calm_hist.values()), sum(calm_mal.values()))
+    assert war_mal["scoring_total_votes"] == max(sum(calm_hist.values()), sum(bombed_mal.values()))
     # Largest histogram governs scoring_std regardless of WAR
-    assert war_calm_mal["scoring_std"] == war_calm_mal["std"] or war_calm_mal["scoring_total_votes"] > war_calm_mal["total_votes"]
+    assert war_calm_mal["scoring_std"] == war_calm_mal["std"]
 
     cohort = [
         {"mal_score": 8.0 + 0.05 * i, "cqi": 8.0 + (0.08 * i if i >= 22 else 0.04 * i), "members": 200000}
@@ -218,11 +218,11 @@ def test_top100_calibrated_sanity_invariants():
     assert 2 <= len(wars) <= 15, f"Unexpected WAR count in Top-100: {len(wars)} ({wars})"
     assert not any("spirited away" in w or "rakugo" in w for w in wars)
 
-    # Full BFS must reach Bakemonogatari root for Owarimonogatari S2
+    # Full BFS must reach Bakemonogatari root for Owarimonogatari S2 (gentle deadzone_ratio=0.70 yields ~0.067)
     owari = next(x for x in top100 if "owarimonogatari second season" in x["en"].lower())
     assert owari["sequel_info"]["depth"] >= 6
     assert "bakemonogatari" in owari["sequel_info"]["root_title"].lower()
-    assert owari["sequel_info"]["discount"] >= 0.08
+    assert owari["sequel_info"]["discount"] >= 0.05
     # All 3 interactive presets must exist on every Top-100 title with distinct ranking behavior
     assert {"curator", "critics", "hall_of_fame"} <= set((owari.get("preset_scores") or {}).keys())
 

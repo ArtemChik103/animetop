@@ -53,15 +53,30 @@ def compute_kendall_w(
         p: scs for p, scs in platform_scores.items() if len(scs) >= max(2, len(candidate_keys) // 2)
     }
     m = len(valid_platforms)
-    n = len(candidate_keys)
-    if m < 2 or n < 2:
+    if m < 2 or len(candidate_keys) < 2:
         return 1.0
 
-    rank_sums = {c: 0.0 for c in candidate_keys}
+    # Evaluate strictly on candidates observed across ALL valid platforms (avoid imputing 0.0)
+    common_keys = [
+        c for c in candidate_keys
+        if all(c in scs for scs in valid_platforms.values())
+    ]
+    n = len(common_keys)
+    if n < 2:
+        return 1.0
+
+    rank_sums = {c: 0.0 for c in common_keys}
     for scs in valid_platforms.values():
-        sorted_cands = sorted(candidate_keys, key=lambda c: scs.get(c, 0.0), reverse=True)
-        for rank, c in enumerate(sorted_cands, 1):
-            rank_sums[c] += rank
+        sorted_cands = sorted(common_keys, key=lambda c: scs[c], reverse=True)
+        i = 0
+        while i < n:
+            j = i
+            while j < n - 1 and abs(scs[sorted_cands[j]] - scs[sorted_cands[j + 1]]) < 1e-9:
+                j += 1
+            avg_rank = (i + j + 2) / 2.0
+            for k in range(i, j + 1):
+                rank_sums[sorted_cands[k]] += avg_rank
+            i = j + 1
 
     mean_rank_sum = sum(rank_sums.values()) / float(n)
     s = sum((rs - mean_rank_sum) ** 2 for rs in rank_sums.values())
@@ -80,16 +95,19 @@ def kemeny_young_aggregate(
     if is_item_list:
         items: List[Dict[str, Any]] = [c for c in candidates_or_items if isinstance(c, dict)]
         candidate_keys = [str(it.get("id") or it.get("en") or it.get("title")) for it in items]
-        p_scores: Dict[str, Dict[str, float]] = {"mal": {}, "anilist": {}, "bangumi": {}, "filmarks": {}}
+        p_scores: Dict[str, Dict[str, float]] = {"mal": {}, "anilist": {}, "bangumi": {}, "anidb": {}, "filmarks": {}}
         for it in items:
             key = str(it.get("id") or it.get("en") or it.get("title"))
-            cult = it.get("cultural") if isinstance(it.get("cultural"), dict) else {}
+            raw_cult = it.get("cultural")
+            cult: Dict[str, Any] = raw_cult if isinstance(raw_cult, dict) else {}
             m_sc = float(it.get("mal_score") or it.get("score") or 7.5)
             p_scores["mal"][key] = m_sc
             if cult.get("anilist") is not None:
                 p_scores["anilist"][key] = float(cult["anilist"])
             if cult.get("bangumi") is not None:
                 p_scores["bangumi"][key] = float(cult["bangumi"])
+            if cult.get("anidb") is not None:
+                p_scores["anidb"][key] = float(cult["anidb"])
             if cult.get("filmarks") is not None:
                 p_scores["filmarks"][key] = float(cult["filmarks"]) * 2.0
         p_scores = {p: scs for p, scs in p_scores.items() if len(scs) >= 2}
@@ -135,4 +153,5 @@ def kemeny_young_aggregate(
 
 
 def run_seasonal_kemeny_young(items: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Kemeny-Young Condorcet rank approximation (Copeland init + bounded local swaps) over observed platforms."""
     return kemeny_young_aggregate(items)

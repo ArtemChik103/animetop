@@ -18,7 +18,7 @@ def compute_reviewer_truthfulness_weight(
     """
     Strictly exogenous credibility weight w_i (independent of ballot score x_i):
     - Sublinear reward for community helpfulness upvotes
-    - Bonus for substantive written analysis (>= 100 chars/words)
+    - Bonus for substantive written analysis (>= 25 / >= 80 words)
     - Discount for reaction-bait / meme reviews (is_funny_dominated)
     """
     w = 1.0 + 0.15 * math.log1p(max(0, int(helpful_count)))
@@ -94,10 +94,15 @@ def aggregate_strategy_proof_score(
     scores: List[float],
     reviews: Optional[List[Dict[str, Any]]] = None,
     prior_mean: float = 7.50,
+    extra_scores: Optional[List[float]] = None,
 ) -> Dict[str, Any]:
-    """Computes exogenous Moulin Generalized Median summary without inspecting ballot values."""
+    """Computes weighted generalized median summary (note: helpful_count is a proxy weight, not strictly exogenous)."""
     clean_scores = [float(s) for s in scores if s is not None and not math.isnan(float(s))]
-    if not clean_scores:
+    clean_extra = [
+        float(s) for s in (extra_scores or [])
+        if s is not None and not math.isnan(float(s)) and 1.0 <= float(s) <= 10.0
+    ]
+    if not clean_scores and not clean_extra:
         return {
             "moulin_median": prior_mean,
             "strategy_proof_score": prior_mean,
@@ -106,7 +111,6 @@ def aggregate_strategy_proof_score(
             "strategy_proof_status": "Недостаточно рецензий",
         }
 
-    raw_mean = sum(clean_scores) / len(clean_scores)
     weights: List[float] = []
     if reviews and len(reviews) == len(clean_scores):
         for r in reviews:
@@ -123,6 +127,12 @@ def aggregate_strategy_proof_score(
     else:
         weights = [1.0] * len(clean_scores)
 
+    if clean_extra:
+        clean_scores = clean_scores + clean_extra
+        weights = weights + [1.0] * len(clean_extra)
+
+    raw_mean = sum(clean_scores) / len(clean_scores)
+
     sum_w = sum(weights)
     w_mean = sum(s * w for s, w in zip(clean_scores, weights, strict=False)) / max(1e-6, sum_w)
     moulin_val = moulin_generalized_median(clean_scores, weights=weights, default_anchor=prior_mean)
@@ -133,5 +143,5 @@ def aggregate_strategy_proof_score(
         "truthful_weighted_score": round(w_mean, 3),
         "strategy_proof_score": moulin_val,
         "damping_delta": round(moulin_val - raw_mean, 3),
-        "strategy_proof_status": "Экзогенная медиана Мулена (Strategy-Proof)",
+        "strategy_proof_status": "Взвешенная медиана Мулена (proxy-веса)",
     }
