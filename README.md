@@ -145,7 +145,7 @@ animetop/
 # Режим разработки Astro (HMR):
 pnpm dev
 
-# Пересборка всех 12 коллекций (All-Time, сезоны 2026, годы 2020–2026):
+# Пересборка всех 15 коллекций (All-Time, классические эпохи, сезоны 2026, годы 2020–2026):
 python scripts/build_all_collections.py
 
 # Повторный запуск Out-of-Time валидации и Ablation:
@@ -163,12 +163,20 @@ pnpm run preview
 # Линтинг Python:
 ruff check src tests scripts
 
-# JS/Svelte фронтенд-тесты (9 тестов):
+# Проверка типов Python:
+mypy src
+
+# JS/Svelte фронтенд-тесты (11 тестов):
 pnpm run test:frontend
 
-# Полный Python + Playwright E2E набор (105 тестов):
+# Полный Python + Playwright E2E набор (122 теста):
 pytest -q
 ```
+
+### Хранение данных и размер репозитория
+
+- `data/full_aggregated_reviews.json` (`61.32 MB` в распакованном виде, **`~20.2 MB`** в сжатом zlib-паке git) намеренно хранится без Git LFS, чтобы `AnimeTop CI` и еженедельный `Refresh Data (Weekly)` читали его напрямую без дополнительного `git lfs pull`.
+- Старые неиспользуемые JPG-кандидаты (`1 977` файлов) удалены из истории git в ходе очистки `v1.4.2` (`251 → 69.84 MB`); существующие локальные клоны до `2026-12-20` (`dade91b`) следует переклонировать заново (`git pull --ff-only` не сработает). Подробности — в [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
