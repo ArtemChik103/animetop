@@ -2,16 +2,20 @@
   const SITE_BASE = 'https://artemchik103.github.io/animetop';
   const PAGE_HOST_ID = 'animetop-honest-cqi-overlay-host';
   const TOOLTIP_HOST_ID = 'animetop-honest-cqi-tooltip-host';
+  const SORT_BTN_ID = 'animetop-cqi-sort-top-btn';
   const BADGE_ATTR = 'data-cqi-badged';
+  const PRESET_LABELS = { c: 'Curator', cr: 'Critics', rf: 'Reviews', hf: 'HoF' };
 
   let lastUrl = '';
   let cachedLookup = null;
   let cachedAlLookup = null;
+  let activePreset = 'c';
   let isEnabled = true;
   let hoverTimer = null;
   let tooltipShadow = null;
   let tooltipHost = null;
   let activeAnchor = null;
+  const detailCache = new Map();
 
   function detectSite(host) {
     const h = (host || '').toLowerCase();
@@ -31,7 +35,6 @@
         return m ? { source: 'mal', id: m[1] } : null;
       }
       if (site === 'shikimori') {
-        // Matches /animes/820-..., /animes/z820-..., /animes/y52991-...
         const m = u.pathname.match(/^\/animes\/[a-z]?(\d+)(?:[-/]|$)/i);
         return m ? { source: 'shikimori', id: m[1] } : null;
       }
@@ -55,31 +58,78 @@
     return entry ? { malId, entry } : null;
   }
 
+  function getScore(entry) {
+    const ps = entry?.ps;
+    if (ps && ps[activePreset] != null) return Number(ps[activePreset]);
+    return Number(entry?.cqi ?? 0);
+  }
+
+  function esc(s) {
+    return String(s ?? '').replace(/[<>&"]/g, (ch) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[ch]));
+  }
+
   function removePageCard() {
     const prev = document.getElementById(PAGE_HOST_ID);
     if (prev) prev.remove();
   }
 
-  function buildCardHtml(malId, entry, compact = false) {
-    const delta = Number(entry.d ?? 0);
+  function renderDetailExtraHtml(detail) {
+    if (!detail) return '';
+    const cult = detail.cultural || {};
+    const plats = [
+      ['BGM', cult.bangumi],
+      ['ADB', cult.anidb],
+      ['FM', cult.filmarks],
+    ].filter(([, v]) => v != null);
+    const platHtml = plats.length
+      ? `<div class="plats">${plats.map(([k, v]) => `<span><b>${k}</b> ${Number(v).toFixed(2)}</span>`).join('')}</div>`
+      : '';
+    const asp = detail.aspects || {};
+    const dims = [
+      ['Plot', asp.plot],
+      ['Anim', asp.animation],
+      ['Sound', asp.sound],
+      ['Cast', asp.characters],
+      ['Pace', asp.pacing],
+    ];
+    const hasAsp = dims.some(([, v]) => v != null);
+    const aspHtml = hasAsp
+      ? `<div class="asp">${dims
+          .map(([lbl, v]) => {
+            const fv = typeof v === 'object' && v != null ? v.score : v;
+            const pct = fv != null ? Math.max(8, Math.min(100, ((Number(fv) - 4) / 6) * 100)) : 0;
+            return `<div class="arow"><span>${lbl}</span><div class="bar"><i style="width:${pct}%"></i></div><b>${fv != null ? Number(fv).toFixed(1) : '—'}</b></div>`;
+          })
+          .join('')}</div>`
+      : '';
+    const whyHtml = detail.why_loved ? `<div class="why">${esc(detail.why_loved)}</div>` : '';
+    return `${platHtml}${aspHtml}${whyHtml}`;
+  }
+
+  function buildCardHtml(malId, entry, compact = false, detail = null) {
+    const cqi = getScore(entry);
+    const mal = Number(entry.m ?? 0);
+    const delta = Number((cqi - mal).toFixed(2));
     const deltaSign = delta >= 0 ? '+' : '';
     const badges = Array.isArray(entry.b) ? entry.b : [];
     const badgesHtml = badges
       .map((b) => `<span class="pill ${b === 'GEM' ? 'gem' : 'cn'}">${b === 'GEM' ? 'HIDDEN GEM' : 'DONGHUA'}</span>`)
       .join('');
-    const titleHtml = compact && entry.en ? `<div class="title">${String(entry.en).replace(/[<>&"]/g, '')}</div>` : '';
+    const titleHtml = compact && entry.en ? `<div class="title">${esc(entry.en)}</div>` : '';
+    const presetTag = PRESET_LABELS[activePreset] || 'Curator';
     return `
       <div class="top">
-        <span class="brand">Honest CQI</span>
+        <span class="brand">Honest CQI · ${presetTag}</span>
         ${compact ? '' : '<button class="close" type="button" aria-label="Close">×</button>'}
       </div>
       ${titleHtml}
       <div class="row">
-        <span class="score">${Number(entry.cqi ?? 0).toFixed(2)}</span>
+        <span class="score">${cqi.toFixed(2)}</span>
         <span class="delta" style="color:${delta >= 0 ? '#34d399' : '#fb7185'}">${deltaSign}${delta.toFixed(2)} vs MAL</span>
       </div>
-      <div class="meta">MAL ${Number(entry.m ?? 0).toFixed(2)}${entry.r ? ` • Archive #${entry.r}` : ''}</div>
+      <div class="meta">MAL ${mal.toFixed(2)}${entry.r ? ` • Archive #${entry.r}` : ''}</div>
       ${badgesHtml ? `<div class="pills">${badgesHtml}</div>` : ''}
+      ${renderDetailExtraHtml(detail)}
       ${compact ? '' : `<a class="link" href="${SITE_BASE}/anime/${encodeURIComponent(malId)}/" target="_blank" rel="noopener noreferrer">Open full audit →</a>`}
     `;
   }
@@ -87,20 +137,20 @@
   const CARD_CSS = `
     .card {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: rgba(9, 13, 22, 0.96);
+      background: rgba(9, 13, 22, 0.97);
       color: #f1f5f9;
       border: 1px solid #334155;
       border-left: 3px solid #6366f1;
       border-radius: 14px;
       padding: 11px 13px;
-      min-width: 212px;
-      max-width: 280px;
+      min-width: 224px;
+      max-width: 292px;
       box-shadow: 0 18px 40px rgba(0,0,0,0.48);
       backdrop-filter: blur(8px);
       line-height: 1.3;
     }
     .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
-    .brand { font-size: 10px; font-weight: 800; letter-spacing: 0.06em; color: #818cf8; text-transform: uppercase; }
+    .brand { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; color: #818cf8; text-transform: uppercase; }
     .title { font-size: 12px; font-weight: 700; color: #f8fafc; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .close { background: transparent; border: none; color: #64748b; font-size: 16px; line-height: 1; cursor: pointer; padding: 0 2px; }
     .close:hover { color: #f8fafc; }
@@ -112,11 +162,33 @@
     .pill { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 6px; letter-spacing: 0.04em; }
     .gem { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
     .cn { background: rgba(244,63,94,0.2); color: #fda4af; border: 1px solid rgba(244,63,94,0.4); }
+    .plats { display: flex; gap: 8px; margin-top: 7px; padding-top: 6px; border-top: 1px solid #1e293b; font-size: 10px; color: #cbd5e1; font-variant-numeric: tabular-nums; }
+    .plats b { color: #818cf8; margin-right: 2px; }
+    .asp { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+    .arow { display: grid; grid-template-columns: 36px 1fr 24px; align-items: center; gap: 6px; font-size: 9.5px; color: #94a3b8; }
+    .arow b { color: #e2e8f0; text-align: right; font-variant-numeric: tabular-nums; }
+    .bar { height: 5px; border-radius: 4px; background: #1e293b; overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #6366f1, #34d399); }
+    .why { margin-top: 6px; font-size: 10px; color: #cbd5e1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .link { display: inline-block; margin-top: 7px; font-size: 11px; font-weight: 700; color: #a5b4fc; text-decoration: none; }
     .link:hover { color: #e0e7ff; text-decoration: underline; }
   `;
 
-  function renderPageCard(malId, entry) {
+  async function fetchDetail(malId) {
+    if (detailCache.has(malId)) return detailCache.get(malId);
+    try {
+      const resp = await chrome.runtime.sendMessage({ type: 'GET_DETAIL', malId });
+      if (resp?.ok && resp.detail) {
+        detailCache.set(malId, resp.detail);
+        return resp.detail;
+      }
+    } catch {
+      // ignore detail fetch failure
+    }
+    return null;
+  }
+
+  async function renderPageCard(malId, entry) {
     removePageCard();
     const host = document.createElement('div');
     host.id = PAGE_HOST_ID;
@@ -126,11 +198,19 @@
     style.textContent = CARD_CSS;
     const card = document.createElement('div');
     card.className = 'card';
-    card.innerHTML = buildCardHtml(malId, entry, false);
+    card.innerHTML = buildCardHtml(malId, entry, false, detailCache.get(malId) || null);
     card.querySelector('.close')?.addEventListener('click', () => host.remove());
     shadow.appendChild(style);
     shadow.appendChild(card);
     document.body.appendChild(host);
+
+    if (!detailCache.has(malId)) {
+      const detail = await fetchDetail(malId);
+      if (detail && document.body.contains(host)) {
+        card.innerHTML = buildCardHtml(malId, entry, false, detail);
+        card.querySelector('.close')?.addEventListener('click', () => host.remove());
+      }
+    }
   }
 
   function ensureTooltip() {
@@ -157,8 +237,8 @@
   function positionTooltip(clientX, clientY) {
     if (!tooltipHost) return;
     const pad = 16;
-    const maxW = 285;
-    const maxH = 140;
+    const maxW = 295;
+    const maxH = 220;
     const left = Math.min(window.innerWidth - maxW - pad, Math.max(pad, clientX + pad));
     const top = clientY + maxH + pad > window.innerHeight ? Math.max(pad, clientY - maxH - pad) : clientY + pad;
     tooltipHost.style.left = `${left}px`;
@@ -172,46 +252,35 @@
         if (!isEnabled || !cachedLookup) return;
         const a = e.target?.closest?.('a[href]');
         if (!a || a === activeAnchor) return;
-        const parsed = parseAnimeIdFromUrl(a.href);
-        const resolved = resolveEntry(parsed);
+        const resolved = resolveEntry(parseAnimeIdFromUrl(a.href));
         if (!resolved) return;
         activeAnchor = a;
         const cx = e.clientX;
         const cy = e.clientY;
         clearTimeout(hoverTimer);
-        hoverTimer = setTimeout(() => {
+        hoverTimer = setTimeout(async () => {
           ensureTooltip();
           const card = tooltipShadow.querySelector('.card');
           if (!card) return;
-          card.innerHTML = buildCardHtml(resolved.malId, resolved.entry, true);
+          card.innerHTML = buildCardHtml(resolved.malId, resolved.entry, true, detailCache.get(resolved.malId) || null);
           positionTooltip(cx, cy);
           tooltipHost.style.display = 'block';
+          if (!detailCache.has(resolved.malId)) {
+            const detail = await fetchDetail(resolved.malId);
+            if (detail && activeAnchor === a && tooltipHost.style.display === 'block') {
+              card.innerHTML = buildCardHtml(resolved.malId, resolved.entry, true, detail);
+            }
+          }
         }, 120);
       },
       { passive: true }
     );
-
-    document.addEventListener(
-      'mousemove',
-      (e) => {
-        if (tooltipHost && tooltipHost.style.display === 'block') {
-          positionTooltip(e.clientX, e.clientY);
-        }
-      },
-      { passive: true }
-    );
-
-    document.addEventListener(
-      'mouseout',
-      (e) => {
-        if (!activeAnchor) return;
-        const related = e.relatedTarget;
-        if (!related || !activeAnchor.contains(related)) {
-          hideTooltip();
-        }
-      },
-      { passive: true }
-    );
+    document.addEventListener('mousemove', (e) => {
+      if (tooltipHost && tooltipHost.style.display === 'block') positionTooltip(e.clientX, e.clientY);
+    }, { passive: true });
+    document.addEventListener('mouseout', (e) => {
+      if (activeAnchor && (!e.relatedTarget || !activeAnchor.contains(e.relatedTarget))) hideTooltip();
+    }, { passive: true });
   }
 
   async function annotateVisibleLinks() {
@@ -221,31 +290,26 @@
     for (let i = 0; i < anchors.length; i += BATCH) {
       await new Promise((resolve) =>
         requestAnimationFrame(() => {
-          const slice = anchors.slice(i, i + BATCH);
-          for (const a of slice) {
+          for (const a of anchors.slice(i, i + BATCH)) {
             a.setAttribute(BADGE_ATTR, '1');
-            // Skip image-only, nav tabs, and empty/huge links
             if (a.closest(`#${PAGE_HOST_ID}`) || a.querySelector('img')) continue;
             const txt = (a.textContent || '').trim();
             if (txt.length < 2 || txt.length > 140) continue;
             const parsed = parseAnimeIdFromUrl(a.href);
-            // Only match clean title links (skip /reviews, /characters, /stats, /episodes subpages)
             if (!parsed) continue;
             try {
               const p = new URL(a.href, location.origin).pathname;
-              if (/\/(reviews|characters|stats|episodes|videos|pics|clubs|forum|recommendations|social|staff|watch|news)/i.test(p)) {
-                continue;
-              }
+              if (/\/(reviews|characters|stats|episodes|videos|pics|clubs|forum|recommendations|social|staff|watch|news)/i.test(p)) continue;
             } catch {
               continue;
             }
             const resolved = resolveEntry(parsed);
             if (!resolved) continue;
-            const cqi = Number(resolved.entry.cqi ?? 0).toFixed(2);
-            const delta = Number(resolved.entry.d ?? 0);
+            const cqi = getScore(resolved.entry);
+            const delta = Number((cqi - Number(resolved.entry.m ?? 0)).toFixed(2));
             const chip = document.createElement('span');
-            chip.textContent = `CQI ${cqi}`;
-            chip.title = `Honest CQI ${cqi} (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} vs MAL)${resolved.entry.r ? ` • #${resolved.entry.r}` : ''}`;
+            chip.textContent = `CQI ${cqi.toFixed(2)}`;
+            chip.title = `Honest CQI (${PRESET_LABELS[activePreset] || 'Curator'}) ${cqi.toFixed(2)} (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} vs MAL)${resolved.entry.r ? ` • #${resolved.entry.r}` : ''}`;
             chip.style.cssText = [
               'display:inline-block',
               'margin-left:5px',
@@ -256,7 +320,6 @@
               'line-height:1.3',
               'vertical-align:middle',
               'font-variant-numeric:tabular-nums',
-              'letter-spacing:0.01em',
               delta >= 0.05
                 ? 'background:rgba(16,185,129,0.18);color:#10b981;border:1px solid rgba(16,185,129,0.38)'
                 : delta <= -0.05
@@ -271,6 +334,35 @@
     }
   }
 
+  function maybeInjectMalTopSortButton() {
+    if (detectSite(location.hostname) !== 'mal') return;
+    if (!location.pathname.includes('/topanime.php')) return;
+    if (document.getElementById(SORT_BTN_ID)) return;
+    const table = document.querySelector('table.top-ranking-table');
+    if (!table) return;
+    const btn = document.createElement('button');
+    btn.id = SORT_BTN_ID;
+    btn.type = 'button';
+    btn.textContent = `↑↓ Sort visible rows by Honest CQI (${PRESET_LABELS[activePreset] || 'Curator'})`;
+    btn.style.cssText = 'margin:8px 0;padding:7px 14px;border-radius:8px;border:1px solid #4f46e5;background:#1e1b4b;color:#e0e7ff;font-size:12px;font-weight:700;cursor:pointer;';
+    btn.addEventListener('click', () => {
+      const tbody = table.tBodies[0] || table;
+      const rows = Array.from(table.querySelectorAll('tr.ranking-list'));
+      rows.sort((ra, rb) => {
+        const la = ra.querySelector('a[href*="/anime/"]');
+        const lb = rb.querySelector('a[href*="/anime/"]');
+        const ea = la ? resolveEntry(parseAnimeIdFromUrl(la.href)) : null;
+        const eb = lb ? resolveEntry(parseAnimeIdFromUrl(lb.href)) : null;
+        const sa = ea ? getScore(ea.entry) : -1;
+        const sb = eb ? getScore(eb.entry) : -1;
+        return sb - sa;
+      });
+      for (const r of rows) tbody.appendChild(r);
+      btn.textContent = `Sorted ${rows.length} rows by Honest CQI ✓`;
+    });
+    table.parentNode.insertBefore(btn, table);
+  }
+
   async function loadData() {
     try {
       const resp = await chrome.runtime.sendMessage({ type: 'GET_CQI_DATA' });
@@ -283,6 +375,7 @@
       isEnabled = true;
       cachedLookup = resp.lookup || {};
       cachedAlLookup = resp.alLookup || {};
+      activePreset = resp.preset || 'c';
       return true;
     } catch {
       return false;
@@ -298,14 +391,14 @@
       const ok = await loadData();
       if (!ok) return;
     }
-    const parsed = parseAnimeIdFromUrl(url);
-    const resolved = resolveEntry(parsed);
+    const resolved = resolveEntry(parseAnimeIdFromUrl(url));
     if (resolved) {
       await new Promise((resolve) => requestAnimationFrame(resolve));
       renderPageCard(resolved.malId, resolved.entry);
     } else {
       removePageCard();
     }
+    maybeInjectMalTopSortButton();
     annotateVisibleLinks();
   }
 
@@ -313,17 +406,13 @@
   inspectCurrentPage(true);
 
   let mutTimer = null;
-  const obs = new MutationObserver(() => {
-    if (mutTimer) clearTimeout(mutTimer);
+  new MutationObserver(() => {
+    clearTimeout(mutTimer);
     mutTimer = setTimeout(() => {
-      if (location.href !== lastUrl) {
-        inspectCurrentPage(false);
-      } else {
-        annotateVisibleLinks();
-      }
+      if (location.href !== lastUrl) inspectCurrentPage(false);
+      else annotateVisibleLinks();
     }, 300);
-  });
-  obs.observe(document.documentElement, { childList: true, subtree: true });
+  }).observe(document.documentElement, { childList: true, subtree: true });
 
   window.addEventListener('popstate', () => inspectCurrentPage(false));
   window.addEventListener('hashchange', () => inspectCurrentPage(false));

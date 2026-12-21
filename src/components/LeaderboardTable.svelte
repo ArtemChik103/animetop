@@ -126,15 +126,15 @@
         {#if sortedList.length === 0}
           <tr>
             <td colspan="10" class="py-12 px-4 text-center">
-              <div class="text-sm font-bold text-slate-300">По выбранным фильтрам тайтлы не найдены</div>
-              <p class="text-xs text-slate-500 mt-1">Попробуйте изменить поисковый запрос или сбросить фильтры.</p>
+              <div class="text-sm font-bold text-slate-300">{tr(lang, 'noResults')}</div>
+              <p class="text-xs text-slate-500 mt-1">{lang === 'en' ? 'Try changing the search query or resetting filters.' : 'Попробуйте изменить поисковый запрос или сбросить фильтры.'}</p>
               {#if onResetFilters}
                 <button
                   type="button"
                   onclick={onResetFilters}
                   class="mt-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-xs font-semibold text-white transition cursor-pointer"
                 >
-                  Сбросить все фильтры
+                  {tr(lang, 'resetFilters')}
                 </button>
               {/if}
             </td>

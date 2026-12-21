@@ -661,6 +661,7 @@
       bind:newOnly
       isSeasonalCollection={activeManifestItem.group === 'season_2026'}
       bind:activePreset
+      {lang}
       bind:viewMode
       bind:density
       genres={allGenres}

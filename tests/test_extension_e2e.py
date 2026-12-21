@@ -1,0 +1,69 @@
+"""Playwright E2E test verifying extension/content.js injects badges and hover tooltips on mock MAL/Shikimori/AniList DOM."""
+
+from __future__ import annotations
+
+import json
+import os
+
+import pytest
+from playwright.sync_api import sync_playwright
+
+pytestmark = pytest.mark.e2e
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONTENT_JS_PATH = os.path.join(BASE_DIR, "extension", "content.js")
+
+
+def test_extension_content_script_badges_and_tooltip_on_mock_mal():
+    src = open(CONTENT_JS_PATH, encoding="utf-8").read()
+    mock_lookup = {
+        "820": {"cqi": 9.31, "r": 1, "m": 9.02, "d": 0.29, "b": [], "en": "Legend of the Galactic Heroes", "ps": {"c": 9.31, "hf": 9.25}},
+        "52991": {"cqi": 8.95, "r": 18, "m": 9.30, "d": -0.35, "b": [], "en": "Frieren", "ps": {"c": 8.95, "hf": 8.88}},
+    }
+    mock_al = {"820": "820", "154587": "52991"}
+    stub = f"""
+    window.chrome = {{
+      runtime: {{
+        sendMessage: async (msg) => {{
+          if (msg.type === 'GET_CQI_DATA') {{
+            return {{ ok: true, enabled: true, preset: 'c', lookup: {json.dumps(mock_lookup)}, alLookup: {json.dumps(mock_al)} }};
+          }}
+          if (msg.type === 'GET_DETAIL') {{
+            return {{ ok: true, detail: {{ cultural: {{ bangumi: 9.2, anidb: 9.4, filmarks: 4.5 }}, aspects: {{ plot: 9.5, animation: 7.0 }}, why_loved: 'Epic space opera.' }} }};
+          }}
+          return {{ ok: false }};
+        }}
+      }}
+    }};
+    """
+    html = """
+    <!doctype html><html><body>
+      <table class="top-ranking-table"><tbody>
+        <tr class="ranking-list"><td><a href="https://myanimelist.net/anime/52991/Frieren">Frieren</a></td></tr>
+        <tr class="ranking-list"><td><a href="https://myanimelist.net/anime/820/Ginga_Eiyuu_Densetsu">Legend of the Galactic Heroes</a></td></tr>
+      </tbody></table>
+    </body></html>
+    """
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome", headless=True)
+        page = browser.new_page()
+        page.route("https://myanimelist.net/topanime.php", lambda r: r.fulfill(status=200, content_type="text/html", body=html))
+        page.goto("https://myanimelist.net/topanime.php")
+        page.add_script_tag(content=stub)
+        page.add_script_tag(content=src)
+        page.wait_for_timeout(300)
+
+        body_txt = page.locator("body").inner_text()
+        assert "CQI 9.31" in body_txt
+        assert "CQI 8.95" in body_txt
+        # Verify sort button works
+        sort_btn = page.locator("#animetop-cqi-sort-top-btn")
+        assert sort_btn.is_visible()
+        sort_btn.click()
+        first_row = page.locator("tr.ranking-list").first.inner_text()
+        assert "Legend of the Galactic Heroes" in first_row
+        # Verify hover tooltip renders
+        page.locator("tr.ranking-list a").first.hover()
+        page.wait_for_timeout(250)
+        assert page.locator("#animetop-honest-cqi-tooltip-host").is_visible()
+        browser.close()

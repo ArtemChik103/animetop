@@ -1,5 +1,6 @@
 <script>
   import { pluralizeTitles } from '../utils/formatters.js';
+  import { tr } from '../utils/i18n.js';
 
   let {
     searchQuery = $bindable(''),
@@ -11,6 +12,7 @@
     newOnly = $bindable(false),
     isSeasonalCollection = false,
     activePreset = $bindable('curator'),
+    lang = 'ru',
     viewMode = $bindable('table'), // 'table' | 'grid' | 'gems' | 'clash' | 'timetest' | 'topology' | 'whatif' | 'analytics'
     density = $bindable('comfortable'), // 'compact' | 'comfortable' | 'detailed'
     genres = [],
@@ -59,7 +61,7 @@
       <input
         type="text"
         bind:value={searchQuery}
-        placeholder="Быстрый поиск по названию, студии или жанру..."
+        placeholder={tr(lang, 'searchPlaceholder')}
         class="w-full pl-10 pr-9 py-2.5 text-xs rounded-xl border border-slate-700/80 bg-slate-950/70 text-slate-200 placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 transition"
       />
       {#if searchQuery}
@@ -219,7 +221,7 @@
         class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-600 transition cursor-pointer"
         title="Скопировать ссылку на текущий вид, пресет и фильтры"
       >
-        <span>{shareToast || 'Поделиться'}</span>
+        <span>{shareToast || tr(lang, 'shareLink')}</span>
       </button>
 
       <button
@@ -261,7 +263,7 @@
         bind:value={selectedGenre}
         class="max-w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-300 focus:border-indigo-500 focus:outline-none"
       >
-        <option value="all">Все жанры</option>
+        <option value="all">{tr(lang, 'allGenres')}</option>
         {#each genres as g}
           <option value={g}>{g}</option>
         {/each}
@@ -273,7 +275,7 @@
         bind:value={selectedStudio}
         class="max-w-[180px] sm:max-w-[220px] rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-300 focus:border-indigo-500 focus:outline-none"
       >
-        <option value="all">Все студии</option>
+        <option value="all">{tr(lang, 'allStudios')}</option>
         {#each studios as s}
           <option value={s}>{s}</option>
         {/each}
@@ -301,7 +303,7 @@
             ? 'bg-emerald-600/90 text-white shadow'
             : 'text-slate-400 hover:text-slate-200'}"
         >
-          Кураторский
+          {tr(lang, 'presetCurator')}
         </button>
         <button
           type="button"
@@ -312,7 +314,7 @@
             ? 'bg-cyan-600/90 text-white shadow'
             : 'text-slate-400 hover:text-slate-200'}"
         >
-          Выбор критиков
+          {tr(lang, 'presetCritics')}
         </button>
         <button
           type="button"
@@ -323,7 +325,7 @@
             ? 'bg-purple-600/90 text-white shadow'
             : 'text-slate-400 hover:text-slate-200'}"
         >
-          Голос критиков
+          {tr(lang, 'presetReviews')}
         </button>
         <button
           type="button"
@@ -334,7 +336,7 @@
             ? 'bg-amber-600/90 text-white shadow'
             : 'text-slate-400 hover:text-slate-200'}"
         >
-          Зал славы
+          {tr(lang, 'presetHof')}
         </button>
       </div>
 
@@ -348,7 +350,7 @@
           ? 'border-emerald-500/60 bg-emerald-500/20 text-emerald-300 shadow-sm shadow-emerald-950'
           : 'border-slate-700 bg-slate-950 text-slate-400 hover:border-slate-600 hover:text-slate-200'}"
       >
-        1 запись на франшизу
+        {tr(lang, 'onePerFranchise')}
       </button>
 
       {#if isSeasonalCollection}
@@ -361,7 +363,7 @@
             ? 'border-cyan-500/60 bg-cyan-500/20 text-cyan-200 shadow-sm shadow-cyan-950'
             : 'border-slate-700 bg-slate-950 text-slate-400 hover:border-slate-600 hover:text-slate-200'}"
         >
-          Только новинки сезона
+          {tr(lang, 'newOnly')}
         </button>
       {/if}
 

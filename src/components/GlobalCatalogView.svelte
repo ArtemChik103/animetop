@@ -37,6 +37,28 @@
   let selectedTags = $state(/** @type {string[]} */ ([]));
   let sortBy = $state('cqi'); // 'cqi' | 'mal' | 'delta' | 'year' | 'rev'
   let visibleLimit = $state(60);
+  let showWizard = $state(false);
+  let wizFormat = $state('any'); // 'any' | 'movie' | 'series'
+  let wizEra = $state('any'); // 'any' | 'classic' | '2010s' | '2020s'
+  let wizVibe = $state('any');
+
+  let wizardPicks = $derived.by(() => {
+    if (!showWizard) return [];
+    return items
+      .filter((it) => {
+        const ft = String(it.format_type || '').toLowerCase();
+        if (wizFormat === 'movie' && !ft.includes('movie')) return false;
+        if (wizFormat === 'series' && ft.includes('movie')) return false;
+        const yr = Number(it.year || 0);
+        if (wizEra === 'classic' && !(yr > 0 && yr < 2010)) return false;
+        if (wizEra === '2010s' && !(yr >= 2010 && yr <= 2019)) return false;
+        if (wizEra === '2020s' && !(yr >= 2020)) return false;
+        if (wizVibe !== 'any' && !(it.tropes || []).includes(wizVibe)) return false;
+        return true;
+      })
+      .sort((a, b) => Number(b.cqi_rank ?? b.cqi ?? 0) - Number(a.cqi_rank ?? a.cqi ?? 0))
+      .slice(0, 5);
+  });
 
   let genres = $derived.by(() => {
     const s = new Set();
@@ -119,6 +141,65 @@
 </script>
 
 <div class="space-y-5">
+  <!-- Tonight's Pick Wizard (item #15) -->
+  <div class="rounded-2xl border border-indigo-500/40 bg-gradient-to-r from-indigo-950/50 via-purple-950/30 to-slate-900/80 p-4 shadow-xl space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <div class="text-sm font-black text-white">Подбери на вечер (Топ-5 по вкусу)</div>
+        <div class="text-[11px] text-slate-400">Выберите формат, эпоху и настроение — мгновенно получите 5 лучших рекомендаций по Honest CQI.</div>
+      </div>
+      <button
+        type="button"
+        onclick={() => (showWizard = !showWizard)}
+        class="rounded-xl border border-indigo-400/50 bg-indigo-600/30 hover:bg-indigo-600/50 px-3.5 py-1.5 text-xs font-bold text-indigo-100 cursor-pointer transition"
+      >
+        {showWizard ? 'Скрыть подбор' : 'Подобрать топ-5'}
+      </button>
+    </div>
+    {#if showWizard}
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-800/80">
+        <select bind:value={wizFormat} aria-label="Формат" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200">
+          <option value="any">Любой формат</option>
+          <option value="movie">Полнометражка / спешл</option>
+          <option value="series">Сериал / ONA</option>
+        </select>
+        <select bind:value={wizEra} aria-label="Эпоха" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200">
+          <option value="any">Любая эпоха (1970–2026)</option>
+          <option value="classic">Классика (&lt; 2010)</option>
+          <option value="2010s">2010–2019</option>
+          <option value="2020s">2020–2026</option>
+        </select>
+        <select bind:value={wizVibe} aria-label="Настроение / троп" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200">
+          <option value="any">Любой вайб</option>
+          {#each availableTropes as [tKey]}
+            <option value={tKey}>{TROPE_LABELS[tKey] || tKey}</option>
+          {/each}
+        </select>
+      </div>
+      {#if wizardPicks.length === 0}
+        <p class="text-xs text-slate-400">По этой комбинации тайтлов нет — попробуйте ослабить эпоху или вайб.</p>
+      {:else}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-1">
+          {#each wizardPicks as pick, i (pick.mal_id || pick.id)}
+            <a href={`${basePrefix}/anime/${pick.mal_id || pick.id}/`} class="rounded-xl border border-slate-700/80 hover:border-emerald-400/60 bg-slate-950/80 p-3 flex flex-col justify-between gap-2 transition">
+              <div>
+                <div class="flex items-center justify-between text-[10px] font-mono">
+                  <span class="text-amber-300 font-bold">#{i + 1}</span>
+                  <span class="text-emerald-400 font-bold">CQI {Number(pick.cqi_rank ?? pick.cqi ?? 0).toFixed(2)}</span>
+                </div>
+                <div class="text-xs font-bold text-white mt-1 line-clamp-2">{pick.en}</div>
+                {#if pick.why_loved}
+                  <div class="text-[10px] text-slate-400 mt-1 line-clamp-2">{pick.why_loved}</div>
+                {/if}
+              </div>
+              <div class="text-[10px] font-mono text-slate-500">{pick.year || '—'} • MAL {Number(pick.mal_score ?? 0).toFixed(2)}</div>
+            </a>
+          {/each}
+        </div>
+      {/if}
+    {/if}
+  </div>
+
   <!-- Filters panel -->
   <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 sm:p-5 shadow-xl space-y-4">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-3">

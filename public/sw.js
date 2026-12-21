@@ -1,17 +1,24 @@
-const CACHE_NAME = 'animetop-v1.4.0';
+const CACHE_NAME = 'animetop-v1.6.0';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(['./', './favicon.svg']).catch(() => {}))
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        cache
+          .addAll(['./', './catalog/', './franchises/', './creators/', './lab/', './favicon.svg'])
+          .catch(() => {})
+      )
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
@@ -21,9 +28,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for static immutable assets (posters, fonts, _astro chunks)
+  // Cache-first for static immutable assets (posters, OG cards, fonts, _astro chunks)
   if (
     url.pathname.includes('/posters/') ||
+    url.pathname.includes('/og/') ||
     url.pathname.includes('/_astro/') ||
     url.pathname.endsWith('.woff2') ||
     url.pathname.endsWith('.svg')
@@ -38,6 +46,25 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         });
+      })
+    );
+    return;
+  }
+
+  // Stale-while-revalidate for API v1 endpoints (fast overlay/API + fresh background updates)
+  if (url.pathname.includes('/api/v1/')) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        const net = fetch(req)
+          .then((res) => {
+            if (res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => cached);
+        return cached || net;
       })
     );
     return;

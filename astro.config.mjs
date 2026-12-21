@@ -125,6 +125,12 @@ function optimizeDistAssets() {
             const badges = [];
             if (it.is_hidden_gem) badges.push('GEM');
             if (it.is_donghua || it.country === 'CN') badges.push('CN');
+            const ps = it.preset_scores || {};
+            const presetsCompact = {};
+            if (ps.curator?.cqi_rank != null) presetsCompact.c = Number(Number(ps.curator.cqi_rank).toFixed(2));
+            if (ps.critics?.cqi_rank != null) presetsCompact.cr = Number(Number(ps.critics.cqi_rank).toFixed(2));
+            if (ps.reviews_first?.cqi_rank != null) presetsCompact.rf = Number(Number(ps.reviews_first.cqi_rank).toFixed(2));
+            if (ps.hall_of_fame?.cqi_rank != null) presetsCompact.hf = Number(Number(ps.hall_of_fame.cqi_rank).toFixed(2));
             lookup[mid] = {
               cqi: cqiRank,
               r: it.global_rank || null,
@@ -133,6 +139,7 @@ function optimizeDistAssets() {
               b: badges,
               en: it.en || '',
               rev: it.rev_adj != null ? Number(Number(it.rev_adj).toFixed(3)) : null,
+              ps: presetsCompact,
             };
             compactCatalog.push({
               mal_id: it.mal_id || it.id,
@@ -171,10 +178,10 @@ function optimizeDistAssets() {
               const arr = JSON.parse(fs.readFileSync(path.join(collDirApi, fname), 'utf-8'));
               if (!Array.isArray(arr)) continue;
               for (const row of arr) {
-                const mid = String(row?.mal_id || '');
+                const key = String(row?.mal_id || row?.id || '');
                 const aid = String(row?.anilist_id || '');
-                if (mid && aid && lookup[mid]) {
-                  anilistLookup[aid] = mid;
+                if (key && aid && lookup[key]) {
+                  anilistLookup[aid] = key;
                 }
               }
             }
@@ -229,8 +236,8 @@ function optimizeDistAssets() {
           console.warn('[optimizeDistAssets] OG card generation skipped:', err?.message || err);
         }
 
-        // Generate sitemap.xml for /, /catalog/, /franchises/, and all static /anime/[id]/ pages
-        const urls = [`${urlBase}/`, `${urlBase}/catalog/`, `${urlBase}/franchises/`];
+        // Generate sitemap.xml for /, /catalog/, /franchises/, /creators/, /lab/, and all static /anime/[id]/ pages
+        const urls = [`${urlBase}/`, `${urlBase}/catalog/`, `${urlBase}/franchises/`, `${urlBase}/creators/`, `${urlBase}/lab/`];
         const animeOutDir = path.join(distDir, 'anime');
         if (fs.existsSync(animeOutDir)) {
           for (const d of fs.readdirSync(animeOutDir).sort()) {

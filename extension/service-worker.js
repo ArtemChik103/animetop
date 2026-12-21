@@ -1,9 +1,10 @@
 const API_BASE = 'https://artemchik103.github.io/animetop/api/v1';
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3;
 
 async function fetchAndCacheData(force = false) {
-  const stored = await chrome.storage.local.get(['cqiLookup', 'alLookup', 'updatedAt', 'schemaVersion']);
+  const stored = await chrome.storage.local.get(['cqiLookup', 'alLookup', 'updatedAt', 'schemaVersion', 'preset']);
+  const preset = stored.preset || 'c';
   const now = Date.now();
   const hasValidAl = stored.alLookup && Object.keys(stored.alLookup).length > 50;
   if (
@@ -18,6 +19,7 @@ async function fetchAndCacheData(force = false) {
       lookup: stored.cqiLookup,
       alLookup: stored.alLookup,
       updatedAt: stored.updatedAt,
+      preset,
       count: Object.keys(stored.cqiLookup).length,
     };
   }
@@ -41,15 +43,15 @@ async function fetchAndCacheData(force = false) {
     lookup,
     alLookup,
     updatedAt: now,
+    preset,
     count: Object.keys(lookup).length,
   };
 }
 
 chrome.runtime.onInstalled.addListener(async () => {
-  const { enabled } = await chrome.storage.local.get(['enabled']);
-  if (enabled === undefined) {
-    await chrome.storage.local.set({ enabled: true });
-  }
+  const { enabled, preset } = await chrome.storage.local.get(['enabled', 'preset']);
+  if (enabled === undefined) await chrome.storage.local.set({ enabled: true });
+  if (!preset) await chrome.storage.local.set({ preset: 'c' });
   try {
     await fetchAndCacheData(true);
   } catch (err) {
@@ -63,11 +65,21 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       if (message?.type === 'GET_CQI_DATA') {
         const { enabled = true } = await chrome.storage.local.get(['enabled']);
         if (!enabled) {
-          sendResponse({ ok: true, enabled: false, lookup: {}, alLookup: {} });
+          sendResponse({ ok: true, enabled: false, lookup: {}, alLookup: {}, preset: 'c' });
           return;
         }
         const data = await fetchAndCacheData(false);
         sendResponse({ ok: true, enabled: true, ...data });
+        return;
+      }
+      if (message?.type === 'GET_DETAIL' && message.malId) {
+        const res = await fetch(`${API_BASE}/anime/${encodeURIComponent(String(message.malId))}.json`);
+        if (!res.ok) {
+          sendResponse({ ok: false, error: `HTTP ${res.status}` });
+          return;
+        }
+        const detail = await res.json();
+        sendResponse({ ok: true, detail });
         return;
       }
       if (message?.type === 'REFRESH_DATA') {

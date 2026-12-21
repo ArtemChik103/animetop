@@ -140,6 +140,20 @@
       >
         {tr(lang, 'franchises')}
       </a>
+ <a
+        href={`${basePrefix}/creators/`}
+        class="hidden lg:inline-flex items-center gap-1 rounded-xl border border-amber-700/50 bg-amber-950/35 hover:bg-amber-900/45 px-2.5 py-1.5 text-[11px] font-semibold text-amber-200 transition whitespace-nowrap"
+        title="Режиссёры, композиторы и сценаристы"
+      >
+        {tr(lang, 'creators')}
+      </a>
+ <a
+        href={`${basePrefix}/lab/`}
+        class="hidden lg:inline-flex items-center gap-1 rounded-xl border border-emerald-700/50 bg-emerald-950/35 hover:bg-emerald-900/45 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-200 transition whitespace-nowrap"
+        title="Открытая лаборатория валидации"
+      >
+        {tr(lang, 'lab')}
+      </a>
  <button
         type="button"
         onclick={onToggleLang}

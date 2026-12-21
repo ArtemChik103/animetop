@@ -1,0 +1,203 @@
+---
+import Layout from '../layouts/Layout.astro';
+import report from '../../data/oot_ablation_report.json';
+import catalogIndex from '../../public/data/catalog_index.json';
+
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
+const revSweep = report.pareto_sensitivity?.review_weight_sweep || [];
+const cmaxSweep = report.pareto_sensitivity?.c_max_sweep || [];
+const fullAll = report.full_catalog_holdout_benchmark?.all_titles || {};
+const fullNiche = report.full_catalog_holdout_benchmark?.niche_under_400k || {};
+const surv = report.five_year_survival_validation || {};
+
+const biggestLifts = [...catalogIndex]
+  .filter((x) => x.delta != null && Number(x.mal_score || 0) >= 6.5)
+  .sort((a, b) => Number(b.delta || 0) - Number(a.delta || 0))
+  .slice(0, 12);
+
+const biggestDrops = [...catalogIndex]
+  .filter((x) => x.delta != null && Number(x.mal_score || 0) >= 6.5)
+  .sort((a, b) => Number(a.delta || 0) - Number(b.delta || 0))
+  .slice(0, 12);
+
+function chartPoints(rows: Array<any>, yKey: string, minY: number, maxY: number, w = 420, h = 150): string {
+  if (!rows.length) return '';
+  return rows
+    .map((r, i) => {
+      const x = rows.length === 1 ? w / 2 : 34 + (i / (rows.length - 1)) * (w - 58);
+      const y = h - 24 - ((Number(r[yKey]) - minY) / Math.max(0.01, maxY - minY)) * (h - 44);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(' ');
+}
+
+const ciRows = [
+  { label: 'All (n=551) • West+Rev vs West avg', b: fullAll.bootstrap_2000?.west_plus_rev_vs_west_avg },
+  { label: 'All (n=551) • MAL+Rev vs MAL', b: fullAll.bootstrap_2000?.mal_plus_rev_vs_mal },
+  { label: 'Niche <400K (n=425) • West+Rev vs West ★', b: fullNiche.bootstrap_2000?.west_plus_rev_vs_west_avg },
+  { label: 'Niche <400K (n=425) • MAL+Rev vs MAL ★', b: fullNiche.bootstrap_2000?.mal_plus_rev_vs_mal },
+  { label: 'All (n=551) • Editorial (passion+peak) vs MAL', b: fullAll.bootstrap_2000?.west_plus_editorial_vs_mal },
+].filter((r) => r.b);
+---
+
+<Layout
+  title="Открытая лаборатория валидации — Honest CQI | AnimeTop"
+  description="Интерактивные графики валидации Honest CQI: Pareto-чувствительность весов, 2000x bootstrap 95% ДИ (p<0.05 на нише <400K), 5-летняя выживаемость оценок и главные расхождения с MAL."
+  ogImage={`${basePrefix}/og/home.jpg`}
+>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href={`${basePrefix}/`} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← В дашборд</a>
+        <a href={`${basePrefix}/catalog/`} class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Каталог</a>
+        <a href={`${basePrefix}/franchises/`} class="inline-flex items-center gap-1.5 rounded-xl border border-purple-700/60 bg-purple-950/40 hover:bg-purple-900/50 px-3.5 py-2 text-xs font-semibold text-purple-200 transition">Франшизы</a>
+        <a href={`${basePrefix}/creators/`} class="inline-flex items-center gap-1.5 rounded-xl border border-amber-700/60 bg-amber-950/40 hover:bg-amber-900/50 px-3.5 py-2 text-xs font-semibold text-amber-200 transition">Создатели</a>
+      </div>
+      <span class="text-xs font-mono text-emerald-400">Open Lab • Zero-Leakage Validation</span>
+    </div>
+
+    <div class="rounded-3xl border border-slate-800/80 bg-gradient-to-r from-emerald-950/40 via-indigo-950/30 to-slate-900/80 p-6 sm:p-8 shadow-2xl">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300 border border-emerald-500/30 mb-3">
+        2000x Paired Bootstrap • Zero Eastern Leakage
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+        Открытая лаборатория Honest CQI
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl">
+        Честная статистическая проверка без подгонки под константу: где текстовые рецензии дают доказанный прирост (<strong class="text-emerald-300">p &lt; 0.05 на нише &lt;400K</strong>), где редакционная надбавка осознанно уводит ранг от восточного среднего и как оценки выживают спустя 5+ лет.
+      </p>
+    </div>
+
+    <!-- Pareto Curves -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 shadow-xl space-y-3">
+        <h2 class="text-base font-black text-indigo-300">Pareto: множитель рецензий (`rev_multiplier`)</h2>
+        <p class="text-xs text-slate-400">Пик Spearman ρ на отложенном восточном консенсусе (Bangumi/AniDB/Filmarks) достигается ровно при <strong class="text-emerald-300">1.0×</strong>.</p>
+        <svg viewBox="0 0 420 150" class="w-full h-40 overflow-visible" role="img" aria-label="Pareto curve for review multiplier">
+          <line x1="34" y1="126" x2="400" y2="126" stroke="#334155" stroke-width="1" />
+          <polyline fill="none" stroke="#34d399" stroke-width="3" stroke-linejoin="round" points={chartPoints(revSweep, 'holdout_spearman_west_plus_rev', 0.45, 0.55)} />
+          {revSweep.map((r: any, i: number) => {
+            const x = 34 + (i / Math.max(1, revSweep.length - 1)) * 362;
+            const y = 126 - ((r.holdout_spearman_west_plus_rev - 0.45) / 0.10) * 106;
+            const isPeak = r.rev_multiplier === 1.0;
+            return (
+              <g>
+                <circle cx={x} cy={y} r={isPeak ? 6 : 4} fill={isPeak ? '#fbbf24' : '#34d399'} stroke="#0f172a" stroke-width="2" />
+                <text x={x} y={y - 10} text-anchor="middle" fill={isPeak ? '#fbbf24' : '#cbd5e1'} font-size="10" font-family="monospace">{Number(r.holdout_spearman_west_plus_rev).toFixed(3)}</text>
+                <text x={x} y="142" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">{r.rev_multiplier}×</text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 shadow-xl space-y-3">
+        <h2 class="text-base font-black text-purple-300">Pareto: потолок редакционных добавок (`C_max`)</h2>
+        <p class="text-xs text-slate-400">Чем выше `C_max`, тем больше нишевых классик в Топ-50 (`30 → 32`), но ниже согласие с восточным средним — осознанный trade-off.</p>
+        <svg viewBox="0 0 420 150" class="w-full h-40 overflow-visible" role="img" aria-label="Pareto curve for C_max">
+          <line x1="34" y1="126" x2="400" y2="126" stroke="#334155" stroke-width="1" />
+          <polyline fill="none" stroke="#818cf8" stroke-width="3" stroke-linejoin="round" points={chartPoints(cmaxSweep, 'holdout_spearman_no_east_leakage', 0.42, 0.52)} />
+          {cmaxSweep.map((r: any, i: number) => {
+            const x = 34 + (i / Math.max(1, cmaxSweep.length - 1)) * 362;
+            const y = 126 - ((r.holdout_spearman_no_east_leakage - 0.42) / 0.10) * 106;
+            const isCur = r.c_max === 0.36;
+            return (
+              <g>
+                <circle cx={x} cy={y} r={isCur ? 6 : 4} fill={isCur ? '#fbbf24' : '#818cf8'} stroke="#0f172a" stroke-width="2" />
+                <text x={x} y={y - 10} text-anchor="middle" fill={isCur ? '#fbbf24' : '#cbd5e1'} font-size="10" font-family="monospace">{Number(r.holdout_spearman_no_east_leakage).toFixed(3)}</text>
+                <text x={x} y="142" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">{r.c_max}</text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    </section>
+
+    <!-- Bootstrap Forest Plot -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
+      <div>
+        <h2 class="text-lg font-black text-white">95% доверительные интервалы Δρ (2000x paired bootstrap)</h2>
+        <p class="text-xs text-slate-400">Вертикальная линия — 0 (отсутствие эффекта). Интервалы, не пересекающие ноль, статистически значимы при p &lt; 0.05.</p>
+      </div>
+      <div class="space-y-3">
+        {ciRows.map((row) => {
+          const b = row.b!;
+          const minX = -0.18;
+          const maxX = 0.08;
+          const toPct = (v: number) => Math.max(0, Math.min(100, ((v - minX) / (maxX - minX)) * 100));
+          const zeroPct = toPct(0);
+          const loPct = toPct(b.ci95_low);
+          const hiPct = toPct(b.ci95_high);
+          const ptPct = toPct(b.delta_rho);
+          const barColor = b.delta_rho >= 0 ? (b.significant_at_95 ? 'bg-emerald-400' : 'bg-cyan-400') : 'bg-rose-400';
+          return (
+            <div class="space-y-1">
+              <div class="flex flex-wrap justify-between gap-2 text-xs">
+                <span class="font-semibold text-slate-200">{row.label}</span>
+                <span class="font-mono text-slate-300">
+                  {b.delta_rho >= 0 ? '+' : ''}{b.delta_rho.toFixed(4)} [{b.ci95_low.toFixed(3)}, {b.ci95_high.toFixed(3)}] • P(&gt;0)={b.p_greater_than_zero.toFixed(3)}
+                </span>
+              </div>
+              <div class="relative h-5 rounded bg-slate-950 border border-slate-800">
+                <div class="absolute top-0 bottom-0 w-px bg-slate-500" style={`left:${zeroPct}%`} />
+                <div class={`absolute top-2 h-1 rounded ${barColor}`} style={`left:${loPct}%;width:${Math.max(0.6, hiPct - loPct)}%`} />
+                <div class={`absolute top-1 w-3 h-3 rounded-full -ml-1.5 border border-slate-950 ${barColor}`} style={`left:${ptPct}%`} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- 5-Year Survival -->
+    {surv.sample_size && (
+      <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-black text-white">5-летняя выживаемость оценок (не-восточная ось, N = {surv.sample_size})</h2>
+          <span class="text-xs font-mono text-slate-400">Средний дрейф 5+ лет: {surv.mean_5yr_drift >= 0 ? '+' : ''}{surv.mean_5yr_drift}</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-center">
+          {[
+            ['rev_adj', surv.spearman_vs_late_mean?.rev_adj, 'text-emerald-400'],
+            ['passion_adj', surv.spearman_vs_late_mean?.passion_adj, 'text-cyan-400'],
+            ['mal_score', surv.spearman_vs_late_mean?.mal_score, 'text-slate-300'],
+            ['peak_adj', surv.spearman_vs_late_mean?.peak_adj, 'text-rose-400'],
+          ].map(([lbl, val, cls]) => (
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+              <div class="text-[10px] uppercase text-slate-400">{lbl}</div>
+              <div class={`text-2xl font-black mt-1 ${cls}`}>{Number(val ?? 0) >= 0 ? '+' : ''}{Number(val ?? 0).toFixed(3)}</div>
+              <div class="text-[10px] text-slate-500">ρ с поздней оценкой</div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Biggest Divergences vs MAL -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-emerald-900/50 bg-slate-900/85 p-5 shadow-xl space-y-3">
+        <h2 class="text-base font-black text-emerald-300">Недооценённые на MAL (макс. +Δ)</h2>
+        <ul class="space-y-1.5 text-xs">
+          {biggestLifts.map((it) => (
+            <li class="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 px-3 py-1.5">
+              <a href={`${basePrefix}/anime/${it.mal_id || it.id}/`} class="text-slate-200 hover:text-emerald-300 truncate">{it.en}</a>
+              <span class="font-mono shrink-0"><span class="text-slate-400">MAL {Number(it.mal_score).toFixed(2)}</span> → <strong class="text-emerald-400">{Number(it.cqi_rank ?? it.cqi).toFixed(2)}</strong> <span class="text-emerald-300">(+{Number(it.delta).toFixed(2)})</span></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-rose-900/50 bg-slate-900/85 p-5 shadow-xl space-y-3">
+        <h2 class="text-base font-black text-rose-300">Переоценённые на MAL (макс. −Δ)</h2>
+        <ul class="space-y-1.5 text-xs">
+          {biggestDrops.map((it) => (
+            <li class="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 px-3 py-1.5">
+              <a href={`${basePrefix}/anime/${it.mal_id || it.id}/`} class="text-slate-200 hover:text-rose-300 truncate">{it.en}</a>
+              <span class="font-mono shrink-0"><span class="text-slate-400">MAL {Number(it.mal_score).toFixed(2)}</span> → <strong class="text-rose-400">{Number(it.cqi_rank ?? it.cqi).toFixed(2)}</strong> <span class="text-rose-300">({Number(it.delta).toFixed(2)})</span></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -1251,8 +1251,8 @@
     ],
     "n_revs": 440,
     "cross_platform_estimated": false,
-    "favourites": 112020,
-    "passion_ratio": 0.20726,
+    "favourites": 112703,
+    "passion_ratio": 0.20852,
     "absa_source": "llm:qwen/qwen3.8-27b",
     "absa_is_llm": true,
     "pros": [
@@ -1552,7 +1552,7 @@
       "node_type": "root",
       "root_title": "ONE PIECE",
       "franchise_id": "21",
-      "members_root": 778618,
+      "members_root": 779215,
       "discount": 0.0,
       "retention_ratio": 1.0,
       "r_funnel": 1.0,
@@ -1566,8 +1566,8 @@
       -0.4,
       0.6
     ],
-    "cult_residual": 0.9823,
-    "passion_z": 1.803,
+    "cult_residual": 0.9791,
+    "passion_z": 1.804,
     "passion_adj": 0.1215,
     "peak_excess": 0.1181,
     "peak_z": 3.545,
@@ -1673,7 +1673,7 @@
       "expectation_e": 8.49,
       "perceived_p": 8.99,
       "disconfirmation_d": 0.5,
-      "disconfirmation_z": 0.852,
+      "disconfirmation_z": 0.85,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.99,
@@ -1728,7 +1728,7 @@
           "impact": 0.121,
           "running_total": 8.875,
           "type": "positive",
-          "description": "Избранное: 20.7% сверх нормы для аудитории корня и балла (Z = +1.80)"
+          "description": "Избранное: 20.9% сверх нормы для аудитории корня и балла (Z = +1.80)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
@@ -1742,7 +1742,7 @@
           "impact": -0.008,
           "running_total": 9.037,
           "type": "negative",
-          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 778,618)"
+          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 779,215)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
@@ -1761,7 +1761,7 @@
       ]
     },
     "topology": {
-      "x": -73.89,
+      "x": -73.9,
       "y": -26.29,
       "z": 12.23,
       "cluster_id": "polarized_battleground",
@@ -1956,8 +1956,8 @@
     ],
     "n_revs": 7,
     "cross_platform_estimated": false,
-    "favourites": 1293,
-    "passion_ratio": 0.1592,
+    "favourites": 1302,
+    "passion_ratio": 0.16031,
     "absa_source": "llm:qwen/qwen3.8-27b",
     "absa_is_llm": true,
     "pros": [
@@ -2192,7 +2192,7 @@
       "node_type": "standalone",
       "root_title": "Chiikawa",
       "franchise_id": "140842",
-      "members_root": 13465,
+      "members_root": 13527,
       "discount": 0.0,
       "retention_ratio": 1.0,
       "r_funnel": 1.0,
@@ -2206,7 +2206,7 @@
       0.9,
       -0.5
     ],
-    "cult_residual": 1.2122,
+    "cult_residual": 1.2093,
     "passion_z": 2.228,
     "passion_adj": 0.138,
     "peak_excess": 0.1799,
@@ -2313,7 +2313,7 @@
       "expectation_e": 7.66,
       "perceived_p": 8.716,
       "disconfirmation_d": 1.056,
-      "disconfirmation_z": 2.317,
+      "disconfirmation_z": 2.31,
       "edt_regime": "POSITIVE_DISCONFIRMATION",
       "edt_delta": 0.2,
       "edt_score": 8.916,
@@ -2361,7 +2361,7 @@
           "impact": 0.138,
           "running_total": 8.555,
           "type": "positive",
-          "description": "Избранное: 15.9% сверх нормы для аудитории корня и балла (Z = +2.23)"
+          "description": "Избранное: 16.0% сверх нормы для аудитории корня и балла (Z = +2.23)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
@@ -2375,7 +2375,7 @@
           "impact": 0.113,
           "running_total": 8.846,
           "type": "positive",
-          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 13,465)"
+          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 13,527)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
@@ -3134,21 +3134,21 @@
         "count": 24
       }
     ],
-    "cqi": 8.653,
-    "cqi_rank": 8.594,
-    "cqi_lcb": 8.363,
+    "cqi": 8.652,
+    "cqi_rank": 8.593,
+    "cqi_lcb": 8.362,
     "ci_95": [
-      8.363,
-      8.943
+      8.362,
+      8.942
     ],
     "calibrated_base": 8.68,
     "rev_adj": -0.0684,
     "ret_adj": 0.0282,
-    "cooling_drift": 0.0322,
+    "cooling_drift": 0.0321,
     "sigma_age": 0.1482,
     "se_total": 0.1482,
     "age_months": 3.0,
-    "delta": -0.387,
+    "delta": -0.388,
     "rev_score": 8.356,
     "cross_sigma": 1.535,
     "approval": 97.3,
@@ -3213,8 +3213,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        8.363,
-        8.943
+        8.362,
+        8.942
       ]
     },
     "cultural": {
@@ -3330,33 +3330,33 @@
       0.0,
       0.6
     ],
-    "cult_residual": 0.5532,
-    "passion_z": 1.011,
-    "passion_adj": 0.0774,
+    "cult_residual": 0.5435,
+    "passion_z": 1.0,
+    "passion_adj": 0.0766,
     "peak_excess": 0.0286,
     "peak_z": 0.982,
     "peak_adj": 0.0819,
     "preset_scores": {
       "curator": {
-        "cqi": 8.653,
-        "cqi_rank": 8.594,
-        "delta": -0.387,
+        "cqi": 8.652,
+        "cqi_rank": 8.593,
+        "delta": -0.388,
         "ci_95": [
-          8.363,
-          8.943
+          8.362,
+          8.942
         ],
         "calibrated_base": 8.68,
         "west_share": 0.35,
         "east_share": 0.65,
         "rev_adj": -0.0684,
         "ret_adj": 0.0282,
-        "passion_adj": 0.0774,
+        "passion_adj": 0.0766,
         "peak_adj": 0.0819,
         "niche_adj": -0.0028,
-        "curatorial_adj": 0.1474,
-        "curatorial_compression": -0.0092,
+        "curatorial_adj": 0.1467,
+        "curatorial_compression": -0.009,
         "b_seq": 0.102,
-        "cooling_drift": 0.0322,
+        "cooling_drift": 0.0321,
         "sigma_age": 0.1482,
         "se_total": 0.1482
       },
@@ -3373,34 +3373,34 @@
         "east_share": 0.75,
         "rev_adj": -0.0785,
         "ret_adj": 0.0282,
-        "passion_adj": 0.0944,
+        "passion_adj": 0.0935,
         "peak_adj": 0.0999,
         "niche_adj": -0.0032,
-        "curatorial_adj": 0.179,
-        "curatorial_compression": -0.0122,
+        "curatorial_adj": 0.1782,
+        "curatorial_compression": -0.012,
         "b_seq": 0.061,
         "cooling_drift": 0.0202,
         "sigma_age": 0.1482,
         "se_total": 0.1482
       },
       "reviews_first": {
-        "cqi": 8.611,
-        "cqi_rank": 8.559,
-        "delta": -0.429,
+        "cqi": 8.61,
+        "cqi_rank": 8.558,
+        "delta": -0.43,
         "ci_95": [
-          8.321,
-          8.901
+          8.32,
+          8.9
         ],
         "calibrated_base": 8.712,
         "west_share": 0.4,
         "east_share": 0.6,
         "rev_adj": -0.1711,
         "ret_adj": 0.0282,
-        "passion_adj": 0.0658,
+        "passion_adj": 0.0651,
         "peak_adj": 0.0696,
         "niche_adj": -0.0024,
-        "curatorial_adj": 0.1249,
-        "curatorial_compression": -0.0081,
+        "curatorial_adj": 0.1243,
+        "curatorial_compression": -0.008,
         "b_seq": 0.061,
         "cooling_drift": 0.022,
         "sigma_age": 0.1482,
@@ -3431,16 +3431,16 @@
       }
     },
     "niche_adj": -0.0028,
-    "curatorial_adj": 0.1474,
-    "curatorial_compression": -0.0092,
+    "curatorial_adj": 0.1467,
+    "curatorial_compression": -0.009,
     "edt": {
       "expectation_e": 8.31,
-      "perceived_p": 8.653,
-      "disconfirmation_d": 0.343,
-      "disconfirmation_z": 0.439,
+      "perceived_p": 8.652,
+      "disconfirmation_d": 0.342,
+      "disconfirmation_z": 0.436,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 8.653,
+      "edt_score": 8.652,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -3452,12 +3452,12 @@
     "quality_pct": 98,
     "hype_vs_quality": "+1 над ожиданиями",
     "hype_type": "solid",
-    "genre_delta": 1.42,
+    "genre_delta": 1.41,
     "is_hidden_gem": false,
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 9.04,
-      "final_cqi": 8.653,
+      "final_cqi": 8.652,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -3490,57 +3490,57 @@
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.077,
-          "running_total": 8.717,
+          "running_total": 8.716,
           "type": "positive",
-          "description": "Избранное: 13.8% сверх нормы для аудитории корня и балла (Z = +1.01)"
+          "description": "Избранное: 13.8% сверх нормы для аудитории корня и балла (Z = +1.00)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.082,
-          "running_total": 8.799,
+          "running_total": 8.798,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +2.9 п.п. (Z = +0.98)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.003,
-          "running_total": 8.796,
+          "running_total": 8.795,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 646,301)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.009,
-          "running_total": 8.787,
+          "running_total": 8.786,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
           "impact": -0.102,
-          "running_total": 8.685,
+          "running_total": 8.684,
           "type": "negative",
           "description": "Компенсация ошибки выжившего (дожитие r = 0.253)"
         },
         {
           "feature": "Поправка на возраст / остывание",
           "impact": -0.032,
-          "running_total": 8.653,
+          "running_total": 8.652,
           "type": "negative",
           "description": "Эмпирическое остывание нового релиза (возраст 3.0 мес.)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.653,
-          "running_total": 8.653,
+          "impact": 8.652,
+          "running_total": 8.652,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.653 (Ранг-скор: 8.594)"
+          "description": "Честная точечная оценка качества: 8.652 (Ранг-скор: 8.593)"
         }
       ]
     },
     "topology": {
-      "x": -73.03,
-      "y": -10.22,
+      "x": -73.02,
+      "y": -10.21,
       "z": 12.39,
       "cluster_id": "auteur_classics",
       "cluster_name": "Культовые авторские шедевры 🌟",
@@ -4207,9 +4207,9 @@
       0.5,
       0.6
     ],
-    "cult_residual": 0.4336,
-    "passion_z": 0.79,
-    "passion_adj": 0.062,
+    "cult_residual": 0.4257,
+    "passion_z": 0.783,
+    "passion_adj": 0.0615,
     "peak_excess": -0.0231,
     "peak_z": -0.498,
     "peak_adj": -0.0439,
@@ -4227,11 +4227,11 @@
         "east_share": 0.68,
         "rev_adj": 0.2187,
         "ret_adj": 0.0047,
-        "passion_adj": 0.062,
+        "passion_adj": 0.0615,
         "peak_adj": -0.0439,
         "niche_adj": 0.2336,
-        "curatorial_adj": 0.2174,
-        "curatorial_compression": -0.0343,
+        "curatorial_adj": 0.2171,
+        "curatorial_compression": -0.0342,
         "b_seq": 0.0,
         "cooling_drift": 0.0156,
         "sigma_age": 0.0899,
@@ -4250,11 +4250,11 @@
         "east_share": 0.78,
         "rev_adj": 0.2922,
         "ret_adj": 0.0047,
-        "passion_adj": 0.0756,
+        "passion_adj": 0.075,
         "peak_adj": -0.0536,
         "niche_adj": 0.267,
-        "curatorial_adj": 0.2507,
-        "curatorial_compression": -0.0384,
+        "curatorial_adj": 0.2503,
+        "curatorial_compression": -0.0382,
         "b_seq": 0.0,
         "cooling_drift": 0.0121,
         "sigma_age": 0.0899,
@@ -4273,11 +4273,11 @@
         "east_share": 0.63,
         "rev_adj": 0.4788,
         "ret_adj": 0.0047,
-        "passion_adj": 0.0527,
+        "passion_adj": 0.0523,
         "peak_adj": -0.0373,
         "niche_adj": 0.2003,
-        "curatorial_adj": 0.1849,
-        "curatorial_compression": -0.0308,
+        "curatorial_adj": 0.1846,
+        "curatorial_compression": -0.0306,
         "b_seq": 0.0,
         "cooling_drift": 0.0165,
         "sigma_age": 0.0899,
@@ -4308,13 +4308,13 @@
       }
     },
     "niche_adj": 0.2336,
-    "curatorial_adj": 0.2174,
-    "curatorial_compression": -0.0343,
+    "curatorial_adj": 0.2171,
+    "curatorial_compression": -0.0342,
     "edt": {
       "expectation_e": 7.72,
       "perceived_p": 8.615,
       "disconfirmation_d": 0.895,
-      "disconfirmation_z": 1.893,
+      "disconfirmation_z": 1.887,
       "edt_regime": "POSITIVE_DISCONFIRMATION",
       "edt_delta": 0.2,
       "edt_score": 8.815,
@@ -4366,10 +4366,10 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.062,
+          "impact": 0.061,
           "running_total": 8.475,
           "type": "positive",
-          "description": "Избранное: 6.8% сверх нормы для аудитории корня и балла (Z = +0.79)"
+          "description": "Избранное: 6.8% сверх нормы для аудитории корня и балла (Z = +0.78)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
@@ -4388,13 +4388,13 @@
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.034,
-          "running_total": 8.631,
+          "running_total": 8.63,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Поправка на возраст / остывание",
-          "impact": -0.016,
+          "impact": -0.015,
           "running_total": 8.615,
           "type": "negative",
           "description": "Эмпирическое остывание нового релиза (возраст 8.0 мес.)"
@@ -4410,7 +4410,7 @@
     },
     "topology": {
       "x": -80.0,
-      "y": 9.73,
+      "y": 9.74,
       "z": 14.21,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
@@ -4501,12 +4501,12 @@
       "cultivation_donghua"
     ],
     "rating_timeline": [],
-    "cqi": 8.575,
-    "cqi_rank": 8.56,
-    "cqi_lcb": 8.503,
+    "cqi": 8.574,
+    "cqi_rank": 8.559,
+    "cqi_lcb": 8.502,
     "ci_95": [
-      8.503,
-      8.647
+      8.502,
+      8.646
     ],
     "calibrated_base": 8.55,
     "rev_adj": 0.0,
@@ -4515,7 +4515,7 @@
     "sigma_age": 0.0,
     "se_total": 0.0367,
     "age_months": 22.0,
-    "delta": 0.115,
+    "delta": 0.114,
     "rev_score": 8.46,
     "cross_sigma": 1.985,
     "approval": 89.0,
@@ -4579,8 +4579,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        8.503,
-        8.647
+        8.502,
+        8.646
       ]
     },
     "cultural": {
@@ -4691,31 +4691,31 @@
       0.5,
       0.6
     ],
-    "cult_residual": 0.3054,
-    "passion_z": 0.554,
-    "passion_adj": 0.0444,
+    "cult_residual": 0.2962,
+    "passion_z": 0.544,
+    "passion_adj": 0.0436,
     "peak_excess": 0.0687,
     "peak_z": 2.131,
     "peak_adj": 0.1418,
     "preset_scores": {
       "curator": {
-        "cqi": 8.575,
-        "cqi_rank": 8.56,
-        "delta": 0.115,
+        "cqi": 8.574,
+        "cqi_rank": 8.559,
+        "delta": 0.114,
         "ci_95": [
-          8.503,
-          8.647
+          8.502,
+          8.646
         ],
         "calibrated_base": 8.55,
         "west_share": 1.0,
         "east_share": 0.0,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": 0.0444,
+        "passion_adj": 0.0436,
         "peak_adj": 0.1418,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.165,
-        "curatorial_compression": -0.0133,
+        "curatorial_adj": 0.1643,
+        "curatorial_compression": -0.0131,
         "b_seq": 0.14,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -4734,34 +4734,34 @@
         "east_share": 0.0,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": 0.0542,
+        "passion_adj": 0.0532,
         "peak_adj": 0.173,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.2004,
-        "curatorial_compression": -0.0177,
+        "curatorial_adj": 0.1996,
+        "curatorial_compression": -0.0175,
         "b_seq": 0.084,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0367
       },
       "reviews_first": {
-        "cqi": 8.606,
-        "cqi_rank": 8.593,
-        "delta": 0.146,
+        "cqi": 8.605,
+        "cqi_rank": 8.592,
+        "delta": 0.145,
         "ci_95": [
-          8.534,
-          8.678
+          8.533,
+          8.677
         ],
         "calibrated_base": 8.55,
         "west_share": 1.0,
         "east_share": 0.0,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": 0.0377,
+        "passion_adj": 0.0371,
         "peak_adj": 0.1205,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.1398,
-        "curatorial_compression": -0.0117,
+        "curatorial_adj": 0.1392,
+        "curatorial_compression": -0.0115,
         "b_seq": 0.084,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -4792,16 +4792,16 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.165,
-    "curatorial_compression": -0.0133,
+    "curatorial_adj": 0.1643,
+    "curatorial_compression": -0.0131,
     "edt": {
       "expectation_e": 7.64,
-      "perceived_p": 8.575,
-      "disconfirmation_d": 0.935,
-      "disconfirmation_z": 1.998,
+      "perceived_p": 8.574,
+      "disconfirmation_d": 0.934,
+      "disconfirmation_z": 1.989,
       "edt_regime": "POSITIVE_DISCONFIRMATION",
       "edt_delta": 0.2,
-      "edt_score": 8.775,
+      "edt_score": 8.774,
       "status_badge": "Скрытый триумф (Топ-12% сверх ожиданий)",
       "delight_index": 0.71
     },
@@ -4818,7 +4818,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 8.46,
-      "final_cqi": 8.575,
+      "final_cqi": 8.574,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -4839,47 +4839,47 @@
           "impact": 0.044,
           "running_total": 8.594,
           "type": "positive",
-          "description": "Избранное: 7.8% сверх нормы для аудитории корня и балла (Z = +0.55)"
+          "description": "Избранное: 7.8% сверх нормы для аудитории корня и балла (Z = +0.54)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.142,
-          "running_total": 8.736,
+          "running_total": 8.735,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +6.9 п.п. (Z = +2.13)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.008,
-          "running_total": 8.728,
+          "running_total": 8.727,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 64,420)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.013,
-          "running_total": 8.715,
+          "running_total": 8.714,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
           "impact": -0.14,
-          "running_total": 8.575,
+          "running_total": 8.574,
           "type": "negative",
           "description": "Компенсация ошибки выжившего (дожитие r = 0.05)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.575,
-          "running_total": 8.575,
+          "impact": 8.574,
+          "running_total": 8.574,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.575 (Ранг-скор: 8.560)"
+          "description": "Честная точечная оценка качества: 8.574 (Ранг-скор: 8.559)"
         }
       ]
     },
     "topology": {
-      "x": -79.69,
+      "x": -79.67,
       "y": 17.22,
       "z": -4.01,
       "cluster_id": "polarized_battleground",
@@ -5806,8 +5806,8 @@
     ],
     "n_revs": 89,
     "cross_platform_estimated": false,
-    "favourites": 6057,
-    "passion_ratio": 0.16234,
+    "favourites": 6067,
+    "passion_ratio": 0.16261,
     "absa_source": "llm:qwen/qwen3.8-27b",
     "absa_is_llm": true,
     "pros": [
@@ -6117,7 +6117,7 @@
       "node_type": "standalone",
       "root_title": "Detective Conan",
       "franchise_id": "235",
-      "members_root": 82446,
+      "members_root": 82540,
       "discount": 0.0,
       "retention_ratio": 1.0,
       "r_funnel": 1.0,
@@ -6131,9 +6131,9 @@
       0.0,
       0.6
     ],
-    "cult_residual": 1.127,
-    "passion_z": 2.071,
-    "passion_adj": 0.1324,
+    "cult_residual": 1.1208,
+    "passion_z": 2.065,
+    "passion_adj": 0.1322,
     "peak_excess": 0.0624,
     "peak_z": 1.95,
     "peak_adj": 0.1352,
@@ -6151,34 +6151,34 @@
         "east_share": 0.68,
         "rev_adj": 0.1971,
         "ret_adj": -0.1423,
-        "passion_adj": 0.1324,
+        "passion_adj": 0.1322,
         "peak_adj": 0.1352,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.2224,
-        "curatorial_compression": -0.0373,
+        "curatorial_adj": 0.2222,
+        "curatorial_compression": -0.0372,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0037
       },
       "critics": {
-        "cqi": 8.658,
-        "cqi_rank": 8.657,
-        "delta": 0.478,
+        "cqi": 8.657,
+        "cqi_rank": 8.656,
+        "delta": 0.477,
         "ci_95": [
-          8.651,
-          8.665
+          8.65,
+          8.664
         ],
         "calibrated_base": 8.27,
         "west_share": 0.22,
         "east_share": 0.78,
         "rev_adj": 0.2617,
         "ret_adj": -0.1423,
-        "passion_adj": 0.1615,
+        "passion_adj": 0.1613,
         "peak_adj": 0.1649,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.2682,
-        "curatorial_compression": -0.0492,
+        "curatorial_adj": 0.268,
+        "curatorial_compression": -0.0491,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -6197,11 +6197,11 @@
         "east_share": 0.63,
         "rev_adj": 0.4167,
         "ret_adj": -0.1423,
-        "passion_adj": 0.1125,
+        "passion_adj": 0.1124,
         "peak_adj": 0.1149,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.1879,
-        "curatorial_compression": -0.0327,
+        "curatorial_adj": 0.1878,
+        "curatorial_compression": -0.0326,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -6232,13 +6232,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.2224,
-    "curatorial_compression": -0.0373,
+    "curatorial_adj": 0.2222,
+    "curatorial_compression": -0.0372,
     "edt": {
       "expectation_e": 8.13,
       "perceived_p": 8.537,
       "disconfirmation_d": 0.407,
-      "disconfirmation_z": 0.607,
+      "disconfirmation_z": 0.606,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.537,
@@ -6293,7 +6293,7 @@
           "impact": 0.132,
           "running_total": 8.447,
           "type": "positive",
-          "description": "Избранное: 16.2% сверх нормы для аудитории корня и балла (Z = +2.07)"
+          "description": "Избранное: 16.3% сверх нормы для аудитории корня и балла (Z = +2.06)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
@@ -6307,7 +6307,7 @@
           "impact": -0.008,
           "running_total": 8.574,
           "type": "negative",
-          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 82,446)"
+          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 82,540)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
@@ -6853,7 +6853,7 @@
       "node_type": "standalone",
       "root_title": "Renegade Immortal",
       "franchise_id": "137653",
-      "members_root": 7051,
+      "members_root": 7087,
       "discount": 0.0,
       "retention_ratio": 1.0,
       "r_funnel": 1.0,
@@ -6867,9 +6867,9 @@
       0.5,
       0.6
     ],
-    "cult_residual": 0.9541,
-    "passion_z": 1.751,
-    "passion_adj": 0.1191,
+    "cult_residual": 0.9451,
+    "passion_z": 1.741,
+    "passion_adj": 0.1186,
     "peak_excess": 0.0644,
     "peak_z": 2.008,
     "peak_adj": 0.1374,
@@ -6887,11 +6887,11 @@
         "east_share": 0.65,
         "rev_adj": 0.0318,
         "ret_adj": 0.0,
-        "passion_adj": 0.1191,
+        "passion_adj": 0.1186,
         "peak_adj": 0.1374,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.2154,
-        "curatorial_compression": -0.0332,
+        "curatorial_adj": 0.215,
+        "curatorial_compression": -0.033,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -6910,11 +6910,11 @@
         "east_share": 0.75,
         "rev_adj": 0.0581,
         "ret_adj": 0.0,
-        "passion_adj": 0.1453,
+        "passion_adj": 0.1447,
         "peak_adj": 0.1676,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.26,
-        "curatorial_compression": -0.0438,
+        "curatorial_adj": 0.2596,
+        "curatorial_compression": -0.0436,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -6933,11 +6933,11 @@
         "east_share": 0.6,
         "rev_adj": 0.0672,
         "ret_adj": 0.0,
-        "passion_adj": 0.1012,
+        "passion_adj": 0.1008,
         "peak_adj": 0.1168,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.1821,
-        "curatorial_compression": -0.0291,
+        "curatorial_adj": 0.1818,
+        "curatorial_compression": -0.029,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -6968,13 +6968,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.2154,
-    "curatorial_compression": -0.0332,
+    "curatorial_adj": 0.215,
+    "curatorial_compression": -0.033,
     "edt": {
       "expectation_e": 7.47,
       "perceived_p": 8.388,
       "disconfirmation_d": 0.918,
-      "disconfirmation_z": 1.954,
+      "disconfirmation_z": 1.947,
       "edt_regime": "POSITIVE_DISCONFIRMATION",
       "edt_delta": 0.2,
       "edt_score": 8.588,
@@ -7020,9 +7020,9 @@
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.119,
-          "running_total": 8.292,
+          "running_total": 8.291,
           "type": "positive",
-          "description": "Избранное: 10.5% сверх нормы для аудитории корня и балла (Z = +1.75)"
+          "description": "Избранное: 10.5% сверх нормы для аудитории корня и балла (Z = +1.74)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
@@ -7036,7 +7036,7 @@
           "impact": -0.008,
           "running_total": 8.421,
           "type": "negative",
-          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 7,051)"
+          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 7,087)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
@@ -7541,7 +7541,7 @@
     "calibrated_base": 8.25,
     "rev_adj": 0.0807,
     "ret_adj": 0.0146,
-    "cooling_drift": 0.0125,
+    "cooling_drift": 0.0124,
     "sigma_age": 0.1213,
     "se_total": 0.1214,
     "age_months": 5.0,
@@ -7727,9 +7727,9 @@
       0.0,
       0.6
     ],
-    "cult_residual": 0.5236,
-    "passion_z": 0.956,
-    "passion_adj": 0.0737,
+    "cult_residual": 0.5158,
+    "passion_z": 0.949,
+    "passion_adj": 0.0732,
     "peak_excess": -0.0391,
     "peak_z": -0.957,
     "peak_adj": -0.0801,
@@ -7747,33 +7747,33 @@
         "east_share": 0.65,
         "rev_adj": 0.0807,
         "ret_adj": 0.0146,
-        "passion_adj": 0.0737,
+        "passion_adj": 0.0732,
         "peak_adj": -0.0801,
         "niche_adj": 0.0523,
-        "curatorial_adj": 0.0457,
+        "curatorial_adj": 0.0452,
         "curatorial_compression": -0.0002,
         "b_seq": 0.0,
-        "cooling_drift": 0.0125,
+        "cooling_drift": 0.0124,
         "sigma_age": 0.1213,
         "se_total": 0.1214
       },
       "critics": {
-        "cqi": 8.421,
-        "cqi_rank": 8.385,
-        "delta": 0.171,
+        "cqi": 8.42,
+        "cqi_rank": 8.384,
+        "delta": 0.17,
         "ci_95": [
-          8.183,
-          8.659
+          8.182,
+          8.658
         ],
         "calibrated_base": 8.25,
         "west_share": 0.25,
         "east_share": 0.75,
         "rev_adj": 0.1135,
         "ret_adj": 0.0146,
-        "passion_adj": 0.0899,
+        "passion_adj": 0.0893,
         "peak_adj": -0.0977,
         "niche_adj": 0.0598,
-        "curatorial_adj": 0.0517,
+        "curatorial_adj": 0.0511,
         "curatorial_compression": -0.0003,
         "b_seq": 0.0,
         "cooling_drift": 0.0088,
@@ -7781,22 +7781,22 @@
         "se_total": 0.1214
       },
       "reviews_first": {
-        "cqi": 8.486,
-        "cqi_rank": 8.444,
-        "delta": 0.236,
+        "cqi": 8.485,
+        "cqi_rank": 8.443,
+        "delta": 0.235,
         "ci_95": [
-          8.248,
-          8.724
+          8.247,
+          8.723
         ],
         "calibrated_base": 8.26,
         "west_share": 0.4,
         "east_share": 0.6,
         "rev_adj": 0.1849,
         "ret_adj": 0.0146,
-        "passion_adj": 0.0626,
+        "passion_adj": 0.0622,
         "peak_adj": -0.0681,
         "niche_adj": 0.0449,
-        "curatorial_adj": 0.0392,
+        "curatorial_adj": 0.0388,
         "curatorial_compression": -0.0002,
         "b_seq": 0.0,
         "cooling_drift": 0.0128,
@@ -7828,13 +7828,13 @@
       }
     },
     "niche_adj": 0.0523,
-    "curatorial_adj": 0.0457,
+    "curatorial_adj": 0.0452,
     "curatorial_compression": -0.0002,
     "edt": {
-      "expectation_e": 8.0,
+      "expectation_e": 7.99,
       "perceived_p": 8.378,
-      "disconfirmation_d": 0.378,
-      "disconfirmation_z": 0.531,
+      "disconfirmation_d": 0.388,
+      "disconfirmation_z": 0.556,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.378,
@@ -7879,15 +7879,15 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.074,
-          "running_total": 8.419,
+          "impact": 0.073,
+          "running_total": 8.418,
           "type": "positive",
-          "description": "Избранное: 9.1% сверх нормы для аудитории корня и балла (Z = +0.96)"
+          "description": "Избранное: 9.1% сверх нормы для аудитории корня и балла (Z = +0.95)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": -0.08,
-          "running_total": 8.339,
+          "running_total": 8.338,
           "type": "negative",
           "description": "Доля 10/10 относительно среднего без WAR-атак: -3.9 п.п. (Z = -0.96)"
         },
@@ -8573,9 +8573,9 @@
       0.5,
       0.0
     ],
-    "cult_residual": 1.1825,
-    "passion_z": 2.173,
-    "passion_adj": 0.1362,
+    "cult_residual": 1.1754,
+    "passion_z": 2.166,
+    "passion_adj": 0.1359,
     "peak_excess": 0.0331,
     "peak_z": 1.109,
     "peak_adj": 0.0907,
@@ -8593,36 +8593,36 @@
         "east_share": 0.65,
         "rev_adj": 0.1734,
         "ret_adj": 0.0,
-        "passion_adj": 0.1362,
+        "passion_adj": 0.1359,
         "peak_adj": 0.0907,
         "niche_adj": -0.0028,
-        "curatorial_adj": 0.1991,
-        "curatorial_compression": -0.0251,
+        "curatorial_adj": 0.1989,
+        "curatorial_compression": -0.025,
         "b_seq": 0.0,
         "cooling_drift": 0.0103,
         "sigma_age": 0.1098,
         "se_total": 0.1102
       },
       "critics": {
-        "cqi": 8.454,
-        "cqi_rank": 8.421,
-        "delta": 0.344,
+        "cqi": 8.453,
+        "cqi_rank": 8.42,
+        "delta": 0.343,
         "ci_95": [
-          8.238,
-          8.67
+          8.237,
+          8.669
         ],
         "calibrated_base": 7.98,
         "west_share": 0.25,
         "east_share": 0.75,
         "rev_adj": 0.2416,
         "ret_adj": 0.0,
-        "passion_adj": 0.1662,
+        "passion_adj": 0.1658,
         "peak_adj": 0.1107,
         "niche_adj": -0.0032,
-        "curatorial_adj": 0.2405,
-        "curatorial_compression": -0.0331,
+        "curatorial_adj": 0.2403,
+        "curatorial_compression": -0.033,
         "b_seq": 0.0,
-        "cooling_drift": 0.0086,
+        "cooling_drift": 0.0085,
         "sigma_age": 0.1098,
         "se_total": 0.1102
       },
@@ -8639,10 +8639,10 @@
         "east_share": 0.6,
         "rev_adj": 0.3849,
         "ret_adj": 0.0,
-        "passion_adj": 0.1158,
+        "passion_adj": 0.1155,
         "peak_adj": 0.0771,
         "niche_adj": -0.0024,
-        "curatorial_adj": 0.1684,
+        "curatorial_adj": 0.1682,
         "curatorial_compression": -0.022,
         "b_seq": 0.0,
         "cooling_drift": 0.0134,
@@ -8674,13 +8674,13 @@
       }
     },
     "niche_adj": -0.0028,
-    "curatorial_adj": 0.1991,
-    "curatorial_compression": -0.0251,
+    "curatorial_adj": 0.1989,
+    "curatorial_compression": -0.025,
     "edt": {
       "expectation_e": 7.82,
       "perceived_p": 8.362,
       "disconfirmation_d": 0.542,
-      "disconfirmation_z": 0.963,
+      "disconfirmation_z": 0.961,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.362,
@@ -8726,7 +8726,7 @@
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.136,
-          "running_total": 8.31,
+          "running_total": 8.309,
           "type": "positive",
           "description": "Избранное: 14.9% сверх нормы для аудитории корня и балла (Z = +2.17)"
         },
@@ -8769,7 +8769,7 @@
     },
     "topology": {
       "x": -74.41,
-      "y": 4.14,
+      "y": 4.15,
       "z": 8.21,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
@@ -9143,9 +9143,9 @@
       0.5,
       0.0
     ],
-    "cult_residual": 0.9135,
-    "passion_z": 1.676,
-    "passion_adj": 0.1156,
+    "cult_residual": 0.905,
+    "passion_z": 1.667,
+    "passion_adj": 0.1151,
     "peak_excess": 0.01,
     "peak_z": 0.449,
     "peak_adj": 0.0398,
@@ -9163,10 +9163,10 @@
         "east_share": 0.65,
         "rev_adj": 0.068,
         "ret_adj": 0.0079,
-        "passion_adj": 0.1156,
+        "passion_adj": 0.1151,
         "peak_adj": 0.0398,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.1397,
+        "curatorial_adj": 0.1393,
         "curatorial_compression": -0.0077,
         "b_seq": 0.0,
         "cooling_drift": 0.0085,
@@ -9186,34 +9186,34 @@
         "east_share": 0.75,
         "rev_adj": 0.108,
         "ret_adj": 0.0079,
-        "passion_adj": 0.141,
+        "passion_adj": 0.1404,
         "peak_adj": 0.0486,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.1701,
-        "curatorial_compression": -0.0103,
+        "curatorial_adj": 0.1696,
+        "curatorial_compression": -0.0102,
         "b_seq": 0.0,
         "cooling_drift": 0.0058,
         "sigma_age": 0.1098,
         "se_total": 0.1203
       },
       "reviews_first": {
-        "cqi": 8.429,
-        "cqi_rank": 8.387,
-        "delta": -0.031,
+        "cqi": 8.428,
+        "cqi_rank": 8.386,
+        "delta": -0.032,
         "ci_95": [
-          8.193,
-          8.665
+          8.192,
+          8.664
         ],
         "calibrated_base": 8.13,
         "west_share": 0.4,
         "east_share": 0.6,
         "rev_adj": 0.1818,
         "ret_adj": 0.0079,
-        "passion_adj": 0.0983,
+        "passion_adj": 0.0978,
         "peak_adj": 0.0338,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.1185,
-        "curatorial_compression": -0.0068,
+        "curatorial_adj": 0.1181,
+        "curatorial_compression": -0.0067,
         "b_seq": 0.0,
         "cooling_drift": 0.0096,
         "sigma_age": 0.1098,
@@ -9244,13 +9244,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.1397,
+    "curatorial_adj": 0.1393,
     "curatorial_compression": -0.0077,
     "edt": {
       "expectation_e": 7.29,
       "perceived_p": 8.317,
       "disconfirmation_d": 1.027,
-      "disconfirmation_z": 2.241,
+      "disconfirmation_z": 2.233,
       "edt_regime": "POSITIVE_DISCONFIRMATION",
       "edt_delta": 0.2,
       "edt_score": 8.517,
@@ -9302,10 +9302,10 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.116,
-          "running_total": 8.302,
+          "impact": 0.115,
+          "running_total": 8.301,
           "type": "positive",
-          "description": "Избранное: 8.3% сверх нормы для аудитории корня и балла (Z = +1.68)"
+          "description": "Избранное: 8.3% сверх нормы для аудитории корня и балла (Z = +1.67)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
@@ -9324,13 +9324,13 @@
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.008,
-          "running_total": 8.326,
+          "running_total": 8.325,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Поправка на возраст / остывание",
-          "impact": -0.009,
+          "impact": -0.008,
           "running_total": 8.317,
           "type": "negative",
           "description": "Эмпирическое остывание нового релиза (возраст 6.0 мес.)"
@@ -10009,9 +10009,9 @@
       0.5,
       -0.5
     ],
-    "cult_residual": 0.1667,
-    "passion_z": 0.297,
-    "passion_adj": 0.0242,
+    "cult_residual": 0.1583,
+    "passion_z": 0.29,
+    "passion_adj": 0.0236,
     "peak_excess": -0.0651,
     "peak_z": -1.701,
     "peak_adj": -0.1245,
@@ -10029,10 +10029,10 @@
         "east_share": 0.65,
         "rev_adj": 0.0006,
         "ret_adj": 0.0159,
-        "passion_adj": 0.0242,
+        "passion_adj": 0.0236,
         "peak_adj": -0.1245,
         "niche_adj": 0.0684,
-        "curatorial_adj": -0.0318,
+        "curatorial_adj": -0.0324,
         "curatorial_compression": 0.0001,
         "b_seq": 0.106,
         "cooling_drift": 0.0066,
@@ -10040,22 +10040,22 @@
         "se_total": 0.0995
       },
       "critics": {
-        "cqi": 8.324,
-        "cqi_rank": 8.294,
-        "delta": -0.116,
+        "cqi": 8.323,
+        "cqi_rank": 8.293,
+        "delta": -0.117,
         "ci_95": [
-          8.129,
-          8.519
+          8.128,
+          8.518
         ],
         "calibrated_base": 8.42,
         "west_share": 0.25,
         "east_share": 0.75,
         "rev_adj": 0.0009,
         "ret_adj": 0.0159,
-        "passion_adj": 0.0295,
+        "passion_adj": 0.0288,
         "peak_adj": -0.1519,
         "niche_adj": 0.0782,
-        "curatorial_adj": -0.044,
+        "curatorial_adj": -0.0447,
         "curatorial_compression": 0.0002,
         "b_seq": 0.064,
         "cooling_drift": 0.0048,
@@ -10063,22 +10063,22 @@
         "se_total": 0.0995
       },
       "reviews_first": {
-        "cqi": 8.341,
-        "cqi_rank": 8.306,
-        "delta": -0.099,
+        "cqi": 8.34,
+        "cqi_rank": 8.305,
+        "delta": -0.1,
         "ci_95": [
-          8.146,
-          8.536
+          8.145,
+          8.535
         ],
         "calibrated_base": 8.42,
         "west_share": 0.4,
         "east_share": 0.6,
         "rev_adj": 0.0014,
         "ret_adj": 0.0159,
-        "passion_adj": 0.0206,
+        "passion_adj": 0.0201,
         "peak_adj": -0.1058,
         "niche_adj": 0.0587,
-        "curatorial_adj": -0.0265,
+        "curatorial_adj": -0.027,
         "curatorial_compression": 0.0001,
         "b_seq": 0.064,
         "cooling_drift": 0.0062,
@@ -10110,13 +10110,13 @@
       }
     },
     "niche_adj": 0.0684,
-    "curatorial_adj": -0.0318,
+    "curatorial_adj": -0.0324,
     "curatorial_compression": 0.0001,
     "edt": {
       "expectation_e": 8.07,
       "perceived_p": 8.292,
       "disconfirmation_d": 0.222,
-      "disconfirmation_z": 0.12,
+      "disconfirmation_z": 0.121,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.292,
@@ -10164,32 +10164,32 @@
           "impact": 0.024,
           "running_total": 8.46,
           "type": "positive",
-          "description": "Избранное: 7.3% сверх нормы для аудитории корня и балла (Z = +0.30)"
+          "description": "Избранное: 7.3% сверх нормы для аудитории корня и балла (Z = +0.29)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": -0.124,
-          "running_total": 8.336,
+          "running_total": 8.335,
           "type": "negative",
           "description": "Доля 10/10 относительно среднего без WAR-атак: -6.5 п.п. (Z = -1.70)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": 0.068,
-          "running_total": 8.404,
+          "running_total": 8.403,
           "type": "positive",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 197,112)"
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
           "impact": -0.106,
-          "running_total": 8.298,
+          "running_total": 8.297,
           "type": "negative",
           "description": "Компенсация ошибки выжившего (дожитие r = 0.242)"
         },
         {
           "feature": "Поправка на возраст / остывание",
-          "impact": -0.006,
+          "impact": -0.005,
           "running_total": 8.292,
           "type": "negative",
           "description": "Эмпирическое остывание нового релиза (возраст 7.0 мес.)"
@@ -10205,8 +10205,8 @@
     },
     "topology": {
       "x": -72.38,
-      "y": 4.59,
-      "z": 17.6,
+      "y": 4.6,
+      "z": 17.61,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -10632,8 +10632,8 @@
     ],
     "n_revs": 33,
     "cross_platform_estimated": false,
-    "favourites": 1033,
-    "passion_ratio": 0.11751,
+    "favourites": 1037,
+    "passion_ratio": 0.11796,
     "absa_source": "llm:qwen/qwen3.8-27b",
     "absa_is_llm": true,
     "pros": [
@@ -10917,7 +10917,7 @@
       "node_type": "standalone",
       "root_title": "Shin Chan",
       "franchise_id": "966",
-      "members_root": 20645,
+      "members_root": 20663,
       "discount": 0.0,
       "retention_ratio": 1.0,
       "r_funnel": 1.0,
@@ -10931,7 +10931,7 @@
       0.5,
       -0.5
     ],
-    "cult_residual": 1.0448,
+    "cult_residual": 1.0416,
     "passion_z": 1.919,
     "passion_adj": 0.1264,
     "peak_excess": 0.0989,
@@ -11038,7 +11038,7 @@
       "expectation_e": 7.88,
       "perceived_p": 8.236,
       "disconfirmation_d": 0.356,
-      "disconfirmation_z": 0.473,
+      "disconfirmation_z": 0.472,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.236,
@@ -11107,7 +11107,7 @@
           "impact": 0.023,
           "running_total": 8.296,
           "type": "positive",
-          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 20,645)"
+          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 20,663)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
@@ -11787,9 +11787,9 @@
       0.5,
       0.6
     ],
-    "cult_residual": 1.1134,
-    "passion_z": 2.045,
-    "passion_adj": 0.1315,
+    "cult_residual": 1.1066,
+    "passion_z": 2.039,
+    "passion_adj": 0.1312,
     "peak_excess": 0.0418,
     "peak_z": 1.36,
     "peak_adj": 0.1065,
@@ -11807,11 +11807,11 @@
         "east_share": 0.65,
         "rev_adj": 0.1324,
         "ret_adj": 0.0,
-        "passion_adj": 0.1315,
+        "passion_adj": 0.1312,
         "peak_adj": 0.1065,
         "niche_adj": 0.0255,
-        "curatorial_adj": 0.2248,
-        "curatorial_compression": -0.0388,
+        "curatorial_adj": 0.2246,
+        "curatorial_compression": -0.0387,
         "b_seq": 0.0,
         "cooling_drift": 0.0068,
         "sigma_age": 0.1098,
@@ -11830,34 +11830,34 @@
         "east_share": 0.75,
         "rev_adj": 0.1891,
         "ret_adj": 0.0,
-        "passion_adj": 0.1604,
+        "passion_adj": 0.1601,
         "peak_adj": 0.1299,
         "niche_adj": 0.0292,
-        "curatorial_adj": 0.2695,
-        "curatorial_compression": -0.0501,
+        "curatorial_adj": 0.2692,
+        "curatorial_compression": -0.0499,
         "b_seq": 0.0,
         "cooling_drift": 0.0061,
         "sigma_age": 0.1098,
         "se_total": 0.1102
       },
       "reviews_first": {
-        "cqi": 8.423,
-        "cqi_rank": 8.384,
-        "delta": 0.273,
+        "cqi": 8.422,
+        "cqi_rank": 8.383,
+        "delta": 0.272,
         "ci_95": [
-          8.207,
-          8.639
+          8.206,
+          8.638
         ],
         "calibrated_base": 7.947,
         "west_share": 0.4,
         "east_share": 0.6,
         "rev_adj": 0.2949,
         "ret_adj": 0.0,
-        "passion_adj": 0.1118,
+        "passion_adj": 0.1115,
         "peak_adj": 0.0905,
         "niche_adj": 0.022,
-        "curatorial_adj": 0.1901,
-        "curatorial_compression": -0.0342,
+        "curatorial_adj": 0.19,
+        "curatorial_compression": -0.0341,
         "b_seq": 0.0,
         "cooling_drift": 0.0094,
         "sigma_age": 0.1098,
@@ -11888,13 +11888,13 @@
       }
     },
     "niche_adj": 0.0255,
-    "curatorial_adj": 0.2248,
-    "curatorial_compression": -0.0388,
+    "curatorial_adj": 0.2246,
+    "curatorial_compression": -0.0387,
     "edt": {
       "expectation_e": 7.83,
       "perceived_p": 8.273,
       "disconfirmation_d": 0.443,
-      "disconfirmation_z": 0.702,
+      "disconfirmation_z": 0.701,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.273,
@@ -11939,7 +11939,7 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.132,
+          "impact": 0.131,
           "running_total": 8.187,
           "type": "positive",
           "description": "Избранное: 13.3% сверх нормы для аудитории корня и балла (Z = +2.04)"
@@ -11983,7 +11983,7 @@
     },
     "topology": {
       "x": -70.95,
-      "y": 3.91,
+      "y": 3.92,
       "z": 7.31,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
@@ -12103,8 +12103,8 @@
     ],
     "n_revs": 3,
     "cross_platform_estimated": false,
-    "favourites": 385,
-    "passion_ratio": 0.08945,
+    "favourites": 391,
+    "passion_ratio": 0.09085,
     "absa_source": "llm:qwen/qwen3.8-27b",
     "absa_is_llm": true,
     "pros": [
@@ -12155,12 +12155,12 @@
       }
     ],
     "timeline_trend": 1.0,
-    "cqi": 8.232,
-    "cqi_rank": 8.225,
-    "cqi_lcb": 8.199,
+    "cqi": 8.233,
+    "cqi_rank": 8.226,
+    "cqi_lcb": 8.2,
     "ci_95": [
-      8.199,
-      8.265
+      8.2,
+      8.266
     ],
     "calibrated_base": 8.17,
     "rev_adj": 0.0013,
@@ -12169,7 +12169,7 @@
     "sigma_age": 0.0,
     "se_total": 0.017,
     "age_months": 260.0,
-    "delta": 0.442,
+    "delta": 0.443,
     "rev_score": 8.187,
     "cross_sigma": 1.741,
     "approval": 66.8,
@@ -12234,8 +12234,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        8.199,
-        8.265
+        8.2,
+        8.266
       ]
     },
     "cultural": {
@@ -12340,7 +12340,7 @@
       "members_root": 14960,
       "discount": 0.024,
       "retention_ratio": 0.55,
-      "r_funnel": 0.5497,
+      "r_funnel": 0.5503,
       "note": "Воронка франшизы: дожитие 55.0% (-0.024)"
     },
     "format_type": "long_running",
@@ -12351,77 +12351,77 @@
       0.5,
       -0.5
     ],
-    "cult_residual": 0.7883,
-    "passion_z": 1.445,
-    "passion_adj": 0.1037,
+    "cult_residual": 0.7965,
+    "passion_z": 1.467,
+    "passion_adj": 0.1049,
     "peak_excess": 0.1041,
     "peak_z": 3.146,
     "peak_adj": 0.1651,
     "preset_scores": {
       "curator": {
-        "cqi": 8.232,
-        "cqi_rank": 8.225,
-        "delta": 0.442,
+        "cqi": 8.233,
+        "cqi_rank": 8.226,
+        "delta": 0.443,
         "ci_95": [
-          8.199,
-          8.265
+          8.2,
+          8.266
         ],
         "calibrated_base": 8.17,
         "west_share": 0.27,
         "east_share": 0.73,
         "rev_adj": 0.0013,
         "ret_adj": -0.15,
-        "passion_adj": 0.1037,
+        "passion_adj": 0.1049,
         "peak_adj": 0.1651,
         "niche_adj": 0.0119,
-        "curatorial_adj": 0.2349,
-        "curatorial_compression": -0.0458,
+        "curatorial_adj": 0.2356,
+        "curatorial_compression": -0.0463,
         "b_seq": 0.024,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.017
       },
       "critics": {
-        "cqi": 8.334,
-        "cqi_rank": 8.329,
-        "delta": 0.544,
+        "cqi": 8.335,
+        "cqi_rank": 8.33,
+        "delta": 0.545,
         "ci_95": [
-          8.301,
-          8.367
+          8.302,
+          8.368
         ],
         "calibrated_base": 8.22,
         "west_share": 0.18,
         "east_share": 0.82,
         "rev_adj": -0.0037,
         "ret_adj": -0.15,
-        "passion_adj": 0.1265,
+        "passion_adj": 0.128,
         "peak_adj": 0.2014,
         "niche_adj": 0.0136,
-        "curatorial_adj": 0.282,
-        "curatorial_compression": -0.0596,
+        "curatorial_adj": 0.2828,
+        "curatorial_compression": -0.0602,
         "b_seq": 0.014,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.017
       },
       "reviews_first": {
-        "cqi": 8.185,
-        "cqi_rank": 8.179,
-        "delta": 0.395,
+        "cqi": 8.186,
+        "cqi_rank": 8.18,
+        "delta": 0.396,
         "ci_95": [
-          8.152,
-          8.218
+          8.153,
+          8.219
         ],
         "calibrated_base": 8.14,
         "west_share": 0.32,
         "east_share": 0.68,
         "rev_adj": 0.0106,
         "ret_adj": -0.15,
-        "passion_adj": 0.0881,
+        "passion_adj": 0.0892,
         "peak_adj": 0.1403,
         "niche_adj": 0.0102,
-        "curatorial_adj": 0.1985,
-        "curatorial_compression": -0.0402,
+        "curatorial_adj": 0.199,
+        "curatorial_compression": -0.0406,
         "b_seq": 0.014,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -12452,16 +12452,16 @@
       }
     },
     "niche_adj": 0.0119,
-    "curatorial_adj": 0.2349,
-    "curatorial_compression": -0.0458,
+    "curatorial_adj": 0.2356,
+    "curatorial_compression": -0.0463,
     "edt": {
       "expectation_e": 7.81,
-      "perceived_p": 8.232,
-      "disconfirmation_d": 0.422,
-      "disconfirmation_z": 0.647,
+      "perceived_p": 8.233,
+      "disconfirmation_d": 0.423,
+      "disconfirmation_z": 0.648,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 8.232,
+      "edt_score": 8.233,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -12478,7 +12478,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 7.79,
-      "final_cqi": 8.232,
+      "final_cqi": 8.233,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -12503,52 +12503,52 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.104,
-          "running_total": 8.124,
+          "impact": 0.105,
+          "running_total": 8.125,
           "type": "positive",
-          "description": "Избранное: 8.9% сверх нормы для аудитории корня и балла (Z = +1.45)"
+          "description": "Избранное: 9.1% сверх нормы для аудитории корня и балла (Z = +1.47)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.165,
-          "running_total": 8.289,
+          "running_total": 8.29,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +10.4 п.п. (Z = +3.15)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": 0.012,
-          "running_total": 8.301,
+          "running_total": 8.302,
           "type": "positive",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 14,960)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.046,
-          "running_total": 8.255,
+          "running_total": 8.256,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
           "impact": -0.023,
-          "running_total": 8.232,
+          "running_total": 8.233,
           "type": "negative",
           "description": "Компенсация ошибки выжившего (дожитие r = 0.55)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.232,
-          "running_total": 8.232,
+          "impact": 8.233,
+          "running_total": 8.233,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.232 (Ранг-скор: 8.225)"
+          "description": "Честная точечная оценка качества: 8.233 (Ранг-скор: 8.226)"
         }
       ]
     },
     "topology": {
       "x": -56.04,
-      "y": 2.34,
-      "z": 3.59,
+      "y": 2.35,
+      "z": 3.6,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -12625,21 +12625,21 @@
     "tags_top": [],
     "tropes": [],
     "rating_timeline": [],
-    "cqi": 8.196,
-    "cqi_rank": 8.144,
-    "cqi_lcb": 7.942,
+    "cqi": 8.195,
+    "cqi_rank": 8.143,
+    "cqi_lcb": 7.941,
     "ci_95": [
-      7.942,
-      8.45
+      7.941,
+      8.449
     ],
     "calibrated_base": 8.08,
     "rev_adj": 0.0,
     "ret_adj": 0.0101,
-    "cooling_drift": 0.0038,
+    "cooling_drift": 0.0037,
     "sigma_age": 0.1098,
     "se_total": 0.1295,
     "age_months": 6.0,
-    "delta": 0.076,
+    "delta": 0.075,
     "rev_score": 8.12,
     "cross_sigma": 1.705,
     "approval": 91.7,
@@ -12703,8 +12703,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.942,
-        8.45
+        7.941,
+        8.449
       ]
     },
     "cultural": {
@@ -12817,54 +12817,54 @@
       0.5,
       0.0
     ],
-    "cult_residual": 0.2448,
-    "passion_z": 0.442,
-    "passion_adj": 0.0357,
+    "cult_residual": 0.2368,
+    "passion_z": 0.435,
+    "passion_adj": 0.0351,
     "peak_excess": 0.0749,
     "peak_z": 2.309,
     "peak_adj": 0.1475,
     "preset_scores": {
       "curator": {
-        "cqi": 8.196,
-        "cqi_rank": 8.144,
-        "delta": 0.076,
+        "cqi": 8.195,
+        "cqi_rank": 8.143,
+        "delta": 0.075,
         "ci_95": [
-          7.942,
-          8.45
+          7.941,
+          8.449
         ],
         "calibrated_base": 8.08,
         "west_share": 0.35,
         "east_share": 0.65,
         "rev_adj": 0.0,
         "ret_adj": 0.0101,
-        "passion_adj": 0.0357,
+        "passion_adj": 0.0351,
         "peak_adj": 0.1475,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.1626,
-        "curatorial_compression": -0.0126,
+        "curatorial_adj": 0.1621,
+        "curatorial_compression": -0.0125,
         "b_seq": 0.053,
-        "cooling_drift": 0.0038,
+        "cooling_drift": 0.0037,
         "sigma_age": 0.1098,
         "se_total": 0.1295
       },
       "critics": {
-        "cqi": 8.252,
-        "cqi_rank": 8.213,
-        "delta": 0.132,
+        "cqi": 8.251,
+        "cqi_rank": 8.212,
+        "delta": 0.131,
         "ci_95": [
-          7.998,
-          8.506
+          7.997,
+          8.505
         ],
         "calibrated_base": 8.08,
         "west_share": 0.25,
         "east_share": 0.75,
         "rev_adj": 0.0,
         "ret_adj": 0.0101,
-        "passion_adj": 0.0436,
+        "passion_adj": 0.0428,
         "peak_adj": 0.1799,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.1975,
-        "curatorial_compression": -0.0169,
+        "curatorial_adj": 0.197,
+        "curatorial_compression": -0.0167,
         "b_seq": 0.032,
         "cooling_drift": 0.0037,
         "sigma_age": 0.1098,
@@ -12883,11 +12883,11 @@
         "east_share": 0.6,
         "rev_adj": 0.0,
         "ret_adj": 0.0101,
-        "passion_adj": 0.0303,
+        "passion_adj": 0.0298,
         "peak_adj": 0.1254,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.1378,
-        "curatorial_compression": -0.0111,
+        "curatorial_adj": 0.1374,
+        "curatorial_compression": -0.011,
         "b_seq": 0.032,
         "cooling_drift": 0.0027,
         "sigma_age": 0.1098,
@@ -12918,16 +12918,16 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.1626,
-    "curatorial_compression": -0.0126,
+    "curatorial_adj": 0.1621,
+    "curatorial_compression": -0.0125,
     "edt": {
       "expectation_e": 7.52,
-      "perceived_p": 8.196,
-      "disconfirmation_d": 0.676,
-      "disconfirmation_z": 1.316,
+      "perceived_p": 8.195,
+      "disconfirmation_d": 0.675,
+      "disconfirmation_z": 1.31,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 8.196,
+      "edt_score": 8.195,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -12944,7 +12944,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 8.12,
-      "final_cqi": 8.196,
+      "final_cqi": 8.195,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -12969,10 +12969,10 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.036,
-          "running_total": 8.126,
+          "impact": 0.035,
+          "running_total": 8.125,
           "type": "positive",
-          "description": "Избранное: 4.1% сверх нормы для аудитории корня и балла (Z = +0.44)"
+          "description": "Избранное: 4.1% сверх нормы для аудитории корня и балла (Z = +0.43)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
@@ -12991,35 +12991,35 @@
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.013,
-          "running_total": 8.253,
+          "running_total": 8.252,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
           "impact": -0.053,
-          "running_total": 8.2,
+          "running_total": 8.199,
           "type": "negative",
           "description": "Компенсация ошибки выжившего (дожитие r = 0.412)"
         },
         {
           "feature": "Поправка на возраст / остывание",
           "impact": -0.004,
-          "running_total": 8.196,
+          "running_total": 8.195,
           "type": "negative",
           "description": "Эмпирическое остывание нового релиза (возраст 6.0 мес.)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.196,
-          "running_total": 8.196,
+          "impact": 8.195,
+          "running_total": 8.195,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.196 (Ранг-скор: 8.144)"
+          "description": "Честная точечная оценка качества: 8.195 (Ранг-скор: 8.143)"
         }
       ]
     },
     "topology": {
-      "x": -66.63,
+      "x": -66.61,
       "y": 26.29,
       "z": 0.51,
       "cluster_id": "polarized_battleground",
@@ -13399,9 +13399,9 @@
       0.5,
       0.0
     ],
-    "cult_residual": -0.1999,
-    "passion_z": -0.379,
-    "passion_adj": -0.0307,
+    "cult_residual": -0.2083,
+    "passion_z": -0.386,
+    "passion_adj": -0.0313,
     "peak_excess": -0.0413,
     "peak_z": -1.022,
     "peak_adj": -0.0847,
@@ -13419,11 +13419,11 @@
         "east_share": 0.65,
         "rev_adj": 0.0214,
         "ret_adj": 0.011,
-        "passion_adj": -0.0307,
+        "passion_adj": -0.0313,
         "peak_adj": -0.0847,
         "niche_adj": 0.0235,
-        "curatorial_adj": -0.0899,
-        "curatorial_compression": 0.0019,
+        "curatorial_adj": -0.0905,
+        "curatorial_compression": 0.002,
         "b_seq": 0.104,
         "cooling_drift": 0.0022,
         "sigma_age": 0.1098,
@@ -13442,11 +13442,11 @@
         "east_share": 0.75,
         "rev_adj": 0.0412,
         "ret_adj": 0.011,
-        "passion_adj": -0.0375,
+        "passion_adj": -0.0382,
         "peak_adj": -0.1033,
         "niche_adj": 0.027,
-        "curatorial_adj": -0.1111,
-        "curatorial_compression": 0.0027,
+        "curatorial_adj": -0.1118,
+        "curatorial_compression": 0.0028,
         "b_seq": 0.062,
         "cooling_drift": 0.0007,
         "sigma_age": 0.1098,
@@ -13465,13 +13465,13 @@
         "east_share": 0.6,
         "rev_adj": 0.0555,
         "ret_adj": 0.011,
-        "passion_adj": -0.0261,
+        "passion_adj": -0.0266,
         "peak_adj": -0.072,
         "niche_adj": 0.0202,
-        "curatorial_adj": -0.0762,
+        "curatorial_adj": -0.0767,
         "curatorial_compression": 0.0017,
         "b_seq": 0.062,
-        "cooling_drift": 0.0051,
+        "cooling_drift": 0.005,
         "sigma_age": 0.1098,
         "se_total": 0.1103
       },
@@ -13500,13 +13500,13 @@
       }
     },
     "niche_adj": 0.0235,
-    "curatorial_adj": -0.0899,
-    "curatorial_compression": 0.0019,
+    "curatorial_adj": -0.0905,
+    "curatorial_compression": 0.002,
     "edt": {
       "expectation_e": 7.77,
       "perceived_p": 8.156,
       "disconfirmation_d": 0.386,
-      "disconfirmation_z": 0.552,
+      "disconfirmation_z": 0.551,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.156,
@@ -13559,34 +13559,41 @@
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": -0.031,
-          "running_total": 8.322,
+          "running_total": 8.321,
           "type": "negative",
-          "description": "Избранное: 4.8% сверх нормы для аудитории корня и балла (Z = -0.38)"
+          "description": "Избранное: 4.8% сверх нормы для аудитории корня и балла (Z = -0.39)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": -0.085,
-          "running_total": 8.237,
+          "running_total": 8.236,
           "type": "negative",
           "description": "Доля 10/10 относительно среднего без WAR-атак: -4.1 п.п. (Z = -1.02)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": 0.024,
-          "running_total": 8.261,
+          "running_total": 8.26,
           "type": "positive",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 125,292)"
         },
         {
+          "feature": "Насыщение кураторского лифта (tanh)",
+          "impact": 0.002,
+          "running_total": 8.262,
+          "type": "positive",
+          "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
+        },
+        {
           "feature": "Воронка франшизы (Sequel Funnel)",
           "impact": -0.104,
-          "running_total": 8.157,
+          "running_total": 8.158,
           "type": "negative",
           "description": "Компенсация ошибки выжившего (дожитие r = 0.124)"
         },
         {
           "feature": "Поправка на возраст / остывание",
-          "impact": 0.0,
+          "impact": -0.002,
           "running_total": 8.156,
           "type": "negative",
           "description": "Эмпирическое остывание нового релиза (возраст 6.0 мес.)"
@@ -14544,9 +14551,9 @@
       0.5,
       0.6
     ],
-    "cult_residual": 0.5025,
-    "passion_z": 0.917,
-    "passion_adj": 0.071,
+    "cult_residual": 0.4942,
+    "passion_z": 0.909,
+    "passion_adj": 0.0704,
     "peak_excess": -0.0669,
     "peak_z": -1.754,
     "peak_adj": -0.1269,
@@ -14564,10 +14571,10 @@
         "east_share": 0.65,
         "rev_adj": -0.1624,
         "ret_adj": 0.0056,
-        "passion_adj": 0.071,
+        "passion_adj": 0.0704,
         "peak_adj": -0.1269,
         "niche_adj": 0.0027,
-        "curatorial_adj": -0.0528,
+        "curatorial_adj": -0.0534,
         "curatorial_compression": 0.0004,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -14575,22 +14582,22 @@
         "se_total": 0.1099
       },
       "critics": {
-        "cqi": 7.994,
-        "cqi_rank": 7.961,
-        "delta": -0.516,
+        "cqi": 7.993,
+        "cqi_rank": 7.96,
+        "delta": -0.517,
         "ci_95": [
-          7.779,
-          8.209
+          7.778,
+          8.208
         ],
         "calibrated_base": 8.27,
         "west_share": 0.25,
         "east_share": 0.75,
         "rev_adj": -0.217,
         "ret_adj": 0.0056,
-        "passion_adj": 0.0866,
+        "passion_adj": 0.0859,
         "peak_adj": -0.1548,
         "niche_adj": 0.0031,
-        "curatorial_adj": -0.0646,
+        "curatorial_adj": -0.0653,
         "curatorial_compression": 0.0005,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -14598,22 +14605,22 @@
         "se_total": 0.1099
       },
       "reviews_first": {
-        "cqi": 7.908,
-        "cqi_rank": 7.87,
-        "delta": -0.602,
+        "cqi": 7.907,
+        "cqi_rank": 7.869,
+        "delta": -0.603,
         "ci_95": [
-          7.693,
-          8.123
+          7.692,
+          8.122
         ],
         "calibrated_base": 8.31,
         "west_share": 0.4,
         "east_share": 0.6,
         "rev_adj": -0.3628,
         "ret_adj": 0.0056,
-        "passion_adj": 0.0603,
+        "passion_adj": 0.0598,
         "peak_adj": -0.1079,
         "niche_adj": 0.0024,
-        "curatorial_adj": -0.0448,
+        "curatorial_adj": -0.0453,
         "curatorial_compression": 0.0003,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -14645,13 +14652,13 @@
       }
     },
     "niche_adj": 0.0027,
-    "curatorial_adj": -0.0528,
+    "curatorial_adj": -0.0534,
     "curatorial_compression": 0.0004,
     "edt": {
       "expectation_e": 7.94,
       "perceived_p": 8.083,
       "disconfirmation_d": 0.143,
-      "disconfirmation_z": -0.088,
+      "disconfirmation_z": -0.087,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.083,
@@ -14703,10 +14710,10 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.071,
+          "impact": 0.07,
           "running_total": 8.207,
           "type": "positive",
-          "description": "Избранное: 8.8% сверх нормы для аудитории корня и балла (Z = +0.92)"
+          "description": "Избранное: 8.8% сверх нормы для аудитории корня и балла (Z = +0.91)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
@@ -14717,7 +14724,7 @@
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
-          "impact": 0.003,
+          "impact": 0.004,
           "running_total": 8.083,
           "type": "positive",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 64,539)"
@@ -14733,8 +14740,8 @@
     },
     "topology": {
       "x": -48.36,
-      "y": -11.87,
-      "z": 19.47,
+      "y": -11.86,
+      "z": 19.48,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -14846,8 +14853,8 @@
     ],
     "n_revs": 3,
     "cross_platform_estimated": false,
-    "favourites": 211,
-    "passion_ratio": 0.04363,
+    "favourites": 213,
+    "passion_ratio": 0.04404,
     "absa_source": "llm:qwen/qwen3.8-27b",
     "absa_is_llm": true,
     "pros": [
@@ -14882,12 +14889,12 @@
         "count": 3
       }
     ],
-    "cqi": 8.049,
-    "cqi_rank": 8.033,
-    "cqi_lcb": 7.97,
+    "cqi": 8.05,
+    "cqi_rank": 8.034,
+    "cqi_lcb": 7.971,
     "ci_95": [
-      7.97,
-      8.128
+      7.971,
+      8.129
     ],
     "calibrated_base": 7.87,
     "rev_adj": 0.0275,
@@ -14896,7 +14903,7 @@
     "sigma_age": 0.0,
     "se_total": 0.0401,
     "age_months": 10.0,
-    "delta": 0.369,
+    "delta": 0.37,
     "rev_score": 8.203,
     "cross_sigma": 1.675,
     "approval": 90.7,
@@ -14961,8 +14968,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.97,
-        8.128
+        7.971,
+        8.129
       ]
     },
     "cultural": {
@@ -15063,7 +15070,7 @@
       "node_type": "standalone",
       "root_title": "Star Detective Precure!",
       "franchise_id": "202957",
-      "members_root": 7213,
+      "members_root": 7239,
       "discount": 0.0,
       "retention_ratio": 1.0,
       "r_funnel": 1.0,
@@ -15077,77 +15084,77 @@
       0.9,
       0.0
     ],
-    "cult_residual": 0.2271,
-    "passion_z": 0.409,
-    "passion_adj": 0.0331,
+    "cult_residual": 0.2297,
+    "passion_z": 0.422,
+    "passion_adj": 0.0341,
     "peak_excess": 0.0634,
     "peak_z": 1.978,
     "peak_adj": 0.1362,
     "preset_scores": {
       "curator": {
-        "cqi": 8.049,
-        "cqi_rank": 8.033,
-        "delta": 0.369,
+        "cqi": 8.05,
+        "cqi_rank": 8.034,
+        "delta": 0.37,
         "ci_95": [
-          7.97,
-          8.128
+          7.971,
+          8.129
         ],
         "calibrated_base": 7.87,
         "west_share": 0.29,
         "east_share": 0.71,
         "rev_adj": 0.0275,
         "ret_adj": 0.0,
-        "passion_adj": 0.0331,
+        "passion_adj": 0.0341,
         "peak_adj": 0.1362,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.1513,
-        "curatorial_compression": -0.01,
+        "curatorial_adj": 0.1522,
+        "curatorial_compression": -0.0102,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0401
       },
       "critics": {
-        "cqi": 8.131,
-        "cqi_rank": 8.119,
-        "delta": 0.451,
+        "cqi": 8.132,
+        "cqi_rank": 8.12,
+        "delta": 0.452,
         "ci_95": [
-          8.052,
-          8.21
+          8.053,
+          8.211
         ],
         "calibrated_base": 7.91,
         "west_share": 0.19,
         "east_share": 0.81,
         "rev_adj": 0.0365,
         "ret_adj": 0.0,
-        "passion_adj": 0.0404,
+        "passion_adj": 0.0416,
         "peak_adj": 0.1662,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.1841,
-        "curatorial_compression": -0.0134,
+        "curatorial_adj": 0.1851,
+        "curatorial_compression": -0.0136,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0401
       },
       "reviews_first": {
-        "cqi": 8.064,
-        "cqi_rank": 8.05,
-        "delta": 0.384,
+        "cqi": 8.065,
+        "cqi_rank": 8.051,
+        "delta": 0.385,
         "ci_95": [
-          7.985,
-          8.143
+          7.986,
+          8.144
         ],
         "calibrated_base": 7.85,
         "west_share": 0.34,
         "east_share": 0.66,
         "rev_adj": 0.0861,
         "ret_adj": 0.0,
-        "passion_adj": 0.0281,
+        "passion_adj": 0.029,
         "peak_adj": 0.1158,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.1283,
-        "curatorial_compression": -0.0088,
+        "curatorial_adj": 0.129,
+        "curatorial_compression": -0.009,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -15178,16 +15185,16 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.1513,
-    "curatorial_compression": -0.01,
+    "curatorial_adj": 0.1522,
+    "curatorial_compression": -0.0102,
     "edt": {
       "expectation_e": 7.46,
-      "perceived_p": 8.049,
-      "disconfirmation_d": 0.589,
+      "perceived_p": 8.05,
+      "disconfirmation_d": 0.59,
       "disconfirmation_z": 1.087,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 8.049,
+      "edt_score": 8.05,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -15204,7 +15211,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 7.68,
-      "final_cqi": 8.049,
+      "final_cqi": 8.05,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -15229,43 +15236,43 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.033,
-          "running_total": 7.931,
+          "impact": 0.034,
+          "running_total": 7.932,
           "type": "positive",
-          "description": "Избранное: 4.4% сверх нормы для аудитории корня и балла (Z = +0.41)"
+          "description": "Избранное: 4.4% сверх нормы для аудитории корня и балла (Z = +0.42)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.136,
-          "running_total": 8.067,
+          "running_total": 8.068,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +6.3 п.п. (Z = +1.98)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.008,
-          "running_total": 8.059,
+          "running_total": 8.06,
           "type": "negative",
-          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 7,213)"
+          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 7,239)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.01,
-          "running_total": 8.049,
+          "running_total": 8.05,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.049,
-          "running_total": 8.049,
+          "impact": 8.05,
+          "running_total": 8.05,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.049 (Ранг-скор: 8.033)"
+          "description": "Честная точечная оценка качества: 8.050 (Ранг-скор: 8.034)"
         }
       ]
     },
     "topology": {
-      "x": -56.51,
+      "x": -56.52,
       "y": 9.09,
       "z": 4.0,
       "cluster_id": "polarized_battleground",
@@ -15618,9 +15625,9 @@
       0.5,
       -0.5
     ],
-    "cult_residual": 0.5722,
-    "passion_z": 1.046,
-    "passion_adj": 0.0797,
+    "cult_residual": 0.5662,
+    "passion_z": 1.042,
+    "passion_adj": 0.0794,
     "peak_excess": 0.0807,
     "peak_z": 2.474,
     "peak_adj": 0.152,
@@ -15638,34 +15645,34 @@
         "east_share": 0.74,
         "rev_adj": 0.1159,
         "ret_adj": -0.013,
-        "passion_adj": 0.0797,
+        "passion_adj": 0.0794,
         "peak_adj": 0.152,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.1988,
-        "curatorial_compression": -0.025,
+        "curatorial_adj": 0.1986,
+        "curatorial_compression": -0.0249,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0993,
         "se_total": 0.1148
       },
       "critics": {
-        "cqi": 8.198,
-        "cqi_rank": 8.164,
-        "delta": 0.828,
+        "cqi": 8.197,
+        "cqi_rank": 8.163,
+        "delta": 0.827,
         "ci_95": [
-          7.973,
-          8.423
+          7.972,
+          8.422
         ],
         "calibrated_base": 7.807,
         "west_share": 0.18,
         "east_share": 0.82,
         "rev_adj": 0.1652,
         "ret_adj": -0.013,
-        "passion_adj": 0.0972,
+        "passion_adj": 0.0969,
         "peak_adj": 0.1854,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.2405,
-        "curatorial_compression": -0.0331,
+        "curatorial_adj": 0.2402,
+        "curatorial_compression": -0.033,
         "b_seq": 0.0,
         "cooling_drift": 0.0021,
         "sigma_age": 0.0993,
@@ -15684,10 +15691,10 @@
         "east_share": 0.69,
         "rev_adj": 0.3182,
         "ret_adj": -0.013,
-        "passion_adj": 0.0677,
+        "passion_adj": 0.0675,
         "peak_adj": 0.1292,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.1682,
+        "curatorial_adj": 0.168,
         "curatorial_compression": -0.0219,
         "b_seq": 0.0,
         "cooling_drift": 0.0031,
@@ -15719,13 +15726,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.1988,
-    "curatorial_compression": -0.025,
+    "curatorial_adj": 0.1986,
+    "curatorial_compression": -0.0249,
     "edt": {
       "expectation_e": 7.29,
       "perceived_p": 8.072,
       "disconfirmation_d": 0.782,
-      "disconfirmation_z": 1.595,
+      "disconfirmation_z": 1.59,
       "edt_regime": "POSITIVE_DISCONFIRMATION",
       "edt_delta": 0.196,
       "edt_score": 8.268,
@@ -15777,28 +15784,28 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.08,
-          "running_total": 7.953,
+          "impact": 0.079,
+          "running_total": 7.952,
           "type": "positive",
-          "description": "Избранное: 5.4% сверх нормы для аудитории корня и балла (Z = +1.05)"
+          "description": "Избранное: 5.4% сверх нормы для аудитории корня и балла (Z = +1.04)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.152,
-          "running_total": 8.105,
+          "running_total": 8.104,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +8.1 п.п. (Z = +2.47)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.008,
-          "running_total": 8.097,
+          "running_total": 8.096,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 3,444)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
-          "impact": -0.025,
+          "impact": -0.024,
           "running_total": 8.072,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
@@ -15814,7 +15821,7 @@
     },
     "topology": {
       "x": -64.65,
-      "y": 19.72,
+      "y": 19.73,
       "z": -1.42,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
@@ -16555,12 +16562,12 @@
         "count": 35
       }
     ],
-    "cqi": 8.043,
-    "cqi_rank": 7.999,
-    "cqi_lcb": 7.828,
+    "cqi": 8.042,
+    "cqi_rank": 7.998,
+    "cqi_lcb": 7.827,
     "ci_95": [
-      7.828,
-      8.258
+      7.827,
+      8.257
     ],
     "calibrated_base": 8.18,
     "rev_adj": -0.1466,
@@ -16569,7 +16576,7 @@
     "sigma_age": 0.1098,
     "se_total": 0.1098,
     "age_months": 6.0,
-    "delta": -0.417,
+    "delta": -0.418,
     "rev_score": 7.478,
     "cross_sigma": 1.232,
     "approval": 95.9,
@@ -16634,8 +16641,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.828,
-        8.258
+        7.827,
+        8.257
       ]
     },
     "cultural": {
@@ -16751,30 +16758,30 @@
       0.0,
       0.6
     ],
-    "cult_residual": 0.6189,
-    "passion_z": 1.132,
-    "passion_adj": 0.0852,
+    "cult_residual": 0.6112,
+    "passion_z": 1.125,
+    "passion_adj": 0.0848,
     "peak_excess": -0.0433,
     "peak_z": -1.078,
     "peak_adj": -0.0886,
     "preset_scores": {
       "curator": {
-        "cqi": 8.043,
-        "cqi_rank": 7.999,
-        "delta": -0.417,
+        "cqi": 8.042,
+        "cqi_rank": 7.998,
+        "delta": -0.418,
         "ci_95": [
-          7.828,
-          8.258
+          7.827,
+          8.257
         ],
         "calibrated_base": 8.18,
         "west_share": 0.35,
         "east_share": 0.65,
         "rev_adj": -0.1466,
         "ret_adj": 0.0179,
-        "passion_adj": 0.0852,
+        "passion_adj": 0.0848,
         "peak_adj": -0.0886,
         "niche_adj": -0.0053,
-        "curatorial_adj": -0.0087,
+        "curatorial_adj": -0.0091,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -16782,22 +16789,22 @@
         "se_total": 0.1098
       },
       "critics": {
-        "cqi": 7.949,
-        "cqi_rank": 7.916,
-        "delta": -0.511,
+        "cqi": 7.948,
+        "cqi_rank": 7.915,
+        "delta": -0.512,
         "ci_95": [
-          7.734,
-          8.164
+          7.733,
+          8.163
         ],
         "calibrated_base": 8.13,
         "west_share": 0.25,
         "east_share": 0.75,
         "rev_adj": -0.189,
         "ret_adj": 0.0179,
-        "passion_adj": 0.1039,
+        "passion_adj": 0.1035,
         "peak_adj": -0.1081,
         "niche_adj": -0.006,
-        "curatorial_adj": -0.0101,
+        "curatorial_adj": -0.0106,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -16805,22 +16812,22 @@
         "se_total": 0.1098
       },
       "reviews_first": {
-        "cqi": 7.896,
-        "cqi_rank": 7.858,
-        "delta": -0.564,
+        "cqi": 7.895,
+        "cqi_rank": 7.857,
+        "delta": -0.565,
         "ci_95": [
-          7.681,
-          8.111
+          7.68,
+          8.11
         ],
         "calibrated_base": 8.223,
         "west_share": 0.4,
         "east_share": 0.6,
         "rev_adj": -0.338,
         "ret_adj": 0.0179,
-        "passion_adj": 0.0724,
+        "passion_adj": 0.0721,
         "peak_adj": -0.0753,
         "niche_adj": -0.0045,
-        "curatorial_adj": -0.0074,
+        "curatorial_adj": -0.0078,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -16852,16 +16859,16 @@
       }
     },
     "niche_adj": -0.0053,
-    "curatorial_adj": -0.0087,
+    "curatorial_adj": -0.0091,
     "curatorial_compression": 0.0,
     "edt": {
       "expectation_e": 8.17,
-      "perceived_p": 8.043,
-      "disconfirmation_d": -0.127,
-      "disconfirmation_z": -0.8,
+      "perceived_p": 8.042,
+      "disconfirmation_d": -0.128,
+      "disconfirmation_z": -0.798,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 8.043,
+      "edt_score": 8.042,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -16878,7 +16885,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 8.46,
-      "final_cqi": 8.043,
+      "final_cqi": 8.042,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -16911,9 +16918,9 @@
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.085,
-          "running_total": 8.137,
+          "running_total": 8.136,
           "type": "positive",
-          "description": "Избранное: 11.1% сверх нормы для аудитории корня и балла (Z = +1.13)"
+          "description": "Избранное: 11.1% сверх нормы для аудитории корня и балла (Z = +1.12)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
@@ -16925,21 +16932,21 @@
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.005,
-          "running_total": 8.043,
+          "running_total": 8.042,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 246,149)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.043,
-          "running_total": 8.043,
+          "impact": 8.042,
+          "running_total": 8.042,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.043 (Ранг-скор: 7.999)"
+          "description": "Честная точечная оценка качества: 8.042 (Ранг-скор: 7.998)"
         }
       ]
     },
     "topology": {
-      "x": -62.99,
+      "x": -62.98,
       "y": -8.38,
       "z": 17.58,
       "cluster_id": "hype_blockbusters",
@@ -17285,9 +17292,9 @@
       0.5,
       0.6
     ],
-    "cult_residual": 0.6833,
-    "passion_z": 1.251,
-    "passion_adj": 0.0926,
+    "cult_residual": 0.6762,
+    "passion_z": 1.245,
+    "passion_adj": 0.0922,
     "peak_excess": 0.0109,
     "peak_z": 0.476,
     "peak_adj": 0.0421,
@@ -17305,11 +17312,11 @@
         "east_share": 0.65,
         "rev_adj": 0.0464,
         "ret_adj": 0.0,
-        "passion_adj": 0.0926,
+        "passion_adj": 0.0922,
         "peak_adj": 0.0421,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.1218,
-        "curatorial_compression": -0.005,
+        "curatorial_adj": 0.1214,
+        "curatorial_compression": -0.0049,
         "b_seq": 0.072,
         "cooling_drift": 0.0,
         "sigma_age": 0.0993,
@@ -17328,11 +17335,11 @@
         "east_share": 0.75,
         "rev_adj": 0.0779,
         "ret_adj": 0.0,
-        "passion_adj": 0.113,
+        "passion_adj": 0.1125,
         "peak_adj": 0.0514,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.1485,
-        "curatorial_compression": -0.0067,
+        "curatorial_adj": 0.1481,
+        "curatorial_compression": -0.0066,
         "b_seq": 0.043,
         "cooling_drift": 0.0,
         "sigma_age": 0.0993,
@@ -17351,10 +17358,10 @@
         "east_share": 0.6,
         "rev_adj": 0.1286,
         "ret_adj": 0.0,
-        "passion_adj": 0.0787,
+        "passion_adj": 0.0784,
         "peak_adj": 0.0358,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.1033,
+        "curatorial_adj": 0.103,
         "curatorial_compression": -0.0044,
         "b_seq": 0.043,
         "cooling_drift": 0.0007,
@@ -17386,13 +17393,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.1218,
-    "curatorial_compression": -0.005,
+    "curatorial_adj": 0.1214,
+    "curatorial_compression": -0.0049,
     "edt": {
       "expectation_e": 7.55,
       "perceived_p": 7.996,
       "disconfirmation_d": 0.446,
-      "disconfirmation_z": 0.71,
+      "disconfirmation_z": 0.709,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.996,
@@ -17437,7 +17444,7 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.093,
+          "impact": 0.092,
           "running_total": 8.039,
           "type": "positive",
           "description": "Избранное: 8.5% сверх нормы для аудитории корня и балла (Z = +1.25)"
@@ -17481,7 +17488,7 @@
     },
     "topology": {
       "x": -65.39,
-      "y": 10.57,
+      "y": 10.58,
       "z": 11.98,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
@@ -18100,9 +18107,9 @@
       0.5,
       0.6
     ],
-    "cult_residual": 0.2132,
-    "passion_z": 0.383,
-    "passion_adj": 0.031,
+    "cult_residual": 0.2063,
+    "passion_z": 0.378,
+    "passion_adj": 0.0307,
     "peak_excess": -0.0494,
     "peak_z": -1.254,
     "peak_adj": -0.1001,
@@ -18120,10 +18127,10 @@
         "east_share": 0.69,
         "rev_adj": -0.0173,
         "ret_adj": 0.0,
-        "passion_adj": 0.031,
+        "passion_adj": 0.0307,
         "peak_adj": -0.1001,
         "niche_adj": 0.01,
-        "curatorial_adj": -0.0585,
+        "curatorial_adj": -0.0588,
         "curatorial_compression": 0.0005,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -18143,10 +18150,10 @@
         "east_share": 0.79,
         "rev_adj": -0.033,
         "ret_adj": 0.0,
-        "passion_adj": 0.0378,
+        "passion_adj": 0.0375,
         "peak_adj": -0.1221,
         "niche_adj": 0.0115,
-        "curatorial_adj": -0.0721,
+        "curatorial_adj": -0.0724,
         "curatorial_compression": 0.0007,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -18166,10 +18173,10 @@
         "east_share": 0.64,
         "rev_adj": -0.0358,
         "ret_adj": 0.0,
-        "passion_adj": 0.0263,
+        "passion_adj": 0.0261,
         "peak_adj": -0.0851,
         "niche_adj": 0.0086,
-        "curatorial_adj": -0.0497,
+        "curatorial_adj": -0.05,
         "curatorial_compression": 0.0005,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -18201,13 +18208,13 @@
       }
     },
     "niche_adj": 0.01,
-    "curatorial_adj": -0.0585,
+    "curatorial_adj": -0.0588,
     "curatorial_compression": 0.0005,
     "edt": {
       "expectation_e": 7.85,
       "perceived_p": 7.984,
       "disconfirmation_d": 0.134,
-      "disconfirmation_z": -0.112,
+      "disconfirmation_z": -0.11,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.984,
@@ -18253,20 +18260,20 @@
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.031,
-          "running_total": 8.074,
+          "running_total": 8.073,
           "type": "positive",
           "description": "Избранное: 5.6% сверх нормы для аудитории корня и балла (Z = +0.38)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": -0.1,
-          "running_total": 7.974,
+          "running_total": 7.973,
           "type": "negative",
           "description": "Доля 10/10 относительно среднего без WAR-атак: -4.9 п.п. (Z = -1.25)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
-          "impact": 0.01,
+          "impact": 0.011,
           "running_total": 7.984,
           "type": "positive",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 42,626)"
@@ -18281,7 +18288,7 @@
       ]
     },
     "topology": {
-      "x": -59.16,
+      "x": -59.15,
       "y": 0.31,
       "z": 17.62,
       "cluster_id": "evergreen_comfort",
@@ -18675,9 +18682,9 @@
       0.5,
       0.0
     ],
-    "cult_residual": 0.0763,
-    "passion_z": 0.131,
-    "passion_adj": 0.0107,
+    "cult_residual": 0.0692,
+    "passion_z": 0.125,
+    "passion_adj": 0.0103,
     "peak_excess": -0.0179,
     "peak_z": -0.351,
     "peak_adj": -0.0312,
@@ -18695,10 +18702,10 @@
         "east_share": 0.69,
         "rev_adj": -0.0672,
         "ret_adj": 0.0111,
-        "passion_adj": 0.0107,
+        "passion_adj": 0.0103,
         "peak_adj": -0.0312,
         "niche_adj": 0.0125,
-        "curatorial_adj": -0.008,
+        "curatorial_adj": -0.0084,
         "curatorial_compression": 0.0,
         "b_seq": 0.14,
         "cooling_drift": 0.0,
@@ -18706,22 +18713,22 @@
         "se_total": 0.1106
       },
       "critics": {
-        "cqi": 7.965,
-        "cqi_rank": 7.932,
-        "delta": -0.065,
+        "cqi": 7.964,
+        "cqi_rank": 7.931,
+        "delta": -0.066,
         "ci_95": [
-          7.748,
-          8.182
+          7.747,
+          8.181
         ],
         "calibrated_base": 8.15,
         "west_share": 0.21,
         "east_share": 0.79,
         "rev_adj": -0.1019,
         "ret_adj": 0.0111,
-        "passion_adj": 0.0131,
+        "passion_adj": 0.0126,
         "peak_adj": -0.0381,
         "niche_adj": 0.0144,
-        "curatorial_adj": -0.0106,
+        "curatorial_adj": -0.0111,
         "curatorial_compression": 0.0,
         "b_seq": 0.084,
         "cooling_drift": 0.0,
@@ -18741,10 +18748,10 @@
         "east_share": 0.64,
         "rev_adj": -0.1794,
         "ret_adj": 0.0111,
-        "passion_adj": 0.0091,
+        "passion_adj": 0.0088,
         "peak_adj": -0.0265,
         "niche_adj": 0.0108,
-        "curatorial_adj": -0.0067,
+        "curatorial_adj": -0.007,
         "curatorial_compression": 0.0,
         "b_seq": 0.084,
         "cooling_drift": 0.0,
@@ -18776,13 +18783,13 @@
       }
     },
     "niche_adj": 0.0125,
-    "curatorial_adj": -0.008,
+    "curatorial_adj": -0.0084,
     "curatorial_compression": 0.0,
     "edt": {
       "expectation_e": 7.81,
       "perceived_p": 7.926,
       "disconfirmation_d": 0.116,
-      "disconfirmation_z": -0.159,
+      "disconfirmation_z": -0.157,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.926,
@@ -18834,10 +18841,10 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.011,
-          "running_total": 8.085,
+          "impact": 0.01,
+          "running_total": 8.084,
           "type": "positive",
-          "description": "Избранное: 5.3% сверх нормы для аудитории корня и балла (Z = +0.13)"
+          "description": "Избранное: 5.3% сверх нормы для аудитории корня и балла (Z = +0.12)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
@@ -18871,7 +18878,7 @@
     },
     "topology": {
       "x": -46.23,
-      "y": -0.49,
+      "y": -0.48,
       "z": 15.7,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
@@ -19333,12 +19340,12 @@
         "count": 20
       }
     ],
-    "cqi": 7.908,
-    "cqi_rank": 7.864,
-    "cqi_lcb": 7.693,
+    "cqi": 7.907,
+    "cqi_rank": 7.863,
+    "cqi_lcb": 7.692,
     "ci_95": [
-      7.693,
-      8.123
+      7.692,
+      8.122
     ],
     "calibrated_base": 8.16,
     "rev_adj": -0.102,
@@ -19347,7 +19354,7 @@
     "sigma_age": 0.1098,
     "se_total": 0.1098,
     "age_months": 6.0,
-    "delta": -0.342,
+    "delta": -0.343,
     "rev_score": 7.643,
     "cross_sigma": 1.288,
     "approval": 97.9,
@@ -19412,8 +19419,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.693,
-        8.123
+        7.692,
+        8.122
       ]
     },
     "cultural": {
@@ -19528,30 +19535,30 @@
       0.0,
       -0.5
     ],
-    "cult_residual": -0.2651,
-    "passion_z": -0.5,
-    "passion_adj": -0.0402,
+    "cult_residual": -0.2721,
+    "passion_z": -0.504,
+    "passion_adj": -0.0405,
     "peak_excess": -0.0017,
     "peak_z": 0.113,
     "peak_adj": 0.0101,
     "preset_scores": {
       "curator": {
-        "cqi": 7.908,
-        "cqi_rank": 7.864,
-        "delta": -0.342,
+        "cqi": 7.907,
+        "cqi_rank": 7.863,
+        "delta": -0.343,
         "ci_95": [
-          7.693,
-          8.123
+          7.692,
+          8.122
         ],
         "calibrated_base": 8.16,
         "west_share": 0.35,
         "east_share": 0.65,
         "rev_adj": -0.102,
         "ret_adj": 0.026,
-        "passion_adj": -0.0402,
+        "passion_adj": -0.0405,
         "peak_adj": 0.0101,
         "niche_adj": -0.0065,
-        "curatorial_adj": -0.0364,
+        "curatorial_adj": -0.0367,
         "curatorial_compression": 0.0001,
         "b_seq": 0.14,
         "cooling_drift": 0.0,
@@ -19571,10 +19578,10 @@
         "east_share": 0.75,
         "rev_adj": -0.1376,
         "ret_adj": 0.026,
-        "passion_adj": -0.049,
+        "passion_adj": -0.0494,
         "peak_adj": 0.0123,
         "niche_adj": -0.0074,
-        "curatorial_adj": -0.044,
+        "curatorial_adj": -0.0443,
         "curatorial_compression": 0.0002,
         "b_seq": 0.084,
         "cooling_drift": 0.0,
@@ -19582,22 +19589,22 @@
         "se_total": 0.1098
       },
       "reviews_first": {
-        "cqi": 7.842,
-        "cqi_rank": 7.804,
-        "delta": -0.408,
+        "cqi": 7.841,
+        "cqi_rank": 7.803,
+        "delta": -0.409,
         "ci_95": [
-          7.627,
-          8.057
+          7.626,
+          8.056
         ],
         "calibrated_base": 8.17,
         "west_share": 0.4,
         "east_share": 0.6,
         "rev_adj": -0.2392,
         "ret_adj": 0.026,
-        "passion_adj": -0.0342,
+        "passion_adj": -0.0344,
         "peak_adj": 0.0086,
         "niche_adj": -0.0056,
-        "curatorial_adj": -0.0311,
+        "curatorial_adj": -0.0314,
         "curatorial_compression": 0.0001,
         "b_seq": 0.084,
         "cooling_drift": 0.0,
@@ -19629,18 +19636,18 @@
       }
     },
     "niche_adj": -0.0065,
-    "curatorial_adj": -0.0364,
+    "curatorial_adj": -0.0367,
     "curatorial_compression": 0.0001,
     "edt": {
       "expectation_e": 8.2,
-      "perceived_p": 7.908,
-      "disconfirmation_d": -0.292,
-      "disconfirmation_z": -1.234,
+      "perceived_p": 7.907,
+      "disconfirmation_d": -0.293,
+      "disconfirmation_z": -1.231,
       "edt_regime": "NEGATIVE_DISCONFIRMATION",
       "edt_delta": -0.073,
-      "edt_score": 7.835,
+      "edt_score": 7.834,
       "status_badge": "Ниже ожиданий аудитории",
-      "delight_index": 0.31
+      "delight_index": 0.32
     },
     "rank": 24,
     "quality_rank": 24,
@@ -19655,7 +19662,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 8.25,
-      "final_cqi": 7.908,
+      "final_cqi": 7.907,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -19687,8 +19694,8 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": -0.04,
-          "running_total": 8.044,
+          "impact": -0.041,
+          "running_total": 8.043,
           "type": "negative",
           "description": "Избранное: 4.9% сверх нормы для аудитории корня и балла (Z = -0.50)"
         },
@@ -19708,17 +19715,17 @@
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
-          "impact": -0.139,
-          "running_total": 7.908,
+          "impact": -0.14,
+          "running_total": 7.907,
           "type": "negative",
           "description": "Компенсация ошибки выжившего (дожитие r = 0.152)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 7.908,
-          "running_total": 7.908,
+          "impact": 7.907,
+          "running_total": 7.907,
           "type": "total",
-          "description": "Честная точечная оценка качества: 7.908 (Ранг-скор: 7.864)"
+          "description": "Честная точечная оценка качества: 7.907 (Ранг-скор: 7.863)"
         }
       ]
     },
@@ -20092,9 +20099,9 @@
       0.5,
       0.0
     ],
-    "cult_residual": 0.624,
-    "passion_z": 1.142,
-    "passion_adj": 0.0858,
+    "cult_residual": 0.6171,
+    "passion_z": 1.136,
+    "passion_adj": 0.0855,
     "peak_excess": 0.041,
     "peak_z": 1.336,
     "peak_adj": 0.105,
@@ -20112,11 +20119,11 @@
         "east_share": 0.0,
         "rev_adj": -0.0512,
         "ret_adj": 0.0,
-        "passion_adj": 0.0858,
+        "passion_adj": 0.0855,
         "peak_adj": 0.105,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.1686,
-        "curatorial_compression": -0.0143,
+        "curatorial_adj": 0.1684,
+        "curatorial_compression": -0.0142,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.1213,
@@ -20135,11 +20142,11 @@
         "east_share": 0.0,
         "rev_adj": -0.0757,
         "ret_adj": 0.0,
-        "passion_adj": 0.1047,
+        "passion_adj": 0.1043,
         "peak_adj": 0.1281,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.2047,
-        "curatorial_compression": -0.019,
+        "curatorial_adj": 0.2044,
+        "curatorial_compression": -0.0189,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.1213,
@@ -20158,10 +20165,10 @@
         "east_share": 0.0,
         "rev_adj": -0.1409,
         "ret_adj": 0.0,
-        "passion_adj": 0.0729,
+        "passion_adj": 0.0727,
         "peak_adj": 0.0892,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.1428,
+        "curatorial_adj": 0.1426,
         "curatorial_compression": -0.0125,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -20193,13 +20200,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.1686,
-    "curatorial_compression": -0.0143,
+    "curatorial_adj": 0.1684,
+    "curatorial_compression": -0.0142,
     "edt": {
       "expectation_e": 7.29,
       "perceived_p": 7.915,
       "disconfirmation_d": 0.625,
-      "disconfirmation_z": 1.182,
+      "disconfirmation_z": 1.178,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.915,
@@ -20245,21 +20252,21 @@
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.086,
-          "running_total": 7.833,
+          "running_total": 7.832,
           "type": "positive",
           "description": "Избранное: 5.1% сверх нормы для аудитории корня и балла (Z = +1.14)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.105,
-          "running_total": 7.938,
+          "running_total": 7.937,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +4.1 п.п. (Z = +1.34)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.008,
-          "running_total": 7.93,
+          "running_total": 7.929,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 813)"
         },
@@ -21090,9 +21097,9 @@
       0.0,
       -0.5
     ],
-    "cult_residual": 0.4115,
-    "passion_z": 0.749,
-    "passion_adj": 0.059,
+    "cult_residual": 0.4046,
+    "passion_z": 0.744,
+    "passion_adj": 0.0587,
     "peak_excess": -0.0164,
     "peak_z": -0.307,
     "peak_adj": -0.0274,
@@ -21110,10 +21117,10 @@
         "east_share": 0.65,
         "rev_adj": -0.1712,
         "ret_adj": 0.0302,
-        "passion_adj": 0.059,
+        "passion_adj": 0.0587,
         "peak_adj": -0.0274,
         "niche_adj": -0.0074,
-        "curatorial_adj": 0.0242,
+        "curatorial_adj": 0.0239,
         "curatorial_compression": -0.0,
         "b_seq": 0.079,
         "cooling_drift": 0.0,
@@ -21121,45 +21128,45 @@
         "se_total": 0.1482
       },
       "critics": {
-        "cqi": 7.837,
-        "cqi_rank": 7.793,
-        "delta": -0.373,
+        "cqi": 7.836,
+        "cqi_rank": 7.792,
+        "delta": -0.374,
         "ci_95": [
-          7.547,
-          8.127
+          7.546,
+          8.126
         ],
         "calibrated_base": 8.05,
         "west_share": 0.25,
         "east_share": 0.75,
         "rev_adj": -0.2266,
         "ret_adj": 0.0302,
-        "passion_adj": 0.072,
+        "passion_adj": 0.0716,
         "peak_adj": -0.0334,
         "niche_adj": -0.0084,
-        "curatorial_adj": 0.0301,
-        "curatorial_compression": -0.0001,
+        "curatorial_adj": 0.0297,
+        "curatorial_compression": -0.0,
         "b_seq": 0.047,
         "cooling_drift": 0.0,
         "sigma_age": 0.1482,
         "se_total": 0.1482
       },
       "reviews_first": {
-        "cqi": 7.728,
-        "cqi_rank": 7.676,
-        "delta": -0.482,
+        "cqi": 7.727,
+        "cqi_rank": 7.675,
+        "delta": -0.483,
         "ci_95": [
-          7.438,
-          8.018
+          7.437,
+          8.017
         ],
         "calibrated_base": 8.11,
         "west_share": 0.4,
         "east_share": 0.6,
         "rev_adj": -0.3861,
         "ret_adj": 0.0302,
-        "passion_adj": 0.0501,
+        "passion_adj": 0.0499,
         "peak_adj": -0.0233,
         "niche_adj": -0.0062,
-        "curatorial_adj": 0.0206,
+        "curatorial_adj": 0.0203,
         "curatorial_compression": -0.0,
         "b_seq": 0.047,
         "cooling_drift": 0.0,
@@ -21191,13 +21198,13 @@
       }
     },
     "niche_adj": -0.0074,
-    "curatorial_adj": 0.0242,
+    "curatorial_adj": 0.0239,
     "curatorial_compression": -0.0,
     "edt": {
       "expectation_e": 8.26,
       "perceived_p": 7.894,
       "disconfirmation_d": -0.366,
-      "disconfirmation_z": -1.429,
+      "disconfirmation_z": -1.422,
       "edt_regime": "NEGATIVE_DISCONFIRMATION",
       "edt_delta": -0.091,
       "edt_score": 7.803,
@@ -21252,12 +21259,12 @@
           "impact": 0.059,
           "running_total": 8.008,
           "type": "positive",
-          "description": "Избранное: 9.2% сверх нормы для аудитории корня и балла (Z = +0.75)"
+          "description": "Избранное: 9.2% сверх нормы для аудитории корня и балла (Z = +0.74)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": -0.027,
-          "running_total": 7.981,
+          "running_total": 7.98,
           "type": "negative",
           "description": "Доля 10/10 относительно среднего без WAR-атак: -1.6 п.п. (Z = -0.31)"
         },
@@ -21584,7 +21591,7 @@
       "node_type": "standalone",
       "root_title": "Playing Sister",
       "franchise_id": "207084",
-      "members_root": 2017,
+      "members_root": 2023,
       "discount": 0.0,
       "retention_ratio": 1.0,
       "r_funnel": 1.0,
@@ -21598,9 +21605,9 @@
       0.5,
       0.6
     ],
-    "cult_residual": -0.122,
-    "passion_z": -0.236,
-    "passion_adj": -0.0192,
+    "cult_residual": -0.1285,
+    "passion_z": -0.239,
+    "passion_adj": -0.0195,
     "peak_excess": 0.0407,
     "peak_z": 1.329,
     "peak_adj": 0.1047,
@@ -21618,10 +21625,10 @@
         "east_share": 0.74,
         "rev_adj": 0.0767,
         "ret_adj": 0.0,
-        "passion_adj": -0.0192,
+        "passion_adj": -0.0195,
         "peak_adj": 0.1047,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.0764,
+        "curatorial_adj": 0.0761,
         "curatorial_compression": -0.0012,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -21641,10 +21648,10 @@
         "east_share": 0.82,
         "rev_adj": 0.1156,
         "ret_adj": 0.0,
-        "passion_adj": -0.0234,
+        "passion_adj": -0.0238,
         "peak_adj": 0.1277,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.0936,
+        "curatorial_adj": 0.0933,
         "curatorial_compression": -0.0016,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -21664,10 +21671,10 @@
         "east_share": 0.69,
         "rev_adj": 0.2467,
         "ret_adj": 0.0,
-        "passion_adj": -0.0163,
+        "passion_adj": -0.0166,
         "peak_adj": 0.089,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.0648,
+        "curatorial_adj": 0.0646,
         "curatorial_compression": -0.001,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -21699,13 +21706,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.0764,
+    "curatorial_adj": 0.0761,
     "curatorial_compression": -0.0012,
     "edt": {
       "expectation_e": 7.34,
       "perceived_p": 7.913,
       "disconfirmation_d": 0.573,
-      "disconfirmation_z": 1.045,
+      "disconfirmation_z": 1.042,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.913,
@@ -21767,7 +21774,7 @@
           "impact": -0.009,
           "running_total": 7.913,
           "type": "negative",
-          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 2,017)"
+          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 2,023)"
         },
         {
           "feature": "Итоговый CQI",
@@ -21780,7 +21787,7 @@
     },
     "topology": {
       "x": -71.51,
-      "y": 21.6,
+      "y": 21.61,
       "z": 1.29,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
@@ -22440,9 +22447,9 @@
       0.0,
       -0.5
     ],
-    "cult_residual": 0.5364,
-    "passion_z": 0.98,
-    "passion_adj": 0.0753,
+    "cult_residual": 0.5305,
+    "passion_z": 0.976,
+    "passion_adj": 0.075,
     "peak_excess": -0.0389,
     "peak_z": -0.951,
     "peak_adj": -0.0797,
@@ -22460,10 +22467,10 @@
         "east_share": 0.69,
         "rev_adj": -0.0315,
         "ret_adj": 0.0,
-        "passion_adj": 0.0753,
+        "passion_adj": 0.075,
         "peak_adj": -0.0797,
         "niche_adj": -0.0021,
-        "curatorial_adj": -0.0065,
+        "curatorial_adj": -0.0068,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -22471,22 +22478,22 @@
         "se_total": 0.1482
       },
       "critics": {
-        "cqi": 7.88,
-        "cqi_rank": 7.836,
-        "delta": 0.09,
+        "cqi": 7.879,
+        "cqi_rank": 7.835,
+        "delta": 0.089,
         "ci_95": [
-          7.589,
-          8.171
+          7.588,
+          8.17
         ],
         "calibrated_base": 7.94,
         "west_share": 0.21,
         "east_share": 0.79,
         "rev_adj": -0.0527,
         "ret_adj": 0.0,
-        "passion_adj": 0.0919,
+        "passion_adj": 0.0915,
         "peak_adj": -0.0972,
         "niche_adj": -0.0023,
-        "curatorial_adj": -0.0077,
+        "curatorial_adj": -0.008,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -22506,10 +22513,10 @@
         "east_share": 0.64,
         "rev_adj": -0.0711,
         "ret_adj": 0.0,
-        "passion_adj": 0.064,
+        "passion_adj": 0.0638,
         "peak_adj": -0.0677,
         "niche_adj": -0.0017,
-        "curatorial_adj": -0.0055,
+        "curatorial_adj": -0.0057,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -22541,13 +22548,13 @@
       }
     },
     "niche_adj": -0.0021,
-    "curatorial_adj": -0.0065,
+    "curatorial_adj": -0.0068,
     "curatorial_compression": 0.0,
     "edt": {
       "expectation_e": 8.07,
       "perceived_p": 7.872,
       "disconfirmation_d": -0.198,
-      "disconfirmation_z": -0.987,
+      "disconfirmation_z": -0.982,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.872,
@@ -22623,7 +22630,7 @@
     "topology": {
       "x": -50.65,
       "y": -11.64,
-      "z": 17.84,
+      "z": 17.85,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -23279,9 +23286,9 @@
       0.5,
       -0.5
     ],
-    "cult_residual": 0.4771,
-    "passion_z": 0.871,
-    "passion_adj": 0.0677,
+    "cult_residual": 0.4706,
+    "passion_z": 0.866,
+    "passion_adj": 0.0674,
     "peak_excess": 0.0049,
     "peak_z": 0.303,
     "peak_adj": 0.027,
@@ -23299,10 +23306,10 @@
         "east_share": 0.65,
         "rev_adj": -0.1216,
         "ret_adj": 0.0093,
-        "passion_adj": 0.0677,
+        "passion_adj": 0.0674,
         "peak_adj": 0.027,
         "niche_adj": -0.0055,
-        "curatorial_adj": 0.0875,
+        "curatorial_adj": 0.0872,
         "curatorial_compression": -0.0018,
         "b_seq": 0.098,
         "cooling_drift": 0.0,
@@ -23310,22 +23317,22 @@
         "se_total": 0.1484
       },
       "critics": {
-        "cqi": 7.855,
-        "cqi_rank": 7.81,
-        "delta": -0.225,
+        "cqi": 7.854,
+        "cqi_rank": 7.809,
+        "delta": -0.226,
         "ci_95": [
-          7.564,
-          8.146
+          7.563,
+          8.145
         ],
         "calibrated_base": 7.96,
         "west_share": 0.25,
         "east_share": 0.75,
         "rev_adj": -0.1626,
         "ret_adj": 0.0093,
-        "passion_adj": 0.0826,
+        "passion_adj": 0.0822,
         "peak_adj": 0.0329,
         "niche_adj": -0.0062,
-        "curatorial_adj": 0.1069,
+        "curatorial_adj": 0.1066,
         "curatorial_compression": -0.0024,
         "b_seq": 0.059,
         "cooling_drift": 0.0,
@@ -23345,10 +23352,10 @@
         "east_share": 0.6,
         "rev_adj": -0.2838,
         "ret_adj": 0.0093,
-        "passion_adj": 0.0575,
+        "passion_adj": 0.0573,
         "peak_adj": 0.0229,
         "niche_adj": -0.0046,
-        "curatorial_adj": 0.0743,
+        "curatorial_adj": 0.074,
         "curatorial_compression": -0.0016,
         "b_seq": 0.059,
         "cooling_drift": 0.0,
@@ -23380,13 +23387,13 @@
       }
     },
     "niche_adj": -0.0055,
-    "curatorial_adj": 0.0875,
+    "curatorial_adj": 0.0872,
     "curatorial_compression": -0.0018,
     "edt": {
       "expectation_e": 8.07,
       "perceived_p": 7.867,
       "disconfirmation_d": -0.203,
-      "disconfirmation_z": -1.0,
+      "disconfirmation_z": -0.995,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.867,
@@ -23438,7 +23445,7 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.068,
+          "impact": 0.067,
           "running_total": 7.945,
           "type": "positive",
           "description": "Избранное: 8.5% сверх нормы для аудитории корня и балла (Z = +0.87)"
@@ -23475,7 +23482,7 @@
     },
     "topology": {
       "x": -52.69,
-      "y": -4.55,
+      "y": -4.54,
       "z": 14.99,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
@@ -23771,8 +23778,8 @@
     ],
     "n_revs": 12,
     "cross_platform_estimated": false,
-    "favourites": 772,
-    "passion_ratio": 0.06241,
+    "favourites": 779,
+    "passion_ratio": 0.06298,
     "absa_source": "llm:qwen/qwen3.8-27b",
     "absa_is_llm": true,
     "pros": [
@@ -24006,7 +24013,7 @@
       "node_type": "standalone",
       "root_title": "Pokémon Horizons: The Series",
       "franchise_id": "158871",
-      "members_root": 25393,
+      "members_root": 25429,
       "discount": 0.0,
       "retention_ratio": 1.0,
       "r_funnel": 1.0,
@@ -24020,9 +24027,9 @@
       0.5,
       0.0
     ],
-    "cult_residual": 0.534,
-    "passion_z": 0.976,
-    "passion_adj": 0.075,
+    "cult_residual": 0.5378,
+    "passion_z": 0.99,
+    "passion_adj": 0.0759,
     "peak_excess": 0.0119,
     "peak_z": 0.503,
     "peak_adj": 0.0443,
@@ -24040,57 +24047,57 @@
         "east_share": 0.73,
         "rev_adj": 0.0257,
         "ret_adj": -0.0307,
-        "passion_adj": 0.075,
+        "passion_adj": 0.0759,
         "peak_adj": 0.0443,
         "niche_adj": -0.0029,
-        "curatorial_adj": 0.1125,
-        "curatorial_compression": -0.0039,
+        "curatorial_adj": 0.1134,
+        "curatorial_compression": -0.004,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0165
       },
       "critics": {
-        "cqi": 7.855,
-        "cqi_rank": 7.85,
-        "delta": 0.475,
+        "cqi": 7.856,
+        "cqi_rank": 7.851,
+        "delta": 0.476,
         "ci_95": [
-          7.823,
-          7.887
+          7.824,
+          7.888
         ],
         "calibrated_base": 7.717,
         "west_share": 0.18,
         "east_share": 0.82,
         "rev_adj": 0.0312,
         "ret_adj": -0.0307,
-        "passion_adj": 0.0915,
+        "passion_adj": 0.0926,
         "peak_adj": 0.054,
         "niche_adj": -0.0032,
-        "curatorial_adj": 0.1371,
-        "curatorial_compression": -0.0052,
+        "curatorial_adj": 0.1381,
+        "curatorial_compression": -0.0053,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0165
       },
       "reviews_first": {
-        "cqi": 7.802,
-        "cqi_rank": 7.796,
-        "delta": 0.422,
+        "cqi": 7.803,
+        "cqi_rank": 7.797,
+        "delta": 0.423,
         "ci_95": [
-          7.77,
-          7.834
+          7.771,
+          7.835
         ],
         "calibrated_base": 7.66,
         "west_share": 0.32,
         "east_share": 0.68,
         "rev_adj": 0.0774,
         "ret_adj": -0.0307,
-        "passion_adj": 0.0638,
+        "passion_adj": 0.0645,
         "peak_adj": 0.0377,
         "niche_adj": -0.0024,
-        "curatorial_adj": 0.0955,
-        "curatorial_compression": -0.0034,
+        "curatorial_adj": 0.0962,
+        "curatorial_compression": -0.0035,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -24121,13 +24128,13 @@
       }
     },
     "niche_adj": -0.0029,
-    "curatorial_adj": 0.1125,
-    "curatorial_compression": -0.0039,
+    "curatorial_adj": 0.1134,
+    "curatorial_compression": -0.004,
     "edt": {
       "expectation_e": 7.69,
       "perceived_p": 7.798,
       "disconfirmation_d": 0.108,
-      "disconfirmation_z": -0.18,
+      "disconfirmation_z": -0.178,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.798,
@@ -24179,28 +24186,28 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.075,
-          "running_total": 7.76,
+          "impact": 0.076,
+          "running_total": 7.761,
           "type": "positive",
-          "description": "Избранное: 6.2% сверх нормы для аудитории корня и балла (Z = +0.98)"
+          "description": "Избранное: 6.3% сверх нормы для аудитории корня и балла (Z = +0.99)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.044,
-          "running_total": 7.804,
+          "running_total": 7.805,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +1.2 п.п. (Z = +0.50)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.003,
-          "running_total": 7.801,
+          "running_total": 7.802,
           "type": "negative",
-          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 25,393)"
+          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 25,429)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
-          "impact": -0.003,
+          "impact": -0.004,
           "running_total": 7.798,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
@@ -24873,9 +24880,9 @@
       0.5,
       0.6
     ],
-    "cult_residual": 0.357,
-    "passion_z": 0.649,
-    "passion_adj": 0.0516,
+    "cult_residual": 0.3515,
+    "passion_z": 0.646,
+    "passion_adj": 0.0514,
     "peak_excess": -0.0078,
     "peak_z": -0.062,
     "peak_adj": -0.0055,
@@ -24893,10 +24900,10 @@
         "east_share": 0.65,
         "rev_adj": 0.0777,
         "ret_adj": 0.0048,
-        "passion_adj": 0.0516,
+        "passion_adj": 0.0514,
         "peak_adj": -0.0055,
         "niche_adj": -0.0022,
-        "curatorial_adj": 0.0437,
+        "curatorial_adj": 0.0435,
         "curatorial_compression": -0.0002,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -24904,22 +24911,22 @@
         "se_total": 0.11
       },
       "critics": {
-        "cqi": 7.858,
-        "cqi_rank": 7.825,
-        "delta": 0.198,
+        "cqi": 7.857,
+        "cqi_rank": 7.824,
+        "delta": 0.197,
         "ci_95": [
-          7.642,
-          8.074
+          7.641,
+          8.073
         ],
         "calibrated_base": 7.69,
         "west_share": 0.25,
         "east_share": 0.75,
         "rev_adj": 0.1093,
         "ret_adj": 0.0048,
-        "passion_adj": 0.063,
+        "passion_adj": 0.0627,
         "peak_adj": -0.0067,
         "niche_adj": -0.0025,
-        "curatorial_adj": 0.0535,
+        "curatorial_adj": 0.0532,
         "curatorial_compression": -0.0003,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -24927,22 +24934,22 @@
         "se_total": 0.11
       },
       "reviews_first": {
-        "cqi": 7.914,
-        "cqi_rank": 7.876,
-        "delta": 0.254,
+        "cqi": 7.913,
+        "cqi_rank": 7.875,
+        "delta": 0.253,
         "ci_95": [
-          7.698,
-          8.13
+          7.697,
+          8.129
         ],
         "calibrated_base": 7.69,
         "west_share": 0.4,
         "east_share": 0.6,
         "rev_adj": 0.1816,
         "ret_adj": 0.0048,
-        "passion_adj": 0.0439,
+        "passion_adj": 0.0437,
         "peak_adj": -0.0047,
         "niche_adj": -0.0018,
-        "curatorial_adj": 0.0372,
+        "curatorial_adj": 0.037,
         "curatorial_compression": -0.0002,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -24974,13 +24981,13 @@
       }
     },
     "niche_adj": -0.0022,
-    "curatorial_adj": 0.0437,
+    "curatorial_adj": 0.0435,
     "curatorial_compression": -0.0002,
     "edt": {
       "expectation_e": 7.84,
       "perceived_p": 7.816,
       "disconfirmation_d": -0.024,
-      "disconfirmation_z": -0.528,
+      "disconfirmation_z": -0.525,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.816,
@@ -25032,7 +25039,7 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.052,
+          "impact": 0.051,
           "running_total": 7.824,
           "type": "positive",
           "description": "Избранное: 5.6% сверх нормы для аудитории корня и балла (Z = +0.65)"
@@ -25040,7 +25047,7 @@
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": -0.005,
-          "running_total": 7.819,
+          "running_total": 7.818,
           "type": "negative",
           "description": "Доля 10/10 относительно среднего без WAR-атак: -0.8 п.п. (Z = -0.06)"
         },
@@ -25175,12 +25182,12 @@
         "count": 1
       }
     ],
-    "cqi": 7.777,
-    "cqi_rank": 7.719,
-    "cqi_lcb": 7.494,
+    "cqi": 7.776,
+    "cqi_rank": 7.718,
+    "cqi_lcb": 7.493,
     "ci_95": [
-      7.494,
-      8.06
+      7.493,
+      8.059
     ],
     "calibrated_base": 7.77,
     "rev_adj": 0.0516,
@@ -25189,7 +25196,7 @@
     "sigma_age": 0.0899,
     "se_total": 0.1443,
     "age_months": 8.0,
-    "delta": 0.057,
+    "delta": 0.056,
     "rev_score": 9.258,
     "cross_sigma": 1.708,
     "approval": 81.6,
@@ -25254,8 +25261,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.494,
-        8.06
+        7.493,
+        8.059
       ]
     },
     "cultural": {
@@ -25368,31 +25375,31 @@
       0.5,
       0.6
     ],
-    "cult_residual": 0.4852,
-    "passion_z": 0.886,
-    "passion_adj": 0.0688,
+    "cult_residual": 0.4798,
+    "passion_z": 0.883,
+    "passion_adj": 0.0686,
     "peak_excess": 0.0909,
     "peak_z": 2.767,
     "peak_adj": 0.1587,
     "preset_scores": {
       "curator": {
-        "cqi": 7.777,
-        "cqi_rank": 7.719,
-        "delta": 0.057,
+        "cqi": 7.776,
+        "cqi_rank": 7.718,
+        "delta": 0.056,
         "ci_95": [
-          7.494,
-          8.06
+          7.493,
+          8.059
         ],
         "calibrated_base": 7.77,
         "west_share": 0.33,
         "east_share": 0.67,
         "rev_adj": 0.0516,
         "ret_adj": -0.1008,
-        "passion_adj": 0.0688,
+        "passion_adj": 0.0686,
         "peak_adj": 0.1587,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.1958,
-        "curatorial_compression": -0.0237,
+        "curatorial_adj": 0.1957,
+        "curatorial_compression": -0.0236,
         "b_seq": 0.14,
         "cooling_drift": 0.0,
         "sigma_age": 0.0899,
@@ -25411,10 +25418,10 @@
         "east_share": 0.77,
         "rev_adj": 0.0792,
         "ret_adj": -0.1008,
-        "passion_adj": 0.0839,
+        "passion_adj": 0.0837,
         "peak_adj": 0.1936,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.237,
+        "curatorial_adj": 0.2369,
         "curatorial_compression": -0.0314,
         "b_seq": 0.084,
         "cooling_drift": 0.0,
@@ -25434,10 +25441,10 @@
         "east_share": 0.62,
         "rev_adj": 0.168,
         "ret_adj": -0.1008,
-        "passion_adj": 0.0585,
+        "passion_adj": 0.0583,
         "peak_adj": 0.1349,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.1657,
+        "curatorial_adj": 0.1656,
         "curatorial_compression": -0.0208,
         "b_seq": 0.084,
         "cooling_drift": 0.0,
@@ -25469,16 +25476,16 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.1958,
-    "curatorial_compression": -0.0237,
+    "curatorial_adj": 0.1957,
+    "curatorial_compression": -0.0236,
     "edt": {
       "expectation_e": 7.63,
-      "perceived_p": 7.777,
-      "disconfirmation_d": 0.147,
-      "disconfirmation_z": -0.078,
+      "perceived_p": 7.776,
+      "disconfirmation_d": 0.146,
+      "disconfirmation_z": -0.079,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 7.777,
+      "edt_score": 7.776,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -25495,7 +25502,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 7.72,
-      "final_cqi": 7.777,
+      "final_cqi": 7.776,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -25528,9 +25535,9 @@
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.069,
-          "running_total": 7.79,
+          "running_total": 7.789,
           "type": "positive",
-          "description": "Избранное: 7.7% сверх нормы для аудитории корня и балла (Z = +0.89)"
+          "description": "Избранное: 7.7% сверх нормы для аудитории корня и балла (Z = +0.88)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
@@ -25549,28 +25556,28 @@
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.024,
-          "running_total": 7.917,
+          "running_total": 7.916,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
           "impact": -0.14,
-          "running_total": 7.777,
+          "running_total": 7.776,
           "type": "negative",
           "description": "Компенсация ошибки выжившего (дожитие r = 0.05)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 7.777,
-          "running_total": 7.777,
+          "impact": 7.776,
+          "running_total": 7.776,
           "type": "total",
-          "description": "Честная точечная оценка качества: 7.777 (Ранг-скор: 7.719)"
+          "description": "Честная точечная оценка качества: 7.776 (Ранг-скор: 7.718)"
         }
       ]
     },
     "topology": {
-      "x": -61.45,
+      "x": -61.44,
       "y": 5.8,
       "z": 4.1,
       "cluster_id": "polarized_battleground",
@@ -26192,9 +26199,9 @@
       0.5,
       0.6
     ],
-    "cult_residual": 0.2817,
-    "passion_z": 0.51,
-    "passion_adj": 0.041,
+    "cult_residual": 0.2759,
+    "passion_z": 0.507,
+    "passion_adj": 0.0407,
     "peak_excess": -0.0101,
     "peak_z": -0.127,
     "peak_adj": -0.0114,
@@ -26212,10 +26219,10 @@
         "east_share": 0.71,
         "rev_adj": -0.1105,
         "ret_adj": 0.0,
-        "passion_adj": 0.041,
+        "passion_adj": 0.0407,
         "peak_adj": -0.0114,
         "niche_adj": -0.0037,
-        "curatorial_adj": 0.0259,
+        "curatorial_adj": 0.0256,
         "curatorial_compression": -0.0,
         "b_seq": 0.07,
         "cooling_drift": 0.0,
@@ -26235,10 +26242,10 @@
         "east_share": 0.81,
         "rev_adj": -0.1638,
         "ret_adj": 0.0,
-        "passion_adj": 0.05,
+        "passion_adj": 0.0497,
         "peak_adj": -0.0139,
         "niche_adj": -0.0041,
-        "curatorial_adj": 0.032,
+        "curatorial_adj": 0.0316,
         "curatorial_compression": -0.0001,
         "b_seq": 0.042,
         "cooling_drift": 0.0,
@@ -26246,22 +26253,22 @@
         "se_total": 0.1639
       },
       "reviews_first": {
-        "cqi": 7.633,
-        "cqi_rank": 7.576,
-        "delta": -0.087,
+        "cqi": 7.632,
+        "cqi_rank": 7.575,
+        "delta": -0.088,
         "ci_95": [
-          7.312,
-          7.954
+          7.311,
+          7.953
         ],
         "calibrated_base": 7.9,
         "west_share": 0.34,
         "east_share": 0.66,
         "rev_adj": -0.2473,
         "ret_adj": 0.0,
-        "passion_adj": 0.0348,
+        "passion_adj": 0.0346,
         "peak_adj": -0.0097,
         "niche_adj": -0.0031,
-        "curatorial_adj": 0.022,
+        "curatorial_adj": 0.0217,
         "curatorial_compression": -0.0,
         "b_seq": 0.042,
         "cooling_drift": 0.0,
@@ -26293,13 +26300,13 @@
       }
     },
     "niche_adj": -0.0037,
-    "curatorial_adj": 0.0259,
+    "curatorial_adj": 0.0256,
     "curatorial_compression": -0.0,
     "edt": {
       "expectation_e": 8.07,
       "perceived_p": 7.765,
       "disconfirmation_d": -0.305,
-      "disconfirmation_z": -1.269,
+      "disconfirmation_z": -1.262,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.765,
@@ -26345,7 +26352,7 @@
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.041,
-          "running_total": 7.851,
+          "running_total": 7.85,
           "type": "positive",
           "description": "Избранное: 6.3% сверх нормы для аудитории корня и балла (Z = +0.51)"
         },
@@ -26382,7 +26389,7 @@
     "topology": {
       "x": -42.98,
       "y": -9.2,
-      "z": 13.99,
+      "z": 14.0,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -26772,7 +26779,7 @@
       "members_root": 4994,
       "discount": 0.126,
       "retention_ratio": 0.199,
-      "r_funnel": 0.1994,
+      "r_funnel": 0.1992,
       "note": "Воронка франшизы: дожитие 19.9% (-0.126)"
     },
     "format_type": "ona_series",
@@ -26783,9 +26790,9 @@
       0.5,
       0.0
     ],
-    "cult_residual": 0.8695,
-    "passion_z": 1.595,
-    "passion_adj": 0.1116,
+    "cult_residual": 0.8632,
+    "passion_z": 1.59,
+    "passion_adj": 0.1113,
     "peak_excess": 0.0666,
     "peak_z": 2.069,
     "peak_adj": 0.1396,
@@ -26803,34 +26810,34 @@
         "east_share": 0.65,
         "rev_adj": 0.0418,
         "ret_adj": 0.0301,
-        "passion_adj": 0.1116,
+        "passion_adj": 0.1113,
         "peak_adj": 0.1396,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.2119,
-        "curatorial_compression": -0.0313,
+        "curatorial_adj": 0.2117,
+        "curatorial_compression": -0.0312,
         "b_seq": 0.126,
         "cooling_drift": 0.0,
         "sigma_age": 0.181,
         "se_total": 0.1835
       },
       "critics": {
-        "cqi": 7.76,
-        "cqi_rank": 7.705,
-        "delta": -0.76,
+        "cqi": 7.759,
+        "cqi_rank": 7.704,
+        "delta": -0.761,
         "ci_95": [
-          7.4,
-          8.12
+          7.399,
+          8.119
         ],
         "calibrated_base": 7.47,
         "west_share": 0.25,
         "east_share": 0.75,
         "rev_adj": 0.0797,
         "ret_adj": 0.0301,
-        "passion_adj": 0.1362,
+        "passion_adj": 0.1358,
         "peak_adj": 0.1703,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.256,
-        "curatorial_compression": -0.0414,
+        "curatorial_adj": 0.2557,
+        "curatorial_compression": -0.0413,
         "b_seq": 0.076,
         "cooling_drift": 0.0,
         "sigma_age": 0.181,
@@ -26849,11 +26856,11 @@
         "east_share": 0.6,
         "rev_adj": 0.0956,
         "ret_adj": 0.0301,
-        "passion_adj": 0.0949,
+        "passion_adj": 0.0946,
         "peak_adj": 0.1187,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.1792,
-        "curatorial_compression": -0.0275,
+        "curatorial_adj": 0.179,
+        "curatorial_compression": -0.0274,
         "b_seq": 0.076,
         "cooling_drift": 0.0,
         "sigma_age": 0.181,
@@ -26884,13 +26891,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.2119,
-    "curatorial_compression": -0.0313,
+    "curatorial_adj": 0.2117,
+    "curatorial_compression": -0.0312,
     "edt": {
       "expectation_e": 7.65,
       "perceived_p": 7.738,
       "disconfirmation_d": 0.088,
-      "disconfirmation_z": -0.233,
+      "disconfirmation_z": -0.231,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.738,
@@ -26942,8 +26949,8 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.112,
-          "running_total": 7.764,
+          "impact": 0.111,
+          "running_total": 7.763,
           "type": "positive",
           "description": "Избранное: 7.9% сверх нормы для аудитории корня и балла (Z = +1.59)"
         },
@@ -26986,7 +26993,7 @@
     },
     "topology": {
       "x": -58.31,
-      "y": 3.77,
+      "y": 3.78,
       "z": -3.54,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
@@ -27604,9 +27611,9 @@
       0.5,
       0.6
     ],
-    "cult_residual": 0.2354,
-    "passion_z": 0.424,
-    "passion_adj": 0.0343,
+    "cult_residual": 0.2299,
+    "passion_z": 0.422,
+    "passion_adj": 0.0341,
     "peak_excess": -0.0291,
     "peak_z": -0.671,
     "peak_adj": -0.0582,
@@ -27624,10 +27631,10 @@
         "east_share": 0.69,
         "rev_adj": -0.0216,
         "ret_adj": 0.0,
-        "passion_adj": 0.0343,
+        "passion_adj": 0.0341,
         "peak_adj": -0.0582,
         "niche_adj": -0.0054,
-        "curatorial_adj": -0.0292,
+        "curatorial_adj": -0.0294,
         "curatorial_compression": 0.0001,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -27635,22 +27642,22 @@
         "se_total": 0.11
       },
       "critics": {
-        "cqi": 7.716,
-        "cqi_rank": 7.683,
-        "delta": 0.126,
+        "cqi": 7.715,
+        "cqi_rank": 7.682,
+        "delta": 0.125,
         "ci_95": [
-          7.5,
-          7.932
+          7.499,
+          7.931
         ],
         "calibrated_base": 7.79,
         "west_share": 0.21,
         "east_share": 0.79,
         "rev_adj": -0.039,
         "ret_adj": 0.0,
-        "passion_adj": 0.0418,
+        "passion_adj": 0.0416,
         "peak_adj": -0.071,
         "niche_adj": -0.0062,
-        "curatorial_adj": -0.0353,
+        "curatorial_adj": -0.0355,
         "curatorial_compression": 0.0001,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -27670,10 +27677,10 @@
         "east_share": 0.64,
         "rev_adj": -0.046,
         "ret_adj": 0.0,
-        "passion_adj": 0.0292,
+        "passion_adj": 0.029,
         "peak_adj": -0.0495,
         "niche_adj": -0.0046,
-        "curatorial_adj": -0.0249,
+        "curatorial_adj": -0.0251,
         "curatorial_compression": 0.0001,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -27705,13 +27712,13 @@
       }
     },
     "niche_adj": -0.0054,
-    "curatorial_adj": -0.0292,
+    "curatorial_adj": -0.0294,
     "curatorial_compression": 0.0001,
     "edt": {
       "expectation_e": 7.83,
       "perceived_p": 7.709,
       "disconfirmation_d": -0.121,
-      "disconfirmation_z": -0.784,
+      "disconfirmation_z": -0.779,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.709,
@@ -27757,7 +27764,7 @@
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.034,
-          "running_total": 7.773,
+          "running_total": 7.772,
           "type": "positive",
           "description": "Избранное: 5.1% сверх нормы для аудитории корня и балла (Z = +0.42)"
         },
@@ -28729,9 +28736,9 @@
       0.0,
       0.6
     ],
-    "cult_residual": 0.141,
-    "passion_z": 0.25,
-    "passion_adj": 0.0204,
+    "cult_residual": 0.1344,
+    "passion_z": 0.246,
+    "passion_adj": 0.02,
     "peak_excess": -0.0281,
     "peak_z": -0.644,
     "peak_adj": -0.056,
@@ -28749,10 +28756,10 @@
         "east_share": 0.65,
         "rev_adj": -0.2281,
         "ret_adj": 0.0238,
-        "passion_adj": 0.0204,
+        "passion_adj": 0.02,
         "peak_adj": -0.056,
         "niche_adj": -0.008,
-        "curatorial_adj": -0.0433,
+        "curatorial_adj": -0.0437,
         "curatorial_compression": 0.0002,
         "b_seq": 0.002,
         "cooling_drift": 0.0,
@@ -28772,10 +28779,10 @@
         "east_share": 0.75,
         "rev_adj": -0.2995,
         "ret_adj": 0.0238,
-        "passion_adj": 0.0249,
+        "passion_adj": 0.0244,
         "peak_adj": -0.0683,
         "niche_adj": -0.0091,
-        "curatorial_adj": -0.0523,
+        "curatorial_adj": -0.0527,
         "curatorial_compression": 0.0003,
         "b_seq": 0.001,
         "cooling_drift": 0.0,
@@ -28795,10 +28802,10 @@
         "east_share": 0.6,
         "rev_adj": -0.4906,
         "ret_adj": 0.0238,
-        "passion_adj": 0.0173,
+        "passion_adj": 0.017,
         "peak_adj": -0.0476,
         "niche_adj": -0.0068,
-        "curatorial_adj": -0.0369,
+        "curatorial_adj": -0.0372,
         "curatorial_compression": 0.0002,
         "b_seq": 0.001,
         "cooling_drift": 0.0,
@@ -28830,13 +28837,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": -0.0433,
+    "curatorial_adj": -0.0437,
     "curatorial_compression": 0.0002,
     "edt": {
       "expectation_e": 8.22,
       "perceived_p": 7.69,
       "disconfirmation_d": -0.53,
-      "disconfirmation_z": -1.861,
+      "disconfirmation_z": -1.853,
       "edt_regime": "NEGATIVE_DISCONFIRMATION",
       "edt_delta": -0.133,
       "edt_score": 7.557,
@@ -29201,9 +29208,9 @@
       0.5,
       -0.5
     ],
-    "cult_residual": 0.1701,
-    "passion_z": 0.304,
-    "passion_adj": 0.0247,
+    "cult_residual": 0.1642,
+    "passion_z": 0.301,
+    "passion_adj": 0.0245,
     "peak_excess": 0.0,
     "peak_z": 0.0,
     "peak_adj": 0.0,
@@ -29221,10 +29228,10 @@
         "east_share": 0.75,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": 0.0247,
+        "passion_adj": 0.0245,
         "peak_adj": 0.0,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.0167,
+        "curatorial_adj": 0.0165,
         "curatorial_compression": -0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -29244,10 +29251,10 @@
         "east_share": 0.82,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": 0.0301,
+        "passion_adj": 0.0299,
         "peak_adj": 0.0,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.021,
+        "curatorial_adj": 0.0208,
         "curatorial_compression": -0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -29267,10 +29274,10 @@
         "east_share": 0.7,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": 0.021,
+        "passion_adj": 0.0208,
         "peak_adj": 0.0,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.0142,
+        "curatorial_adj": 0.014,
         "curatorial_compression": -0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -29302,13 +29309,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.0167,
+    "curatorial_adj": 0.0165,
     "curatorial_compression": -0.0,
     "edt": {
       "expectation_e": 7.34,
       "perceived_p": 7.707,
       "disconfirmation_d": 0.367,
-      "disconfirmation_z": 0.502,
+      "disconfirmation_z": 0.501,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.707,
@@ -29643,7 +29650,7 @@
       0.5,
       0.0
     ],
-    "cult_residual": -0.6713,
+    "cult_residual": -0.6768,
     "passion_z": -1.25,
     "passion_adj": -0.0925,
     "peak_excess": 0.1125,
@@ -29750,7 +29757,7 @@
       "expectation_e": 7.52,
       "perceived_p": 7.647,
       "disconfirmation_d": 0.127,
-      "disconfirmation_z": -0.13,
+      "disconfirmation_z": -0.129,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.647,
@@ -29824,8 +29831,8 @@
       ]
     },
     "topology": {
-      "x": -49.51,
-      "y": 25.59,
+      "x": -49.5,
+      "y": 25.6,
       "z": 3.38,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
@@ -30074,9 +30081,9 @@
       "franchise_id": "129238",
       "members_root": 1206,
       "discount": 0.14,
-      "retention_ratio": 0.055,
-      "r_funnel": 0.0547,
-      "note": "Воронка франшизы: дожитие 5.5% (-0.140)"
+      "retention_ratio": 0.054,
+      "r_funnel": 0.0539,
+      "note": "Воронка франшизы: дожитие 5.4% (-0.140)"
     },
     "format_type": "ona_series",
     "airing_status": "finished_airing",
@@ -30086,9 +30093,9 @@
       0.5,
       0.0
     ],
-    "cult_residual": -1.4167,
-    "passion_z": -2.626,
-    "passion_adj": -0.1497,
+    "cult_residual": -1.4244,
+    "passion_z": -2.629,
+    "passion_adj": -0.1498,
     "peak_excess": 0.0,
     "peak_z": 0.0,
     "peak_adj": 0.0,
@@ -30106,10 +30113,10 @@
         "east_share": 0.65,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": -0.1497,
+        "passion_adj": -0.1498,
         "peak_adj": 0.0,
         "niche_adj": -0.008,
-        "curatorial_adj": -0.1483,
+        "curatorial_adj": -0.1484,
         "curatorial_compression": 0.0094,
         "b_seq": 0.14,
         "cooling_drift": 0.0,
@@ -30117,22 +30124,22 @@
         "se_total": 0.183
       },
       "critics": {
-        "cqi": 7.637,
-        "cqi_rank": 7.582,
-        "delta": -0.963,
+        "cqi": 7.636,
+        "cqi_rank": 7.581,
+        "delta": -0.964,
         "ci_95": [
-          7.278,
-          7.996
+          7.277,
+          7.995
         ],
         "calibrated_base": 7.9,
         "west_share": 0.25,
         "east_share": 0.75,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": -0.1826,
+        "passion_adj": -0.1828,
         "peak_adj": 0.0,
         "niche_adj": -0.0091,
-        "curatorial_adj": -0.1794,
+        "curatorial_adj": -0.1795,
         "curatorial_compression": 0.0123,
         "b_seq": 0.084,
         "cooling_drift": 0.0,
@@ -30152,10 +30159,10 @@
         "east_share": 0.6,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": -0.1272,
+        "passion_adj": -0.1273,
         "peak_adj": 0.0,
         "niche_adj": -0.0068,
-        "curatorial_adj": -0.1258,
+        "curatorial_adj": -0.1259,
         "curatorial_compression": 0.0083,
         "b_seq": 0.084,
         "cooling_drift": 0.0,
@@ -30187,13 +30194,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": -0.1483,
+    "curatorial_adj": -0.1484,
     "curatorial_compression": 0.0094,
     "edt": {
       "expectation_e": 7.52,
       "perceived_p": 7.662,
       "disconfirmation_d": 0.142,
-      "disconfirmation_z": -0.091,
+      "disconfirmation_z": -0.089,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.662,
@@ -30255,7 +30262,7 @@
           "impact": -0.14,
           "running_total": 7.662,
           "type": "negative",
-          "description": "Компенсация ошибки выжившего (дожитие r = 0.055)"
+          "description": "Компенсация ошибки выжившего (дожитие r = 0.054)"
         },
         {
           "feature": "Итоговый CQI",
@@ -30833,7 +30840,7 @@
       0.5,
       0.0
     ],
-    "cult_residual": -0.7519,
+    "cult_residual": -0.7577,
     "passion_z": -1.399,
     "passion_adj": -0.1012,
     "peak_excess": 0.005,
@@ -30940,7 +30947,7 @@
       "expectation_e": 8.03,
       "perceived_p": 7.623,
       "disconfirmation_d": -0.407,
-      "disconfirmation_z": -1.537,
+      "disconfirmation_z": -1.53,
       "edt_regime": "NEGATIVE_DISCONFIRMATION",
       "edt_delta": -0.102,
       "edt_score": 7.521,
@@ -31023,7 +31030,7 @@
     "topology": {
       "x": -55.01,
       "y": -1.37,
-      "z": 13.94,
+      "z": 13.95,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -31288,9 +31295,9 @@
       0.5,
       0.0
     ],
-    "cult_residual": 0.7003,
-    "passion_z": 1.283,
-    "passion_adj": 0.0945,
+    "cult_residual": 0.6941,
+    "passion_z": 1.278,
+    "passion_adj": 0.0942,
     "peak_excess": 0.0,
     "peak_z": 0.0,
     "peak_adj": 0.0,
@@ -31308,10 +31315,10 @@
         "east_share": 0.65,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": 0.0945,
+        "passion_adj": 0.0942,
         "peak_adj": 0.0,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.0849,
+        "curatorial_adj": 0.0846,
         "curatorial_compression": -0.0016,
         "b_seq": 0.09,
         "cooling_drift": 0.0,
@@ -31331,10 +31338,10 @@
         "east_share": 0.75,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": 0.1153,
+        "passion_adj": 0.1149,
         "peak_adj": 0.0,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.104,
+        "curatorial_adj": 0.1036,
         "curatorial_compression": -0.0022,
         "b_seq": 0.054,
         "cooling_drift": 0.0,
@@ -31354,10 +31361,10 @@
         "east_share": 0.6,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": 0.0803,
+        "passion_adj": 0.0801,
         "peak_adj": 0.0,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.0721,
+        "curatorial_adj": 0.0718,
         "curatorial_compression": -0.0014,
         "b_seq": 0.054,
         "cooling_drift": 0.0,
@@ -31389,13 +31396,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.0849,
+    "curatorial_adj": 0.0846,
     "curatorial_compression": -0.0016,
     "edt": {
       "expectation_e": 7.52,
       "perceived_p": 7.655,
       "disconfirmation_d": 0.135,
-      "disconfirmation_z": -0.109,
+      "disconfirmation_z": -0.108,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.655,
@@ -31433,21 +31440,21 @@
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.095,
-          "running_total": 7.755,
+          "impact": 0.094,
+          "running_total": 7.754,
           "type": "positive",
           "description": "Избранное: 5.8% сверх нормы для аудитории корня и балла (Z = +1.28)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.008,
-          "running_total": 7.747,
+          "running_total": 7.746,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 1,857)"
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
-          "impact": -0.092,
+          "impact": -0.091,
           "running_total": 7.655,
           "type": "negative",
           "description": "Компенсация ошибки выжившего (дожитие r = 0.284)"
@@ -31462,7 +31469,7 @@
       ]
     },
     "topology": {
-      "x": -50.51,
+      "x": -50.5,
       "y": 21.48,
       "z": 7.69,
       "cluster_id": "hidden_gems",
@@ -31759,7 +31766,7 @@
       0.5,
       0.0
     ],
-    "cult_residual": -1.6332,
+    "cult_residual": -1.6398,
     "passion_z": -3.026,
     "passion_adj": -0.1584,
     "peak_excess": 0.0432,
@@ -32287,9 +32294,9 @@
       "franchise_id": "101920",
       "members_root": 8777,
       "discount": 0.065,
-      "retention_ratio": 0.365,
-      "r_funnel": 0.3655,
-      "note": "Воронка франшизы: дожитие 36.5% (-0.065)"
+      "retention_ratio": 0.367,
+      "r_funnel": 0.3666,
+      "note": "Воронка франшизы: дожитие 36.7% (-0.065)"
     },
     "format_type": "ona_ongoing",
     "airing_status": "currently_airing",
@@ -32299,9 +32306,9 @@
       0.5,
       0.6
     ],
-    "cult_residual": 1.0137,
-    "passion_z": 1.861,
-    "passion_adj": 0.124,
+    "cult_residual": 1.0086,
+    "passion_z": 1.858,
+    "passion_adj": 0.1239,
     "peak_excess": 0.0926,
     "peak_z": 2.814,
     "peak_adj": 0.1596,
@@ -32319,11 +32326,11 @@
         "east_share": 0.65,
         "rev_adj": -0.0445,
         "ret_adj": 0.0,
-        "passion_adj": 0.124,
+        "passion_adj": 0.1239,
         "peak_adj": 0.1596,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.232,
-        "curatorial_compression": -0.0437,
+        "curatorial_adj": 0.2319,
+        "curatorial_compression": -0.0436,
         "b_seq": 0.065,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -32342,11 +32349,11 @@
         "east_share": 0.75,
         "rev_adj": -0.0585,
         "ret_adj": 0.0,
-        "passion_adj": 0.1513,
+        "passion_adj": 0.1512,
         "peak_adj": 0.1947,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.2794,
-        "curatorial_compression": -0.0575,
+        "curatorial_adj": 0.2793,
+        "curatorial_compression": -0.0574,
         "b_seq": 0.039,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -32365,11 +32372,11 @@
         "east_share": 0.6,
         "rev_adj": -0.138,
         "ret_adj": 0.0,
-        "passion_adj": 0.1054,
+        "passion_adj": 0.1053,
         "peak_adj": 0.1357,
         "niche_adj": -0.0068,
         "curatorial_adj": 0.1959,
-        "curatorial_compression": -0.0383,
+        "curatorial_compression": -0.0382,
         "b_seq": 0.039,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -32400,13 +32407,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.232,
-    "curatorial_compression": -0.0437,
+    "curatorial_adj": 0.2319,
+    "curatorial_compression": -0.0436,
     "edt": {
       "expectation_e": 7.55,
       "perceived_p": 7.562,
       "disconfirmation_d": 0.012,
-      "disconfirmation_z": -0.433,
+      "disconfirmation_z": -0.43,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.562,
@@ -32482,7 +32489,7 @@
           "impact": -0.065,
           "running_total": 7.562,
           "type": "negative",
-          "description": "Компенсация ошибки выжившего (дожитие r = 0.365)"
+          "description": "Компенсация ошибки выжившего (дожитие r = 0.367)"
         },
         {
           "feature": "Итоговый CQI",
@@ -32599,12 +32606,12 @@
         "count": 1
       }
     ],
-    "cqi": 7.556,
-    "cqi_rank": 7.541,
-    "cqi_lcb": 7.482,
+    "cqi": 7.557,
+    "cqi_rank": 7.542,
+    "cqi_lcb": 7.483,
     "ci_95": [
-      7.482,
-      7.63
+      7.483,
+      7.631
     ],
     "calibrated_base": 7.727,
     "rev_adj": -0.0538,
@@ -32613,7 +32620,7 @@
     "sigma_age": 0.0,
     "se_total": 0.0377,
     "age_months": 8.0,
-    "delta": 0.196,
+    "delta": 0.197,
     "rev_score": 6.172,
     "cross_sigma": 0.85,
     "approval": 86.1,
@@ -32667,19 +32674,19 @@
     "conformal_prediction": {
       "conformal_interval_95": [
         6.0,
-        9.2
+        9.21
       ],
       "conformal_interval_90": [
         6.0,
-        9.2
+        9.21
       ],
       "margin_95": 1.6,
       "coverage_guaranteed": false,
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.482,
-        7.63
+        7.483,
+        7.631
       ]
     },
     "cultural": {
@@ -32771,10 +32778,10 @@
       "root_title": "Nitian Xie Shen (2023)",
       "franchise_id": "134095",
       "members_root": 1188,
-      "discount": 0.071,
-      "retention_ratio": 0.343,
-      "r_funnel": 0.3426,
-      "note": "Воронка франшизы: дожитие 34.3% (-0.071)"
+      "discount": 0.07,
+      "retention_ratio": 0.348,
+      "r_funnel": 0.3476,
+      "note": "Воронка франшизы: дожитие 34.8% (-0.070)"
     },
     "format_type": "ona_ongoing",
     "airing_status": "currently_airing",
@@ -32784,55 +32791,55 @@
       0.5,
       0.0
     ],
-    "cult_residual": -0.2521,
-    "passion_z": -0.476,
-    "passion_adj": -0.0383,
+    "cult_residual": -0.2584,
+    "passion_z": -0.479,
+    "passion_adj": -0.0385,
     "peak_excess": 0.0,
     "peak_z": 0.0,
     "peak_adj": 0.0,
     "preset_scores": {
       "curator": {
-        "cqi": 7.556,
-        "cqi_rank": 7.541,
-        "delta": 0.196,
+        "cqi": 7.557,
+        "cqi_rank": 7.542,
+        "delta": 0.197,
         "ci_95": [
-          7.482,
-          7.63
+          7.483,
+          7.631
         ],
         "calibrated_base": 7.727,
         "west_share": 0.27,
         "east_share": 0.73,
         "rev_adj": -0.0538,
         "ret_adj": 0.0,
-        "passion_adj": -0.0383,
+        "passion_adj": -0.0385,
         "peak_adj": 0.0,
         "niche_adj": -0.008,
-        "curatorial_adj": -0.046,
+        "curatorial_adj": -0.0462,
         "curatorial_compression": 0.0003,
-        "b_seq": 0.071,
+        "b_seq": 0.07,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0377
       },
       "critics": {
-        "cqi": 7.567,
-        "cqi_rank": 7.556,
-        "delta": 0.207,
+        "cqi": 7.568,
+        "cqi_rank": 7.557,
+        "delta": 0.208,
         "ci_95": [
-          7.493,
-          7.641
+          7.494,
+          7.642
         ],
         "calibrated_base": 7.75,
         "west_share": 0.18,
         "east_share": 0.82,
         "rev_adj": -0.0842,
         "ret_adj": 0.0,
-        "passion_adj": -0.0467,
+        "passion_adj": -0.047,
         "peak_adj": 0.0,
         "niche_adj": -0.0091,
-        "curatorial_adj": -0.0555,
+        "curatorial_adj": -0.0557,
         "curatorial_compression": 0.0003,
-        "b_seq": 0.043,
+        "b_seq": 0.042,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0377
@@ -32850,23 +32857,23 @@
         "east_share": 0.68,
         "rev_adj": -0.1733,
         "ret_adj": 0.0,
-        "passion_adj": -0.0326,
+        "passion_adj": -0.0327,
         "peak_adj": 0.0,
         "niche_adj": -0.0068,
-        "curatorial_adj": -0.0392,
+        "curatorial_adj": -0.0393,
         "curatorial_compression": 0.0002,
-        "b_seq": 0.043,
+        "b_seq": 0.042,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0377
       },
       "hall_of_fame": {
-        "cqi": 7.475,
-        "cqi_rank": 7.428,
-        "delta": 0.115,
+        "cqi": 7.478,
+        "cqi_rank": 7.431,
+        "delta": 0.118,
         "ci_95": [
-          7.401,
-          7.549
+          7.404,
+          7.552
         ],
         "calibrated_base": 7.68,
         "west_share": 0.5,
@@ -32878,23 +32885,23 @@
         "niche_adj": 0.0,
         "curatorial_adj": 0.0,
         "curatorial_compression": 0.0,
-        "b_seq": 0.193,
+        "b_seq": 0.19,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0377
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": -0.046,
+    "curatorial_adj": -0.0462,
     "curatorial_compression": 0.0003,
     "edt": {
       "expectation_e": 7.47,
-      "perceived_p": 7.556,
-      "disconfirmation_d": 0.086,
-      "disconfirmation_z": -0.238,
+      "perceived_p": 7.557,
+      "disconfirmation_d": 0.087,
+      "disconfirmation_z": -0.234,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 7.556,
+      "edt_score": 7.557,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -32911,7 +32918,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 7.36,
-      "final_cqi": 7.556,
+      "final_cqi": 7.557,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -32950,23 +32957,23 @@
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
-          "impact": -0.071,
-          "running_total": 7.556,
+          "impact": -0.07,
+          "running_total": 7.557,
           "type": "negative",
-          "description": "Компенсация ошибки выжившего (дожитие r = 0.343)"
+          "description": "Компенсация ошибки выжившего (дожитие r = 0.348)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 7.556,
-          "running_total": 7.556,
+          "impact": 7.557,
+          "running_total": 7.557,
           "type": "total",
-          "description": "Честная точечная оценка качества: 7.556 (Ранг-скор: 7.541)"
+          "description": "Честная точечная оценка качества: 7.557 (Ранг-скор: 7.542)"
         }
       ]
     },
     "topology": {
       "x": -25.52,
-      "y": 17.75,
+      "y": 17.76,
       "z": 20.4,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
@@ -33582,7 +33589,7 @@
       0.5,
       -0.5
     ],
-    "cult_residual": 0.7959,
+    "cult_residual": 0.7921,
     "passion_z": 1.459,
     "passion_adj": 0.1045,
     "peak_excess": 0.0023,
@@ -33689,7 +33696,7 @@
       "expectation_e": 7.73,
       "perceived_p": 7.541,
       "disconfirmation_d": -0.189,
-      "disconfirmation_z": -0.963,
+      "disconfirmation_z": -0.958,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.541,
@@ -33771,7 +33778,7 @@
     },
     "topology": {
       "x": -62.92,
-      "y": 2.26,
+      "y": 2.27,
       "z": -6.04,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
@@ -33862,12 +33869,12 @@
       "surreal_comedy"
     ],
     "rating_timeline": [],
-    "cqi": 7.56,
-    "cqi_rank": 7.489,
-    "cqi_lcb": 7.214,
+    "cqi": 7.559,
+    "cqi_rank": 7.488,
+    "cqi_lcb": 7.213,
     "ci_95": [
-      7.214,
-      7.906
+      7.213,
+      7.905
     ],
     "calibrated_base": 7.66,
     "rev_adj": 0.0,
@@ -33876,7 +33883,7 @@
     "sigma_age": 0.1098,
     "se_total": 0.1766,
     "age_months": 6.0,
-    "delta": -0.24,
+    "delta": -0.241,
     "rev_score": 7.8,
     "cross_sigma": 1.384,
     "approval": 76.7,
@@ -33940,8 +33947,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.214,
-        7.906
+        7.213,
+        7.905
       ]
     },
     "cultural": {
@@ -34050,30 +34057,30 @@
       0.5,
       0.6
     ],
-    "cult_residual": 0.2094,
-    "passion_z": 0.376,
-    "passion_adj": 0.0305,
+    "cult_residual": 0.2035,
+    "passion_z": 0.373,
+    "passion_adj": 0.0302,
     "peak_excess": 0.0,
     "peak_z": 0.0,
     "peak_adj": 0.0,
     "preset_scores": {
       "curator": {
-        "cqi": 7.56,
-        "cqi_rank": 7.489,
-        "delta": -0.24,
+        "cqi": 7.559,
+        "cqi_rank": 7.488,
+        "delta": -0.241,
         "ci_95": [
-          7.214,
-          7.906
+          7.213,
+          7.905
         ],
         "calibrated_base": 7.66,
         "west_share": 0.32,
         "east_share": 0.68,
         "rev_adj": 0.0,
         "ret_adj": -0.0548,
-        "passion_adj": 0.0305,
+        "passion_adj": 0.0302,
         "peak_adj": 0.0,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.0225,
+        "curatorial_adj": 0.0222,
         "curatorial_compression": -0.0,
         "b_seq": 0.068,
         "cooling_drift": 0.0,
@@ -34093,10 +34100,10 @@
         "east_share": 0.78,
         "rev_adj": 0.0,
         "ret_adj": -0.0548,
-        "passion_adj": 0.0372,
+        "passion_adj": 0.0368,
         "peak_adj": 0.0,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.0281,
+        "curatorial_adj": 0.0277,
         "curatorial_compression": -0.0,
         "b_seq": 0.041,
         "cooling_drift": 0.0,
@@ -34116,10 +34123,10 @@
         "east_share": 0.63,
         "rev_adj": 0.0,
         "ret_adj": -0.0548,
-        "passion_adj": 0.0259,
+        "passion_adj": 0.0257,
         "peak_adj": 0.0,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.0191,
+        "curatorial_adj": 0.0188,
         "curatorial_compression": -0.0,
         "b_seq": 0.041,
         "cooling_drift": 0.0,
@@ -34151,16 +34158,16 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.0225,
+    "curatorial_adj": 0.0222,
     "curatorial_compression": -0.0,
     "edt": {
       "expectation_e": 7.47,
-      "perceived_p": 7.56,
-      "disconfirmation_d": 0.09,
+      "perceived_p": 7.559,
+      "disconfirmation_d": 0.089,
       "disconfirmation_z": -0.228,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 7.56,
+      "edt_score": 7.559,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -34177,7 +34184,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 7.8,
-      "final_cqi": 7.56,
+      "final_cqi": 7.559,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -34203,35 +34210,35 @@
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.03,
-          "running_total": 7.636,
+          "running_total": 7.635,
           "type": "positive",
-          "description": "Избранное: 3.6% сверх нормы для аудитории корня и балла (Z = +0.38)"
+          "description": "Избранное: 3.6% сверх нормы для аудитории корня и балла (Z = +0.37)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.008,
-          "running_total": 7.628,
+          "running_total": 7.627,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 2,546)"
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
           "impact": -0.068,
-          "running_total": 7.56,
+          "running_total": 7.559,
           "type": "negative",
           "description": "Компенсация ошибки выжившего (дожитие r = 0.355)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 7.56,
-          "running_total": 7.56,
+          "impact": 7.559,
+          "running_total": 7.559,
           "type": "total",
-          "description": "Честная точечная оценка качества: 7.560 (Ранг-скор: 7.489)"
+          "description": "Честная точечная оценка качества: 7.559 (Ранг-скор: 7.488)"
         }
       ]
     },
     "topology": {
-      "x": -52.32,
+      "x": -52.3,
       "y": 19.7,
       "z": 8.23,
       "cluster_id": "evergreen_comfort",
@@ -34493,9 +34500,9 @@
       0.5,
       0.0
     ],
-    "cult_residual": 0.031,
-    "passion_z": 0.047,
-    "passion_adj": 0.0038,
+    "cult_residual": 0.0251,
+    "passion_z": 0.044,
+    "passion_adj": 0.0036,
     "peak_excess": 0.0,
     "peak_z": 0.0,
     "peak_adj": 0.0,
@@ -34513,10 +34520,10 @@
         "east_share": 0.0,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": 0.0038,
+        "passion_adj": 0.0036,
         "peak_adj": 0.0,
         "niche_adj": -0.008,
-        "curatorial_adj": -0.0042,
+        "curatorial_adj": -0.0044,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -34524,22 +34531,22 @@
         "se_total": 0.1786
       },
       "critics": {
-        "cqi": 7.546,
-        "cqi_rank": 7.492,
-        "delta": 0.346,
+        "cqi": 7.545,
+        "cqi_rank": 7.491,
+        "delta": 0.345,
         "ci_95": [
-          7.196,
-          7.896
+          7.195,
+          7.895
         ],
         "calibrated_base": 7.55,
         "west_share": 1.0,
         "east_share": 0.0,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": 0.0046,
+        "passion_adj": 0.0044,
         "peak_adj": 0.0,
         "niche_adj": -0.0091,
-        "curatorial_adj": -0.0045,
+        "curatorial_adj": -0.0047,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -34559,10 +34566,10 @@
         "east_share": 0.0,
         "rev_adj": 0.0,
         "ret_adj": 0.0,
-        "passion_adj": 0.0032,
+        "passion_adj": 0.0031,
         "peak_adj": 0.0,
         "niche_adj": -0.0068,
-        "curatorial_adj": -0.0036,
+        "curatorial_adj": -0.0038,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -34594,13 +34601,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": -0.0042,
+    "curatorial_adj": -0.0044,
     "curatorial_compression": 0.0,
     "edt": {
       "expectation_e": 7.34,
       "perceived_p": 7.546,
       "disconfirmation_d": 0.206,
-      "disconfirmation_z": 0.078,
+      "disconfirmation_z": 0.079,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.546,
@@ -34641,7 +34648,7 @@
           "impact": 0.004,
           "running_total": 7.554,
           "type": "positive",
-          "description": "Избранное: 2.5% сверх нормы для аудитории корня и балла (Z = +0.05)"
+          "description": "Избранное: 2.5% сверх нормы для аудитории корня и балла (Z = +0.04)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
@@ -34955,9 +34962,9 @@
       0.5,
       0.0
     ],
-    "cult_residual": 0.2499,
-    "passion_z": 0.451,
-    "passion_adj": 0.0364,
+    "cult_residual": 0.2441,
+    "passion_z": 0.448,
+    "passion_adj": 0.0362,
     "peak_excess": 0.0,
     "peak_z": 0.0,
     "peak_adj": 0.0,
@@ -34975,10 +34982,10 @@
         "east_share": 0.0,
         "rev_adj": 0.0071,
         "ret_adj": -0.0031,
-        "passion_adj": 0.0364,
+        "passion_adj": 0.0362,
         "peak_adj": 0.0,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.0284,
+        "curatorial_adj": 0.0282,
         "curatorial_compression": -0.0001,
         "b_seq": 0.069,
         "cooling_drift": 0.0,
@@ -34998,10 +35005,10 @@
         "east_share": 0.0,
         "rev_adj": 0.011,
         "ret_adj": -0.0031,
-        "passion_adj": 0.0444,
+        "passion_adj": 0.0442,
         "peak_adj": 0.0,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.0352,
+        "curatorial_adj": 0.035,
         "curatorial_compression": -0.0001,
         "b_seq": 0.041,
         "cooling_drift": 0.0,
@@ -35021,10 +35028,10 @@
         "east_share": 0.0,
         "rev_adj": 0.0234,
         "ret_adj": -0.0031,
-        "passion_adj": 0.0309,
+        "passion_adj": 0.0308,
         "peak_adj": 0.0,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.0241,
+        "curatorial_adj": 0.0239,
         "curatorial_compression": -0.0001,
         "b_seq": 0.041,
         "cooling_drift": 0.0,
@@ -35056,13 +35063,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.0284,
+    "curatorial_adj": 0.0282,
     "curatorial_compression": -0.0001,
     "edt": {
       "expectation_e": 7.47,
       "perceived_p": 7.553,
       "disconfirmation_d": 0.083,
-      "disconfirmation_z": -0.246,
+      "disconfirmation_z": -0.244,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.553,
@@ -35144,8 +35151,8 @@
     },
     "topology": {
       "x": -49.98,
-      "y": 18.52,
-      "z": -1.34,
+      "y": 18.53,
+      "z": -1.35,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -35414,9 +35421,9 @@
       0.5,
       0.6
     ],
-    "cult_residual": -0.4648,
-    "passion_z": -0.869,
-    "passion_adj": -0.0676,
+    "cult_residual": -0.4708,
+    "passion_z": -0.87,
+    "passion_adj": -0.0677,
     "peak_excess": 0.023,
     "peak_z": 0.821,
     "peak_adj": 0.07,
@@ -35434,10 +35441,10 @@
         "east_share": 0.71,
         "rev_adj": 0.0,
         "ret_adj": -0.0973,
-        "passion_adj": -0.0676,
+        "passion_adj": -0.0677,
         "peak_adj": 0.07,
         "niche_adj": -0.008,
-        "curatorial_adj": -0.0056,
+        "curatorial_adj": -0.0057,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -35445,22 +35452,22 @@
         "se_total": 0.1591
       },
       "critics": {
-        "cqi": 7.517,
-        "cqi_rank": 7.469,
-        "delta": 0.087,
+        "cqi": 7.516,
+        "cqi_rank": 7.468,
+        "delta": 0.086,
         "ci_95": [
-          7.205,
-          7.829
+          7.204,
+          7.828
         ],
         "calibrated_base": 7.62,
         "west_share": 0.19,
         "east_share": 0.81,
         "rev_adj": 0.0,
         "ret_adj": -0.0973,
-        "passion_adj": -0.0825,
+        "passion_adj": -0.0826,
         "peak_adj": 0.0854,
         "niche_adj": -0.0091,
-        "curatorial_adj": -0.0062,
+        "curatorial_adj": -0.0063,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -35483,7 +35490,7 @@
         "passion_adj": -0.0575,
         "peak_adj": 0.0595,
         "niche_adj": -0.0068,
-        "curatorial_adj": -0.0048,
+        "curatorial_adj": -0.0049,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -35515,13 +35522,13 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": -0.0056,
+    "curatorial_adj": -0.0057,
     "curatorial_compression": 0.0,
     "edt": {
       "expectation_e": 7.29,
       "perceived_p": 7.497,
       "disconfirmation_d": 0.207,
-      "disconfirmation_z": 0.08,
+      "disconfirmation_z": 0.081,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.497,
@@ -35611,7 +35618,7 @@
     "mal_id": 60055,
     "anilist_id": 182578,
     "en": "Mission: Yozakura Family Season 2",
-    "ru": "Mission: Yozakura Family Season 2",
+    "ru": "Операция: Семейка Ёдзакура 2",
     "title": "Mission: Yozakura Family Season 2",
     "jp": "夜桜さんちの大作戦 第2期",
     "poster": "/posters/60055.jpg",
@@ -35740,8 +35747,18 @@
       "hype",
       "romance"
     ],
-    "tags_top": [],
-    "tropes": [],
+    "tags_top": [
+      "Espionage",
+      "Guns",
+      "Body Horror",
+      "Family Life",
+      "Super Power",
+      "Tragedy"
+    ],
+    "tropes": [
+      "political_drama",
+      "found_family"
+    ],
     "rating_timeline": [
       {
         "year": 2026,
@@ -35945,7 +35962,7 @@
       0.5,
       0.6
     ],
-    "cult_residual": 0.253,
+    "cult_residual": 0.2487,
     "passion_z": 0.457,
     "passion_adj": 0.0368,
     "peak_excess": -0.0129,
@@ -36052,7 +36069,7 @@
       "expectation_e": 7.95,
       "perceived_p": 7.472,
       "disconfirmation_d": -0.478,
-      "disconfirmation_z": -1.724,
+      "disconfirmation_z": -1.716,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.472,
@@ -36141,6 +36158,7 @@
       "cluster_color": "#10b981"
     },
     "is_dpp_diverse_pick": false,
-    "kemeny_rank": 51
+    "kemeny_rank": 51,
+    "image": "/posters/60055.jpg"
   }
 ]

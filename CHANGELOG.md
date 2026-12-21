@@ -2,6 +2,19 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.6.0] — 2026-12-22
+
+### Added & Changed
+- **Creators Hub (`/creators/`):** fetched real AniList staff graph (`data/anilist_staff_cache.json`, `580/580` entries: `397` directors, `347` composers) and built rankings by average Honest CQI and Δ vs MAL.
+- **Open Validation Lab (`/lab/`):** interactive SVG Pareto curves (`rev_multiplier` peak at `1.0×`, `C_max` trade-off), 2000x paired bootstrap 95% CI forest plot (`p < 0.05` on niche `<400K`), 5-year longitudinal survival, and biggest divergences vs MAL.
+- **Tonight's Pick Wizard (`/catalog/`):** instant top-5 picker by format, era, and vibe/trope with `why_loved` summaries.
+- **Fall 2026 live refresh (`2026-12-22`):** updated all 50 active Fall 2026 entries from AniList GraphQL (`Steel Ball Run`, `Apothecary Diaries S3`, `Aoashi S2` transitioned to `Finished Airing`).
+- **Backfilled 5/5 remaining ABSA `why_loved` profiles** (`17074`, `41402`, `50346`, `40748`, `50796`) via Groq `qwen/qwen3.8-27b` (`balanced_v2`, `ref_mal_omitted: true`) — All-Time now **`248/250`** (remaining 2 have 0 reviews upstream).
+- **Fixed `anilist-lookup.json` to 100% coverage** (`580/580` entries including 16 `10xxxxxx` donghua/specials with internal IDs) and added compact 4-preset scores (`ps`) to `lookup.json`.
+- **Browser Extension & Tampermonkey `v1.2.0`:** popup preset switcher (`Curator` / `Critics` / `Reviews` / `HoF`), lazy 5D ABSA mini-charts + `Bangumi/AniDB/Filmarks` + `why_loved` from `/api/v1/anime/{id}.json`, MAL Top Anime one-click `Sort by Honest CQI` button, `extension/CHROMEWEBSTORE.md`, `scripts/package_extension.py` (`animetop-extension-v1.2.0.zip`), and Playwright E2E test (`tests/test_extension_e2e.py`).
+- **Expanded `RU / EN` i18n** (`?lang=en`, `<html lang>`, `SmartToolbar`, `Navbar`, `LeaderboardTable`, `App` chrome).
+- **Polished `OG` cards, `rank_diff.json`, and PWA `sw.js`:** human-readable format labels (`TV`, `Movie / Special`, `ONA`), clipped top accent bar inside rounded card, tie-break noise filtering (`|score_delta| >= 0.005`), and `stale-while-revalidate` caching for `/api/v1/` and `/franchises/`, `/creators/`, `/lab/`.
+
 ## [v1.5.0] — 2026-12-22
 
 ### Added & Changed

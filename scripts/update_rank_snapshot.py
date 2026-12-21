@@ -45,6 +45,7 @@ def main() -> None:
     prev_map: Dict[str, Dict[str, Any]] = prev_snap.get("ranks") or {}
     movers_up: List[Dict[str, Any]] = []
     movers_down: List[Dict[str, Any]] = []
+    tie_shuffles = 0
     if prev_map:
         for mid, cur in cur_map.items():
             old = prev_map.get(mid)
@@ -52,19 +53,34 @@ def main() -> None:
                 continue
             r_delta = int(old["rank"]) - int(cur["rank"])
             s_delta = round(float(cur["cqi_rank"]) - float(old.get("cqi_rank") or 0.0), 3)
-            if r_delta > 0:
-                movers_up.append({"mal_id": mid, "en": cur["en"], "ru": cur["ru"], "rank": cur["rank"], "prev_rank": old["rank"], "rank_delta": r_delta, "score_delta": s_delta})
-            elif r_delta < 0:
-                movers_down.append({"mal_id": mid, "en": cur["en"], "ru": cur["ru"], "rank": cur["rank"], "prev_rank": old["rank"], "rank_delta": r_delta, "score_delta": s_delta})
+            # Filter out pure tie-break rank reshuffles where score barely moved
+            if abs(s_delta) < 0.005:
+                if r_delta != 0:
+                    tie_shuffles += 1
+                continue
+            entry = {
+                "mal_id": mid,
+                "en": cur["en"],
+                "ru": cur["ru"],
+                "rank": cur["rank"],
+                "prev_rank": old["rank"],
+                "rank_delta": r_delta,
+                "score_delta": s_delta,
+            }
+            if s_delta > 0:
+                movers_up.append(entry)
+            else:
+                movers_down.append(entry)
 
-    movers_up.sort(key=lambda x: (-x["rank_delta"], -x["score_delta"]))
-    movers_down.sort(key=lambda x: (x["rank_delta"], x["score_delta"]))
+    movers_up.sort(key=lambda x: (-x["score_delta"], -x["rank_delta"]))
+    movers_down.sort(key=lambda x: (x["score_delta"], x["rank_delta"]))
 
     today = datetime.date.today().isoformat()
     diff_payload = {
         "updated_at": today,
         "previous_snapshot_at": prev_snap.get("snapshot_at"),
         "tracked_titles": len(cur_map),
+        "tie_shuffles_filtered": tie_shuffles,
         "risers": movers_up[:6],
         "fallers": movers_down[:6],
     }

@@ -48,6 +48,17 @@ def _truncate(text: str, max_len: int) -> str:
     return s if len(s) <= max_len else s[: max_len - 1].rstrip() + "…"
 
 
+def _format_type_label(ft: str) -> str:
+    return {
+        "tv_series": "TV",
+        "tv_ongoing": "TV Ongoing",
+        "long_running": "TV Long-Running",
+        "movie_special": "Movie / Special",
+        "ona_series": "ONA",
+        "ona_ongoing": "ONA Ongoing",
+    }.get((ft or "").strip().lower(), ft or "")
+
+
 def _draw_poster_card(
     item: Dict[str, Any],
     out_path: str,
@@ -65,7 +76,7 @@ def _draw_poster_card(
     # Subtle layered dark gradient panels
     draw.rectangle([0, 0, w, h], fill=(9, 13, 22))
     draw.rounded_rectangle([32, 32, w - 32, h - 32], radius=28, fill=(15, 23, 42), outline=(30, 41, 59), width=2)
-    draw.rectangle([32, 32, w - 32, 40], fill=(99, 102, 241))
+    draw.rounded_rectangle([58, 32, w - 58, 39], radius=3, fill=(99, 102, 241))
 
     # Poster on left
     px, py, pw, ph = 68, 76, 330, 478
@@ -125,7 +136,7 @@ def _draw_poster_card(
     if item.get("year"):
         meta_parts.append(str(item["year"]))
     if item.get("format_type"):
-        meta_parts.append(str(item["format_type"]))
+        meta_parts.append(_format_type_label(str(item["format_type"])))
     draw.text((rx, 218), _truncate("  •  ".join(meta_parts), 56), font=f_sm, fill=(100, 116, 139))
 
     # Metric boxes
@@ -190,7 +201,7 @@ def _draw_banner_card(title: str, subtitle: str, badge: str, stats: List[tuple[s
     f_lbl = _load_font(16, bold=True)
 
     draw.rounded_rectangle([32, 32, w - 32, h - 32], radius=28, fill=(15, 23, 42), outline=(51, 65, 85), width=2)
-    draw.rectangle([32, 32, w - 32, 42], fill=(99, 102, 241))
+    draw.rounded_rectangle([58, 32, w - 58, 39], radius=3, fill=(99, 102, 241))
     draw.text((84, 96), badge, font=f_badge, fill=(52, 211, 153))
     draw.text((84, 152), title, font=f_title, fill=(248, 250, 252))
     draw.text((84, 244), subtitle, font=f_sub, fill=(148, 163, 184))

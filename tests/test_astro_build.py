@@ -157,15 +157,17 @@ def test_static_seo_anime_pages_generated():
     assert "Легенда о героях Галактики" in sample_html
     assert "Похожие по 5D-профилю" in sample_html
 
-    # Check global catalog page, franchises hub, sitemap, robots, and PWA manifest/SW
+    # Check global catalog, franchises, creators, lab pages, sitemap, robots, and PWA manifest/SW
     assert os.path.isfile(os.path.join(dist_dir, "catalog", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "franchises", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "creators", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "lab", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "sitemap.xml"))
     assert os.path.isfile(os.path.join(dist_dir, "robots.txt"))
     assert os.path.isfile(os.path.join(dist_dir, "manifest.webmanifest"))
     assert os.path.isfile(os.path.join(dist_dir, "sw.js"))
     sm = open(os.path.join(dist_dir, "sitemap.xml"), encoding="utf-8").read()
-    assert "/catalog/" in sm and "/franchises/" in sm and "/anime/820/" in sm
+    assert "/catalog/" in sm and "/franchises/" in sm and "/creators/" in sm and "/lab/" in sm and "/anime/820/" in sm
 
     # Check Static JSON API v1 endpoints
     api_dir = os.path.join(dist_dir, "api", "v1")
@@ -173,9 +175,9 @@ def test_static_seo_anime_pages_generated():
         assert os.path.isfile(os.path.join(api_dir, fname)), f"Missing API v1 endpoint: {fname}"
     assert os.path.isfile(os.path.join(api_dir, "anime", "820.json"))
     lookup = json.load(open(os.path.join(api_dir, "lookup.json"), encoding="utf-8"))
-    assert "820" in lookup and "cqi" in lookup["820"]
+    assert "820" in lookup and "cqi" in lookup["820"] and "ps" in lookup["820"]
     al_lookup = json.load(open(os.path.join(api_dir, "anilist-lookup.json"), encoding="utf-8"))
-    assert len(al_lookup) >= 500, f"Expected >=500 real AniList->MAL mappings, got {len(al_lookup)}"
+    assert len(al_lookup) >= len(lookup) - 5, f"Expected near-100% AniList->MAL mappings, got {len(al_lookup)}/{len(lookup)}"
     assert al_lookup.get("154587") == "52991"  # Frieren AniList -> MAL
 
     # Check generated 1200x630 OpenGraph JPEG cards
