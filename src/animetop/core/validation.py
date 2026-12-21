@@ -7,6 +7,7 @@ and measures the exact RMSE, MAE, and Spearman rho impact of each active module.
 """
 
 import glob
+import gzip
 import json
 import math
 import os
@@ -82,13 +83,18 @@ def build_oot_cohort(
     """
     al_path = os.path.join(_BASE_DIR, "data", "anilist_metadata_cache.json")
     agg_path = os.path.join(_BASE_DIR, "data", "full_aggregated_reviews.json")
+    agg_gz_path = agg_path + ".gz"
     hist_path = os.path.join(_BASE_DIR, "data", "historical_reviews_cache.json")
     cand_dir = os.path.join(_BASE_DIR, "data", "candidates")
 
     with open(al_path, encoding="utf-8") as f:
         al_cache = json.load(f)
-    with open(agg_path, encoding="utf-8") as f:
-        agg_list = json.load(f)
+    if os.path.exists(agg_path):
+        with open(agg_path, encoding="utf-8") as f:
+            agg_list = json.load(f)
+    else:
+        with gzip.open(agg_gz_path, "rt", encoding="utf-8") as gf:
+            agg_list = json.load(gf)
     hist_cache = {}
     if os.path.exists(hist_path):
         with open(hist_path, encoding="utf-8") as f:

@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   presetEl.addEventListener('change', async () => {
     await chrome.storage.local.set({ preset: presetEl.value });
-    statusEl.textContent = 'Preset saved (reload tab to update badges).';
+    statusEl.textContent = 'Preset saved — open tabs updated live.';
   });
 
   refreshBtn.addEventListener('click', async () => {

@@ -1,9 +1,100 @@
 <script>
-  import { handleImageError } from '../utils/imageFallback.js';
+  import { onMount, untrack } from 'svelte';
+  import { handleImageError, resolvePosterUrl } from '../utils/imageFallback.js';
   import { formatReleaseType } from '../utils/formatters.js';
+  import { loadLang, tr } from '../utils/i18n.js';
 
-  let { items = [] } = $props();
+  let { items = [], totalCount = 0, winterRadar = [] } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+  let allItems = $state(untrack(() => items));
+  let lang = $state('ru');
+  let showRadar = $state(false);
+  let pickToast = $state('');
+  let watchedSet = $state(new Set());
+  let watchedOnlyUnseen = $state(false);
+
+  onMount(() => {
+    lang = loadLang();
+    const onLang = (e) => { if (e?.detail === 'en' || e?.detail === 'ru') lang = e.detail; };
+    window.addEventListener('animetop-lang-change', onLang);
+
+    // Load localStorage checklist
+    try {
+      const wl = JSON.parse(localStorage.getItem('animetop_watchlist') || '{}');
+      const entries = wl?.entries || {};
+      const next = new Set();
+      for (const [k, v] of Object.entries(entries)) {
+        if (v && v.status !== 'Plan to Watch') next.add(String(k));
+      }
+      watchedSet = next;
+    } catch {
+      // ignore storage parse error
+    }
+
+    // Read #pick=... shareable selection if present
+    try {
+      const m = (window.location.hash || '').match(/pick=([0-9,]+)/);
+      if (m) {
+        const ids = m[1].split(',').filter(Boolean);
+        if (ids.length > 0) sharedPickIds = new Set(ids);
+      }
+    } catch {
+      // ignore
+    }
+
+    // Async hydrate full 580-title catalog_index.json so initial SSR HTML stays tiny (~120 KB)
+    if (allItems.length < (totalCount || 500)) {
+      fetch(`${basePrefix}/data/catalog_index.json`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (Array.isArray(data) && data.length > allItems.length) {
+            allItems = data;
+          }
+        })
+        .catch(() => {});
+    }
+    return () => window.removeEventListener('animetop-lang-change', onLang);
+  });
+
+  let sharedPickIds = $state(/** @type {Set<string> | null} */ (null));
+
+  /** @param {string} mid */
+  function toggleWatched(mid, e) {
+    e?.preventDefault?.();
+    e?.stopPropagation?.();
+    const next = new Set(watchedSet);
+    if (next.has(mid)) next.delete(mid);
+    else next.add(mid);
+    watchedSet = next;
+    try {
+      const wl = JSON.parse(localStorage.getItem('animetop_watchlist') || '{"entries":{}}');
+      if (!wl.entries) wl.entries = {};
+      if (next.has(mid)) wl.entries[mid] = { status: 'Completed', score: wl.entries[mid]?.score || 0 };
+      else delete wl.entries[mid];
+      wl.updatedAt = new Date().toISOString();
+      localStorage.setItem('animetop_watchlist', JSON.stringify(wl));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function shareCurrentTop10() {
+    const ids = filtered.slice(0, 10).map((it) => String(it.mal_id || it.id)).join(',');
+    if (!ids) return;
+    const url = `${window.location.origin}${window.location.pathname}#pick=${ids}`;
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).catch(() => {});
+    pickToast = lang === 'en' ? 'Top-10 link copied!' : 'Ссылка на подборку топ-10 скопирована!';
+    setTimeout(() => { pickToast = ''; }, 2400);
+  }
+
+  let archiveProgress = $derived.by(() => {
+    const total = allItems.length || totalCount || 1;
+    let seen = 0;
+    for (const it of allItems) {
+      if (watchedSet.has(String(it.mal_id || it.id))) seen++;
+    }
+    return { seen, total, pct: Math.round((seen / total) * 100) };
+  });
 
   const TROPE_LABELS = {
     time_loop: 'Таймлуп',
@@ -44,7 +135,7 @@
 
   let wizardPicks = $derived.by(() => {
     if (!showWizard) return [];
-    return items
+    return allItems
       .filter((it) => {
         const ft = String(it.format_type || '').toLowerCase();
         if (wizFormat === 'movie' && !ft.includes('movie')) return false;
@@ -62,7 +153,7 @@
 
   let genres = $derived.by(() => {
     const s = new Set();
-    for (const it of items) {
+    for (const it of allItems) {
       for (const g of it.genres || []) s.add(g);
     }
     return Array.from(s).sort();
@@ -71,7 +162,7 @@
   let availableTropes = $derived.by(() => {
     /** @type {Map<string, number>} */
     const cnt = new Map();
-    for (const it of items) {
+    for (const it of allItems) {
       for (const t of it.tropes || []) {
         cnt.set(t, (cnt.get(t) || 0) + 1);
       }
@@ -101,12 +192,17 @@
     selectedTags = [];
     sortBy = 'cqi';
     visibleLimit = 60;
+    watchedOnlyUnseen = false;
+    sharedPickIds = null;
   }
 
   let filtered = $derived.by(() => {
     const q = query.trim().toLowerCase();
     const out = [];
-    for (const it of items) {
+    for (const it of allItems) {
+      const mid = String(it.mal_id || it.id);
+      if (sharedPickIds && !sharedPickIds.has(mid)) continue;
+      if (watchedOnlyUnseen && watchedSet.has(mid)) continue;
       const yr = Number(it.year || 0);
       if (yr > 0 && (yr < yearMin || yr > yearMax)) continue;
       if (selectedGenre !== 'all' && !(it.genres || []).includes(selectedGenre)) continue;
@@ -141,6 +237,75 @@
 </script>
 
 <div class="space-y-5">
+  <!-- Progress & Share Bar (#12) -->
+  <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 px-4 py-3 text-xs">
+    <div class="flex items-center gap-3 min-w-0 flex-1">
+      <span class="font-semibold text-slate-300 shrink-0">{tr(lang, 'checklistProgress')}:</span>
+      <div class="flex-1 max-w-xs h-2 rounded-full bg-slate-800 overflow-hidden">
+        <div class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400" style={`width:${archiveProgress.pct}%`}></div>
+      </div>
+      <span class="font-mono text-emerald-300 shrink-0">{archiveProgress.seen}/{archiveProgress.total} ({archiveProgress.pct}%)</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      {#if sharedPickIds}
+        <button type="button" onclick={() => (sharedPickIds = null)} class="rounded-lg border border-amber-500/50 bg-amber-950/60 px-2.5 py-1 text-[11px] text-amber-200 cursor-pointer">
+          {lang === 'en' ? 'Clear shared pick' : 'Сбросить подборку друга'} ({sharedPickIds.size})
+        </button>
+      {/if}
+      <button type="button" onclick={() => (watchedOnlyUnseen = !watchedOnlyUnseen)} class="rounded-lg border px-2.5 py-1 text-[11px] cursor-pointer {watchedOnlyUnseen ? 'border-emerald-500 bg-emerald-600/25 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-300'}">
+        {lang === 'en' ? 'Unwatched only' : 'Только непросмотренные'}
+      </button>
+      <button type="button" onclick={shareCurrentTop10} class="rounded-lg border border-indigo-500/50 bg-indigo-950/60 hover:bg-indigo-900/60 px-2.5 py-1 text-[11px] font-semibold text-indigo-200 cursor-pointer">
+        {pickToast || tr(lang, 'shareSelection')}
+      </button>
+    </div>
+  </div>
+
+  <!-- Winter 2027 Pre-Season Hype & Staff Radar (#6) -->
+  {#if winterRadar.length > 0}
+    <div class="rounded-2xl border border-cyan-500/40 bg-gradient-to-r from-cyan-950/40 via-slate-900/85 to-indigo-950/40 p-4 shadow-xl space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-sm font-black text-white">{tr(lang, 'winterRadarTitle')}</div>
+          <div class="text-[11px] text-slate-400">{tr(lang, 'winterRadarDesc')}</div>
+        </div>
+        <button
+          type="button"
+          onclick={() => (showRadar = !showRadar)}
+          class="rounded-xl border border-cyan-400/50 bg-cyan-600/25 hover:bg-cyan-600/40 px-3.5 py-1.5 text-xs font-bold text-cyan-100 cursor-pointer transition"
+        >
+          {showRadar ? tr(lang, 'hideRadar') : `${tr(lang, 'showRadar')} (${winterRadar.length})`}
+        </button>
+      </div>
+      {#if showRadar}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-slate-800/80">
+          {#each winterRadar.slice(0, 16) as wr (wr.anilist_id)}
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5">
+              <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
+                <span class={wr.risk_tag === 'sequel_safe' ? 'text-emerald-300' : wr.risk_tag === 'pedigree_high' ? 'text-cyan-300' : wr.risk_tag === 'hype_unproven' ? 'text-rose-300' : 'text-slate-400'}>
+                  {wr.risk_tag.replace('_', ' ')}
+                </span>
+                {#if wr.expectation_index != null}
+                  <span class="font-bold text-amber-300">Exp {Number(wr.expectation_index).toFixed(2)}</span>
+                {/if}
+              </div>
+              <div class="text-xs font-bold text-white line-clamp-2">{wr.en}</div>
+              <div class="text-[10px] text-slate-400 truncate">{wr.studio}{wr.studio_avg_cqi ? ` (${wr.studio_avg_cqi.toFixed(2)})` : ''}</div>
+              {#if wr.prequel}
+                <a href={`${basePrefix}/anime/${wr.prequel.mal_id}/`} class="block text-[10px] text-indigo-300 hover:underline truncate">
+                  ↳ {wr.prequel.en} (CQI {wr.prequel.cqi_rank.toFixed(2)})
+                </a>
+              {/if}
+              {#if wr.matched_creators?.length}
+                <div class="text-[9px] text-slate-400 truncate">Staff: {wr.matched_creators.map((c) => `${c.name} (${c.avg_cqi})`).join(', ')}</div>
+              {/if}
+            </div>
+          {/each}
+        </div>
+      {/if}
+    </div>
+  {/if}
+
   <!-- Tonight's Pick Wizard (item #15) -->
   <div class="rounded-2xl border border-indigo-500/40 bg-gradient-to-r from-indigo-950/50 via-purple-950/30 to-slate-900/80 p-4 shadow-xl space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -301,19 +466,21 @@
     {/if}
 
     <div class="text-[11px] font-mono text-slate-400">
-      Найдено: <strong class="text-indigo-300">{filtered.length}</strong> из {items.length} уникальных тайтлов
+      Найдено: <strong class="text-indigo-300">{filtered.length}</strong> из {allItems.length} уникальных тайтлов
     </div>
   </div>
 
   <!-- Results Grid -->
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
     {#each filtered.slice(0, visibleLimit) as it, idx (it.mal_id || it.id)}
+      {@const mid = String(it.mal_id || it.id)}
+      {@const isSeen = watchedSet.has(mid)}
       <a
-        href={`${basePrefix}/anime/${it.mal_id || it.id}/`}
-        class="perf-card group flex gap-3 rounded-2xl border border-slate-800/90 hover:border-indigo-500/60 bg-slate-900/80 p-3 transition shadow-lg"
+        href={`${basePrefix}/anime/${mid}/`}
+        class="perf-card group flex gap-3 rounded-2xl border {isSeen ? 'border-emerald-700/60 bg-emerald-950/15' : 'border-slate-800/90 bg-slate-900/80'} hover:border-indigo-500/60 p-3 transition shadow-lg"
       >
         <img
-          src={it.poster && it.poster.startsWith('/posters/') ? `${basePrefix}${it.poster}` : (it.poster || '')}
+          src={resolvePosterUrl(it.poster, basePrefix)}
           alt={it.en}
           width="64"
           height="92"
@@ -345,6 +512,14 @@
             {#if it.is_hidden_gem}
               <span class="rounded bg-emerald-500/20 text-emerald-300 px-1 py-0.2 border border-emerald-500/30">GEM</span>
             {/if}
+            <button
+              type="button"
+              onclick={(e) => toggleWatched(mid, e)}
+              title={isSeen ? 'Отмечено просмотренным' : 'Отметить просмотренным'}
+              class="ml-auto rounded border px-1.5 py-0.2 cursor-pointer transition {isSeen ? 'border-emerald-500 bg-emerald-600/30 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
+            >
+              {isSeen ? '✓' : '+'}
+            </button>
           </div>
         </div>
       </a>

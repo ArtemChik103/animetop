@@ -51,9 +51,16 @@ def main() -> None:
             buckets[mid][yr].append(fv)
 
     # 2. Merge aggregated reviews (2020-2026+)
+    agg = None
     if os.path.exists(AGG_PATH):
         with open(AGG_PATH, encoding="utf-8") as f:
             agg = json.load(f)
+    elif os.path.exists(AGG_PATH + ".gz"):
+        import gzip
+
+        with gzip.open(AGG_PATH + ".gz", "rt", encoding="utf-8") as gf:
+            agg = json.load(gf)
+    if agg is not None:
         for ent in agg:
             mid = str(ent.get("mal_id") or ent.get("id") or "")
             if not mid.isdigit():

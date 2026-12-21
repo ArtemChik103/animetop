@@ -88,15 +88,31 @@ def main() -> None:
     with open(DIFF_PATH, "w", encoding="utf-8") as f:
         json.dump(diff_payload, f, ensure_ascii=False, indent=2)
 
-    # Save baseline snapshot only when absent or when --commit-snapshot is passed (or rank changed)
+    # Save baseline snapshot only when absent, when --force-snapshot is passed,
+    # or when --update is passed AND the previous baseline is at least 6 days old
+    # (prevents same-day manual rebuilds from overwriting weekly movers).
     import sys
-    if not prev_map or "--update" in sys.argv:
+
+    prev_date_raw = str(prev_snap.get("snapshot_at") or "")
+    days_since_prev = 999
+    if prev_date_raw:
+        try:
+            days_since_prev = (datetime.date.today() - datetime.date.fromisoformat(prev_date_raw[:10])).days
+        except ValueError:
+            days_since_prev = 999
+
+    should_rotate = (
+        not prev_map
+        or "--force-snapshot" in sys.argv
+        or ("--update" in sys.argv and days_since_prev >= 6)
+    )
+    if should_rotate:
         snap_payload = {"snapshot_at": today, "ranks": cur_map}
         with open(SNAP_PATH, "w", encoding="utf-8") as f:
             json.dump(snap_payload, f, ensure_ascii=False, separators=(",", ":"))
-        print(f"Updated rank_snapshot.json ({len(cur_map)} titles) & rank_diff.json (up={len(movers_up)}, down={len(movers_down)})")
+        print(f"Updated rank_snapshot.json ({len(cur_map)} titles) & rank_diff.json (up={len(movers_up)}, down={len(movers_down)}, prev_age={days_since_prev}d)")
     else:
-        print(f"Emitted rank_diff.json (up={len(movers_up)}, down={len(movers_down)}) keeping snapshot from {prev_snap.get('snapshot_at')}")
+        print(f"Emitted rank_diff.json (up={len(movers_up)}, down={len(movers_down)}) keeping baseline snapshot from {prev_snap.get('snapshot_at')} (age={days_since_prev}d < 6d)")
 
 
 if __name__ == "__main__":

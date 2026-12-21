@@ -5,16 +5,20 @@
   const SORT_BTN_ID = 'animetop-cqi-sort-top-btn';
   const BADGE_ATTR = 'data-cqi-badged';
   const PRESET_LABELS = { c: 'Curator', cr: 'Critics', rf: 'Reviews', hf: 'HoF' };
+  const SUBROUTE_RE = /\/(reviews|characters|stats|episodes|videos|pics|clubs|forum|recommendations|social|staff|watch|news|ep|persons|relations|edit|mark)/i;
 
   let lastUrl = '';
   let cachedLookup = null;
   let cachedAlLookup = null;
+  let cachedEastLookup = { bangumi: {}, anidb: {}, filmarks: {} };
   let activePreset = 'c';
   let isEnabled = true;
   let hoverTimer = null;
   let tooltipShadow = null;
   let tooltipHost = null;
   let activeAnchor = null;
+  let originalMalOrder = null;
+  let malSorted = false;
   const detailCache = new Map();
 
   function detectSite(host) {
@@ -22,6 +26,9 @@
     if (h.includes('myanimelist.net')) return 'mal';
     if (h.includes('shikimori.') || h === 'shiki.one' || h.endsWith('.shiki.one')) return 'shikimori';
     if (h.includes('anilist.co')) return 'anilist';
+    if (h.includes('bangumi.tv') || h.includes('bgm.tv') || h.includes('chii.in')) return 'bangumi';
+    if (h.includes('anidb.net')) return 'anidb';
+    if (h.includes('filmarks.com')) return 'filmarks';
     return null;
   }
 
@@ -30,17 +37,30 @@
       const u = new URL(urlStr, location.origin);
       const site = detectSite(u.hostname);
       if (!site) return null;
+      const path = u.pathname;
       if (site === 'mal') {
-        const m = u.pathname.match(/^\/anime\/(\d+)(?:\/|$)/);
-        return m ? { source: 'mal', id: m[1] } : null;
+        const m = path.match(/^\/anime\/(\d+)(?:\/|$)/);
+        return m ? { source: 'mal', id: m[1], path } : null;
       }
       if (site === 'shikimori') {
-        const m = u.pathname.match(/^\/animes\/[a-z]?(\d+)(?:[-/]|$)/i);
-        return m ? { source: 'shikimori', id: m[1] } : null;
+        const m = path.match(/^\/animes\/[a-z]?(\d+)(?:[-/]|$)/i);
+        return m ? { source: 'shikimori', id: m[1], path } : null;
       }
       if (site === 'anilist') {
-        const m = u.pathname.match(/^\/anime\/(\d+)(?:\/|$)/);
-        return m ? { source: 'anilist', id: m[1] } : null;
+        const m = path.match(/^\/anime\/(\d+)(?:\/|$)/);
+        return m ? { source: 'anilist', id: m[1], path } : null;
+      }
+      if (site === 'bangumi') {
+        const m = path.match(/^\/subject\/(\d+)(?:\/|$)/);
+        return m ? { source: 'bangumi', id: m[1], path } : null;
+      }
+      if (site === 'anidb') {
+        const m = path.match(/^\/(?:anime\/|a)(\d+)(?:\/|$)/);
+        return m ? { source: 'anidb', id: m[1], path } : null;
+      }
+      if (site === 'filmarks') {
+        const m = path.match(/^\/((?:animes|movies)\/[0-9]+(?:\/[0-9]+)?)(?:\/|$)/);
+        return m ? { source: 'filmarks', id: m[1].replace(/\/+$/, ''), path } : null;
       }
       return null;
     } catch {
@@ -50,10 +70,17 @@
 
   function resolveEntry(parsed) {
     if (!parsed || !cachedLookup) return null;
-    const malId =
-      parsed.source === 'anilist'
-        ? (cachedAlLookup && cachedAlLookup[parsed.id]) || parsed.id
-        : parsed.id;
+    let malId = parsed.id;
+    if (parsed.source === 'anilist') {
+      malId = (cachedAlLookup && cachedAlLookup[parsed.id]) || parsed.id;
+    } else if (parsed.source === 'bangumi') {
+      malId = cachedEastLookup?.bangumi?.[parsed.id] || '';
+    } else if (parsed.source === 'anidb') {
+      malId = cachedEastLookup?.anidb?.[parsed.id] || '';
+    } else if (parsed.source === 'filmarks') {
+      malId = cachedEastLookup?.filmarks?.[parsed.id] || '';
+    }
+    if (!malId) return null;
     const entry = cachedLookup[malId];
     return entry ? { malId, entry } : null;
   }
@@ -71,6 +98,11 @@
   function removePageCard() {
     const prev = document.getElementById(PAGE_HOST_ID);
     if (prev) prev.remove();
+  }
+
+  function clearInlineBadges() {
+    document.querySelectorAll('.animetop-cqi-inline-chip').forEach((el) => el.remove());
+    document.querySelectorAll(`[${BADGE_ATTR}]`).forEach((el) => el.removeAttribute(BADGE_ATTR));
   }
 
   function renderDetailExtraHtml(detail) {
@@ -252,7 +284,9 @@
         if (!isEnabled || !cachedLookup) return;
         const a = e.target?.closest?.('a[href]');
         if (!a || a === activeAnchor) return;
-        const resolved = resolveEntry(parseAnimeIdFromUrl(a.href));
+        const parsed = parseAnimeIdFromUrl(a.href);
+        if (!parsed || SUBROUTE_RE.test(parsed.path || '')) return;
+        const resolved = resolveEntry(parsed);
         if (!resolved) return;
         activeAnchor = a;
         const cx = e.clientX;
@@ -296,18 +330,13 @@
             const txt = (a.textContent || '').trim();
             if (txt.length < 2 || txt.length > 140) continue;
             const parsed = parseAnimeIdFromUrl(a.href);
-            if (!parsed) continue;
-            try {
-              const p = new URL(a.href, location.origin).pathname;
-              if (/\/(reviews|characters|stats|episodes|videos|pics|clubs|forum|recommendations|social|staff|watch|news)/i.test(p)) continue;
-            } catch {
-              continue;
-            }
+            if (!parsed || SUBROUTE_RE.test(parsed.path || '')) continue;
             const resolved = resolveEntry(parsed);
             if (!resolved) continue;
             const cqi = getScore(resolved.entry);
             const delta = Number((cqi - Number(resolved.entry.m ?? 0)).toFixed(2));
             const chip = document.createElement('span');
+            chip.className = 'animetop-cqi-inline-chip';
             chip.textContent = `CQI ${cqi.toFixed(2)}`;
             chip.title = `Honest CQI (${PRESET_LABELS[activePreset] || 'Curator'}) ${cqi.toFixed(2)} (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} vs MAL)${resolved.entry.r ? ` • #${resolved.entry.r}` : ''}`;
             chip.style.cssText = [
@@ -334,31 +363,52 @@
     }
   }
 
+  function updateMalTopButtonLabel() {
+    const btn = document.getElementById(SORT_BTN_ID);
+    if (!btn) return;
+    btn.textContent = malSorted
+      ? '↩ Restore original MAL order'
+      : `↑↓ Sort visible rows by Honest CQI (${PRESET_LABELS[activePreset] || 'Curator'})`;
+  }
+
   function maybeInjectMalTopSortButton() {
     if (detectSite(location.hostname) !== 'mal') return;
     if (!location.pathname.includes('/topanime.php')) return;
-    if (document.getElementById(SORT_BTN_ID)) return;
+    if (document.getElementById(SORT_BTN_ID)) {
+      updateMalTopButtonLabel();
+      return;
+    }
     const table = document.querySelector('table.top-ranking-table');
     if (!table) return;
     const btn = document.createElement('button');
     btn.id = SORT_BTN_ID;
     btn.type = 'button';
-    btn.textContent = `↑↓ Sort visible rows by Honest CQI (${PRESET_LABELS[activePreset] || 'Curator'})`;
     btn.style.cssText = 'margin:8px 0;padding:7px 14px;border-radius:8px;border:1px solid #4f46e5;background:#1e1b4b;color:#e0e7ff;font-size:12px;font-weight:700;cursor:pointer;';
+    updateMalTopButtonLabel();
+    btn.textContent = `↑↓ Sort visible rows by Honest CQI (${PRESET_LABELS[activePreset] || 'Curator'})`;
     btn.addEventListener('click', () => {
       const tbody = table.tBodies[0] || table;
-      const rows = Array.from(table.querySelectorAll('tr.ranking-list'));
-      rows.sort((ra, rb) => {
-        const la = ra.querySelector('a[href*="/anime/"]');
-        const lb = rb.querySelector('a[href*="/anime/"]');
-        const ea = la ? resolveEntry(parseAnimeIdFromUrl(la.href)) : null;
-        const eb = lb ? resolveEntry(parseAnimeIdFromUrl(lb.href)) : null;
-        const sa = ea ? getScore(ea.entry) : -1;
-        const sb = eb ? getScore(eb.entry) : -1;
-        return sb - sa;
-      });
-      for (const r of rows) tbody.appendChild(r);
-      btn.textContent = `Sorted ${rows.length} rows by Honest CQI ✓`;
+      if (!originalMalOrder) {
+        originalMalOrder = Array.from(table.querySelectorAll('tr.ranking-list'));
+      }
+      if (malSorted) {
+        for (const r of originalMalOrder) tbody.appendChild(r);
+        malSorted = false;
+      } else {
+        const rows = [...originalMalOrder];
+        rows.sort((ra, rb) => {
+          const la = ra.querySelector('a[href*="/anime/"]');
+          const lb = rb.querySelector('a[href*="/anime/"]');
+          const ea = la ? resolveEntry(parseAnimeIdFromUrl(la.href)) : null;
+          const eb = lb ? resolveEntry(parseAnimeIdFromUrl(lb.href)) : null;
+          const sa = ea ? getScore(ea.entry) : -1;
+          const sb = eb ? getScore(eb.entry) : -1;
+          return sb - sa;
+        });
+        for (const r of rows) tbody.appendChild(r);
+        malSorted = true;
+      }
+      updateMalTopButtonLabel();
     });
     table.parentNode.insertBefore(btn, table);
   }
@@ -370,11 +420,13 @@
         isEnabled = false;
         removePageCard();
         hideTooltip();
+        clearInlineBadges();
         return false;
       }
       isEnabled = true;
       cachedLookup = resp.lookup || {};
       cachedAlLookup = resp.alLookup || {};
+      cachedEastLookup = resp.eastLookup || { bangumi: {}, anidb: {}, filmarks: {} };
       activePreset = resp.preset || 'c';
       return true;
     } catch {
@@ -391,7 +443,8 @@
       const ok = await loadData();
       if (!ok) return;
     }
-    const resolved = resolveEntry(parseAnimeIdFromUrl(url));
+    const parsed = parseAnimeIdFromUrl(url);
+    const resolved = parsed && !SUBROUTE_RE.test(parsed.path || '') ? resolveEntry(parsed) : null;
     if (resolved) {
       await new Promise((resolve) => requestAnimationFrame(resolve));
       renderPageCard(resolved.malId, resolved.entry);
@@ -400,6 +453,31 @@
     }
     maybeInjectMalTopSortButton();
     annotateVisibleLinks();
+  }
+
+  // Live preset & enable/disable updates across open tabs without reloading
+  try {
+    chrome.storage?.onChanged?.addListener((changes, area) => {
+      if (area !== 'local') return;
+      if (changes.preset) {
+        activePreset = changes.preset.newValue || 'c';
+        clearInlineBadges();
+        updateMalTopButtonLabel();
+        inspectCurrentPage(true);
+      }
+      if (changes.enabled) {
+        isEnabled = Boolean(changes.enabled.newValue);
+        if (!isEnabled) {
+          removePageCard();
+          hideTooltip();
+          clearInlineBadges();
+        } else {
+          inspectCurrentPage(true);
+        }
+      }
+    });
+  } catch {
+    // ignore if storage.onChanged unavailable
   }
 
   setupHoverListener();

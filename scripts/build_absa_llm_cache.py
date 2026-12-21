@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import glob
+import gzip
 import json
 import os
 import re
@@ -270,6 +271,10 @@ def _load_json(path: str, default: Any) -> Any:
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             return json.load(f)
+    gz = path + ".gz"
+    if os.path.exists(gz):
+        with gzip.open(gz, "rt", encoding="utf-8") as gf:
+            return json.load(gf)
     return default
 
 

@@ -1,8 +1,14 @@
 {
   "manifest_version": 3,
   "name": "AnimeTop — Honest CQI Overlay",
-  "version": "1.2.0",
-  "description": "Shows Honest CQI scores, 4 presets, 5D ABSA mini-charts, eastern platform scores, inline badges, hover tooltips, and MAL Top sorting.",
+  "version": "1.3.0",
+  "description": "Honest CQI scores, 4 presets, 5D ABSA mini-charts, eastern platform scores, inline badges, hover tooltips, and MAL Top sorting across MAL, Shikimori, AniList, Bangumi, AniDB & Filmarks.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "animetop-honest-cqi@artemchik103.github.io",
+      "strict_min_version": "121.0"
+    }
+  },
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",
@@ -28,7 +34,12 @@
     "https://shikimori.io/*",
     "https://shikimori.org/*",
     "https://shiki.one/*",
-    "https://anilist.co/*"
+    "https://anilist.co/*",
+    "https://bangumi.tv/*",
+    "https://bgm.tv/*",
+    "https://chii.in/*",
+    "https://anidb.net/*",
+    "https://filmarks.com/*"
   ],
   "background": {
     "service_worker": "service-worker.js"
@@ -42,7 +53,12 @@
         "https://shikimori.io/*",
         "https://shikimori.org/*",
         "https://shiki.one/*",
-        "https://anilist.co/*"
+        "https://anilist.co/*",
+        "https://bangumi.tv/*",
+        "https://bgm.tv/*",
+        "https://chii.in/*",
+        "https://anidb.net/*",
+        "https://filmarks.com/*"
       ],
       "js": [
         "content.js"

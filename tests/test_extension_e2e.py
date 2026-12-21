@@ -21,12 +21,13 @@ def test_extension_content_script_badges_and_tooltip_on_mock_mal():
         "52991": {"cqi": 8.95, "r": 18, "m": 9.30, "d": -0.35, "b": [], "en": "Frieren", "ps": {"c": 8.95, "hf": 8.88}},
     }
     mock_al = {"820": "820", "154587": "52991"}
+    mock_east = {"bangumi": {"400602": "52991"}, "anidb": {"584": "820"}, "filmarks": {"animes/2848/3595": "820"}}
     stub = f"""
     window.chrome = {{
       runtime: {{
         sendMessage: async (msg) => {{
           if (msg.type === 'GET_CQI_DATA') {{
-            return {{ ok: true, enabled: true, preset: 'c', lookup: {json.dumps(mock_lookup)}, alLookup: {json.dumps(mock_al)} }};
+            return {{ ok: true, enabled: true, preset: 'c', lookup: {json.dumps(mock_lookup)}, alLookup: {json.dumps(mock_al)}, eastLookup: {json.dumps(mock_east)} }};
           }}
           if (msg.type === 'GET_DETAIL') {{
             return {{ ok: true, detail: {{ cultural: {{ bangumi: 9.2, anidb: 9.4, filmarks: 4.5 }}, aspects: {{ plot: 9.5, animation: 7.0 }}, why_loved: 'Epic space opera.' }} }};
@@ -56,14 +57,45 @@ def test_extension_content_script_badges_and_tooltip_on_mock_mal():
         body_txt = page.locator("body").inner_text()
         assert "CQI 9.31" in body_txt
         assert "CQI 8.95" in body_txt
-        # Verify sort button works
+        # Verify sort button toggles sort AND restores original order
         sort_btn = page.locator("#animetop-cqi-sort-top-btn")
         assert sort_btn.is_visible()
         sort_btn.click()
         first_row = page.locator("tr.ranking-list").first.inner_text()
         assert "Legend of the Galactic Heroes" in first_row
+        sort_btn.click()
+        restored_row = page.locator("tr.ranking-list").first.inner_text()
+        assert "Frieren" in restored_row
         # Verify hover tooltip renders
         page.locator("tr.ranking-list a").first.hover()
         page.wait_for_timeout(250)
         assert page.locator("#animetop-honest-cqi-tooltip-host").is_visible()
+        browser.close()
+
+
+def test_extension_bangumi_overlay():
+    src = open(CONTENT_JS_PATH, encoding="utf-8").read()
+    mock_lookup = {"52991": {"cqi": 8.95, "r": 18, "m": 9.30, "d": -0.35, "b": [], "en": "Frieren", "ps": {"c": 8.95}}}
+    mock_east = {"bangumi": {"400602": "52991"}, "anidb": {}, "filmarks": {}}
+    stub = f"""
+    window.chrome = {{
+      runtime: {{
+        sendMessage: async (msg) => {{
+          if (msg.type === 'GET_CQI_DATA') return {{ ok: true, enabled: true, preset: 'c', lookup: {json.dumps(mock_lookup)}, alLookup: {{}}, eastLookup: {json.dumps(mock_east)} }};
+          return {{ ok: false }};
+        }}
+      }}
+    }};
+    """
+    html = '<!doctype html><html><body><a href="https://bgm.tv/subject/400602">葬送のフリーレン</a></body></html>'
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome", headless=True)
+        page = browser.new_page()
+        page.route("https://bgm.tv/subject/400602", lambda r: r.fulfill(status=200, content_type="text/html", body=html))
+        page.goto("https://bgm.tv/subject/400602")
+        page.add_script_tag(content=stub)
+        page.add_script_tag(content=src)
+        page.wait_for_timeout(300)
+        assert page.locator("#animetop-honest-cqi-overlay-host").is_visible()
+        assert "CQI 8.95" in page.locator("body").inner_text()
         browser.close()

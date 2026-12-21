@@ -2,6 +2,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Layout from '../../layouts/Layout.astro';
+import staffCache from '../../../data/anilist_staff_cache.json';
+
+function slugifyCreator(name: string): string {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
 
 export function getStaticPaths() {
   const collDir = path.resolve('public/data/collections');
@@ -110,8 +118,21 @@ const cqiRank = Number(anime.cqi_rank ?? anime.cqi ?? 0);
 const cqi = Number(anime.cqi ?? cqiRank);
 const mal = Number(anime.mal_score ?? 0);
 const delta = Number(anime.delta ?? (cqiRank - mal));
+const siteOrigin = (import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '');
 const poster = String(anime.poster || '');
-const resolvedPoster = poster.startsWith('/posters/') ? `${basePrefix}${poster}` : poster;
+const resolvedPoster = poster
+  ? (poster.startsWith('/posters/') && (!basePrefix || !poster.startsWith(`${basePrefix}/`)) ? `${basePrefix}${poster}` : poster)
+  : '';
+const absolutePoster = resolvedPoster
+  ? (resolvedPoster.startsWith('http') ? resolvedPoster : `${siteOrigin}${resolvedPoster}`)
+  : undefined;
+const staffMap = staffCache as Record<string, { directors?: string[]; composers?: string[]; writers?: string[] }>;
+const staffInfo = staffMap[mid] || staffMap[String(anime.id || '')] || {};
+const franchiseKey = String(anime.sequel_info?.franchise_id || anime.sequel_info?.root_title || '').trim().toLowerCase();
+const comparePartner = similarTitles[0] ? String(similarTitles[0].mal_id || similarTitles[0].id || '') : '';
+const embedUrl = `${siteOrigin}${basePrefix}/embed/${mid}/`;
+const badgeUrl = `${siteOrigin}${basePrefix}/badge/${mid}.svg`;
+const svgFallbackDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='224' viewBox='0 0 160 224'><rect width='160' height='224' fill='%230f172a'/><text x='80' y='112' fill='%23818cf8' font-family='sans-serif' font-size='22' font-weight='700' text-anchor='middle'>AT</text><text x='80' y='138' fill='%2364748b' font-family='monospace' font-size='9' text-anchor='middle'>NO POSTER</text></svg>`)}`;
 const ogDesc = `${showRu ? ruTitle + ' — ' : ''}Honest CQI_rank ${cqiRank.toFixed(2)} (MAL ${mal.toFixed(2)}, Δ ${delta >= 0 ? '+' : ''}${delta.toFixed(2)}). ${anime.studio || ''} • ${(anime.genres || []).slice(0, 3).join(', ')}.`;
 
 const aspects = anime.aspects || {};
@@ -142,7 +163,7 @@ const jsonLd = {
   alternateName: showRu ? ruTitle : undefined,
   genre: Array.isArray(anime.genres) ? anime.genres : undefined,
   datePublished: anime.year ? String(anime.year) : undefined,
-  image: resolvedPoster || undefined,
+  image: absolutePoster,
   description: ogDesc,
   aggregateRating: {
     '@type': 'AggregateRating',
@@ -157,7 +178,7 @@ const jsonLd = {
 <Layout
   title={`${enTitle}${showRu ? ` (${ruTitle})` : ''} — Honest CQI ${cqiRank.toFixed(2)} | AnimeTop`}
   description={ogDesc}
-  preloadPoster={poster}
+  preloadPoster={resolvedPoster}
   ogImage={`${basePrefix}/og/${mid}.jpg`}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
@@ -166,20 +187,41 @@ const jsonLd = {
       <div class="flex flex-wrap items-center gap-2">
         <a
           href={`${basePrefix}/?col=${encodeURIComponent(anime._collection_id || 'all-time')}&anime=${encodeURIComponent(anime.id || mid)}`}
+          data-i18n="backToDashboard"
           class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition"
         >
           ← В дашборд
         </a>
         <a
           href={`${basePrefix}/catalog/`}
+          data-i18n="catalog"
           class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3 py-2 text-xs font-semibold text-cyan-200 transition"
         >
           Глобальный каталог
         </a>
+        <a
+          href={`${basePrefix}/franchises/${franchiseKey ? `#${encodeURIComponent(franchiseKey)}` : ''}`}
+          data-i18n="franchises"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-purple-800/60 bg-purple-950/40 hover:bg-purple-900/50 px-3 py-2 text-xs font-semibold text-purple-200 transition"
+        >
+          Франшизы
+        </a>
+        {comparePartner && (
+          <a
+            href={`${basePrefix}/?col=${encodeURIComponent(anime._collection_id || 'all-time')}&compare=${encodeURIComponent(`${mid},${comparePartner}`)}`}
+            data-i18n="compare1v1"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-amber-700/60 bg-amber-950/40 hover:bg-amber-900/50 px-3 py-2 text-xs font-semibold text-amber-200 transition"
+          >
+            Сравнить 1v1
+          </a>
+        )}
       </div>
-      <a href={`${basePrefix}/`} class="text-xs font-mono text-indigo-400 hover:text-indigo-300">
-        AnimeTop • Honest CQI v1.4
-      </a>
+      <div class="flex items-center gap-2">
+        <button type="button" id="subpage-lang-btn" class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200 cursor-pointer">EN</button>
+        <a href={`${basePrefix}/`} class="text-xs font-mono text-indigo-400 hover:text-indigo-300">
+          AnimeTop • Honest CQI v1.7
+        </a>
+      </div>
     </div>
 
     <article class="rounded-3xl border border-slate-800 bg-slate-900/90 p-6 sm:p-8 shadow-2xl space-y-6">
@@ -192,6 +234,7 @@ const jsonLd = {
             height="224"
             class="w-36 sm:w-40 h-52 sm:h-56 shrink-0 rounded-2xl object-cover border border-slate-700 shadow-xl bg-slate-950"
             referrerpolicy="no-referrer"
+            onerror={`this.onerror=null;this.src="${svgFallbackDataUri}"`}
           />
         )}
         <div class="flex-1 min-w-0 space-y-3">
@@ -212,6 +255,20 @@ const jsonLd = {
             <div class="flex flex-wrap gap-1.5">
               {anime.genres.map((g: string) => (
                 <span class="rounded-full bg-slate-800 border border-slate-700 px-2.5 py-0.5 text-[11px] text-slate-300">{g}</span>
+              ))}
+            </div>
+          )}
+          {((staffInfo.directors?.length || 0) > 0 || (staffInfo.composers?.length || 0) > 0) && (
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              {(staffInfo.directors || []).slice(0, 2).map((nm) => (
+                <a href={`${basePrefix}/creators/#${slugifyCreator(nm)}`} class="rounded-lg border border-amber-700/50 bg-amber-950/40 hover:bg-amber-900/50 px-2 py-0.5 text-amber-200 transition">
+                  Director: {nm}
+                </a>
+              ))}
+              {(staffInfo.composers || []).slice(0, 2).map((nm) => (
+                <a href={`${basePrefix}/creators/#${slugifyCreator(nm)}`} class="rounded-lg border border-cyan-700/50 bg-cyan-950/40 hover:bg-cyan-900/50 px-2 py-0.5 text-cyan-200 transition">
+                  Music: {nm}
+                </a>
               ))}
             </div>
           )}
@@ -323,8 +380,48 @@ const jsonLd = {
               </div>
             ))}
           </div>
+          {(() => {
+            const ys = timeline.map((p: any) => Number(p.mean));
+            const minY = Math.min(...ys, 5) - 0.3;
+            const maxY = Math.max(...ys, 9.5) + 0.3;
+            const span = Math.max(0.5, maxY - minY);
+            const pts = timeline
+              .map((p: any, i: number) => {
+                const x = (i / Math.max(1, timeline.length - 1)) * 560 + 20;
+                const y = 90 - ((Number(p.mean) - minY) / span) * 72;
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+              })
+              .join(' ');
+            return (
+              <svg viewBox="0 0 600 110" class="w-full h-28 rounded-xl bg-slate-950/80 border border-slate-800/80 p-2" role="img" aria-label={`График динамики ${enTitle}`}>
+                <polyline fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points={pts} />
+                {timeline.map((p: any, i: number) => {
+                  const x = (i / Math.max(1, timeline.length - 1)) * 560 + 20;
+                  const y = 90 - ((Number(p.mean) - minY) / span) * 72;
+                  return <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="3.5" fill="#34d399"><title>{`${p.year}: ${Number(p.mean).toFixed(2)} (n=${p.count})`}</title></circle>;
+                })}
+              </svg>
+            );
+          })()}
         </section>
       )}
+      <!-- Embed widget & README badge -->
+      <section class="border-t border-slate-800 pt-5 space-y-2.5">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300" data-i18n="embedHeading">Встроить карточку / SVG-бейдж</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px] font-mono">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5 overflow-x-auto">
+            <div class="text-slate-400 font-sans text-[10px] uppercase font-bold">HTML Embed (iframe)</div>
+            <code class="block text-indigo-300 whitespace-nowrap">{`<iframe src="${embedUrl}" width="460" height="128" style="border:0;border-radius:16px" loading="lazy"></iframe>`}</code>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5 overflow-x-auto">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-400 font-sans text-[10px] uppercase font-bold">Markdown SVG Badge</span>
+              <img src={`${basePrefix}/badge/${mid}.svg`} alt={`Honest CQI ${cqiRank.toFixed(2)}`} height="20" class="h-5" />
+            </div>
+            <code class="block text-emerald-300 whitespace-nowrap">{`[![Honest CQI](${badgeUrl})](${siteOrigin}${basePrefix}/anime/${mid}/)`}</code>
+          </div>
+        </div>
+      </section>
       <!-- Similar by 5D Profile -->
       {similarTitles.length > 0 && (
         <section class="border-t border-slate-800 pt-5 space-y-3">
@@ -334,7 +431,9 @@ const jsonLd = {
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
             {similarTitles.map((sim: any) => {
               const sPoster = String(sim.poster || '');
-              const sResPoster = sPoster.startsWith('/posters/') ? `${basePrefix}${sPoster}` : sPoster;
+              const sResPoster = sPoster && sPoster.startsWith('/posters/') && (!basePrefix || !sPoster.startsWith(`${basePrefix}/`))
+                ? `${basePrefix}${sPoster}`
+                : sPoster;
               return (
                 <a
                   href={`${basePrefix}/anime/${sim.mal_id || sim.id}/`}
@@ -349,6 +448,7 @@ const jsonLd = {
                       loading="lazy"
                       class="w-11 h-[62px] shrink-0 rounded-lg object-cover border border-slate-700 bg-slate-900"
                       referrerpolicy="no-referrer"
+                      onerror={`this.onerror=null;this.src="${svgFallbackDataUri}"`}
                     />
                   )}
                   <div class="min-w-0 flex-1">

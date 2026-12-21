@@ -1,8 +1,9 @@
 <script>
   import { FORMULA_SPECS, FORMULA_TABS, MODULE_GRID_TABS } from '../data/formulaSpecs.js';
   import FormulaTabContent from './modal/FormulaTabContent.svelte';
+  import { tr } from '../utils/i18n.js';
 
-  let { isOpen = false, onClose = () => {} } = $props();
+  let { isOpen = false, lang = 'ru', onClose = () => {} } = $props();
   let activeTab = $state('core');
 
   const activeSpec = $derived(FORMULA_SPECS[activeTab] || null);
@@ -39,7 +40,7 @@
           </div>
           <div>
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
-              Математическая спецификация Honest CQI
+              {tr(lang, 'formulaTitle')}
               <span class="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold text-emerald-300 border border-emerald-500/40">
                 Zero-Drift Empirical Core
               </span>

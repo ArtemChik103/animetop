@@ -2,6 +2,28 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.7.0] — 2026-12-22
+
+### Fixed (Critical & Functional Bugs)
+- **Fixed broken posters under GitHub Pages subpath (`/animetop/`):** eliminated double `/animetop/animetop/posters/*.webp` prefix on all `580` `/anime/[id]/` pages, SSR `/catalog/`, and homepage `<link rel="preload">` (`astro.config.mjs`, `Layout.astro`, `anime/[id].astro`, `imageFallback.js` `resolvePosterUrl`).
+- **Fixed all `107` dead `.jpg` poster references on `/franchises/`:** `optimizeDistAssets()` now walks all `.html`, `.json`, `.js`, and `.xml` files in `dist/` with an idempotent prefix-aware regex.
+- **Added inline SVG `onerror` fallbacks** on static `<img>` elements in `/anime/[id]/` and `/franchises/`.
+- **Slashed `/catalog/` HTML from `2.65 MB` → `~120 KB`:** `catalog.astro` passes a lean 60-card SSR projection and `GlobalCatalogView.svelte` hydrates full `catalog_index.json` asynchronously.
+- **Fixed `?lang=en` loss in `urlState.js`**, auto-loading `globalCatalog` on `#taste=...`, immediate `ensureActiveFullData()` + global lookup for `?anime=`, preset-accurate `capC` in What-If (`0.00 / 0.36 / 0.42`), raw backticks in `/lab/` and `TimeTestView`, stale `12` collections label, and unified version strings (`v1.7`).
+
+### Added & Changed
+- **LLM-ABSA `balanced_v2` catalog backfill:** expanded `why_loved` and `main_complaint` from `262/580 (45.2%)` to **`530/580 (91.4%)`** and `similar_to` to **`524/580 (90.3%)`** across the entire catalog via Groq `qwen/qwen3.8-27b` (`+272` updated, zero `Ref MAL`).
+- **Eastern platform polish:** added `+2` AniDB (`518/554` valid — 100% of Fribb-mappable titles) and `+3` Filmarks (`428/603` valid — 0 uncached left in active 580).
+- **Winter 2027 Pre-Season Staff Radar:** `scripts/fetch_winter_2027_radar.py` → `public/data/winter_2027_radar.json` (`40` AniList GraphQL titles, `37` matched with historical director/composer/writer/studio/prequel pedigree), integrated into `/catalog/`.
+- **Enhanced `/anime/[id]/` and `/creators/`:** inline SVG rating timeline chart, `1v1` compare deep link, clickable creator & franchise anchor links, **Director × Studio duos**, and **creator vs studio median**.
+- **RSS Feed (`/feed.xml`), Embed Widget (`/embed/[id]/`) & SVG Badges (`/badge/[id].svg`):** zero-git-bloat build outputs wired into `api/v1/index.json` and `Layout.astro`.
+- **Expanded `RU / EN` i18n across subpages & modals** (`/catalog/`, `/franchises/`, `/creators/`, `/lab/`, `/anime/[id]/`, `AnimeModal`, `CompareModal`, `FormulaModal`, `WatchlistDrawer`), plus **archive watch progress** and **shareable `#pick=...` top-10 links** in `/catalog/`.
+- **Extension & Userscript `v1.3.0`:** **Firefox MV3** (`browser_specific_settings.gecko` + `animetop-extension-firefox-v1.3.0.zip`), **Bangumi / AniDB / Filmarks** overlays via `/api/v1/east-lookup.json`, live `chrome.storage.onChanged` updates, sub-route filter, toggleable MAL Top sort restore, and synced `animetop-honest-cqi.user.js`.
+- **Lossless gzip review storage:** replaced tracked `data/full_aggregated_reviews.json` (`61.76 MB`) with `data/full_aggregated_reviews.json.gz` (`20.36 MB`, zero GitHub `>50 MB` warning, transparent fallback in all Python readers).
+- **Dedicated E2E & Subpath QA workflow (`.github/workflows/e2e.yml`):** builds with `ASTRO_BASE=/animetop/`, checks zero double base prefixes / dead `.jpg` refs / `/catalog/` size, and runs Playwright browser + extension E2E tests.
+- **Safer `rank_diff.json` rotation:** `update_rank_snapshot.py` preserves baseline snapshot unless it is `≥ 6` days old (or `--force-snapshot`).
+- **Synced `README.md`, `collections_manifest.json` (`Осень 2026` finalized `22.12.2026`), and `public/sw.js` (`animetop-v1.7.0`).**
+
 ## [v1.6.0] — 2026-12-22
 
 ### Added & Changed

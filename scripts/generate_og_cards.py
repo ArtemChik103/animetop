@@ -109,7 +109,7 @@ def _draw_poster_card(
 
     # Right column content
     rx = 434
-    brand_txt = "ANIMETOP  •  HONEST CQI v1.5"
+    brand_txt = "ANIMETOP  •  HONEST CQI v1.7"
     draw.text((rx, 76), brand_txt, font=f_badge, fill=(129, 140, 248))
 
     badges: List[tuple[str, tuple[int, int, int]]] = []

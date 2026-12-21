@@ -6,6 +6,7 @@ Clean Helper Utilities for AnimeTop Enrichment Pipeline:
 - Episode & local poster resolution without synthetic score fabrication
 """
 
+import gzip
 import json
 import os
 import re
@@ -55,6 +56,10 @@ def _load_first_existing_json(rel_path: str) -> Any:
     for path in candidates:
         if os.path.exists(path):
             try:
+                if path.endswith(".gz"):
+                    with gzip.open(path, "rb") as gf:
+                        raw_bytes = gf.read()
+                    return _orjson.loads(raw_bytes) if _orjson is not None else json.loads(raw_bytes.decode("utf-8"))
                 if _orjson is not None:
                     with open(path, "rb") as bf:
                         return _orjson.loads(bf.read())
@@ -87,6 +92,8 @@ def load_raw_anime_map() -> Dict[Any, Dict[str, Any]]:
 @lru_cache(maxsize=1)
 def _load_aggregated_reviews_raw_cached() -> List[Dict[str, Any]]:
     rev_data = _load_first_existing_json(os.path.join("data", "full_aggregated_reviews.json"))
+    if rev_data is None:
+        rev_data = _load_first_existing_json(os.path.join("data", "full_aggregated_reviews.json.gz"))
     return rev_data if isinstance(rev_data, list) else []
 
 

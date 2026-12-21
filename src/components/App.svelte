@@ -171,6 +171,7 @@
     watchlist = loadWatchlist();
     if (typeof window !== 'undefined' && (window.location.hash || '').includes('taste=')) {
       isWatchlistOpen = true;
+      ensureGlobalCatalog();
     }
     fetch(`${basePrefix}/data/rank_diff.json`)
       .then((r) => (r.ok ? r.json() : null))
@@ -211,7 +212,14 @@
     if (typeof initial.dedup === 'boolean') onePerFranchise = initial.dedup;
     if (initial.anime) {
       const target = animeList.find((it) => String(it.id) === String(initial.anime) || String(it.mal_id) === String(initial.anime));
-      if (target) inspectedAnime = target;
+      if (target) {
+        inspectedAnime = target;
+        ensureActiveFullData();
+      } else {
+        const gc = await ensureGlobalCatalog();
+        const gHit = gc.find((it) => String(it.id) === String(initial.anime) || String(it.mal_id) === String(initial.anime));
+        if (gHit) inspectedAnime = gHit;
+      }
     }
     if (initial.compare?.length === 2) {
       await ensureGlobalCatalog();
@@ -230,6 +238,7 @@
   $effect(() => {
     if (!urlReady) return;
     writeUrlState({
+      lang,
       col: activeCollectionId,
       preset: activePreset,
       view: viewMode,
@@ -250,6 +259,7 @@
 
   function handleShareLink() {
     const url = writeUrlState({
+      lang,
       col: activeCollectionId,
       preset: activePreset,
       view: viewMode,
@@ -426,8 +436,8 @@
         const revAdj = Number(next.rev_adj ?? 0);
         const curAdj = Number(next.curatorial_adj ?? (Number(next.passion_adj ?? 0) + Number(next.peak_adj ?? 0) + Number(next.niche_adj ?? 0)));
         const bSeq = Number(next.sequel_info?.discount ?? 0);
-        const capC = 0.42;
-        const effCur = Math.abs(customWeights.wCur - 1.0) < 1e-6 ? curAdj : capC * Math.tanh((curAdj * customWeights.wCur) / capC);
+        const capC = activePreset === 'hall_of_fame' ? 0.0 : activePreset === 'curator' ? 0.36 : 0.42;
+        const effCur = capC <= 0 ? 0.0 : Math.abs(customWeights.wCur - 1.0) < 1e-6 ? curAdj : capC * Math.tanh((curAdj * customWeights.wCur) / capC);
         const shift = revAdj * (customWeights.wRev - 1.0) + (effCur - curAdj) + bSeq * (1.0 - customWeights.wSeq);
         const newCqi = Math.max(1.0, Math.min(10.0, Number(next.cqi ?? 7.5) + shift));
         const newRank = Math.max(1.0, Number(next.cqi_rank ?? next.cqi ?? 7.5) + shift);
@@ -695,7 +705,7 @@
     <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2 text-xs">
       <span class="text-slate-300">
         {useGlobalSearch
-          ? `Глобальный каталог по всем 12 коллекциям (${globalCatalog.length} уникальных тайтлов)`
+          ? `Глобальный каталог по всем ${manifest.length || 15} коллекциям (${globalCatalog.length} уникальных тайтлов)`
           : 'Поиск выполняется только по текущей коллекции.'}
       </span>
       <button
@@ -865,6 +875,7 @@
       {#await import('./WhatIfSimulator.svelte') then { default: WhatIfSimulator }}
         <WhatIfSimulator
           animeList={presetRankedList}
+          {activePreset}
           initialWeights={customWeights}
           onSelectAnime={openAnimeDetail}
           onApplyWeights={(w) => {
@@ -898,6 +909,7 @@
         {animeList}
         {globalCatalog}
         {compareIds}
+        {lang}
         onChangeCompare={(idx, newId) => {
           const next = [...compareIds];
           next[idx] = newId;
@@ -928,6 +940,7 @@
     {#await import('./FormulaModal.svelte') then { default: FormulaModal }}
       <FormulaModal
         isOpen={true}
+        {lang}
         onClose={() => isFormulaOpen = false}
       />
     {/await}
@@ -991,6 +1004,7 @@
         isOpen={true}
         animeList={presetRankedList}
         {globalCatalog}
+        {lang}
         {watchlist}
         bind:hideWatched
         onUpdateWatchlist={handleUpdateWatchlist}
@@ -1006,6 +1020,7 @@
       <AnimeModal
         anime={inspectedAnime}
         {animeList}
+        {lang}
         onSelectAnime={openAnimeDetail}
         onClose={() => inspectedAnime = null}
       />

@@ -2,11 +2,13 @@
   import { parseMalXmlExport, parseQuickIds, parseShikimoriRatesJson, fetchShikimoriWatchlist, fetchAniListWatchlist, computePresetAlignment, computeFiveDimRecommendations } from '../utils/watchlist.js';
   import { downloadPlanToWatchXml, downloadTasteCardPng } from '../utils/exportCard.js';
   import { encodeTasteHash, decodeTasteHash, computeTasteCompatibility } from '../utils/tasteShare.js';
+  import { tr } from '../utils/i18n.js';
 
   let {
     isOpen = false,
     animeList = [],
     globalCatalog = [],
+    lang = 'ru',
     watchlist = { entries: {}, updatedAt: null },
     hideWatched = $bindable(false),
     onUpdateWatchlist = () => {},
@@ -153,7 +155,7 @@
     <div class="w-full max-w-lg bg-[#0b1120] border-l border-slate-700/80 shadow-2xl h-full overflow-y-auto p-5 space-y-5 text-slate-200">
       <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
-          <h2 class="text-lg font-extrabold text-white">Мои просмотры (100% локально)</h2>
+          <h2 class="text-lg font-extrabold text-white">{tr(lang, 'watchlistTitle')}</h2>
           <p class="text-xs text-slate-400 mt-1">
             Импорт экспорта <strong>MyAnimeList XML</strong> или списка ID. Данные хранятся только в вашем браузере (<code>localStorage</code>).
           </p>

@@ -1,12 +1,13 @@
 <script>
   import { handleImageError } from '../utils/imageFallback.js';
+  import { tr } from '../utils/i18n.js';
   import ModalAspectsTab from './modal/ModalAspectsTab.svelte';
   import ModalConsensusTab from './modal/ModalConsensusTab.svelte';
   import ModalCulturalTab from './modal/ModalCulturalTab.svelte';
   import ModalMetrologyTab from './modal/ModalMetrologyTab.svelte';
   import ModalOverviewTab from './modal/ModalOverviewTab.svelte';
 
-  let { anime = null, animeList = [], onSelectAnime = null, onClose = null } = $props();
+  let { anime = null, animeList = [], lang = 'ru', onSelectAnime = null, onClose = null } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
   let activeTab = $state('overview');
   let lastAnimeId = null;
@@ -19,13 +20,13 @@
     }
   });
 
-  const TABS = [
-    { id: 'overview', label: 'Обзор и Водопад CQI', accent: 'indigo' },
-    { id: 'aspects', label: '5-Осевой профиль (ABSA)' },
-    { id: 'stats', label: 'Гистограмма 1–10 и Удержание', accent: 'cyan' },
-    { id: 'franchise', label: 'Франшиза и Ожидания (EDT)' },
-    { id: 'cultural', label: 'Кросс-платформа и Отзывы' },
-  ];
+  const TABS = $derived([
+    { id: 'overview', label: tr(lang, 'modalTabOverview'), accent: 'indigo' },
+    { id: 'aspects', label: tr(lang, 'modalTabAspects') },
+    { id: 'stats', label: tr(lang, 'modalTabStats'), accent: 'cyan' },
+    { id: 'franchise', label: tr(lang, 'modalTabFranchise') },
+    { id: 'cultural', label: tr(lang, 'modalTabCultural') },
+  ]);
 
   function tabClass(tab) {
     const isActive = activeTab === tab.id;

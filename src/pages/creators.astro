@@ -8,12 +8,39 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 type StaffRow = { directors?: string[]; composers?: string[]; writers?: string[] };
 const staffMap = staffCache as Record<string, StaffRow>;
 
+function slugify(name: string): string {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+// Compute per-studio median CQI to separate author craft from studio baseline
+const studioBuckets = new Map<string, number[]>();
+for (const it of catalogIndex) {
+  const st = String(it.studio || '').trim();
+  if (!st || st === 'Unknown') continue;
+  const sc = Number(it.cqi_rank ?? it.cqi ?? 0);
+  if (sc > 0) {
+    if (!studioBuckets.has(st)) studioBuckets.set(st, []);
+    studioBuckets.get(st)!.push(sc);
+  }
+}
+const studioMedian = new Map<string, number>();
+for (const [st, vals] of studioBuckets.entries()) {
+  const s = [...vals].sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  studioMedian.set(st, s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2);
+}
+
 type Agg = {
   name: string;
-  titles: Array<{ mal_id: string; en: string; year: number | null; cqi: number; mal: number }>;
+  slug: string;
+  titles: Array<{ mal_id: string; en: string; studio: string; year: number | null; cqi: number; mal: number }>;
   avgCqi: number;
   avgMal: number;
   avgDelta: number;
+  vsStudioMedian: number | null;
 };
 
 function aggregateByRole(roleKey: 'directors' | 'composers' | 'writers', minTitles = 2): Agg[] {
@@ -28,6 +55,7 @@ function aggregateByRole(roleKey: 'directors' | 'composers' | 'writers', minTitl
       buckets.get(nm)!.push({
         mal_id: mid,
         en: String(it.en || ''),
+        studio: String(it.studio || 'Unknown'),
         year: it.year ? Number(it.year) : null,
         cqi: Number(it.cqi_rank ?? it.cqi ?? 0),
         mal: Number(it.mal_score ?? 0),
@@ -40,11 +68,49 @@ function aggregateByRole(roleKey: 'directors' | 'composers' | 'writers', minTitl
       const sorted = [...titles].sort((a, b) => b.cqi - a.cqi);
       const avgCqi = sorted.reduce((s, x) => s + x.cqi, 0) / sorted.length;
       const avgMal = sorted.reduce((s, x) => s + x.mal, 0) / sorted.length;
-      return { name, titles: sorted, avgCqi, avgMal, avgDelta: avgCqi - avgMal };
+      const vsStudioVals = sorted
+        .map((t) => (studioMedian.has(t.studio) ? t.cqi - studioMedian.get(t.studio)! : null))
+        .filter((v): v is number => v !== null);
+      const vsStudioMedian = vsStudioVals.length
+        ? vsStudioVals.reduce((s, x) => s + x, 0) / vsStudioVals.length
+        : null;
+      return { name, slug: slugify(name), titles: sorted, avgCqi, avgMal, avgDelta: avgCqi - avgMal, vsStudioMedian };
     })
     .sort((a, b) => b.avgCqi - a.avgCqi)
-    .slice(0, 40);
+    .slice(0, 48);
 }
+
+// Director x Studio duos (min 2 collaborations)
+type DuoAgg = {
+  director: string;
+  studio: string;
+  titles: Array<{ mal_id: string; en: string; cqi: number }>;
+  avgCqi: number;
+  vsStudio: number | null;
+};
+const duoBuckets = new Map<string, DuoAgg['titles']>();
+for (const it of catalogIndex) {
+  const mid = String(it.mal_id || it.id || '');
+  const st = String(it.studio || '').trim();
+  if (!st || st === 'Unknown') continue;
+  const sr = staffMap[mid] || staffMap[String(it.id || '')];
+  for (const dir of sr?.directors || []) {
+    const key = `${dir}|||${st}`;
+    if (!duoBuckets.has(key)) duoBuckets.set(key, []);
+    duoBuckets.get(key)!.push({ mal_id: mid, en: String(it.en || ''), cqi: Number(it.cqi_rank ?? it.cqi ?? 0) });
+  }
+}
+const duos: DuoAgg[] = Array.from(duoBuckets.entries())
+  .filter(([, arr]) => arr.length >= 2)
+  .map(([k, titles]) => {
+    const [director, studio] = k.split('|||');
+    const sorted = [...titles].sort((a, b) => b.cqi - a.cqi);
+    const avgCqi = sorted.reduce((s, x) => s + x.cqi, 0) / sorted.length;
+    const vsStudio = studioMedian.has(studio) ? avgCqi - studioMedian.get(studio)! : null;
+    return { director, studio, titles: sorted, avgCqi, vsStudio };
+  })
+  .sort((a, b) => b.avgCqi - a.avgCqi)
+  .slice(0, 24);
 
 const directors = aggregateByRole('directors', 2);
 const composers = aggregateByRole('composers', 2);
@@ -53,45 +119,88 @@ const writers = aggregateByRole('writers', 2);
 
 <Layout
   title={`Создатели аниме (${directors.length} реж. • ${composers.length} комп.) — Honest CQI | AnimeTop`}
-  description="Рейтинг режиссёров, композиторов и сценаристов аниме по среднему Honest CQI и дельте к MyAnimeList на основе каталога AnimeTop."
+  description="Рейтинг режиссёров, композиторов, сценаристов и дуэтов режиссёр × студия по среднему Honest CQI, дельте к MAL и отклонению от медианы студии."
   ogImage={`${basePrefix}/og/home.jpg`}
 >
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
-        <a href={`${basePrefix}/`} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← В дашборд</a>
-        <a href={`${basePrefix}/catalog/`} class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Каталог</a>
-        <a href={`${basePrefix}/franchises/`} class="inline-flex items-center gap-1.5 rounded-xl border border-purple-700/60 bg-purple-950/40 hover:bg-purple-900/50 px-3.5 py-2 text-xs font-semibold text-purple-200 transition">Франшизы</a>
-        <a href={`${basePrefix}/lab/`} class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-700/60 bg-emerald-950/40 hover:bg-emerald-900/50 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition">Лаборатория</a>
+        <a href={`${basePrefix}/`} data-i18n="backToDashboard" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← В дашборд</a>
+        <a href={`${basePrefix}/catalog/`} data-i18n="catalog" class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Каталог</a>
+        <a href={`${basePrefix}/franchises/`} data-i18n="franchises" class="inline-flex items-center gap-1.5 rounded-xl border border-purple-700/60 bg-purple-950/40 hover:bg-purple-900/50 px-3.5 py-2 text-xs font-semibold text-purple-200 transition">Франшизы</a>
+        <a href={`${basePrefix}/lab/`} data-i18n="lab" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-700/60 bg-emerald-950/40 hover:bg-emerald-900/50 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition">Лаборатория</a>
       </div>
-      <span class="text-xs font-mono text-emerald-400">AnimeTop • Honest CQI v1.6</span>
+      <div class="flex items-center gap-2">
+        <button type="button" id="subpage-lang-btn" class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200 cursor-pointer">EN</button>
+        <span class="text-xs font-mono text-emerald-400">AnimeTop • Honest CQI v1.7</span>
+      </div>
     </div>
 
     <div class="rounded-3xl border border-slate-800/80 bg-gradient-to-r from-amber-950/40 via-indigo-950/30 to-slate-900/80 p-6 sm:p-8 shadow-2xl">
       <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-300 border border-amber-500/30 mb-3">
         AniList Staff Graph • {catalogIndex.length} тайтлов
       </span>
-      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight" data-i18n="creatorsHeading">
         Режиссёры, композиторы и сценаристы
       </h1>
-      <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl">
-        Средний Honest CQI и дельта к MAL по авторам с минимум 2 тайтлами в архиве AnimeTop. Показывает, чьи работы стабильно держат планку качества и ценятся выше массового рейтинга.
+      <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl" data-i18n="creatorsSubtitle">
+        Средний Honest CQI, дельта к MAL и «автор vs медиана студии» для создателей с минимум 2 тайтлами в архиве AnimeTop.
       </p>
     </div>
 
+    <!-- Director x Studio Duos -->
+    {duos.length > 0 && (
+      <section class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-black text-emerald-300" data-i18n="duosHeading">Дуэты «Режиссёр × Студия» ({duos.length})</h2>
+          <span class="text-[11px] font-mono text-slate-400">min 2 collabs</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {duos.map((d, idx) => (
+            <article class="perf-card rounded-2xl border border-emerald-900/40 bg-slate-900/85 p-4 shadow-xl space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-mono text-slate-500">#{idx + 1} • {d.titles.length} совм.</div>
+                  <h3 class="text-sm font-black text-white truncate">
+                    <a href={`#${slugify(d.director)}`} class="hover:text-emerald-300">{d.director}</a>
+                  </h3>
+                  <div class="text-[11px] text-amber-300/90 font-semibold truncate">× {d.studio}</div>
+                </div>
+                <div class="text-right font-mono shrink-0">
+                  <div class="text-base font-black text-emerald-400">{d.avgCqi.toFixed(2)}</div>
+                  {d.vsStudio !== null && (
+                    <div class={`text-[10px] font-bold ${d.vsStudio >= 0 ? 'text-cyan-300' : 'text-rose-400'}`}>
+                      {d.vsStudio >= 0 ? '+' : ''}{d.vsStudio.toFixed(2)} vs studio
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 border-t border-slate-800/80 pt-2">
+                {d.titles.slice(0, 3).map((t) => (
+                  <a href={`${basePrefix}/anime/${t.mal_id}/`} class="rounded-lg bg-slate-950/80 border border-slate-800 hover:border-emerald-500/50 px-2 py-0.5 text-[10px] text-slate-300 truncate max-w-full">
+                    {t.en} ({t.cqi.toFixed(2)})
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
     {[
-      { title: 'Топ режиссёров', accent: 'text-amber-300', badge: 'Director', rows: directors },
-      { title: 'Топ композиторов', accent: 'text-cyan-300', badge: 'Music', rows: composers },
-      { title: 'Топ сценаристов / Series Composition', accent: 'text-purple-300', badge: 'Writer', rows: writers },
+      { title: 'Топ режиссёров', key: 'topDirectors', accent: 'text-amber-300', badge: 'Director', rows: directors },
+      { title: 'Топ композиторов', key: 'topComposers', accent: 'text-cyan-300', badge: 'Music', rows: composers },
+      { title: 'Топ сценаристов / Series Composition', key: 'topWriters', accent: 'text-purple-300', badge: 'Writer', rows: writers },
     ].map((sec) => (
       <section class="space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class={`text-xl font-black ${sec.accent}`}>{sec.title} ({sec.rows.length})</h2>
+          <h2 class={`text-xl font-black ${sec.accent}`}><span data-i18n={sec.key}>{sec.title}</span> ({sec.rows.length})</h2>
           <span class="text-[11px] font-mono text-slate-400">{sec.badge} • min 2 works</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {sec.rows.map((cr, idx) => (
-            <article class="perf-card rounded-2xl border border-slate-800 bg-slate-900/85 p-4 shadow-xl space-y-2.5">
+            <article id={cr.slug} class="perf-card scroll-mt-20 rounded-2xl border border-slate-800 bg-slate-900/85 p-4 shadow-xl space-y-2.5 target:border-amber-400">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                   <div class="text-[10px] font-mono text-slate-500">#{idx + 1} • {cr.titles.length} работ</div>
@@ -102,6 +211,11 @@ const writers = aggregateByRole('writers', 2);
                   <div class={`text-[10px] font-bold ${cr.avgDelta >= 0 ? 'text-emerald-300' : 'text-rose-400'}`}>
                     {cr.avgDelta >= 0 ? '+' : ''}{cr.avgDelta.toFixed(2)} vs MAL
                   </div>
+                  {cr.vsStudioMedian !== null && (
+                    <div class={`text-[9px] ${cr.vsStudioMedian >= 0 ? 'text-cyan-300' : 'text-slate-400'}`}>
+                      {cr.vsStudioMedian >= 0 ? '+' : ''}{cr.vsStudioMedian.toFixed(2)} vs студия
+                    </div>
+                  )}
                 </div>
               </div>
               <ul class="space-y-1 border-t border-slate-800/80 pt-2">

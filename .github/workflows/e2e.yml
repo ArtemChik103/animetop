@@ -1,0 +1,72 @@
+name: E2E & Subpath QA
+
+on:
+  pull_request:
+  schedule:
+    - cron: '30 5 * * 1' # Mondays 05:30 UTC (after weekly data refresh)
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install Python + Playwright dependencies
+        run: |
+          python -m pip install -r requirements.txt pytest playwright
+          python -m playwright install chromium --with-deps
+
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build static dashboard with GitHub Pages subpath (/animetop/)
+        env:
+          ASTRO_BASE: /animetop/
+        run: pnpm run astro:build
+
+      - name: Verify zero double base prefixes and zero dead .jpg poster refs
+        run: |
+          python -c "
+          import os, re, sys
+          bad = []
+          for root, _, files in os.walk('dist'):
+              for fn in files:
+                  if not fn.endswith(('.html', '.json', '.js', '.xml')):
+                      continue
+                  fp = os.path.join(root, fn)
+                  txt = open(fp, encoding='utf-8', errors='ignore').read()
+                  if '/animetop/animetop/' in txt:
+                      bad.append(f'DOUBLE_BASE: {fp}')
+                  if re.search(r'/posters/\d+\.jpg', txt):
+                      bad.append(f'DEAD_JPG: {fp}')
+          if bad:
+              print('\n'.join(bad[:20]))
+              sys.exit(1)
+          cat_kb = os.path.getsize('dist/catalog/index.html') / 1024.0
+          print(f'Subpath OK! /catalog/index.html = {cat_kb:.1f} KB')
+          assert cat_kb < 700, f'Catalog HTML regressed too large: {cat_kb:.1f} KB'
+          "
+
+      - name: Build normal root bundle for Playwright E2E tests
+        run: pnpm run astro:build
+
+      - name: Run Playwright browser & extension E2E tests
+        run: pytest -q tests/test_browser_e2e.py tests/test_extension_e2e.py

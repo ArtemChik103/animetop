@@ -18,7 +18,7 @@ export function downloadPlanToWatchXml(items, filename = 'animetop_plan_to_watch
     <my_watched_episodes>0</my_watched_episodes>
     <my_score>0</my_score>
     <my_status>Plan to Watch</my_status>
-    <my_comments><![CDATA[Honest CQI v1.3: ${(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)} (MAL ${(it.mal_score ?? 0).toFixed(2)})]]></my_comments>
+    <my_comments><![CDATA[Honest CQI v1.7: ${(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)} (MAL ${(it.mal_score ?? 0).toFixed(2)})]]></my_comments>
     <update_on_import>1</update_on_import>
   </anime>`).join('\n');
 
@@ -224,7 +224,7 @@ export async function downloadComparePng(a, b) {
   ctx.fillStyle = '#64748b';
   ctx.font = 'bold 15px monospace';
   ctx.fillText('VS', 589, 325);
-  ctx.fillText('animetop • honest-cqi v1.3', 56, 594);
+  ctx.fillText('animetop • honest-cqi v1.7', 56, 594);
 
   canvas.toBlob((blob) => {
     if (blob) triggerDownload(blob, `animetop_1v1_${a.id}_vs_${b.id}.png`);

@@ -292,13 +292,13 @@
         <option value="donghua">Только дунхуа (CN)</option>
       </select>
 
-      <!-- 3-Preset Scoring Lens Switcher -->
+      <!-- 4-Preset Scoring Lens Switcher -->
       <div class="inline-flex flex-wrap items-center rounded-xl border border-slate-700/80 bg-slate-950/80 p-0.5 gap-0.5" role="group" aria-label="Пресет формулы рейтинга">
         <button
           type="button"
           aria-pressed={activePreset === 'curator'}
           onclick={() => (activePreset = 'curator')}
-          title="Кураторский CQI v1.3 (ядро v1.2): Знатоки 65% (до 75%) / Запад 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (до +0.28), критики до 28%, живой ранг (0.40·SE)"
+          title="Кураторский CQI v1.7 (ядро v1.2): Знатоки 65% (до 75%) / Запад 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (до +0.28), критики до 28%, живой ранг (0.40·SE)"
           class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer whitespace-nowrap {activePreset === 'curator'
             ? 'bg-emerald-600/90 text-white shadow'
             : 'text-slate-400 hover:text-slate-200'}"

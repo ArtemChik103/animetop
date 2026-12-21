@@ -2,8 +2,9 @@
   import { handleImageError } from '../utils/imageFallback.js';
   import { cleanBadgeText } from '../utils/formatters.js';
   import { downloadComparePng } from '../utils/exportCard.js';
+  import { tr } from '../utils/i18n.js';
 
-  let { animeList = [], globalCatalog = [], compareIds = [], onChangeCompare = null, onClose = null, onShareCompare = null } = $props();
+  let { animeList = [], globalCatalog = [], compareIds = [], lang = 'ru', onChangeCompare = null, onClose = null, onShareCompare = null } = $props();
 
   let poolList = $derived(globalCatalog?.length > animeList.length ? globalCatalog : animeList);
   let animeA = $derived(poolList.find(a => String(a.id) === String(compareIds[0])) || animeList[0] || poolList[0]);
@@ -93,8 +94,8 @@
       </button>
 
       <div class="text-center mb-6 pr-8 sm:pr-0">
-        <h2 class="text-xl sm:text-2xl font-black text-white">Сравнение тайтлов 1v1 (Head-to-Head)</h2>
-        <p class="text-xs text-slate-400 mt-1">Сравните метрики Honest CQI, удержание аудитории и аспекты.</p>
+        <h2 class="text-xl sm:text-2xl font-black text-white">{tr(lang, 'compareTitle')}</h2>
+        <p class="text-xs text-slate-400 mt-1">{tr(lang, 'compareSubtitle')}</p>
       </div>
 
       <!-- Side-by-side Header with quick selectors -->

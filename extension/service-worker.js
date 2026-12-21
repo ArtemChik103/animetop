@@ -1,47 +1,61 @@
 const API_BASE = 'https://artemchik103.github.io/animetop/api/v1';
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
-const SCHEMA_VERSION = 3;
+const SCHEMA_VERSION = 4;
 
 async function fetchAndCacheData(force = false) {
-  const stored = await chrome.storage.local.get(['cqiLookup', 'alLookup', 'updatedAt', 'schemaVersion', 'preset']);
+  const stored = await chrome.storage.local.get([
+    'cqiLookup',
+    'alLookup',
+    'eastLookup',
+    'updatedAt',
+    'schemaVersion',
+    'preset',
+  ]);
   const preset = stored.preset || 'c';
   const now = Date.now();
   const hasValidAl = stored.alLookup && Object.keys(stored.alLookup).length > 50;
+  const hasValidEast = stored.eastLookup && stored.eastLookup.bangumi && Object.keys(stored.eastLookup.bangumi).length > 50;
   if (
     !force &&
     stored.schemaVersion === SCHEMA_VERSION &&
     stored.cqiLookup &&
     hasValidAl &&
+    hasValidEast &&
     stored.updatedAt &&
     now - stored.updatedAt < CACHE_TTL_MS
   ) {
     return {
       lookup: stored.cqiLookup,
       alLookup: stored.alLookup,
+      eastLookup: stored.eastLookup,
       updatedAt: stored.updatedAt,
       preset,
       count: Object.keys(stored.cqiLookup).length,
     };
   }
 
-  const [lookupRes, alRes] = await Promise.all([
+  const [lookupRes, alRes, eastRes] = await Promise.all([
     fetch(`${API_BASE}/lookup.json`, { cache: 'no-store' }),
     fetch(`${API_BASE}/anilist-lookup.json`, { cache: 'no-store' }),
+    fetch(`${API_BASE}/east-lookup.json`, { cache: 'no-store' }),
   ]);
   if (!lookupRes.ok) {
     throw new Error(`API HTTP ${lookupRes.status}`);
   }
   const lookup = await lookupRes.json();
   const alLookup = alRes.ok ? await alRes.json() : {};
+  const eastLookup = eastRes.ok ? await eastRes.json() : { bangumi: {}, anidb: {}, filmarks: {} };
   await chrome.storage.local.set({
     cqiLookup: lookup,
     alLookup,
+    eastLookup,
     updatedAt: now,
     schemaVersion: SCHEMA_VERSION,
   });
   return {
     lookup,
     alLookup,
+    eastLookup,
     updatedAt: now,
     preset,
     count: Object.keys(lookup).length,
@@ -65,7 +79,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       if (message?.type === 'GET_CQI_DATA') {
         const { enabled = true } = await chrome.storage.local.get(['enabled']);
         if (!enabled) {
-          sendResponse({ ok: true, enabled: false, lookup: {}, alLookup: {}, preset: 'c' });
+          sendResponse({ ok: true, enabled: false, lookup: {}, alLookup: {}, eastLookup: {}, preset: 'c' });
           return;
         }
         const data = await fetchAndCacheData(false);

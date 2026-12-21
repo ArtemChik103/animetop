@@ -56,7 +56,7 @@
         </div>
         <h2 class="text-xl font-black text-white tracking-tight">Какие аниме переосмыслили, а какие остыли после хайпа</h2>
         <p class="text-xs text-slate-300 mt-1 max-w-2xl">
-          Динамика реальных датированных рецензий MAL (`real_mal_reviews.parquet` + свежие отзывы). Тренд считается как разница средних последних и ранних лет.
+          Динамика реальных датированных рецензий MAL (<code class="font-mono text-cyan-200">real_mal_reviews.parquet</code> + свежие отзывы). Тренд считается как разница средних последних и ранних лет.
         </p>
       </div>
 

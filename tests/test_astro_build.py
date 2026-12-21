@@ -157,22 +157,37 @@ def test_static_seo_anime_pages_generated():
     assert "Легенда о героях Галактики" in sample_html
     assert "Похожие по 5D-профилю" in sample_html
 
-    # Check global catalog, franchises, creators, lab pages, sitemap, robots, and PWA manifest/SW
+    # Check global catalog, franchises, creators, lab, embed, badge, RSS feed, sitemap, robots, and PWA manifest/SW
     assert os.path.isfile(os.path.join(dist_dir, "catalog", "index.html"))
+    cat_size = os.path.getsize(os.path.join(dist_dir, "catalog", "index.html"))
+    assert cat_size < 700_000, f"Expected lean /catalog/ HTML (<700 KB), got {cat_size} bytes"
     assert os.path.isfile(os.path.join(dist_dir, "franchises", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "creators", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "lab", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "embed", "820", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "badge", "820.svg"))
+    assert os.path.isfile(os.path.join(dist_dir, "feed.xml"))
     assert os.path.isfile(os.path.join(dist_dir, "sitemap.xml"))
     assert os.path.isfile(os.path.join(dist_dir, "robots.txt"))
     assert os.path.isfile(os.path.join(dist_dir, "manifest.webmanifest"))
     assert os.path.isfile(os.path.join(dist_dir, "sw.js"))
     sm = open(os.path.join(dist_dir, "sitemap.xml"), encoding="utf-8").read()
     assert "/catalog/" in sm and "/franchises/" in sm and "/creators/" in sm and "/lab/" in sm and "/anime/820/" in sm
+    # Ensure zero dead .jpg poster refs and zero double base prefixes in built HTML/JS/JSON
+    import re
+    for check_rel in ("index.html", os.path.join("catalog", "index.html"), os.path.join("franchises", "index.html"), os.path.join("anime", "820", "index.html")):
+        txt = open(os.path.join(dist_dir, check_rel), encoding="utf-8").read()
+        assert "/animetop/animetop/" not in txt, f"Double base prefix found in {check_rel}"
+        assert not re.search(r"/posters/\d+\.jpg", txt), f"Dead .jpg poster ref found in {check_rel}"
 
     # Check Static JSON API v1 endpoints
     api_dir = os.path.join(dist_dir, "api", "v1")
-    for fname in ("index.json", "catalog.json", "top50.json", "lookup.json", "anilist-lookup.json"):
+    for fname in ("index.json", "catalog.json", "top50.json", "lookup.json", "anilist-lookup.json", "east-lookup.json"):
         assert os.path.isfile(os.path.join(api_dir, fname)), f"Missing API v1 endpoint: {fname}"
+    east_l = json.load(open(os.path.join(api_dir, "east-lookup.json"), encoding="utf-8"))
+    assert len(east_l.get("bangumi") or {}) >= 400
+    assert len(east_l.get("anidb") or {}) >= 350
+    assert len(east_l.get("filmarks") or {}) >= 300
     assert os.path.isfile(os.path.join(api_dir, "anime", "820.json"))
     lookup = json.load(open(os.path.join(api_dir, "lookup.json"), encoding="utf-8"))
     assert "820" in lookup and "cqi" in lookup["820"] and "ps" in lookup["820"]

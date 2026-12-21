@@ -254,6 +254,7 @@ def test_zero_synthetic_legacy_reviews_anywhere():
     for rel in (
         os.path.join("scripts", "apply_episodes_data_driven.py"),
         os.path.join("data", "full_aggregated_reviews.json"),
+        os.path.join("data", "full_aggregated_reviews.json.gz"),
         os.path.join("data", "absa_llm_cache.json"),
         os.path.join("public", "data", "collections", "season_2026_summer.json"),
         os.path.join("public", "data", "collections", "all_time_top100.json"),
@@ -261,7 +262,12 @@ def test_zero_synthetic_legacy_reviews_anywhere():
         fpath = os.path.join(base_dir, rel)
         if not os.path.exists(fpath):
             continue
-        txt = open(fpath, encoding="utf-8", errors="ignore").read().lower()
+        if fpath.endswith(".gz"):
+            import gzip
+
+            txt = gzip.open(fpath, "rt", encoding="utf-8", errors="ignore").read().lower()
+        else:
+            txt = open(fpath, encoding="utf-8", errors="ignore").read().lower()
         for token in banned:
             assert token.lower() not in txt, f"Banned synthetic review token '{token}' found in {rel}"
 

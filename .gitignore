@@ -54,6 +54,7 @@ codebase.txt
 
 # Raw large data dumps (keep tracked JSON metadata/collections, ignore raw multi-100MB dumps)
 data/real_mal_reviews.parquet
+data/full_aggregated_reviews.json
 data/mal_reviews_top500.csv
 data/real_mal_dataset.csv
 data/posters_archive/

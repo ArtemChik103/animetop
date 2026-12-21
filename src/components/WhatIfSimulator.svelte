@@ -3,6 +3,7 @@
 
   let {
     animeList = [],
+    activePreset = 'curator',
     onSelectAnime = null,
     onApplyWeights = null,
     initialWeights = null,
@@ -20,7 +21,7 @@
     animeList.find(a => String(a.id) === String(selectedId)) || animeList[0] || {}
   );
 
-  // Real Honest CQI v1.3 counterfactual levers (default = current item's baseline -> 0.000 delta)
+  // Real Honest CQI v1.7 counterfactual levers (default = current item's baseline -> 0.000 delta)
   let reviewScale = $state(1.0);      // 0x..2.5x weight on reviewer signal (rev_adj)
   let curatorialScale = $state(1.0);  // 0x..1.5x weight on CultResidual + Excess 10s + Δ_niche
   let sequelScale = $state(1.0);      // 0x..1.5x weight on Franchise Funnel discount (b_seq)
@@ -63,7 +64,7 @@
   }
 
   /**
-   * Evaluates an item under current slider parameters using exact Honest CQI v1.3 components.
+   * Evaluates an item under current slider parameters using exact Honest CQI v1.7 components.
    * @param {any} item
    */
   function simulateItem(item) {
@@ -80,8 +81,8 @@
     const newRetAdj = calcRetentionAdj(Math.max(0.1, Math.min(1.0, origRet + retentionDelta / 100.0)), expRet);
 
     const rawCur = (curAdj * curatorialScale);
-    const capC = 0.42;
-    const effCur = Math.abs(curatorialScale - 1.0) < 1e-6 ? curAdj : capC * Math.tanh(rawCur / capC);
+    const capC = activePreset === 'hall_of_fame' ? 0.0 : activePreset === 'curator' ? 0.36 : 0.42;
+    const effCur = capC <= 0 ? 0.0 : Math.abs(curatorialScale - 1.0) < 1e-6 ? curAdj : capC * Math.tanh(rawCur / capC);
 
     const delta =
       (revAdj * (reviewScale - 1.0)) +
@@ -124,7 +125,7 @@
         <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
         </div>
-        <h2 class="text-xl font-bold text-white tracking-tight">Симулятор весов Honest CQI v1.3 («What-If»)</h2>
+        <h2 class="text-xl font-bold text-white tracking-tight">Симулятор весов Honest CQI v1.7 («What-If»)</h2>
       </div>
       <p class="text-xs text-slate-400 mt-1">
         Живой пересчёт позиции по реальным компонентам формулы: голос рецензий, кураторский лифт, воронка сиквелов, удержание и консервативность ранжирования.
@@ -283,7 +284,7 @@
       </div>
 
       <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 flex items-center justify-between">
-        <span>Ядро: Honest CQI v1.3</span>
+        <span>Ядро: Honest CQI v1.7</span>
         <button
           type="button"
           onclick={() => onSelectAnime && onSelectAnime(selectedAnime)}

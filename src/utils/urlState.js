@@ -41,6 +41,8 @@ export function readUrlState() {
   if (compareRaw) {
     state.compare = compareRaw.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 2);
   }
+  const lang = p.get('lang');
+  if (lang === 'en' || lang === 'ru') state.lang = lang;
   return state;
 }
 
@@ -50,7 +52,10 @@ export function readUrlState() {
  */
 export function writeUrlState(state) {
   if (typeof window === 'undefined') return '';
+  const curParams = new URLSearchParams(window.location.search);
   const p = new URLSearchParams();
+  const langVal = state.lang || curParams.get('lang');
+  if (langVal === 'en') p.set('lang', 'en');
   if (state.col && state.col !== '2026-summer') p.set('col', state.col);
   if (state.preset && state.preset !== 'curator') p.set('preset', state.preset);
   if (state.view && state.view !== 'table') p.set('view', state.view);

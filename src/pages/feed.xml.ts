@@ -1,0 +1,87 @@
+import manifest from '../../public/data/collections_manifest.json';
+import rankDiff from '../../public/data/rank_diff.json';
+import catalogIndex from '../../public/data/catalog_index.json';
+
+function escXml(s: unknown): string {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+export async function GET() {
+  const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+  const siteOrigin = (import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '');
+  const urlBase = `${siteOrigin}${basePrefix}`;
+  const updatedDate = new Date(`${rankDiff.updated_at || '2026-12-22'}T04:00:00Z`).toUTCString();
+
+  const items: Array<{ title: string; link: string; guid: string; desc: string; pubDate: string }> = [];
+
+  for (const r of (rankDiff.risers || []).slice(0, 5)) {
+    items.push({
+      title: `▲ ${r.en} (+${Number(r.score_delta || 0).toFixed(3)} CQI, #${r.prev_rank} → #${r.rank})`,
+      link: `${urlBase}/anime/${r.mal_id}/`,
+      guid: `animetop-mover-up-${r.mal_id}-${rankDiff.updated_at}`,
+      desc: `${r.ru ? r.ru + ' — ' : ''}Подъём в All-Time Топ-250 по Honest CQI за неделю.`,
+      pubDate: updatedDate,
+    });
+  }
+  for (const f of (rankDiff.fallers || []).slice(0, 5)) {
+    items.push({
+      title: `▼ ${f.en} (${Number(f.score_delta || 0).toFixed(3)} CQI, #${f.prev_rank} → #${f.rank})`,
+      link: `${urlBase}/anime/${f.mal_id}/`,
+      guid: `animetop-mover-down-${f.mal_id}-${rankDiff.updated_at}`,
+      desc: `${f.ru ? f.ru + ' — ' : ''}Снижение в All-Time Топ-250 по Honest CQI за неделю.`,
+      pubDate: updatedDate,
+    });
+  }
+  for (const col of manifest.slice(0, 6)) {
+    items.push({
+      title: `Коллекция: ${col.label} (${col.items_count} тайтлов, avg CQI ${col.avg_cqi})`,
+      link: `${urlBase}/?col=${encodeURIComponent(col.id)}`,
+      guid: `animetop-col-${col.id}-${rankDiff.updated_at}`,
+      desc: `${col.description} Лидер: ${col.top_title}.`,
+      pubDate: updatedDate,
+    });
+  }
+  for (const top of catalogIndex.slice(0, 5)) {
+    const mid = top.mal_id || top.id;
+    items.push({
+      title: `All-Time #${top.global_rank || '?'}: ${top.en} — Honest CQI ${Number(top.cqi_rank ?? top.cqi ?? 0).toFixed(2)}`,
+      link: `${urlBase}/anime/${mid}/`,
+      guid: `animetop-top-${mid}`,
+      desc: `${top.ru ? top.ru + ' — ' : ''}MAL ${Number(top.mal_score ?? 0).toFixed(2)}, Δ ${Number(top.delta ?? 0) >= 0 ? '+' : ''}${Number(top.delta ?? 0).toFixed(2)}.`,
+      pubDate: updatedDate,
+    });
+  }
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AnimeTop — Honest CQI Feed</title>
+    <link>${escXml(urlBase)}/</link>
+    <atom:link href="${escXml(urlBase)}/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Еженедельные движения рейтинга Honest CQI, сезонные аудиты и обновления каталога AnimeTop (${catalogIndex.length} тайтлов).</description>
+    <language>ru</language>
+    <lastBuildDate>${updatedDate}</lastBuildDate>
+${items
+  .map(
+    (it) => `    <item>
+      <title>${escXml(it.title)}</title>
+      <link>${escXml(it.link)}</link>
+      <guid isPermaLink="false">${escXml(it.guid)}</guid>
+      <description>${escXml(it.desc)}</description>
+      <pubDate>${it.pubDate}</pubDate>
+    </item>`
+  )
+  .join('\n')}
+  </channel>
+</rss>
+`;
+
+  return new Response(xml, {
+    headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' },
+  });
+}

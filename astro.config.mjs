@@ -46,15 +46,17 @@ function optimizeDistAssets() {
           fs.rmSync(dupDistJson, { force: true });
         }
 
-        // Convert active dist JPEG posters to compact WebP via Pillow and update dist JSON/HTML refs.
-        // If Pillow is unavailable, still prefix /posters/*.jpg with BASE_PREFIX for subpath deployments.
+        // Convert active dist JPEG posters to compact WebP via Pillow and update ALL dist HTML/JSON/JS refs.
+        // Idempotent regex strips any existing BASE_PREFIX occurrences so /animetop/posters/*.jpg never becomes /animetop/animetop/posters/*.webp.
         const posterPrefix = `${BASE_PREFIX}/posters/`;
         let webpConverted = false;
         try {
           const pyScript = [
             'import glob, os, re',
             'from PIL import Image',
+            `dist_dir = ${JSON.stringify(distDir)}`,
             `pdir = ${JSON.stringify(distPostersDir)}`,
+            `base_pref = ${JSON.stringify(BASE_PREFIX)}`,
             `prefix = ${JSON.stringify(posterPrefix)}`,
             'converted = set()',
             'for p in glob.glob(os.path.join(pdir, "*.jpg")):',
@@ -67,15 +69,27 @@ function optimizeDistAssets() {
             '    except Exception as exc:',
             '        print(f"WARN: WebP conversion failed for {p}: {exc}")',
             'if converted:',
-            '    rx = re.compile(r"/posters/(" + "|".join(re.escape(x) for x in converted) + r")\\.jpg")',
-            `    anime_htmls = glob.glob(os.path.join(${JSON.stringify(path.join(distDir, 'anime'))}, "**", "*.html"), recursive=True)`,
-            `    cat_html = [${JSON.stringify(path.join(distDir, 'catalog', 'index.html'))}]`,
-            `    for fpath in [${JSON.stringify(path.join(distDir, 'index.html'))}, ${JSON.stringify(path.join(distDir, 'animetop_export.json'))}, ${JSON.stringify(path.join(distDir, 'data', 'catalog_index.json'))}] + glob.glob(os.path.join(${JSON.stringify(path.join(distDir, 'data', 'collections'))}, "*.json")) + anime_htmls + cat_html:`,
-            '        if os.path.exists(fpath):',
+            '    ids_pat = "|".join(re.escape(x) for x in converted)',
+            '    pref_pat = f"(?:{re.escape(base_pref)})*" if base_pref else ""',
+            '    rx = re.compile(pref_pat + r"/posters/(" + ids_pat + r")\\.jpg")',
+            '    targets = []',
+            '    for root, _, files in os.walk(dist_dir):',
+            '        for fn in files:',
+            '            if fn.endswith((".html", ".json", ".js", ".xml")):',
+            '                targets.append(os.path.join(root, fn))',
+            '    rewritten = 0',
+            '    for fpath in targets:',
+            '        try:',
             '            txt = open(fpath, "r", encoding="utf-8").read()',
+            '            if "/posters/" not in txt:',
+            '                continue',
             '            new_txt = rx.sub(lambda m: prefix + m.group(1) + ".webp", txt)',
             '            if new_txt != txt:',
             '                open(fpath, "w", encoding="utf-8").write(new_txt)',
+            '                rewritten += 1',
+            '        except Exception:',
+            '            pass',
+            '    print(f"[optimizeDistAssets] Converted {len(converted)} posters to WebP; rewrote {rewritten} dist files.")',
           ].join('\n');
           execFileSync('python', ['-c', pyScript], { stdio: 'inherit' });
           webpConverted = true;
@@ -83,24 +97,22 @@ function optimizeDistAssets() {
           console.warn('[optimizeDistAssets] Pillow unavailable; keeping pruned .jpg posters:', err?.message || err);
         }
         if (!webpConverted && BASE_PREFIX) {
-          const rx = /"\/posters\/([^"]+\.jpg)"/g;
-          const animeDir = path.join(distDir, 'anime');
-          const animeHtmls = fs.existsSync(animeDir)
-            ? fs.readdirSync(animeDir, { recursive: true }).filter((f) => String(f).endsWith('.html')).map((f) => path.join(animeDir, String(f)))
-            : [];
-          const targets = [
-            path.join(distDir, 'index.html'),
-            path.join(distDir, 'animetop_export.json'),
-            path.join(distDir, 'data', 'catalog_index.json'),
-            ...fs.readdirSync(path.join(distDir, 'data', 'collections')).filter((f) => f.endsWith('.json')).map((f) => path.join(distDir, 'data', 'collections', f)),
-            ...animeHtmls,
-          ];
-          for (const fpath of targets) {
-            if (!fs.existsSync(fpath)) continue;
-            const txt = fs.readFileSync(fpath, 'utf-8');
-            const next = txt.replace(rx, `"${posterPrefix}$1"`);
-            if (next !== txt) fs.writeFileSync(fpath, next, 'utf-8');
-          }
+          const escBase = BASE_PREFIX.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const rx = new RegExp(`(?:${escBase})*/posters/([^"'\\s<>)]+\\.jpg)`, 'g');
+          const walk = (dirPath) => {
+            for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+              const full = path.join(dirPath, entry.name);
+              if (entry.isDirectory()) {
+                walk(full);
+              } else if (/\.(html|json|js|xml)$/.test(entry.name)) {
+                const txt = fs.readFileSync(full, 'utf-8');
+                if (!txt.includes('/posters/')) continue;
+                const next = txt.replace(rx, `${posterPrefix}$1`);
+                if (next !== txt) fs.writeFileSync(full, next, 'utf-8');
+              }
+            }
+          };
+          walk(distDir);
         }
 
         // Emit Static JSON API v1 directly into dist/api/v1/ (zero git bloat!)
@@ -201,6 +213,42 @@ function optimizeDistAssets() {
               // skip unreadable cache
             }
           }
+          // Emit zero-bloat SVG badges into dist/badge/{mal_id}.svg (shields-style)
+          const badgeDir = path.join(distDir, 'badge');
+          fs.mkdirSync(badgeDir, { recursive: true });
+          for (const it of catalog) {
+            const mid = String(it.mal_id || it.id || '');
+            if (!mid) continue;
+            const cqiStr = Number(it.cqi_rank ?? it.cqi ?? 0).toFixed(2);
+            const deltaVal = Number(it.delta ?? (Number(it.cqi_rank ?? it.cqi ?? 0) - Number(it.mal_score ?? 0)));
+            const dStr = `${deltaVal >= 0 ? '+' : ''}${deltaVal.toFixed(2)}`;
+            const rightColor = deltaVal >= 0 ? '#059669' : '#e11d48';
+            const svgBadge = `<svg xmlns="http://www.w3.org/2000/svg" width="166" height="20" role="img" aria-label="Honest CQI: ${cqiStr}"><rect width="78" height="20" rx="4" fill="#1e293b"/><rect x="74" width="92" height="20" rx="4" fill="${rightColor}"/><rect x="74" width="6" height="20" fill="${rightColor}"/><g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" font-weight="600"><text x="39" y="14">Honest CQI</text><text x="120" y="14">${cqiStr} (${dStr})</text></g></svg>`;
+            fs.writeFileSync(path.join(badgeDir, `${mid}.svg`), svgBadge, 'utf-8');
+          }
+
+          // Emit exact eastern-platform ID -> MAL ID lookup (Bangumi, AniDB, Filmarks)
+          const eastLookup = { bangumi: {}, anidb: {}, filmarks: {} };
+          const readJsonSafe = (rel) => {
+            const fp = path.resolve(rel);
+            if (!fs.existsSync(fp)) return {};
+            try { return JSON.parse(fs.readFileSync(fp, 'utf-8')); } catch { return {}; }
+          };
+          for (const [mid, row] of Object.entries(readJsonSafe('data/bangumi_cache.json'))) {
+            const bid = row && typeof row === 'object' ? row.bangumi_id : null;
+            if (bid && lookup[mid]) eastLookup.bangumi[String(bid)] = String(mid);
+          }
+          for (const [mid, row] of Object.entries(readJsonSafe('data/anidb_cache.json'))) {
+            const aid = row && typeof row === 'object' ? row.anidb_id : null;
+            if (aid && lookup[mid]) eastLookup.anidb[String(aid)] = String(mid);
+          }
+          for (const [mid, row] of Object.entries(readJsonSafe('data/filmarks_cache.json'))) {
+            const u = row && typeof row === 'object' ? String(row.url || '') : '';
+            const m = u.match(/filmarks\.com\/((?:animes|movies)\/[0-9/]+)/);
+            if (m && lookup[mid]) eastLookup.filmarks[m[1].replace(/\/+$/, '')] = String(mid);
+          }
+          fs.writeFileSync(path.join(apiDir, 'east-lookup.json'), JSON.stringify(eastLookup), 'utf-8');
+
           fs.writeFileSync(path.join(apiDir, 'lookup.json'), JSON.stringify(lookup), 'utf-8');
           fs.writeFileSync(path.join(apiDir, 'anilist-lookup.json'), JSON.stringify(anilistLookup), 'utf-8');
           fs.writeFileSync(path.join(apiDir, 'catalog.json'), JSON.stringify(compactCatalog), 'utf-8');
@@ -218,7 +266,11 @@ function optimizeDistAssets() {
                   top50: `${urlBase}/api/v1/top50.json`,
                   lookup: `${urlBase}/api/v1/lookup.json`,
                   anilist_lookup: `${urlBase}/api/v1/anilist-lookup.json`,
+                  east_lookup: `${urlBase}/api/v1/east-lookup.json`,
                   anime_detail: `${urlBase}/api/v1/anime/{mal_id}.json`,
+                  badge_svg: `${urlBase}/badge/{mal_id}.svg`,
+                  embed_html: `${urlBase}/embed/{mal_id}/`,
+                  rss_feed: `${urlBase}/feed.xml`,
                 },
                 cors_note: 'Static JSON served over GitHub Pages with Access-Control-Allow-Origin: *.',
               },

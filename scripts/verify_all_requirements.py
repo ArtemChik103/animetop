@@ -103,10 +103,17 @@ def run_deep_audit():
     print(f"4. SEASON/YEAR MISMATCHES: {len(season_year_mismatches)}")
     print(f"5. POSTER ISSUES: {len(poster_issues)}")
 
-    # 6. Check full_aggregated_reviews.json
+    # 6. Check full_aggregated_reviews.json (or lossless .json.gz in CI / clean clones)
+    import gzip
+
     rev_path = os.path.join(DATA_DIR, "full_aggregated_reviews.json")
-    with open(rev_path, encoding="utf-8") as f:
-        rev_db = json.load(f)
+    rev_gz_path = rev_path + ".gz"
+    if os.path.exists(rev_path):
+        with open(rev_path, encoding="utf-8") as f:
+            rev_db = json.load(f)
+    else:
+        with gzip.open(rev_gz_path, "rt", encoding="utf-8") as gf:
+            rev_db = json.load(gf)
     print(f"\n6. FULL AGGREGATED REVIEWS DB: {len(rev_db)} entries")
     zero_score_in_db = sum(1 for e in rev_db if not e.get("mal_score") or e.get("mal_score") <= 0)
     print(f"   Entries with missing mal_score in reviews DB: {zero_score_in_db}")

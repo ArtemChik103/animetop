@@ -49,22 +49,25 @@ const ciRows = [
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
-        <a href={`${basePrefix}/`} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← В дашборд</a>
-        <a href={`${basePrefix}/catalog/`} class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Каталог</a>
-        <a href={`${basePrefix}/franchises/`} class="inline-flex items-center gap-1.5 rounded-xl border border-purple-700/60 bg-purple-950/40 hover:bg-purple-900/50 px-3.5 py-2 text-xs font-semibold text-purple-200 transition">Франшизы</a>
-        <a href={`${basePrefix}/creators/`} class="inline-flex items-center gap-1.5 rounded-xl border border-amber-700/60 bg-amber-950/40 hover:bg-amber-900/50 px-3.5 py-2 text-xs font-semibold text-amber-200 transition">Создатели</a>
+        <a href={`${basePrefix}/`} data-i18n="backToDashboard" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← В дашборд</a>
+        <a href={`${basePrefix}/catalog/`} data-i18n="catalog" class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Каталог</a>
+        <a href={`${basePrefix}/franchises/`} data-i18n="franchises" class="inline-flex items-center gap-1.5 rounded-xl border border-purple-700/60 bg-purple-950/40 hover:bg-purple-900/50 px-3.5 py-2 text-xs font-semibold text-purple-200 transition">Франшизы</a>
+        <a href={`${basePrefix}/creators/`} data-i18n="creators" class="inline-flex items-center gap-1.5 rounded-xl border border-amber-700/60 bg-amber-950/40 hover:bg-amber-900/50 px-3.5 py-2 text-xs font-semibold text-amber-200 transition">Создатели</a>
       </div>
-      <span class="text-xs font-mono text-emerald-400">Open Lab • Zero-Leakage Validation</span>
+      <div class="flex items-center gap-2">
+        <button type="button" id="subpage-lang-btn" class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200 cursor-pointer">EN</button>
+        <span class="text-xs font-mono text-emerald-400">Open Lab • Zero-Leakage Validation</span>
+      </div>
     </div>
 
     <div class="rounded-3xl border border-slate-800/80 bg-gradient-to-r from-emerald-950/40 via-indigo-950/30 to-slate-900/80 p-6 sm:p-8 shadow-2xl">
       <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300 border border-emerald-500/30 mb-3">
         2000x Paired Bootstrap • Zero Eastern Leakage
       </span>
-      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight" data-i18n="labHeading">
         Открытая лаборатория Honest CQI
       </h1>
-      <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl">
+      <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl" data-i18n="labSubtitle">
         Честная статистическая проверка без подгонки под константу: где текстовые рецензии дают доказанный прирост (<strong class="text-emerald-300">p &lt; 0.05 на нише &lt;400K</strong>), где редакционная надбавка осознанно уводит ранг от восточного среднего и как оценки выживают спустя 5+ лет.
       </p>
     </div>
@@ -72,7 +75,7 @@ const ciRows = [
     <!-- Pareto Curves -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 shadow-xl space-y-3">
-        <h2 class="text-base font-black text-indigo-300">Pareto: множитель рецензий (`rev_multiplier`)</h2>
+        <h2 class="text-base font-black text-indigo-300">Pareto: множитель рецензий (<code class="font-mono text-emerald-300">rev_multiplier</code>)</h2>
         <p class="text-xs text-slate-400">Пик Spearman ρ на отложенном восточном консенсусе (Bangumi/AniDB/Filmarks) достигается ровно при <strong class="text-emerald-300">1.0×</strong>.</p>
         <svg viewBox="0 0 420 150" class="w-full h-40 overflow-visible" role="img" aria-label="Pareto curve for review multiplier">
           <line x1="34" y1="126" x2="400" y2="126" stroke="#334155" stroke-width="1" />
@@ -93,8 +96,8 @@ const ciRows = [
       </div>
 
       <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 shadow-xl space-y-3">
-        <h2 class="text-base font-black text-purple-300">Pareto: потолок редакционных добавок (`C_max`)</h2>
-        <p class="text-xs text-slate-400">Чем выше `C_max`, тем больше нишевых классик в Топ-50 (`30 → 32`), но ниже согласие с восточным средним — осознанный trade-off.</p>
+        <h2 class="text-base font-black text-purple-300">Pareto: потолок редакционных добавок (<code class="font-mono text-purple-200">C_max</code>)</h2>
+        <p class="text-xs text-slate-400">Чем выше <code class="font-mono">C_max</code>, тем больше нишевых классик в Топ-50 (<span class="font-mono text-slate-200">30 → 32</span>), но ниже согласие с восточным средним — осознанный trade-off.</p>
         <svg viewBox="0 0 420 150" class="w-full h-40 overflow-visible" role="img" aria-label="Pareto curve for C_max">
           <line x1="34" y1="126" x2="400" y2="126" stroke="#334155" stroke-width="1" />
           <polyline fill="none" stroke="#818cf8" stroke-width="3" stroke-linejoin="round" points={chartPoints(cmaxSweep, 'holdout_spearman_no_east_leakage', 0.42, 0.52)} />
@@ -117,7 +120,7 @@ const ciRows = [
     <!-- Bootstrap Forest Plot -->
     <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
       <div>
-        <h2 class="text-lg font-black text-white">95% доверительные интервалы Δρ (2000x paired bootstrap)</h2>
+        <h2 class="text-lg font-black text-white" data-i18n="bootstrapHeading">95% доверительные интервалы Δρ (2000x paired bootstrap)</h2>
         <p class="text-xs text-slate-400">Вертикальная линия — 0 (отсутствие эффекта). Интервалы, не пересекающие ноль, статистически значимы при p &lt; 0.05.</p>
       </div>
       <div class="space-y-3">
@@ -177,7 +180,7 @@ const ciRows = [
     <!-- Biggest Divergences vs MAL -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="rounded-2xl border border-emerald-900/50 bg-slate-900/85 p-5 shadow-xl space-y-3">
-        <h2 class="text-base font-black text-emerald-300">Недооценённые на MAL (макс. +Δ)</h2>
+        <h2 class="text-base font-black text-emerald-300" data-i18n="biggestLifts">Недооценённые на MAL (макс. +Δ)</h2>
         <ul class="space-y-1.5 text-xs">
           {biggestLifts.map((it) => (
             <li class="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 px-3 py-1.5">
@@ -188,7 +191,7 @@ const ciRows = [
         </ul>
       </div>
       <div class="rounded-2xl border border-rose-900/50 bg-slate-900/85 p-5 shadow-xl space-y-3">
-        <h2 class="text-base font-black text-rose-300">Переоценённые на MAL (макс. −Δ)</h2>
+        <h2 class="text-base font-black text-rose-300" data-i18n="biggestDrops">Переоценённые на MAL (макс. −Δ)</h2>
         <ul class="space-y-1.5 text-xs">
           {biggestDrops.map((it) => (
             <li class="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 px-3 py-1.5">
