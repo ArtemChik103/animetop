@@ -48,7 +48,7 @@
   }
 </script>
 
-<div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-3.5 sm:p-4 shadow-xl backdrop-blur-md space-y-3.5">
+<div class="rounded-2xl border border-slate-800 bg-slate-900/95 sm:bg-slate-900/80 p-3.5 sm:p-4 shadow-xl sm:backdrop-blur-md space-y-3.5">
   <!-- Row 1: Search Bar + View Mode Switcher -->
   <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
     <!-- Search Bar -->

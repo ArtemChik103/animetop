@@ -2,6 +2,24 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.5.0] — 2026-12-22
+
+### Added & Changed
+- **GitHub Metadata & Actions (Node 24):** updated repository description and topics, published Release `v1.4.2`, upgraded all 3 workflows to `checkout@v7`, `pnpm/action-setup@v6`, `setup-node@v7`, `setup-python@v7`, `upload-artifact@v7`, `upload-pages-artifact@v5`, `deploy-pages@v5`, and `create-pull-request@v8`.
+- **Lighthouse Mobile `92 → 100/100`:** deferred full collection JSON hydration via `requestIdleCallback`, scoped heavy `backdrop-blur` to `sm:`+ viewports, and added `perf-card` content-visibility on `/catalog/` & `/franchises/`. Mobile `TBT` dropped `355ms → 65ms` (`CLS = 0`, Desktop remains `100/100`).
+- **Full-Catalog Holdout (`n = 551`), Pareto Sweep & 5-Year Survival (`n = 145`):**
+  - On niche titles `<400K` (`n = 425`), `rev_adj` achieves **statistically significant `p < 0.05`**: `West + rev_adj` vs `West avg` `Δρ = +0.0297` (`[+0.0098, +0.0511]`, `P(>0) = 0.999`); `MAL + rev_adj` vs `MAL` `+0.0195` (`[+0.0024, +0.0377]`, `P(>0) = 0.988`).
+  - Pareto sensitivity sweep confirmed `rev_multiplier = 1.0` is the exact peak (`ρ = 0.5278`).
+  - Non-eastern 5-year longitudinal survival (`n = 145`): `rev_adj` correlates `ρ = +0.4542` with late review mean (`passion_adj`: `+0.1108` vs `mal_score`: `+0.0225`).
+- **Data backfill:** fetched 12 new valid AniDB entries (`516/552` cached).
+- **Static JSON API v1 (`dist/api/v1/`):** zero-git-bloat build-time endpoints (`index.json`, `catalog.json`, `top50.json`, `lookup.json`, `anilist-lookup.json`, `anime/{mal_id}.json`).
+- **OpenGraph `1200×630` JPEG cards (`dist/og/`):** generated via Pillow (`scripts/generate_og_cards.py`) for `/`, `/catalog/`, `/franchises/`, and every `/anime/[id]/` page with `twitter:card = summary_large_image`.
+- **Franchises Hub (`/franchises/`):** chronological watch orders, funnel discounts, and inline SVG quality curves per franchise.
+- **Weekly Rank Diff (`scripts/update_rank_snapshot.py`):** tracks risers/fallers (`data/rank_snapshot.json` + `public/data/rank_diff.json`), wired into `refresh-data.yml` and rendered in the dashboard hero when changes exist.
+- **RU / EN i18n switcher (`src/utils/i18n.js`):** lightweight dictionary toggle in Navbar, persisted in `localStorage`.
+- **Shareable Taste Compatibility (`src/utils/tasteShare.js`):** encodes top 25 rated IDs into `#taste=...` URL hash for backend-free friend matching inside `WatchlistDrawer`.
+- **Browser Extension MV3 (`extension/`):** lightweight Chrome/Edge/Brave Manifest V3 overlay displaying Honest CQI, `Δ vs MAL`, archive rank, and badges on MAL, Shikimori, and AniList (including SPA navigation).
+
 ## [v1.4.2] — 2026-12-20
 
 ### Added & Changed

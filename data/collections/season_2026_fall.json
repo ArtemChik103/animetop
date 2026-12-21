@@ -1460,15 +1460,15 @@
       "bangumi": 8.3,
       "anidb": 8.34,
       "filmarks": null,
-      "cri": 0.103,
-      "mean_z": 1.471,
+      "cri": 0.117,
+      "mean_z": 1.462,
       "status": "Высокий консенсус",
       "badge": "Высокий консенсус",
       "z_scores": {
         "mal": 1.557,
         "anilist": 1.442,
         "bangumi": 1.57,
-        "anidb": 1.316
+        "anidb": 1.278
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -1481,7 +1481,7 @@
         "filmarks"
       ],
       "z_west": 1.9476,
-      "z_east": 1.4683,
+      "z_east": 1.453,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -1566,9 +1566,9 @@
       -0.4,
       0.6
     ],
-    "cult_residual": 0.9812,
-    "passion_z": 1.801,
-    "passion_adj": 0.1214,
+    "cult_residual": 0.9823,
+    "passion_z": 1.803,
+    "passion_adj": 0.1215,
     "peak_excess": 0.1181,
     "peak_z": 3.545,
     "peak_adj": 0.1699,
@@ -1586,11 +1586,11 @@
         "east_share": 0.65,
         "rev_adj": 0.1317,
         "ret_adj": -0.0078,
-        "passion_adj": 0.1214,
+        "passion_adj": 0.1215,
         "peak_adj": 0.1699,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.2364,
-        "curatorial_compression": -0.0469,
+        "curatorial_adj": 0.2365,
+        "curatorial_compression": -0.047,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -1609,51 +1609,51 @@
         "east_share": 0.75,
         "rev_adj": 0.1831,
         "ret_adj": -0.0078,
-        "passion_adj": 0.1481,
+        "passion_adj": 0.1482,
         "peak_adj": 0.2073,
         "niche_adj": -0.0091,
         "curatorial_adj": 0.2846,
-        "curatorial_compression": -0.0617,
+        "curatorial_compression": -0.0618,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0013
       },
       "reviews_first": {
-        "cqi": 9.101,
-        "cqi_rank": 9.101,
-        "delta": 0.381,
+        "cqi": 9.095,
+        "cqi_rank": 9.095,
+        "delta": 0.375,
         "ci_95": [
-          9.098,
-          9.104
+          9.092,
+          9.098
         ],
-        "calibrated_base": 8.64,
+        "calibrated_base": 8.63,
         "west_share": 0.4,
         "east_share": 0.6,
-        "rev_adj": 0.2687,
+        "rev_adj": 0.2733,
         "ret_adj": -0.0078,
-        "passion_adj": 0.1032,
+        "passion_adj": 0.1033,
         "peak_adj": 0.1444,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.1996,
-        "curatorial_compression": -0.0411,
+        "curatorial_adj": 0.1997,
+        "curatorial_compression": -0.0412,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0013
       },
       "hall_of_fame": {
-        "cqi": 8.714,
-        "cqi_rank": 8.712,
-        "delta": -0.006,
+        "cqi": 8.712,
+        "cqi_rank": 8.71,
+        "delta": -0.008,
         "ci_95": [
-          8.711,
-          8.717
+          8.709,
+          8.715
         ],
-        "calibrated_base": 8.66,
+        "calibrated_base": 8.657,
         "west_share": 0.5,
         "east_share": 0.5,
-        "rev_adj": 0.0623,
+        "rev_adj": 0.0626,
         "ret_adj": -0.0078,
         "passion_adj": 0.0,
         "peak_adj": 0.0,
@@ -1667,8 +1667,8 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.2364,
-    "curatorial_compression": -0.0469,
+    "curatorial_adj": 0.2365,
+    "curatorial_compression": -0.047,
     "edt": {
       "expectation_e": 8.47,
       "perceived_p": 8.99,
@@ -1762,7 +1762,7 @@
     },
     "topology": {
       "x": -75.14,
-      "y": -5.49,
+      "y": -5.48,
       "z": -30.32,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
@@ -2396,7 +2396,7 @@
     "topology": {
       "x": -63.32,
       "y": 0.19,
-      "z": -5.06,
+      "z": -5.07,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -2865,8 +2865,8 @@
     },
     "topology": {
       "x": -80.0,
-      "y": 3.58,
-      "z": 16.32,
+      "y": 3.59,
+      "z": 16.29,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -3607,7 +3607,7 @@
     "topology": {
       "x": -65.09,
       "y": 4.62,
-      "z": -19.18,
+      "z": -19.19,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -5053,8 +5053,8 @@
     },
     "topology": {
       "x": -67.4,
-      "y": 2.16,
-      "z": -19.47,
+      "y": 2.15,
+      "z": -19.48,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -5781,9 +5781,9 @@
       ]
     },
     "topology": {
-      "x": -59.45,
+      "x": -59.44,
       "y": -2.03,
-      "z": 0.15,
+      "z": 0.14,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -6629,15 +6629,15 @@
       "bangumi": 6.9,
       "anidb": 7.59,
       "filmarks": 4.3,
-      "cri": 0.376,
-      "mean_z": 1.221,
+      "cri": 0.377,
+      "mean_z": 1.22,
       "status": "Высокий консенсус",
       "badge": "Высокий консенсус",
       "z_scores": {
         "mal": 1.608,
         "anilist": 1.528,
         "bangumi": 0.694,
-        "anidb": 0.844,
+        "anidb": 0.839,
         "filmarks": 1.43
       },
       "is_estimated": false,
@@ -6650,7 +6650,7 @@
       ],
       "missing_platforms": [],
       "z_west": 2.0919,
-      "z_east": 0.9228,
+      "z_east": 0.9215,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -6767,17 +6767,17 @@
         "se_total": 0.1638
       },
       "critics": {
-        "cqi": 8.459,
-        "cqi_rank": 8.41,
-        "delta": -0.301,
+        "cqi": 8.456,
+        "cqi_rank": 8.407,
+        "delta": -0.304,
         "ci_95": [
-          8.138,
-          8.78
+          8.135,
+          8.777
         ],
-        "calibrated_base": 8.406,
+        "calibrated_base": 8.403,
         "west_share": 0.25,
         "east_share": 0.75,
-        "rev_adj": -0.1146,
+        "rev_adj": -0.1138,
         "ret_adj": 0.0248,
         "passion_adj": 0.0876,
         "peak_adj": 0.1771,
@@ -6785,7 +6785,7 @@
         "curatorial_adj": 0.2339,
         "curatorial_compression": -0.03,
         "b_seq": 0.077,
-        "cooling_drift": 0.0145,
+        "cooling_drift": 0.0144,
         "sigma_age": 0.1637,
         "se_total": 0.1638
       },
@@ -7646,7 +7646,7 @@
     "topology": {
       "x": -74.51,
       "y": 12.4,
-      "z": -5.67,
+      "z": -5.69,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -8079,21 +8079,21 @@
         "count": 17
       }
     ],
-    "cqi": 8.447,
-    "cqi_rank": 8.356,
-    "cqi_lcb": 7.999,
+    "cqi": 8.431,
+    "cqi_rank": 8.34,
+    "cqi_lcb": 7.983,
     "ci_95": [
-      7.999,
-      8.895
+      7.983,
+      8.879
     ],
-    "calibrated_base": 8.7,
-    "rev_adj": -0.1603,
+    "calibrated_base": 8.68,
+    "rev_adj": -0.1579,
     "ret_adj": 0.0379,
-    "cooling_drift": 0.0282,
+    "cooling_drift": 0.0269,
     "sigma_age": 0.2283,
     "se_total": 0.2284,
     "age_months": 0.5,
-    "delta": -0.553,
+    "delta": -0.569,
     "rev_score": 7.63,
     "cross_sigma": 2.181,
     "approval": 99.0,
@@ -8153,13 +8153,13 @@
         1.0,
         10.0
       ],
-      "margin_95": 7.41,
+      "margin_95": 7.4,
       "coverage_guaranteed": false,
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.999,
-        8.895
+        7.983,
+        8.879
       ]
     },
     "cultural": {
@@ -8168,14 +8168,14 @@
       "bangumi": null,
       "anidb": 8.88,
       "filmarks": null,
-      "cri": 0.248,
-      "mean_z": 1.63,
+      "cri": 0.247,
+      "mean_z": 1.61,
       "status": "Высокий консенсус",
       "badge": "Высокий консенсус",
       "z_scores": {
         "mal": 1.92,
         "anilist": 1.315,
-        "anidb": 1.656
+        "anidb": 1.594
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -8188,7 +8188,7 @@
         "filmarks"
       ],
       "z_west": 2.1063,
-      "z_east": 1.6562,
+      "z_east": 1.5937,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -8272,94 +8272,94 @@
       0.0,
       0.0
     ],
-    "cult_residual": -0.5593,
-    "passion_z": -1.043,
-    "passion_adj": -0.0795,
+    "cult_residual": -0.5557,
+    "passion_z": -1.036,
+    "passion_adj": -0.079,
     "peak_excess": 0.0432,
     "peak_z": 1.401,
     "peak_adj": 0.1088,
     "preset_scores": {
       "curator": {
-        "cqi": 8.447,
-        "cqi_rank": 8.356,
-        "delta": -0.553,
+        "cqi": 8.431,
+        "cqi_rank": 8.34,
+        "delta": -0.569,
         "ci_95": [
-          7.999,
-          8.895
+          7.983,
+          8.879
         ],
-        "calibrated_base": 8.7,
+        "calibrated_base": 8.68,
         "west_share": 0.35,
         "east_share": 0.65,
-        "rev_adj": -0.1603,
+        "rev_adj": -0.1579,
         "ret_adj": 0.0379,
-        "passion_adj": -0.0795,
+        "passion_adj": -0.079,
         "peak_adj": 0.1088,
-        "niche_adj": 0.0086,
-        "curatorial_adj": 0.0378,
+        "niche_adj": 0.0078,
+        "curatorial_adj": 0.0375,
         "curatorial_compression": -0.0001,
         "b_seq": 0.14,
-        "cooling_drift": 0.0282,
+        "cooling_drift": 0.0269,
         "sigma_age": 0.2283,
         "se_total": 0.2284
       },
       "critics": {
-        "cqi": 8.441,
-        "cqi_rank": 8.372,
-        "delta": -0.559,
+        "cqi": 8.432,
+        "cqi_rank": 8.363,
+        "delta": -0.568,
         "ci_95": [
-          7.993,
-          8.889
+          7.984,
+          8.88
         ],
-        "calibrated_base": 8.68,
+        "calibrated_base": 8.669,
         "west_share": 0.25,
         "east_share": 0.75,
-        "rev_adj": -0.2211,
+        "rev_adj": -0.2193,
         "ret_adj": 0.0379,
-        "passion_adj": -0.097,
+        "passion_adj": -0.0964,
         "peak_adj": 0.1327,
-        "niche_adj": 0.0099,
-        "curatorial_adj": 0.0455,
+        "niche_adj": 0.0089,
+        "curatorial_adj": 0.0451,
         "curatorial_compression": -0.0002,
         "b_seq": 0.084,
-        "cooling_drift": 0.0168,
+        "cooling_drift": 0.0164,
         "sigma_age": 0.2283,
         "se_total": 0.2284
       },
       "reviews_first": {
-        "cqi": 8.295,
-        "cqi_rank": 8.215,
-        "delta": -0.705,
+        "cqi": 8.289,
+        "cqi_rank": 8.209,
+        "delta": -0.711,
         "ci_95": [
-          7.847,
-          8.743
+          7.841,
+          8.737
         ],
-        "calibrated_base": 8.7,
+        "calibrated_base": 8.693,
         "west_share": 0.4,
         "east_share": 0.6,
-        "rev_adj": -0.3798,
+        "rev_adj": -0.378,
         "ret_adj": 0.0379,
-        "passion_adj": -0.0676,
+        "passion_adj": -0.0672,
         "peak_adj": 0.0925,
-        "niche_adj": 0.0075,
-        "curatorial_adj": 0.0322,
+        "niche_adj": 0.0067,
+        "curatorial_adj": 0.0319,
         "curatorial_compression": -0.0001,
         "b_seq": 0.084,
-        "cooling_drift": 0.0116,
+        "cooling_drift": 0.0113,
         "sigma_age": 0.2283,
         "se_total": 0.2284
       },
       "hall_of_fame": {
-        "cqi": 8.317,
-        "cqi_rank": 8.032,
-        "delta": -0.683,
+        "cqi": 8.309,
+        "cqi_rank": 8.024,
+        "delta": -0.691,
         "ci_95": [
-          7.869,
-          8.765
+          7.861,
+          8.757
         ],
-        "calibrated_base": 8.72,
+        "calibrated_base": 8.71,
         "west_share": 0.5,
         "east_share": 0.5,
-        "rev_adj": -0.0579,
+        "rev_adj": -0.0574,
         "ret_adj": 0.0379,
         "passion_adj": -0.0,
         "peak_adj": 0.0,
@@ -8367,22 +8367,22 @@
         "curatorial_adj": 0.0,
         "curatorial_compression": 0.0,
         "b_seq": 0.35,
-        "cooling_drift": 0.0329,
+        "cooling_drift": 0.0316,
         "sigma_age": 0.2283,
         "se_total": 0.2284
       }
     },
-    "niche_adj": 0.0086,
-    "curatorial_adj": 0.0378,
+    "niche_adj": 0.0078,
+    "curatorial_adj": 0.0375,
     "curatorial_compression": -0.0001,
     "edt": {
       "expectation_e": 8.22,
-      "perceived_p": 8.447,
-      "disconfirmation_d": 0.227,
-      "disconfirmation_z": 0.14,
+      "perceived_p": 8.431,
+      "disconfirmation_d": 0.211,
+      "disconfirmation_z": 0.094,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 8.447,
+      "edt_score": 8.431,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -8394,12 +8394,12 @@
     "quality_pct": 95,
     "hype_vs_quality": "-6 от хайпа",
     "hype_type": "mid",
-    "genre_delta": 1.28,
+    "genre_delta": 1.27,
     "is_hidden_gem": false,
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 9.0,
-      "final_cqi": 8.447,
+      "final_cqi": 8.431,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -8410,72 +8410,72 @@
         },
         {
           "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": -0.3,
-          "running_total": 8.7,
+          "impact": -0.32,
+          "running_total": 8.68,
           "type": "negative",
           "description": "Выравнивание по наблюдаемым платформам (mal, anilist, anidb)"
         },
         {
           "feature": "Сигнал рецензий (Student-t IRLS)",
-          "impact": -0.16,
-          "running_total": 8.54,
+          "impact": -0.158,
+          "running_total": 8.522,
           "type": "negative",
           "description": "Центрированный сдвиг по 17 отзывам с Empirical Bayes сжатием"
         },
         {
           "feature": "Удержание аудитории (Статусы)",
           "impact": 0.038,
-          "running_total": 8.578,
+          "running_total": 8.56,
           "type": "positive",
           "description": "Дожитие 99.0% относительно нормы формата"
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": -0.08,
-          "running_total": 8.498,
+          "impact": -0.079,
+          "running_total": 8.481,
           "type": "negative",
           "description": "Избранное: 4.3% сверх нормы для аудитории корня и балла (Z = -1.04)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.109,
-          "running_total": 8.607,
+          "running_total": 8.59,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +4.3 п.п. (Z = +1.40)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
-          "impact": 0.009,
-          "running_total": 8.616,
+          "impact": 0.008,
+          "running_total": 8.598,
           "type": "positive",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 495,559)"
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
           "impact": -0.14,
-          "running_total": 8.476,
+          "running_total": 8.458,
           "type": "negative",
           "description": "Компенсация ошибки выжившего (дожитие r = 0.117)"
         },
         {
           "feature": "Поправка на возраст / остывание",
-          "impact": -0.029,
-          "running_total": 8.447,
+          "impact": -0.027,
+          "running_total": 8.431,
           "type": "negative",
           "description": "Эмпирическое остывание нового релиза (возраст 0.5 мес.)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.447,
-          "running_total": 8.447,
+          "impact": 8.431,
+          "running_total": 8.431,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.447 (Ранг-скор: 8.356)"
+          "description": "Честная точечная оценка качества: 8.431 (Ранг-скор: 8.340)"
         }
       ]
     },
     "topology": {
-      "x": -66.65,
-      "y": -12.85,
+      "x": -66.59,
+      "y": -12.86,
       "z": -10.93,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
@@ -9006,21 +9006,21 @@
       }
     ],
     "timeline_trend": -0.5,
-    "cqi": 8.228,
-    "cqi_rank": 8.225,
-    "cqi_lcb": 8.211,
+    "cqi": 8.236,
+    "cqi_rank": 8.233,
+    "cqi_lcb": 8.219,
     "ci_95": [
-      8.211,
-      8.245
+      8.219,
+      8.253
     ],
-    "calibrated_base": 8.08,
-    "rev_adj": 0.0459,
+    "calibrated_base": 8.09,
+    "rev_adj": 0.0437,
     "ret_adj": -0.15,
     "cooling_drift": 0.0,
     "sigma_age": 0.0,
     "se_total": 0.0084,
     "age_months": 416.0,
-    "delta": 0.398,
+    "delta": 0.406,
     "rev_score": 8.289,
     "cross_sigma": 1.773,
     "approval": 60.9,
@@ -9077,7 +9077,7 @@
         10.0
       ],
       "conformal_interval_90": [
-        5.95,
+        5.97,
         10.0
       ],
       "margin_95": 2.98,
@@ -9085,8 +9085,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        8.211,
-        8.245
+        8.219,
+        8.253
       ]
     },
     "cultural": {
@@ -9095,15 +9095,15 @@
       "bangumi": 8.1,
       "anidb": 6.21,
       "filmarks": null,
-      "cri": 0.555,
-      "mean_z": 0.522,
+      "cri": 0.541,
+      "mean_z": 0.537,
       "status": "Азиатский фаворит",
       "badge": "Азиатский фаворит",
       "z_scores": {
         "mal": 0.402,
         "anilist": 0.268,
         "bangumi": 1.445,
-        "anidb": -0.026
+        "anidb": 0.032
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -9116,7 +9116,7 @@
         "filmarks"
       ],
       "z_west": 0.3771,
-      "z_east": 0.8565,
+      "z_east": 0.8796,
       "west_share": 0.28,
       "east_share": 0.72
     },
@@ -9201,94 +9201,94 @@
       0.5,
       -0.5
     ],
-    "cult_residual": 1.052,
-    "passion_z": 1.932,
-    "passion_adj": 0.127,
+    "cult_residual": 1.0448,
+    "passion_z": 1.919,
+    "passion_adj": 0.1264,
     "peak_excess": 0.0989,
     "peak_z": 2.997,
     "peak_adj": 0.1629,
     "preset_scores": {
       "curator": {
-        "cqi": 8.228,
-        "cqi_rank": 8.225,
-        "delta": 0.398,
+        "cqi": 8.236,
+        "cqi_rank": 8.233,
+        "delta": 0.406,
         "ci_95": [
-          8.211,
-          8.245
+          8.219,
+          8.253
         ],
-        "calibrated_base": 8.08,
+        "calibrated_base": 8.09,
         "west_share": 0.28,
         "east_share": 0.72,
-        "rev_adj": 0.0459,
+        "rev_adj": 0.0437,
         "ret_adj": -0.15,
-        "passion_adj": 0.127,
+        "passion_adj": 0.1264,
         "peak_adj": 0.1629,
-        "niche_adj": 0.022,
-        "curatorial_adj": 0.2519,
-        "curatorial_compression": -0.0601,
+        "niche_adj": 0.0231,
+        "curatorial_adj": 0.2521,
+        "curatorial_compression": -0.0603,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0084
       },
       "critics": {
-        "cqi": 8.316,
-        "cqi_rank": 8.313,
-        "delta": 0.486,
+        "cqi": 8.33,
+        "cqi_rank": 8.327,
+        "delta": 0.5,
         "ci_95": [
-          8.299,
-          8.333
+          8.313,
+          8.347
         ],
-        "calibrated_base": 8.11,
+        "calibrated_base": 8.13,
         "west_share": 0.18,
         "east_share": 0.82,
-        "rev_adj": 0.055,
+        "rev_adj": 0.049,
         "ret_adj": -0.15,
-        "passion_adj": 0.1549,
+        "passion_adj": 0.1542,
         "peak_adj": 0.1987,
-        "niche_adj": 0.0252,
-        "curatorial_adj": 0.3013,
-        "curatorial_compression": -0.0776,
+        "niche_adj": 0.0264,
+        "curatorial_adj": 0.3015,
+        "curatorial_compression": -0.0778,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0084
       },
       "reviews_first": {
-        "cqi": 8.231,
-        "cqi_rank": 8.228,
-        "delta": 0.401,
+        "cqi": 8.237,
+        "cqi_rank": 8.234,
+        "delta": 0.407,
         "ci_95": [
-          8.214,
-          8.248
+          8.22,
+          8.254
         ],
-        "calibrated_base": 8.05,
+        "calibrated_base": 8.06,
         "west_share": 0.33,
         "east_share": 0.67,
-        "rev_adj": 0.1188,
+        "rev_adj": 0.114,
         "ret_adj": -0.15,
-        "passion_adj": 0.108,
+        "passion_adj": 0.1074,
         "peak_adj": 0.1385,
-        "niche_adj": 0.0189,
-        "curatorial_adj": 0.2126,
-        "curatorial_compression": -0.0527,
+        "niche_adj": 0.0198,
+        "curatorial_adj": 0.2128,
+        "curatorial_compression": -0.0529,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0084
       },
       "hall_of_fame": {
-        "cqi": 7.838,
-        "cqi_rank": 7.827,
-        "delta": 0.008,
+        "cqi": 7.857,
+        "cqi_rank": 7.846,
+        "delta": 0.027,
         "ci_95": [
-          7.821,
-          7.855
+          7.84,
+          7.874
         ],
-        "calibrated_base": 7.96,
+        "calibrated_base": 7.98,
         "west_share": 0.5,
         "east_share": 0.5,
-        "rev_adj": 0.0285,
+        "rev_adj": 0.0267,
         "ret_adj": -0.15,
         "passion_adj": 0.0,
         "peak_adj": 0.0,
@@ -9301,17 +9301,17 @@
         "se_total": 0.0084
       }
     },
-    "niche_adj": 0.022,
-    "curatorial_adj": 0.2519,
-    "curatorial_compression": -0.0601,
+    "niche_adj": 0.0231,
+    "curatorial_adj": 0.2521,
+    "curatorial_compression": -0.0603,
     "edt": {
       "expectation_e": 7.85,
-      "perceived_p": 8.228,
-      "disconfirmation_d": 0.378,
-      "disconfirmation_z": 0.576,
+      "perceived_p": 8.236,
+      "disconfirmation_d": 0.386,
+      "disconfirmation_z": 0.599,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 8.228,
+      "edt_score": 8.236,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -9323,12 +9323,12 @@
     "quality_pct": 94,
     "hype_vs_quality": "+5 над ожиданиями",
     "hype_type": "solid",
-    "genre_delta": 1.45,
+    "genre_delta": 1.46,
     "is_hidden_gem": false,
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 7.83,
-      "final_cqi": 8.228,
+      "final_cqi": 8.236,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -9339,65 +9339,65 @@
         },
         {
           "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": 0.25,
-          "running_total": 8.08,
+          "impact": 0.26,
+          "running_total": 8.09,
           "type": "positive",
           "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, anidb)"
         },
         {
           "feature": "Сигнал рецензий (Student-t IRLS)",
-          "impact": 0.046,
-          "running_total": 8.126,
+          "impact": 0.044,
+          "running_total": 8.134,
           "type": "positive",
           "description": "Центрированный сдвиг по 33 отзывам с Empirical Bayes сжатием"
         },
         {
           "feature": "Удержание аудитории (Статусы)",
           "impact": -0.15,
-          "running_total": 7.976,
+          "running_total": 7.984,
           "type": "negative",
           "description": "Дожитие 60.9% относительно нормы формата"
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.127,
-          "running_total": 8.103,
+          "impact": 0.126,
+          "running_total": 8.11,
           "type": "positive",
-          "description": "Избранное: 11.8% сверх нормы для аудитории корня и балла (Z = +1.93)"
+          "description": "Избранное: 11.8% сверх нормы для аудитории корня и балла (Z = +1.92)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.163,
-          "running_total": 8.266,
+          "running_total": 8.273,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +9.9 п.п. (Z = +3.00)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
-          "impact": 0.022,
-          "running_total": 8.288,
+          "impact": 0.023,
+          "running_total": 8.296,
           "type": "positive",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 20,645)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.06,
-          "running_total": 8.228,
+          "running_total": 8.236,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.228,
-          "running_total": 8.228,
+          "impact": 8.236,
+          "running_total": 8.236,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.228 (Ранг-скор: 8.225)"
+          "description": "Честная точечная оценка качества: 8.236 (Ранг-скор: 8.233)"
         }
       ]
     },
     "topology": {
-      "x": -51.15,
-      "y": -3.36,
+      "x": -51.18,
+      "y": -3.37,
       "z": -15.13,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
@@ -9569,21 +9569,21 @@
       }
     ],
     "timeline_trend": 1.0,
-    "cqi": 8.223,
-    "cqi_rank": 8.216,
-    "cqi_lcb": 8.19,
+    "cqi": 8.232,
+    "cqi_rank": 8.225,
+    "cqi_lcb": 8.199,
     "ci_95": [
-      8.19,
-      8.256
+      8.199,
+      8.265
     ],
-    "calibrated_base": 8.16,
-    "rev_adj": 0.002,
+    "calibrated_base": 8.17,
+    "rev_adj": 0.0013,
     "ret_adj": -0.15,
     "cooling_drift": 0.0,
     "sigma_age": 0.0,
     "se_total": 0.017,
     "age_months": 260.0,
-    "delta": 0.433,
+    "delta": 0.442,
     "rev_score": 8.187,
     "cross_sigma": 1.741,
     "approval": 66.8,
@@ -9636,20 +9636,20 @@
     },
     "conformal_prediction": {
       "conformal_interval_95": [
-        5.98,
+        5.99,
         10.0
       ],
       "conformal_interval_90": [
-        5.98,
+        5.99,
         10.0
       ],
-      "margin_95": 2.01,
+      "margin_95": 2.0,
       "coverage_guaranteed": false,
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        8.19,
-        8.256
+        8.199,
+        8.265
       ]
     },
     "cultural": {
@@ -9658,15 +9658,15 @@
       "bangumi": 8.5,
       "anidb": 6.62,
       "filmarks": 4.0,
-      "cri": 0.549,
-      "mean_z": 0.674,
+      "cri": 0.543,
+      "mean_z": 0.682,
       "status": "Азиатский фаворит",
       "badge": "Азиатский фаворит",
       "z_scores": {
         "mal": 0.35,
         "anilist": 0.289,
         "bangumi": 1.695,
-        "anidb": 0.233,
+        "anidb": 0.272,
         "filmarks": 0.803
       },
       "is_estimated": false,
@@ -9679,7 +9679,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.3505,
-      "z_east": 1.0334,
+      "z_east": 1.0452,
       "west_share": 0.27,
       "east_share": 0.73
     },
@@ -9765,94 +9765,94 @@
       0.5,
       -0.5
     ],
-    "cult_residual": 0.7908,
-    "passion_z": 1.45,
-    "passion_adj": 0.104,
+    "cult_residual": 0.7883,
+    "passion_z": 1.445,
+    "passion_adj": 0.1037,
     "peak_excess": 0.1041,
     "peak_z": 3.146,
     "peak_adj": 0.1651,
     "preset_scores": {
       "curator": {
-        "cqi": 8.223,
-        "cqi_rank": 8.216,
-        "delta": 0.433,
+        "cqi": 8.232,
+        "cqi_rank": 8.225,
+        "delta": 0.442,
         "ci_95": [
-          8.19,
-          8.256
+          8.199,
+          8.265
         ],
-        "calibrated_base": 8.16,
+        "calibrated_base": 8.17,
         "west_share": 0.27,
         "east_share": 0.73,
-        "rev_adj": 0.002,
+        "rev_adj": 0.0013,
         "ret_adj": -0.15,
-        "passion_adj": 0.104,
+        "passion_adj": 0.1037,
         "peak_adj": 0.1651,
         "niche_adj": 0.0119,
-        "curatorial_adj": 0.2351,
-        "curatorial_compression": -0.0459,
+        "curatorial_adj": 0.2349,
+        "curatorial_compression": -0.0458,
         "b_seq": 0.024,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.017
       },
       "critics": {
-        "cqi": 8.322,
-        "cqi_rank": 8.317,
-        "delta": 0.532,
+        "cqi": 8.334,
+        "cqi_rank": 8.329,
+        "delta": 0.544,
         "ci_95": [
-          8.289,
-          8.355
+          8.301,
+          8.367
         ],
-        "calibrated_base": 8.206,
+        "calibrated_base": 8.22,
         "west_share": 0.18,
         "east_share": 0.82,
-        "rev_adj": -0.0021,
+        "rev_adj": -0.0037,
         "ret_adj": -0.15,
-        "passion_adj": 0.1269,
+        "passion_adj": 0.1265,
         "peak_adj": 0.2014,
         "niche_adj": 0.0136,
-        "curatorial_adj": 0.2822,
-        "curatorial_compression": -0.0597,
+        "curatorial_adj": 0.282,
+        "curatorial_compression": -0.0596,
         "b_seq": 0.014,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.017
       },
       "reviews_first": {
-        "cqi": 8.177,
-        "cqi_rank": 8.171,
-        "delta": 0.387,
+        "cqi": 8.185,
+        "cqi_rank": 8.179,
+        "delta": 0.395,
         "ci_95": [
-          8.144,
-          8.21
+          8.152,
+          8.218
         ],
-        "calibrated_base": 8.13,
+        "calibrated_base": 8.14,
         "west_share": 0.32,
         "east_share": 0.68,
-        "rev_adj": 0.0128,
+        "rev_adj": 0.0106,
         "ret_adj": -0.15,
-        "passion_adj": 0.0884,
+        "passion_adj": 0.0881,
         "peak_adj": 0.1403,
         "niche_adj": 0.0102,
-        "curatorial_adj": 0.1986,
-        "curatorial_compression": -0.0403,
+        "curatorial_adj": 0.1985,
+        "curatorial_compression": -0.0402,
         "b_seq": 0.014,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.017
       },
       "hall_of_fame": {
-        "cqi": 7.768,
-        "cqi_rank": 7.747,
-        "delta": -0.022,
+        "cqi": 7.775,
+        "cqi_rank": 7.754,
+        "delta": -0.015,
         "ci_95": [
-          7.735,
-          7.801
+          7.742,
+          7.808
         ],
-        "calibrated_base": 8.023,
+        "calibrated_base": 8.03,
         "west_share": 0.5,
         "east_share": 0.5,
-        "rev_adj": 0.0031,
+        "rev_adj": 0.003,
         "ret_adj": -0.15,
         "passion_adj": 0.0,
         "peak_adj": 0.0,
@@ -9866,16 +9866,16 @@
       }
     },
     "niche_adj": 0.0119,
-    "curatorial_adj": 0.2351,
-    "curatorial_compression": -0.0459,
+    "curatorial_adj": 0.2349,
+    "curatorial_compression": -0.0458,
     "edt": {
       "expectation_e": 7.78,
-      "perceived_p": 8.223,
-      "disconfirmation_d": 0.443,
-      "disconfirmation_z": 0.764,
+      "perceived_p": 8.232,
+      "disconfirmation_d": 0.452,
+      "disconfirmation_z": 0.79,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 8.223,
+      "edt_score": 8.232,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -9887,12 +9887,12 @@
     "quality_pct": 94,
     "hype_vs_quality": "+46 мест над хайпом",
     "hype_type": "gem",
-    "genre_delta": 0.99,
+    "genre_delta": 1.0,
     "is_hidden_gem": false,
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 7.79,
-      "final_cqi": 8.223,
+      "final_cqi": 8.232,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -9903,79 +9903,72 @@
         },
         {
           "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": 0.37,
-          "running_total": 8.16,
+          "impact": 0.38,
+          "running_total": 8.17,
           "type": "positive",
           "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, anidb, filmarks)"
         },
         {
-          "feature": "Сигнал рецензий (Student-t IRLS)",
-          "impact": 0.002,
-          "running_total": 8.162,
-          "type": "positive",
-          "description": "Центрированный сдвиг по 3 отзывам с Empirical Bayes сжатием"
-        },
-        {
           "feature": "Удержание аудитории (Статусы)",
           "impact": -0.15,
-          "running_total": 8.012,
+          "running_total": 8.02,
           "type": "negative",
           "description": "Дожитие 66.8% относительно нормы формата"
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.104,
-          "running_total": 8.116,
+          "running_total": 8.124,
           "type": "positive",
           "description": "Избранное: 8.9% сверх нормы для аудитории корня и балла (Z = +1.45)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.165,
-          "running_total": 8.281,
+          "running_total": 8.289,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +10.4 п.п. (Z = +3.15)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": 0.012,
-          "running_total": 8.293,
+          "running_total": 8.301,
           "type": "positive",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 14,960)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.046,
-          "running_total": 8.247,
+          "running_total": 8.255,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
-          "impact": -0.024,
-          "running_total": 8.223,
+          "impact": -0.023,
+          "running_total": 8.232,
           "type": "negative",
           "description": "Компенсация ошибки выжившего (дожитие r = 0.55)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.223,
-          "running_total": 8.223,
+          "impact": 8.232,
+          "running_total": 8.232,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.223 (Ранг-скор: 8.216)"
+          "description": "Честная точечная оценка качества: 8.232 (Ранг-скор: 8.225)"
         }
       ]
     },
     "topology": {
-      "x": -55.76,
+      "x": -55.79,
       "y": 2.2,
-      "z": -1.85,
+      "z": -1.84,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
     },
     "is_dpp_diverse_pick": false,
-    "kemeny_rank": 33,
+    "kemeny_rank": 32,
     "image": "/posters/8687.jpg"
   },
   {
@@ -10188,21 +10181,21 @@
         "count": 6
       }
     ],
-    "cqi": 8.301,
-    "cqi_rank": 8.21,
-    "cqi_lcb": 7.853,
+    "cqi": 8.292,
+    "cqi_rank": 8.201,
+    "cqi_lcb": 7.844,
     "ci_95": [
-      7.853,
-      8.749
+      7.844,
+      8.74
     ],
-    "calibrated_base": 8.46,
-    "rev_adj": -0.0447,
+    "calibrated_base": 8.45,
+    "rev_adj": -0.0437,
     "ret_adj": 0.0289,
-    "cooling_drift": 0.0163,
+    "cooling_drift": 0.0156,
     "sigma_age": 0.2283,
     "se_total": 0.2284,
     "age_months": 0.5,
-    "delta": -0.279,
+    "delta": -0.288,
     "rev_score": 8.03,
     "cross_sigma": 1.217,
     "approval": 98.9,
@@ -10262,13 +10255,13 @@
         5.0,
         10.0
       ],
-      "margin_95": 3.36,
+      "margin_95": 3.35,
       "coverage_guaranteed": false,
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.853,
-        8.749
+        7.844,
+        8.74
       ]
     },
     "cultural": {
@@ -10277,15 +10270,15 @@
       "bangumi": 7.3,
       "anidb": 8.98,
       "filmarks": 4.1,
-      "cri": 0.278,
-      "mean_z": 1.257,
+      "cri": 0.256,
+      "mean_z": 1.244,
       "status": "Высокий консенсус",
       "badge": "Высокий консенсус",
       "z_scores": {
         "mal": 1.375,
         "anilist": 1.236,
         "bangumi": 0.944,
-        "anidb": 1.719,
+        "anidb": 1.652,
         "filmarks": 1.012
       },
       "is_estimated": false,
@@ -10298,7 +10291,7 @@
       ],
       "missing_platforms": [],
       "z_west": 1.5619,
-      "z_east": 1.1937,
+      "z_east": 1.1736,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -10384,56 +10377,56 @@
       0.0,
       0.6
     ],
-    "cult_residual": -0.3239,
-    "passion_z": -0.608,
-    "passion_adj": -0.0486,
+    "cult_residual": -0.3207,
+    "passion_z": -0.603,
+    "passion_adj": -0.0481,
     "peak_excess": -0.0223,
     "peak_z": -0.475,
     "peak_adj": -0.042,
     "preset_scores": {
       "curator": {
-        "cqi": 8.301,
-        "cqi_rank": 8.21,
-        "delta": -0.279,
+        "cqi": 8.292,
+        "cqi_rank": 8.201,
+        "delta": -0.288,
         "ci_95": [
-          7.853,
-          8.749
+          7.844,
+          8.74
         ],
-        "calibrated_base": 8.46,
+        "calibrated_base": 8.45,
         "west_share": 0.35,
         "east_share": 0.65,
-        "rev_adj": -0.0447,
+        "rev_adj": -0.0437,
         "ret_adj": 0.0289,
-        "passion_adj": -0.0486,
+        "passion_adj": -0.0481,
         "peak_adj": -0.042,
-        "niche_adj": 0.0319,
-        "curatorial_adj": -0.0581,
+        "niche_adj": 0.0309,
+        "curatorial_adj": -0.0586,
         "curatorial_compression": 0.0005,
         "b_seq": 0.069,
-        "cooling_drift": 0.0163,
+        "cooling_drift": 0.0156,
         "sigma_age": 0.2283,
         "se_total": 0.2284
       },
       "critics": {
-        "cqi": 8.282,
-        "cqi_rank": 8.213,
-        "delta": -0.298,
+        "cqi": 8.274,
+        "cqi_rank": 8.205,
+        "delta": -0.306,
         "ci_95": [
-          7.834,
-          8.73
+          7.826,
+          8.722
         ],
-        "calibrated_base": 8.44,
+        "calibrated_base": 8.43,
         "west_share": 0.25,
         "east_share": 0.75,
-        "rev_adj": -0.0634,
+        "rev_adj": -0.0619,
         "ret_adj": 0.0289,
-        "passion_adj": -0.0593,
+        "passion_adj": -0.0587,
         "peak_adj": -0.0512,
-        "niche_adj": 0.0365,
-        "curatorial_adj": -0.0733,
+        "niche_adj": 0.0353,
+        "curatorial_adj": -0.0738,
         "curatorial_compression": 0.0008,
         "b_seq": 0.041,
-        "cooling_drift": 0.009,
+        "cooling_drift": 0.0086,
         "sigma_age": 0.2283,
         "se_total": 0.2284
       },
@@ -10450,28 +10443,28 @@
         "east_share": 0.6,
         "rev_adj": -0.1256,
         "ret_adj": 0.0289,
-        "passion_adj": -0.0413,
+        "passion_adj": -0.0409,
         "peak_adj": -0.0357,
-        "niche_adj": 0.0274,
-        "curatorial_adj": -0.0492,
-        "curatorial_compression": 0.0004,
+        "niche_adj": 0.0265,
+        "curatorial_adj": -0.0497,
+        "curatorial_compression": 0.0005,
         "b_seq": 0.041,
-        "cooling_drift": 0.0098,
+        "cooling_drift": 0.0097,
         "sigma_age": 0.2283,
         "se_total": 0.2284
       },
       "hall_of_fame": {
-        "cqi": 8.288,
-        "cqi_rank": 8.002,
-        "delta": -0.292,
+        "cqi": 8.281,
+        "cqi_rank": 7.995,
+        "delta": -0.299,
         "ci_95": [
-          7.84,
-          8.736
+          7.833,
+          8.729
         ],
-        "calibrated_base": 8.489,
+        "calibrated_base": 8.48,
         "west_share": 0.5,
         "east_share": 0.5,
-        "rev_adj": -0.0133,
+        "rev_adj": -0.013,
         "ret_adj": 0.0289,
         "passion_adj": -0.0,
         "peak_adj": -0.0,
@@ -10479,22 +10472,22 @@
         "curatorial_adj": 0.0,
         "curatorial_compression": 0.0,
         "b_seq": 0.188,
-        "cooling_drift": 0.0285,
+        "cooling_drift": 0.0273,
         "sigma_age": 0.2283,
         "se_total": 0.2284
       }
     },
-    "niche_adj": 0.0319,
-    "curatorial_adj": -0.0581,
+    "niche_adj": 0.0309,
+    "curatorial_adj": -0.0586,
     "curatorial_compression": 0.0005,
     "edt": {
       "expectation_e": 8.21,
-      "perceived_p": 8.301,
-      "disconfirmation_d": 0.091,
-      "disconfirmation_z": -0.253,
+      "perceived_p": 8.292,
+      "disconfirmation_d": 0.082,
+      "disconfirmation_z": -0.279,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 8.301,
+      "edt_score": 8.292,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -10506,12 +10499,12 @@
     "quality_pct": 93,
     "hype_vs_quality": "-8 мест ниже хайпа",
     "hype_type": "polar",
-    "genre_delta": 0.99,
+    "genre_delta": 0.98,
     "is_hidden_gem": false,
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 8.58,
-      "final_cqi": 8.301,
+      "final_cqi": 8.292,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -10522,73 +10515,73 @@
         },
         {
           "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": -0.12,
-          "running_total": 8.46,
+          "impact": -0.13,
+          "running_total": 8.45,
           "type": "negative",
           "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, anidb, filmarks)"
         },
         {
           "feature": "Сигнал рецензий (Student-t IRLS)",
-          "impact": -0.045,
-          "running_total": 8.415,
+          "impact": -0.044,
+          "running_total": 8.406,
           "type": "negative",
           "description": "Центрированный сдвиг по 6 отзывам с Empirical Bayes сжатием"
         },
         {
           "feature": "Удержание аудитории (Статусы)",
           "impact": 0.029,
-          "running_total": 8.444,
+          "running_total": 8.435,
           "type": "positive",
           "description": "Дожитие 98.9% относительно нормы формата"
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": -0.049,
-          "running_total": 8.396,
+          "impact": -0.048,
+          "running_total": 8.387,
           "type": "negative",
-          "description": "Избранное: 4.9% сверх нормы для аудитории корня и балла (Z = -0.61)"
+          "description": "Избранное: 4.9% сверх нормы для аудитории корня и балла (Z = -0.60)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": -0.042,
-          "running_total": 8.354,
+          "running_total": 8.345,
           "type": "negative",
           "description": "Доля 10/10 относительно среднего без WAR-атак: -2.2 п.п. (Z = -0.47)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
-          "impact": 0.032,
-          "running_total": 8.386,
+          "impact": 0.031,
+          "running_total": 8.376,
           "type": "positive",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 353,949)"
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
           "impact": -0.069,
-          "running_total": 8.316,
+          "running_total": 8.307,
           "type": "negative",
           "description": "Компенсация ошибки выжившего (дожитие r = 0.353)"
         },
         {
           "feature": "Поправка на возраст / остывание",
           "impact": -0.015,
-          "running_total": 8.301,
+          "running_total": 8.292,
           "type": "negative",
           "description": "Эмпирическое остывание нового релиза (возраст 0.5 мес.)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.301,
-          "running_total": 8.301,
+          "impact": 8.292,
+          "running_total": 8.292,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.301 (Ранг-скор: 8.210)"
+          "description": "Честная точечная оценка качества: 8.292 (Ранг-скор: 8.201)"
         }
       ]
     },
     "topology": {
-      "x": -70.62,
-      "y": 8.95,
-      "z": -11.62,
+      "x": -70.56,
+      "y": 8.91,
+      "z": -11.68,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -11193,7 +11186,7 @@
     "quality_pct": 93,
     "hype_vs_quality": "+18 мест над хайпом",
     "hype_type": "gem",
-    "genre_delta": 1.09,
+    "genre_delta": 1.1,
     "is_hidden_gem": false,
     "gem_bonus": 0.0,
     "shap": {
@@ -11275,7 +11268,7 @@
     "topology": {
       "x": -55.79,
       "y": 6.55,
-      "z": -6.11,
+      "z": -6.15,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -11854,7 +11847,7 @@
     "topology": {
       "x": -66.65,
       "y": 13.72,
-      "z": -13.12,
+      "z": -13.14,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -12484,7 +12477,7 @@
     "topology": {
       "x": -52.88,
       "y": 5.2,
-      "z": -16.05,
+      "z": -16.08,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -13308,7 +13301,7 @@
       "bangumi": 7.0,
       "anidb": 7.45,
       "filmarks": 4.1,
-      "cri": 0.114,
+      "cri": 0.113,
       "mean_z": 0.87,
       "status": "Высокий интерес",
       "badge": "Одобрение аудитории",
@@ -13316,7 +13309,7 @@
         "mal": 0.999,
         "anilist": 0.827,
         "bangumi": 0.757,
-        "anidb": 0.755,
+        "anidb": 0.757,
         "filmarks": 1.012
       },
       "is_estimated": false,
@@ -13329,7 +13322,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.9561,
-      "z_east": 0.8201,
+      "z_east": 0.8207,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -13436,8 +13429,8 @@
         "ret_adj": 0.0222,
         "passion_adj": 0.0794,
         "peak_adj": -0.1022,
-        "niche_adj": 0.0193,
-        "curatorial_adj": -0.0035,
+        "niche_adj": 0.0195,
+        "curatorial_adj": -0.0033,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0039,
@@ -13445,48 +13438,48 @@
         "se_total": 0.1811
       },
       "critics": {
-        "cqi": 8.133,
-        "cqi_rank": 8.079,
-        "delta": -0.157,
+        "cqi": 8.135,
+        "cqi_rank": 8.081,
+        "delta": -0.155,
         "ci_95": [
-          7.778,
-          8.488
+          7.78,
+          8.49
         ],
-        "calibrated_base": 8.177,
+        "calibrated_base": 8.179,
         "west_share": 0.25,
         "east_share": 0.75,
-        "rev_adj": -0.0591,
+        "rev_adj": -0.0597,
         "ret_adj": 0.0222,
         "passion_adj": 0.0969,
         "peak_adj": -0.1247,
-        "niche_adj": 0.0221,
-        "curatorial_adj": -0.0057,
+        "niche_adj": 0.0224,
+        "curatorial_adj": -0.0054,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
-        "cooling_drift": 0.0015,
+        "cooling_drift": 0.0016,
         "sigma_age": 0.181,
         "se_total": 0.1811
       },
       "reviews_first": {
-        "cqi": 8.104,
-        "cqi_rank": 8.041,
-        "delta": -0.186,
+        "cqi": 8.105,
+        "cqi_rank": 8.042,
+        "delta": -0.185,
         "ci_95": [
-          7.749,
-          8.459
+          7.75,
+          8.46
         ],
-        "calibrated_base": 8.183,
+        "calibrated_base": 8.185,
         "west_share": 0.4,
         "east_share": 0.6,
-        "rev_adj": -0.0983,
+        "rev_adj": -0.0993,
         "ret_adj": 0.0222,
         "passion_adj": 0.0675,
         "peak_adj": -0.0869,
-        "niche_adj": 0.0166,
-        "curatorial_adj": -0.0028,
+        "niche_adj": 0.0168,
+        "curatorial_adj": -0.0026,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
-        "cooling_drift": 0.0002,
+        "cooling_drift": 0.0003,
         "sigma_age": 0.181,
         "se_total": 0.1811
       },
@@ -13514,8 +13507,8 @@
         "se_total": 0.1811
       }
     },
-    "niche_adj": 0.0193,
-    "curatorial_adj": -0.0035,
+    "niche_adj": 0.0195,
+    "curatorial_adj": -0.0033,
     "curatorial_compression": 0.0,
     "edt": {
       "expectation_e": 7.86,
@@ -13611,7 +13604,7 @@
     "topology": {
       "x": -64.22,
       "y": 10.26,
-      "z": -7.19,
+      "z": -7.21,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -14144,7 +14137,7 @@
     "topology": {
       "x": -56.1,
       "y": 5.88,
-      "z": 3.6,
+      "z": 3.59,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -14625,7 +14618,7 @@
     "quality_pct": 90,
     "hype_vs_quality": "+63 мест над хайпом",
     "hype_type": "gem",
-    "genre_delta": 0.93,
+    "genre_delta": 0.94,
     "is_hidden_gem": false,
     "gem_bonus": 0.0,
     "shap": {
@@ -14707,7 +14700,7 @@
     "topology": {
       "x": -69.11,
       "y": 15.75,
-      "z": 5.89,
+      "z": 5.86,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -15083,7 +15076,7 @@
     "quality_pct": 89,
     "hype_vs_quality": "+86 мест над хайпом",
     "hype_type": "gem",
-    "genre_delta": 0.94,
+    "genre_delta": 0.95,
     "is_hidden_gem": false,
     "gem_bonus": 0.0,
     "shap": {
@@ -15144,7 +15137,7 @@
     "topology": {
       "x": -66.23,
       "y": 29.66,
-      "z": 9.05,
+      "z": 9.01,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -15603,7 +15596,7 @@
     "topology": {
       "x": -64.65,
       "y": 6.04,
-      "z": 20.87,
+      "z": 20.86,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -16064,8 +16057,8 @@
     },
     "topology": {
       "x": -65.14,
-      "y": 9.93,
-      "z": 19.86,
+      "y": 9.94,
+      "z": 19.84,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -16546,21 +16539,21 @@
         "count": 20
       }
     ],
-    "cqi": 7.991,
-    "cqi_rank": 7.9,
-    "cqi_lcb": 7.543,
+    "cqi": 8.008,
+    "cqi_rank": 7.917,
+    "cqi_lcb": 7.56,
     "ci_95": [
-      7.543,
-      8.439
+      7.56,
+      8.456
     ],
-    "calibrated_base": 7.81,
-    "rev_adj": 0.132,
+    "calibrated_base": 7.83,
+    "rev_adj": 0.1288,
     "ret_adj": 0.0,
     "cooling_drift": 0.0,
     "sigma_age": 0.2283,
     "se_total": 0.2287,
     "age_months": 0.5,
-    "delta": 0.161,
+    "delta": 0.178,
     "rev_score": 8.518,
     "cross_sigma": 2.113,
     "approval": 95.5,
@@ -16617,16 +16610,16 @@
         10.0
       ],
       "conformal_interval_90": [
-        5.88,
+        5.92,
         10.0
       ],
-      "margin_95": 4.94,
+      "margin_95": 4.96,
       "coverage_guaranteed": false,
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.543,
-        8.439
+        7.56,
+        8.456
       ]
     },
     "cultural": {
@@ -16635,15 +16628,15 @@
       "bangumi": 7.8,
       "anidb": 5.6,
       "filmarks": 3.8,
-      "cri": 0.543,
-      "mean_z": 0.343,
+      "cri": 0.52,
+      "mean_z": 0.36,
       "status": "Умеренный консенсус",
       "badge": "Международный релиз",
       "z_scores": {
         "mal": 0.402,
         "anilist": 0.081,
         "bangumi": 1.257,
-        "anidb": -0.41,
+        "anidb": -0.325,
         "filmarks": 0.386
       },
       "is_estimated": false,
@@ -16656,9 +16649,9 @@
       ],
       "missing_platforms": [],
       "z_west": 0.2649,
-      "z_east": 0.5392,
-      "west_share": 0.31,
-      "east_share": 0.69
+      "z_east": 0.5648,
+      "west_share": 0.3,
+      "east_share": 0.7
     },
     "multicultural_quotes": {
       "mal": "I love crude humor You can just say \"boobs, dick, tiddies and honkers\" and I would probably laugh and this anime is riddled with crude humor, even in the transitional scenes and the background if you look hard enough The crude humor itself is not really the type that wants a general or wider audience to laugh along with it ,It's not meant to appeal...",
@@ -16742,30 +16735,30 @@
       0.5,
       -0.5
     ],
-    "cult_residual": -0.2893,
-    "passion_z": -0.545,
-    "passion_adj": -0.0437,
+    "cult_residual": -0.2929,
+    "passion_z": -0.551,
+    "passion_adj": -0.0442,
     "peak_excess": 0.0324,
     "peak_z": 1.091,
     "peak_adj": 0.0895,
     "preset_scores": {
       "curator": {
-        "cqi": 7.991,
-        "cqi_rank": 7.9,
-        "delta": 0.161,
+        "cqi": 8.008,
+        "cqi_rank": 7.917,
+        "delta": 0.178,
         "ci_95": [
-          7.543,
-          8.439
+          7.56,
+          8.456
         ],
-        "calibrated_base": 7.81,
-        "west_share": 0.31,
-        "east_share": 0.69,
-        "rev_adj": 0.132,
+        "calibrated_base": 7.83,
+        "west_share": 0.3,
+        "east_share": 0.7,
+        "rev_adj": 0.1288,
         "ret_adj": 0.0,
-        "passion_adj": -0.0437,
+        "passion_adj": -0.0442,
         "peak_adj": 0.0895,
-        "niche_adj": 0.0031,
-        "curatorial_adj": 0.0486,
+        "niche_adj": 0.0041,
+        "curatorial_adj": 0.0491,
         "curatorial_compression": -0.0003,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -16773,22 +16766,22 @@
         "se_total": 0.2287
       },
       "critics": {
-        "cqi": 8.068,
-        "cqi_rank": 7.999,
-        "delta": 0.238,
+        "cqi": 8.077,
+        "cqi_rank": 8.008,
+        "delta": 0.247,
         "ci_95": [
-          7.62,
-          8.516
+          7.629,
+          8.525
         ],
-        "calibrated_base": 7.83,
-        "west_share": 0.21,
-        "east_share": 0.79,
-        "rev_adj": 0.1793,
+        "calibrated_base": 7.84,
+        "west_share": 0.2,
+        "east_share": 0.8,
+        "rev_adj": 0.1771,
         "ret_adj": 0.0,
-        "passion_adj": -0.0533,
+        "passion_adj": -0.0539,
         "peak_adj": 0.1092,
-        "niche_adj": 0.0036,
-        "curatorial_adj": 0.0591,
+        "niche_adj": 0.0047,
+        "curatorial_adj": 0.0596,
         "curatorial_compression": -0.0004,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -16796,40 +16789,40 @@
         "se_total": 0.2287
       },
       "reviews_first": {
-        "cqi": 8.152,
-        "cqi_rank": 8.072,
-        "delta": 0.322,
+        "cqi": 8.153,
+        "cqi_rank": 8.073,
+        "delta": 0.323,
         "ci_95": [
-          7.704,
-          8.6
+          7.705,
+          8.601
         ],
-        "calibrated_base": 7.81,
-        "west_share": 0.36,
-        "east_share": 0.64,
-        "rev_adj": 0.3036,
+        "calibrated_base": 7.811,
+        "west_share": 0.35,
+        "east_share": 0.65,
+        "rev_adj": 0.3032,
         "ret_adj": 0.0,
-        "passion_adj": -0.0371,
+        "passion_adj": -0.0376,
         "peak_adj": 0.0761,
-        "niche_adj": 0.0028,
-        "curatorial_adj": 0.0414,
+        "niche_adj": 0.0036,
+        "curatorial_adj": 0.0418,
         "curatorial_compression": -0.0003,
         "b_seq": 0.0,
-        "cooling_drift": 0.0031,
+        "cooling_drift": 0.0032,
         "sigma_age": 0.2283,
         "se_total": 0.2287
       },
       "hall_of_fame": {
-        "cqi": 7.842,
-        "cqi_rank": 7.556,
-        "delta": 0.012,
+        "cqi": 7.851,
+        "cqi_rank": 7.565,
+        "delta": 0.021,
         "ci_95": [
-          7.394,
-          8.29
+          7.403,
+          8.299
         ],
-        "calibrated_base": 7.79,
+        "calibrated_base": 7.8,
         "west_share": 0.5,
         "east_share": 0.5,
-        "rev_adj": 0.0518,
+        "rev_adj": 0.0511,
         "ret_adj": 0.0,
         "passion_adj": -0.0,
         "peak_adj": 0.0,
@@ -16842,17 +16835,17 @@
         "se_total": 0.2287
       }
     },
-    "niche_adj": 0.0031,
-    "curatorial_adj": 0.0486,
+    "niche_adj": 0.0041,
+    "curatorial_adj": 0.0491,
     "curatorial_compression": -0.0003,
     "edt": {
       "expectation_e": 7.87,
-      "perceived_p": 7.991,
-      "disconfirmation_d": 0.121,
-      "disconfirmation_z": -0.166,
+      "perceived_p": 8.008,
+      "disconfirmation_d": 0.138,
+      "disconfirmation_z": -0.117,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 7.991,
+      "edt_score": 8.008,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -16864,12 +16857,12 @@
     "quality_pct": 87,
     "hype_vs_quality": "-9 мест ниже хайпа",
     "hype_type": "polar",
-    "genre_delta": 1.21,
+    "genre_delta": 1.23,
     "is_hidden_gem": false,
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 7.83,
-      "final_cqi": 7.991,
+      "final_cqi": 8.008,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -16879,53 +16872,46 @@
           "description": "Официальный рейтинг MyAnimeList (7.83)"
         },
         {
-          "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": -0.02,
-          "running_total": 7.81,
-          "type": "negative",
-          "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, anidb, filmarks)"
-        },
-        {
           "feature": "Сигнал рецензий (Student-t IRLS)",
-          "impact": 0.132,
-          "running_total": 7.942,
+          "impact": 0.129,
+          "running_total": 7.959,
           "type": "positive",
           "description": "Центрированный сдвиг по 20 отзывам с Empirical Bayes сжатием"
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": -0.044,
-          "running_total": 7.898,
+          "running_total": 7.915,
           "type": "negative",
           "description": "Избранное: 3.3% сверх нормы для аудитории корня и балла (Z = -0.55)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.089,
-          "running_total": 7.988,
+          "running_total": 8.004,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +3.2 п.п. (Z = +1.09)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
-          "impact": 0.003,
-          "running_total": 7.991,
+          "impact": 0.004,
+          "running_total": 8.008,
           "type": "positive",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 65,995)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 7.991,
-          "running_total": 7.991,
+          "impact": 8.008,
+          "running_total": 8.008,
           "type": "total",
-          "description": "Честная точечная оценка качества: 7.991 (Ранг-скор: 7.900)"
+          "description": "Честная точечная оценка качества: 8.008 (Ранг-скор: 7.917)"
         }
       ]
     },
     "topology": {
-      "x": -57.95,
-      "y": -9.41,
-      "z": -10.17,
+      "x": -58.01,
+      "y": -9.42,
+      "z": -10.19,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -17498,7 +17484,7 @@
     "topology": {
       "x": -53.36,
       "y": 10.38,
-      "z": 0.61,
+      "z": 0.6,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -18018,8 +18004,8 @@
     },
     "topology": {
       "x": -61.22,
-      "y": -14.24,
-      "z": 2.92,
+      "y": -14.23,
+      "z": 2.93,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -18861,21 +18847,21 @@
       }
     ],
     "timeline_trend": 0.33,
-    "cqi": 7.789,
-    "cqi_rank": 7.782,
-    "cqi_lcb": 7.757,
+    "cqi": 7.798,
+    "cqi_rank": 7.791,
+    "cqi_lcb": 7.766,
     "ci_95": [
-      7.757,
-      7.821
+      7.766,
+      7.83
     ],
-    "calibrated_base": 7.68,
-    "rev_adj": 0.0272,
+    "calibrated_base": 7.69,
+    "rev_adj": 0.0257,
     "ret_adj": -0.0307,
     "cooling_drift": 0.0,
     "sigma_age": 0.0,
     "se_total": 0.0165,
     "age_months": 44.0,
-    "delta": 0.409,
+    "delta": 0.418,
     "rev_score": 7.857,
     "cross_sigma": 1.748,
     "approval": 73.6,
@@ -18940,8 +18926,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.757,
-        7.821
+        7.766,
+        7.83
       ]
     },
     "cultural": {
@@ -18950,15 +18936,15 @@
       "bangumi": 6.9,
       "anidb": 5.97,
       "filmarks": 3.9,
-      "cri": 0.407,
-      "mean_z": 0.147,
+      "cri": 0.397,
+      "mean_z": 0.161,
       "status": "Умеренный консенсус",
       "badge": "Международный релиз",
       "z_scores": {
         "mal": -0.182,
         "anilist": -0.195,
         "bangumi": 0.694,
-        "anidb": -0.177,
+        "anidb": -0.108,
         "filmarks": 0.595
       },
       "is_estimated": false,
@@ -18971,7 +18957,7 @@
       ],
       "missing_platforms": [],
       "z_west": -0.2428,
-      "z_east": 0.4079,
+      "z_east": 0.4285,
       "west_share": 0.27,
       "east_share": 0.73
     },
@@ -19057,30 +19043,30 @@
       0.5,
       0.0
     ],
-    "cult_residual": 0.5376,
-    "passion_z": 0.982,
-    "passion_adj": 0.0754,
+    "cult_residual": 0.534,
+    "passion_z": 0.976,
+    "passion_adj": 0.075,
     "peak_excess": 0.0119,
     "peak_z": 0.503,
     "peak_adj": 0.0443,
     "preset_scores": {
       "curator": {
-        "cqi": 7.789,
-        "cqi_rank": 7.782,
-        "delta": 0.409,
+        "cqi": 7.798,
+        "cqi_rank": 7.791,
+        "delta": 0.418,
         "ci_95": [
-          7.757,
-          7.821
+          7.766,
+          7.83
         ],
-        "calibrated_base": 7.68,
+        "calibrated_base": 7.69,
         "west_share": 0.27,
         "east_share": 0.73,
-        "rev_adj": 0.0272,
+        "rev_adj": 0.0257,
         "ret_adj": -0.0307,
-        "passion_adj": 0.0754,
+        "passion_adj": 0.075,
         "peak_adj": 0.0443,
-        "niche_adj": -0.0031,
-        "curatorial_adj": 0.1127,
+        "niche_adj": -0.0029,
+        "curatorial_adj": 0.1125,
         "curatorial_compression": -0.0039,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -19088,22 +19074,22 @@
         "se_total": 0.0165
       },
       "critics": {
-        "cqi": 7.842,
-        "cqi_rank": 7.837,
-        "delta": 0.462,
+        "cqi": 7.855,
+        "cqi_rank": 7.85,
+        "delta": 0.475,
         "ci_95": [
-          7.81,
-          7.874
+          7.823,
+          7.887
         ],
-        "calibrated_base": 7.7,
+        "calibrated_base": 7.717,
         "west_share": 0.18,
         "east_share": 0.82,
-        "rev_adj": 0.035,
+        "rev_adj": 0.0312,
         "ret_adj": -0.0307,
-        "passion_adj": 0.092,
+        "passion_adj": 0.0915,
         "peak_adj": 0.054,
-        "niche_adj": -0.0035,
-        "curatorial_adj": 0.1373,
+        "niche_adj": -0.0032,
+        "curatorial_adj": 0.1371,
         "curatorial_compression": -0.0052,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -19111,40 +19097,40 @@
         "se_total": 0.0165
       },
       "reviews_first": {
-        "cqi": 7.796,
-        "cqi_rank": 7.79,
-        "delta": 0.416,
+        "cqi": 7.802,
+        "cqi_rank": 7.796,
+        "delta": 0.422,
         "ci_95": [
-          7.764,
-          7.828
+          7.77,
+          7.834
         ],
-        "calibrated_base": 7.65,
+        "calibrated_base": 7.66,
         "west_share": 0.32,
         "east_share": 0.68,
-        "rev_adj": 0.0813,
+        "rev_adj": 0.0774,
         "ret_adj": -0.0307,
-        "passion_adj": 0.0641,
+        "passion_adj": 0.0638,
         "peak_adj": 0.0377,
-        "niche_adj": -0.0026,
-        "curatorial_adj": 0.0957,
-        "curatorial_compression": -0.0035,
+        "niche_adj": -0.0024,
+        "curatorial_adj": 0.0955,
+        "curatorial_compression": -0.0034,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0165
       },
       "hall_of_fame": {
-        "cqi": 7.553,
-        "cqi_rank": 7.532,
-        "delta": 0.173,
+        "cqi": 7.563,
+        "cqi_rank": 7.542,
+        "delta": 0.183,
         "ci_95": [
-          7.521,
-          7.585
+          7.531,
+          7.595
         ],
-        "calibrated_base": 7.57,
+        "calibrated_base": 7.58,
         "west_share": 0.5,
         "east_share": 0.5,
-        "rev_adj": 0.014,
+        "rev_adj": 0.0135,
         "ret_adj": -0.0307,
         "passion_adj": 0.0,
         "peak_adj": 0.0,
@@ -19157,17 +19143,17 @@
         "se_total": 0.0165
       }
     },
-    "niche_adj": -0.0031,
-    "curatorial_adj": 0.1127,
+    "niche_adj": -0.0029,
+    "curatorial_adj": 0.1125,
     "curatorial_compression": -0.0039,
     "edt": {
       "expectation_e": 7.66,
-      "perceived_p": 7.789,
-      "disconfirmation_d": 0.129,
-      "disconfirmation_z": -0.143,
+      "perceived_p": 7.798,
+      "disconfirmation_d": 0.138,
+      "disconfirmation_z": -0.117,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 7.789,
+      "edt_score": 7.798,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -19179,12 +19165,12 @@
     "quality_pct": 85,
     "hype_vs_quality": "+8 мест над хайпом",
     "hype_type": "gem",
-    "genre_delta": 0.63,
+    "genre_delta": 0.64,
     "is_hidden_gem": false,
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 7.38,
-      "final_cqi": 7.789,
+      "final_cqi": 7.798,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -19195,72 +19181,72 @@
         },
         {
           "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": 0.3,
-          "running_total": 7.68,
+          "impact": 0.31,
+          "running_total": 7.69,
           "type": "positive",
           "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, anidb, filmarks)"
         },
         {
           "feature": "Сигнал рецензий (Student-t IRLS)",
-          "impact": 0.027,
-          "running_total": 7.707,
+          "impact": 0.026,
+          "running_total": 7.716,
           "type": "positive",
           "description": "Центрированный сдвиг по 12 отзывам с Empirical Bayes сжатием"
         },
         {
           "feature": "Удержание аудитории (Статусы)",
           "impact": -0.031,
-          "running_total": 7.676,
+          "running_total": 7.685,
           "type": "negative",
           "description": "Дожитие 73.6% относительно нормы формата"
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.075,
-          "running_total": 7.752,
+          "running_total": 7.76,
           "type": "positive",
           "description": "Избранное: 6.2% сверх нормы для аудитории корня и балла (Z = +0.98)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.044,
-          "running_total": 7.796,
+          "running_total": 7.804,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +1.2 п.п. (Z = +0.50)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.003,
-          "running_total": 7.793,
+          "running_total": 7.801,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 25,393)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
-          "impact": -0.004,
-          "running_total": 7.789,
+          "impact": -0.003,
+          "running_total": 7.798,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 7.789,
-          "running_total": 7.789,
+          "impact": 7.798,
+          "running_total": 7.798,
           "type": "total",
-          "description": "Честная точечная оценка качества: 7.789 (Ранг-скор: 7.782)"
+          "description": "Честная точечная оценка качества: 7.798 (Ранг-скор: 7.791)"
         }
       ]
     },
     "topology": {
-      "x": -56.67,
-      "y": -0.05,
+      "x": -56.73,
+      "y": -0.04,
       "z": 1.75,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
     },
     "is_dpp_diverse_pick": false,
-    "kemeny_rank": 54,
+    "kemeny_rank": 56,
     "image": "/posters/53876.jpg"
   },
   {
@@ -19780,7 +19766,7 @@
     "topology": {
       "x": -51.02,
       "y": 1.65,
-      "z": -16.2,
+      "z": -16.21,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -20401,7 +20387,7 @@
     "topology": {
       "x": -56.06,
       "y": 1.96,
-      "z": -7.17,
+      "z": -7.19,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -21633,7 +21619,7 @@
     "topology": {
       "x": -50.69,
       "y": 2.45,
-      "z": -9.36,
+      "z": -9.38,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -22236,9 +22222,9 @@
       ]
     },
     "topology": {
-      "x": -58.54,
-      "y": -2.79,
-      "z": 2.73,
+      "x": -58.53,
+      "y": -2.78,
+      "z": 2.76,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -22816,7 +22802,7 @@
     "topology": {
       "x": -43.33,
       "y": 22.93,
-      "z": -14.53,
+      "z": -14.55,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -23259,8 +23245,8 @@
     },
     "topology": {
       "x": -42.47,
-      "y": 2.87,
-      "z": 24.76,
+      "y": 2.88,
+      "z": 24.78,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -23766,7 +23752,7 @@
     "quality_pct": 81,
     "hype_vs_quality": "-18 мест ниже хайпа",
     "hype_type": "polar",
-    "genre_delta": 0.55,
+    "genre_delta": 0.56,
     "is_hidden_gem": false,
     "gem_bonus": 0.0,
     "shap": {
@@ -23841,7 +23827,7 @@
     "topology": {
       "x": -59.99,
       "y": -4.98,
-      "z": -6.23,
+      "z": -6.24,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -24370,7 +24356,7 @@
     "topology": {
       "x": -50.14,
       "y": 5.44,
-      "z": -6.74,
+      "z": -6.77,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -24811,9 +24797,9 @@
       ]
     },
     "topology": {
-      "x": -60.43,
+      "x": -60.42,
       "y": 29.05,
-      "z": 4.45,
+      "z": 4.44,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -25554,21 +25540,21 @@
         "count": 35
       }
     ],
-    "cqi": 7.647,
-    "cqi_rank": 7.581,
-    "cqi_lcb": 7.326,
+    "cqi": 7.655,
+    "cqi_rank": 7.589,
+    "cqi_lcb": 7.334,
     "ci_95": [
-      7.326,
-      7.968
+      7.334,
+      7.976
     ],
-    "calibrated_base": 7.76,
-    "rev_adj": -0.1722,
+    "calibrated_base": 7.77,
+    "rev_adj": -0.1737,
     "ret_adj": 0.0257,
     "cooling_drift": 0.0,
     "sigma_age": 0.1637,
     "se_total": 0.1638,
     "age_months": 2.0,
-    "delta": -0.453,
+    "delta": -0.445,
     "rev_score": 6.887,
     "cross_sigma": 1.304,
     "approval": 98.7,
@@ -25628,13 +25614,13 @@
         3.0,
         10.0
       ],
-      "margin_95": 6.61,
+      "margin_95": 6.62,
       "coverage_guaranteed": false,
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.326,
-        7.968
+        7.334,
+        7.976
       ]
     },
     "cultural": {
@@ -25643,15 +25629,15 @@
       "bangumi": 5.5,
       "anidb": 6.07,
       "filmarks": 4.0,
-      "cri": 0.477,
-      "mean_z": 0.432,
+      "cri": 0.463,
+      "mean_z": 0.445,
       "status": "Умеренный консенсус",
       "badge": "Международный релиз",
       "z_scores": {
         "mal": 0.752,
         "anilist": 0.903,
         "bangumi": -0.182,
-        "anidb": -0.114,
+        "anidb": -0.05,
         "filmarks": 0.803
       },
       "is_estimated": false,
@@ -25664,7 +25650,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.8893,
-      "z_east": 0.0849,
+      "z_east": 0.1041,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -25758,17 +25744,17 @@
     "peak_adj": -0.0342,
     "preset_scores": {
       "curator": {
-        "cqi": 7.647,
-        "cqi_rank": 7.581,
-        "delta": -0.453,
+        "cqi": 7.655,
+        "cqi_rank": 7.589,
+        "delta": -0.445,
         "ci_95": [
-          7.326,
-          7.968
+          7.334,
+          7.976
         ],
-        "calibrated_base": 7.76,
+        "calibrated_base": 7.77,
         "west_share": 0.35,
         "east_share": 0.65,
-        "rev_adj": -0.1722,
+        "rev_adj": -0.1737,
         "ret_adj": 0.0257,
         "passion_adj": 0.0756,
         "peak_adj": -0.0342,
@@ -25781,17 +25767,17 @@
         "se_total": 0.1638
       },
       "critics": {
-        "cqi": 7.544,
-        "cqi_rank": 7.495,
-        "delta": -0.556,
+        "cqi": 7.552,
+        "cqi_rank": 7.503,
+        "delta": -0.548,
         "ci_95": [
-          7.223,
-          7.865
+          7.231,
+          7.873
         ],
-        "calibrated_base": 7.7,
+        "calibrated_base": 7.71,
         "west_share": 0.25,
         "east_share": 0.75,
-        "rev_adj": -0.2225,
+        "rev_adj": -0.2245,
         "ret_adj": 0.0257,
         "passion_adj": 0.0922,
         "peak_adj": -0.0417,
@@ -25804,17 +25790,17 @@
         "se_total": 0.1638
       },
       "reviews_first": {
-        "cqi": 7.458,
-        "cqi_rank": 7.401,
-        "delta": -0.642,
+        "cqi": 7.465,
+        "cqi_rank": 7.408,
+        "delta": -0.635,
         "ci_95": [
-          7.137,
-          7.779
+          7.144,
+          7.786
         ],
-        "calibrated_base": 7.79,
+        "calibrated_base": 7.8,
         "west_share": 0.4,
         "east_share": 0.6,
-        "rev_adj": -0.3863,
+        "rev_adj": -0.3893,
         "ret_adj": 0.0257,
         "passion_adj": 0.0643,
         "peak_adj": -0.0291,
@@ -25855,12 +25841,12 @@
     "curatorial_compression": -0.0001,
     "edt": {
       "expectation_e": 7.97,
-      "perceived_p": 7.647,
-      "disconfirmation_d": -0.323,
-      "disconfirmation_z": -1.449,
+      "perceived_p": 7.655,
+      "disconfirmation_d": -0.315,
+      "disconfirmation_z": -1.426,
       "edt_regime": "NEGATIVE_DISCONFIRMATION",
-      "edt_delta": -0.081,
-      "edt_score": 7.566,
+      "edt_delta": -0.079,
+      "edt_score": 7.576,
       "status_badge": "Ниже ожиданий аудитории",
       "delight_index": 0.32
     },
@@ -25877,7 +25863,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 8.1,
-      "final_cqi": 7.647,
+      "final_cqi": 7.655,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -25888,59 +25874,59 @@
         },
         {
           "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": -0.34,
-          "running_total": 7.76,
+          "impact": -0.33,
+          "running_total": 7.77,
           "type": "negative",
           "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, anidb, filmarks)"
         },
         {
           "feature": "Сигнал рецензий (Student-t IRLS)",
-          "impact": -0.172,
-          "running_total": 7.588,
+          "impact": -0.174,
+          "running_total": 7.596,
           "type": "negative",
           "description": "Центрированный сдвиг по 35 отзывам с Empirical Bayes сжатием"
         },
         {
           "feature": "Удержание аудитории (Статусы)",
           "impact": 0.026,
-          "running_total": 7.613,
+          "running_total": 7.622,
           "type": "positive",
           "description": "Дожитие 98.7% относительно нормы формата"
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.076,
-          "running_total": 7.689,
+          "running_total": 7.698,
           "type": "positive",
           "description": "Избранное: 8.2% сверх нормы для аудитории корня и балла (Z = +0.98)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": -0.034,
-          "running_total": 7.655,
+          "running_total": 7.663,
           "type": "negative",
           "description": "Доля 10/10 относительно среднего без WAR-атак: -1.9 п.п. (Z = -0.39)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.008,
-          "running_total": 7.647,
+          "running_total": 7.655,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 136,597)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 7.647,
-          "running_total": 7.647,
+          "impact": 7.655,
+          "running_total": 7.655,
           "type": "total",
-          "description": "Честная точечная оценка качества: 7.647 (Ранг-скор: 7.581)"
+          "description": "Честная точечная оценка качества: 7.655 (Ранг-скор: 7.589)"
         }
       ]
     },
     "topology": {
-      "x": -48.07,
-      "y": 1.39,
-      "z": -18.5,
+      "x": -48.1,
+      "y": 1.38,
+      "z": -18.52,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -26388,7 +26374,7 @@
     "topology": {
       "x": -47.1,
       "y": 5.39,
-      "z": 21.58,
+      "z": 21.57,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -26933,9 +26919,9 @@
       ]
     },
     "topology": {
-      "x": -46.96,
+      "x": -46.95,
       "y": -2.78,
-      "z": 5.72,
+      "z": 5.74,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -27345,7 +27331,7 @@
     "quality_pct": 77,
     "hype_vs_quality": "+91 мест над хайпом",
     "hype_type": "gem",
-    "genre_delta": 0.39,
+    "genre_delta": 0.4,
     "is_hidden_gem": false,
     "gem_bonus": 0.0,
     "shap": {
@@ -27406,7 +27392,7 @@
     "topology": {
       "x": -23.28,
       "y": 20.56,
-      "z": 1.7,
+      "z": 1.69,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -27414,572 +27400,6 @@
     "is_dpp_diverse_pick": false,
     "kemeny_rank": 47,
     "image": "/posters/61557.jpg"
-  },
-  {
-    "id": 63140,
-    "mal_id": 63140,
-    "anilist_id": 204389,
-    "en": "A Wild Last Boss Appeared! Season 2",
-    "ru": "Шальной последний босс явился! 2",
-    "title": "A Wild Last Boss Appeared! Season 2",
-    "jp": "野生のラスボスが現れた！ 第2期",
-    "poster": "/posters/63140.jpg",
-    "mal_score": 7.65,
-    "score": 7.65,
-    "members": 51313,
-    "popularity": 26314,
-    "favorites": 789,
-    "type": "ONA",
-    "category": "ONA",
-    "format": "ONA",
-    "info": "ONA · ? eps · Fall 2026",
-    "episodes_aired": 12,
-    "episodes_total": 12,
-    "status": "Finished Airing",
-    "studio": "WAO World",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy"
-    ],
-    "source": "Manga",
-    "country": "JP",
-    "is_donghua": false,
-    "year": 2026,
-    "season": "fall",
-    "release_year": 2026,
-    "release_season": "fall",
-    "airing_seasons_2026": [
-      "fall"
-    ],
-    "is_carryover": false,
-    "collection_id": "2026-fall",
-    "cross_platform_scores": {
-      "mal": 7.65,
-      "anilist": 7.6
-    },
-    "members_str": "51K",
-    "episodes_label": "12 эп. (Завершён)",
-    "primary_genre": "Action",
-    "reviews": [
-      {
-        "anime_id": 63140,
-        "title": "A Wild Last Boss Appeared! Season 2",
-        "link": "https://myanimelist.net/anime/63140",
-        "username": "BrotherCoa",
-        "rating": 10,
-        "score": 10.0,
-        "tags": [
-          "Recommended"
-        ],
-        "text": "This was one great sequel. They faithfully adapted the source material while keeping the same quality from the previous one. Shame that too many people slept on it, but who cares as long as true anime fans enjoyed it in all of its glory. Animation and music: pretty good quality. They were able to keep the quality from the previous season from both. As a result music is still epic and the fighting scenes are still well animated and fluid. Especially episode 11 fight, that one was epic. Overall: as good as it was in season 1, nothing more to add. Characters: In this series we got a mix between old characters being developed further and new ones being introduced. And somehow they have avoided making it a mess. The ones that got most to shine of the old ones are Lufas, Aries, Sei and Virgo. Each of them got some form of development over the course of this anime which further enriched their characters. As for the new ones we got several fun characters like Scorpius, Karkinos, Castor ,Sagittarius and Leon. All of them were fun new addition to already great cast of characters. And then we have Benet... who is supernova of this anime series - her time was short but she shone the brightest. There are other characters like Luna and Terra but they had way too short of a time to really shine. In this case that is in fact the good thing as anime was already overpopulated with so many characters that exploring these ones would left others seem blank. Overall: new characters are mostly great addition to the cast with the exception of Benet which is an amazing one. And some of the already existing ones got solid character development. Story: the story continues Lufas's journey, gathering all 12 Heavenly Stars before openly confronting the Goddess. Along the way Lufas meets others and sometimes she offers assistance and sometimes she offers fists, in any case this anime was only a stepping stone toward even greater heights. I would specially note episode 11 which was so far one of the greatest episodes of this series and one of the best fights this anime season. Continuing the tradition, Dina is still sus and more and more mysteries about the world are being added to the pile. To those with keen eyes some patterns are already emerging, but for the rest it keeps it just enough for you to ask for more. Overall: the story is as good as it was in the previous season, continuing to add more good things to the series and setting as a while. Overall grade: 10 from me, realistically this sits anywhere between 8.5 and 9. It is a good anime and even better sequel, one that continues being great while leaving you wanting even more. Easy recommendation, especially to those who watched season 1 last year and were wondering if they did a solid job on this one as well. No season 3 announcement yet, but you can bet that I will be watching it when it airs.",
-        "date": "2026-12-12",
-        "upvotes": 19,
-        "helpful_count": 19,
-        "source": "MyAnimeList"
-      },
-      {
-        "anime_id": 63140,
-        "title": "A Wild Last Boss Appeared! Season 2",
-        "link": "https://myanimelist.net/anime/63140",
-        "username": "Turtezin",
-        "rating": 7,
-        "score": 7.0,
-        "tags": [
-          "Recommended",
-          "Preliminary (4/12 eps)"
-        ],
-        "text": "Story While the first season was pretty damn good overall, it still suffered from some classic filler content and a few questionable narrative choices. Here in season two, building on everything established in the original run, we jump straight into the action—and it is fantastic. It isn't just mindlessly throwing hands, either; the actual plot progression feels meaningful and well-paced. I especially love that characters outside of the MC have independent thoughts and aren't just lazily written background NPCs. That level of agency makes the overarching story and world-building significantly more engaging to follow. Visuals We have already gotten a taste of some flashy action sequences, and they were executed very well. The production value, character animation, and impact effects are comfortably above average for an isekai series. It looks clean, dynamic, and genuinely fun to watch. Conclusion Is it worth watching? Based on how these early episodes are shaping up, this season could easily land as a solid 7 or maybe even push into 8/10 territory. We shouldn't get overhyped since we are only three episodes in, but as of right now, I can whole-heartedly recommend season two—especially if you enjoyed the first run.",
-        "date": "2026-10-17",
-        "upvotes": 15,
-        "helpful_count": 15,
-        "source": "MyAnimeList"
-      },
-      {
-        "anime_id": 63140,
-        "title": "A Wild Last Boss Appeared! Season 2",
-        "link": "https://myanimelist.net/anime/63140",
-        "username": "Armynius",
-        "rating": 7,
-        "score": 7.0,
-        "tags": [
-          "Recommended",
-          "Preliminary (5/12 eps)"
-        ],
-        "text": "Overall, I think Yasei no Last Boss ga Arawareta! is a good anime. One of its biggest strengths is that the story isn't overly predictable, which makes it interesting to follow. It keeps me curious about how the plot will develop and where everything is ultimately heading. The visuals are well done, and the action sequences are enjoyable what adds to the overall entertainment value of the series. However, the anime does have some weaknesses. Certain aspects feel rather cliché, unfortunately including many of the companions, who could use more depth and individuality. The fanservice also feels out of place at times and doesn't really fit the overall tone of the series. Despite these flaws, the positives outweigh the negatives for me. The story is interesting enough to keep me invested, the visuals are solid, and the action is fun to watch. Overall, Yasei no Last Boss ga Arawareta! manages to keep me entertained, and I'm genuinely curious to see how everything unfolds and how the story will eventually end.",
-        "date": "2026-10-25",
-        "upvotes": 11,
-        "helpful_count": 11,
-        "source": "MyAnimeList"
-      },
-      {
-        "anime_id": 63140,
-        "title": "A Wild Last Boss Appeared! Season 2",
-        "link": "https://myanimelist.net/anime/63140",
-        "username": "curvedtree",
-        "rating": 4,
-        "score": 4.0,
-        "tags": [
-          "Not Recommended"
-        ],
-        "text": "It is funny how this season ends with a recap of the last 12 episodes, because it is part recycling the format of season 1 tracking down the missing Heavenly Stars. Some of their re-introductions to the group are so abrupt that it feels like when Marvel recast War Machine and his first line was \"Look, it's me. I'm here. Deal with it.\" There is redundant information already shared in season 1 and the Hero gets a larger role (it is even worse than season 1 because he can't truly act like a hero without taking focus away from Lufas as the protagonist and he also eats up screen time without accomplishing much). Besides, even though most of the events are probably in the original, it still feels like you are watching filler. Even if events in Isekai usually have expected outcomes, show some tension, put some risk, progress the mysteries introduced in Season 1. The season isn't terrible. The climax is interesting, but doesn't reach its full potential. So keep your expectations in check when you hear that the \"big boss\" of the season will fight, because it might not be who you are expecting.",
-        "date": "2026-12-13",
-        "upvotes": 3,
-        "helpful_count": 3,
-        "source": "MyAnimeList"
-      },
-      {
-        "anime_id": 63140,
-        "title": "A Wild Last Boss Appeared! Season 2",
-        "link": "https://myanimelist.net/anime/63140",
-        "username": "Wielbiciel-Zoro",
-        "rating": 7,
-        "score": 7.0,
-        "tags": [
-          "Recommended"
-        ],
-        "text": "I finished the entire second season of Last Boss, which continues the story of collecting the Twelve Heavenly Stars like Pokémon. We also get the whole goddess storyline, which seems interesting at the moment (we'll see how the next season develops it), and the development of the storyline with Dina, who isn't an ordinary NPC in this series' world. Besides that, Sei had a lot more screen time this season, getting to know him a bit better, etc. The animation is still quite good. For me, the last few episodes were the best in terms of animation and tension. The fanservice that bothered me the most was the clichéd isekai with beautiful visuals. In the end, I give it a 7/10. This season is slightly better, but I still don't think it's the best isekai ever made.",
-        "date": "2026-12-14",
-        "upvotes": 3,
-        "helpful_count": 3,
-        "source": "MyAnimeList"
-      }
-    ],
-    "n_revs": 5,
-    "cross_platform_estimated": false,
-    "favourites": 490,
-    "passion_ratio": 0.06353,
-    "absa_source": "llm:qwen/qwen3.8-27b",
-    "absa_is_llm": true,
-    "pros": [
-      "Сохранение высокого качества анимации и музыки от первого сезона",
-      "Непредсказуемый сюжет с хорошим темпом развития",
-      "Удачная адаптация исходного материала"
-    ],
-    "cons": [
-      "Резкие и неестественные появления новых персонажей",
-      "Присутствие элементов, перерабатывающих формат первого сезона"
-    ],
-    "moods": [
-      "epic",
-      "hype"
-    ],
-    "tags_top": [
-      "Isekai",
-      "Magic",
-      "Gender Bending",
-      "Travel"
-    ],
-    "tropes": [
-      "isekai_cheat"
-    ],
-    "rating_timeline": [
-      {
-        "year": 2026,
-        "mean": 7.0,
-        "count": 5
-      }
-    ],
-    "cqi": 7.615,
-    "cqi_rank": 7.539,
-    "cqi_lcb": 7.242,
-    "ci_95": [
-      7.242,
-      7.988
-    ],
-    "calibrated_base": 7.64,
-    "rev_adj": -0.0145,
-    "ret_adj": 0.0051,
-    "cooling_drift": 0.0,
-    "sigma_age": 0.1902,
-    "se_total": 0.1905,
-    "age_months": 0.5,
-    "delta": -0.035,
-    "rev_score": 7.508,
-    "cross_sigma": 1.262,
-    "approval": 93.0,
-    "aspects": {
-      "plot": 7.16,
-      "animation": 7.16,
-      "sound": 7.16,
-      "characters": 6.85,
-      "pacing": 7.52
-    },
-    "aspect_mentions": {
-      "plot": null,
-      "animation": null,
-      "sound": null,
-      "characters": null,
-      "pacing": null
-    },
-    "aspect_confidence": {
-      "plot": "high",
-      "animation": "high",
-      "sound": "high",
-      "characters": "high",
-      "pacing": "high"
-    },
-    "aspect_score": 7.17,
-    "bayesian_core": {
-      "student_t_mean": 7.508,
-      "student_t_scale": 1.025,
-      "hdi_95": [
-        5.928,
-        9.088
-      ],
-      "effective_n": 4.54,
-      "outlier_penalty_ratio": 0.2,
-      "avg_lexical_entropy": 6.688,
-      "centered_reviews_count": 5,
-      "avg_reviewer_strictness": -0.1321
-    },
-    "hdi_95": [
-      5.928,
-      9.088
-    ],
-    "strategy_proof": {
-      "raw_mean": 7.0,
-      "moulin_median": 7.3,
-      "truthful_weighted_score": 7.094,
-      "strategy_proof_score": 7.3,
-      "damping_delta": 0.3,
-      "strategy_proof_status": "Взвешенная медиана Мулена (proxy-веса)"
-    },
-    "conformal_prediction": {
-      "conformal_interval_95": [
-        4.0,
-        10.0
-      ],
-      "conformal_interval_90": [
-        4.0,
-        10.0
-      ],
-      "margin_95": 3.6,
-      "coverage_guaranteed": false,
-      "empirical_coverage": 1.0,
-      "method": "in_sample_residual_quantile",
-      "parametric_ci_95": [
-        7.242,
-        7.988
-      ]
-    },
-    "cultural": {
-      "mal": 7.65,
-      "anilist": 7.8107,
-      "bangumi": 6.6,
-      "anidb": null,
-      "filmarks": 3.4,
-      "cri": 0.35,
-      "mean_z": 0.116,
-      "status": "Умеренный консенсус",
-      "badge": "Международный релиз",
-      "z_scores": {
-        "mal": 0.169,
-        "anilist": 0.239,
-        "bangumi": 0.506,
-        "filmarks": -0.449
-      },
-      "is_estimated": false,
-      "observed_platforms": [
-        "mal",
-        "anilist",
-        "bangumi",
-        "filmarks"
-      ],
-      "missing_platforms": [
-        "anidb"
-      ],
-      "z_west": 0.2263,
-      "z_east": 0.1652,
-      "west_share": 0.35,
-      "east_share": 0.65
-    },
-    "multicultural_quotes": {
-      "mal": "This was one great sequel. They faithfully adapted the source material while keeping the same quality from the previous one. Shame that too many people slept on it, but who cares as long as true anime fans enjoyed it in all of its glory. Animation and music: pretty good quality. They were able to keep the quality from the previous season from both....",
-      "mal_user": "BrotherCoa",
-      "mal_score": 10.0,
-      "mal_upvotes": 19,
-      "western": "This was one great sequel. They faithfully adapted the source material while keeping the same quality from the previous one. Shame that too many people slept on it, but who cares as long as true anime fans enjoyed it in all of its glory. Animation and music: pretty good quality. They were able to keep the quality from the previous season from both....",
-      "western_user": "BrotherCoa",
-      "anilist_score": 7.81,
-      "chinese_score": 6.6,
-      "japanese_score_5": 3.4
-    },
-    "bimodality": {
-      "is_bimodal": false,
-      "bimodality_coefficient": 0.248,
-      "p_1": 0.0063,
-      "p_low": 0.013,
-      "mal_p_1": 0.0024,
-      "anilist_p_1": 0.0063,
-      "median": 8.0,
-      "mean": 7.634,
-      "std": 1.262,
-      "total_votes": 15109,
-      "scoring_total_votes": 15109,
-      "scoring_std": 1.262,
-      "source": "histogram",
-      "histogram_platform": "MAL",
-      "review_bombing": false,
-      "fandom_war": false,
-      "status": "Устойчивый консенсус"
-    },
-    "score_histogram": {
-      "1": 36,
-      "2": 13,
-      "3": 35,
-      "4": 122,
-      "5": 410,
-      "6": 1425,
-      "7": 4814,
-      "8": 5127,
-      "9": 1897,
-      "10": 1230
-    },
-    "is_review_bombed": false,
-    "fandom_war": false,
-    "retention": {
-      "completed": 7213,
-      "dropped": 398,
-      "watching": 12107,
-      "paused": 295,
-      "completion_ratio": 0.9297,
-      "expected_baseline": 0.8969,
-      "delta_vs_baseline": 0.0328,
-      "length_bucket": "short_2_14",
-      "retention_rate": 93.0,
-      "drop_rate": 2.0,
-      "retention_adjustment": 0.0051,
-      "retention_multiplier": 1.0005,
-      "is_estimated": false,
-      "note": "93.0% дожития (short_2_14, норма 89.7%)"
-    },
-    "sequel_info": {
-      "is_sequel": true,
-      "season_num": 2,
-      "depth": 1,
-      "node_type": "sequel",
-      "root_title": "A Wild Last Boss Appeared!",
-      "franchise_id": "180523",
-      "members_root": 57321,
-      "discount": 0.032,
-      "retention_ratio": 0.508,
-      "r_funnel": 0.508,
-      "note": "Воронка франшизы: дожитие 50.8% (-0.032)"
-    },
-    "format_type": "ona_series",
-    "airing_status": "finished_airing",
-    "taste_features": [
-      -0.4,
-      0.5,
-      0.5,
-      0.0
-    ],
-    "cult_residual": 0.4435,
-    "passion_z": 0.808,
-    "passion_adj": 0.0633,
-    "peak_excess": -0.0212,
-    "peak_z": -0.445,
-    "peak_adj": -0.0394,
-    "preset_scores": {
-      "curator": {
-        "cqi": 7.615,
-        "cqi_rank": 7.539,
-        "delta": -0.035,
-        "ci_95": [
-          7.242,
-          7.988
-        ],
-        "calibrated_base": 7.64,
-        "west_share": 0.35,
-        "east_share": 0.65,
-        "rev_adj": -0.0145,
-        "ret_adj": 0.0051,
-        "passion_adj": 0.0633,
-        "peak_adj": -0.0394,
-        "niche_adj": -0.008,
-        "curatorial_adj": 0.0159,
-        "curatorial_compression": -0.0,
-        "b_seq": 0.032,
-        "cooling_drift": 0.0,
-        "sigma_age": 0.1902,
-        "se_total": 0.1905
-      },
-      "critics": {
-        "cqi": 7.616,
-        "cqi_rank": 7.559,
-        "delta": -0.034,
-        "ci_95": [
-          7.243,
-          7.989
-        ],
-        "calibrated_base": 7.63,
-        "west_share": 0.25,
-        "east_share": 0.75,
-        "rev_adj": -0.02,
-        "ret_adj": 0.0051,
-        "passion_adj": 0.0772,
-        "peak_adj": -0.0481,
-        "niche_adj": -0.0091,
-        "curatorial_adj": 0.02,
-        "curatorial_compression": -0.0,
-        "b_seq": 0.019,
-        "cooling_drift": 0.0,
-        "sigma_age": 0.1902,
-        "se_total": 0.1905
-      },
-      "reviews_first": {
-        "cqi": 7.599,
-        "cqi_rank": 7.532,
-        "delta": -0.051,
-        "ci_95": [
-          7.226,
-          7.972
-        ],
-        "calibrated_base": 7.64,
-        "west_share": 0.4,
-        "east_share": 0.6,
-        "rev_adj": -0.0406,
-        "ret_adj": 0.0051,
-        "passion_adj": 0.0538,
-        "peak_adj": -0.0335,
-        "niche_adj": -0.0068,
-        "curatorial_adj": 0.0135,
-        "curatorial_compression": -0.0,
-        "b_seq": 0.019,
-        "cooling_drift": 0.0,
-        "sigma_age": 0.1902,
-        "se_total": 0.1905
-      },
-      "hall_of_fame": {
-        "cqi": 7.519,
-        "cqi_rank": 7.281,
-        "delta": -0.131,
-        "ci_95": [
-          7.146,
-          7.892
-        ],
-        "calibrated_base": 7.64,
-        "west_share": 0.5,
-        "east_share": 0.5,
-        "rev_adj": -0.0041,
-        "ret_adj": 0.0051,
-        "passion_adj": 0.0,
-        "peak_adj": -0.0,
-        "niche_adj": 0.0,
-        "curatorial_adj": 0.0,
-        "curatorial_compression": 0.0,
-        "b_seq": 0.122,
-        "cooling_drift": 0.0,
-        "sigma_age": 0.1902,
-        "se_total": 0.1905
-      }
-    },
-    "niche_adj": -0.008,
-    "curatorial_adj": 0.0159,
-    "curatorial_compression": -0.0,
-    "edt": {
-      "expectation_e": 7.92,
-      "perceived_p": 7.615,
-      "disconfirmation_d": -0.305,
-      "disconfirmation_z": -1.397,
-      "edt_regime": "NEGATIVE_DISCONFIRMATION",
-      "edt_delta": -0.076,
-      "edt_score": 7.539,
-      "status_badge": "Ниже ожиданий аудитории",
-      "delight_index": 0.32
-    },
-    "rank": 41,
-    "quality_rank": 41,
-    "is_curated_top20": false,
-    "hype_rank": 30,
-    "hype_pct": 83,
-    "quality_pct": 77,
-    "hype_vs_quality": "-11 мест ниже хайпа",
-    "hype_type": "polar",
-    "genre_delta": 0.45,
-    "is_hidden_gem": false,
-    "gem_bonus": 0.0,
-    "shap": {
-      "base_value": 7.65,
-      "final_cqi": 7.615,
-      "waterfall_steps": [
-        {
-          "feature": "Исходный рейтинг MAL",
-          "impact": 7.65,
-          "running_total": 7.65,
-          "type": "base",
-          "description": "Официальный рейтинг MyAnimeList (7.65)"
-        },
-        {
-          "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": -0.01,
-          "running_total": 7.64,
-          "type": "negative",
-          "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, filmarks)"
-        },
-        {
-          "feature": "Сигнал рецензий (Student-t IRLS)",
-          "impact": -0.015,
-          "running_total": 7.626,
-          "type": "negative",
-          "description": "Центрированный сдвиг по 5 отзывам с Empirical Bayes сжатием"
-        },
-        {
-          "feature": "Удержание аудитории (Статусы)",
-          "impact": 0.005,
-          "running_total": 7.631,
-          "type": "positive",
-          "description": "Дожитие 93.0% относительно нормы формата"
-        },
-        {
-          "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.063,
-          "running_total": 7.694,
-          "type": "positive",
-          "description": "Избранное: 6.4% сверх нормы для аудитории корня и балла (Z = +0.81)"
-        },
-        {
-          "feature": "Индекс непопсового гения (Excess 10s)",
-          "impact": -0.039,
-          "running_total": 7.655,
-          "type": "negative",
-          "description": "Доля 10/10 относительно среднего без WAR-атак: -2.1 п.п. (Z = -0.45)"
-        },
-        {
-          "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
-          "impact": -0.008,
-          "running_total": 7.647,
-          "type": "negative",
-          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 57,321)"
-        },
-        {
-          "feature": "Воронка франшизы (Sequel Funnel)",
-          "impact": -0.032,
-          "running_total": 7.615,
-          "type": "negative",
-          "description": "Компенсация ошибки выжившего (дожитие r = 0.508)"
-        },
-        {
-          "feature": "Итоговый CQI",
-          "impact": 7.615,
-          "running_total": 7.615,
-          "type": "total",
-          "description": "Честная точечная оценка качества: 7.615 (Ранг-скор: 7.539)"
-        }
-      ]
-    },
-    "topology": {
-      "x": -46.57,
-      "y": 7.27,
-      "z": -10.02,
-      "cluster_id": "hidden_gems",
-      "cluster_name": "Нишевые самородки (Gems) 💎",
-      "cluster_color": "#10b981"
-    },
-    "is_dpp_diverse_pick": false,
-    "kemeny_rank": 44,
-    "image": "/posters/63140.jpg"
   },
   {
     "id": 62844,
@@ -28358,13 +27778,13 @@
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
-    "rank": 42,
-    "quality_rank": 42,
+    "rank": 41,
+    "quality_rank": 41,
     "is_curated_top20": false,
     "hype_rank": 21,
     "hype_pct": 88,
-    "quality_pct": 76,
-    "hype_vs_quality": "-21 мест ниже хайпа",
+    "quality_pct": 77,
+    "hype_vs_quality": "-20 мест ниже хайпа",
     "hype_type": "polar",
     "genre_delta": 0.28,
     "is_hidden_gem": false,
@@ -28891,13 +28311,13 @@
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
-    "rank": 43,
-    "quality_rank": 43,
+    "rank": 42,
+    "quality_rank": 42,
     "is_curated_top20": false,
     "hype_rank": 93,
     "hype_pct": 47,
-    "quality_pct": 75,
-    "hype_vs_quality": "+50 мест над хайпом",
+    "quality_pct": 76,
+    "hype_vs_quality": "+51 мест над хайпом",
     "hype_type": "gem",
     "genre_delta": 0.79,
     "is_hidden_gem": false,
@@ -28987,7 +28407,7 @@
       "cluster_color": "#ef4444"
     },
     "is_dpp_diverse_pick": false,
-    "kemeny_rank": 45,
+    "kemeny_rank": 44,
     "image": "/posters/61227.jpg"
   },
   {
@@ -29378,13 +28798,13 @@
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
-    "rank": 44,
-    "quality_rank": 44,
+    "rank": 43,
+    "quality_rank": 43,
     "is_curated_top20": false,
     "hype_rank": 61,
     "hype_pct": 65,
     "quality_pct": 75,
-    "hype_vs_quality": "+17 мест над хайпом",
+    "hype_vs_quality": "+18 мест над хайпом",
     "hype_type": "gem",
     "genre_delta": 0.4,
     "is_hidden_gem": false,
@@ -29447,7 +28867,7 @@
     "topology": {
       "x": -49.97,
       "y": -5.48,
-      "z": 8.14,
+      "z": 8.13,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -29856,13 +29276,13 @@
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
-    "rank": 45,
-    "quality_rank": 45,
+    "rank": 44,
+    "quality_rank": 44,
     "is_curated_top20": false,
     "hype_rank": 66,
     "hype_pct": 62,
-    "quality_pct": 74,
-    "hype_vs_quality": "+21 мест над хайпом",
+    "quality_pct": 75,
+    "hype_vs_quality": "+22 мест над хайпом",
     "hype_type": "gem",
     "genre_delta": 0.41,
     "is_hidden_gem": false,
@@ -29937,9 +29357,9 @@
       ]
     },
     "topology": {
-      "x": -62.19,
+      "x": -62.18,
       "y": -0.6,
-      "z": 9.06,
+      "z": 9.08,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -30331,13 +29751,13 @@
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
-    "rank": 46,
-    "quality_rank": 46,
+    "rank": 45,
+    "quality_rank": 45,
     "is_curated_top20": false,
     "hype_rank": 127,
     "hype_pct": 27,
     "quality_pct": 74,
-    "hype_vs_quality": "+81 мест над хайпом",
+    "hype_vs_quality": "+82 мест над хайпом",
     "hype_type": "gem",
     "genre_delta": 0.37,
     "is_hidden_gem": false,
@@ -30400,7 +29820,7 @@
     "topology": {
       "x": -54.46,
       "y": 17.55,
-      "z": 11.44,
+      "z": 11.43,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -30410,444 +29830,571 @@
     "image": "/posters/64445.jpg"
   },
   {
-    "id": 62248,
-    "mal_id": 62248,
-    "anilist_id": 199409,
-    "en": "Yi Nian Yongheng 4",
-    "ru": "Вечная воля 4",
-    "title": "Yi Nian Yongheng 4",
-    "jp": "一念永恒 第四季",
-    "poster": "/posters/62248.jpg",
-    "mal_score": 7.7,
-    "score": 7.7,
-    "members": 2255,
-    "popularity": 794,
-    "favorites": 23,
+    "id": 63140,
+    "mal_id": 63140,
+    "anilist_id": 204389,
+    "en": "A Wild Last Boss Appeared! Season 2",
+    "ru": "Шальной последний босс явился! 2",
+    "title": "A Wild Last Boss Appeared! Season 2",
+    "jp": "野生のラスボスが現れた！ 第2期",
+    "poster": "/posters/63140.jpg",
+    "mal_score": 7.65,
+    "score": 7.65,
+    "members": 51313,
+    "popularity": 26314,
+    "favorites": 789,
     "type": "ONA",
     "category": "ONA",
     "format": "ONA",
-    "info": "ONA · 46 eps · Summer 2026",
-    "episodes_aired": 24,
-    "episodes_total": 46,
-    "status": "Currently Airing",
-    "studio": "Studio LAN",
+    "info": "ONA · ? eps · Fall 2026",
+    "episodes_aired": 12,
+    "episodes_total": 12,
+    "status": "Finished Airing",
+    "studio": "WAO World",
     "genres": [
       "Action",
+      "Adventure",
       "Fantasy"
     ],
     "source": "Manga",
-    "country": "CN",
-    "is_donghua": true,
+    "country": "JP",
+    "is_donghua": false,
     "year": 2026,
     "season": "fall",
     "release_year": 2026,
-    "release_season": "summer",
+    "release_season": "fall",
     "airing_seasons_2026": [
-      "summer",
       "fall"
     ],
-    "is_carryover": true,
+    "is_carryover": false,
     "collection_id": "2026-fall",
     "cross_platform_scores": {
-      "mal": 7.7,
-      "anilist": 7.1
+      "mal": 7.65,
+      "anilist": 7.6
     },
-    "members_str": "2K",
-    "episodes_label": "Вышло 24 из 46 эп. (онгоинг)",
+    "members_str": "51K",
+    "episodes_label": "12 эп. (Завершён)",
     "primary_genre": "Action",
-    "reviews": [],
-    "n_revs": 0,
+    "reviews": [
+      {
+        "anime_id": 63140,
+        "title": "A Wild Last Boss Appeared! Season 2",
+        "link": "https://myanimelist.net/anime/63140",
+        "username": "BrotherCoa",
+        "rating": 10,
+        "score": 10.0,
+        "tags": [
+          "Recommended"
+        ],
+        "text": "This was one great sequel. They faithfully adapted the source material while keeping the same quality from the previous one. Shame that too many people slept on it, but who cares as long as true anime fans enjoyed it in all of its glory. Animation and music: pretty good quality. They were able to keep the quality from the previous season from both. As a result music is still epic and the fighting scenes are still well animated and fluid. Especially episode 11 fight, that one was epic. Overall: as good as it was in season 1, nothing more to add. Characters: In this series we got a mix between old characters being developed further and new ones being introduced. And somehow they have avoided making it a mess. The ones that got most to shine of the old ones are Lufas, Aries, Sei and Virgo. Each of them got some form of development over the course of this anime which further enriched their characters. As for the new ones we got several fun characters like Scorpius, Karkinos, Castor ,Sagittarius and Leon. All of them were fun new addition to already great cast of characters. And then we have Benet... who is supernova of this anime series - her time was short but she shone the brightest. There are other characters like Luna and Terra but they had way too short of a time to really shine. In this case that is in fact the good thing as anime was already overpopulated with so many characters that exploring these ones would left others seem blank. Overall: new characters are mostly great addition to the cast with the exception of Benet which is an amazing one. And some of the already existing ones got solid character development. Story: the story continues Lufas's journey, gathering all 12 Heavenly Stars before openly confronting the Goddess. Along the way Lufas meets others and sometimes she offers assistance and sometimes she offers fists, in any case this anime was only a stepping stone toward even greater heights. I would specially note episode 11 which was so far one of the greatest episodes of this series and one of the best fights this anime season. Continuing the tradition, Dina is still sus and more and more mysteries about the world are being added to the pile. To those with keen eyes some patterns are already emerging, but for the rest it keeps it just enough for you to ask for more. Overall: the story is as good as it was in the previous season, continuing to add more good things to the series and setting as a while. Overall grade: 10 from me, realistically this sits anywhere between 8.5 and 9. It is a good anime and even better sequel, one that continues being great while leaving you wanting even more. Easy recommendation, especially to those who watched season 1 last year and were wondering if they did a solid job on this one as well. No season 3 announcement yet, but you can bet that I will be watching it when it airs.",
+        "date": "2026-12-12",
+        "upvotes": 19,
+        "helpful_count": 19,
+        "source": "MyAnimeList"
+      },
+      {
+        "anime_id": 63140,
+        "title": "A Wild Last Boss Appeared! Season 2",
+        "link": "https://myanimelist.net/anime/63140",
+        "username": "Turtezin",
+        "rating": 7,
+        "score": 7.0,
+        "tags": [
+          "Recommended",
+          "Preliminary (4/12 eps)"
+        ],
+        "text": "Story While the first season was pretty damn good overall, it still suffered from some classic filler content and a few questionable narrative choices. Here in season two, building on everything established in the original run, we jump straight into the action—and it is fantastic. It isn't just mindlessly throwing hands, either; the actual plot progression feels meaningful and well-paced. I especially love that characters outside of the MC have independent thoughts and aren't just lazily written background NPCs. That level of agency makes the overarching story and world-building significantly more engaging to follow. Visuals We have already gotten a taste of some flashy action sequences, and they were executed very well. The production value, character animation, and impact effects are comfortably above average for an isekai series. It looks clean, dynamic, and genuinely fun to watch. Conclusion Is it worth watching? Based on how these early episodes are shaping up, this season could easily land as a solid 7 or maybe even push into 8/10 territory. We shouldn't get overhyped since we are only three episodes in, but as of right now, I can whole-heartedly recommend season two—especially if you enjoyed the first run.",
+        "date": "2026-10-17",
+        "upvotes": 15,
+        "helpful_count": 15,
+        "source": "MyAnimeList"
+      },
+      {
+        "anime_id": 63140,
+        "title": "A Wild Last Boss Appeared! Season 2",
+        "link": "https://myanimelist.net/anime/63140",
+        "username": "Armynius",
+        "rating": 7,
+        "score": 7.0,
+        "tags": [
+          "Recommended",
+          "Preliminary (5/12 eps)"
+        ],
+        "text": "Overall, I think Yasei no Last Boss ga Arawareta! is a good anime. One of its biggest strengths is that the story isn't overly predictable, which makes it interesting to follow. It keeps me curious about how the plot will develop and where everything is ultimately heading. The visuals are well done, and the action sequences are enjoyable what adds to the overall entertainment value of the series. However, the anime does have some weaknesses. Certain aspects feel rather cliché, unfortunately including many of the companions, who could use more depth and individuality. The fanservice also feels out of place at times and doesn't really fit the overall tone of the series. Despite these flaws, the positives outweigh the negatives for me. The story is interesting enough to keep me invested, the visuals are solid, and the action is fun to watch. Overall, Yasei no Last Boss ga Arawareta! manages to keep me entertained, and I'm genuinely curious to see how everything unfolds and how the story will eventually end.",
+        "date": "2026-10-25",
+        "upvotes": 11,
+        "helpful_count": 11,
+        "source": "MyAnimeList"
+      },
+      {
+        "anime_id": 63140,
+        "title": "A Wild Last Boss Appeared! Season 2",
+        "link": "https://myanimelist.net/anime/63140",
+        "username": "curvedtree",
+        "rating": 4,
+        "score": 4.0,
+        "tags": [
+          "Not Recommended"
+        ],
+        "text": "It is funny how this season ends with a recap of the last 12 episodes, because it is part recycling the format of season 1 tracking down the missing Heavenly Stars. Some of their re-introductions to the group are so abrupt that it feels like when Marvel recast War Machine and his first line was \"Look, it's me. I'm here. Deal with it.\" There is redundant information already shared in season 1 and the Hero gets a larger role (it is even worse than season 1 because he can't truly act like a hero without taking focus away from Lufas as the protagonist and he also eats up screen time without accomplishing much). Besides, even though most of the events are probably in the original, it still feels like you are watching filler. Even if events in Isekai usually have expected outcomes, show some tension, put some risk, progress the mysteries introduced in Season 1. The season isn't terrible. The climax is interesting, but doesn't reach its full potential. So keep your expectations in check when you hear that the \"big boss\" of the season will fight, because it might not be who you are expecting.",
+        "date": "2026-12-13",
+        "upvotes": 3,
+        "helpful_count": 3,
+        "source": "MyAnimeList"
+      },
+      {
+        "anime_id": 63140,
+        "title": "A Wild Last Boss Appeared! Season 2",
+        "link": "https://myanimelist.net/anime/63140",
+        "username": "Wielbiciel-Zoro",
+        "rating": 7,
+        "score": 7.0,
+        "tags": [
+          "Recommended"
+        ],
+        "text": "I finished the entire second season of Last Boss, which continues the story of collecting the Twelve Heavenly Stars like Pokémon. We also get the whole goddess storyline, which seems interesting at the moment (we'll see how the next season develops it), and the development of the storyline with Dina, who isn't an ordinary NPC in this series' world. Besides that, Sei had a lot more screen time this season, getting to know him a bit better, etc. The animation is still quite good. For me, the last few episodes were the best in terms of animation and tension. The fanservice that bothered me the most was the clichéd isekai with beautiful visuals. In the end, I give it a 7/10. This season is slightly better, but I still don't think it's the best isekai ever made.",
+        "date": "2026-12-14",
+        "upvotes": 3,
+        "helpful_count": 3,
+        "source": "MyAnimeList"
+      }
+    ],
+    "n_revs": 5,
     "cross_platform_estimated": false,
-    "favourites": 31,
-    "passion_ratio": 0.03535,
-    "absa_source": "lexicon",
-    "absa_is_llm": false,
+    "favourites": 490,
+    "passion_ratio": 0.06353,
+    "absa_source": "llm:qwen/qwen3.8-27b",
+    "absa_is_llm": true,
     "pros": [
-      "Качественная реализация жанрового канона",
-      "Стабильная производственная планка"
+      "Сохранение высокого качества анимации и музыки от первого сезона",
+      "Непредсказуемый сюжет с хорошим темпом развития",
+      "Удачная адаптация исходного материала"
     ],
     "cons": [
-      "Требует погружения в контекст сеттинга"
+      "Резкие и неестественные появления новых персонажей",
+      "Присутствие элементов, перерабатывающих формат первого сезона"
     ],
     "moods": [
       "epic",
       "hype"
     ],
-    "tags_top": [],
-    "tropes": [],
-    "rating_timeline": [],
-    "cqi": 7.512,
-    "cqi_rank": 7.441,
-    "cqi_lcb": 7.164,
-    "ci_95": [
-      7.164,
-      7.86
+    "tags_top": [
+      "Isekai",
+      "Magic",
+      "Gender Bending",
+      "Travel"
     ],
-    "calibrated_base": 7.65,
-    "rev_adj": 0.0,
-    "ret_adj": 0.0,
+    "tropes": [
+      "isekai_cheat"
+    ],
+    "rating_timeline": [
+      {
+        "year": 2026,
+        "mean": 7.0,
+        "count": 5
+      }
+    ],
+    "cqi": 7.538,
+    "cqi_rank": 7.462,
+    "cqi_lcb": 7.165,
+    "ci_95": [
+      7.165,
+      7.911
+    ],
+    "calibrated_base": 7.55,
+    "rev_adj": -0.0046,
+    "ret_adj": 0.0051,
     "cooling_drift": 0.0,
-    "sigma_age": 0.0,
-    "se_total": 0.1774,
-    "age_months": 5.0,
-    "delta": -0.188,
-    "rev_score": 7.7,
-    "cross_sigma": 1.774,
-    "approval": 92.7,
+    "sigma_age": 0.1902,
+    "se_total": 0.1905,
+    "age_months": 0.5,
+    "delta": -0.112,
+    "rev_score": 7.508,
+    "cross_sigma": 1.262,
+    "approval": 93.0,
     "aspects": {
+      "plot": 7.16,
+      "animation": 7.16,
+      "sound": 7.16,
+      "characters": 6.85,
+      "pacing": 7.52
+    },
+    "aspect_mentions": {
       "plot": null,
       "animation": null,
       "sound": null,
       "characters": null,
       "pacing": null
     },
-    "aspect_mentions": {
-      "plot": 0,
-      "animation": 0,
-      "sound": 0,
-      "characters": 0,
-      "pacing": 0
-    },
     "aspect_confidence": {
-      "plot": "insufficient",
-      "animation": "insufficient",
-      "sound": "insufficient",
-      "characters": "insufficient",
-      "pacing": "insufficient"
+      "plot": "high",
+      "animation": "high",
+      "sound": "high",
+      "characters": "high",
+      "pacing": "high"
     },
-    "aspect_score": null,
+    "aspect_score": 7.17,
     "bayesian_core": {
-      "student_t_mean": 7.5,
-      "student_t_scale": 1.0,
+      "student_t_mean": 7.508,
+      "student_t_scale": 1.025,
       "hdi_95": [
-        6.5,
-        8.5
+        5.928,
+        9.088
       ],
-      "effective_n": 0.0,
-      "outlier_penalty_ratio": 0.0,
-      "avg_lexical_entropy": 0.0,
-      "centered_reviews_count": 0,
-      "avg_reviewer_strictness": 0.0
+      "effective_n": 4.54,
+      "outlier_penalty_ratio": 0.2,
+      "avg_lexical_entropy": 6.688,
+      "centered_reviews_count": 5,
+      "avg_reviewer_strictness": -0.1321
     },
     "hdi_95": [
-      6.5,
-      8.5
+      5.928,
+      9.088
     ],
     "strategy_proof": {
-      "moulin_median": 7.7,
-      "strategy_proof_score": 7.7,
-      "truthful_weighted_score": 7.7,
-      "damping_delta": 0.0,
-      "strategy_proof_status": "Недостаточно рецензий"
+      "raw_mean": 7.0,
+      "moulin_median": 7.3,
+      "truthful_weighted_score": 7.094,
+      "strategy_proof_score": 7.3,
+      "damping_delta": 0.3,
+      "strategy_proof_status": "Взвешенная медиана Мулена (proxy-веса)"
     },
     "conformal_prediction": {
       "conformal_interval_95": [
-        6.76,
-        8.26
+        4.0,
+        10.0
       ],
       "conformal_interval_90": [
-        6.76,
-        8.26
+        4.0,
+        10.0
       ],
-      "margin_95": 0.75,
+      "margin_95": 3.52,
       "coverage_guaranteed": false,
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.164,
-        7.86
+        7.165,
+        7.911
       ]
     },
     "cultural": {
-      "mal": 7.7,
-      "anilist": 8.6389,
-      "bangumi": null,
-      "anidb": null,
-      "filmarks": null,
-      "cri": 0.485,
-      "mean_z": 0.719,
-      "status": "Китайская анимация",
-      "badge": "Дунхуа-релиз (CN)",
+      "mal": 7.65,
+      "anilist": 7.8107,
+      "bangumi": 6.6,
+      "anidb": 5.21,
+      "filmarks": 3.4,
+      "cri": 0.412,
+      "mean_z": -0.018,
+      "status": "Умеренный консенсус",
+      "badge": "Международный релиз",
       "z_scores": {
-        "mal": 0.233,
-        "anilist": 1.204
+        "mal": 0.169,
+        "anilist": 0.239,
+        "bangumi": 0.506,
+        "anidb": -0.553,
+        "filmarks": -0.449
       },
       "is_estimated": false,
       "observed_platforms": [
         "mal",
-        "anilist"
-      ],
-      "missing_platforms": [
+        "anilist",
         "bangumi",
         "anidb",
         "filmarks"
       ],
-      "z_west": 0.895,
-      "z_east": null,
-      "west_share": 1.0,
-      "east_share": 0.0
+      "missing_platforms": [],
+      "z_west": 0.2263,
+      "z_east": -0.0502,
+      "west_share": 0.35,
+      "east_share": 0.65
     },
     "multicultural_quotes": {
-      "mal": "",
-      "mal_user": "MAL Community",
-      "mal_score": 7.7,
-      "mal_upvotes": 0,
-      "western": "",
-      "western_user": "MAL Community",
-      "anilist_score": 8.64
+      "mal": "This was one great sequel. They faithfully adapted the source material while keeping the same quality from the previous one. Shame that too many people slept on it, but who cares as long as true anime fans enjoyed it in all of its glory. Animation and music: pretty good quality. They were able to keep the quality from the previous season from both....",
+      "mal_user": "BrotherCoa",
+      "mal_score": 10.0,
+      "mal_upvotes": 19,
+      "western": "This was one great sequel. They faithfully adapted the source material while keeping the same quality from the previous one. Shame that too many people slept on it, but who cares as long as true anime fans enjoyed it in all of its glory. Animation and music: pretty good quality. They were able to keep the quality from the previous season from both....",
+      "western_user": "BrotherCoa",
+      "anilist_score": 7.81,
+      "chinese_score": 6.6,
+      "anidb_score": 5.21,
+      "japanese_score_5": 3.4
     },
     "bimodality": {
       "is_bimodal": false,
-      "bimodality_coefficient": 0.641,
-      "p_1": 0.0139,
-      "p_low": 0.0278,
-      "mal_p_1": null,
-      "anilist_p_1": 0.0139,
-      "median": 9.0,
-      "mean": 8.639,
-      "std": 1.774,
-      "total_votes": 72,
-      "scoring_total_votes": 72,
-      "scoring_std": 1.774,
+      "bimodality_coefficient": 0.248,
+      "p_1": 0.0063,
+      "p_low": 0.013,
+      "mal_p_1": 0.0024,
+      "anilist_p_1": 0.0063,
+      "median": 8.0,
+      "mean": 7.634,
+      "std": 1.262,
+      "total_votes": 15109,
+      "scoring_total_votes": 15109,
+      "scoring_std": 1.262,
       "source": "histogram",
-      "histogram_platform": "AniList",
+      "histogram_platform": "MAL",
       "review_bombing": false,
       "fandom_war": false,
-      "status": "Умеренный разброс"
+      "status": "Устойчивый консенсус"
     },
     "score_histogram": {
-      "1": 1,
-      "3": 1,
-      "5": 3,
-      "6": 3,
-      "7": 5,
-      "8": 11,
-      "9": 18,
-      "10": 30
+      "1": 36,
+      "2": 13,
+      "3": 35,
+      "4": 122,
+      "5": 410,
+      "6": 1425,
+      "7": 4814,
+      "8": 5127,
+      "9": 1897,
+      "10": 1230
     },
     "is_review_bombed": false,
     "fandom_war": false,
     "retention": {
-      "completed": 21,
-      "dropped": 17,
-      "watching": 356,
-      "paused": 25,
-      "completion_ratio": 0.9274,
-      "expected_baseline": 0.8549,
-      "delta_vs_baseline": 0.0725,
-      "length_bucket": "long_31_80",
-      "retention_rate": 92.7,
-      "drop_rate": 4.1,
-      "retention_adjustment": 0.0,
-      "retention_multiplier": 1.0,
+      "completed": 7213,
+      "dropped": 398,
+      "watching": 12107,
+      "paused": 295,
+      "completion_ratio": 0.9297,
+      "expected_baseline": 0.8969,
+      "delta_vs_baseline": 0.0328,
+      "length_bucket": "short_2_14",
+      "retention_rate": 93.0,
+      "drop_rate": 2.0,
+      "retention_adjustment": 0.0051,
+      "retention_multiplier": 1.0005,
       "is_estimated": false,
-      "note": "92.7% дожития (long_31_80, норма 85.5%)"
+      "note": "93.0% дожития (short_2_14, норма 89.7%)"
     },
     "sequel_info": {
       "is_sequel": true,
-      "season_num": 6,
-      "depth": 5,
+      "season_num": 2,
+      "depth": 1,
       "node_type": "sequel",
-      "root_title": "Yi Nian Yongheng",
-      "franchise_id": "110595",
-      "members_root": 7410,
-      "discount": 0.14,
-      "retention_ratio": 0.115,
-      "r_funnel": 0.1152,
-      "note": "Воронка франшизы: дожитие 11.5% (-0.140)"
+      "root_title": "A Wild Last Boss Appeared!",
+      "franchise_id": "180523",
+      "members_root": 57321,
+      "discount": 0.032,
+      "retention_ratio": 0.508,
+      "r_funnel": 0.508,
+      "note": "Воронка франшизы: дожитие 50.8% (-0.032)"
     },
-    "format_type": "ona_ongoing",
-    "airing_status": "currently_airing",
+    "format_type": "ona_series",
+    "airing_status": "finished_airing",
     "taste_features": [
-      -0.2,
+      -0.4,
       0.5,
       0.5,
       0.0
     ],
-    "cult_residual": 0.0714,
-    "passion_z": 0.121,
-    "passion_adj": 0.0099,
-    "peak_excess": 0.0,
-    "peak_z": 0.0,
-    "peak_adj": 0.0,
+    "cult_residual": 0.4687,
+    "passion_z": 0.855,
+    "passion_adj": 0.0666,
+    "peak_excess": -0.0212,
+    "peak_z": -0.445,
+    "peak_adj": -0.0394,
     "preset_scores": {
       "curator": {
-        "cqi": 7.512,
-        "cqi_rank": 7.441,
-        "delta": -0.188,
+        "cqi": 7.538,
+        "cqi_rank": 7.462,
+        "delta": -0.112,
         "ci_95": [
-          7.164,
-          7.86
+          7.165,
+          7.911
         ],
-        "calibrated_base": 7.65,
-        "west_share": 1.0,
-        "east_share": 0.0,
-        "rev_adj": 0.0,
-        "ret_adj": 0.0,
-        "passion_adj": 0.0099,
-        "peak_adj": 0.0,
+        "calibrated_base": 7.55,
+        "west_share": 0.35,
+        "east_share": 0.65,
+        "rev_adj": -0.0046,
+        "ret_adj": 0.0051,
+        "passion_adj": 0.0666,
+        "peak_adj": -0.0394,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.0019,
+        "curatorial_adj": 0.0192,
         "curatorial_compression": -0.0,
-        "b_seq": 0.14,
+        "b_seq": 0.032,
         "cooling_drift": 0.0,
-        "sigma_age": 0.0,
-        "se_total": 0.1774
+        "sigma_age": 0.1902,
+        "se_total": 0.1905
       },
       "critics": {
-        "cqi": 7.569,
-        "cqi_rank": 7.516,
-        "delta": -0.131,
+        "cqi": 7.542,
+        "cqi_rank": 7.485,
+        "delta": -0.108,
         "ci_95": [
-          7.221,
-          7.917
+          7.169,
+          7.915
         ],
-        "calibrated_base": 7.65,
-        "west_share": 1.0,
-        "east_share": 0.0,
-        "rev_adj": 0.0,
-        "ret_adj": 0.0,
-        "passion_adj": 0.0121,
-        "peak_adj": 0.0,
+        "calibrated_base": 7.536,
+        "west_share": 0.25,
+        "east_share": 0.75,
+        "rev_adj": -0.0046,
+        "ret_adj": 0.0051,
+        "passion_adj": 0.0813,
+        "peak_adj": -0.0481,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.003,
+        "curatorial_adj": 0.0241,
         "curatorial_compression": -0.0,
-        "b_seq": 0.084,
+        "b_seq": 0.019,
         "cooling_drift": 0.0,
-        "sigma_age": 0.0,
-        "se_total": 0.1774
+        "sigma_age": 0.1902,
+        "se_total": 0.1905
       },
       "reviews_first": {
-        "cqi": 7.568,
-        "cqi_rank": 7.506,
-        "delta": -0.132,
+        "cqi": 7.546,
+        "cqi_rank": 7.479,
+        "delta": -0.104,
         "ci_95": [
-          7.22,
-          7.916
+          7.173,
+          7.919
         ],
-        "calibrated_base": 7.65,
-        "west_share": 1.0,
-        "east_share": 0.0,
-        "rev_adj": 0.0,
-        "ret_adj": 0.0,
-        "passion_adj": 0.0084,
-        "peak_adj": 0.0,
+        "calibrated_base": 7.56,
+        "west_share": 0.4,
+        "east_share": 0.6,
+        "rev_adj": -0.016,
+        "ret_adj": 0.0051,
+        "passion_adj": 0.0566,
+        "peak_adj": -0.0335,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.0016,
+        "curatorial_adj": 0.0163,
         "curatorial_compression": -0.0,
-        "b_seq": 0.084,
+        "b_seq": 0.019,
         "cooling_drift": 0.0,
-        "sigma_age": 0.0,
-        "se_total": 0.1774
+        "sigma_age": 0.1902,
+        "se_total": 0.1905
       },
       "hall_of_fame": {
-        "cqi": 7.3,
-        "cqi_rank": 7.078,
-        "delta": -0.4,
+        "cqi": 7.451,
+        "cqi_rank": 7.213,
+        "delta": -0.199,
         "ci_95": [
-          6.952,
-          7.648
+          7.078,
+          7.824
         ],
-        "calibrated_base": 7.65,
-        "west_share": 1.0,
-        "east_share": 0.0,
-        "rev_adj": 0.0,
-        "ret_adj": 0.0,
+        "calibrated_base": 7.57,
+        "west_share": 0.5,
+        "east_share": 0.5,
+        "rev_adj": -0.0019,
+        "ret_adj": 0.0051,
         "passion_adj": 0.0,
-        "peak_adj": 0.0,
+        "peak_adj": -0.0,
         "niche_adj": 0.0,
         "curatorial_adj": 0.0,
         "curatorial_compression": 0.0,
-        "b_seq": 0.35,
+        "b_seq": 0.122,
         "cooling_drift": 0.0,
-        "sigma_age": 0.0,
-        "se_total": 0.1774
+        "sigma_age": 0.1902,
+        "se_total": 0.1905
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.0019,
+    "curatorial_adj": 0.0192,
     "curatorial_compression": -0.0,
     "edt": {
-      "expectation_e": 7.49,
-      "perceived_p": 7.512,
-      "disconfirmation_d": 0.022,
-      "disconfirmation_z": -0.452,
-      "edt_regime": "CONFIRMATION",
-      "edt_delta": 0.0,
-      "edt_score": 7.512,
-      "status_badge": "Соответствует ожиданиям",
-      "delight_index": 0.5
+      "expectation_e": 7.92,
+      "perceived_p": 7.538,
+      "disconfirmation_d": -0.382,
+      "disconfirmation_z": -1.619,
+      "edt_regime": "NEGATIVE_DISCONFIRMATION",
+      "edt_delta": -0.096,
+      "edt_score": 7.442,
+      "status_badge": "Ниже ожиданий аудитории",
+      "delight_index": 0.29
     },
-    "rank": 47,
-    "quality_rank": 47,
+    "rank": 46,
+    "quality_rank": 46,
     "is_curated_top20": false,
-    "hype_rank": 118,
-    "hype_pct": 32,
-    "quality_pct": 73,
-    "hype_vs_quality": "+71 мест над хайпом",
-    "hype_type": "gem",
-    "genre_delta": 0.35,
+    "hype_rank": 30,
+    "hype_pct": 83,
+    "quality_pct": 74,
+    "hype_vs_quality": "-16 мест ниже хайпа",
+    "hype_type": "polar",
+    "genre_delta": 0.38,
     "is_hidden_gem": false,
     "gem_bonus": 0.0,
     "shap": {
-      "base_value": 7.7,
-      "final_cqi": 7.512,
+      "base_value": 7.65,
+      "final_cqi": 7.538,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
-          "impact": 7.7,
-          "running_total": 7.7,
+          "impact": 7.65,
+          "running_total": 7.65,
           "type": "base",
-          "description": "Официальный рейтинг MyAnimeList (7.70)"
+          "description": "Официальный рейтинг MyAnimeList (7.65)"
         },
         {
           "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": -0.05,
-          "running_total": 7.65,
+          "impact": -0.1,
+          "running_total": 7.55,
           "type": "negative",
-          "description": "Выравнивание по наблюдаемым платформам (mal, anilist)"
+          "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, anidb, filmarks)"
+        },
+        {
+          "feature": "Сигнал рецензий (Student-t IRLS)",
+          "impact": -0.005,
+          "running_total": 7.545,
+          "type": "negative",
+          "description": "Центрированный сдвиг по 5 отзывам с Empirical Bayes сжатием"
+        },
+        {
+          "feature": "Удержание аудитории (Статусы)",
+          "impact": 0.005,
+          "running_total": 7.551,
+          "type": "positive",
+          "description": "Дожитие 93.0% относительно нормы формата"
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.01,
-          "running_total": 7.66,
+          "impact": 0.067,
+          "running_total": 7.617,
           "type": "positive",
-          "description": "Избранное: 3.5% сверх нормы для аудитории корня и балла (Z = +0.12)"
+          "description": "Избранное: 6.4% сверх нормы для аудитории корня и балла (Z = +0.85)"
+        },
+        {
+          "feature": "Индекс непопсового гения (Excess 10s)",
+          "impact": -0.039,
+          "running_total": 7.578,
+          "type": "negative",
+          "description": "Доля 10/10 относительно среднего без WAR-атак: -2.1 п.п. (Z = -0.45)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.008,
-          "running_total": 7.652,
+          "running_total": 7.57,
           "type": "negative",
-          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 7,410)"
+          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 57,321)"
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
-          "impact": -0.14,
-          "running_total": 7.512,
+          "impact": -0.032,
+          "running_total": 7.538,
           "type": "negative",
-          "description": "Компенсация ошибки выжившего (дожитие r = 0.115)"
+          "description": "Компенсация ошибки выжившего (дожитие r = 0.508)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 7.512,
-          "running_total": 7.512,
+          "impact": 7.538,
+          "running_total": 7.538,
           "type": "total",
-          "description": "Честная точечная оценка качества: 7.512 (Ранг-скор: 7.441)"
+          "description": "Честная точечная оценка качества: 7.538 (Ранг-скор: 7.462)"
         }
       ]
     },
     "topology": {
-      "x": -50.74,
-      "y": 6.7,
-      "z": 14.28,
-      "cluster_id": "polarized_battleground",
-      "cluster_name": "Поляризованные тайтлы ⚔️",
-      "cluster_color": "#ef4444"
+      "x": -46.27,
+      "y": 7.29,
+      "z": -9.93,
+      "cluster_id": "hidden_gems",
+      "cluster_name": "Нишевые самородки (Gems) 💎",
+      "cluster_color": "#10b981"
     },
     "is_dpp_diverse_pick": false,
-    "kemeny_rank": 32,
-    "image": "/posters/62248.jpg"
+    "kemeny_rank": 45,
+    "image": "/posters/63140.jpg"
   },
   {
     "id": 64340,
@@ -31536,21 +31083,21 @@
         "count": 33
       }
     ],
-    "cqi": 7.498,
-    "cqi_rank": 7.422,
-    "cqi_lcb": 7.125,
+    "cqi": 7.528,
+    "cqi_rank": 7.452,
+    "cqi_lcb": 7.155,
     "ci_95": [
-      7.125,
-      7.871
+      7.155,
+      7.901
     ],
-    "calibrated_base": 7.4,
-    "rev_adj": -0.0121,
+    "calibrated_base": 7.44,
+    "rev_adj": -0.0209,
     "ret_adj": 0.0154,
     "cooling_drift": 0.0,
     "sigma_age": 0.1902,
     "se_total": 0.1904,
     "age_months": 0.5,
-    "delta": -0.352,
+    "delta": -0.322,
     "rev_score": 7.345,
     "cross_sigma": 1.349,
     "approval": 95.5,
@@ -31610,29 +31157,30 @@
         3.0,
         10.0
       ],
-      "margin_95": 6.4,
+      "margin_95": 6.43,
       "coverage_guaranteed": false,
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.125,
-        7.871
+        7.155,
+        7.901
       ]
     },
     "cultural": {
       "mal": 7.85,
       "anilist": 8.1136,
       "bangumi": 5.6,
-      "anidb": null,
+      "anidb": 5.54,
       "filmarks": 2.9,
-      "cri": 0.82,
-      "mean_z": -0.148,
-      "status": "Культурная дивергенция",
-      "badge": "Расхождение платформ",
+      "cri": 0.738,
+      "mean_z": -0.19,
+      "status": "Умеренный консенсус",
+      "badge": "Международный релиз",
       "z_scores": {
         "mal": 0.428,
         "anilist": 0.592,
         "bangumi": -0.119,
+        "anidb": -0.36,
         "filmarks": -1.492
       },
       "is_estimated": false,
@@ -31640,13 +31188,12 @@
         "mal",
         "anilist",
         "bangumi",
+        "anidb",
         "filmarks"
       ],
-      "missing_platforms": [
-        "anidb"
-      ],
+      "missing_platforms": [],
       "z_west": 0.5483,
-      "z_east": -0.6096,
+      "z_east": -0.5347,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -31659,6 +31206,7 @@
       "western_user": "blaice",
       "anilist_score": 8.11,
       "chinese_score": 5.6,
+      "anidb_score": 5.54,
       "japanese_score_5": 2.9
     },
     "bimodality": {
@@ -31731,94 +31279,94 @@
       0.5,
       -0.5
     ],
-    "cult_residual": 0.8198,
-    "passion_z": 1.503,
-    "passion_adj": 0.1069,
+    "cult_residual": 0.809,
+    "passion_z": 1.483,
+    "passion_adj": 0.1058,
     "peak_excess": -0.0066,
     "peak_z": -0.026,
     "peak_adj": -0.0023,
     "preset_scores": {
       "curator": {
-        "cqi": 7.498,
-        "cqi_rank": 7.422,
-        "delta": -0.352,
+        "cqi": 7.528,
+        "cqi_rank": 7.452,
+        "delta": -0.322,
         "ci_95": [
-          7.125,
-          7.871
+          7.155,
+          7.901
         ],
-        "calibrated_base": 7.4,
+        "calibrated_base": 7.44,
         "west_share": 0.35,
         "east_share": 0.65,
-        "rev_adj": -0.0121,
+        "rev_adj": -0.0209,
         "ret_adj": 0.0154,
-        "passion_adj": 0.1069,
+        "passion_adj": 0.1058,
         "peak_adj": -0.0023,
         "niche_adj": -0.008,
-        "curatorial_adj": 0.0944,
-        "curatorial_compression": -0.0023,
+        "curatorial_adj": 0.0934,
+        "curatorial_compression": -0.0022,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.1902,
         "se_total": 0.1904
       },
       "critics": {
-        "cqi": 7.465,
-        "cqi_rank": 7.408,
-        "delta": -0.385,
+        "cqi": 7.492,
+        "cqi_rank": 7.435,
+        "delta": -0.358,
         "ci_95": [
-          7.092,
-          7.838
+          7.119,
+          7.865
         ],
-        "calibrated_base": 7.33,
+        "calibrated_base": 7.37,
         "west_share": 0.25,
         "east_share": 0.75,
-        "rev_adj": 0.0046,
+        "rev_adj": -0.0077,
         "ret_adj": 0.0154,
-        "passion_adj": 0.1304,
+        "passion_adj": 0.1291,
         "peak_adj": -0.0028,
         "niche_adj": -0.0091,
-        "curatorial_adj": 0.1155,
-        "curatorial_compression": -0.003,
+        "curatorial_adj": 0.1142,
+        "curatorial_compression": -0.0029,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.1902,
         "se_total": 0.1904
       },
       "reviews_first": {
-        "cqi": 7.488,
-        "cqi_rank": 7.421,
-        "delta": -0.362,
+        "cqi": 7.497,
+        "cqi_rank": 7.43,
+        "delta": -0.353,
         "ci_95": [
-          7.115,
-          7.861
+          7.124,
+          7.87
         ],
-        "calibrated_base": 7.44,
+        "calibrated_base": 7.46,
         "west_share": 0.4,
         "east_share": 0.6,
-        "rev_adj": -0.0476,
+        "rev_adj": -0.0575,
         "ret_adj": 0.0154,
-        "passion_adj": 0.0909,
+        "passion_adj": 0.0899,
         "peak_adj": -0.002,
         "niche_adj": -0.0068,
-        "curatorial_adj": 0.0801,
-        "curatorial_compression": -0.002,
+        "curatorial_adj": 0.0792,
+        "curatorial_compression": -0.0019,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.1902,
         "se_total": 0.1904
       },
       "hall_of_fame": {
-        "cqi": 7.502,
-        "cqi_rank": 7.264,
-        "delta": -0.348,
+        "cqi": 7.53,
+        "cqi_rank": 7.292,
+        "delta": -0.32,
         "ci_95": [
-          7.129,
-          7.875
+          7.157,
+          7.903
         ],
-        "calibrated_base": 7.5,
+        "calibrated_base": 7.53,
         "west_share": 0.5,
         "east_share": 0.5,
-        "rev_adj": -0.0133,
+        "rev_adj": -0.0159,
         "ret_adj": 0.0154,
         "passion_adj": 0.0,
         "peak_adj": -0.0,
@@ -31832,33 +31380,33 @@
       }
     },
     "niche_adj": -0.008,
-    "curatorial_adj": 0.0944,
-    "curatorial_compression": -0.0023,
+    "curatorial_adj": 0.0934,
+    "curatorial_compression": -0.0022,
     "edt": {
       "expectation_e": 7.88,
-      "perceived_p": 7.498,
-      "disconfirmation_d": -0.382,
-      "disconfirmation_z": -1.619,
+      "perceived_p": 7.528,
+      "disconfirmation_d": -0.352,
+      "disconfirmation_z": -1.532,
       "edt_regime": "NEGATIVE_DISCONFIRMATION",
-      "edt_delta": -0.096,
-      "edt_score": 7.402,
+      "edt_delta": -0.088,
+      "edt_score": 7.44,
       "status_badge": "Ниже ожиданий аудитории",
-      "delight_index": 0.29
+      "delight_index": 0.3
     },
-    "rank": 48,
-    "quality_rank": 48,
+    "rank": 47,
+    "quality_rank": 47,
     "is_curated_top20": false,
     "hype_rank": 12,
     "hype_pct": 93,
-    "quality_pct": 72,
-    "hype_vs_quality": "-36 мест ниже хайпа",
+    "quality_pct": 73,
+    "hype_vs_quality": "-35 мест ниже хайпа",
     "hype_type": "polar",
-    "genre_delta": 0.34,
+    "genre_delta": 0.37,
     "is_hidden_gem": false,
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 7.85,
-      "final_cqi": 7.498,
+      "final_cqi": 7.528,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -31869,66 +31417,66 @@
         },
         {
           "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": -0.45,
-          "running_total": 7.4,
+          "impact": -0.41,
+          "running_total": 7.44,
           "type": "negative",
-          "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, filmarks)"
+          "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, anidb, filmarks)"
         },
         {
           "feature": "Сигнал рецензий (Student-t IRLS)",
-          "impact": -0.012,
-          "running_total": 7.388,
+          "impact": -0.021,
+          "running_total": 7.419,
           "type": "negative",
           "description": "Центрированный сдвиг по 33 отзывам с Empirical Bayes сжатием"
         },
         {
           "feature": "Удержание аудитории (Статусы)",
           "impact": 0.015,
-          "running_total": 7.403,
+          "running_total": 7.434,
           "type": "positive",
           "description": "Дожитие 95.5% относительно нормы формата"
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.107,
-          "running_total": 7.51,
+          "impact": 0.106,
+          "running_total": 7.54,
           "type": "positive",
-          "description": "Избранное: 9.3% сверх нормы для аудитории корня и балла (Z = +1.50)"
+          "description": "Избранное: 9.3% сверх нормы для аудитории корня и балла (Z = +1.48)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": -0.002,
-          "running_total": 7.508,
+          "running_total": 7.538,
           "type": "negative",
           "description": "Доля 10/10 относительно среднего без WAR-атак: -0.7 п.п. (Z = -0.03)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.008,
-          "running_total": 7.5,
+          "running_total": 7.53,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 92,964)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.002,
-          "running_total": 7.498,
+          "running_total": 7.528,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 7.498,
-          "running_total": 7.498,
+          "impact": 7.528,
+          "running_total": 7.528,
           "type": "total",
-          "description": "Честная точечная оценка качества: 7.498 (Ранг-скор: 7.422)"
+          "description": "Честная точечная оценка качества: 7.528 (Ранг-скор: 7.452)"
         }
       ]
     },
     "topology": {
-      "x": -48.12,
-      "y": 3.6,
-      "z": -13.26,
+      "x": -48.24,
+      "y": 3.54,
+      "z": -13.33,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -31936,6 +31484,446 @@
     "is_dpp_diverse_pick": false,
     "kemeny_rank": 41,
     "image": "/posters/64340.jpg"
+  },
+  {
+    "id": 62248,
+    "mal_id": 62248,
+    "anilist_id": 199409,
+    "en": "Yi Nian Yongheng 4",
+    "ru": "Вечная воля 4",
+    "title": "Yi Nian Yongheng 4",
+    "jp": "一念永恒 第四季",
+    "poster": "/posters/62248.jpg",
+    "mal_score": 7.7,
+    "score": 7.7,
+    "members": 2255,
+    "popularity": 794,
+    "favorites": 23,
+    "type": "ONA",
+    "category": "ONA",
+    "format": "ONA",
+    "info": "ONA · 46 eps · Summer 2026",
+    "episodes_aired": 24,
+    "episodes_total": 46,
+    "status": "Currently Airing",
+    "studio": "Studio LAN",
+    "genres": [
+      "Action",
+      "Fantasy"
+    ],
+    "source": "Manga",
+    "country": "CN",
+    "is_donghua": true,
+    "year": 2026,
+    "season": "fall",
+    "release_year": 2026,
+    "release_season": "summer",
+    "airing_seasons_2026": [
+      "summer",
+      "fall"
+    ],
+    "is_carryover": true,
+    "collection_id": "2026-fall",
+    "cross_platform_scores": {
+      "mal": 7.7,
+      "anilist": 7.1
+    },
+    "members_str": "2K",
+    "episodes_label": "Вышло 24 из 46 эп. (онгоинг)",
+    "primary_genre": "Action",
+    "reviews": [],
+    "n_revs": 0,
+    "cross_platform_estimated": false,
+    "favourites": 31,
+    "passion_ratio": 0.03535,
+    "absa_source": "lexicon",
+    "absa_is_llm": false,
+    "pros": [
+      "Качественная реализация жанрового канона",
+      "Стабильная производственная планка"
+    ],
+    "cons": [
+      "Требует погружения в контекст сеттинга"
+    ],
+    "moods": [
+      "epic",
+      "hype"
+    ],
+    "tags_top": [],
+    "tropes": [],
+    "rating_timeline": [],
+    "cqi": 7.512,
+    "cqi_rank": 7.441,
+    "cqi_lcb": 7.164,
+    "ci_95": [
+      7.164,
+      7.86
+    ],
+    "calibrated_base": 7.65,
+    "rev_adj": 0.0,
+    "ret_adj": 0.0,
+    "cooling_drift": 0.0,
+    "sigma_age": 0.0,
+    "se_total": 0.1774,
+    "age_months": 5.0,
+    "delta": -0.188,
+    "rev_score": 7.7,
+    "cross_sigma": 1.774,
+    "approval": 92.7,
+    "aspects": {
+      "plot": null,
+      "animation": null,
+      "sound": null,
+      "characters": null,
+      "pacing": null
+    },
+    "aspect_mentions": {
+      "plot": 0,
+      "animation": 0,
+      "sound": 0,
+      "characters": 0,
+      "pacing": 0
+    },
+    "aspect_confidence": {
+      "plot": "insufficient",
+      "animation": "insufficient",
+      "sound": "insufficient",
+      "characters": "insufficient",
+      "pacing": "insufficient"
+    },
+    "aspect_score": null,
+    "bayesian_core": {
+      "student_t_mean": 7.5,
+      "student_t_scale": 1.0,
+      "hdi_95": [
+        6.5,
+        8.5
+      ],
+      "effective_n": 0.0,
+      "outlier_penalty_ratio": 0.0,
+      "avg_lexical_entropy": 0.0,
+      "centered_reviews_count": 0,
+      "avg_reviewer_strictness": 0.0
+    },
+    "hdi_95": [
+      6.5,
+      8.5
+    ],
+    "strategy_proof": {
+      "moulin_median": 7.7,
+      "strategy_proof_score": 7.7,
+      "truthful_weighted_score": 7.7,
+      "damping_delta": 0.0,
+      "strategy_proof_status": "Недостаточно рецензий"
+    },
+    "conformal_prediction": {
+      "conformal_interval_95": [
+        6.76,
+        8.26
+      ],
+      "conformal_interval_90": [
+        6.76,
+        8.26
+      ],
+      "margin_95": 0.75,
+      "coverage_guaranteed": false,
+      "empirical_coverage": 1.0,
+      "method": "in_sample_residual_quantile",
+      "parametric_ci_95": [
+        7.164,
+        7.86
+      ]
+    },
+    "cultural": {
+      "mal": 7.7,
+      "anilist": 8.6389,
+      "bangumi": null,
+      "anidb": null,
+      "filmarks": null,
+      "cri": 0.485,
+      "mean_z": 0.719,
+      "status": "Китайская анимация",
+      "badge": "Дунхуа-релиз (CN)",
+      "z_scores": {
+        "mal": 0.233,
+        "anilist": 1.204
+      },
+      "is_estimated": false,
+      "observed_platforms": [
+        "mal",
+        "anilist"
+      ],
+      "missing_platforms": [
+        "bangumi",
+        "anidb",
+        "filmarks"
+      ],
+      "z_west": 0.895,
+      "z_east": null,
+      "west_share": 1.0,
+      "east_share": 0.0
+    },
+    "multicultural_quotes": {
+      "mal": "",
+      "mal_user": "MAL Community",
+      "mal_score": 7.7,
+      "mal_upvotes": 0,
+      "western": "",
+      "western_user": "MAL Community",
+      "anilist_score": 8.64
+    },
+    "bimodality": {
+      "is_bimodal": false,
+      "bimodality_coefficient": 0.641,
+      "p_1": 0.0139,
+      "p_low": 0.0278,
+      "mal_p_1": null,
+      "anilist_p_1": 0.0139,
+      "median": 9.0,
+      "mean": 8.639,
+      "std": 1.774,
+      "total_votes": 72,
+      "scoring_total_votes": 72,
+      "scoring_std": 1.774,
+      "source": "histogram",
+      "histogram_platform": "AniList",
+      "review_bombing": false,
+      "fandom_war": false,
+      "status": "Умеренный разброс"
+    },
+    "score_histogram": {
+      "1": 1,
+      "3": 1,
+      "5": 3,
+      "6": 3,
+      "7": 5,
+      "8": 11,
+      "9": 18,
+      "10": 30
+    },
+    "is_review_bombed": false,
+    "fandom_war": false,
+    "retention": {
+      "completed": 21,
+      "dropped": 17,
+      "watching": 356,
+      "paused": 25,
+      "completion_ratio": 0.9274,
+      "expected_baseline": 0.8549,
+      "delta_vs_baseline": 0.0725,
+      "length_bucket": "long_31_80",
+      "retention_rate": 92.7,
+      "drop_rate": 4.1,
+      "retention_adjustment": 0.0,
+      "retention_multiplier": 1.0,
+      "is_estimated": false,
+      "note": "92.7% дожития (long_31_80, норма 85.5%)"
+    },
+    "sequel_info": {
+      "is_sequel": true,
+      "season_num": 6,
+      "depth": 5,
+      "node_type": "sequel",
+      "root_title": "Yi Nian Yongheng",
+      "franchise_id": "110595",
+      "members_root": 7410,
+      "discount": 0.14,
+      "retention_ratio": 0.115,
+      "r_funnel": 0.1152,
+      "note": "Воронка франшизы: дожитие 11.5% (-0.140)"
+    },
+    "format_type": "ona_ongoing",
+    "airing_status": "currently_airing",
+    "taste_features": [
+      -0.2,
+      0.5,
+      0.5,
+      0.0
+    ],
+    "cult_residual": 0.0714,
+    "passion_z": 0.121,
+    "passion_adj": 0.0099,
+    "peak_excess": 0.0,
+    "peak_z": 0.0,
+    "peak_adj": 0.0,
+    "preset_scores": {
+      "curator": {
+        "cqi": 7.512,
+        "cqi_rank": 7.441,
+        "delta": -0.188,
+        "ci_95": [
+          7.164,
+          7.86
+        ],
+        "calibrated_base": 7.65,
+        "west_share": 1.0,
+        "east_share": 0.0,
+        "rev_adj": 0.0,
+        "ret_adj": 0.0,
+        "passion_adj": 0.0099,
+        "peak_adj": 0.0,
+        "niche_adj": -0.008,
+        "curatorial_adj": 0.0019,
+        "curatorial_compression": -0.0,
+        "b_seq": 0.14,
+        "cooling_drift": 0.0,
+        "sigma_age": 0.0,
+        "se_total": 0.1774
+      },
+      "critics": {
+        "cqi": 7.569,
+        "cqi_rank": 7.516,
+        "delta": -0.131,
+        "ci_95": [
+          7.221,
+          7.917
+        ],
+        "calibrated_base": 7.65,
+        "west_share": 1.0,
+        "east_share": 0.0,
+        "rev_adj": 0.0,
+        "ret_adj": 0.0,
+        "passion_adj": 0.0121,
+        "peak_adj": 0.0,
+        "niche_adj": -0.0091,
+        "curatorial_adj": 0.003,
+        "curatorial_compression": -0.0,
+        "b_seq": 0.084,
+        "cooling_drift": 0.0,
+        "sigma_age": 0.0,
+        "se_total": 0.1774
+      },
+      "reviews_first": {
+        "cqi": 7.568,
+        "cqi_rank": 7.506,
+        "delta": -0.132,
+        "ci_95": [
+          7.22,
+          7.916
+        ],
+        "calibrated_base": 7.65,
+        "west_share": 1.0,
+        "east_share": 0.0,
+        "rev_adj": 0.0,
+        "ret_adj": 0.0,
+        "passion_adj": 0.0084,
+        "peak_adj": 0.0,
+        "niche_adj": -0.0068,
+        "curatorial_adj": 0.0016,
+        "curatorial_compression": -0.0,
+        "b_seq": 0.084,
+        "cooling_drift": 0.0,
+        "sigma_age": 0.0,
+        "se_total": 0.1774
+      },
+      "hall_of_fame": {
+        "cqi": 7.3,
+        "cqi_rank": 7.078,
+        "delta": -0.4,
+        "ci_95": [
+          6.952,
+          7.648
+        ],
+        "calibrated_base": 7.65,
+        "west_share": 1.0,
+        "east_share": 0.0,
+        "rev_adj": 0.0,
+        "ret_adj": 0.0,
+        "passion_adj": 0.0,
+        "peak_adj": 0.0,
+        "niche_adj": 0.0,
+        "curatorial_adj": 0.0,
+        "curatorial_compression": 0.0,
+        "b_seq": 0.35,
+        "cooling_drift": 0.0,
+        "sigma_age": 0.0,
+        "se_total": 0.1774
+      }
+    },
+    "niche_adj": -0.008,
+    "curatorial_adj": 0.0019,
+    "curatorial_compression": -0.0,
+    "edt": {
+      "expectation_e": 7.49,
+      "perceived_p": 7.512,
+      "disconfirmation_d": 0.022,
+      "disconfirmation_z": -0.452,
+      "edt_regime": "CONFIRMATION",
+      "edt_delta": 0.0,
+      "edt_score": 7.512,
+      "status_badge": "Соответствует ожиданиям",
+      "delight_index": 0.5
+    },
+    "rank": 48,
+    "quality_rank": 48,
+    "is_curated_top20": false,
+    "hype_rank": 118,
+    "hype_pct": 32,
+    "quality_pct": 72,
+    "hype_vs_quality": "+70 мест над хайпом",
+    "hype_type": "gem",
+    "genre_delta": 0.35,
+    "is_hidden_gem": false,
+    "gem_bonus": 0.0,
+    "shap": {
+      "base_value": 7.7,
+      "final_cqi": 7.512,
+      "waterfall_steps": [
+        {
+          "feature": "Исходный рейтинг MAL",
+          "impact": 7.7,
+          "running_total": 7.7,
+          "type": "base",
+          "description": "Официальный рейтинг MyAnimeList (7.70)"
+        },
+        {
+          "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
+          "impact": -0.05,
+          "running_total": 7.65,
+          "type": "negative",
+          "description": "Выравнивание по наблюдаемым платформам (mal, anilist)"
+        },
+        {
+          "feature": "Культовость без гейтвей-эффекта (CultResidual)",
+          "impact": 0.01,
+          "running_total": 7.66,
+          "type": "positive",
+          "description": "Избранное: 3.5% сверх нормы для аудитории корня и балла (Z = +0.12)"
+        },
+        {
+          "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
+          "impact": -0.008,
+          "running_total": 7.652,
+          "type": "negative",
+          "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 7,410)"
+        },
+        {
+          "feature": "Воронка франшизы (Sequel Funnel)",
+          "impact": -0.14,
+          "running_total": 7.512,
+          "type": "negative",
+          "description": "Компенсация ошибки выжившего (дожитие r = 0.115)"
+        },
+        {
+          "feature": "Итоговый CQI",
+          "impact": 7.512,
+          "running_total": 7.512,
+          "type": "total",
+          "description": "Честная точечная оценка качества: 7.512 (Ранг-скор: 7.441)"
+        }
+      ]
+    },
+    "topology": {
+      "x": -50.74,
+      "y": 6.7,
+      "z": 14.28,
+      "cluster_id": "polarized_battleground",
+      "cluster_name": "Поляризованные тайтлы ⚔️",
+      "cluster_color": "#ef4444"
+    },
+    "is_dpp_diverse_pick": false,
+    "kemeny_rank": 33,
+    "image": "/posters/62248.jpg"
   },
   {
     "id": 62651,
@@ -32906,7 +32894,7 @@
     "topology": {
       "x": -55.42,
       "y": 5.14,
-      "z": 0.05,
+      "z": 0.02,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"

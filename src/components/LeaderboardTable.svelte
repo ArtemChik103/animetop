@@ -1,6 +1,7 @@
 <script>
   import { handleImageError } from '../utils/imageFallback.js';
   import { cleanBadgeText, formatReleaseType } from '../utils/formatters.js';
+  import { tr } from '../utils/i18n.js';
 
   let {
     animeList = [],
@@ -9,6 +10,7 @@
     malRankMap = new Map(),
     hofRankMap = new Map(),
     activePreset = 'curator',
+    lang = 'ru',
     isGlobalSearch = false,
     dedupActive = false,
     onSelectAnime = null,
@@ -83,16 +85,16 @@
   });
 </script>
 
-<div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80 shadow-2xl backdrop-blur-md">
+<div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/95 sm:bg-slate-900/80 shadow-2xl sm:backdrop-blur-md">
   <div class="overflow-x-auto">
     <table class="w-full text-left text-xs border-collapse">
       <thead>
         <tr class="border-b border-slate-800 bg-slate-950/80 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
           <th scope="col" aria-sort={sortColumn === 'rank' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="sticky left-0 z-10 bg-slate-950/95 py-3.5 px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('rank')}>
-            Ранг {sortColumn === 'rank' ? (sortAsc ? '▲' : '▼') : ''}
+            {tr(lang, 'rank')} {sortColumn === 'rank' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
           <th scope="col" aria-sort={sortColumn === 'en' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-3 cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('en')}>
-            Тайтл / Студия {sortColumn === 'en' ? (sortAsc ? '▲' : '▼') : ''}
+            {tr(lang, 'titleStudio')} {sortColumn === 'en' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
           <th scope="col" aria-sort={sortColumn === 'cqi' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('cqi')} title={`Консервативный ранжирующий скор Honest CQI_rank (точечный прогноз − ${kRankLabel}·SE_total)`}>
             CQI {sortColumn === 'cqi' ? (sortAsc ? '▲' : '▼') : ''}
@@ -104,19 +106,19 @@
             MAL {sortColumn === 'mal_score' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
           <th scope="col" aria-sort={sortColumn === 'delta' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('delta')}>
-            Δ Дельта {sortColumn === 'delta' ? (sortAsc ? '▲' : '▼') : ''}
+            {tr(lang, 'delta')} {sortColumn === 'delta' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
           <th scope="col" aria-sort={sortColumn === 'retention' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('retention')}>
-            Удержание {sortColumn === 'retention' ? (sortAsc ? '▲' : '▼') : ''}
+            {tr(lang, 'retention')} {sortColumn === 'retention' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
           <th scope="col" aria-sort={sortColumn === 'cri' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('cri')}>
-            CRI Резонанс {sortColumn === 'cri' ? (sortAsc ? '▲' : '▼') : ''}
+            {tr(lang, 'cri')} {sortColumn === 'cri' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
           <th scope="col" class="py-3.5 px-2.5 text-center whitespace-nowrap">
-            Вердикт / EDT
+            {tr(lang, 'verdict')}
           </th>
           <th scope="col" class="py-3.5 px-3 text-center whitespace-nowrap">
-            Действия
+            {tr(lang, 'actions')}
           </th>
         </tr>
       </thead>

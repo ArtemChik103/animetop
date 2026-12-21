@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "AnimeTop — Honest CQI Overlay",
+  "version": "1.0.0",
+  "description": "Shows Honest CQI scores, Δ vs MAL, global rank, and quick audit links directly on MyAnimeList, Shikimori, and AniList anime pages.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "AnimeTop Honest CQI",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://artemchik103.github.io/*",
+    "https://myanimelist.net/*",
+    "https://shikimori.one/*",
+    "https://shikimori.me/*",
+    "https://anilist.co/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://myanimelist.net/anime/*",
+        "https://shikimori.one/animes/*",
+        "https://shikimori.me/animes/*",
+        "https://anilist.co/anime/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

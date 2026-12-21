@@ -3,6 +3,7 @@
   import { pluralizeTitles, rebuildShapWaterfall } from '../utils/formatters.js';
   import { readUrlState, writeUrlState } from '../utils/urlState.js';
   import { loadWatchlist, saveWatchlist } from '../utils/watchlist.js';
+  import { tr, loadLang, saveLang } from '../utils/i18n.js';
   import Navbar from './Navbar.svelte';
   import SmartToolbar from './SmartToolbar.svelte';
   import LeaderboardTable from './LeaderboardTable.svelte';
@@ -32,6 +33,13 @@
   let watchlist = $state({ entries: {}, updatedAt: null });
   let shareToast = $state('');
   let urlReady = $state(false);
+  let lang = $state('ru');
+  let rankDiff = $state(null);
+
+  function toggleLang() {
+    lang = lang === 'ru' ? 'en' : 'ru';
+    saveLang(lang);
+  }
   let globalCatalog = $state([]);
   let globalCatalogLoaded = $state(false);
   let useGlobalSearch = $state(false);
@@ -159,7 +167,15 @@
   }
 
   onMount(async () => {
+    lang = loadLang();
     watchlist = loadWatchlist();
+    if (typeof window !== 'undefined' && (window.location.hash || '').includes('taste=')) {
+      isWatchlistOpen = true;
+    }
+    fetch(`${basePrefix}/data/rank_diff.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d && (d.risers?.length || d.fallers?.length)) rankDiff = d; })
+      .catch(() => {});
     try {
       const saved = localStorage.getItem('animetop_bookmarks');
       if (saved) {
@@ -187,8 +203,10 @@
     }
     if (initial.col && initial.col !== activeCollectionId && manifest.some((c) => c.id === initial.col)) {
       await handleSelectCollection(initial.col);
+    } else if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      window.requestIdleCallback(() => ensureActiveFullData(), { timeout: 3000 });
     } else {
-      ensureActiveFullData();
+      setTimeout(() => ensureActiveFullData(), 1200);
     }
     if (typeof initial.dedup === 'boolean') onePerFranchise = initial.dedup;
     if (initial.anime) {
@@ -544,6 +562,8 @@
     {manifest}
     {activeCollectionId}
     activeCollectionLabel={activeManifestItem.label}
+    {lang}
+    onToggleLang={toggleLang}
     onSelectCollection={handleSelectCollection}
     onPrefetchCollection={prefetchCollection}
     onOpenFormula={() => isFormulaOpen = true}
@@ -557,7 +577,7 @@
  </div>
     {/if}
  <!-- Hero Banner / Stats Summary -->
- <div class="rounded-3xl border border-slate-800/80 bg-gradient-to-r from-indigo-950/40 via-purple-950/20 to-slate-900/60 p-6 sm:p-8 shadow-2xl backdrop-blur-md relative overflow-hidden">
+ <div class="rounded-3xl border border-slate-800/80 bg-gradient-to-r from-indigo-950/60 via-purple-950/30 to-slate-900/90 sm:from-indigo-950/40 sm:via-purple-950/20 sm:to-slate-900/60 p-6 sm:p-8 shadow-2xl sm:backdrop-blur-md relative overflow-hidden">
       {#if isLoadingCollection}
  <div class="absolute inset-0 bg-[#080c14]/75 backdrop-blur-xs flex items-center justify-center z-20">
  <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-900/90 border border-indigo-500/50 shadow-2xl">
@@ -595,28 +615,39 @@
   <!-- Quick Metrics Bar -->
   <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-slate-800/80 pt-5">
     <div class="rounded-xl bg-slate-950/60 p-3 border border-slate-800/80">
-      <div class="text-[10px] uppercase font-bold text-slate-400">Проанализировано</div>
+      <div class="text-[10px] uppercase font-bold text-slate-400">{tr(lang, 'analyzed')}</div>
       <div class="text-xl font-black text-white mt-0.5 font-mono">{animeList.length} {pluralizeTitles(animeList.length)}</div>
     </div>
     <div class="rounded-xl bg-slate-950/60 p-3 border border-slate-800/80">
-      <div class="text-[10px] uppercase font-bold text-slate-400">#1 Лидер коллекции</div>
+      <div class="text-[10px] uppercase font-bold text-slate-400">{tr(lang, 'leader')}</div>
       <div class="text-sm font-black text-amber-400 mt-1 font-mono truncate" title={presetRankedList[0]?.ru || presetRankedList[0]?.en || activeManifestItem.top_title}>
         {presetRankedList[0]?.ru || presetRankedList[0]?.en || activeManifestItem.top_title || 'N/A'}
       </div>
     </div>
     <div class="rounded-xl bg-slate-950/60 p-3 border border-slate-800/80">
-      <div class="text-[10px] uppercase font-bold text-slate-400">DPP-подборка</div>
+      <div class="text-[10px] uppercase font-bold text-slate-400">{tr(lang, 'dppPick')}</div>
       <div class="text-xl font-black text-emerald-400 mt-0.5 font-mono">
         {dppCount} {pluralizeTitles(dppCount)}
       </div>
     </div>
     <div class="rounded-xl bg-slate-950/60 p-3 border border-slate-800/80">
-      <div class="text-[10px] uppercase font-bold text-slate-400">Средний Honest CQI</div>
+      <div class="text-[10px] uppercase font-bold text-slate-400">{tr(lang, 'avgCqi')}</div>
       <div class="text-xl font-black text-indigo-400 mt-0.5 font-mono">
         {activeAvgCqi} / 10
       </div>
     </div>
   </div>
+  {#if rankDiff && (rankDiff.risers?.length > 0 || rankDiff.fallers?.length > 0)}
+    <div class="mt-4 rounded-xl border border-indigo-500/30 bg-indigo-950/30 px-3.5 py-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono">
+      <span class="font-bold text-indigo-300 uppercase">{tr(lang, 'weeklyMovers')} ({rankDiff.updated_at}):</span>
+      {#each (rankDiff.risers || []).slice(0, 3) as mv}
+        <a href={`${basePrefix}/anime/${mv.mal_id}/`} class="text-emerald-300 hover:underline truncate max-w-[200px]">↑{mv.rank_delta} {mv.en}</a>
+      {/each}
+      {#each (rankDiff.fallers || []).slice(0, 3) as mv}
+        <a href={`${basePrefix}/anime/${mv.mal_id}/`} class="text-rose-300 hover:underline truncate max-w-[200px]">↓{Math.abs(mv.rank_delta)} {mv.en}</a>
+      {/each}
+    </div>
+  {/if}
   </div>
 
   <!-- Smart Toolbar -->
@@ -718,6 +749,7 @@
         {malRankMap}
         {hofRankMap}
         {activePreset}
+        {lang}
         isGlobalSearch={useGlobalSearch}
         dedupActive={onePerFranchise}
         onSelectAnime={openAnimeDetail}

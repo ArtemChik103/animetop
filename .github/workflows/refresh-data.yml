@@ -24,9 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: 'pip'
@@ -51,6 +51,9 @@ jobs:
       - name: Rebuild all 15 Honest CQI collections
         run: python scripts/build_all_collections.py
 
+      - name: Update weekly rank snapshot & movers diff
+        run: python scripts/update_rank_snapshot.py --update
+
       - name: Run OOT validation & requirements check
         run: |
           python scripts/run_oot_ablation.py
@@ -61,7 +64,7 @@ jobs:
 
       - name: Open PR if data changed
         if: ${{ inputs.dry_run != true }}
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v8
         with:
           commit-message: 'chore(data): weekly Honest CQI data refresh'
           branch: chore/weekly-data-refresh

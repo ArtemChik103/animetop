@@ -229,7 +229,7 @@
     {#each filtered.slice(0, visibleLimit) as it, idx (it.mal_id || it.id)}
       <a
         href={`${basePrefix}/anime/${it.mal_id || it.id}/`}
-        class="group flex gap-3 rounded-2xl border border-slate-800/90 hover:border-indigo-500/60 bg-slate-900/80 p-3 transition shadow-lg"
+        class="perf-card group flex gap-3 rounded-2xl border border-slate-800/90 hover:border-indigo-500/60 bg-slate-900/80 p-3 transition shadow-lg"
       >
         <img
           src={it.poster && it.poster.startsWith('/posters/') ? `${basePrefix}${it.poster}` : (it.poster || '')}

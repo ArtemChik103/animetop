@@ -103,10 +103,105 @@ function optimizeDistAssets() {
           }
         }
 
-        // Generate sitemap.xml for /, /catalog/, and all static /anime/[id]/ pages
+        // Emit Static JSON API v1 directly into dist/api/v1/ (zero git bloat!)
         const siteOrigin = (process.env.SITE_URL || 'https://artemchik103.github.io').replace(/\/+$/, '');
         const urlBase = `${siteOrigin}${BASE_PREFIX}`;
-        const urls = [`${urlBase}/`, `${urlBase}/catalog/`];
+        const catPath = path.join(distDir, 'data', 'catalog_index.json');
+        if (fs.existsSync(catPath)) {
+          const catalog = JSON.parse(fs.readFileSync(catPath, 'utf-8'));
+          const apiDir = path.join(distDir, 'api', 'v1');
+          const apiAnimeDir = path.join(apiDir, 'anime');
+          fs.mkdirSync(apiAnimeDir, { recursive: true });
+
+          const lookup = {};
+          const anilistLookup = {};
+          const compactCatalog = [];
+          for (const it of catalog) {
+            const mid = String(it.mal_id || it.id || '');
+            if (!mid) continue;
+            const cqiRank = Number((it.cqi_rank ?? it.cqi ?? 0).toFixed(2));
+            const mal = Number((it.mal_score ?? 0).toFixed(2));
+            const delta = Number((it.delta ?? (cqiRank - mal)).toFixed(2));
+            const badges = [];
+            if (it.is_hidden_gem) badges.push('GEM');
+            if (it.is_donghua || it.country === 'CN') badges.push('CN');
+            lookup[mid] = {
+              cqi: cqiRank,
+              r: it.global_rank || null,
+              m: mal,
+              d: delta,
+              b: badges,
+              en: it.en || '',
+              rev: it.rev_adj != null ? Number(Number(it.rev_adj).toFixed(3)) : null,
+            };
+            if (it.id && String(it.id) !== mid) {
+              anilistLookup[String(it.id)] = mid;
+            }
+            compactCatalog.push({
+              mal_id: it.mal_id || it.id,
+              anilist_id: it.id,
+              global_rank: it.global_rank,
+              en: it.en,
+              ru: it.ru || '',
+              year: it.year || null,
+              studio: it.studio || '',
+              format: it.format_type || 'TV',
+              cqi: it.cqi,
+              cqi_rank: it.cqi_rank,
+              mal_score: it.mal_score,
+              delta: it.delta,
+              rev_adj: it.rev_adj,
+              badges,
+              url: `${urlBase}/anime/${mid}/`,
+              api_url: `${urlBase}/api/v1/anime/${mid}.json`,
+            });
+            fs.writeFileSync(
+              path.join(apiAnimeDir, `${mid}.json`),
+              JSON.stringify({
+                ...it,
+                url: `${urlBase}/anime/${mid}/`,
+                og_image: `${urlBase}/og/${mid}.jpg`,
+              }),
+              'utf-8'
+            );
+          }
+          fs.writeFileSync(path.join(apiDir, 'lookup.json'), JSON.stringify(lookup), 'utf-8');
+          fs.writeFileSync(path.join(apiDir, 'anilist-lookup.json'), JSON.stringify(anilistLookup), 'utf-8');
+          fs.writeFileSync(path.join(apiDir, 'catalog.json'), JSON.stringify(compactCatalog), 'utf-8');
+          fs.writeFileSync(path.join(apiDir, 'top50.json'), JSON.stringify(compactCatalog.slice(0, 50)), 'utf-8');
+          fs.writeFileSync(
+            path.join(apiDir, 'index.json'),
+            JSON.stringify(
+              {
+                name: 'AnimeTop Honest CQI API',
+                version: 'v1',
+                generated_at: new Date().toISOString(),
+                titles_count: compactCatalog.length,
+                endpoints: {
+                  catalog: `${urlBase}/api/v1/catalog.json`,
+                  top50: `${urlBase}/api/v1/top50.json`,
+                  lookup: `${urlBase}/api/v1/lookup.json`,
+                  anilist_lookup: `${urlBase}/api/v1/anilist-lookup.json`,
+                  anime_detail: `${urlBase}/api/v1/anime/{mal_id}.json`,
+                },
+                cors_note: 'Static JSON served over GitHub Pages with Access-Control-Allow-Origin: *.',
+              },
+              null,
+              2
+            ),
+            'utf-8'
+          );
+        }
+
+        // Generate 1200x630 OpenGraph JPEG cards into dist/og/ (graceful skip if Pillow unavailable)
+        try {
+          execFileSync('python', [path.resolve('scripts/generate_og_cards.py')], { stdio: 'inherit' });
+        } catch (err) {
+          console.warn('[optimizeDistAssets] OG card generation skipped:', err?.message || err);
+        }
+
+        // Generate sitemap.xml for /, /catalog/, /franchises/, and all static /anime/[id]/ pages
+        const urls = [`${urlBase}/`, `${urlBase}/catalog/`, `${urlBase}/franchises/`];
         const animeOutDir = path.join(distDir, 'anime');
         if (fs.existsSync(animeOutDir)) {
           for (const d of fs.readdirSync(animeOutDir).sort()) {

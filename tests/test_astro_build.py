@@ -3,6 +3,7 @@ Integration tests for Astro + Svelte 5 + Tailwind CSS static build.
 Verifies bundle integrity, Svelte 5 island hydration, and presence of all CQI 4.0 data contracts.
 """
 
+import json
 import os
 
 
@@ -156,14 +157,29 @@ def test_static_seo_anime_pages_generated():
     assert "Легенда о героях Галактики" in sample_html
     assert "Похожие по 5D-профилю" in sample_html
 
-    # Check global catalog page, sitemap, robots, and PWA manifest/SW
+    # Check global catalog page, franchises hub, sitemap, robots, and PWA manifest/SW
     assert os.path.isfile(os.path.join(dist_dir, "catalog", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "franchises", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "sitemap.xml"))
     assert os.path.isfile(os.path.join(dist_dir, "robots.txt"))
     assert os.path.isfile(os.path.join(dist_dir, "manifest.webmanifest"))
     assert os.path.isfile(os.path.join(dist_dir, "sw.js"))
     sm = open(os.path.join(dist_dir, "sitemap.xml"), encoding="utf-8").read()
-    assert "/catalog/" in sm and "/anime/820/" in sm
+    assert "/catalog/" in sm and "/franchises/" in sm and "/anime/820/" in sm
+
+    # Check Static JSON API v1 endpoints
+    api_dir = os.path.join(dist_dir, "api", "v1")
+    for fname in ("index.json", "catalog.json", "top50.json", "lookup.json", "anilist-lookup.json"):
+        assert os.path.isfile(os.path.join(api_dir, fname)), f"Missing API v1 endpoint: {fname}"
+    assert os.path.isfile(os.path.join(api_dir, "anime", "820.json"))
+    lookup = json.load(open(os.path.join(api_dir, "lookup.json"), encoding="utf-8"))
+    assert "820" in lookup and "cqi" in lookup["820"]
+
+    # Check generated 1200x630 OpenGraph JPEG cards
+    og_dir = os.path.join(dist_dir, "og")
+    for fname in ("home.jpg", "catalog.jpg", "franchises.jpg", "820.jpg"):
+        p = os.path.join(og_dir, fname)
+        assert os.path.isfile(p) and os.path.getsize(p) > 10_000, f"Missing or tiny OG card: {fname}"
 
 
 

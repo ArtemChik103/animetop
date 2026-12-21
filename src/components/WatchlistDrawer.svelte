@@ -1,6 +1,7 @@
 <script>
   import { parseMalXmlExport, parseQuickIds, parseShikimoriRatesJson, fetchShikimoriWatchlist, fetchAniListWatchlist, computePresetAlignment, computeFiveDimRecommendations } from '../utils/watchlist.js';
   import { downloadPlanToWatchXml, downloadTasteCardPng } from '../utils/exportCard.js';
+  import { encodeTasteHash, decodeTasteHash, computeTasteCompatibility } from '../utils/tasteShare.js';
 
   let {
     isOpen = false,
@@ -19,6 +20,33 @@
   let isSyncing = $state(false);
   let statusMsg = $state('');
   let errorMsg = $state('');
+
+  let friendTaste = $derived.by(() => {
+    if (typeof window === 'undefined' || !isOpen) return [];
+    return decodeTasteHash(window.location.hash || '');
+  });
+
+  let tasteMatch = $derived.by(() => {
+    if (friendTaste.length === 0) return null;
+    const mine = Object.entries(watchlist?.entries || {})
+      .filter(([, v]) => Number(v?.score) >= 1)
+      .map(([id, v]) => ({ malId: id, score: Number(v.score) }));
+    return computeTasteCompatibility(mine, friendTaste, analysisPool);
+  });
+
+  function handleShareMyTaste() {
+    const hash = encodeTasteHash(watchlist?.entries || {});
+    if (!hash) {
+      errorMsg = 'Добавьте хотя бы одну оценку (1–10), чтобы создать ссылку на вкус.';
+      return;
+    }
+    const url = `${window.location.origin}${window.location.pathname}#${hash}`;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url).catch(() => {});
+    }
+    statusMsg = 'Ссылка на совпадение вкусов скопирована! Отправьте её другу.';
+    errorMsg = '';
+  }
 
   let analysisPool = $derived(globalCatalog?.length > animeList.length ? globalCatalog : animeList);
   let entryCount = $derived(Object.keys(watchlist?.entries || {}).length);
@@ -223,6 +251,30 @@
         </div>
       </div>
 
+      <!-- Shareable Friend Taste Compatibility -->
+      {#if friendTaste.length > 0 && tasteMatch}
+        <div class="rounded-xl border border-cyan-700/60 bg-cyan-950/25 p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">Совпадение вкусов с другом</div>
+            {#if tasteMatch.pct != null}
+              <span class="rounded-full bg-cyan-500/20 border border-cyan-400/40 px-2.5 py-0.5 text-xs font-mono font-black text-cyan-200">
+                {tasteMatch.pct}% ({tasteMatch.overlapCount} общих)
+              </span>
+            {/if}
+          </div>
+          {#if tasteMatch.overlapCount === 0}
+            <p class="text-[11px] text-slate-400">Импортируйте свой список с оценками, чтобы сравнить себя с профилем из ссылки ({friendTaste.length} тайтлов).</p>
+          {:else}
+            {#if tasteMatch.sharedGems.length > 0}
+              <div class="text-[11px] text-emerald-300 font-semibold">Общие фавориты: {tasteMatch.sharedGems.map((g) => `${g.en} (${g.myScore}/${g.friendScore})`).join(', ')}</div>
+            {/if}
+            {#if tasteMatch.disputes.length > 0}
+              <div class="text-[11px] text-rose-300 font-semibold">Главные споры: {tasteMatch.disputes.map((d) => `${d.en} (${d.myScore} vs ${d.friendScore})`).join(', ')}</div>
+            {/if}
+          {/if}
+        </div>
+      {/if}
+
       <!-- Preset Alignment -->
       {#if stats.alignments.length > 0}
         <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-2.5">
@@ -291,6 +343,13 @@
           </div>
           <div class="flex flex-wrap gap-1.5">
             {#if entryCount > 0}
+              <button
+                type="button"
+                onclick={handleShareMyTaste}
+                class="rounded-lg border border-cyan-600/50 bg-cyan-950/60 hover:bg-cyan-900/70 px-2.5 py-1 text-[10px] font-bold text-cyan-200 cursor-pointer"
+              >
+                Ссылка на мой вкус
+              </button>
               <button
                 type="button"
                 onclick={() => downloadTasteCardPng(stats, unwatchedTop)}

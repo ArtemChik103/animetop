@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AnimeTop Honest CQI</title>
+    <style>
+      body {
+        width: 280px;
+        margin: 0;
+        padding: 16px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #090d16;
+        color: #f1f5f9;
+      }
+      .hdr { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .logo {
+        width: 32px; height: 32px; border-radius: 9px;
+        background: #4f46e5; color: #34d399;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 900; font-size: 17px;
+      }
+      h1 { font-size: 14px; margin: 0; }
+      .sub { font-size: 11px; color: #94a3b8; }
+      .box {
+        background: #0f172a;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+      .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      button {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 9px;
+        border: 1px solid #4338ca;
+        background: #312e81;
+        color: #e0e7ff;
+        font-weight: 700;
+        font-size: 12px;
+        cursor: pointer;
+        margin-bottom: 8px;
+      }
+      button:hover { background: #3730a3; }
+      .links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      a {
+        text-align: center;
+        text-decoration: none;
+        padding: 7px;
+        border-radius: 8px;
+        border: 1px solid #334155;
+        background: #0f172a;
+        color: #cbd5e1;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      a:hover { background: #1e293b; color: #fff; }
+      #status { font-size: 11px; color: #34d399; min-height: 15px; margin-top: 4px; }
+    </style>
+  </head>
+  <body>
+    <div class="hdr">
+      <div class="logo">A</div>
+      <div>
+        <h1>AnimeTop Honest CQI</h1>
+        <div class="sub">MAL • Shikimori • AniList overlay</div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="row">
+        <span>Show overlay on anime pages</span>
+        <input id="toggleEnabled" type="checkbox" checked />
+      </div>
+    </div>
+
+    <div class="box" id="stats">Loading database status…</div>
+
+    <button id="refreshBtn" type="button">Refresh CQI database</button>
+
+    <div class="links">
+      <a href="https://artemchik103.github.io/animetop/" target="_blank" rel="noopener noreferrer">Dashboard</a>
+      <a href="https://artemchik103.github.io/animetop/catalog/" target="_blank" rel="noopener noreferrer">Catalog</a>
+      <a href="https://artemchik103.github.io/animetop/franchises/" target="_blank" rel="noopener noreferrer">Franchises</a>
+      <a href="https://artemchik103.github.io/animetop/api/v1/index.json" target="_blank" rel="noopener noreferrer">API v1</a>
+    </div>
+    <div id="status"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

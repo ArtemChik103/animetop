@@ -1,0 +1,87 @@
+"""
+Maintains data/rank_snapshot.json and emits public/data/rank_diff.json
+showing weekly rank movers (↑/↓) across All-Time Top-250.
+Run after build_all_collections.py (also wired into refresh-data.yml).
+"""
+
+from __future__ import annotations
+
+import datetime
+import json
+import os
+from typing import Any, Dict, List
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AT_PATH = os.path.join(BASE_DIR, "public", "data", "collections", "all_time_top100.json")
+SNAP_PATH = os.path.join(BASE_DIR, "data", "rank_snapshot.json")
+DIFF_PATH = os.path.join(BASE_DIR, "public", "data", "rank_diff.json")
+
+
+def main() -> None:
+    if not os.path.exists(AT_PATH):
+        print("all_time_top100.json missing; skipping rank snapshot.")
+        return
+
+    items = json.load(open(AT_PATH, encoding="utf-8"))
+    cur_map: Dict[str, Dict[str, Any]] = {}
+    for idx, it in enumerate(items, 1):
+        mid = str(it.get("mal_id") or it.get("id") or "")
+        if not mid:
+            continue
+        cur_map[mid] = {
+            "rank": int(it.get("rank") or idx),
+            "cqi_rank": round(float(it.get("cqi_rank") if it.get("cqi_rank") is not None else it.get("cqi") or 0.0), 3),
+            "en": str(it.get("en") or ""),
+            "ru": str(it.get("ru") or ""),
+        }
+
+    prev_snap: Dict[str, Any] = {}
+    if os.path.exists(SNAP_PATH):
+        try:
+            prev_snap = json.load(open(SNAP_PATH, encoding="utf-8"))
+        except Exception:
+            prev_snap = {}
+
+    prev_map: Dict[str, Dict[str, Any]] = prev_snap.get("ranks") or {}
+    movers_up: List[Dict[str, Any]] = []
+    movers_down: List[Dict[str, Any]] = []
+    if prev_map:
+        for mid, cur in cur_map.items():
+            old = prev_map.get(mid)
+            if not old:
+                continue
+            r_delta = int(old["rank"]) - int(cur["rank"])
+            s_delta = round(float(cur["cqi_rank"]) - float(old.get("cqi_rank") or 0.0), 3)
+            if r_delta > 0:
+                movers_up.append({"mal_id": mid, "en": cur["en"], "ru": cur["ru"], "rank": cur["rank"], "prev_rank": old["rank"], "rank_delta": r_delta, "score_delta": s_delta})
+            elif r_delta < 0:
+                movers_down.append({"mal_id": mid, "en": cur["en"], "ru": cur["ru"], "rank": cur["rank"], "prev_rank": old["rank"], "rank_delta": r_delta, "score_delta": s_delta})
+
+    movers_up.sort(key=lambda x: (-x["rank_delta"], -x["score_delta"]))
+    movers_down.sort(key=lambda x: (x["rank_delta"], x["score_delta"]))
+
+    today = datetime.date.today().isoformat()
+    diff_payload = {
+        "updated_at": today,
+        "previous_snapshot_at": prev_snap.get("snapshot_at"),
+        "tracked_titles": len(cur_map),
+        "risers": movers_up[:6],
+        "fallers": movers_down[:6],
+    }
+
+    with open(DIFF_PATH, "w", encoding="utf-8") as f:
+        json.dump(diff_payload, f, ensure_ascii=False, indent=2)
+
+    # Save baseline snapshot only when absent or when --commit-snapshot is passed (or rank changed)
+    import sys
+    if not prev_map or "--update" in sys.argv:
+        snap_payload = {"snapshot_at": today, "ranks": cur_map}
+        with open(SNAP_PATH, "w", encoding="utf-8") as f:
+            json.dump(snap_payload, f, ensure_ascii=False, separators=(",", ":"))
+        print(f"Updated rank_snapshot.json ({len(cur_map)} titles) & rank_diff.json (up={len(movers_up)}, down={len(movers_down)})")
+    else:
+        print(f"Emitted rank_diff.json (up={len(movers_up)}, down={len(movers_down)}) keeping snapshot from {prev_snap.get('snapshot_at')}")
+
+
+if __name__ == "__main__":
+    main()

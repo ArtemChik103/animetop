@@ -1,0 +1,277 @@
+"""
+Generate 1200x630 OpenGraph JPEG cards into dist/og/ (never bloats git).
+Uses Pillow with graceful font fallback for both Linux CI and Windows.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from typing import Any, Dict, List, Optional
+
+from PIL import Image, ImageDraw, ImageFont
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIST_DIR = os.path.join(BASE_DIR, "dist")
+CATALOG_PATH = os.path.join(BASE_DIR, "public", "data", "catalog_index.json")
+POSTERS_DIR = os.path.join(BASE_DIR, "public", "posters")
+
+
+def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    candidates: List[str] = []
+    if bold:
+        candidates = [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+            r"C:\Windows\Fonts\segoeuib.ttf",
+            r"C:\Windows\Fonts\arialbd.ttf",
+        ]
+    else:
+        candidates = [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+            r"C:\Windows\Fonts\segoeui.ttf",
+            r"C:\Windows\Fonts\arial.ttf",
+        ]
+    for path in candidates:
+        if os.path.exists(path):
+            try:
+                return ImageFont.truetype(path, size=size)
+            except Exception:
+                continue
+    return ImageFont.load_default()
+
+
+def _truncate(text: str, max_len: int) -> str:
+    s = (text or "").strip()
+    return s if len(s) <= max_len else s[: max_len - 1].rstrip() + "…"
+
+
+def _draw_poster_card(
+    item: Dict[str, Any],
+    out_path: str,
+    f_badge: Any,
+    f_title: Any,
+    f_sub: Any,
+    f_big: Any,
+    f_lbl: Any,
+    f_sm: Any,
+) -> None:
+    w, h = 1200, 630
+    img = Image.new("RGB", (w, h), (9, 13, 22))
+    draw = ImageDraw.Draw(img)
+
+    # Subtle layered dark gradient panels
+    draw.rectangle([0, 0, w, h], fill=(9, 13, 22))
+    draw.rounded_rectangle([32, 32, w - 32, h - 32], radius=28, fill=(15, 23, 42), outline=(30, 41, 59), width=2)
+    draw.rectangle([32, 32, w - 32, 40], fill=(99, 102, 241))
+
+    # Poster on left
+    px, py, pw, ph = 68, 76, 330, 478
+    poster_rel = str(item.get("poster") or "")
+    poster_file = ""
+    if poster_rel.startswith("/posters/"):
+        poster_file = os.path.join(POSTERS_DIR, poster_rel[len("/posters/") :])
+    if poster_file and os.path.exists(poster_file):
+        try:
+            with Image.open(poster_file) as p_im:
+                p_rgb = p_im.convert("RGB")
+                # Center-crop resize to fill pw x ph
+                src_ratio = p_rgb.width / max(1, p_rgb.height)
+                dst_ratio = pw / ph
+                if src_ratio > dst_ratio:
+                    new_w = int(p_rgb.height * dst_ratio)
+                    left = (p_rgb.width - new_w) // 2
+                    p_rgb = p_rgb.crop((left, 0, left + new_w, p_rgb.height))
+                else:
+                    new_h = int(p_rgb.width / dst_ratio)
+                    top = (p_rgb.height - new_h) // 2
+                    p_rgb = p_rgb.crop((0, top, p_rgb.width, top + new_h))
+                p_rgb = p_rgb.resize((pw, ph), Image.Resampling.LANCZOS)
+                img.paste(p_rgb, (px, py))
+                draw.rectangle([px, py, px + pw, py + ph], outline=(71, 85, 105), width=2)
+        except Exception:
+            draw.rounded_rectangle([px, py, px + pw, py + ph], radius=16, fill=(30, 41, 59))
+    else:
+        draw.rounded_rectangle([px, py, px + pw, py + ph], radius=16, fill=(30, 41, 59))
+
+    # Right column content
+    rx = 434
+    brand_txt = "ANIMETOP  •  HONEST CQI v1.5"
+    draw.text((rx, 76), brand_txt, font=f_badge, fill=(129, 140, 248))
+
+    badges: List[tuple[str, tuple[int, int, int]]] = []
+    if item.get("is_hidden_gem"):
+        badges.append(("HIDDEN GEM", (16, 185, 129)))
+    if item.get("is_donghua") or item.get("country") == "CN":
+        badges.append(("DONGHUA", (244, 63, 94)))
+    if badges:
+        bx = w - 70
+        for label, col in reversed(badges):
+            tw = int(draw.textlength(label, font=f_badge)) + 24
+            bx -= tw
+            draw.rounded_rectangle([bx, 70, bx + tw, 102], radius=8, fill=(col[0] // 5, col[1] // 5, col[2] // 5), outline=col, width=1)
+            draw.text((bx + 12, 76), label, font=f_badge, fill=col)
+            bx -= 10
+
+    en_title = _truncate(str(item.get("en") or "Anime"), 38)
+    ru_title = _truncate(str(item.get("ru") or ""), 44)
+    draw.text((rx, 122), en_title, font=f_title, fill=(248, 250, 252))
+    if ru_title and ru_title != en_title:
+        draw.text((rx, 178), ru_title, font=f_sub, fill=(148, 163, 184))
+
+    meta_parts = [str(item.get("studio") or "Unknown")]
+    if item.get("year"):
+        meta_parts.append(str(item["year"]))
+    if item.get("format_type"):
+        meta_parts.append(str(item["format_type"]))
+    draw.text((rx, 218), _truncate("  •  ".join(meta_parts), 56), font=f_sm, fill=(100, 116, 139))
+
+    # Metric boxes
+    cqi_r = float(item.get("cqi_rank") if item.get("cqi_rank") is not None else item.get("cqi") or 0.0)
+    mal = float(item.get("mal_score") or 0.0)
+    delta = float(item.get("delta") if item.get("delta") is not None else (cqi_r - mal))
+    g_rank = item.get("global_rank")
+
+    boxes = [
+        ("CQI RANK", f"{cqi_r:.2f}", (52, 211, 153), (6, 78, 59)),
+        ("MAL SCORE", f"{mal:.2f}", (226, 232, 240), (30, 41, 59)),
+        ("VS MAL", f"{delta:+.2f}", (52, 211, 153) if delta >= 0 else (251, 113, 133), (30, 41, 59)),
+        ("ARCHIVE", f"#{g_rank}" if g_rank else "—", (165, 180, 252), (30, 27, 75)),
+    ]
+    bw, bh, gap = 162, 108, 16
+    by = 266
+    for idx, (lbl, val, fg, bg) in enumerate(boxes):
+        x0 = rx + idx * (bw + gap)
+        draw.rounded_rectangle([x0, by, x0 + bw, by + bh], radius=16, fill=bg, outline=(51, 65, 85), width=1)
+        draw.text((x0 + 16, by + 16), lbl, font=f_lbl, fill=(148, 163, 184))
+        draw.text((x0 + 16, by + 44), val, font=f_big, fill=fg)
+
+    # 5D ABSA mini-bars
+    asp = item.get("aspects") or {}
+    dims = [("Plot", "plot"), ("Anim", "animation"), ("Sound", "sound"), ("Cast", "characters"), ("Pace", "pacing")]
+    ay = 408
+    draw.text((rx, ay - 22), "5-AXIS ABSA PROFILE", font=f_lbl, fill=(148, 163, 184))
+    bar_w = 540
+    for i, (label, key) in enumerate(dims):
+        y0 = ay + 6 + i * 28
+        raw_v = asp.get(key)
+        val_f: Optional[float] = None
+        if isinstance(raw_v, dict):
+            raw_v = raw_v.get("score")
+        if raw_v is not None:
+            try:
+                val_f = float(raw_v)
+            except Exception:
+                val_f = None
+        draw.text((rx, y0 - 2), label, font=f_sm, fill=(203, 213, 225))
+        bx0 = rx + 82
+        draw.rounded_rectangle([bx0, y0 + 2, bx0 + bar_w, y0 + 16], radius=7, fill=(30, 41, 59))
+        if val_f is not None:
+            frac = max(0.05, min(1.0, (val_f - 4.0) / 6.0))
+            col = (52, 211, 153) if val_f >= 8.5 else (99, 102, 241) if val_f >= 7.5 else (251, 191, 36)
+            draw.rounded_rectangle([bx0, y0 + 2, bx0 + int(bar_w * frac), y0 + 16], radius=7, fill=col)
+            draw.text((bx0 + bar_w + 14, y0 - 2), f"{val_f:.1f}", font=f_sm, fill=(241, 245, 249))
+        else:
+            draw.text((bx0 + bar_w + 14, y0 - 2), "—", font=f_sm, fill=(100, 116, 139))
+
+    img.save(out_path, "JPEG", quality=82, optimize=True)
+
+
+def _draw_banner_card(title: str, subtitle: str, badge: str, stats: List[tuple[str, str]], out_path: str) -> None:
+    w, h = 1200, 630
+    img = Image.new("RGB", (w, h), (9, 13, 22))
+    draw = ImageDraw.Draw(img)
+    f_badge = _load_font(20, bold=True)
+    f_title = _load_font(54, bold=True)
+    f_sub = _load_font(26, bold=False)
+    f_big = _load_font(42, bold=True)
+    f_lbl = _load_font(16, bold=True)
+
+    draw.rounded_rectangle([32, 32, w - 32, h - 32], radius=28, fill=(15, 23, 42), outline=(51, 65, 85), width=2)
+    draw.rectangle([32, 32, w - 32, 42], fill=(99, 102, 241))
+    draw.text((84, 96), badge, font=f_badge, fill=(52, 211, 153))
+    draw.text((84, 152), title, font=f_title, fill=(248, 250, 252))
+    draw.text((84, 244), subtitle, font=f_sub, fill=(148, 163, 184))
+
+    bw, bh, gap = 240, 130, 24
+    by = 368
+    for i, (lbl, val) in enumerate(stats[:4]):
+        x0 = 84 + i * (bw + gap)
+        draw.rounded_rectangle([x0, by, x0 + bw, by + bh], radius=18, fill=(30, 41, 59), outline=(71, 85, 105), width=1)
+        draw.text((x0 + 22, by + 24), lbl, font=f_lbl, fill=(148, 163, 184))
+        draw.text((x0 + 22, by + 56), val, font=f_big, fill=(165, 180, 252))
+
+    img.save(out_path, "JPEG", quality=85, optimize=True)
+
+
+def main() -> None:
+    if not os.path.isdir(DIST_DIR):
+        print("dist/ not found, skipping OG card generation.")
+        return
+    og_dir = os.path.join(DIST_DIR, "og")
+    os.makedirs(og_dir, exist_ok=True)
+    catalog = json.load(open(CATALOG_PATH, encoding="utf-8"))
+
+    _draw_banner_card(
+        "AnimeTop — Honest CQI",
+        "Cross-platform anime audit: MAL • AniList • Bangumi • AniDB • Filmarks",
+        "HONEST CQI  •  ZERO-DRIFT CALIBRATION",
+        [
+            ("TITLES", str(len(catalog))),
+            ("PLATFORMS", "5"),
+            ("COLLECTIONS", "15"),
+            ("LIGHTHOUSE", "100 / 100"),
+        ],
+        os.path.join(og_dir, "home.jpg"),
+    )
+    _draw_banner_card(
+        "Global Anime Catalog",
+        "Multi-tag vibes, tropes, presets & cross-era search",
+        "ANIMETOP  •  /CATALOG/",
+        [
+            ("TITLES", str(len(catalog))),
+            ("TAGS", "548+"),
+            ("ERAS", "1970–2026"),
+            ("PRESETS", "4"),
+        ],
+        os.path.join(og_dir, "catalog.jpg"),
+    )
+    _draw_banner_card(
+        "Anime Franchises Hub",
+        "Watch orders, sequel funnel attrition & quality curves across seasons",
+        "ANIMETOP  •  /FRANCHISES/",
+        [
+            ("FRANCHISES", "DAG"),
+            ("FUNNEL", "BFS"),
+            ("METRICS", "CQI & MAL"),
+            ("API", "/api/v1/"),
+        ],
+        os.path.join(og_dir, "franchises.jpg"),
+    )
+
+    f_badge = _load_font(16, bold=True)
+    f_title = _load_font(38, bold=True)
+    f_sub = _load_font(22, bold=False)
+    f_big = _load_font(36, bold=True)
+    f_lbl = _load_font(13, bold=True)
+    f_sm = _load_font(16, bold=False)
+
+    # Generate OG cards for all anime pages (only overwrite if missing or requested)
+    only_missing = "--missing" in sys.argv
+    generated = 0
+    for it in catalog:
+        mid = str(it.get("mal_id") or it.get("id") or "")
+        if not mid:
+            continue
+        out = os.path.join(og_dir, f"{mid}.jpg")
+        if only_missing and os.path.exists(out):
+            continue
+        _draw_poster_card(it, out, f_badge, f_title, f_sub, f_big, f_lbl, f_sm)
+        generated += 1
+    print(f"Generated {generated} anime OG cards + 3 section banners in dist/og/")
+
+
+if __name__ == "__main__":
+    main()

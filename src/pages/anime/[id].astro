@@ -158,7 +158,7 @@ const jsonLd = {
   title={`${enTitle}${showRu ? ` (${ruTitle})` : ''} — Honest CQI ${cqiRank.toFixed(2)} | AnimeTop`}
   description={ogDesc}
   preloadPoster={poster}
-  ogImage={resolvedPoster}
+  ogImage={`${basePrefix}/og/${mid}.jpg`}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">

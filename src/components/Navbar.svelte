@@ -1,16 +1,21 @@
 <script>
   import SeasonSelector from './SeasonSelector.svelte';
   import { pluralizeTitles } from '../utils/formatters.js';
+  import { tr } from '../utils/i18n.js';
 
   let {
     animeList = [],
     manifest = [],
     activeCollectionId = '2026-summer',
     activeCollectionLabel = 'Лето 2026',
+    lang = 'ru',
+    onToggleLang = () => {},
     onSelectCollection = () => {},
     onPrefetchCollection = () => {},
     onOpenFormula = () => {}
   } = $props();
+
+  const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 
   function triggerBlobDownload(content, mimeType, filename) {
     const blob = new Blob([content], { type: mimeType });
@@ -91,7 +96,7 @@
   }
 </script>
 
-<header class="sticky top-0 z-40 border-b border-slate-800 bg-[#090d16]/90 backdrop-blur-xl">
+<header class="sticky top-0 z-40 border-b border-slate-800 bg-[#090d16]/95 sm:bg-[#090d16]/90 sm:backdrop-blur-xl">
  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-3.5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
  <!-- Brand / Title -->
  <div class="flex items-center gap-2 sm:gap-3">
@@ -108,7 +113,7 @@
             Astro + Svelte 5
  </span>
  </div>
- <p class="hidden sm:block text-[11px] text-slate-400">Кураторский аудит аниме-сезонов и кросс-платформенный рейтинг</p>
+ <p class="hidden sm:block text-[11px] text-slate-400">{tr(lang, 'brandSubtitle')}</p>
  </div>
  </div>
 
@@ -127,7 +132,23 @@
  </div>
 
  <!-- Action Buttons -->
- <div class="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-end">
+ <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-end">
+ <a
+        href={`${basePrefix}/franchises/`}
+        class="hidden md:inline-flex items-center gap-1 rounded-xl border border-purple-700/50 bg-purple-950/40 hover:bg-purple-900/50 px-2.5 py-1.5 text-[11px] font-semibold text-purple-200 transition whitespace-nowrap"
+        title="Хаб франшиз и порядок просмотра"
+      >
+        {tr(lang, 'franchises')}
+      </a>
+ <button
+        type="button"
+        onclick={onToggleLang}
+        class="inline-flex items-center rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2 py-1 sm:py-1.5 text-[11px] font-mono font-bold text-slate-200 transition cursor-pointer"
+        title="Switch language RU / EN"
+        aria-label="Switch language"
+      >
+        {lang === 'ru' ? 'EN' : 'RU'}
+      </button>
  <!-- Formula Button -->
  <button
         id="openFormulaBtn"
@@ -139,7 +160,7 @@
  <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
  </svg>
- <span>Методология CQI</span>
+ <span>{tr(lang, 'formula')}</span>
  </button>
 
  <button

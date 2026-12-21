@@ -296,6 +296,9 @@ def run_oot_ablation_study(year_min: int = 2019, year_max: int = 2022) -> Dict[s
     results["structural_validation"] = run_funnel_and_retention_validation()
     results["curatorial_validation"] = run_curatorial_lens_metrics()
     results["connoisseur_holdout_benchmark"] = run_connoisseur_holdout_benchmark()
+    results["full_catalog_holdout_benchmark"] = run_full_catalog_holdout_benchmark()
+    results["pareto_sensitivity"] = run_pareto_sensitivity_analysis()
+    results["five_year_survival_validation"] = run_five_year_survival_validation()
     results["production_prior_oot"] = run_production_prior_oot_benchmark(cohort)
     return results
 
@@ -645,4 +648,242 @@ def run_funnel_and_retention_validation() -> Dict[str, Any]:
         "retention_series_n": len(scores_list),
         "spearman_raw_cr_vs_score": _spearman_corr(raw_crs, scores_list),
         "spearman_excess_cr_vs_score": _spearman_corr(excess_crs, scores_list),
+    }
+
+
+def _load_unique_collection_items() -> List[Dict[str, Any]]:
+    coll_dir = os.path.join(_BASE_DIR, "public", "data", "collections")
+    if not os.path.isdir(coll_dir):
+        return []
+    seen: Dict[str, Dict[str, Any]] = {}
+    for fname in sorted(os.listdir(coll_dir)):
+        if not fname.endswith(".json"):
+            continue
+        # Prioritize All-Time first so canonical fields win
+        if fname == "all_time_top100.json":
+            continue
+        try:
+            items = json.load(open(os.path.join(coll_dir, fname), encoding="utf-8"))
+        except Exception:
+            continue
+        for it in items:
+            mid = str(it.get("mal_id") or it.get("id") or "")
+            if mid and mid not in seen:
+                seen[mid] = it
+    at_path = os.path.join(coll_dir, "all_time_top100.json")
+    if os.path.exists(at_path):
+        for it in json.load(open(at_path, encoding="utf-8")):
+            mid = str(it.get("mal_id") or it.get("id") or "")
+            if mid:
+                seen[mid] = it
+    return list(seen.values())
+
+
+def run_full_catalog_holdout_benchmark() -> Dict[str, Any]:
+    """
+    Zero-leakage holdout benchmark expanded from All-Time (n=245) to ALL unique
+    catalog titles across the 15 collections (n~550) with eastern scores.
+    Measures paired bootstrap 95% CIs on rev_adj and editorial passion_adj/peak_adj.
+    """
+    items = _load_unique_collection_items()
+    rows: List[Dict[str, float]] = []
+    for it in items:
+        cult = it.get("cultural") or {}
+        zs = cult.get("z_scores") or {}
+        east_vals = [float(zs[p]) for p in ("bangumi", "anidb", "filmarks") if zs.get(p) is not None]
+        if not east_vals or cult.get("mal") is None or cult.get("anilist") is None:
+            continue
+        rows.append(
+            {
+                "east": sum(east_vals) / float(len(east_vals)),
+                "mal": float(cult["mal"]),
+                "al": float(cult["anilist"]),
+                "west": 0.5 * float(cult["mal"]) + 0.5 * float(cult["anilist"]),
+                "rev": float(it.get("rev_adj") or 0.0),
+                "passion": float(it.get("passion_adj") or 0.0),
+                "peak": float(it.get("peak_adj") or 0.0),
+                "members": float((it.get("sequel_info") or {}).get("members_root") or it.get("members") or 0.0),
+            }
+        )
+    if len(rows) < 50:
+        return {}
+
+    def _eval(sub: List[Dict[str, float]]) -> Dict[str, Any]:
+        east = [r["east"] for r in sub]
+        mal = [r["mal"] for r in sub]
+        west = [r["west"] for r in sub]
+        west_rev = [r["west"] + r["rev"] for r in sub]
+        mal_rev = [r["mal"] + r["rev"] for r in sub]
+        west_ed = [r["west"] + r["passion"] + r["peak"] for r in sub]
+        return {
+            "sample_size": len(sub),
+            "spearman_mal": _spearman_corr(mal, east),
+            "spearman_west_avg": _spearman_corr(west, east),
+            "spearman_west_plus_rev": _spearman_corr(west_rev, east),
+            "spearman_mal_plus_rev": _spearman_corr(mal_rev, east),
+            "spearman_west_plus_editorial": _spearman_corr(west_ed, east),
+            "bootstrap_2000": {
+                "west_plus_rev_vs_mal": _bootstrap_spearman_delta(west_rev, mal, east, n_boot=2000, seed=42),
+                "west_plus_rev_vs_west_avg": _bootstrap_spearman_delta(west_rev, west, east, n_boot=2000, seed=42),
+                "mal_plus_rev_vs_mal": _bootstrap_spearman_delta(mal_rev, mal, east, n_boot=2000, seed=42),
+                "west_plus_editorial_vs_mal": _bootstrap_spearman_delta(west_ed, mal, east, n_boot=2000, seed=42),
+            },
+        }
+
+    all_res = _eval(rows)
+    niche_rows = [r for r in rows if r["members"] < 400_000.0]
+    niche_res = _eval(niche_rows) if len(niche_rows) >= 30 else {}
+    return {
+        "sample_size": len(rows),
+        "heldout_target": "mean_z(Bangumi, AniDB, Filmarks) — full catalog zero eastern leakage",
+        "all_titles": all_res,
+        "niche_under_400k": niche_res,
+    }
+
+
+def run_pareto_sensitivity_analysis() -> Dict[str, Any]:
+    """
+    Sensitivity curve sweeping editorial saturation cap (C_max) and review multiplier
+    on All-Time Top-250 to quantify the Pareto trade-off between niche discovery,
+    Bangumi alignment, and zero-leakage eastern holdout Spearman rho.
+    """
+    at_path = os.path.join(_BASE_DIR, "public", "data", "collections", "all_time_top100.json")
+    if not os.path.exists(at_path):
+        return {}
+    items = json.load(open(at_path, encoding="utf-8"))
+    if not items:
+        return {}
+
+    def _east_z(it: Dict[str, Any]) -> Optional[float]:
+        zs = (it.get("cultural") or {}).get("z_scores") or {}
+        vals = [float(zs[p]) for p in ("bangumi", "anidb", "filmarks") if zs.get(p) is not None]
+        return sum(vals) / float(len(vals)) if vals else None
+
+    c_max_sweep: List[Dict[str, Any]] = []
+    for c_max in (0.0, 0.12, 0.24, 0.36, 0.48):
+        scored = []
+        holdout_x: List[float] = []
+        holdout_y: List[float] = []
+        for it in items:
+            base = float(it.get("calibrated_base") or it.get("mal_score") or 0.0)
+            rev = float(it.get("rev_adj") or 0.0)
+            ret = float(it.get("ret_adj") or 0.0)
+            cur_sum = float(it.get("passion_adj") or 0.0) + float(it.get("peak_adj") or 0.0) + float(it.get("niche_adj") or 0.0)
+            sat = c_max * math.tanh(cur_sum / c_max) if c_max > 0 else 0.0
+            score = base + rev + ret + sat
+            scored.append((score, it))
+            ez = _east_z(it)
+            cult = it.get("cultural") or {}
+            if ez is not None and cult.get("mal") is not None and cult.get("anilist") is not None:
+                west = 0.5 * float(cult["mal"]) + 0.5 * float(cult["anilist"])
+                west_sum = float(it.get("passion_adj") or 0.0) + float(it.get("peak_adj") or 0.0)
+                w_sat = c_max * math.tanh(west_sum / c_max) if c_max > 0 else 0.0
+                holdout_x.append(west + w_sat)
+                holdout_y.append(ez)
+        scored.sort(key=lambda pair: pair[0], reverse=True)
+        top50 = [x for _, x in scored[:50]]
+        niche50 = sum(1 for x in top50 if int((x.get("sequel_info") or {}).get("members_root") or x.get("members") or 0) < 400_000)
+        bgm = [float(x["cultural"]["bangumi"]) for x in top50 if (x.get("cultural") or {}).get("bangumi") is not None]
+        c_max_sweep.append(
+            {
+                "c_max": c_max,
+                "niche_under_400k_in_top50": niche50,
+                "avg_bangumi_top50": round(sum(bgm) / max(1, len(bgm)), 3),
+                "holdout_spearman_no_east_leakage": _spearman_corr(holdout_x, holdout_y),
+            }
+        )
+
+    rev_sweep: List[Dict[str, Any]] = []
+    for mult in (0.0, 0.5, 1.0, 1.5, 2.0):
+        hx: List[float] = []
+        hy: List[float] = []
+        scored_r = []
+        for it in items:
+            base = float(it.get("calibrated_base") or it.get("mal_score") or 0.0)
+            rev = float(it.get("rev_adj") or 0.0) * mult
+            scored_r.append((base + rev, it))
+            ez = _east_z(it)
+            cult = it.get("cultural") or {}
+            if ez is not None and cult.get("mal") is not None and cult.get("anilist") is not None:
+                hx.append(0.5 * float(cult["mal"]) + 0.5 * float(cult["anilist"]) + rev)
+                hy.append(ez)
+        scored_r.sort(key=lambda pair: pair[0], reverse=True)
+        top50 = [x for _, x in scored_r[:50]]
+        niche50 = sum(1 for x in top50 if int((x.get("sequel_info") or {}).get("members_root") or x.get("members") or 0) < 400_000)
+        rev_sweep.append(
+            {
+                "rev_multiplier": mult,
+                "niche_under_400k_in_top50": niche50,
+                "holdout_spearman_west_plus_rev": _spearman_corr(hx, hy),
+            }
+        )
+
+    return {"c_max_sweep": c_max_sweep, "review_weight_sweep": rev_sweep}
+
+
+def run_five_year_survival_validation() -> Dict[str, Any]:
+    """
+    Non-eastern external validation: checks how western signals (MAL, passion_adj,
+    peak_adj, rev_adj) correlate with 5+ year score survival (late_mean - early_mean)
+    using real timestamped reviews from data/rating_timeline_cache.json.
+    """
+    tl_path = os.path.join(_BASE_DIR, "data", "rating_timeline_cache.json")
+    if not os.path.exists(tl_path):
+        return {}
+    tl_cache = json.load(open(tl_path, encoding="utf-8"))
+    items = _load_unique_collection_items()
+
+    deltas: List[float] = []
+    late_means: List[float] = []
+    mal_list: List[float] = []
+    passion_list: List[float] = []
+    peak_list: List[float] = []
+    rev_list: List[float] = []
+
+    for it in items:
+        mid = str(it.get("mal_id") or it.get("id") or "")
+        series = tl_cache.get(mid) or []
+        if len(series) < 2 or (series[-1]["year"] - series[0]["year"]) < 5:
+            continue
+        total_n = sum(int(p.get("count") or 0) for p in series)
+        if total_n < 10:
+            continue
+        y0 = int(series[0]["year"])
+        y1 = int(series[-1]["year"])
+        early_pts = [p for p in series if int(p["year"]) <= y0 + 1]
+        late_pts = [p for p in series if int(p["year"]) >= y1 - 1]
+        e_cnt = sum(int(p["count"]) for p in early_pts)
+        l_cnt = sum(int(p["count"]) for p in late_pts)
+        if e_cnt < 2 or l_cnt < 2:
+            continue
+        e_mean = sum(float(p["mean"]) * int(p["count"]) for p in early_pts) / float(e_cnt)
+        l_mean = sum(float(p["mean"]) * int(p["count"]) for p in late_pts) / float(l_cnt)
+        deltas.append(l_mean - e_mean)
+        late_means.append(l_mean)
+        mal_list.append(float(it.get("mal_score") or 0.0))
+        passion_list.append(float(it.get("passion_adj") or 0.0))
+        peak_list.append(float(it.get("peak_adj") or 0.0))
+        rev_list.append(float(it.get("rev_adj") or 0.0))
+
+    if len(deltas) < 20:
+        return {}
+    return {
+        "sample_size": len(deltas),
+        "mean_5yr_drift": round(sum(deltas) / float(len(deltas)), 4),
+        "spearman_vs_5yr_drift": {
+            "mal_score": _spearman_corr(mal_list, deltas),
+            "passion_adj": _spearman_corr(passion_list, deltas),
+            "peak_adj": _spearman_corr(peak_list, deltas),
+            "rev_adj": _spearman_corr(rev_list, deltas),
+        },
+        "spearman_vs_late_mean": {
+            "mal_score": _spearman_corr(mal_list, late_means),
+            "passion_adj": _spearman_corr(passion_list, late_means),
+            "peak_adj": _spearman_corr(peak_list, late_means),
+            "rev_adj": _spearman_corr(rev_list, late_means),
+        },
+        "interpretation": (
+            "Independent non-eastern longitudinal check across titles with >=5 years of timestamped reviews: "
+            "tests whether passion_adj, peak_adj, and rev_adj align with titles that hold or grow their review scores over time."
+        ),
     }
