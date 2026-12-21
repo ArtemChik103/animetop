@@ -174,6 +174,9 @@ def test_static_seo_anime_pages_generated():
     assert os.path.isfile(os.path.join(api_dir, "anime", "820.json"))
     lookup = json.load(open(os.path.join(api_dir, "lookup.json"), encoding="utf-8"))
     assert "820" in lookup and "cqi" in lookup["820"]
+    al_lookup = json.load(open(os.path.join(api_dir, "anilist-lookup.json"), encoding="utf-8"))
+    assert len(al_lookup) >= 500, f"Expected >=500 real AniList->MAL mappings, got {len(al_lookup)}"
+    assert al_lookup.get("154587") == "52991"  # Frieren AniList -> MAL
 
     # Check generated 1200x630 OpenGraph JPEG cards
     og_dir = os.path.join(dist_dir, "og")

@@ -134,9 +134,6 @@ function optimizeDistAssets() {
               en: it.en || '',
               rev: it.rev_adj != null ? Number(Number(it.rev_adj).toFixed(3)) : null,
             };
-            if (it.id && String(it.id) !== mid) {
-              anilistLookup[String(it.id)] = mid;
-            }
             compactCatalog.push({
               mal_id: it.mal_id || it.id,
               anilist_id: it.id,
@@ -164,6 +161,38 @@ function optimizeDistAssets() {
               }),
               'utf-8'
             );
+          }
+
+          // Build real AniList ID -> MAL ID lookup (only for IDs present in lookup.json)
+          const collDirApi = path.join(distDir, 'data', 'collections');
+          if (fs.existsSync(collDirApi)) {
+            for (const fname of fs.readdirSync(collDirApi)) {
+              if (!fname.endsWith('.json')) continue;
+              const arr = JSON.parse(fs.readFileSync(path.join(collDirApi, fname), 'utf-8'));
+              if (!Array.isArray(arr)) continue;
+              for (const row of arr) {
+                const mid = String(row?.mal_id || '');
+                const aid = String(row?.anilist_id || '');
+                if (mid && aid && lookup[mid]) {
+                  anilistLookup[aid] = mid;
+                }
+              }
+            }
+          }
+          for (const extraPath of ['data/anilist_tags_cache.json', 'data/anilist_metadata_cache.json']) {
+            const absExtra = path.resolve(extraPath);
+            if (!fs.existsSync(absExtra)) continue;
+            try {
+              const obj = JSON.parse(fs.readFileSync(absExtra, 'utf-8'));
+              for (const [aid, row] of Object.entries(obj)) {
+                const mid = row && typeof row === 'object' ? String(row.idMal || '') : '';
+                if (mid && /^\d+$/.test(aid) && lookup[mid] && !anilistLookup[aid]) {
+                  anilistLookup[aid] = mid;
+                }
+              }
+            } catch {
+              // skip unreadable cache
+            }
           }
           fs.writeFileSync(path.join(apiDir, 'lookup.json'), JSON.stringify(lookup), 'utf-8');
           fs.writeFileSync(path.join(apiDir, 'anilist-lookup.json'), JSON.stringify(anilistLookup), 'utf-8');

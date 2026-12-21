@@ -1,10 +1,19 @@
 const API_BASE = 'https://artemchik103.github.io/animetop/api/v1';
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
+const SCHEMA_VERSION = 2;
 
 async function fetchAndCacheData(force = false) {
-  const stored = await chrome.storage.local.get(['cqiLookup', 'alLookup', 'updatedAt']);
+  const stored = await chrome.storage.local.get(['cqiLookup', 'alLookup', 'updatedAt', 'schemaVersion']);
   const now = Date.now();
-  if (!force && stored.cqiLookup && stored.alLookup && stored.updatedAt && now - stored.updatedAt < CACHE_TTL_MS) {
+  const hasValidAl = stored.alLookup && Object.keys(stored.alLookup).length > 50;
+  if (
+    !force &&
+    stored.schemaVersion === SCHEMA_VERSION &&
+    stored.cqiLookup &&
+    hasValidAl &&
+    stored.updatedAt &&
+    now - stored.updatedAt < CACHE_TTL_MS
+  ) {
     return {
       lookup: stored.cqiLookup,
       alLookup: stored.alLookup,
@@ -22,7 +31,12 @@ async function fetchAndCacheData(force = false) {
   }
   const lookup = await lookupRes.json();
   const alLookup = alRes.ok ? await alRes.json() : {};
-  await chrome.storage.local.set({ cqiLookup: lookup, alLookup, updatedAt: now });
+  await chrome.storage.local.set({
+    cqiLookup: lookup,
+    alLookup,
+    updatedAt: now,
+    schemaVersion: SCHEMA_VERSION,
+  });
   return {
     lookup,
     alLookup,
@@ -37,7 +51,7 @@ chrome.runtime.onInstalled.addListener(async () => {
     await chrome.storage.local.set({ enabled: true });
   }
   try {
-    await fetchAndCacheData(false);
+    await fetchAndCacheData(true);
   } catch (err) {
     console.warn('[AnimeTop CQI] Initial cache sync skipped:', err?.message || err);
   }
