@@ -1,6 +1,6 @@
 const API_BASE = 'https://artemchik103.github.io/animetop/api/v1';
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
-const SCHEMA_VERSION = 6;
+const SCHEMA_VERSION = 7;
 
 async function fetchAndCacheData(force = false) {
   const stored = await chrome.storage.local.get([
@@ -11,9 +11,15 @@ async function fetchAndCacheData(force = false) {
     'schemaVersion',
     'preset',
     'lang',
+    'hideLowConf',
+    'hideMv',
+    'minDelta',
   ]);
   const preset = stored.preset || 'c';
   const lang = stored.lang === 'ru' ? 'ru' : 'en';
+  const hideLowConf = Boolean(stored.hideLowConf);
+  const hideMv = Boolean(stored.hideMv);
+  const minDelta = Number(stored.minDelta || 0);
   const now = Date.now();
   const hasValidAl = stored.alLookup && Object.keys(stored.alLookup).length > 50;
   const hasValidEast = stored.eastLookup && stored.eastLookup.bangumi && Object.keys(stored.eastLookup.bangumi).length > 50;
@@ -33,6 +39,9 @@ async function fetchAndCacheData(force = false) {
       updatedAt: stored.updatedAt,
       preset,
       lang,
+      hideLowConf,
+      hideMv,
+      minDelta,
       count: Object.keys(stored.cqiLookup).length,
     };
   }
@@ -62,15 +71,23 @@ async function fetchAndCacheData(force = false) {
     updatedAt: now,
     preset,
     lang,
+    hideLowConf,
+    hideMv,
+    minDelta,
     count: Object.keys(lookup).length,
   };
 }
 
 chrome.runtime.onInstalled.addListener(async () => {
-  const { enabled, preset, lang } = await chrome.storage.local.get(['enabled', 'preset', 'lang']);
+  const { enabled, preset, lang, hideLowConf, hideMv, minDelta } = await chrome.storage.local.get([
+    'enabled', 'preset', 'lang', 'hideLowConf', 'hideMv', 'minDelta',
+  ]);
   if (enabled === undefined) await chrome.storage.local.set({ enabled: true });
   if (!preset) await chrome.storage.local.set({ preset: 'c' });
   if (!lang) await chrome.storage.local.set({ lang: 'en' });
+  if (hideLowConf === undefined) await chrome.storage.local.set({ hideLowConf: false });
+  if (hideMv === undefined) await chrome.storage.local.set({ hideMv: false });
+  if (minDelta === undefined) await chrome.storage.local.set({ minDelta: 0 });
   try {
     await fetchAndCacheData(true);
   } catch (err) {

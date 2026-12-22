@@ -18,7 +18,7 @@ export function downloadPlanToWatchXml(items, filename = 'animetop_plan_to_watch
     <my_watched_episodes>0</my_watched_episodes>
     <my_score>0</my_score>
     <my_status>Plan to Watch</my_status>
-    <my_comments><![CDATA[Honest CQI v1.13: ${(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)} (MAL ${(it.mal_score ?? 0).toFixed(2)})]]></my_comments>
+    <my_comments><![CDATA[Honest CQI v1.14: ${(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)} (MAL ${(it.mal_score ?? 0).toFixed(2)})]]></my_comments>
     <update_on_import>1</update_on_import>
   </anime>`).join('\n');
 
@@ -224,7 +224,7 @@ export async function downloadComparePng(a, b) {
   ctx.fillStyle = '#94a3b8';
   ctx.font = 'bold 15px monospace';
   ctx.fillText('VS', 589, 325);
-  ctx.fillText('animetop • honest-cqi v1.13 • artemchik103.github.io/animetop/versus/', 56, 594);
+  ctx.fillText('animetop • honest-cqi v1.14 • artemchik103.github.io/animetop/versus/', 56, 594);
 
   canvas.toBlob((blob) => {
     if (blob) triggerDownload(blob, `animetop_1v1_${a.id}_vs_${b.id}.png`);
@@ -265,7 +265,7 @@ export function downloadTasteCardPng(stats, topUnwatched, extra = {}) {
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('v1.13 • 100% local', 1140, 56);
+  ctx.fillText('v1.14 • 100% local', 1140, 56);
   ctx.textAlign = 'left';
 
   const best = stats.alignments?.[0];
@@ -405,7 +405,7 @@ export async function downloadAnimeCardPng(item, lang = 'ru') {
 
   ctx.fillStyle = '#818cf8';
   ctx.font = 'bold 18px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText('ANIMETOP • HONEST CQI v1.13', 56, 54);
+  ctx.fillText('ANIMETOP • HONEST CQI v1.14', 56, 54);
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
@@ -594,7 +594,7 @@ export function downloadChecklistCardPng(allItems, watchedSet, lang = 'ru') {
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('v1.13 • 100% local', 1140, 56);
+  ctx.fillText('v1.14 • 100% local', 1140, 56);
   ctx.textAlign = 'left';
 
   ctx.fillStyle = '#ffffff';
@@ -657,5 +657,93 @@ export function downloadChecklistCardPng(allItems, watchedSet, lang = 'ru') {
 
   canvas.toBlob((blob) => {
     if (blob) triggerDownload(blob, `animetop_checklist_${new Date().toISOString().slice(0, 10)}.png`);
+  }, 'image/png');
+}
+
+/**
+ * Renders and downloads a 1200x630 Personal Backlog Advisor ("Plan to Watch" priority list) PNG.
+ * @param {Array<any>} backlogItems
+ * @param {string} [lang]
+ */
+export function downloadBacklogCardPng(backlogItems, lang = 'ru') {
+  const isEn = lang === 'en';
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const grad = ctx.createLinearGradient(0, 0, 1200, 630);
+  grad.addColorStop(0, '#091020');
+  grad.addColorStop(1, '#1a1134');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1200, 630);
+
+  const bar = ctx.createLinearGradient(0, 0, 1200, 0);
+  bar.addColorStop(0, '#f59e0b');
+  bar.addColorStop(0.5, '#6366f1');
+  bar.addColorStop(1, '#34d399');
+  ctx.fillStyle = bar;
+  ctx.fillRect(0, 0, 1200, 7);
+
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = 'bold 18px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(isEn ? 'PERSONAL BACKLOG ADVISOR • ANIMETOP HONEST CQI' : 'ПРИОРИТЕТ PLAN TO WATCH • ANIMETOP HONEST CQI', 60, 56);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '15px monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText('v1.14 • 100% local', 1140, 56);
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 40px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(
+    isEn ? `Top-${Math.min(7, backlogItems.length)} from your Plan to Watch (${backlogItems.length})` : `Топ-${Math.min(7, backlogItems.length)} из вашего Plan to Watch (${backlogItems.length})`,
+    60,
+    120
+  );
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '17px monospace';
+  ctx.fillText(
+    isEn ? 'Ranked by Honest CQI + 5D taste cosine match + within-genre z_genre' : 'Ранжировано по Honest CQI + 5D-сходству вкуса + z_genre',
+    60,
+    158
+  );
+
+  let y = 216;
+  for (let i = 0; i < Math.min(7, backlogItems.length); i++) {
+    const it = backlogItems[i];
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.strokeStyle = i === 0 ? 'rgba(52, 211, 153, 0.65)' : 'rgba(51, 65, 85, 0.8)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(60, y - 30, 1080, 44, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = i === 0 ? '#34d399' : '#94a3b8';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText(`#${i + 1}`, 78, y);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 19px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText(fitText(ctx, String(it.en || it.ru || ''), 690), 130, y);
+
+    const scoreTxt = `CQI ${Number(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)}`;
+    const matchTxt = it.matchPct != null ? ` • ${it.matchPct}% match` : '';
+    ctx.fillStyle = '#6ee7b7';
+    ctx.font = 'bold 17px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(`${scoreTxt}${matchTxt}`, 1120, y);
+    ctx.textAlign = 'left';
+    y += 53;
+  }
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '14px monospace';
+  ctx.fillText('artemchik103.github.io/animetop/', 60, 600);
+
+  canvas.toBlob((blob) => {
+    if (blob) triggerDownload(blob, `animetop_backlog_${new Date().toISOString().slice(0, 10)}.png`);
   }, 'image/png');
 }

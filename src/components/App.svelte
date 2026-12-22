@@ -31,6 +31,7 @@
   let selectedStudio = $state('all');
   let selectedOrigin = $state('all');
   let selectedTier = $state('all');
+  let selectedConf = $state('all');
   let onePerFranchise = $state(false);
   let newOnly = $state(true);
   let hideMvShorts = $state(false);
@@ -79,6 +80,7 @@
     selectedStudio = 'all';
     selectedOrigin = 'all';
     selectedTier = 'all';
+    selectedConf = 'all';
     newOnly = false;
     hideMvShorts = false;
   }
@@ -556,6 +558,13 @@
         if (!(item.is_donghua || item.country === 'CN')) return false;
       }
 
+      // Data confidence filter
+      if (selectedConf === 'high') {
+        if (String(item.confidence_tier || '') !== 'high') return false;
+      } else if (selectedConf === 'no_low') {
+        if (String(item.confidence_tier || '') === 'low') return false;
+      }
+
       // Tier filter (skipped only for fields absent from compact globalCatalog)
       if (selectedTier === 'top10') {
         if (item.rank > 10) return false;
@@ -688,6 +697,7 @@
       bind:selectedStudio
       bind:selectedOrigin
       bind:selectedTier
+      bind:selectedConf
       bind:onePerFranchise
       bind:newOnly
       bind:hideMvShorts
@@ -802,9 +812,9 @@
         <section class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-extrabold text-slate-100">
+              <h2 class="text-sm font-extrabold text-slate-100">
                 {lang === 'en' ? `Continuing long-running titles (${seasonalLongRunningList.length})` : `Продолжающиеся долгострои сезона (${seasonalLongRunningList.length})`}
-              </h3>
+              </h2>
               <p class="text-[11px] text-slate-400">
                 {lang === 'en' ? 'Series airing for over 12 months — grouped separately so seasonal premieres stay clear.' : 'Сериалы в эфире больше 12 месяцев — вынесены отдельно, чтобы не перекрывать новинки сезона.'}
               </p>

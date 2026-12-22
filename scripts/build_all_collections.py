@@ -52,6 +52,8 @@ CANDIDATE_FILE_MAP = {
     "2021-year": "candidates_2021_year.json",
     "2020-year": "candidates_2020_year.json",
     "2019-year": "candidates_2019_year.json",
+    "2018-year": "candidates_2018_year.json",
+    "2017-year": "candidates_2017_year.json",
 }
 
 
@@ -521,6 +523,36 @@ def main():
             "description": "Итоговый рейтинг 2019 года: Сага о Винланде, Атака титанов 3 (ч. 2), Моб Психо 100 II, Кагуя-сама, Обещанный Неверленд, Клинок, рассекающий демонов.",
             "target_count": 100,
             "raw_loader": lambda: get_year_top_raw(2019),
+        },
+        {
+            "id": "2018-year",
+            "file_name": "year_2018.json",
+            "label": "Топ 2018 года",
+            "group": "years_archive",
+            "type": "year",
+            "icon": "",
+            "year": 2018,
+            "season": None,
+            "status": "Year Summary",
+            "status_badge": "Итоговый топ 2018",
+            "description": "Итоговый рейтинг 2018 года: Человек-дьявол: Плакса, Атака титанов 3, Проза бродячих псов: Сгнившее яблоко, Девушки в последнем путешествии, Место, что дальше Вселенной, Банановая рыба.",
+            "target_count": 100,
+            "raw_loader": lambda: get_year_top_raw(2018),
+        },
+        {
+            "id": "2017-year",
+            "file_name": "year_2017.json",
+            "label": "Топ 2017 года",
+            "group": "years_archive",
+            "type": "year",
+            "icon": "",
+            "year": 2017,
+            "season": None,
+            "status": "Year Summary",
+            "status_badge": "Итоговый топ 2017",
+            "description": "Итоговый рейтинг 2017 года: Сделано в Бездне, Мартовский лев 2, Оваримоногатари 2, Страна самоцветов, Сказ о девушках, Мастер из Киото.",
+            "target_count": 100,
+            "raw_loader": lambda: get_year_top_raw(2017),
         },
         # 4. Classic Era Archives (derived cleanly from verified All-Time pool — zero drift)
         {
@@ -1093,6 +1125,11 @@ def main():
             "platform_votes": ((x.get("cultural") or {}).get("platform_votes")) or {},
             "east_z": (x.get("cultural") or {}).get("z_east"),
             "west_z": (x.get("cultural") or {}).get("z_west"),
+            "tl": [
+                [int(pt["year"]), round(float(pt["mean"]), 2)]
+                for pt in (x.get("rating_timeline") or [])
+                if isinstance(pt, dict) and pt.get("year") and pt.get("mean") is not None
+            ] if len(x.get("rating_timeline") or []) >= 2 else [],
         }
         for x in catalog_index
     ]

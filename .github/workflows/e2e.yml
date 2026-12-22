@@ -82,11 +82,19 @@ jobs:
           sleep 2
           npx --yes lighthouse http://127.0.0.1:4321/ --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh_desk.json --quiet || true
           npx --yes lighthouse http://127.0.0.1:4321/ --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh_mob.json --quiet || true
+          npx --yes lighthouse http://127.0.0.1:4321/catalog/ --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh_cat.json --quiet || true
+          npx --yes lighthouse http://127.0.0.1:4321/anime/820/ --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh_anime.json --quiet || true
           kill $SRV_PID || true
           python -c "
           import json, os, sys
           errs = []
-          for lbl, fp, min_perf in (('Desktop', '/tmp/lh_desk.json', 95), ('Mobile', '/tmp/lh_mob.json', 92)):
+          targets = [
+              ('Desktop /', '/tmp/lh_desk.json', 95, 98),
+              ('Mobile /', '/tmp/lh_mob.json', 92, 98),
+              ('Desktop /catalog/', '/tmp/lh_cat.json', 90, 95),
+              ('Desktop /anime/820/', '/tmp/lh_anime.json', 92, 95),
+          ]
+          for lbl, fp, min_perf, min_a11y in targets:
               if not os.path.exists(fp):
                   print(f'Lighthouse {lbl} report unavailable; skipping hard gate.')
                   continue
@@ -101,8 +109,8 @@ jobs:
               print(f'Lighthouse {lbl}: perf={perf}/100, a11y={a11y}/100, bp={bp}/100, seo={seo}/100, FCP={fcp:.0f}ms, CLS={cls:.4f}')
               if perf < min_perf:
                   errs.append(f'{lbl} performance regression: {perf}/100 (< {min_perf})')
-              if a11y < 95:
-                  errs.append(f'{lbl} accessibility regression: {a11y}/100 (< 95)')
+              if a11y < min_a11y:
+                  errs.append(f'{lbl} accessibility regression: {a11y}/100 (< {min_a11y})')
               if bp < 95:
                   errs.append(f'{lbl} best-practices regression: {bp}/100 (< 95)')
               if seo < 95:

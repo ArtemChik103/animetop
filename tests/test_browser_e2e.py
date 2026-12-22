@@ -59,14 +59,15 @@ def test_e2e_dashboard_modals_switching_and_images(static_site_url):
         assert "Re:ZERO" in body_text
         assert "False Memory" in body_text
 
-        # First 10 visible poster thumbnails must load cleanly
-        loaded_count = page.evaluate(
+        # First 10 poster thumbnails must load cleanly (scroll into view for lazy rows)
+        page.evaluate("() => { const imgs = Array.from(document.querySelectorAll('tbody tr img')).slice(0, 10); imgs[imgs.length - 1]?.scrollIntoView(); }")
+        page.wait_for_function(
             """() => {
                 const imgs = Array.from(document.querySelectorAll('tbody tr img')).slice(0, 10);
-                return imgs.filter(img => img.complete && img.naturalWidth > 0).length;
-            }"""
+                return imgs.length === 10 && imgs.every(img => img.complete && img.naturalWidth > 0);
+            }""",
+            timeout=10000,
         )
-        assert loaded_count == 10, f"Expected first 10 poster images to load cleanly, got {loaded_count}"
 
         # Open AnimeModal on top-ranked entry and verify key tabs
         page.locator("tbody tr button[aria-label^='Открыть']").first.click()
@@ -311,9 +312,21 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         assert "My Preset" in page.locator("body").inner_text()
         page.evaluate("() => localStorage.removeItem('animetop_custom_preset_v1')")
 
-        # /insights/ RU
+        # /insights/ RU + clickable links to /catalog/ + East-West studios
         page.goto(f"{static_site_url}insights/", wait_until="networkidle")
-        assert "Карта жанров, эпох и студий" in page.locator("body").inner_text()
+        ins_txt = page.locator("body").inner_text()
+        assert "Карта жанров, эпох и студий" in ins_txt
+        assert "Любимцы Востока" in ins_txt
+        assert page.locator("a[href*='/catalog/?studio=']").count() >= 5
+        assert page.locator("a[href*='/catalog/?genre=']").count() >= 5
+
+        # /catalog/?decade= & confidence filter
+        page.goto(f"{static_site_url}en/catalog/?decade=2010-2014&conf=high", wait_until="networkidle")
+        assert "High confidence only" in page.locator("body").inner_text()
+
+        # /versus/ Longevity curve SVG overlay (heading uses CSS uppercase)
+        page.goto(f"{static_site_url}en/versus/?a=820&b=5114", wait_until="networkidle")
+        page.wait_for_function("() => document.body.innerText.toLowerCase().includes('longevity curve')", timeout=10000)
 
         # /tierlist/, /explore/, /privacy/
         page.goto(f"{static_site_url}tierlist/?lang=en", wait_until="networkidle")
@@ -327,3 +340,30 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
 
     assert console_errors == [], f"Unexpected browser console errors: {console_errors}"
     assert page_errors == [], f"Unexpected uncaught page errors: {page_errors}"
+
+
+def test_e2e_mobile_viewport_390x844(static_site_url):
+    """Verify zero horizontal overflow and responsive navigation/modals on a 390x844 mobile viewport."""
+    console_errors = []
+    page_errors = []
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome", headless=True)
+        page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+        for route in ("", "catalog/", "insights/", "versus/?a=820&b=5114"):
+            page.goto(f"{static_site_url}{route}", wait_until="networkidle")
+            overflow = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+            assert overflow <= 2, f"Mobile horizontal overflow ({overflow}px) on /{route}"
+
+        # Modal opens cleanly on mobile and closes via Escape
+        page.goto(f"{static_site_url}", wait_until="networkidle")
+        page.locator("#openFormulaBtn").tap()
+        page.wait_for_function("() => Boolean(document.querySelector('[role=\"dialog\"]'))", timeout=5000)
+        page.keyboard.press("Escape")
+        browser.close()
+
+    assert console_errors == [], f"Unexpected mobile console errors: {console_errors}"
+    assert page_errors == [], f"Unexpected mobile page errors: {page_errors}"

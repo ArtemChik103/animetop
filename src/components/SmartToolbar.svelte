@@ -8,6 +8,7 @@
     selectedStudio = $bindable('all'),
     selectedOrigin = $bindable('all'),
     selectedTier = $bindable('all'),
+    selectedConf = $bindable('all'),
     onePerFranchise = $bindable(false),
     newOnly = $bindable(false),
     hideMvShorts = $bindable(false),
@@ -39,6 +40,7 @@
     selectedStudio !== 'all' ||
     selectedOrigin !== 'all' ||
     selectedTier !== 'all' ||
+    selectedConf !== 'all' ||
     searchQuery.trim().length > 0
   );
 
@@ -48,6 +50,7 @@
     selectedStudio = 'all';
     selectedOrigin = 'all';
     selectedTier = 'all';
+    selectedConf = 'all';
   }
 </script>
 
@@ -401,6 +404,17 @@
         <option value="gems">{tr(lang, 'tierGems')}</option>
         <option value="dpp">{tr(lang, 'tierDpp')}</option>
         <option value="wars">{tr(lang, 'tierWars')}</option>
+      </select>
+
+      <!-- Data Confidence Filter -->
+      <select
+        aria-label={lang === 'en' ? 'Data confidence filter' : 'Фильтр уверенности данных'}
+        bind:value={selectedConf}
+        class="max-w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-300 focus:border-indigo-500 focus:outline-none"
+      >
+        <option value="all">{lang === 'en' ? 'Confidence: All' : 'Conf.: все'}</option>
+        <option value="no_low">{lang === 'en' ? 'Hide low' : 'Без low'}</option>
+        <option value="high">{lang === 'en' ? 'High only' : 'Только high'}</option>
       </select>
 
       {#if hasActiveFilters}

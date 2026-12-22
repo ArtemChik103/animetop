@@ -15,6 +15,9 @@
   let cachedEastLookup = { bangumi: {}, anidb: {}, filmarks: {} };
   let activePreset = 'c';
   let activeLang = 'en';
+  let hideLowConf = false;
+  let hideMv = false;
+  let minDelta = 0;
   let isEnabled = true;
   let hoverTimer = null;
   let tooltipShadow = null;
@@ -164,6 +167,14 @@
     const zgPill = !detail && entry.zg != null
       ? `<span class="pill zg">z_genre ${Number(entry.zg) >= 0 ? '+' : ''}${Number(entry.zg).toFixed(2)}</span>`
       : '';
+    const ctRaw = String(detail?.confidence_tier || entry.ct || '').toLowerCase();
+    const ctPill = ctRaw === 'high'
+      ? '<span class="pill conf-hi">HIGH CONF</span>'
+      : ctRaw === 'low'
+        ? '<span class="pill conf-lo">LOW CONF</span>'
+        : ctRaw === 'medium'
+          ? '<span class="pill conf-md">MED CONF</span>'
+          : '';
     const titleHtml = compact && entry.en ? `<div class="title">${esc(entry.en)}</div>` : '';
     const presetTag = PRESET_LABELS[activePreset] || 'Curator';
     return `
@@ -177,9 +188,9 @@
         <span class="delta" style="color:${delta >= 0 ? '#34d399' : '#fb7185'}">${deltaSign}${delta.toFixed(2)} vs MAL</span>
       </div>
       <div class="meta">MAL ${mal.toFixed(2)}${entry.r ? ` • Archive #${entry.r}` : ''}</div>
-      ${badgesHtml || zgPill ? `<div class="pills">${badgesHtml}${zgPill}</div>` : ''}
+      ${badgesHtml || zgPill || ctPill ? `<div class="pills">${ctPill}${badgesHtml}${zgPill}</div>` : ''}
       ${renderDetailExtraHtml(detail)}
-      ${compact ? '' : `<div class="actions"><a class="link" href="${SITE_BASE}/anime/${encodeURIComponent(malId)}/" target="_blank" rel="noopener noreferrer">Open full audit →</a><a class="link cmp" href="${SITE_BASE}/versus/?a=${encodeURIComponent(malId)}" target="_blank" rel="noopener noreferrer">Compare 1v1 ⚔</a></div>`}
+      ${compact ? '' : `<div class="actions"><a class="link" href="${SITE_BASE}/anime/${encodeURIComponent(malId)}/" target="_blank" rel="noopener noreferrer">Full audit →</a><a class="link cmp" href="${SITE_BASE}/versus/?a=${encodeURIComponent(malId)}" target="_blank" rel="noopener noreferrer">Compare 1v1 ⚔</a><a class="link ins" href="${SITE_BASE}/insights/" target="_blank" rel="noopener noreferrer">Insights</a></div>`}
     `;
   }
 
@@ -213,6 +224,9 @@
     .cn { background: rgba(244,63,94,0.2); color: #fda4af; border: 1px solid rgba(244,63,94,0.4); }
     .zg { background: rgba(99,102,241,0.18); color: #c7d2fe; border: 1px solid rgba(99,102,241,0.4); }
     .dis { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+    .conf-hi { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+    .conf-md { background: rgba(245,158,11,0.14); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+    .conf-lo { background: rgba(244,63,94,0.16); color: #fda4af; border: 1px solid rgba(244,63,94,0.38); }
     .plats { display: flex; gap: 8px; margin-top: 7px; padding-top: 6px; border-top: 1px solid #1e293b; font-size: 10px; color: #cbd5e1; font-variant-numeric: tabular-nums; }
     .plats b { color: #818cf8; margin-right: 2px; }
     .asp { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
@@ -225,6 +239,7 @@
     .link { display: inline-block; font-size: 11px; font-weight: 700; color: #a5b4fc; text-decoration: none; }
     .link:hover { color: #e0e7ff; text-decoration: underline; }
     .link.cmp { color: #6ee7b7; }
+    .link.ins { color: #67e8f9; }
   `;
 
   async function fetchDetail(malId) {
@@ -338,6 +353,17 @@
     }, { passive: true });
   }
 
+  function passesChipFilters(entry) {
+    if (!entry) return false;
+    if (hideLowConf && String(entry.ct || '').toLowerCase() === 'low') return false;
+    if (hideMv && Number(entry.mv || 0) === 1) return false;
+    if (minDelta > 0) {
+      const delta = getScore(entry) - Number(entry.m ?? 0);
+      if (delta < minDelta) return false;
+    }
+    return true;
+  }
+
   function makeChipElement(resolved, overlay = false) {
     const cqi = getScore(resolved.entry);
     const delta = Number((cqi - Number(resolved.entry.m ?? 0)).toFixed(2));
@@ -405,7 +431,7 @@
       const parsed = parseAnimeIdFromUrl(a.href);
       if (!parsed || SUBROUTE_RE.test(parsed.path || '')) continue;
       const resolved = resolveEntry(parsed);
-      if (!resolved) continue;
+      if (!resolved || !passesChipFilters(resolved.entry)) continue;
       card.setAttribute(CARD_BADGE_ATTR, '1');
       const cs = window.getComputedStyle(a);
       if (cs.position === 'static') a.style.position = 'relative';
@@ -420,6 +446,7 @@
       await new Promise((resolve) =>
         requestAnimationFrame(() => {
           for (const a of anchors.slice(i, i + BATCH)) {
+            if (a.getAttribute(BADGE_ATTR) === '1' || a.querySelector('.animetop-cqi-inline-chip')) continue;
             a.setAttribute(BADGE_ATTR, '1');
             if (a.closest(`#${PAGE_HOST_ID}`) || a.querySelector('img')) continue;
             if (a.closest(`[${CARD_BADGE_ATTR}="1"]`)) continue;
@@ -428,7 +455,7 @@
             const parsed = parseAnimeIdFromUrl(a.href);
             if (!parsed || SUBROUTE_RE.test(parsed.path || '')) continue;
             const resolved = resolveEntry(parsed);
-            if (!resolved) continue;
+            if (!resolved || !passesChipFilters(resolved.entry)) continue;
             a.appendChild(makeChipElement(resolved, false));
           }
           resolve();
@@ -503,6 +530,9 @@
       cachedEastLookup = resp.eastLookup || { bangumi: {}, anidb: {}, filmarks: {} };
       activePreset = resp.preset || 'c';
       activeLang = resp.lang === 'ru' ? 'ru' : 'en';
+      hideLowConf = Boolean(resp.hideLowConf);
+      hideMv = Boolean(resp.hideMv);
+      minDelta = Number(resp.minDelta || 0);
       return true;
     } catch {
       return false;
@@ -543,6 +573,13 @@
       if (changes.lang) {
         activeLang = changes.lang.newValue === 'ru' ? 'ru' : 'en';
         inspectCurrentPage(true);
+      }
+      if (changes.hideLowConf || changes.hideMv || changes.minDelta) {
+        if (changes.hideLowConf) hideLowConf = Boolean(changes.hideLowConf.newValue);
+        if (changes.hideMv) hideMv = Boolean(changes.hideMv.newValue);
+        if (changes.minDelta) minDelta = Number(changes.minDelta.newValue || 0);
+        clearInlineBadges();
+        annotateVisibleLinks();
       }
       if (changes.enabled) {
         isEnabled = Boolean(changes.enabled.newValue);

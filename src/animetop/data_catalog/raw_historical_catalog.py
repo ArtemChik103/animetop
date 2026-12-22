@@ -67,9 +67,11 @@ def get_fall_2026_ongoing_raw(force_pristine: bool = False) -> List[Dict[str, An
 
 
 def get_year_top_raw(year: int, force_pristine: bool = False) -> List[Dict[str, Any]]:
-    """Returns candidate titles (150 candidates) for any given year between 2020 and 2026."""
+    """Returns candidate titles for any given year (prefers candidates_{year}_year.json)."""
     if not force_pristine:
-        cand = _load_json_if_exists(f"data/candidates/candidates_year_{year}.json")
+        cand = _load_json_if_exists(f"data/candidates/candidates_{year}_year.json")
+        if cand is None:
+            cand = _load_json_if_exists(f"data/candidates/candidates_year_{year}.json")
         if cand is not None:
             return cand
     cohort = _load_pristine_cohort(f"{year}-year")

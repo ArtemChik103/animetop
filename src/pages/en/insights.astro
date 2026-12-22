@@ -68,11 +68,17 @@ for (const it of catalogIndex) {
   if (!studioMap.has(st)) studioMap.set(st, []);
   studioMap.get(st)!.push(it);
 }
-const studioRows = Array.from(studioMap.entries())
+const studioAll = Array.from(studioMap.entries())
   .filter(([, arr]) => arr.length >= 6)
-  .map(([st, arr]) => agg(arr, st))
+  .map(([st, arr]) => agg(arr, st));
+const studioRows = [...studioAll]
   .sort((a, b) => b.avgCqi - a.avgCqi)
   .slice(0, 14);
+const studioEastGap = [...studioAll]
+  .filter((s) => s.avgGap != null)
+  .sort((a, b) => (b.avgGap ?? 0) - (a.avgGap ?? 0));
+const eastFavStudios = studioEastGap.slice(0, 6);
+const westFavStudios = [...studioEastGap].reverse().slice(0, 6);
 
 const linePts = (rows: Bucket[], key: 'avgCqi' | 'avgMal', minY: number, maxY: number) =>
   rows.map((r, i) => {
@@ -149,8 +155,8 @@ const linePts = (rows: Bucket[], key: 'avgCqi' | 'avgMal', minY: number, maxY: n
           </thead>
           <tbody class="divide-y divide-slate-800/60 font-mono">
             {decadeRows.map((r) => (
-              <tr>
-                <td class="py-2 pr-3 font-sans font-semibold text-white">{r.label}</td>
+              <tr class="hover:bg-slate-800/40 transition">
+                <td class="py-2 pr-3 font-sans font-semibold text-white"><a href={`${basePrefix}/en/catalog/?decade=${encodeURIComponent(r.label.replace('–', '-'))}`} class="hover:text-cyan-300 hover:underline">{r.label} →</a></td>
                 <td class="py-2 px-2 text-right text-slate-300">{r.count}</td>
                 <td class="py-2 px-2 text-right font-bold text-emerald-400">{r.avgCqi.toFixed(2)}</td>
                 <td class="py-2 px-2 text-right text-slate-300">{r.avgMal.toFixed(2)}</td>
@@ -170,7 +176,7 @@ const linePts = (rows: Bucket[], key: 'avgCqi' | 'avgMal', minY: number, maxY: n
         <h2 class="text-base font-black text-indigo-300">Genres (≥18 titles archived)</h2>
         <div class="space-y-2 text-xs">
           {genreRows.map((g) => (
-            <div class="space-y-1">
+            <a href={`${basePrefix}/en/catalog/?genre=${encodeURIComponent(g.label)}`} class="block space-y-1 rounded-lg px-2 py-1 -mx-2 hover:bg-slate-800/50 transition">
               <div class="flex justify-between font-mono">
                 <span class="font-sans font-semibold text-slate-200">{g.label} <span class="text-slate-400 font-mono text-[10px]">({g.count})</span></span>
                 <span class="text-emerald-400 font-bold">{g.avgCqi.toFixed(2)} <span class={g.avgDelta >= 0 ? 'text-emerald-300' : 'text-rose-300'}>({g.avgDelta >= 0 ? '+' : ''}{g.avgDelta.toFixed(2)})</span></span>
@@ -178,7 +184,7 @@ const linePts = (rows: Bucket[], key: 'avgCqi' | 'avgMal', minY: number, maxY: n
               <div class="h-2 rounded-full bg-slate-950 overflow-hidden">
                 <div class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400" style={`width:${Math.max(10, Math.min(100, ((g.avgCqi - 7.3) / 1.4) * 100))}%`} />
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>
@@ -187,15 +193,36 @@ const linePts = (rows: Bucket[], key: 'avgCqi' | 'avgMal', minY: number, maxY: n
         <h2 class="text-base font-black text-amber-300">Top Studios (≥6 titles)</h2>
         <div class="space-y-2 text-xs">
           {studioRows.map((st, idx) => (
-            <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-950/70 border border-slate-800/80 px-3 py-2 font-mono">
+            <a href={`${basePrefix}/en/catalog/?studio=${encodeURIComponent(st.label)}`} class="flex items-center justify-between gap-2 rounded-xl bg-slate-950/70 hover:bg-slate-800/80 border border-slate-800/80 hover:border-amber-500/40 px-3 py-2 font-mono transition">
               <span class="font-sans font-semibold text-white truncate"><strong class="font-mono text-slate-400 mr-1.5">#{idx + 1}</strong>{st.label} <span class="text-slate-400 font-mono text-[10px]">({st.count})</span></span>
               <span class="shrink-0 flex items-center gap-2">
                 <span class="text-emerald-400 font-bold">{st.avgCqi.toFixed(2)}</span>
                 <span class={st.avgDelta >= 0 ? 'text-cyan-300' : 'text-rose-300'}>{st.avgDelta >= 0 ? '+' : ''}{st.avgDelta.toFixed(2)}</span>
               </span>
-            </div>
+            </a>
           ))}
         </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-cyan-900/50 bg-slate-900/85 p-5 shadow-xl space-y-2.5">
+        <h2 class="text-base font-black text-cyan-300">East-Favored Studios (East−West gap ↑, ≥6 titles)</h2>
+        {eastFavStudios.map((st) => (
+          <a href={`${basePrefix}/en/catalog/?studio=${encodeURIComponent(st.label)}`} class="flex items-center justify-between rounded-xl bg-slate-950/70 hover:bg-slate-800/80 border border-slate-800/80 px-3 py-2 text-xs font-mono transition">
+            <span class="font-sans font-semibold text-white truncate">{st.label} <span class="text-slate-400 text-[10px] font-mono">({st.count})</span></span>
+            <span class="text-cyan-300 font-bold shrink-0">{(st.avgGap ?? 0) >= 0 ? '+' : ''}{(st.avgGap ?? 0).toFixed(2)}</span>
+          </a>
+        ))}
+      </div>
+      <div class="rounded-2xl border border-rose-900/50 bg-slate-900/85 p-5 shadow-xl space-y-2.5">
+        <h2 class="text-base font-black text-rose-300">West-Favored Studios (East−West gap ↓, ≥6 titles)</h2>
+        {westFavStudios.map((st) => (
+          <a href={`${basePrefix}/en/catalog/?studio=${encodeURIComponent(st.label)}`} class="flex items-center justify-between rounded-xl bg-slate-950/70 hover:bg-slate-800/80 border border-slate-800/80 px-3 py-2 text-xs font-mono transition">
+            <span class="font-sans font-semibold text-white truncate">{st.label} <span class="text-slate-400 text-[10px] font-mono">({st.count})</span></span>
+            <span class="text-rose-300 font-bold shrink-0">{(st.avgGap ?? 0) >= 0 ? '+' : ''}{(st.avgGap ?? 0).toFixed(2)}</span>
+          </a>
+        ))}
       </div>
     </section>
   </main>

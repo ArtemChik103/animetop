@@ -74,7 +74,7 @@
     <div class="hdr">
       <div class="logo">A</div>
       <div>
-        <h1>AnimeTop Honest CQI v1.5</h1>
+        <h1>AnimeTop Honest CQI v1.6</h1>
         <div class="sub">MAL • Shikimori • AniList • BGM • AniDB • FM</div>
       </div>
     </div>
@@ -104,6 +104,21 @@
       </select>
     </div>
 
+    <div class="box">
+      <div class="row" style="margin-bottom:6px">
+        <span>Hide low-confidence badges</span>
+        <input id="toggleHideLow" type="checkbox" />
+      </div>
+      <div class="row" style="margin-bottom:6px">
+        <span>Hide MV / promo shorts</span>
+        <input id="toggleHideMv" type="checkbox" />
+      </div>
+      <div class="row">
+        <span>Only Δ vs MAL ≥ +0.3</span>
+        <input id="toggleMinDelta" type="checkbox" />
+      </div>
+    </div>
+
     <div class="box" id="stats">Loading database status…</div>
 
     <button id="refreshBtn" type="button">Refresh CQI database</button>
@@ -112,7 +127,9 @@
       <a href="https://artemchik103.github.io/animetop/" target="_blank" rel="noopener noreferrer">Dashboard</a>
       <a href="https://artemchik103.github.io/animetop/catalog/" target="_blank" rel="noopener noreferrer">Catalog</a>
       <a href="https://artemchik103.github.io/animetop/franchises/" target="_blank" rel="noopener noreferrer">Franchises</a>
+      <a href="https://artemchik103.github.io/animetop/insights/" target="_blank" rel="noopener noreferrer">Insights</a>
       <a href="https://artemchik103.github.io/animetop/lab/" target="_blank" rel="noopener noreferrer">Open Lab</a>
+      <a href="https://artemchik103.github.io/animetop/versus/" target="_blank" rel="noopener noreferrer">Versus 1v1</a>
     </div>
     <div id="status"></div>
     <script src="popup.js"></script>

@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      1.5.0
-// @description  Honest CQI v1.5 overlay: 4 presets, 5D ABSA mini-charts + 2-model disagreement pill, eastern platform scores, card-grid overlay badges, Compare 1v1, hover tooltips & MAL Top sorting across MAL, Shikimori, AniList, Bangumi, AniDB & Filmarks.
+// @version      1.6.0
+// @description  Honest CQI v1.6 overlay: 4 presets, Data Confidence pill, list filters (hide low-conf / MV / Δ≥+0.3), 5D ABSA mini-charts + 2-model disagreement pill, eastern platform scores, card-grid overlay badges, Compare 1v1, /insights/ link & MAL Top sorting.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -44,6 +44,9 @@
   let cachedEastLookup = { bangumi: {}, anidb: {}, filmarks: {} };
   let activePreset = GM_getValue('cqi_preset', 'c') || 'c';
   let activeLang = GM_getValue('cqi_lang', 'en') === 'ru' ? 'ru' : 'en';
+  let hideLowConf = Boolean(GM_getValue('cqi_hide_low', false));
+  let hideMv = Boolean(GM_getValue('cqi_hide_mv', false));
+  let minDelta = Number(GM_getValue('cqi_min_delta', 0) || 0);
   let hoverTimer = null;
   let tooltipShadow = null;
   let tooltipHost = null;
@@ -169,15 +172,17 @@
     const badges = Array.isArray(entry.b) ? entry.b : [];
     const badgesHtml = badges.map((b) => `<span class="pill ${b === 'GEM' ? 'gem' : 'cn'}">${b === 'GEM' ? 'HIDDEN GEM' : 'DONGHUA'}</span>`).join('');
     const zgPill = !detail && entry.zg != null ? `<span class="pill zg">z_genre ${Number(entry.zg) >= 0 ? '+' : ''}${Number(entry.zg).toFixed(2)}</span>` : '';
+    const ctRaw = String(detail?.confidence_tier || entry.ct || '').toLowerCase();
+    const ctPill = ctRaw === 'high' ? '<span class="pill conf-hi">HIGH CONF</span>' : ctRaw === 'low' ? '<span class="pill conf-lo">LOW CONF</span>' : ctRaw === 'medium' ? '<span class="pill conf-md">MED CONF</span>' : '';
     const presetTag = PRESET_LABELS[activePreset] || 'Curator';
     return `
       <div class="top"><span class="brand">Honest CQI · ${presetTag}</span>${compact ? '' : '<button class="close" type="button" aria-label="Close">×</button>'}</div>
       ${compact && entry.en ? `<div class="title">${esc(entry.en)}</div>` : ''}
       <div class="row"><span class="score">${cqi.toFixed(2)}</span><span class="delta" style="color:${delta >= 0 ? '#34d399' : '#fb7185'}">${delta >= 0 ? '+' : ''}${delta.toFixed(2)} vs MAL</span></div>
       <div class="meta">MAL ${mal.toFixed(2)}${entry.r ? ` • Archive #${entry.r}` : ''}</div>
-      ${badgesHtml || zgPill ? `<div class="pills">${badgesHtml}${zgPill}</div>` : ''}
+      ${badgesHtml || zgPill || ctPill ? `<div class="pills">${ctPill}${badgesHtml}${zgPill}</div>` : ''}
       ${renderDetailExtraHtml(detail)}
-      ${compact ? '' : `<div class="actions"><a class="link" href="${SITE_BASE}/anime/${encodeURIComponent(malId)}/" target="_blank" rel="noopener noreferrer">Open full audit →</a><a class="link cmp" href="${SITE_BASE}/versus/?a=${encodeURIComponent(malId)}" target="_blank" rel="noopener noreferrer">Compare 1v1 ⚔</a></div>`}
+      ${compact ? '' : `<div class="actions"><a class="link" href="${SITE_BASE}/anime/${encodeURIComponent(malId)}/" target="_blank" rel="noopener noreferrer">Full audit →</a><a class="link cmp" href="${SITE_BASE}/versus/?a=${encodeURIComponent(malId)}" target="_blank" rel="noopener noreferrer">Compare 1v1 ⚔</a><a class="link ins" href="${SITE_BASE}/insights/" target="_blank" rel="noopener noreferrer">Insights</a></div>`}
     `;
   }
 
@@ -187,12 +192,12 @@
     .title{font-size:12px;font-weight:700;color:#f8fafc;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .close{background:transparent;border:none;color:#64748b;font-size:16px;line-height:1;cursor:pointer;padding:0 2px}.close:hover{color:#f8fafc}
     .row{display:flex;align-items:baseline;gap:9px;font-variant-numeric:tabular-nums}.score{font-size:23px;font-weight:900;color:#34d399}.delta{font-size:12px;font-weight:700}.meta{font-size:11px;color:#94a3b8;margin-top:2px}
-    .pills{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}.pill{font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px}.gem{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.4)}.cn{background:rgba(244,63,94,.2);color:#fda4af;border:1px solid rgba(244,63,94,.4)}.zg{background:rgba(99,102,241,.18);color:#c7d2fe;border:1px solid rgba(99,102,241,.4)}.dis{background:rgba(245,158,11,.18);color:#fcd34d;border:1px solid rgba(245,158,11,.4)}
+    .pills{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}.pill{font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px}.gem{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.4)}.cn{background:rgba(244,63,94,.2);color:#fda4af;border:1px solid rgba(244,63,94,.4)}.zg{background:rgba(99,102,241,.18);color:#c7d2fe;border:1px solid rgba(99,102,241,.4)}.dis{background:rgba(245,158,11,.18);color:#fcd34d;border:1px solid rgba(245,158,11,.4)}.conf-hi{background:rgba(16,185,129,.18);color:#6ee7b7;border:1px solid rgba(16,185,129,.4)}.conf-md{background:rgba(245,158,11,.14);color:#fcd34d;border:1px solid rgba(245,158,11,.35)}.conf-lo{background:rgba(244,63,94,.16);color:#fda4af;border:1px solid rgba(244,63,94,.38)}
     .plats{display:flex;gap:8px;margin-top:7px;padding-top:6px;border-top:1px solid #1e293b;font-size:10px;color:#cbd5e1}.plats b{color:#818cf8;margin-right:2px}
     .asp{margin-top:6px;display:flex;flex-direction:column;gap:3px}.arow{display:grid;grid-template-columns:36px 1fr 24px;align-items:center;gap:6px;font-size:9.5px;color:#94a3b8}.arow b{color:#e2e8f0;text-align:right}
     .bar{height:5px;border-radius:4px;background:#1e293b;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6366f1,#34d399)}
     .why{margin-top:6px;font-size:10px;color:#cbd5e1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-    .actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.link{display:inline-block;font-size:11px;font-weight:700;color:#a5b4fc;text-decoration:none}.link.cmp{color:#6ee7b7}
+    .actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.link{display:inline-block;font-size:11px;font-weight:700;color:#a5b4fc;text-decoration:none}.link.cmp{color:#6ee7b7}.link.ins{color:#67e8f9}
   `;
 
   async function renderPageCard(malId, entry) {
@@ -290,7 +295,7 @@
       const parsed = parseAnimeIdFromUrl(a.href);
       if (!parsed || SUBROUTE_RE.test(parsed.path || '')) continue;
       const resolved = resolveEntry(parsed);
-      if (!resolved) continue;
+      if (!resolved || !passesChipFilters(resolved.entry)) continue;
       card.setAttribute(CARD_BADGE_ATTR, '1');
       const cs = window.getComputedStyle(a);
       if (cs.position === 'static') a.style.position = 'relative';
@@ -301,6 +306,7 @@
     for (let i = 0; i < anchors.length; i += 30) {
       await new Promise((resolve) => requestAnimationFrame(() => {
         for (const a of anchors.slice(i, i + 30)) {
+          if (a.getAttribute(BADGE_ATTR) === '1' || a.querySelector('.animetop-cqi-inline-chip')) continue;
           a.setAttribute(BADGE_ATTR, '1');
           if (a.closest(`#${PAGE_HOST_ID}`) || a.querySelector('img') || a.closest(`[${CARD_BADGE_ATTR}="1"]`)) continue;
           const txt = (a.textContent || '').trim();
@@ -308,7 +314,7 @@
           const parsed = parseAnimeIdFromUrl(a.href);
           if (!parsed || SUBROUTE_RE.test(parsed.path || '')) continue;
           const resolved = resolveEntry(parsed);
-          if (!resolved) continue;
+          if (!resolved || !passesChipFilters(resolved.entry)) continue;
           a.appendChild(makeChipElement(resolved, false));
         }
         resolve();
@@ -395,6 +401,23 @@
   });
   GM_registerMenuCommand('Language: Русский (RU)', () => {
     activeLang = 'ru'; GM_setValue('cqi_lang', 'ru'); inspectCurrentPage(true);
+  });
+  function passesChipFilters(entry) {
+    if (!entry) return false;
+    if (hideLowConf && String(entry.ct || '').toLowerCase() === 'low') return false;
+    if (hideMv && Number(entry.mv || 0) === 1) return false;
+    if (minDelta > 0 && (getScore(entry) - Number(entry.m ?? 0)) < minDelta) return false;
+    return true;
+  }
+
+  GM_registerMenuCommand('Toggle: Hide low-confidence badges', () => {
+    hideLowConf = !hideLowConf; GM_setValue('cqi_hide_low', hideLowConf); clearInlineBadges(); annotateVisibleLinks();
+  });
+  GM_registerMenuCommand('Toggle: Hide MV / promo shorts', () => {
+    hideMv = !hideMv; GM_setValue('cqi_hide_mv', hideMv); clearInlineBadges(); annotateVisibleLinks();
+  });
+  GM_registerMenuCommand('Toggle: Only Δ vs MAL ≥ +0.3', () => {
+    minDelta = minDelta > 0 ? 0 : 0.3; GM_setValue('cqi_min_delta', minDelta); clearInlineBadges(); annotateVisibleLinks();
   });
   GM_registerMenuCommand('Refresh CQI Database', async () => {
     await loadData(true);

@@ -1,0 +1,49 @@
+"""Readiness & freeze integrity checks for Winter 2027 t=0 pre-season predictions."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def test_winter_2027_t0_freeze_integrity():
+    t0_path = os.path.join(BASE_DIR, "data", "winter_2027_predictions_t0.json")
+    assert os.path.exists(t0_path), "winter_2027_predictions_t0.json must exist"
+    t0 = json.load(open(t0_path, encoding="utf-8"))
+    assert t0["season"] == "WINTER 2027"
+    assert len(t0["sha256"]) == 64
+    assert t0["total_titles"] >= 35
+    assert t0["predicted_titles"] >= 30
+    assert len(t0["items"]) == t0["total_titles"]
+
+    radar_path = os.path.join(BASE_DIR, "public", "data", "winter_2027_radar.json")
+    if os.path.exists(radar_path):
+        radar = json.load(open(radar_path, encoding="utf-8"))
+        canonical = json.dumps(radar.get("items") or [], sort_keys=True, ensure_ascii=False).encode("utf-8")
+        digest = hashlib.sha256(canonical).hexdigest()
+        # Only assert match when radar was fetched on the same baseline date
+        if radar.get("fetched_at") == t0.get("frozen_at"):
+            assert digest == t0["sha256"], "Winter 2027 t=0 SHA-256 mismatch against same-date radar"
+
+
+def test_refresh_data_workflow_has_winter_2027_trigger():
+    yml = open(os.path.join(BASE_DIR, ".github", "workflows", "refresh-data.yml"), encoding="utf-8").read()
+    assert "20270115" in yml
+    assert "fetch_season_candidates.py --season WINTER --year 2027" in yml
+    assert "evaluate_winter_2027_predictions.py --checkpoint auto" in yml
+
+
+def test_evaluate_winter_2027_script_runs_cleanly():
+    res = subprocess.run(
+        [sys.executable, os.path.join(BASE_DIR, "scripts", "evaluate_winter_2027_predictions.py"), "--checkpoint", "auto"],
+        cwd=BASE_DIR,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert res.returncode == 0, f"evaluate_winter_2027_predictions failed: {res.stderr}"

@@ -41,6 +41,29 @@
       // ignore storage parse error
     }
 
+    // Read URL query params (?genre=, ?studio=, ?decade=2010-2014, ?conf=high|no_low, ?q=)
+    try {
+      const qs = new URLSearchParams(window.location.search || '');
+      const qg = qs.get('genre');
+      if (qg) selectedGenre = qg;
+      const qst = qs.get('studio');
+      if (qst) selectedStudio = qst;
+      const qval = qs.get('q');
+      if (qval) query = qval;
+      const qc = qs.get('conf');
+      if (qc === 'high' || qc === 'no_low') confFilter = qc;
+      const qd = qs.get('decade');
+      if (qd) {
+        const dm = qd.match(/^(\d{4})[-–](\d{4})$/);
+        if (dm) {
+          yearMin = Number(dm[1]);
+          yearMax = Number(dm[2]);
+        }
+      }
+    } catch {
+      // ignore query parse errors
+    }
+
     // Read #pick=... shareable selection if present
     try {
       const m = (window.location.hash || '').match(/pick=([0-9,]+)/);
@@ -242,7 +265,9 @@
   let query = $state('');
   let preset = $state('curator');
   let selectedGenre = $state('all');
+  let selectedStudio = $state('all');
   let selectedOrigin = $state('all');
+  let confFilter = $state('all'); // 'all' | 'high' | 'no_low'
   let yearMin = $state(1970);
   let yearMax = $state(2026);
   let gemsOnly = $state(false);
@@ -318,7 +343,9 @@
   function resetAll() {
     query = '';
     selectedGenre = 'all';
+    selectedStudio = 'all';
     selectedOrigin = 'all';
+    confFilter = 'all';
     yearMin = 1970;
     yearMax = 2026;
     gemsOnly = false;
@@ -347,6 +374,9 @@
       const yr = Number(it.year || 0);
       if (yr > 0 && (yr < yearMin || yr > yearMax)) continue;
       if (selectedGenre !== 'all' && !(it.genres || []).includes(selectedGenre)) continue;
+      if (selectedStudio !== 'all' && String(it.studio || '') !== selectedStudio) continue;
+      if (confFilter === 'high' && String(it.confidence_tier || '') !== 'high') continue;
+      if (confFilter === 'no_low' && String(it.confidence_tier || '') === 'low') continue;
       if (selectedOrigin === 'anime' && (it.is_donghua || it.country === 'CN')) continue;
       if (selectedOrigin === 'donghua' && !(it.is_donghua || it.country === 'CN')) continue;
       if (gemsOnly && !it.is_hidden_gem) continue;
@@ -637,6 +667,26 @@
         <option value="donghua">{lang === 'en' ? 'Donghua only (CN)' : 'Только дунхуа (CN)'}</option>
       </select>
 
+      <select
+        aria-label={lang === 'en' ? 'Data confidence' : 'Уверенность данных'}
+        bind:value={confFilter}
+        class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-slate-200"
+      >
+        <option value="all">{lang === 'en' ? 'Confidence: All' : 'Уверенность: все'}</option>
+        <option value="no_low">{lang === 'en' ? 'Hide low confidence' : 'Скрыть low conf.'}</option>
+        <option value="high">{lang === 'en' ? 'High confidence only' : 'Только high conf.'}</option>
+      </select>
+
+      {#if selectedStudio !== 'all'}
+        <button
+          type="button"
+          onclick={() => (selectedStudio = 'all')}
+          class="rounded-lg border border-amber-500/50 bg-amber-950/50 px-2.5 py-1 text-xs font-semibold text-amber-200 cursor-pointer"
+        >
+          {selectedStudio} ×
+        </button>
+      {/if}
+
       <button
         type="button"
         aria-pressed={gemsOnly}
@@ -728,7 +778,7 @@
               <span class="text-slate-400">#{idx + 1} • {it.year || '—'}</span>
               <span class="font-bold text-indigo-300">CQI {it._cqiRank.toFixed(2)}</span>
             </div>
-            <h3 class="font-bold text-sm text-white group-hover:text-indigo-300 truncate mt-0.5">{it.en}</h3>
+            <h2 class="font-bold text-sm text-white group-hover:text-indigo-300 truncate mt-0.5">{it.en}</h2>
             {#if it.ru && it.ru !== it.en}
               <div class="text-[11px] text-slate-400 truncate">{it.ru}</div>
             {/if}
@@ -748,7 +798,7 @@
               type="button"
               onclick={(e) => toggleWatched(mid, e)}
               title={isSeen ? (lang === 'en' ? 'Marked watched' : 'Отмечено просмотренным') : (lang === 'en' ? 'Mark watched' : 'Отметить просмотренным')}
-              class="ml-auto rounded border px-1.5 py-0.2 cursor-pointer transition {isSeen ? 'border-emerald-500 bg-emerald-600/30 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
+              class="ml-auto inline-flex items-center justify-center min-w-[24px] min-h-[24px] rounded border px-2 py-0.5 cursor-pointer transition {isSeen ? 'border-emerald-500 bg-emerald-600/30 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
             >
               {isSeen ? '✓' : '+'}
             </button>

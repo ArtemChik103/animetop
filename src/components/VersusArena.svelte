@@ -133,6 +133,41 @@
     ['pacing', 'Pacing', 'Темп'],
   ];
 
+  /** @param {any} it */
+  function getTimeline(it) {
+    if (!it) return [];
+    if (Array.isArray(it.tl) && it.tl.length >= 2) {
+      return it.tl.map(([y, m]) => ({ y: Number(y), m: Number(m) })).sort((x, y) => x.y - y.y);
+    }
+    if (Array.isArray(it.rating_timeline) && it.rating_timeline.length >= 2) {
+      return it.rating_timeline
+        .filter((p) => p && p.year && p.mean != null)
+        .map((p) => ({ y: Number(p.year), m: Number(p.mean) }))
+        .sort((x, y) => x.y - y.y);
+    }
+    return [];
+  }
+
+  const longevity = $derived.by(() => {
+    const ta = getTimeline(a);
+    const tb = getTimeline(b);
+    if (ta.length < 2 && tb.length < 2) return null;
+    const allPts = [...ta, ...tb];
+    const minY = Math.min(...allPts.map((p) => p.y));
+    const maxY = Math.max(...allPts.map((p) => p.y));
+    const minM = Math.max(4.5, Math.floor((Math.min(...allPts.map((p) => p.m)) - 0.3) * 2) / 2);
+    const maxM = Math.min(10.0, Math.ceil((Math.max(...allPts.map((p) => p.m)) + 0.3) * 2) / 2);
+    const sx = (y) => (maxY === minY ? 320 : 52 + ((y - minY) / (maxY - minY)) * 560);
+    const sy = (m) => 162 - ((m - minM) / Math.max(0.5, maxM - minM)) * 132;
+    const toPts = (arr) => arr.map((p) => `${sx(p.y).toFixed(1)},${sy(p.m).toFixed(1)}`).join(' ');
+    return {
+      ta, tb, minY, maxY, minM, maxM,
+      ptsA: ta.length >= 2 ? toPts(ta) : '',
+      ptsB: tb.length >= 2 ? toPts(tb) : '',
+      sx, sy,
+    };
+  });
+
   /** @param {any} it @param {string} k */
   const asp = (it, k) => getAspectScore(it, k);
 
@@ -446,6 +481,42 @@
         </div>
       {/each}
     </div>
+
+    {#if longevity}
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-3 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-black uppercase tracking-wider text-cyan-300">
+            {lang === 'en' ? 'Longevity Curve (Dated Reviews Over Time)' : 'Кривая проверки временем (оценки рецензий по годам)'}
+          </h2>
+          <div class="flex flex-wrap gap-3 text-[11px] font-mono">
+            {#if longevity.ta.length >= 2}<span class="text-indigo-300">● {a.en.slice(0, 26)}</span>{/if}
+            {#if longevity.tb.length >= 2}<span class="text-fuchsia-300">● {b.en.slice(0, 26)}</span>{/if}
+          </div>
+        </div>
+        <svg viewBox="0 0 650 192" class="w-full h-auto max-h-56 overflow-visible" role="img" aria-label={lang === 'en' ? 'Yearly review score trajectories' : 'Динамика оценок рецензий по годам'}>
+          <line x1="48" y1="30" x2="616" y2="30" stroke="#1e293b" stroke-dasharray="3 3" />
+          <line x1="48" y1="96" x2="616" y2="96" stroke="#1e293b" stroke-dasharray="3 3" />
+          <line x1="48" y1="162" x2="616" y2="162" stroke="#334155" />
+          <text x="42" y="34" text-anchor="end" fill="#94a3b8" font-size="10" font-family="monospace">{longevity.maxM.toFixed(1)}</text>
+          <text x="42" y="100" text-anchor="end" fill="#94a3b8" font-size="10" font-family="monospace">{((longevity.minM + longevity.maxM) / 2).toFixed(1)}</text>
+          <text x="42" y="165" text-anchor="end" fill="#94a3b8" font-size="10" font-family="monospace">{longevity.minM.toFixed(1)}</text>
+          <text x="52" y="182" text-anchor="start" fill="#94a3b8" font-size="10" font-family="monospace">{longevity.minY}</text>
+          <text x="612" y="182" text-anchor="end" fill="#94a3b8" font-size="10" font-family="monospace">{longevity.maxY}</text>
+          {#if longevity.ptsA}
+            <polyline fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linejoin="round" points={longevity.ptsA} />
+            {#each longevity.ta as pt}
+              <circle cx={longevity.sx(pt.y)} cy={longevity.sy(pt.m)} r="3.2" fill="#818cf8" stroke="#0f172a" stroke-width="1" />
+            {/each}
+          {/if}
+          {#if longevity.ptsB}
+            <polyline fill="none" stroke="#e879f9" stroke-width="2.5" stroke-linejoin="round" points={longevity.ptsB} />
+            {#each longevity.tb as pt}
+              <circle cx={longevity.sx(pt.y)} cy={longevity.sy(pt.m)} r="3.2" fill="#e879f9" stroke="#0f172a" stroke-width="1" />
+            {/each}
+          {/if}
+        </svg>
+      </div>
+    {/if}
   {:else if mode === 'studio' && stAObj && stBObj}
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
       {#each [

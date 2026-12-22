@@ -1,6 +1,6 @@
 <script>
   import { parseMalXmlExport, parseQuickIds, parseShikimoriRatesJson, fetchShikimoriWatchlist, fetchAniListWatchlist, computePresetAlignment, computeFiveDimRecommendations } from '../utils/watchlist.js';
-  import { downloadPlanToWatchXml, downloadTasteCardPng } from '../utils/exportCard.js';
+  import { downloadPlanToWatchXml, downloadTasteCardPng, downloadBacklogCardPng } from '../utils/exportCard.js';
   import { encodeTasteHash, decodeTasteHash, computeTasteCompatibility } from '../utils/tasteShare.js';
   import { tr } from '../utils/i18n.js';
 
@@ -104,6 +104,22 @@
         return !e || e.status === 'Plan to Watch';
       })
       .slice(0, 10);
+  });
+  let backlogAdvice = $derived.by(() => {
+    const entries = watchlist?.entries || {};
+    const recMap = new Map(fiveDimRecs.recs.map((r) => [String(r.mal_id ?? r.id), r.matchPct]));
+    const planned = analysisPool
+      .filter((it) => entries[String(it.mal_id ?? it.id)]?.status === 'Plan to Watch')
+      .map((it) => {
+        const mid = String(it.mal_id ?? it.id);
+        const cqi = Number(it.cqi_rank ?? it.cqi ?? 0);
+        const matchPct = recMap.has(mid) ? recMap.get(mid) : null;
+        const gz = Number(it.genre_z ?? 0);
+        const priority = cqi + (matchPct != null ? (matchPct - 50) * 0.012 : 0) + Math.max(-0.2, Math.min(0.3, gz * 0.08));
+        return { ...it, matchPct, priority };
+      });
+    planned.sort((a, b) => b.priority - a.priority);
+    return planned;
   });
 
   function handleFile(e) {
@@ -431,6 +447,49 @@
                 <span class="shrink-0 flex items-center gap-1.5 font-mono text-[11px]">
                   <span class="rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-1.5 py-0.5 font-bold">{rec.matchPct}%</span>
                   <span class="text-indigo-300 font-bold">{(rec.cqi_rank ?? rec.cqi)?.toFixed(2)}</span>
+                </span>
+              </button>
+            {/each}
+          </div>
+        </div>
+      {/if}
+
+      <!-- Personal Backlog Advisor (Plan to Watch sorter) -->
+      {#if backlogAdvice.length > 0}
+        <div class="rounded-xl border border-amber-700/60 bg-amber-950/20 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-300">
+                {lang === 'en' ? `Plan to Watch Priority (${backlogAdvice.length})` : `Приоритет Plan to Watch (${backlogAdvice.length})`}
+              </div>
+              <p class="text-[10px] text-slate-400 mt-0.5">
+                {lang === 'en' ? 'Your planned titles ranked by Honest CQI + 5D taste + z_genre:' : 'Ваши запланированные тайтлы по Honest CQI + 5D-вкусу + z_genre:'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick={() => downloadBacklogCardPng(backlogAdvice, lang)}
+              class="rounded-lg border border-amber-500/50 bg-amber-950/60 hover:bg-amber-900/60 px-2.5 py-1 text-[10px] font-bold text-amber-200 cursor-pointer"
+            >
+              {lang === 'en' ? 'Backlog PNG (1200×630)' : 'Backlog PNG (1200×630)'}
+            </button>
+          </div>
+          <div class="space-y-1.5">
+            {#each backlogAdvice.slice(0, 8) as item, i (item.id)}
+              <button
+                type="button"
+                onclick={() => { onSelectAnime(item); onClose(); }}
+                class="w-full flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/70 hover:bg-slate-800 px-3 py-2 text-left transition cursor-pointer"
+              >
+                <div class="min-w-0 flex items-center gap-2">
+                  <span class="font-mono text-[11px] font-bold text-amber-300 w-5">#{i + 1}</span>
+                  <span class="text-xs font-semibold text-white truncate">{item.en}</span>
+                </div>
+                <span class="shrink-0 flex items-center gap-1.5 font-mono text-[11px]">
+                  {#if item.matchPct != null}
+                    <span class="rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-1.5 py-0.5 font-bold">{item.matchPct}%</span>
+                  {/if}
+                  <span class="text-indigo-300 font-bold">{(item.cqi_rank ?? item.cqi)?.toFixed(2)}</span>
                 </span>
               </button>
             {/each}

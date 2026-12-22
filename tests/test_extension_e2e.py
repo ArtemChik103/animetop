@@ -104,8 +104,9 @@ def test_extension_bangumi_overlay():
 def test_extension_card_grid_badges_compare_link_and_disagreement_pill():
     src = open(CONTENT_JS_PATH, encoding="utf-8").read()
     mock_lookup = {
-        "52991": {"cqi": 8.95, "r": 18, "m": 9.30, "d": -0.35, "b": [], "en": "Frieren", "ps": {"c": 8.95}},
-        "820": {"cqi": 9.31, "r": 1, "m": 9.02, "d": 0.29, "b": [], "en": "LoGH", "ps": {"c": 9.31}},
+        "52991": {"cqi": 8.95, "r": 18, "m": 9.30, "d": -0.35, "b": [], "en": "Frieren", "ct": "high", "mv": 0, "ps": {"c": 8.95}},
+        "820": {"cqi": 9.31, "r": 1, "m": 9.02, "d": 0.29, "b": [], "en": "LoGH", "ct": "high", "mv": 0, "ps": {"c": 9.31}},
+        "99999": {"cqi": 7.10, "r": 999, "m": 7.00, "d": 0.10, "b": [], "en": "LowConfDemo", "ct": "low", "mv": 0, "ps": {"c": 7.10}},
     }
     mock_al = {"154587": "52991"}
     stub = f"""
@@ -163,8 +164,28 @@ def test_extension_card_grid_badges_compare_link_and_disagreement_pill():
         page2.wait_for_function(
             """() => {
                 const h = document.getElementById('animetop-honest-cqi-overlay-host');
-                return h && h.shadowRoot && h.shadowRoot.innerHTML.includes('±0.42') && h.shadowRoot.innerHTML.includes('/versus/?a=820');
+                return h && h.shadowRoot && h.shadowRoot.innerHTML.includes('±0.42') && h.shadowRoot.innerHTML.includes('/versus/?a=820') && h.shadowRoot.innerHTML.includes('HIGH CONF') && h.shadowRoot.innerHTML.includes('/insights/');
             }""",
             timeout=5000,
         )
+        # Verify v1.6 hideLowConf filters out low-confidence inline chips while keeping high-confidence chips
+        page3 = browser.new_page()
+        filtered_stub = stub.replace(
+            "enabled: true, preset: 'c',",
+            "enabled: true, preset: 'c', hideLowConf: true, hideMv: false, minDelta: 0,",
+        )
+        mix_html = """
+        <!doctype html><html><body>
+          <a href="https://myanimelist.net/anime/820/Ginga">LoGH</a>
+          <a href="https://myanimelist.net/anime/99999/LowConf">LowConfDemo</a>
+        </body></html>
+        """
+        page3.route("https://myanimelist.net/topanime.php", lambda r: r.fulfill(status=200, content_type="text/html", body=mix_html))
+        page3.goto("https://myanimelist.net/topanime.php")
+        page3.add_script_tag(content=filtered_stub)
+        page3.add_script_tag(content=src)
+        page3.get_by_text("CQI 9.31").wait_for(state="visible", timeout=5000)
+        assert page3.locator(".animetop-cqi-inline-chip").count() == 1
+        assert "CQI 7.10" not in page3.locator("body").inner_text()
+        page3.close()
         browser.close()

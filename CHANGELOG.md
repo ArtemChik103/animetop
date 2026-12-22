@@ -2,6 +2,35 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.14.0] — 2026-12-23
+
+### Added & Changed
+- **Catalog Expanded to `1 206` Unique Titles (`26` Collections, `2 420` Slots, Annual Archive `2017–2026`):**
+  - Added **`2018-year`** (`year_2018.json`, `100` titles; `#1 Violet Evergarden`, `Avg CQI: 8.031`, `high: 53, medium: 38, low: 9`, `5/5: 59`, `bgm=92, adb=88, fm=58, why_loved=76`) and **`2017-year`** (`year_2017.json`, `100` titles; `#1 March comes in like a lion Season 2`, `Avg CQI: 7.967`, `high: 27, medium: 54, low: 19`, `bgm=87, adb=75, fm=32, why_loved=59`).
+  - `0` remote posters across all `26` collections (all `2018/2017` posters cached locally in `public/posters/`).
+- **Massive Backfill & `2019-year` Turnaround:**
+  - **`2019-year`:** `low` confidence dropped **`63 → 7` (`−89%`)**; `2`-platform-only dropped **`63 → 3`**; `5/5` platforms **`21 → 53`**; `bgm 29 → 91`, `adb 27 → 86`, `fm 24 → 57`, `why_loved 30 → 66`.
+  - **Observed `5/5` Platforms:** **`512 → 668 / 1 206`** (`{2: 65, 3: 179, 4: 294, 5: 668}`); `confidence_tier`: **`high: 687, medium: 356, low: 163`** (down from `208` low despite `+159` new titles!).
+  - **Platform Votes `>0` in `catalog.parquet` (`1 206 × 56`):** Bangumi **`850 → 1 070`**, AniDB **`813 → 1 018`**, Filmarks **`559 → 716`** (cleaned `13` duplicate OVA/Special Filmarks TV-URL matches!).
+  - **AniList & Shikimori:** `anilist_tags_cache.json` **`1 352 → 1 689`** (`tags_top: 1 154/1 206`), `anilist_reviews_supplement.json` **`+195` titles / `+925` real authored reviews**, `rating_timeline_cache.json` **`9 028` titles (`5 565` with `≥2` yrs)**, `ru_titles_cache.json` **`1 174 → 1 387` (`1 157/1 206 = 95.9%` Cyrillic)**.
+  - **Blind 2-Model ABSA (`Qwen + Gemini 3.5 Flash Lite`):** `absa_llm_cache.json` hit **`1 000`** blind profiles (`+195`), `absa_gemini_audit_cache.json` hit **`989`** (`+199`), `absa_ensemble_cache.json` **`763 → 933`** (`MAE 0.738 → 0.728`), **`877` active dual-model pairs** (`ρ = 0.7029 → 0.7122`, `ICC(2,1) = 0.5855 → 0.6136`, `MAE = 0.744 → 0.718`); **`why_loved: 921`**, **`why_loved_en: 920` (`99.9%`)**.
+- **Updated Scientific Benchmarks:**
+  - **ABSA v2 (`N=919`):** `ρ(ABSA, rev_adj) = +0.4403` (was `+0.4217`) vs `ρ(ABSA, MAL) = +0.2099` (was `+0.2389`).
+  - **Strict 3-Platform Holdout (`N=486`):** `West+Rev = 0.5472` vs `MAL = 0.5058` (`Δρ = +0.0414 [0.0121, 0.0713], P(>0) = 0.999 ★`); `MAL+Rev = 0.5578`; Niche `<400K` (`N=254`): `West+Rev vs West Δρ = +0.0576 [0.014, 0.102], P(>0) = 0.997 ★`; **Pareto peak `0.5472`**.
+  - **Expanded Catalog Holdout (`N=1 141`, `<400K N=959`, incl. sparser 1-eastern titles):** honestly reported `West+Rev vs West Δρ = +0.0051 [-0.0033, +0.0135], P(>0) = 0.872` (not significant at 95%).
+  - **5-Year Survival (`N=230`):** `rev_adj ρ = +0.5827` vs `mal_score = +0.3688`.
+- **Product, UX & Extension `v1.6.0`:**
+  - **Data Confidence Filter (`all / no_low / high`)** across `App.svelte`, `SmartToolbar.svelte`, and `GlobalCatalogView.svelte`.
+  - **Clickable `/insights/` & `/en/insights/`:** decade rows, genre bars, and studio cards link straight into `/catalog/?decade=|genre=|studio=`, plus **East-Favored / West-Favored Studios** gap panels.
+  - **Personal Backlog Advisor (`Plan to Watch` sorter + PNG `1200×630`):** `WatchlistDrawer.svelte` + `downloadBacklogCardPng` in `exportCard.js`.
+  - **Longevity Curve Overlay in `/versus/`:** side-by-side yearly review rating SVG curves using compact `tl` points in `catalog_lite.json`.
+  - **Browser Extension & Userscript `v1.6.0`:** `HIGH/MED/LOW CONF` pill, list filters (`hideLowConf`, `hideMv`, `minDelta ≥ +0.3`), `/insights/` link, `SCHEMA_VERSION=7`, `lookup.json` `ct`/`mv` fields, rebuilt Chrome & Firefox ZIPs.
+- **A11y `100`, Mobile E2E, Winter 2027 & Repo Hygiene:**
+  - Fixed `heading-order` (`<h3>` → `<h2>`) in `App.svelte` targeting **Lighthouse Accessibility `100/100`**.
+  - Upgraded `.github/workflows/e2e.yml` Lighthouse CI to audit **`/` (Desktop & Mobile), `/catalog/`, and `/anime/820/`**.
+  - Added **`test_e2e_mobile_viewport_390x844`** in `tests/test_browser_e2e.py` (overflow + touch modal checks), **`tests/test_winter_2027_readiness.py`** (freeze SHA-256 + `20270115` trigger + dry-run), and `v1.6.0` assertions in `tests/test_extension_e2e.py`.
+  - Moved `data/collections/*.json` (`all_time_top100.json` `42 MB`) to **Git LFS** in `.gitattributes` (all 4 workflows use `lfs: true`) and removed unused `asyncio_default_fixture_loop_scope` warning from `pyproject.toml`.
+
 ## [v1.13.0] — 2026-12-23
 
 ### Added & Changed

@@ -251,7 +251,7 @@ const jsonLd = {
               MAL ID #{mid}
             </span>
             <span class="text-slate-400 font-semibold uppercase">{anime.studio || 'Unknown'}</span>
-            {anime.year && <span class="text-slate-500">• {anime.year}</span>}
+            {anime.year && <span class="text-slate-400">• {anime.year}</span>}
             {anime.is_hidden_gem && (
               <span class="rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 border border-emerald-500/40">GEM</span>
             )}
@@ -384,7 +384,7 @@ const jsonLd = {
               <div class="rounded-lg bg-slate-950/80 border border-slate-800 px-2.5 py-1.5 text-[11px] font-mono text-center">
                 <div class="text-slate-400">{pt.year}</div>
                 <div class="text-cyan-300 font-bold">{Number(pt.mean).toFixed(2)}</div>
-                <div class="text-[9px] text-slate-500">n={pt.count}</div>
+                <div class="text-[9px] text-slate-400">n={pt.count}</div>
               </div>
             ))}
           </div>
