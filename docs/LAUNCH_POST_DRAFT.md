@@ -31,7 +31,7 @@ Mainstream anime charts suffer from sequel survivorship bias, recency hype, and 
 
 - **18 curated collections / 662 unique titles (1970–2026):** All-Time Top-400, 3 classic eras, annual archives (2020–2026), 2026 seasons, and 3 zero-drift themed shelves (Top-75 Movies, Top-75 Niche Gems `<200K`, Top-30 Donghua).
 - **Inter-model blind ABSA reliability (`Qwen` vs `Gemini 3.5 Flash Lite`, `n=98`):** `ρ = 0.5669` (`pacing 0.7265`, `sound 0.6613`, `animation 0.6166`, `ICC = 0.3851`).
-- **Tools & OpenAPI 3.1:** `/tierlist/` (`1200×630 PNG`), `/explore/` (5D similarity graph), `/versus/` (1v1 + Studio vs Studio + Higher/Lower quiz), `/developers/` (`openapi.json` + embeds/SVG badges), full `RU / EN` (`533` translated summaries + browser locale auto-detect), `/privacy/`, and Chrome/Firefox MV3 extensions.
+- **Tools & OpenAPI 3.1:** `/tierlist/` (`1200×630 PNG`), `/explore/` (5D similarity graph), `/versus/` (1v1 + Studio vs Studio + Higher/Lower quiz), `/developers/` (`openapi.json` + embeds/SVG badges), full `RU / EN` (`533` translated summaries + `?lang=en`), `/privacy/`, and Chrome/Firefox MV3 extensions.
 - **5 real platforms calibrated with zero drift:** MyAnimeList, AniList, Bangumi, AniDB, and Filmarks (with vote counts and confidence gating in the East vs West clash view).
 - **Author-centered reviews & blind ABSA v2:** `Reviewer Mean-Centering` covers `245/250` All-Time entries (`p < 0.05` lift vs eastern holdout on niche `<400K`, `n = 425`). All `534` `balanced_v2` LLM-ABSA profiles omit `Ref MAL` (`ρ(ABSA, rev_adj) = +0.3579` > `ρ(ABSA, MAL) = +0.2475`).
 - **Transparent validation (`/lab/`):** paired 2000x bootstrap CIs, Pareto curves, blind ABSA audit, and a SHA-256 frozen **Winter 2027** pedigree forecast tracker (`t=0`).

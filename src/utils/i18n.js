@@ -279,12 +279,7 @@ export function loadLang() {
     }
     const v = localStorage.getItem('animetop_lang');
     /** @type {'ru'|'en'} */
-    let resolved = v === 'en' ? 'en' : v === 'ru' ? 'ru' : 'ru';
-    if (v !== 'en' && v !== 'ru' && typeof navigator !== 'undefined') {
-      const langs = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language || 'ru'];
-      const hasCyrillicLocale = langs.some((l) => /^(ru|uk|be|kk)\b/i.test(String(l)));
-      resolved = hasCyrillicLocale ? 'ru' : 'en';
-    }
+    const resolved = v === 'en' ? 'en' : 'ru';
     if (typeof document !== 'undefined') document.documentElement.lang = resolved;
     return resolved;
   } catch {
