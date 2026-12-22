@@ -98,7 +98,7 @@
 </script>
 
 <header class="sticky top-0 z-40 border-b border-slate-800 bg-[#090d16]/95 sm:bg-[#090d16]/90 sm:backdrop-blur-xl">
- <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-3.5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+ <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-3.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 sm:gap-3">
  <!-- Brand / Title -->
  <div class="flex items-center gap-2 sm:gap-3">
  <div class="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 text-white font-black text-base sm:text-lg shadow-lg shadow-indigo-500/25 shrink-0">

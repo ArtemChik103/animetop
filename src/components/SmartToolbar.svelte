@@ -77,7 +77,7 @@
     </div>
 
     <!-- View Mode Switcher (responsive 2x2 grid on mobile, single row on sm+) -->
-    <div class="grid grid-cols-2 sm:inline-flex items-center rounded-xl border border-slate-700/80 bg-slate-950/70 p-1 gap-1 sm:gap-0.5 shrink-0">
+    <div class="grid grid-cols-2 sm:inline-flex sm:flex-nowrap sm:overflow-x-auto items-center rounded-xl border border-slate-700/80 bg-slate-950/70 p-1 gap-1 sm:gap-0.5 shrink-0 max-w-full">
       <button
         type="button"
         onclick={() => viewMode = 'table'}

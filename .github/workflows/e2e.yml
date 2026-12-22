@@ -96,6 +96,8 @@ jobs:
                   errs.append(f'{lbl} performance regression: {score}/100 (< {min_score})')
               if cls > 0.1:
                   errs.append(f'{lbl} CLS regression: {cls}')
+                  for it in d['audits'].get('layout-shifts', {}).get('details', {}).get('items', [])[:5]:
+                      print('  SHIFT:', round(it.get('score', 0), 4), it.get('node', {}).get('selector', ''), it.get('node', {}).get('snippet', '')[:100])
           if errs:
               print('\n'.join(errs))
               sys.exit(1)
