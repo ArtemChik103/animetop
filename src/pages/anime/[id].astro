@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Layout from '../../layouts/Layout.astro';
+import AnimeShareButton from '../../components/AnimeShareButton.svelte';
 import staffCache from '../../../data/anilist_staff_cache.json';
 
 function slugifyCreator(name: string): string {
@@ -194,6 +195,11 @@ const jsonLd = {
         >
           ← В дашборд
         </a>
+        <AnimeShareButton
+          client:load
+          lang="ru"
+          anime={{ id: anime.id, mal_id: mid, en: enTitle, ru: ruTitle, studio: anime.studio, year: anime.year, cqi: cqi, cqi_rank: cqiRank, mal_score: mal, delta: delta, poster: resolvedPoster, cultural: cult, aspects: aspects, why_loved: anime.why_loved || '', genre_z: anime.genre_z ?? null }}
+        />
         <a
           href={`${basePrefix}/catalog/`}
           data-i18n="catalog"

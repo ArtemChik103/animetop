@@ -17,6 +17,7 @@ from typing import Any, Dict, List
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARQUET_PATH = os.path.join(BASE_DIR, "data", "real_mal_reviews.parquet")
 AGG_PATH = os.path.join(BASE_DIR, "data", "full_aggregated_reviews.json")
+SUPP_PATH = os.path.join(BASE_DIR, "data", "anilist_reviews_supplement.json")
 OUT_PATH = os.path.join(BASE_DIR, "data", "rating_timeline_cache.json")
 
 
@@ -82,6 +83,32 @@ def main() -> None:
                         continue
                     seen_sigs[mid].add(sig)
                 buckets[mid][yr].append(fv)
+
+    # 3. Merge real dated AniList supplement reviews (deduplicated by prefix)
+    if os.path.exists(SUPP_PATH):
+        with open(SUPP_PATH, encoding="utf-8") as sf:
+            supp = json.load(sf)
+        for mid, revs in (supp.get("reviews_by_mal") or {}).items():
+            mid_s = str(mid)
+            if not mid_s.isdigit():
+                continue
+            for r in revs or []:
+                sc = r.get("score") if r.get("score") is not None else r.get("rating")
+                dt_s = str(r.get("date") or "")[:4]
+                if sc is None or not dt_s.isdigit():
+                    continue
+                yr = int(dt_s)
+                if not (2004 <= yr <= 2027):
+                    continue
+                fv = float(sc)
+                if not (1.0 <= fv <= 10.0):
+                    continue
+                sig = str(r.get("text") or "")[:50].lower().strip()
+                if sig:
+                    if sig in seen_sigs[mid_s]:
+                        continue
+                    seen_sigs[mid_s].add(sig)
+                buckets[mid_s][yr].append(fv)
 
     out: Dict[str, List[Dict[str, Any]]] = {}
     for mid, yr_map in buckets.items():

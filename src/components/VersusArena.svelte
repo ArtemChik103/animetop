@@ -3,6 +3,7 @@
   import { handleImageError, resolvePosterUrl } from '../utils/imageFallback.js';
   import { downloadComparePng } from '../utils/exportCard.js';
   import { fetchAniListWatchlist, fetchShikimoriWatchlist } from '../utils/watchlist.js';
+  import { computeSharedPicksFromLists, getAspectScore } from '../utils/sharedPicks.js';
   import { loadLang } from '../utils/i18n.js';
 
   let { items = [], totalCount = 0, initialLang = null } = $props();
@@ -45,42 +46,6 @@
     setTimeout(() => { toast = ''; }, 2400);
   }
 
-  /** @param {Record<string, any>} entries */
-  function buildFiveDimProfile(entries) {
-    const keys = ['plot', 'animation', 'sound', 'characters', 'pacing'];
-    const sums = [0, 0, 0, 0, 0];
-    const cnts = [0, 0, 0, 0, 0];
-    for (const it of allItems) {
-      const e = entries[String(it.mal_id || it.id)];
-      if (!e || e.status === 'Plan to Watch' || Number(e.score || 0) < 8) continue;
-      keys.forEach((k, idx) => {
-        const v = asp(it, k);
-        if (v != null) { sums[idx] += v; cnts[idx] += 1; }
-      });
-    }
-    return keys.map((_, idx) => (cnts[idx] > 0 ? sums[idx] / cnts[idx] : null));
-  }
-
-  /** @param {number[]|Array<number|null>} prof @param {any} it */
-  function cosine5D(prof, it) {
-    const keys = ['plot', 'animation', 'sound', 'characters', 'pacing'];
-    let dot = 0, na = 0, nb = 0, used = 0;
-    keys.forEach((k, idx) => {
-      const p = prof[idx];
-      const v = asp(it, k);
-      if (p != null && v != null) {
-        const pc = p - 7.0;
-        const vc = v - 7.0;
-        dot += pc * vc;
-        na += pc * pc;
-        nb += vc * vc;
-        used += 1;
-      }
-    });
-    if (used < 2 || na === 0 || nb === 0) return 0.5;
-    return Math.max(0, Math.min(1, (dot / (Math.sqrt(na) * Math.sqrt(nb)) + 1) / 2));
-  }
-
   async function computeSharedPicks() {
     sharedError = '';
     sharedResult = null;
@@ -96,43 +61,10 @@
         user1Src === 'shikimori' ? fetchShikimoriWatchlist(n1) : fetchAniListWatchlist(n1),
         user2Src === 'shikimori' ? fetchShikimoriWatchlist(n2) : fetchAniListWatchlist(n2),
       ]);
-      const e1 = w1.entries || {};
-      const e2 = w2.entries || {};
-      const prof1 = buildFiveDimProfile(e1);
-      const prof2 = buildFiveDimProfile(e2);
-      const overlap = [];
-      for (const it of allItems) {
-        const mid = String(it.mal_id || it.id);
-        const r1 = e1[mid];
-        const r2 = e2[mid];
-        if (r1 && r2 && Number(r1.score) >= 1 && Number(r2.score) >= 1) {
-          overlap.push({ it, s1: Number(r1.score), s2: Number(r2.score), diff: Math.abs(Number(r1.score) - Number(r2.score)) });
-        }
-      }
-      const compatPct = overlap.length > 0
-        ? Math.round(Math.max(0, 100 - (overlap.reduce((s, x) => s + x.diff, 0) / overlap.length) * 18))
-        : null;
-      const sharedFavs = [...overlap].filter((x) => x.s1 >= 8 && x.s2 >= 8).sort((x, y) => (y.s1 + y.s2) - (x.s1 + x.s2)).slice(0, 5);
-      const disputes = [...overlap].sort((x, y) => y.diff - x.diff).filter((x) => x.diff >= 2).slice(0, 5);
-      const picks = allItems
-        .filter((it) => {
-          const mid = String(it.mal_id || it.id);
-          const s1 = e1[mid]?.status;
-          const s2 = e2[mid]?.status;
-          return (!s1 || s1 === 'Plan to Watch') && (!s2 || s2 === 'Plan to Watch');
-        })
-        .map((it) => {
-          const c1 = cosine5D(prof1, it);
-          const c2 = cosine5D(prof2, it);
-          const cqi = Number(it.cqi_rank ?? it.cqi ?? 7.5);
-          const joint = 0.35 * c1 + 0.35 * c2 + 0.30 * Math.max(0, Math.min(1, (cqi - 6.8) / 2.6));
-          return { it, c1, c2, joint, matchPct: Math.round(Math.min(99, 52 + joint * 46)) };
-        })
-        .sort((x, y) => y.joint - x.joint)
-        .slice(0, 10);
       sharedResult = {
-        n1, n2, count1: w1.count, count2: w2.count,
-        overlapCount: overlap.length, compatPct, sharedFavs, disputes, picks,
+        n1,
+        n2,
+        ...computeSharedPicksFromLists(allItems, w1, w2, 10),
       };
     } catch (err) {
       sharedError = err?.message || (lang === 'en' ? 'Failed to load one of the lists.' : 'Не удалось загрузить один из списков.');
@@ -202,12 +134,7 @@
   ];
 
   /** @param {any} it @param {string} k */
-  function asp(it, k) {
-    const v = it?.aspects?.[k];
-    if (v == null) return null;
-    const n = Number(typeof v === 'object' ? v.score : v);
-    return Number.isFinite(n) ? n : null;
-  }
+  const asp = (it, k) => getAspectScore(it, k);
 
   function pickQuizPair() {
     if (allItems.length < 4) return;

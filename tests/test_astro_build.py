@@ -162,6 +162,9 @@ def test_static_seo_anime_pages_generated():
     cat_size = os.path.getsize(os.path.join(dist_dir, "catalog", "index.html"))
     assert cat_size < 700_000, f"Expected lean /catalog/ HTML (<700 KB), got {cat_size} bytes"
     assert os.path.isfile(os.path.join(dist_dir, "franchises", "index.html"))
+    fr_size = os.path.getsize(os.path.join(dist_dir, "franchises", "index.html"))
+    assert fr_size < 300_000, f"Expected slim /franchises/ HTML (<300 KB, down from 824 KB), got {fr_size} bytes"
+    assert os.path.isfile(os.path.join(dist_dir, "data", "franchises_index.json"))
     assert os.path.isfile(os.path.join(dist_dir, "creators", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "lab", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "versus", "index.html"))
@@ -180,6 +183,11 @@ def test_static_seo_anime_pages_generated():
         assert 'lang="en"' in open(p_hub, encoding="utf-8").read(), f"/en/{en_hub}/ must declare lang='en'"
     assert os.path.isfile(os.path.join(dist_dir, "developers", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "privacy", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "en", "privacy", "index.html"))
+    assert 'lang="en"' in open(os.path.join(dist_dir, "en", "privacy", "index.html"), encoding="utf-8").read()
+    assert os.path.isfile(os.path.join(dist_dir, "llms.txt"))
+    assert "Honest CQI" in open(os.path.join(dist_dir, "llms.txt"), encoding="utf-8").read()
+    assert os.path.isfile(os.path.join(base_dir, "src", "data", "liveFormulaStats.js"))
     assert os.path.isfile(os.path.join(dist_dir, "embed", "820", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "badge", "820.svg"))
     assert os.path.isfile(os.path.join(dist_dir, "feed.xml"))
@@ -194,12 +202,23 @@ def test_static_seo_anime_pages_generated():
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "openapi.json"))
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "catalog.csv"))
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "catalog.parquet"))
-    for themed_file in ("movies_top50.json", "niche_gems_top50.json", "donghua_top30.json"):
+    for themed_file in (
+        "movies_top50.json",
+        "niche_gems_top50.json",
+        "donghua_top30.json",
+        "short_gems.json",
+        "psych_mystery.json",
+        "scifi_cyberpunk.json",
+        "sports_top.json",
+        "iyashikei_top.json",
+    ):
         assert os.path.isfile(os.path.join(dist_dir, "data", "collections", themed_file)), f"Missing {themed_file}"
+    manifest_data = json.load(open(os.path.join(dist_dir, "data", "collections_manifest.json"), encoding="utf-8"))
+    assert len(manifest_data) >= 23, f"Expected >=23 collections, got {len(manifest_data)}"
     home_html = open(os.path.join(dist_dir, "index.html"), encoding="utf-8").read()
     assert 'rel="canonical"' in home_html and 'property="og:url"' in home_html and 'hreflang="en"' in home_html
     sm = open(os.path.join(dist_dir, "sitemap.xml"), encoding="utf-8").read()
-    for path_seg in ("/en/", "/catalog/", "/en/catalog/", "/franchises/", "/creators/", "/lab/", "/versus/", "/tierlist/", "/explore/", "/developers/", "/privacy/", "/anime/820/", "/en/anime/820/"):
+    for path_seg in ("/en/", "/catalog/", "/en/catalog/", "/franchises/", "/creators/", "/lab/", "/versus/", "/tierlist/", "/explore/", "/developers/", "/privacy/", "/en/privacy/", "/llms.txt", "/anime/820/", "/en/anime/820/"):
         assert path_seg in sm, f"{path_seg} missing from sitemap.xml"
     # Ensure zero dead .jpg poster refs and zero double base prefixes in built HTML/JS/JSON
     import re
@@ -217,8 +236,10 @@ def test_static_seo_anime_pages_generated():
 
     # Check Static JSON API v1 endpoints
     api_dir = os.path.join(dist_dir, "api", "v1")
-    for fname in ("index.json", "catalog.json", "top50.json", "lookup.json", "anilist-lookup.json", "east-lookup.json"):
+    for fname in ("index.json", "catalog.json", "top50.json", "lookup.json", "anilist-lookup.json", "east-lookup.json", "summary.json"):
         assert os.path.isfile(os.path.join(api_dir, fname)), f"Missing API v1 endpoint: {fname}"
+    summary_data = json.load(open(os.path.join(api_dir, "summary.json"), encoding="utf-8"))
+    assert summary_data.get("version") == "1.12.0" and summary_data.get("titles_count", 0) >= 900
     east_l = json.load(open(os.path.join(api_dir, "east-lookup.json"), encoding="utf-8"))
     assert len(east_l.get("bangumi") or {}) >= 400
     assert len(east_l.get("anidb") or {}) >= 350

@@ -41,6 +41,7 @@ ROUTES = [
     "/developers/",
     "/en/developers/",
     "/privacy/",
+    "/en/privacy/",
 ]
 
 

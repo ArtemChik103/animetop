@@ -279,6 +279,8 @@ function optimizeDistAssets() {
                   east_lookup: `${urlBase}/api/v1/east-lookup.json`,
                   anime_detail: `${urlBase}/api/v1/anime/{mal_id}.json`,
                   openapi_spec: `${urlBase}/api/v1/openapi.json`,
+                  summary: `${urlBase}/api/v1/summary.json`,
+                  llms_txt: `${urlBase}/llms.txt`,
                   badge_svg: `${urlBase}/badge/{mal_id}.svg`,
                   embed_html: `${urlBase}/embed/{mal_id}/`,
                   rss_feed: `${urlBase}/feed.xml`,
@@ -297,7 +299,7 @@ function optimizeDistAssets() {
             openapi: '3.1.0',
             info: {
               title: 'AnimeTop Honest CQI API',
-              version: '1.11.0',
+              version: '1.12.0',
               description: 'Read-only static JSON, CSV & Parquet API providing zero-drift 5-platform anime rankings, two-model 5D blind ABSA profiles, SVG badges, and embed widgets.',
               license: { name: 'MIT', url: 'https://github.com/ArtemChik103/animetop/blob/master/LICENSE' },
             },
@@ -327,9 +329,49 @@ function optimizeDistAssets() {
               },
               '/feed.xml': { get: { summary: 'RSS 2.0 feed of weekly movers and top titles', responses: { '200': { description: 'RSS XML' } } } },
               '/feed-gems.xml': { get: { summary: 'RSS 2.0 feed of Top-25 niche gems (<200K audience)', responses: { '200': { description: 'RSS XML' } } } },
+              '/api/v1/summary.json': { get: { summary: 'Machine-readable Honest CQI validation & coverage summary', responses: { '200': { description: 'JSON summary' } } } },
+              '/llms.txt': { get: { summary: 'Plain-text project brief for AI/research tools', responses: { '200': { description: 'text/plain summary' } } } },
             },
           };
           fs.writeFileSync(path.join(apiDir, 'openapi.json'), JSON.stringify(openapi, null, 2), 'utf-8');
+
+          // Emit compact machine-readable summary.json
+          const ootSafe = readJsonSafe('data/oot_ablation_report.json');
+          const absaSafe = readJsonSafe('data/absa_calibration_report.json');
+          const imSafe = readJsonSafe('data/absa_inter_model_report.json');
+          fs.writeFileSync(
+            path.join(apiDir, 'summary.json'),
+            JSON.stringify(
+              {
+                name: 'AnimeTop — Honest CQI',
+                version: '1.12.0',
+                titles_count: compactCatalog.length,
+                all_five_platforms: catalog.filter((x) => (x.cultural?.observed_platforms?.length || 0) >= 5).length,
+                why_loved_count: catalog.filter((x) => Boolean(x.why_loved)).length,
+                why_loved_en_count: catalog.filter((x) => Boolean(x.why_loved_en)).length,
+                dual_model_ensemble_count: catalog.filter((x) => (x.absa_models?.length || 0) >= 2).length,
+                absa_v2_audit: absaSafe.correlations || {},
+                inter_model_agreement: {
+                  n: imSafe.sample_matched || 0,
+                  composite: imSafe.composite || {},
+                },
+                holdout_niche_under_400k: ootSafe.full_catalog_holdout_benchmark?.niche_under_400k || {},
+                five_year_survival: ootSafe.five_year_survival_validation || {},
+                top10: compactCatalog.slice(0, 10),
+                links: {
+                  parquet: `${urlBase}/api/v1/catalog.parquet`,
+                  csv: `${urlBase}/api/v1/catalog.csv`,
+                  openapi: `${urlBase}/api/v1/openapi.json`,
+                  llms_txt: `${urlBase}/llms.txt`,
+                  rss_movers: `${urlBase}/feed.xml`,
+                  rss_gems: `${urlBase}/feed-gems.xml`,
+                },
+              },
+              null,
+              2
+            ),
+            'utf-8'
+          );
         }
 
         // Generate 1200x630 OpenGraph JPEG cards into dist/og/ (graceful skip if Pillow unavailable)
@@ -360,6 +402,8 @@ function optimizeDistAssets() {
           `${urlBase}/developers/`,
           `${urlBase}/en/developers/`,
           `${urlBase}/privacy/`,
+          `${urlBase}/en/privacy/`,
+          `${urlBase}/llms.txt`,
         ];
         const animeOutDir = path.join(distDir, 'anime');
         if (fs.existsSync(animeOutDir)) {

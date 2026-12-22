@@ -1,5 +1,6 @@
 <script>
   import { handleImageError } from '../utils/imageFallback.js';
+  import { downloadAnimeCardPng } from '../utils/exportCard.js';
   import { tr } from '../utils/i18n.js';
   import ModalAspectsTab from './modal/ModalAspectsTab.svelte';
   import ModalConsensusTab from './modal/ModalConsensusTab.svelte';
@@ -107,6 +108,13 @@
                 >
                   Страница /anime/{anime.mal_id || anime.id} ↗
                 </a>
+                <button
+                  type="button"
+                  onclick={() => downloadAnimeCardPng(anime, lang)}
+                  class="rounded bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 text-[10px] font-mono font-bold px-2 py-0.5 border border-emerald-700/60 transition cursor-pointer"
+                >
+                  PNG 1200×630
+                </button>
               {/if}
             </div>
 

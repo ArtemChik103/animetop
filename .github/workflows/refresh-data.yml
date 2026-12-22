@@ -66,14 +66,18 @@ jobs:
             echo "Skipping timeline rebuild: data/real_mal_reviews.parquet not present (preserving committed cache)."
           fi
 
-      - name: Optional Winter 2027 candidate pool generator
-        if: ${{ inputs.season_2027_winter == true }}
-        run: python scripts/fetch_season_candidates.py --season WINTER --year 2027 --limit 120 || true
+      - name: Auto-generate Winter 2027 candidates once season airs (or on manual dispatch)
+        run: |
+          if [ "${{ inputs.season_2027_winter }}" = "true" ] || [ "$(date -u +%Y%m%d)" -ge "20270115" ]; then
+            python scripts/fetch_season_candidates.py --season WINTER --year 2027 --limit 120 || true
+          fi
 
-      - name: Rebuild all 18 Honest CQI collections & export CSV/Parquet
+      - name: Rebuild all 23 Honest CQI collections & export CSV/Parquet
         run: |
           python scripts/build_all_collections.py
           python scripts/export_dataset_tables.py
+          python scripts/build_staff_search.py
+          python scripts/evaluate_winter_2027_predictions.py --checkpoint auto || true
 
       - name: Update weekly rank snapshot, history archive & movers diff
         run: |
@@ -100,5 +104,5 @@ jobs:
             - Shikimori RU titles batch
             - Filmarks `data-mark` vote backfill (rate-limited, zero bypass)
             - Rating timeline cache rebuild
-            - All 18 collections rebuilt and verified (`verify_all_requirements.py` + `pytest` core suite)
+            - All 23 collections rebuilt and verified (`verify_all_requirements.py` + `pytest` core suite)
           delete-branch: true

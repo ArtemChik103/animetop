@@ -10,6 +10,7 @@
     selectedTier = $bindable('all'),
     onePerFranchise = $bindable(false),
     newOnly = $bindable(false),
+    hideMvShorts = $bindable(false),
     isSeasonalCollection = false,
     activePreset = $bindable('curator'),
     lang = 'ru',
@@ -121,6 +122,15 @@
         title="Проверка временем — кто вырос и кто остыл на реальных рецензиях 2006–2026"
       >
         <span>{tr(lang, 'viewTime')}</span>
+      </button>
+
+      <button
+        type="button"
+        onclick={() => viewMode = 'hyperadar'}
+        class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'hyperadar' ? 'bg-rose-700 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
+        title="Карта 2×2: разрыв Восток−Запад × тренд рецензий во времени"
+      >
+        <span>{tr(lang, 'viewHypeRadar')}</span>
       </button>
 
       <button
@@ -298,7 +308,7 @@
           type="button"
           aria-pressed={activePreset === 'curator'}
           onclick={() => (activePreset = 'curator')}
-          title="Кураторский CQI v1.11 (ядро v1.2): Знатоки 65% (до 75%) / Запад 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (до +0.28), критики до 28%, живой ранг (0.40·SE)"
+          title="Кураторский CQI v1.12 (ядро v1.2): Знатоки 65% (до 75%) / Запад 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (до +0.28), критики до 28%, живой ранг (0.40·SE)"
           class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer whitespace-nowrap {activePreset === 'curator'
             ? 'bg-emerald-700 text-white shadow'
             : 'text-slate-400 hover:text-slate-200'}"
@@ -351,6 +361,18 @@
           : 'border-slate-700 bg-slate-950 text-slate-400 hover:border-slate-600 hover:text-slate-200'}"
       >
         {tr(lang, 'onePerFranchise')}
+      </button>
+
+      <button
+        type="button"
+        aria-pressed={hideMvShorts}
+        onclick={() => (hideMvShorts = !hideMvShorts)}
+        title="Скрыть музыкальные клипы (MV), тизер-PV, трейлеры и короткие промо-ролики (фильмы остаются)"
+        class="rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer {hideMvShorts
+          ? 'border-rose-500/60 bg-rose-500/20 text-rose-200 shadow-sm'
+          : 'border-slate-700 bg-slate-950 text-slate-400 hover:border-slate-600 hover:text-slate-200'}"
+      >
+        {tr(lang, 'hideMvShorts')}
       </button>
 
       {#if isSeasonalCollection}

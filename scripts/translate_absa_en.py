@@ -104,7 +104,7 @@ def _translate_batch_groq(api_key: str, model: str, rows: List[Dict[str, str]]) 
     headers = {
         "Content-Type": "application/json",
         "Authorization": f"Bearer {api_key}",
-        "User-Agent": "AnimeTop/1.11",
+        "User-Agent": "AnimeTop/1.12",
     }
     for attempt in range(4):
         req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers=headers)

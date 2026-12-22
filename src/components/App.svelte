@@ -3,6 +3,14 @@
   import { pluralizeTitles, rebuildShapWaterfall } from '../utils/formatters.js';
   import { readUrlState, writeUrlState } from '../utils/urlState.js';
   import { loadWatchlist, saveWatchlist } from '../utils/watchlist.js';
+  import { isMvOrPromoShort } from '../utils/moodFilter.js';
+  import {
+    loadCustomWeights,
+    saveCustomWeights,
+    clearCustomWeights,
+    hasCustomWeights,
+    computeCustomPresetScore,
+  } from '../utils/customPreset.js';
   import { tr, loadLang, saveLang } from '../utils/i18n.js';
   import Navbar from './Navbar.svelte';
   import SmartToolbar from './SmartToolbar.svelte';
@@ -25,6 +33,7 @@
   let selectedTier = $state('all');
   let onePerFranchise = $state(false);
   let newOnly = $state(false);
+  let hideMvShorts = $state(false);
   let customWeights = $state(null); // { wRev, wCur, wSeq } | null
   let activePreset = $state('curator'); // 'curator' | 'critics' | 'reviews_first' | 'hall_of_fame'
   let viewMode = $state('table'); // 'table' | 'grid' | 'gems' | 'topology' | 'whatif' | 'analytics'
@@ -71,11 +80,7 @@
     selectedOrigin = 'all';
     selectedTier = 'all';
     newOnly = false;
-  }
-
-  function hasCustomWeights(cw) {
-    if (!cw) return false;
-    return Math.abs((cw.wRev ?? 1) - 1) > 0.01 || Math.abs((cw.wCur ?? 1) - 1) > 0.01 || Math.abs((cw.wSeq ?? 1) - 1) > 0.01;
+    hideMvShorts = false;
   }
 
   function resetPersonalizedRanking() {
@@ -203,6 +208,7 @@
     if (initial.studio) selectedStudio = initial.studio;
     if (initial.origin) selectedOrigin = initial.origin;
     if (initial.hideWatched) hideWatched = true;
+    if (initial.hideMv) hideMvShorts = true;
     if (initial.newOnly) newOnly = true;
     if (initial.wRev != null || initial.wCur != null || initial.wSeq != null) {
       customWeights = {
@@ -210,6 +216,10 @@
         wCur: initial.wCur ?? 1.0,
         wSeq: initial.wSeq ?? 1.0,
       };
+      saveCustomWeights(customWeights);
+    } else {
+      const savedCw = loadCustomWeights();
+      if (savedCw) customWeights = savedCw;
     }
     if (initial.col && initial.col !== activeCollectionId && manifest.some((c) => c.id === initial.col)) {
       await handleSelectCollection(initial.col);
@@ -252,6 +262,7 @@
       dedup: onePerFranchise,
       newOnly,
       hideWatched,
+      hideMv: hideMvShorts,
       wRev: customWeights?.wRev ?? null,
       wCur: customWeights?.wCur ?? null,
       wSeq: customWeights?.wSeq ?? null,
@@ -273,6 +284,7 @@
       dedup: onePerFranchise,
       newOnly,
       hideWatched,
+      hideMv: hideMvShorts,
       wRev: customWeights?.wRev ?? null,
       wCur: customWeights?.wCur ?? null,
       wSeq: customWeights?.wSeq ?? null,
@@ -300,7 +312,7 @@
     if (viewMode === 'topology' || viewMode === 'whatif' || viewMode === 'gems') {
       ensureActiveFullData();
     }
-    if (viewMode === 'clash' || viewMode === 'timetest') {
+    if (viewMode === 'clash' || viewMode === 'timetest' || viewMode === 'hyperadar') {
       ensureActiveFullData();
       ensureGlobalCatalog();
     }
@@ -442,17 +454,10 @@
       } : { ...item };
 
       if (applyCw && customWeights) {
-        const revAdj = Number(next.rev_adj ?? 0);
-        const curAdj = Number(next.curatorial_adj ?? (Number(next.passion_adj ?? 0) + Number(next.peak_adj ?? 0) + Number(next.niche_adj ?? 0)));
-        const bSeq = Number(next.sequel_info?.discount ?? 0);
-        const capC = activePreset === 'hall_of_fame' ? 0.0 : activePreset === 'curator' ? 0.36 : 0.42;
-        const effCur = capC <= 0 ? 0.0 : Math.abs(customWeights.wCur - 1.0) < 1e-6 ? curAdj : capC * Math.tanh((curAdj * customWeights.wCur) / capC);
-        const shift = revAdj * (customWeights.wRev - 1.0) + (effCur - curAdj) + bSeq * (1.0 - customWeights.wSeq);
-        const newCqi = Math.max(1.0, Math.min(10.0, Number(next.cqi ?? 7.5) + shift));
-        const newRank = Math.max(1.0, Number(next.cqi_rank ?? next.cqi ?? 7.5) + shift);
-        next.cqi = Number(newCqi.toFixed(3));
-        next.cqi_rank = Number(newRank.toFixed(3));
-        next.delta = Number((newCqi - Number(next.mal_score ?? 7.5)).toFixed(3));
+        const sc = computeCustomPresetScore(next, customWeights, activePreset);
+        next.cqi = sc.cqi;
+        next.cqi_rank = sc.cqi_rank;
+        next.delta = sc.delta;
       }
       return next;
     });
@@ -515,6 +520,9 @@
         const w = wlEntries[String(item.mal_id ?? item.id)];
         if (w && w.status !== 'Plan to Watch') return false;
       }
+
+      // Hide MV / PV / promo shorts
+      if (hideMvShorts && isMvOrPromoShort(item)) return false;
 
       // Seasonal "new releases only" filter (hides long-running titles >12 months)
       if (newOnly && !isGlobal && activeManifestItem.group === 'season_2026') {
@@ -682,6 +690,7 @@
       bind:selectedTier
       bind:onePerFranchise
       bind:newOnly
+      bind:hideMvShorts
       isSeasonalCollection={activeManifestItem.group === 'season_2026'}
       bind:activePreset
       {lang}
@@ -747,7 +756,7 @@
       </span>
       <button
         type="button"
-        onclick={() => { customWeights = null; }}
+        onclick={() => { customWeights = null; clearCustomWeights(); }}
         class="rounded-lg border border-amber-500/50 bg-amber-900/60 hover:bg-amber-800 px-3 py-1 text-[11px] font-semibold text-white transition cursor-pointer"
       >
         {lang === 'en' ? 'Reset to preset' : 'Сбросить к пресету'}
@@ -883,6 +892,19 @@
           Не удалось загрузить витрину «Проверка временем». Обновите страницу.
         </div>
       {/await}
+    {:else if viewMode === 'hyperadar'}
+      {#await import('./HypeRadarView.svelte') then { default: HypeRadarView }}
+        <HypeRadarView
+          animeList={presetRankedList}
+          {globalCatalog}
+          {lang}
+          onSelectAnime={openAnimeDetail}
+        />
+      {:catch}
+        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
+          Не удалось загрузить «Радар хайпа». Обновите страницу.
+        </div>
+      {/await}
     {:else if viewMode === 'topology'}
       {#await import('./TopologicalMap.svelte') then { default: TopologicalMap }}
         <TopologicalMap
@@ -904,6 +926,7 @@
           onSelectAnime={openAnimeDetail}
           onApplyWeights={(w) => {
             customWeights = w;
+            saveCustomWeights(w);
             viewMode = 'table';
           }}
         />

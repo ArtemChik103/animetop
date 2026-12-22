@@ -266,10 +266,12 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
             ("en/franchises/", "Where the Sequel Truly Beat the Original"),
             ("en/creators/", "Directors, Composers"),
             ("en/lab/", "Open Validation Lab"),
+            ("en/lab/", "Rank Trajectory"),
             ("en/versus/", "Two Lists (Shared)"),
             ("en/tierlist/", "Anime Tier-List Maker"),
             ("en/explore/", "Interactive 5D Similarity Graph"),
             ("en/developers/", "Developers API"),
+            ("en/privacy/", "Zero Tracking"),
         ):
             page.goto(f"{static_site_url}{en_hub}", wait_until="networkidle")
             assert page.evaluate("() => document.documentElement.lang") == "en", f"Wrong lang on {en_hub}"

@@ -99,3 +99,72 @@ def test_extension_bangumi_overlay():
         assert page.locator("#animetop-honest-cqi-overlay-host").is_visible()
         assert "CQI 8.95" in page.locator("body").inner_text()
         browser.close()
+
+
+def test_extension_card_grid_badges_compare_link_and_disagreement_pill():
+    src = open(CONTENT_JS_PATH, encoding="utf-8").read()
+    mock_lookup = {
+        "52991": {"cqi": 8.95, "r": 18, "m": 9.30, "d": -0.35, "b": [], "en": "Frieren", "ps": {"c": 8.95}},
+        "820": {"cqi": 9.31, "r": 1, "m": 9.02, "d": 0.29, "b": [], "en": "LoGH", "ps": {"c": 9.31}},
+    }
+    mock_al = {"154587": "52991"}
+    stub = f"""
+    window.chrome = {{
+      runtime: {{
+        sendMessage: async (msg) => {{
+          if (msg.type === 'GET_CQI_DATA') {{
+            return {{ ok: true, enabled: true, preset: 'c', lookup: {json.dumps(mock_lookup)}, alLookup: {json.dumps(mock_al)}, eastLookup: {{ bangumi: {{}}, anidb: {{}}, filmarks: {{}} }} }};
+          }}
+          if (msg.type === 'GET_DETAIL') {{
+            return {{ ok: true, detail: {{ absa_disagreement: 0.42, absa_models: ['qwen', 'gemini'], genre_z: 1.5, why_loved_en: 'Quiet masterpiece.' }} }};
+          }}
+          return {{ ok: false }};
+        }}
+      }}
+    }};
+    """
+    al_html = """
+    <!doctype html><html><body>
+      <div class="media-card">
+        <a class="cover" href="https://anilist.co/anime/154587/Sousou-no-Frieren/"><img src="about:blank" alt="Frieren" width="120" height="170" /></a>
+        <a class="title" href="https://anilist.co/anime/154587/Sousou-no-Frieren/">Frieren</a>
+      </div>
+    </body></html>
+    """
+    shiki_html = """
+    <!doctype html><html><body>
+      <article class="c-anime">
+        <a class="cover" href="https://shikimori.one/animes/z820-ginga-eiyuu-densetsu"><img src="about:blank" alt="LoGH" width="120" height="170" /></a>
+        <a class="name-en" href="https://shikimori.one/animes/z820-ginga-eiyuu-densetsu">Legend of the Galactic Heroes</a>
+      </article>
+    </body></html>
+    """
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome", headless=True)
+        # AniList card grid overlay badge (no duplicate text-link chip inside the same card)
+        page = browser.new_page()
+        page.route("https://anilist.co/search/anime", lambda r: r.fulfill(status=200, content_type="text/html", body=al_html))
+        page.goto("https://anilist.co/search/anime")
+        page.add_script_tag(content=stub)
+        page.add_script_tag(content=src)
+        page.locator(".animetop-cqi-cover-chip").wait_for(state="visible", timeout=5000)
+        assert page.locator(".animetop-cqi-inline-chip").count() == 1
+        assert "CQI 8.95" in page.locator(".animetop-cqi-cover-chip").inner_text()
+        page.close()
+
+        # Shikimori anime page: card overlay + Compare 1v1 + 2-model disagreement pill in shadow DOM
+        page2 = browser.new_page()
+        page2.route("https://shikimori.one/animes/z820-ginga-eiyuu-densetsu", lambda r: r.fulfill(status=200, content_type="text/html", body=shiki_html))
+        page2.goto("https://shikimori.one/animes/z820-ginga-eiyuu-densetsu")
+        page2.add_script_tag(content=stub)
+        page2.add_script_tag(content=src)
+        page2.locator(".animetop-cqi-cover-chip").wait_for(state="visible", timeout=5000)
+        assert "CQI 9.31" in page2.locator(".animetop-cqi-cover-chip").inner_text()
+        page2.wait_for_function(
+            """() => {
+                const h = document.getElementById('animetop-honest-cqi-overlay-host');
+                return h && h.shadowRoot && h.shadowRoot.innerHTML.includes('±0.42') && h.shadowRoot.innerHTML.includes('/versus/?a=820');
+            }""",
+            timeout=5000,
+        )
+        browser.close()

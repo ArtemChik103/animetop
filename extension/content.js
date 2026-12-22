@@ -4,6 +4,8 @@
   const TOOLTIP_HOST_ID = 'animetop-honest-cqi-tooltip-host';
   const SORT_BTN_ID = 'animetop-cqi-sort-top-btn';
   const BADGE_ATTR = 'data-cqi-badged';
+  const CARD_BADGE_ATTR = 'data-cqi-badged-card';
+  const CARD_CONTAINER_SEL = 'article.c-anime, .b-catalog_entry, .media-card, .entry-card, .seasonal-anime';
   const PRESET_LABELS = { c: 'Curator', cr: 'Critics', rf: 'Reviews', hf: 'HoF' };
   const SUBROUTE_RE = /\/(reviews|characters|stats|episodes|videos|pics|clubs|forum|recommendations|social|staff|watch|news|ep|persons|relations|edit|mark)/i;
 
@@ -104,6 +106,7 @@
   function clearInlineBadges() {
     document.querySelectorAll('.animetop-cqi-inline-chip').forEach((el) => el.remove());
     document.querySelectorAll(`[${BADGE_ATTR}]`).forEach((el) => el.removeAttribute(BADGE_ATTR));
+    document.querySelectorAll(`[${CARD_BADGE_ATTR}]`).forEach((el) => el.removeAttribute(CARD_BADGE_ATTR));
   }
 
   function renderDetailExtraHtml(detail) {
@@ -141,7 +144,12 @@
     const whyHtml = rawWhy ? `<div class="why">${esc(rawWhy)}</div>` : '';
     const zgVal = detail.genre_z ?? null;
     const zgHtml = zgVal != null ? `<span class="pill zg">z_genre ${Number(zgVal) >= 0 ? '+' : ''}${Number(zgVal).toFixed(2)}</span>` : '';
-    return `${zgHtml ? `<div class="pills">${zgHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
+    const disVal = detail.absa_disagreement ?? null;
+    const modelCnt = Array.isArray(detail.absa_models) ? detail.absa_models.length : 0;
+    const disHtml = disVal != null && Number.isFinite(Number(disVal))
+      ? `<span class="pill dis" title="Inter-model 5D ABSA disagreement${modelCnt >= 2 ? ' (2 blind models)' : ''}">±${Number(disVal).toFixed(2)}${modelCnt >= 2 ? ' · 2M' : ''}</span>`
+      : '';
+    return `${zgHtml || disHtml ? `<div class="pills">${zgHtml}${disHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
   }
 
   function buildCardHtml(malId, entry, compact = false, detail = null) {
@@ -171,7 +179,7 @@
       <div class="meta">MAL ${mal.toFixed(2)}${entry.r ? ` • Archive #${entry.r}` : ''}</div>
       ${badgesHtml || zgPill ? `<div class="pills">${badgesHtml}${zgPill}</div>` : ''}
       ${renderDetailExtraHtml(detail)}
-      ${compact ? '' : `<a class="link" href="${SITE_BASE}/anime/${encodeURIComponent(malId)}/" target="_blank" rel="noopener noreferrer">Open full audit →</a>`}
+      ${compact ? '' : `<div class="actions"><a class="link" href="${SITE_BASE}/anime/${encodeURIComponent(malId)}/" target="_blank" rel="noopener noreferrer">Open full audit →</a><a class="link cmp" href="${SITE_BASE}/versus/?a=${encodeURIComponent(malId)}" target="_blank" rel="noopener noreferrer">Compare 1v1 ⚔</a></div>`}
     `;
   }
 
@@ -204,6 +212,7 @@
     .gem { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
     .cn { background: rgba(244,63,94,0.2); color: #fda4af; border: 1px solid rgba(244,63,94,0.4); }
     .zg { background: rgba(99,102,241,0.18); color: #c7d2fe; border: 1px solid rgba(99,102,241,0.4); }
+    .dis { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
     .plats { display: flex; gap: 8px; margin-top: 7px; padding-top: 6px; border-top: 1px solid #1e293b; font-size: 10px; color: #cbd5e1; font-variant-numeric: tabular-nums; }
     .plats b { color: #818cf8; margin-right: 2px; }
     .asp { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
@@ -212,8 +221,10 @@
     .bar { height: 5px; border-radius: 4px; background: #1e293b; overflow: hidden; }
     .bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #6366f1, #34d399); }
     .why { margin-top: 6px; font-size: 10px; color: #cbd5e1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .link { display: inline-block; margin-top: 7px; font-size: 11px; font-weight: 700; color: #a5b4fc; text-decoration: none; }
+    .actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+    .link { display: inline-block; font-size: 11px; font-weight: 700; color: #a5b4fc; text-decoration: none; }
     .link:hover { color: #e0e7ff; text-decoration: underline; }
+    .link.cmp { color: #6ee7b7; }
   `;
 
   async function fetchDetail(malId) {
@@ -327,8 +338,82 @@
     }, { passive: true });
   }
 
+  function makeChipElement(resolved, overlay = false) {
+    const cqi = getScore(resolved.entry);
+    const delta = Number((cqi - Number(resolved.entry.m ?? 0)).toFixed(2));
+    const chip = document.createElement('span');
+    chip.className = overlay ? 'animetop-cqi-inline-chip animetop-cqi-cover-chip' : 'animetop-cqi-inline-chip';
+    chip.textContent = `CQI ${cqi.toFixed(2)}`;
+    chip.title = `Honest CQI (${PRESET_LABELS[activePreset] || 'Curator'}) ${cqi.toFixed(2)} (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} vs MAL)${resolved.entry.r ? ` • #${resolved.entry.r}` : ''}`;
+    const colorCss = overlay
+      ? (delta >= 0.05
+          ? 'background:rgba(6,78,59,0.92);color:#6ee7b7;border:1px solid rgba(52,211,153,0.65)'
+          : delta <= -0.05
+            ? 'background:rgba(136,19,55,0.92);color:#fda4af;border:1px solid rgba(251,113,133,0.65)'
+            : 'background:rgba(30,27,75,0.92);color:#c7d2fe;border:1px solid rgba(129,140,248,0.65)')
+      : (delta >= 0.05
+          ? 'background:rgba(16,185,129,0.18);color:#10b981;border:1px solid rgba(16,185,129,0.38)'
+          : delta <= -0.05
+            ? 'background:rgba(244,63,94,0.16);color:#f43f5e;border:1px solid rgba(244,63,94,0.35)'
+            : 'background:rgba(99,102,241,0.18);color:#818cf8;border:1px solid rgba(99,102,241,0.35)');
+    chip.style.cssText = (overlay
+      ? [
+          'position:absolute',
+          'top:6px',
+          'left:6px',
+          'z-index:20',
+          'pointer-events:none',
+          'padding:2px 6px',
+          'border-radius:6px',
+          'font-size:10px',
+          'font-weight:800',
+          'line-height:1.25',
+          'font-variant-numeric:tabular-nums',
+          'box-shadow:0 2px 8px rgba(0,0,0,0.45)',
+          colorCss,
+        ]
+      : [
+          'display:inline-block',
+          'margin-left:5px',
+          'padding:1px 5px',
+          'border-radius:5px',
+          'font-size:10px',
+          'font-weight:800',
+          'line-height:1.3',
+          'vertical-align:middle',
+          'font-variant-numeric:tabular-nums',
+          colorCss,
+        ]
+    ).join(';');
+    return chip;
+  }
+
   async function annotateVisibleLinks() {
     if (!isEnabled || !cachedLookup) return;
+    // Pass 1: Cover-image cards on Shikimori & AniList (and catalog card grids)
+    const coverAnchors = Array.from(document.querySelectorAll(`a.cover[href]:not([${BADGE_ATTR}]), article.c-anime a[href]:not([${BADGE_ATTR}]), .b-catalog_entry a[href]:not([${BADGE_ATTR}]), .media-card a[href]:not([${BADGE_ATTR}]), .entry-card a[href]:not([${BADGE_ATTR}]), .seasonal-anime a[href]:not([${BADGE_ATTR}])`));
+    for (const a of coverAnchors) {
+      if (a.closest(`#${PAGE_HOST_ID}`)) {
+        a.setAttribute(BADGE_ATTR, '1');
+        continue;
+      }
+      const isCover = a.classList.contains('cover') || Boolean(a.querySelector('img'));
+      if (!isCover) continue;
+      a.setAttribute(BADGE_ATTR, '1');
+      const card = a.closest(CARD_CONTAINER_SEL) || a;
+      if (card.getAttribute(CARD_BADGE_ATTR) === '1') continue;
+      const parsed = parseAnimeIdFromUrl(a.href);
+      if (!parsed || SUBROUTE_RE.test(parsed.path || '')) continue;
+      const resolved = resolveEntry(parsed);
+      if (!resolved) continue;
+      card.setAttribute(CARD_BADGE_ATTR, '1');
+      const cs = window.getComputedStyle(a);
+      if (cs.position === 'static') a.style.position = 'relative';
+      if (cs.display === 'inline') a.style.display = 'inline-block';
+      a.appendChild(makeChipElement(resolved, true));
+    }
+
+    // Pass 2: Text links (MAL ranking rows, forums, wiki, relation lists, etc.)
     const anchors = Array.from(document.querySelectorAll(`a[href]:not([${BADGE_ATTR}])`));
     const BATCH = 30;
     for (let i = 0; i < anchors.length; i += BATCH) {
@@ -337,35 +422,14 @@
           for (const a of anchors.slice(i, i + BATCH)) {
             a.setAttribute(BADGE_ATTR, '1');
             if (a.closest(`#${PAGE_HOST_ID}`) || a.querySelector('img')) continue;
+            if (a.closest(`[${CARD_BADGE_ATTR}="1"]`)) continue;
             const txt = (a.textContent || '').trim();
             if (txt.length < 2 || txt.length > 140) continue;
             const parsed = parseAnimeIdFromUrl(a.href);
             if (!parsed || SUBROUTE_RE.test(parsed.path || '')) continue;
             const resolved = resolveEntry(parsed);
             if (!resolved) continue;
-            const cqi = getScore(resolved.entry);
-            const delta = Number((cqi - Number(resolved.entry.m ?? 0)).toFixed(2));
-            const chip = document.createElement('span');
-            chip.className = 'animetop-cqi-inline-chip';
-            chip.textContent = `CQI ${cqi.toFixed(2)}`;
-            chip.title = `Honest CQI (${PRESET_LABELS[activePreset] || 'Curator'}) ${cqi.toFixed(2)} (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} vs MAL)${resolved.entry.r ? ` • #${resolved.entry.r}` : ''}`;
-            chip.style.cssText = [
-              'display:inline-block',
-              'margin-left:5px',
-              'padding:1px 5px',
-              'border-radius:5px',
-              'font-size:10px',
-              'font-weight:800',
-              'line-height:1.3',
-              'vertical-align:middle',
-              'font-variant-numeric:tabular-nums',
-              delta >= 0.05
-                ? 'background:rgba(16,185,129,0.18);color:#10b981;border:1px solid rgba(16,185,129,0.38)'
-                : delta <= -0.05
-                  ? 'background:rgba(244,63,94,0.16);color:#f43f5e;border:1px solid rgba(244,63,94,0.35)'
-                  : 'background:rgba(99,102,241,0.18);color:#818cf8;border:1px solid rgba(99,102,241,0.35)',
-            ].join(';');
-            a.appendChild(chip);
+            a.appendChild(makeChipElement(resolved, false));
           }
           resolve();
         })

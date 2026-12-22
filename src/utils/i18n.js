@@ -122,7 +122,7 @@ export const I18N = {
     timeTestScopeCol: 'Коллекция',
     timeTestGrowers: 'Переосмыслены вверх',
     timeTestCoolers: 'Остыли после релиза',
-    whatIfHeading: 'Симулятор весов Honest CQI v1.8 («What-If»)',
+    whatIfHeading: 'Симулятор весов Honest CQI v1.12 («What-If»)',
     whatIfApply: 'Применить к лидерборду',
     whatIfReset: 'Сбросить к текущему пресету',
     whatIfSelectLabel: 'Выберите тайтл',
@@ -131,6 +131,9 @@ export const I18N = {
     exploreHeading: 'Интерактивный граф «Похожие по 5D-профилю»',
     exploreSubtitle: 'Нажмите на любой узел, чтобы перецентрировать кластер по косинусному сходству 5D-аспектов, жанрам и отсылкам из рецензий.',
     sortByGenre: 'Внутри жанра (z_genre)',
+    viewHypeRadar: 'Радар хайпа',
+    hideMvShorts: 'Скрыть MV / промо / шорты',
+    shareCardPng: 'Карточка PNG',
   },
   en: {
     brandSubtitle: 'Season Audit & Top-250',
@@ -250,7 +253,7 @@ export const I18N = {
     timeTestScopeCol: 'Collection',
     timeTestGrowers: 'Grew Over Time',
     timeTestCoolers: 'Cooled After Release',
-    whatIfHeading: 'Honest CQI v1.8 Weight Simulator ("What-If")',
+    whatIfHeading: 'Honest CQI v1.12 Weight Simulator ("What-If")',
     whatIfApply: 'Apply to leaderboard',
     whatIfReset: 'Reset to active preset',
     whatIfSelectLabel: 'Select title',
@@ -259,6 +262,9 @@ export const I18N = {
     exploreHeading: '5D Similarity Graph Explorer',
     exploreSubtitle: 'Click any node to recenter the cluster by 5D ABSA cosine similarity, genres, and LLM review mentions.',
     sortByGenre: 'By Genre (z_genre)',
+    viewHypeRadar: 'Hype Radar',
+    hideMvShorts: 'Hide MV / promo shorts',
+    shareCardPng: 'Share Card PNG',
   },
 };
 

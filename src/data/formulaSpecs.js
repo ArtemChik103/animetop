@@ -1,3 +1,16 @@
+import { LIVE_STATS } from './liveFormulaStats.js';
+
+/** @param {any} n @param {number} [d] */
+const fmt = (n, d = 3) => (n != null && Number.isFinite(Number(n)) ? Number(n).toFixed(d) : '—');
+/** @param {any} n @param {number} [d] */
+const sfmt = (n, d = 3) => {
+  if (n == null || !Number.isFinite(Number(n))) return '—';
+  const v = Number(n);
+  return `${v >= 0 ? '+' : ''}${v.toFixed(d)}`;
+};
+/** @param {any} n */
+const fmtInt = (n) => (n != null && Number.isFinite(Number(n)) ? Number(n).toLocaleString('ru-RU') : '—');
+
 export const FORMULA_TABS = [
   { id: 'core', label: 'Ядро Honest CQI', activeClass: 'border-emerald-400 text-emerald-300 font-bold bg-emerald-500/10' },
   { id: 'absa_badges', label: 'ABSA и Бейджи', activeClass: 'border-cyan-400 text-cyan-300 font-bold bg-cyan-500/10' },
@@ -7,10 +20,14 @@ export const FORMULA_TABS = [
 
 export const FORMULA_SPECS = {
   core: {
-    badge: 'КУРАТОРСКИЙ CQI v1.11',
-    title: 'Кураторский CQI v1.11 (ядро v1.2 • 5 платформ • Full 2-Model ABSA)',
+    badge: `КУРАТОРСКИЙ CQI v${LIVE_STATS.version}`,
+    title: `Кураторский CQI v${LIVE_STATS.version} (ядро v1.2 • ${LIVE_STATS.catalogCount} тайтлов • 2-Model ABSA)`,
     summary: 'Отвечает на вопрос «что считают великим взыскательные зрители по всему миру?»: асимметричный кластер знатоков (MAL, AniList, Bangumi, AniDB, Filmarks), очистка Passion от гейтвей-эффекта, индекс непопсового гения по гистограммам 1–10, лифт нишевых шедевров и центрирование строгости рецензентов.',
-    metaLines: ['5 платформ: MAL / AL / BGM / AniDB / FM', 'Знатоки 65% (до 75%) • 4-й пресет «Голос критиков» (58%)', 'LLM-ABSA balanced_v2 (без Ref MAL) + AniList теги'],
+    metaLines: [
+      `5 платформ: ${fmtInt(LIVE_STATS.allFivePlatforms)}/${fmtInt(LIVE_STATS.catalogCount)} полных (MAL/AL/BGM/ADB/FM)`,
+      `Коллекций: ${LIVE_STATS.collectionsCount} • Знатоки 65% (до 75%)`,
+      `LLM-ABSA balanced_v2 (${fmtInt(LIVE_STATS.dualModelCount)} с 2-мод. ансамблем)`,
+    ],
     theme: 'emerald',
     formulaTitle: 'Ключевые уравнения ядра v1.2',
     formulas: [
@@ -24,7 +41,7 @@ export const FORMULA_SPECS = {
       'Gateway-Adjusted Passion (OLS на 2 378 тайтлах AniList): убирает «эффект первого аниме» у мега-блокбастеров',
       'Excess 10s (PeakIntensity): по реальным гистограммам 1–10 (без WAR-единиц) награждает бескомпромиссные 10/10',
       'Quality-Gated Niche Lift: центрирован по когорте, считает N_eff = max(N_West, κ_BGM·N_BGM) и обнуляется для дунхуа без данных BGM',
-      'Reviewer Mean-Centering (8 782 автора, 5 116 с ≥2 отзывами): уравнивает суровых критиков и добрых фанатов',
+      `Reviewer Mean-Centering (в т.ч. ${fmtInt(LIVE_STATS.anilistAuthorsCount)} профилей авторов AniList): уравнивает суровых критиков и добрых фанатов`,
       'Долгострои (One Piece 1999, Conan 1996) имеют age_months от startDate и σ_age = 0 без ложной иконки ⏳',
     ],
     cardsTitle: 'Почему эти механизмы работают',
@@ -37,9 +54,13 @@ export const FORMULA_SPECS = {
   },
   absa_badges: {
     badge: 'LLM-ABSA И БЕЙДЖИ',
-    title: 'Гибридный LLM-ABSA (540 профилей), честные пропуски и бейджи',
-    summary: 'В v1.4–v1.7 оффлайн LLM-ABSA переведён на balanced_v2 (2 лучших, 2 критических и 2 полезных рецензии без привязки к Ref MAL) с русскими pros/cons, why_loved, main_complaint и similar_to. Дополнительно подключены реальные теги и вайбы AniList (584/584 тайтлов каталога).',
-    metaLines: ['LLM-ABSA: balanced_v2 (без Ref MAL)', 'Лексиконный порог: ≥ 5 упоминаний', 'WAR: гистограммы MAL + AniList'],
+    title: `Гибридный 2-модельный LLM-ABSA (${fmtInt(LIVE_STATS.dualModelCount)} ансамбль • ${fmtInt(LIVE_STATS.absaAuditN)} аудит)`,
+    summary: `Оффлайн LLM-ABSA работает в режиме balanced_v2 (без привязки к Ref MAL) с двумя слепыми моделями (Qwen + Gemini 3.5 Flash Lite, n=${LIVE_STATS.interModelN}, ρ=${fmt(LIVE_STATS.interModelRho)}, ICC=${fmt(LIVE_STATS.interModelIcc)}). EN-переводы: ${fmtInt(LIVE_STATS.whyLovedEnCount)}/${fmtInt(LIVE_STATS.whyLovedCount)}. Подключены реальные теги AniList.`,
+    metaLines: [
+      `ABSA balanced_v2: ρ vs rev_adj = ${sfmt(LIVE_STATS.absaRhoRev)} • vs MAL = ${sfmt(LIVE_STATS.absaRhoMal)}`,
+      'Лексиконный порог: ≥ 5 упоминаний',
+      'WAR: гистограммы MAL + AniList',
+    ],
     theme: 'teal',
     formulaTitle: 'Правила аспектов и бейджей',
     formulas: [
@@ -52,28 +73,32 @@ export const FORMULA_SPECS = {
       'Per-Axis Z-Norm: каждая из 5 осей нормируется по своей медиане и MAD, устраняя перекос в пользу анимации',
       'Ось Sound отделена от сюжетной музыкальной драмы (жанр Music использует строгие продакшн-маркеры OST/BGM/Audio)',
       'Бейдж GEM исключает сиквелы и тайтлы с крупными связанными записями в графе AniList (в т.ч. спин-оффы мега-франшиз)',
-      'LLM-ABSA не считает частоту ключевых слов — в UI честно выводится бейдж LLM · выс./сред./низ. без фиктивного числа упоминаний',
+      'При наличии двух слепых моделей выводится показатель межмодельного расхождения (absa_disagreement)',
     ],
   },
   validation: {
     badge: 'OUT-OF-TIME И ABLATION',
     title: 'Честная Out-of-Time валидация (2019–2022 → 2026)',
     summary: 'Бенчмарк оценивает предсказание устоявшегося кросс-платформенного консенсуса 2026 года строго по ранним текстовым рецензиям (до финала + 45 дней) без заглядывания в будущее — поэтому у сырого бейзлайна высокий шум.',
-    metaLines: ['N = 118 (OOT) • N = 551 (Full Holdout) • N = 145 (5yr)', 'Ниша <400K (n=425): rev_adj p < 0.05 (+0.031)', 'Pareto-пик rev_multiplier: 1.0 (ρ=0.5239)'],
+    metaLines: [
+      `N = ${LIVE_STATS.ootPriorN} (OOT) • N = ${LIVE_STATS.holdoutAllN} (Holdout) • N = ${LIVE_STATS.fiveYearN} (5yr)`,
+      `Ниша <400K (n=${LIVE_STATS.holdoutNicheN}): rev_adj ${sfmt(LIVE_STATS.nicheWestRevDelta)} (P=${fmt(LIVE_STATS.nicheWestRevP)})`,
+      `Pareto-пик rev_multiplier: 1.0 (ρ=${fmt(LIVE_STATS.paretoPeakRho, 4)})`,
+    ],
     theme: 'emerald',
-    formulaTitle: 'Честные бенчмарки v1.7 (OOT + Full Holdout n=551 + Pareto + 5yr)',
+    formulaTitle: `Честные бенчмарки v${LIVE_STATS.version} (автосинхронизация из отчётов)`,
     formulas: [
-      'Прокси ранних отзывов (N=118):   Raw RMSE=1.2892 ρ=0.1264 → Full RMSE=0.8939 ρ=0.2123',
-      'Trade-off vs LOO (prior+Δ_rev):   const=0.3079 | LOO=0.3106 (не ранж.) | Blend=0.3279 ρ=0.1786',
-      'Ниша <400K (n=425, 2000x boot.):  West+Rev vs West: Δρ=+0.0305 [+0.010, +0.052] P(>0)=0.998 ★',
-      'Редакц. добавки (n=551, не пред): West+passion+peak Δρ=−0.1060 [−0.140, −0.073] P(>0)=0.000',
-      '5-летняя выживаемость (N=145):    rev_adj ρ=+0.451 | passion_adj ρ=+0.108 | mal ρ=+0.019',
+      `Прокси ранних отзывов (N=${LIVE_STATS.ootPriorN}): Raw RMSE=${fmt(LIVE_STATS.ootRawRmse, 4)} ρ=${fmt(LIVE_STATS.ootRawRho, 4)}`,
+      `Trade-off vs LOO (prior+Δ_rev): const=${fmt(LIVE_STATS.ootConstRmse, 4)} | LOO=${fmt(LIVE_STATS.ootLooRmse, 4)} | Blend=${fmt(LIVE_STATS.ootBlendRmse, 4)} ρ=${fmt(LIVE_STATS.ootBlendRho, 4)}`,
+      `Ниша <400K (n=${LIVE_STATS.holdoutNicheN}, 2000x): West+Rev vs West Δρ=${sfmt(LIVE_STATS.nicheWestRevDelta, 4)} [${fmt(LIVE_STATS.nicheWestRevCiLow)}, ${fmt(LIVE_STATS.nicheWestRevCiHigh)}] P(>0)=${fmt(LIVE_STATS.nicheWestRevP)}`,
+      `Редакц. добавки (n=${LIVE_STATS.holdoutAllN}):   West+passion+peak Δρ=${sfmt(LIVE_STATS.editorialDelta, 4)} [${fmt(LIVE_STATS.editorialCiLow)}, ${fmt(LIVE_STATS.editorialCiHigh)}] P(>0)=${fmt(LIVE_STATS.editorialP)}`,
+      `5-летняя выживаемость (N=${LIVE_STATS.fiveYearN}): rev_adj ρ=${sfmt(LIVE_STATS.fiveYearRevRho)} | passion ρ=${sfmt(LIVE_STATS.fiveYearPassionRho)} | mal ρ=${sfmt(LIVE_STATS.fiveYearMalRho)}`,
     ],
     notes: [
-      '1000x бутстрап против сырого среднего ранних отзывов: ΔRMSE ∈ [−0.4505, −0.3363], Δρ ∈ [+0.0162, +0.1595]; константа mean имеет более низкий RMSE (0.3079), но не умеет ранжировать',
-      'На полном каталоге (n=551) и особенно в нише <400K (n=425) текстовые рецензии rev_adj дают статистически значимый прирост согласия со знатоками (p < 0.05 в обоих парных тестах)',
-      'Pareto-свип весов подтверждает, что текущий множитель рецензий rev_multiplier = 1.0 является точным глобальным пиком (0.5→0.5176, 1.0→0.5239, 1.5→0.5004)',
-      'Структурная валидация Retention (N = 1599): поправка на CR_expected повышает Spearman ρ с 0.5832 до 0.6193',
+      `В нише <400K (n=${LIVE_STATS.holdoutNicheN}) добавка текстовых рецензий rev_adj даёт Δρ=${sfmt(LIVE_STATS.nicheWestRevDelta, 4)} к West avg и Δρ=${sfmt(LIVE_STATS.nicheMalRevDelta, 4)} к MAL`,
+      `Константа LOO (RMSE=${fmt(LIVE_STATS.ootLooRmse, 4)}) не умеет ранжировать (ρ=0), поэтому blend (RMSE=${fmt(LIVE_STATS.ootBlendRmse, 4)}, ρ=${fmt(LIVE_STATS.ootBlendRho, 4)}) отражает осознанный компромисс`,
+      'Редакционные сдвиги passion_adj и peak_adj честно помечены как кураторская надбавка, а не статистический предиктор восточного среднего',
+      `Все цифры выше генерируются автоматически скриптом export_dataset_tables.py из JSON-аудитов (без ручного хардкода)`,
     ],
   },
 };

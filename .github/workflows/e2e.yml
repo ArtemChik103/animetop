@@ -86,7 +86,7 @@ jobs:
           python -c "
           import json, os, sys
           errs = []
-          for lbl, fp, min_score in (('Desktop', '/tmp/lh_desk.json', 85), ('Mobile', '/tmp/lh_mob.json', 75)):
+          for lbl, fp, min_score in (('Desktop', '/tmp/lh_desk.json', 95), ('Mobile', '/tmp/lh_mob.json', 92)):
               if not os.path.exists(fp):
                   print(f'Lighthouse {lbl} report unavailable; skipping hard gate.')
                   continue

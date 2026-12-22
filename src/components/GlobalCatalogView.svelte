@@ -2,6 +2,8 @@
   import { onMount, untrack } from 'svelte';
   import { handleImageError, resolvePosterUrl } from '../utils/imageFallback.js';
   import { formatReleaseType } from '../utils/formatters.js';
+  import { filterMoodPool, isMvOrPromoShort } from '../utils/moodFilter.js';
+  import { loadCustomWeights, clearCustomWeights, hasCustomWeights, computeCustomPresetScore } from '../utils/customPreset.js';
   import { loadLang, tr } from '../utils/i18n.js';
 
   let { items = [], totalCount = 0, winterRadar = [], initialLang = 'ru' } = $props();
@@ -12,6 +14,8 @@
   let pickToast = $state('');
   let watchedSet = $state(new Set());
   let watchedOnlyUnseen = $state(false);
+  let hideMvShorts = $state(false);
+  let customWeights = $state(/** @type {{ wRev: number, wCur: number, wSeq: number } | null} */ (null));
 
   onMount(() => {
     if (initialLang !== 'en') {
@@ -21,6 +25,7 @@
     }
     const onLang = (e) => { if (e?.detail === 'en' || e?.detail === 'ru') lang = e.detail; };
     window.addEventListener('animetop-lang-change', onLang);
+    customWeights = loadCustomWeights();
 
     // Load localStorage checklist
     try {
@@ -232,21 +237,14 @@
 
   let wizardPool = $derived.by(() => {
     if (!showWizard) return [];
-    return allItems.filter((it) => {
-      const mid = String(it.mal_id || it.id);
-      if (wizHideWatched && watchedSet.has(mid)) return false;
-      if (wizMinCqi && Number(it.cqi_rank ?? it.cqi ?? 0) < 8.2) return false;
-      const ft = String(it.format_type || '').toLowerCase();
-      const eps = Number(it.episodes || 0);
-      if (wizFormat === 'movie' && !ft.includes('movie')) return false;
-      if (wizFormat === 'short' && (ft.includes('movie') || (eps > 0 && eps > 13))) return false;
-      if (wizFormat === 'series' && ft.includes('movie')) return false;
-      const yr = Number(it.year || 0);
-      if (wizEra === 'classic' && !(yr > 0 && yr < 2010)) return false;
-      if (wizEra === '2010s' && !(yr >= 2010 && yr <= 2019)) return false;
-      if (wizEra === '2020s' && !(yr >= 2020)) return false;
-      if (wizVibe !== 'any' && !(it.tropes || []).includes(wizVibe)) return false;
-      return true;
+    return filterMoodPool(allItems, {
+      format: wizFormat,
+      era: wizEra,
+      vibe: wizVibe,
+      minCqi: wizMinCqi,
+      hideWatched: wizHideWatched,
+      hideMvShorts,
+      watchedSet,
     });
   });
 
@@ -302,6 +300,7 @@
     yearMin = 1970;
     yearMax = 2026;
     gemsOnly = false;
+    hideMvShorts = false;
     selectedTags = [];
     sortBy = 'cqi';
     visibleLimit = 60;
@@ -309,13 +308,20 @@
     sharedPickIds = null;
   }
 
+  function resetCustomPreset() {
+    clearCustomWeights();
+    customWeights = null;
+  }
+
   let filtered = $derived.by(() => {
     const q = query.trim().toLowerCase();
+    const applyCw = hasCustomWeights(customWeights);
     const out = [];
     for (const it of allItems) {
       const mid = String(it.mal_id || it.id);
       if (sharedPickIds && !sharedPickIds.has(mid)) continue;
       if (watchedOnlyUnseen && watchedSet.has(mid)) continue;
+      if (hideMvShorts && isMvOrPromoShort(it)) continue;
       const yr = Number(it.year || 0);
       if (yr > 0 && (yr < yearMin || yr > yearMax)) continue;
       if (selectedGenre !== 'all' && !(it.genres || []).includes(selectedGenre)) continue;
@@ -331,10 +337,17 @@
         if (!blob.includes(q)) continue;
       }
       const ps = preset !== 'curator' ? it.preset_scores?.[preset] : null;
+      let _cqiRank = Number(ps?.cqi_rank ?? it.cqi_rank ?? it.cqi ?? 0);
+      let _delta = Number(ps?.delta ?? it.delta ?? 0);
+      if (applyCw && customWeights) {
+        const sc = computeCustomPresetScore(ps ? { ...it, ...ps } : it, customWeights, preset);
+        _cqiRank = sc.cqi_rank;
+        _delta = sc.delta;
+      }
       out.push({
         ...it,
-        _cqiRank: Number(ps?.cqi_rank ?? it.cqi_rank ?? it.cqi ?? 0),
-        _delta: Number(ps?.delta ?? it.delta ?? 0),
+        _cqiRank,
+        _delta,
       });
     }
 
@@ -607,6 +620,26 @@
       >
         Только GEM
       </button>
+
+      <button
+        type="button"
+        aria-pressed={hideMvShorts}
+        onclick={() => (hideMvShorts = !hideMvShorts)}
+        class="rounded-lg border px-2.5 py-1 text-xs font-semibold cursor-pointer {hideMvShorts ? 'border-cyan-500 bg-cyan-600/25 text-cyan-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
+      >
+        {tr(lang, 'hideMvShorts')}
+      </button>
+
+      {#if hasCustomWeights(customWeights)}
+        <button
+          type="button"
+          onclick={resetCustomPreset}
+          class="rounded-lg border border-amber-500/60 bg-amber-950/50 hover:bg-amber-900/60 px-2.5 py-1 text-xs font-semibold text-amber-200 cursor-pointer"
+          title={lang === 'en' ? 'Clear saved custom What-If preset weights' : 'Сбросить сохранённые веса «Мой пресет»'}
+        >
+          {lang === 'en' ? `My Preset (R×${customWeights.wRev.toFixed(1)} C×${customWeights.wCur.toFixed(1)} S×${customWeights.wSeq.toFixed(1)}) ×` : `Мой пресет (R×${customWeights.wRev.toFixed(1)} C×${customWeights.wCur.toFixed(1)} S×${customWeights.wSeq.toFixed(1)}) ×`}
+        </button>
+      {/if}
 
       <button
         type="button"

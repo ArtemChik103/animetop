@@ -18,7 +18,7 @@ export function downloadPlanToWatchXml(items, filename = 'animetop_plan_to_watch
     <my_watched_episodes>0</my_watched_episodes>
     <my_score>0</my_score>
     <my_status>Plan to Watch</my_status>
-    <my_comments><![CDATA[Honest CQI v1.11: ${(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)} (MAL ${(it.mal_score ?? 0).toFixed(2)})]]></my_comments>
+    <my_comments><![CDATA[Honest CQI v1.12: ${(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)} (MAL ${(it.mal_score ?? 0).toFixed(2)})]]></my_comments>
     <update_on_import>1</update_on_import>
   </anime>`).join('\n');
 
@@ -224,7 +224,7 @@ export async function downloadComparePng(a, b) {
   ctx.fillStyle = '#94a3b8';
   ctx.font = 'bold 15px monospace';
   ctx.fillText('VS', 589, 325);
-  ctx.fillText('animetop • honest-cqi v1.11 • artemchik103.github.io/animetop/versus/', 56, 594);
+  ctx.fillText('animetop • honest-cqi v1.12 • artemchik103.github.io/animetop/versus/', 56, 594);
 
   canvas.toBlob((blob) => {
     if (blob) triggerDownload(blob, `animetop_1v1_${a.id}_vs_${b.id}.png`);
@@ -265,7 +265,7 @@ export function downloadTasteCardPng(stats, topUnwatched, extra = {}) {
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('v1.11 • 100% local', 1140, 56);
+  ctx.fillText('v1.12 • 100% local', 1140, 56);
   ctx.textAlign = 'left';
 
   const best = stats.alignments?.[0];
@@ -371,5 +371,175 @@ export function downloadTasteCardPng(stats, topUnwatched, extra = {}) {
 
   canvas.toBlob((blob) => {
     if (blob) triggerDownload(blob, 'animetop_taste_card.png');
+  }, 'image/png');
+}
+
+/**
+ * Renders and downloads a 1200x630 single-title Share Card PNG (poster, CQI vs MAL,
+ * 5D aspect bars, East vs West strip, and why_loved quote).
+ * @param {any} item
+ * @param {string} [lang]
+ */
+export async function downloadAnimeCardPng(item, lang = 'ru') {
+  if (!item) return;
+  const isEn = lang === 'en';
+  const img = await loadPosterImage(item);
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const grad = ctx.createLinearGradient(0, 0, 1200, 630);
+  grad.addColorStop(0, '#070b17');
+  grad.addColorStop(1, '#151936');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1200, 630);
+
+  const bar = ctx.createLinearGradient(0, 0, 1200, 0);
+  bar.addColorStop(0, '#6366f1');
+  bar.addColorStop(0.5, '#34d399');
+  bar.addColorStop(1, '#f59e0b');
+  ctx.fillStyle = bar;
+  ctx.fillRect(0, 0, 1200, 7);
+
+  ctx.fillStyle = '#818cf8';
+  ctx.font = 'bold 18px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText('ANIMETOP • HONEST CQI v1.12', 56, 54);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '15px monospace';
+  ctx.textAlign = 'right';
+  const mid = item.mal_id ?? item.id ?? '';
+  ctx.fillText(`artemchik103.github.io/animetop/anime/${mid}/`, 1144, 54);
+  ctx.textAlign = 'left';
+
+  // Poster
+  const pw = 210;
+  const ph = 304;
+  if (img) {
+    drawRoundedPoster(ctx, img, 56, 94, pw, ph, 18);
+  } else {
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.roundRect(56, 94, pw, ph, 18);
+    ctx.fill();
+  }
+
+  // Title + meta
+  const tx = 302;
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 38px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(fitText(ctx, item.en || item.title || '', 840), tx, 134);
+
+  const sub = !isEn && item.ru && item.ru !== item.en ? `${item.ru} • ` : '';
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '19px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(fitText(ctx, `${sub}${item.studio || 'Unknown'} • ${item.year || ''}`, 840), tx, 168);
+
+  const cqi = Number(item.cqi_rank ?? item.cqi ?? 0);
+  const mal = Number(item.mal_score ?? 0);
+  const delta = Number(item.delta ?? cqi - mal);
+
+  // Score KPI pills
+  ctx.fillStyle = 'rgba(6, 78, 59, 0.72)';
+  ctx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(tx, 198, 220, 108, 16);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#6ee7b7';
+  ctx.font = 'bold 14px monospace';
+  ctx.fillText('HONEST CQI_RANK', tx + 18, 226);
+  ctx.fillStyle = '#34d399';
+  ctx.font = '900 54px monospace';
+  ctx.fillText(cqi.toFixed(2), tx + 18, 286);
+
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+  ctx.strokeStyle = '#334155';
+  ctx.beginPath();
+  ctx.roundRect(tx + 238, 198, 210, 108, 16);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = 'bold 14px monospace';
+  ctx.fillText('MAL / Δ LIFT', tx + 256, 226);
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = '900 32px monospace';
+  ctx.fillText(mal.toFixed(2), tx + 256, 268);
+  ctx.fillStyle = delta >= 0 ? '#34d399' : '#fb7185';
+  ctx.font = 'bold 20px monospace';
+  ctx.fillText(`Δ ${delta >= 0 ? '+' : ''}${delta.toFixed(2)}`, tx + 256, 294);
+
+  // East vs West mini box
+  const cult = item.cultural || {};
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+  ctx.strokeStyle = '#334155';
+  ctx.beginPath();
+  ctx.roundRect(tx + 466, 198, 376, 108, 16);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = 'bold 14px monospace';
+  ctx.fillText(isEn ? '5-PLATFORM CONSENSUS' : 'КОНСЕНСУС 5 ПЛАТФОРМ', tx + 484, 226);
+  const plats = [
+    ['AL', cult.anilist],
+    ['BGM', cult.bangumi],
+    ['ADB', cult.anidb],
+    ['FM', cult.filmarks],
+  ].filter(([, v]) => v != null);
+  ctx.fillStyle = '#e2e8f0';
+  ctx.font = 'bold 18px monospace';
+  ctx.fillText(
+    plats.length
+      ? plats.map(([k, v]) => `${k} ${Number(v).toFixed(k === 'FM' ? 1 : 2)}`).join('  •  ')
+      : isEn ? 'MAL-anchored profile' : 'Профиль на базе MAL',
+    tx + 484,
+    264
+  );
+  if (item.genre_z != null) {
+    ctx.fillStyle = '#a5b4fc';
+    ctx.font = 'bold 15px monospace';
+    ctx.fillText(`z_genre ${Number(item.genre_z) >= 0 ? '+' : ''}${Number(item.genre_z).toFixed(2)}`, tx + 484, 292);
+  }
+
+  // Quote
+  const quote = isEn ? item.why_loved_en || item.why_loved || '' : item.why_loved || item.why_loved_en || '';
+  if (quote) {
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = 'italic 18px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText(fitText(ctx, `"${quote}"`, 840), tx, 356);
+  }
+
+  // 5D Aspects bars along bottom
+  const asp = item.aspects || {};
+  const dims = isEn
+    ? [['Plot', asp.plot], ['Animation', asp.animation], ['Sound', asp.sound], ['Characters', asp.characters], ['Pacing', asp.pacing]]
+    : [['Сюжет', asp.plot], ['Анимация', asp.animation], ['Звук', asp.sound], ['Персонажи', asp.characters], ['Темп', asp.pacing]];
+  let ax = 56;
+  const colW = 205;
+  for (const [lbl, val] of dims) {
+    const fv = typeof val === 'object' && val != null ? val.score : val;
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = 'bold 16px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText(String(lbl), ax, 470);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = 'bold 26px monospace';
+    ctx.fillText(fv != null ? Number(fv).toFixed(1) : '—', ax, 504);
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(ax, 518, colW - 20, 12);
+    if (fv != null) {
+      ctx.fillStyle = '#34d399';
+      ctx.fillRect(ax, 518, Math.max(8, (Number(fv) / 10) * (colW - 20)), 12);
+    }
+    ax += colW + 16;
+  }
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '14px monospace';
+  ctx.fillText(isEn ? 'Zero-drift 5-platform audit • Blind 5D LLM-ABSA' : 'Калибровка 5 платформ • Слепой 5D LLM-ABSA', 56, 594);
+
+  canvas.toBlob((blob) => {
+    if (blob) triggerDownload(blob, `animetop_card_${mid}.png`);
   }, 'image/png');
 }

@@ -16,11 +16,12 @@ export function readUrlState() {
   const preset = p.get('preset');
   if (preset && ['curator', 'critics', 'reviews_first', 'hall_of_fame'].includes(preset)) state.preset = preset;
   const view = p.get('view');
-  if (view && ['table', 'grid', 'topology', 'whatif', 'analytics', 'gems', 'clash', 'timetest'].includes(view)) state.view = view;
+  if (view && ['table', 'grid', 'topology', 'whatif', 'analytics', 'gems', 'clash', 'timetest', 'hyperadar'].includes(view)) state.view = view;
   if (p.get('dedup') === '1') state.dedup = true;
   if (p.get('dedup') === '0') state.dedup = false;
   if (p.get('newOnly') === '1') state.newOnly = true;
   if (p.get('hideWatched') === '1') state.hideWatched = true;
+  if (p.get('hideMv') === '1') state.hideMv = true;
   const wRev = p.get('w_rev');
   if (wRev !== null && Number.isFinite(Number(wRev))) state.wRev = Math.max(0, Math.min(2.5, Number(wRev)));
   const wCur = p.get('w_cur');
@@ -62,6 +63,7 @@ export function writeUrlState(state) {
   if (state.dedup) p.set('dedup', '1');
   if (state.newOnly) p.set('newOnly', '1');
   if (state.hideWatched) p.set('hideWatched', '1');
+  if (state.hideMv) p.set('hideMv', '1');
   if (state.wRev != null && Math.abs(Number(state.wRev) - 1.0) > 0.01) p.set('w_rev', Number(state.wRev).toFixed(2));
   if (state.wCur != null && Math.abs(Number(state.wCur) - 1.0) > 0.01) p.set('w_cur', Number(state.wCur).toFixed(2));
   if (state.wSeq != null && Math.abs(Number(state.wSeq) - 1.0) > 0.01) p.set('w_seq', Number(state.wSeq).toFixed(2));

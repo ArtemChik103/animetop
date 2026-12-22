@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      1.4.0
-// @description  Honest CQI scores, 4 presets, 5D ABSA mini-charts, eastern platform scores, inline badges, hover tooltips & MAL Top sorting across MAL, Shikimori, AniList, Bangumi, AniDB & Filmarks.
+// @version      1.5.0
+// @description  Honest CQI v1.5 overlay: 4 presets, 5D ABSA mini-charts + 2-model disagreement pill, eastern platform scores, card-grid overlay badges, Compare 1v1, hover tooltips & MAL Top sorting across MAL, Shikimori, AniList, Bangumi, AniDB & Filmarks.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -32,6 +32,8 @@
   const TOOLTIP_HOST_ID = 'animetop-honest-cqi-tooltip-host';
   const SORT_BTN_ID = 'animetop-cqi-sort-top-btn';
   const BADGE_ATTR = 'data-cqi-badged';
+  const CARD_BADGE_ATTR = 'data-cqi-badged-card';
+  const CARD_CONTAINER_SEL = 'article.c-anime, .b-catalog_entry, .media-card, .entry-card, .seasonal-anime';
   const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
   const PRESET_LABELS = { c: 'Curator', cr: 'Critics', rf: 'Reviews', hf: 'HoF' };
   const SUBROUTE_RE = /\/(reviews|characters|stats|episodes|videos|pics|clubs|forum|recommendations|social|staff|watch|news|ep|persons|relations|edit|mark)/i;
@@ -120,6 +122,7 @@
   function clearInlineBadges() {
     document.querySelectorAll('.animetop-cqi-inline-chip').forEach((el) => el.remove());
     document.querySelectorAll(`[${BADGE_ATTR}]`).forEach((el) => el.removeAttribute(BADGE_ATTR));
+    document.querySelectorAll(`[${CARD_BADGE_ATTR}]`).forEach((el) => el.removeAttribute(CARD_BADGE_ATTR));
   }
 
   async function fetchDetail(malId) {
@@ -151,7 +154,12 @@
     const whyHtml = rawWhy ? `<div class="why">${esc(rawWhy)}</div>` : '';
     const zgVal = detail.genre_z ?? null;
     const zgHtml = zgVal != null ? `<span class="pill zg">z_genre ${Number(zgVal) >= 0 ? '+' : ''}${Number(zgVal).toFixed(2)}</span>` : '';
-    return `${zgHtml ? `<div class="pills">${zgHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
+    const disVal = detail.absa_disagreement ?? null;
+    const modelCnt = Array.isArray(detail.absa_models) ? detail.absa_models.length : 0;
+    const disHtml = disVal != null && Number.isFinite(Number(disVal))
+      ? `<span class="pill dis" title="Inter-model 5D ABSA disagreement${modelCnt >= 2 ? ' (2 blind models)' : ''}">±${Number(disVal).toFixed(2)}${modelCnt >= 2 ? ' · 2M' : ''}</span>`
+      : '';
+    return `${zgHtml || disHtml ? `<div class="pills">${zgHtml}${disHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
   }
 
   function buildCardHtml(malId, entry, compact = false, detail = null) {
@@ -169,7 +177,7 @@
       <div class="meta">MAL ${mal.toFixed(2)}${entry.r ? ` • Archive #${entry.r}` : ''}</div>
       ${badgesHtml || zgPill ? `<div class="pills">${badgesHtml}${zgPill}</div>` : ''}
       ${renderDetailExtraHtml(detail)}
-      ${compact ? '' : `<a class="link" href="${SITE_BASE}/anime/${encodeURIComponent(malId)}/" target="_blank" rel="noopener noreferrer">Open full audit →</a>`}
+      ${compact ? '' : `<div class="actions"><a class="link" href="${SITE_BASE}/anime/${encodeURIComponent(malId)}/" target="_blank" rel="noopener noreferrer">Open full audit →</a><a class="link cmp" href="${SITE_BASE}/versus/?a=${encodeURIComponent(malId)}" target="_blank" rel="noopener noreferrer">Compare 1v1 ⚔</a></div>`}
     `;
   }
 
@@ -179,12 +187,12 @@
     .title{font-size:12px;font-weight:700;color:#f8fafc;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .close{background:transparent;border:none;color:#64748b;font-size:16px;line-height:1;cursor:pointer;padding:0 2px}.close:hover{color:#f8fafc}
     .row{display:flex;align-items:baseline;gap:9px;font-variant-numeric:tabular-nums}.score{font-size:23px;font-weight:900;color:#34d399}.delta{font-size:12px;font-weight:700}.meta{font-size:11px;color:#94a3b8;margin-top:2px}
-    .pills{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}.pill{font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px}.gem{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.4)}.cn{background:rgba(244,63,94,.2);color:#fda4af;border:1px solid rgba(244,63,94,.4)}.zg{background:rgba(99,102,241,.18);color:#c7d2fe;border:1px solid rgba(99,102,241,.4)}
+    .pills{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}.pill{font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px}.gem{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.4)}.cn{background:rgba(244,63,94,.2);color:#fda4af;border:1px solid rgba(244,63,94,.4)}.zg{background:rgba(99,102,241,.18);color:#c7d2fe;border:1px solid rgba(99,102,241,.4)}.dis{background:rgba(245,158,11,.18);color:#fcd34d;border:1px solid rgba(245,158,11,.4)}
     .plats{display:flex;gap:8px;margin-top:7px;padding-top:6px;border-top:1px solid #1e293b;font-size:10px;color:#cbd5e1}.plats b{color:#818cf8;margin-right:2px}
     .asp{margin-top:6px;display:flex;flex-direction:column;gap:3px}.arow{display:grid;grid-template-columns:36px 1fr 24px;align-items:center;gap:6px;font-size:9.5px;color:#94a3b8}.arow b{color:#e2e8f0;text-align:right}
     .bar{height:5px;border-radius:4px;background:#1e293b;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6366f1,#34d399)}
     .why{margin-top:6px;font-size:10px;color:#cbd5e1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-    .link{display:inline-block;margin-top:7px;font-size:11px;font-weight:700;color:#a5b4fc;text-decoration:none}
+    .actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.link{display:inline-block;font-size:11px;font-weight:700;color:#a5b4fc;text-decoration:none}.link.cmp{color:#6ee7b7}
   `;
 
   async function renderPageCard(malId, entry) {
@@ -254,28 +262,54 @@
     document.addEventListener('mouseout', (e) => { if (activeAnchor && (!e.relatedTarget || !activeAnchor.contains(e.relatedTarget))) hideTooltip(); }, { passive: true });
   }
 
+  function makeChipElement(resolved, overlay = false) {
+    const cqi = getScore(resolved.entry);
+    const delta = Number((cqi - Number(resolved.entry.m ?? 0)).toFixed(2));
+    const chip = document.createElement('span');
+    chip.className = overlay ? 'animetop-cqi-inline-chip animetop-cqi-cover-chip' : 'animetop-cqi-inline-chip';
+    chip.textContent = `CQI ${cqi.toFixed(2)}`;
+    chip.title = `Honest CQI (${PRESET_LABELS[activePreset] || 'Curator'}) ${cqi.toFixed(2)} (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} vs MAL)`;
+    const colorCss = overlay
+      ? (delta >= 0.05 ? 'background:rgba(6,78,59,.92);color:#6ee7b7;border:1px solid rgba(52,211,153,.65)' : delta <= -0.05 ? 'background:rgba(136,19,55,.92);color:#fda4af;border:1px solid rgba(251,113,133,.65)' : 'background:rgba(30,27,75,.92);color:#c7d2fe;border:1px solid rgba(129,140,248,.65)')
+      : (delta >= 0.05 ? 'background:rgba(16,185,129,.18);color:#10b981;border:1px solid rgba(16,185,129,.38)' : delta <= -0.05 ? 'background:rgba(244,63,94,.16);color:#f43f5e;border:1px solid rgba(244,63,94,.35)' : 'background:rgba(99,102,241,.18);color:#818cf8;border:1px solid rgba(99,102,241,.35)');
+    chip.style.cssText = overlay
+      ? `position:absolute;top:6px;left:6px;z-index:20;pointer-events:none;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums;box-shadow:0 2px 8px rgba(0,0,0,.45);${colorCss}`
+      : `display:inline-block;margin-left:5px;padding:1px 5px;border-radius:5px;font-size:10px;font-weight:800;line-height:1.3;vertical-align:middle;font-variant-numeric:tabular-nums;${colorCss}`;
+    return chip;
+  }
+
   async function annotateVisibleLinks() {
     if (!cachedLookup) return;
+    const coverAnchors = Array.from(document.querySelectorAll(`a.cover[href]:not([${BADGE_ATTR}]), article.c-anime a[href]:not([${BADGE_ATTR}]), .b-catalog_entry a[href]:not([${BADGE_ATTR}]), .media-card a[href]:not([${BADGE_ATTR}]), .entry-card a[href]:not([${BADGE_ATTR}]), .seasonal-anime a[href]:not([${BADGE_ATTR}])`));
+    for (const a of coverAnchors) {
+      if (a.closest(`#${PAGE_HOST_ID}`)) { a.setAttribute(BADGE_ATTR, '1'); continue; }
+      if (!a.classList.contains('cover') && !a.querySelector('img')) continue;
+      a.setAttribute(BADGE_ATTR, '1');
+      const card = a.closest(CARD_CONTAINER_SEL) || a;
+      if (card.getAttribute(CARD_BADGE_ATTR) === '1') continue;
+      const parsed = parseAnimeIdFromUrl(a.href);
+      if (!parsed || SUBROUTE_RE.test(parsed.path || '')) continue;
+      const resolved = resolveEntry(parsed);
+      if (!resolved) continue;
+      card.setAttribute(CARD_BADGE_ATTR, '1');
+      const cs = window.getComputedStyle(a);
+      if (cs.position === 'static') a.style.position = 'relative';
+      if (cs.display === 'inline') a.style.display = 'inline-block';
+      a.appendChild(makeChipElement(resolved, true));
+    }
     const anchors = Array.from(document.querySelectorAll(`a[href]:not([${BADGE_ATTR}])`));
     for (let i = 0; i < anchors.length; i += 30) {
       await new Promise((resolve) => requestAnimationFrame(() => {
         for (const a of anchors.slice(i, i + 30)) {
           a.setAttribute(BADGE_ATTR, '1');
-          if (a.closest(`#${PAGE_HOST_ID}`) || a.querySelector('img')) continue;
+          if (a.closest(`#${PAGE_HOST_ID}`) || a.querySelector('img') || a.closest(`[${CARD_BADGE_ATTR}="1"]`)) continue;
           const txt = (a.textContent || '').trim();
           if (txt.length < 2 || txt.length > 140) continue;
           const parsed = parseAnimeIdFromUrl(a.href);
           if (!parsed || SUBROUTE_RE.test(parsed.path || '')) continue;
           const resolved = resolveEntry(parsed);
           if (!resolved) continue;
-          const cqi = getScore(resolved.entry);
-          const delta = Number((cqi - Number(resolved.entry.m ?? 0)).toFixed(2));
-          const chip = document.createElement('span');
-          chip.className = 'animetop-cqi-inline-chip';
-          chip.textContent = `CQI ${cqi.toFixed(2)}`;
-          chip.title = `Honest CQI (${PRESET_LABELS[activePreset] || 'Curator'}) ${cqi.toFixed(2)} (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} vs MAL)`;
-          chip.style.cssText = `display:inline-block;margin-left:5px;padding:1px 5px;border-radius:5px;font-size:10px;font-weight:800;line-height:1.3;vertical-align:middle;font-variant-numeric:tabular-nums;${delta >= 0.05 ? 'background:rgba(16,185,129,.18);color:#10b981;border:1px solid rgba(16,185,129,.38)' : delta <= -0.05 ? 'background:rgba(244,63,94,.16);color:#f43f5e;border:1px solid rgba(244,63,94,.35)' : 'background:rgba(99,102,241,.18);color:#818cf8;border:1px solid rgba(99,102,241,.35)'}`;
-          a.appendChild(chip);
+          a.appendChild(makeChipElement(resolved, false));
         }
         resolve();
       }));
@@ -317,7 +351,7 @@
   }
 
   async function loadData(force = false) {
-    const saved = GM_getValue('cqi_cache_v5', null);
+    const saved = GM_getValue('cqi_cache_v6', null);
     const now = Date.now();
     if (!force && saved && now - saved.ts < CACHE_TTL_MS && saved.lookup && saved.eastLookup) {
       cachedLookup = saved.lookup; cachedAlLookup = saved.alLookup || {}; cachedEastLookup = saved.eastLookup;
@@ -329,7 +363,7 @@
       gmFetchJson(`${API_BASE}/east-lookup.json`).catch(() => ({ bangumi: {}, anidb: {}, filmarks: {} })),
     ]);
     cachedLookup = lookup; cachedAlLookup = alLookup; cachedEastLookup = eastLookup;
-    GM_setValue('cqi_cache_v5', { ts: now, lookup, alLookup, eastLookup });
+    GM_setValue('cqi_cache_v6', { ts: now, lookup, alLookup, eastLookup });
     return true;
   }
 

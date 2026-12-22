@@ -330,7 +330,7 @@ def main():
             "season": None,
             "status": "Hall of Fame",
             "status_badge": "Золотой фонд аниме",
-            "description": "500 лучших аниме в истории по версии Honest CQI v1.11 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и полным 2-модельным ансамблем LLM-ABSA.",
+            "description": "500 лучших аниме в истории по версии Honest CQI v1.12 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и 2-модельным слепым ансамблем LLM-ABSA.",
             "target_count": 500,
             "raw_loader": get_all_time_top100_raw,
         },
@@ -513,7 +513,7 @@ def main():
             "season": None,
             "status": "Classic Era",
             "status_badge": "Золотая декада 2010-х",
-            "description": "Топ-130 лучших аниме десятилетия 2010–2019 по версии Honest CQI v1.11 (Врата Штейна, Hunter × Hunter 2011, Сказ о четырёх с половиной татами, Мартовский лев 2, Пинг-Понг, Моногатари).",
+            "description": "Топ-130 лучших аниме десятилетия 2010–2019 по версии Honest CQI v1.12 (Врата Штейна, Hunter × Hunter 2011, Сказ о четырёх с половиной татами, Мартовский лев 2, Пинг-Понг, Моногатари).",
             "target_count": 130,
             "raw_loader": get_all_time_top100_raw,
         },
@@ -699,6 +699,90 @@ def main():
             "target_count": 40,
             "pred": lambda x: bool(x.get("is_donghua")) or str(x.get("country") or "").upper() == "CN",
         },
+        {
+            "id": "short-gems",
+            "file_name": "short_gems.json",
+            "label": "Короткие шедевры",
+            "group": "themed",
+            "type": "themed",
+            "icon": "",
+            "year": "≤13 ep",
+            "season": None,
+            "status": "Themed Shelf",
+            "status_badge": "Сериалы на один вечер",
+            "description": "Топ-60 сериалов и OVA длиной 2–13 серий (без фильмов и клипов) по Honest CQI.",
+            "target_count": 60,
+            "pred": lambda x: (
+                "movie" not in str(x.get("format_type") or "").lower()
+                and 2 <= int(x.get("episodes_total") or x.get("episodes") or 0) <= 13
+            ),
+        },
+        {
+            "id": "psych-mystery",
+            "file_name": "psych_mystery.json",
+            "label": "Психология и детектив",
+            "group": "themed",
+            "type": "themed",
+            "icon": "",
+            "year": "Mind",
+            "season": None,
+            "status": "Themed Shelf",
+            "status_badge": "Триллеры и расследования",
+            "description": "Топ-60 психологических триллеров, детективов и майндгеймов из архива Honest CQI.",
+            "target_count": 60,
+            "pred": lambda x: bool(
+                {"Psychological", "Mystery", "Thriller", "Suspense"} & set(x.get("genres") or [])
+                or "mystery_detective" in (x.get("tropes") or [])
+            ),
+        },
+        {
+            "id": "scifi-cyberpunk",
+            "file_name": "scifi_cyberpunk.json",
+            "label": "Sci-Fi и меха",
+            "group": "themed",
+            "type": "themed",
+            "icon": "",
+            "year": "Sci-Fi",
+            "season": None,
+            "status": "Themed Shelf",
+            "status_badge": "Космос, киберпанк, меха",
+            "description": "Топ-60 лучших научно-фантастических и меха-тайтлов архива Honest CQI.",
+            "target_count": 60,
+            "pred": lambda x: bool({"Sci-Fi", "Mecha"} & set(x.get("genres") or [])),
+        },
+        {
+            "id": "grounded-sports",
+            "file_name": "sports_top.json",
+            "label": "Спорт и драма",
+            "group": "themed",
+            "type": "themed",
+            "icon": "",
+            "year": "Sports",
+            "season": None,
+            "status": "Themed Shelf",
+            "status_badge": "Спортивные вершины",
+            "description": "Топ-40 спортивных аниме (бокс, бег, баскетбол, волейбол, гонки) по Honest CQI.",
+            "target_count": 40,
+            "pred": lambda x: "Sports" in (x.get("genres") or []) or "grounded_sports" in (x.get("tropes") or []),
+        },
+        {
+            "id": "iyashikei",
+            "file_name": "iyashikei_top.json",
+            "label": "Уют и повседневность",
+            "group": "themed",
+            "type": "themed",
+            "icon": "",
+            "year": "Chill",
+            "season": None,
+            "status": "Themed Shelf",
+            "status_badge": "Ияшикей и Slice of Life",
+            "description": "Топ-50 уютных и атмосферных историй повседневности по Honest CQI.",
+            "target_count": 50,
+            "pred": lambda x: (
+                "Slice of Life" in (x.get("genres") or [])
+                or "iyashikei_comfort" in (x.get("tropes") or [])
+            ),
+        },
     ]
 
     for ts in themed_specs:
@@ -757,7 +841,7 @@ def main():
 
     # Enrich manifest with clean English localization (100% RU/EN hero parity)
     en_manifest_map = {
-        "all-time": ("All-Time Top-500", "Golden Canon", "Top 500 anime in history by Honest CQI v1.11: 5-platform zero-drift calibration (MAL, AniList, Bangumi, AniDB, Filmarks), sequel funnel adjustment, and 2-model blind LLM-ABSA ensemble."),
+        "all-time": ("All-Time Top-500", "Golden Canon", "Top 500 anime in history by Honest CQI v1.12: 5-platform zero-drift calibration (MAL, AniList, Bangumi, AniDB, Filmarks), sequel funnel adjustment, and 2-model blind LLM-ABSA ensemble."),
         "2026-winter": ("Winter 2026", "Season Finished", "Winter 2026 audit: Journal with Witch, Oshi no Ko S3, Medalist S2, Hell's Paradise S2, Frieren S2, and Jujutsu Kaisen S3."),
         "2026-spring": ("Spring 2026", "Season Finished", "Spring 2026 audit: Re:ZERO S4, Witch Hat Atelier, Lord of the Mysteries Specials, Ice Wall, and Daemons of the Shadow Realm."),
         "2026-summer": ("Summer 2026", "Canonical Audit", "Canonical Summer 2026 audit: Re:ZERO S4, Steel Ball Run, Bleach TYBW, False Memory, Mushoku Tensei S3, and Link Click S3."),
@@ -769,12 +853,17 @@ def main():
         "2022-year": ("2022 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2022: Kaguya-sama S3, The First Slam Dunk, Bocchi the Rock!, Made in Abyss S2, and Summertime Rendering."),
         "2021-year": ("2021 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2021: Fruits Basket Final, Gintama The Final, Link Click, Odd Taxi, and 86 Part 2."),
         "2020-year": ("2020 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2020: Kingdom S3, Kaguya-sama S2, Heaven Official's Blessing, Haikyu!! To the Top, and Attack on Titan Final."),
-        "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-130 anime of the 2010s by Honest CQI v1.11 (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
+        "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-130 anime of the 2010s by Honest CQI v1.12 (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
         "era-2000s": ("2000–2009 Era", "Cult 2000s", "Top-50 classics of the 2000s (Clannad: After Story, FMA: Brotherhood, Monster, NANA, Gintama, Gurren Lagann, Mushishi, Code Geass)."),
         "era-classic": ("1970–1999 Classics", "Foundations", "Top-30 timeless classics before 2000 (LoGH, Ashita no Joe 2, Cowboy Bebop, GTO, Berserk, End of Evangelion, Utena)."),
         "movies-top": ("Top-100 Movies", "Films & Specials", "100 highest-ranked anime films and specials across the verified archive with zero drift vs All-Time."),
         "niche-gems": ("Niche Gems (<200K)", "Hidden Classics", "Top-100 acclaimed niche titles (root audience < 200,000) surfaced by Honest CQI."),
         "donghua-top": ("Top-40 Donghua", "Chinese Animation", "Top-40 Chinese donghua calibrated across Bangumi and MAL with zero double niche bonus."),
+        "short-gems": ("Short Gems (≤13 eps)", "One-Evening Series", "Top-60 acclaimed short anime series and OVAs (2–13 episodes, excluding feature films)."),
+        "psych-mystery": ("Psychological & Mystery", "Mind Games & Thrillers", "Top-60 psychological dramas, detective stories, and suspense thrillers in the archive."),
+        "scifi-cyberpunk": ("Sci-Fi & Mecha", "Space & Cyberpunk", "Top-60 science fiction, space opera, cyberpunk, and mecha series by Honest CQI."),
+        "grounded-sports": ("Sports Drama", "Athletic Peaks", "Top-40 sports anime across boxing, baseball, running, basketball, and racing."),
+        "iyashikei": ("Slice of Life & Comfort", "Iyashikei", "Top-50 comforting slice-of-life and iyashikei series ranked by Honest CQI."),
     }
     for m in manifest:
         en_t = en_manifest_map.get(m["id"])

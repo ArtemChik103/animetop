@@ -109,10 +109,122 @@ def main() -> None:
     df.to_parquet(tmp_pq, index=False, engine="pyarrow", compression="snappy")
     os.replace(tmp_pq, OUT_PARQUET)
 
+    # Emit compact franchises_index.json for slim /franchises/ & /en/franchises/ SSR pages
+    groups: Dict[str, List[Dict[str, Any]]] = {}
+    for it in catalog:
+        seq = it.get("sequel_info") or {}
+        key = str(seq.get("franchise_id") or seq.get("root_title") or "").strip()
+        if not key:
+            continue
+        groups.setdefault(key, []).append(it)
+    franchises_out = []
+    for key, arr in groups.items():
+        if len(arr) < 2:
+            continue
+        srt = sorted(
+            arr,
+            key=lambda x: (int(x.get("year") or 9999), int((x.get("sequel_info") or {}).get("depth") or 0)),
+        )
+        root_it = next((x for x in srt if not (x.get("sequel_info") or {}).get("is_sequel")), srt[0])
+        vals = [float(x.get("cqi_rank") if x.get("cqi_rank") is not None else x.get("cqi") or 0.0) for x in srt]
+        franchises_out.append({
+            "key": key,
+            "title": str((root_it.get("sequel_info") or {}).get("root_title") or root_it.get("en") or key),
+            "poster": str(root_it.get("poster") or ""),
+            "avgCqi": round(sum(vals) / max(1, len(vals)), 3),
+            "maxCqi": round(max(vals), 3),
+            "minCqi": round(min(vals), 3),
+            "entries": [
+                {
+                    "id": str(e.get("mal_id") or e.get("id")),
+                    "en": str(e.get("en") or ""),
+                    "year": e.get("year") or None,
+                    "mal": round(float(e.get("mal_score") or 0.0), 2),
+                    "cqi_rank": round(float(e.get("cqi_rank") if e.get("cqi_rank") is not None else e.get("cqi") or 0.0), 2),
+                    "is_sequel": bool((e.get("sequel_info") or {}).get("is_sequel")),
+                    "discount": round(float((e.get("sequel_info") or {}).get("discount") or 0.0), 2),
+                }
+                for e in srt
+            ],
+        })
+    franchises_out.sort(key=lambda f: (-len(f["entries"]), -f["avgCqi"]))
+    fr_path = os.path.join(BASE_DIR, "public", "data", "franchises_index.json")
+    with open(fr_path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(franchises_out, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(fr_path + ".tmp", fr_path)
+
+    # Emit liveFormulaStats.js so FormulaModal never carries stale hardcoded numbers
+    def _rj(rel: str) -> Dict[str, Any]:
+        fp = os.path.join(BASE_DIR, rel)
+        return json.load(open(fp, encoding="utf-8")) if os.path.exists(fp) else {}
+
+    oot = _rj("data/oot_ablation_report.json")
+    absa_r = _rj("data/absa_calibration_report.json")
+    im_r = _rj("data/absa_inter_model_report.json")
+    al_sup = _rj("data/anilist_reviews_supplement.json")
+    full_all = (oot.get("full_catalog_holdout_benchmark") or {}).get("all_titles") or {}
+    full_niche = (oot.get("full_catalog_holdout_benchmark") or {}).get("niche_under_400k") or {}
+    surv = oot.get("five_year_survival_validation") or {}
+    oot_prior = oot.get("production_prior_oot") or {}
+    sweep = (oot.get("pareto_sensitivity") or {}).get("review_weight_sweep") or []
+    peak_pt = next((r for r in sweep if r.get("rev_multiplier") == 1.0), {})
+    wb = (full_niche.get("bootstrap_2000") or {}).get("west_plus_rev_vs_west_avg") or {}
+    mb = (full_niche.get("bootstrap_2000") or {}).get("mal_plus_rev_vs_mal") or {}
+    ed = (full_all.get("bootstrap_2000") or {}).get("west_plus_editorial_vs_mal") or {}
+    live_stats = {
+        "version": "1.12",
+        "catalogCount": len(catalog),
+        "collectionsCount": len(json.load(open(os.path.join(BASE_DIR, "public", "data", "collections_manifest.json"), encoding="utf-8"))),
+        "allFivePlatforms": sum(1 for x in catalog if len((x.get("cultural") or {}).get("observed_platforms") or []) >= 5),
+        "whyLovedCount": sum(1 for x in catalog if x.get("why_loved")),
+        "whyLovedEnCount": sum(1 for x in catalog if x.get("why_loved_en")),
+        "dualModelCount": sum(1 for x in catalog if len(x.get("absa_models") or []) >= 2),
+        "anilistAuthorsCount": len(al_sup.get("user_means") or {}),
+        "absaAuditN": absa_r.get("v2_matched_in_catalog") or 0,
+        "absaRhoRev": (absa_r.get("correlations") or {}).get("spearman_absa_vs_rev_adj"),
+        "absaRhoMal": (absa_r.get("correlations") or {}).get("spearman_absa_vs_mal"),
+        "interModelN": im_r.get("sample_matched") or 0,
+        "interModelRho": (im_r.get("composite") or {}).get("spearman_rho"),
+        "interModelIcc": (im_r.get("composite") or {}).get("icc_2_1"),
+        "holdoutAllN": full_all.get("sample_size") or 0,
+        "holdoutNicheN": full_niche.get("sample_size") or 0,
+        "nicheWestRevDelta": wb.get("delta_rho"),
+        "nicheWestRevCiLow": wb.get("ci95_low"),
+        "nicheWestRevCiHigh": wb.get("ci95_high"),
+        "nicheWestRevP": wb.get("p_greater_than_zero"),
+        "nicheMalRevDelta": mb.get("delta_rho"),
+        "nicheMalRevCiLow": mb.get("ci95_low"),
+        "nicheMalRevCiHigh": mb.get("ci95_high"),
+        "nicheMalRevP": mb.get("p_greater_than_zero"),
+        "editorialDelta": ed.get("delta_rho"),
+        "editorialCiLow": ed.get("ci95_low"),
+        "editorialCiHigh": ed.get("ci95_high"),
+        "editorialP": ed.get("p_greater_than_zero"),
+        "ootPriorN": oot_prior.get("sample_size") or 0,
+        "ootConstRmse": oot_prior.get("constant_mean_rmse"),
+        "ootLooRmse": oot_prior.get("loo_prior_only_rmse"),
+        "ootBlendRmse": oot_prior.get("curator_rev_blend_rmse"),
+        "ootBlendRho": oot_prior.get("curator_rev_blend_spearman"),
+        "ootRawRmse": oot_prior.get("raw_early_reviews_rmse"),
+        "ootRawRho": oot_prior.get("raw_early_reviews_spearman"),
+        "fiveYearN": surv.get("sample_size") or 0,
+        "fiveYearRevRho": (surv.get("spearman_vs_late_mean") or {}).get("rev_adj"),
+        "fiveYearPassionRho": (surv.get("spearman_vs_late_mean") or {}).get("passion_adj"),
+        "fiveYearMalRho": (surv.get("spearman_vs_late_mean") or {}).get("mal_score"),
+        "paretoPeakRho": peak_pt.get("holdout_spearman_west_plus_rev"),
+    }
+    ls_path = os.path.join(BASE_DIR, "src", "data", "liveFormulaStats.js")
+    with open(ls_path + ".tmp", "w", encoding="utf-8") as f:
+        f.write("// Auto-generated by scripts/export_dataset_tables.py — do not edit manually.\n")
+        f.write(f"export const LIVE_STATS = {json.dumps(live_stats, ensure_ascii=False, indent=2)};\n")
+    os.replace(ls_path + ".tmp", ls_path)
+
     print(
         f"[OK] Exported {len(df)} rows x {len(df.columns)} cols -> "
         f"catalog.csv ({os.path.getsize(OUT_CSV) / 1024:.1f} KB), "
-        f"catalog.parquet ({os.path.getsize(OUT_PARQUET) / 1024:.1f} KB)"
+        f"catalog.parquet ({os.path.getsize(OUT_PARQUET) / 1024:.1f} KB), "
+        f"franchises_index.json ({len(franchises_out)} series, {os.path.getsize(fr_path) / 1024:.1f} KB), "
+        f"liveFormulaStats.js"
     )
 
 

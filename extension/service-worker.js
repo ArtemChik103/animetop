@@ -1,6 +1,6 @@
 const API_BASE = 'https://artemchik103.github.io/animetop/api/v1';
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
-const SCHEMA_VERSION = 5;
+const SCHEMA_VERSION = 6;
 
 async function fetchAndCacheData(force = false) {
   const stored = await chrome.storage.local.get([
