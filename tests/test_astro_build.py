@@ -248,8 +248,11 @@ def test_static_seo_anime_pages_generated():
     api_dir = os.path.join(dist_dir, "api", "v1")
     for fname in ("index.json", "catalog.json", "top50.json", "lookup.json", "anilist-lookup.json", "east-lookup.json", "summary.json"):
         assert os.path.isfile(os.path.join(api_dir, fname)), f"Missing API v1 endpoint: {fname}"
+    pkg_version = json.load(open(os.path.join(base_dir, "package.json"), encoding="utf-8")).get("version")
     summary_data = json.load(open(os.path.join(api_dir, "summary.json"), encoding="utf-8"))
-    assert summary_data.get("version") == "1.13.0" and summary_data.get("titles_count", 0) >= 950
+    assert summary_data.get("version") == pkg_version and summary_data.get("titles_count", 0) >= 950
+    openapi_data = json.load(open(os.path.join(api_dir, "openapi.json"), encoding="utf-8"))
+    assert openapi_data.get("info", {}).get("version") == pkg_version
     east_l = json.load(open(os.path.join(api_dir, "east-lookup.json"), encoding="utf-8"))
     assert len(east_l.get("bangumi") or {}) >= 400
     assert len(east_l.get("anidb") or {}) >= 350

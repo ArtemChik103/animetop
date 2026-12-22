@@ -7,7 +7,7 @@
   import { downloadChecklistCardPng } from '../utils/exportCard.js';
   import { loadLang, tr } from '../utils/i18n.js';
 
-  let { items = [], totalCount = 0, winterRadar = [], initialLang = 'ru' } = $props();
+  let { items = [], totalCount = 0, winterRadar = [], initialLang = 'ru', initialTropes = [] } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
   let allItems = $state(untrack(() => items));
   let lang = $state(untrack(() => (initialLang === 'en' ? 'en' : 'ru')));
@@ -318,6 +318,9 @@
   });
 
   let availableTropes = $derived.by(() => {
+    if (allItems.length < (totalCount || 500) && Array.isArray(initialTropes) && initialTropes.length > 0) {
+      return initialTropes;
+    }
     /** @type {Map<string, number>} */
     const cnt = new Map();
     for (const it of allItems) {
@@ -731,7 +734,7 @@
         <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
           {lang === 'en' ? 'Multi-tag vibe & trope filter (AniList tags + reviews):' : 'Мульти-фильтр по вайбам и тропам (AniList tags + рецензии):'}
         </div>
-        <div class="flex flex-wrap gap-1.5 content-start min-h-[88px] sm:min-h-[62px]">
+        <div class="flex flex-wrap gap-1.5 content-start min-h-[96px] sm:min-h-[62px]">
           {#each availableTropes as [tKey, count] (tKey)}
             {@const active = selectedTags.includes(tKey)}
             <button

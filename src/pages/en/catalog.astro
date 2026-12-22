@@ -35,6 +35,14 @@ const initialItems = catalogIndex
     genre_z: it.genre_z ?? null,
     confidence_tier: it.confidence_tier || 'medium',
   }));
+
+const tropeCounts = new Map<string, number>();
+for (const it of catalogIndex as any[]) {
+  for (const t of it.tropes || []) tropeCounts.set(t, (tropeCounts.get(t) || 0) + 1);
+}
+const initialTropes = Array.from(tropeCounts.entries())
+  .filter(([, n]) => n >= 3)
+  .sort((a, b) => b[1] - a[1]);
 ---
 
 <Layout
@@ -68,6 +76,6 @@ const initialItems = catalogIndex
       </p>
     </div>
 
-    <GlobalCatalogView client:load items={initialItems} totalCount={catalogIndex.length} winterRadar={winterRadar.items || []} initialLang="en" />
+    <GlobalCatalogView client:load items={initialItems} totalCount={catalogIndex.length} initialTropes={initialTropes} winterRadar={winterRadar.items || []} initialLang="en" />
   </main>
 </Layout>

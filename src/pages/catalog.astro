@@ -37,6 +37,14 @@ const initialItems = catalogIndex
     genre_z: it.genre_z ?? null,
     confidence_tier: it.confidence_tier || 'medium',
   }));
+
+const tropeCounts = new Map<string, number>();
+for (const it of catalogIndex as any[]) {
+  for (const t of it.tropes || []) tropeCounts.set(t, (tropeCounts.get(t) || 0) + 1);
+}
+const initialTropes = Array.from(tropeCounts.entries())
+  .filter(([, n]) => n >= 3)
+  .sort((a, b) => b[1] - a[1]);
 ---
 
 <Layout
@@ -61,7 +69,7 @@ const initialItems = catalogIndex
           data-i18n="franchises"
           class="inline-flex items-center gap-1.5 rounded-xl border border-purple-700/60 bg-purple-950/40 hover:bg-purple-900/50 px-3.5 py-2 text-xs font-semibold text-purple-200 transition"
         >
-          Франшизы и порядок просмотра
+          Франшизы
         </a>
         <a
           href={`${basePrefix}/creators/`}
@@ -90,10 +98,10 @@ const initialItems = catalogIndex
         <span data-i18n="catalogHeading">Глобальный каталог</span> ({catalogIndex.length})
       </h1>
       <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl" data-i18n="catalogSubtitle">
-        Все тайтлы из зала славы All-Time, классических эпох (1970–2019), годовых топов (2020–2026) и сезонов 2026 года в одном фильтруемом архиве с мульти-тегами и вайбами AniList.
+        Все тайтлы из Топ-250 всех времён, классических эпох (1970–2019), годовых топов (2020–2026) и сезонов 2026 года в одном фильтруемом архиве с мульти-тегами и вайбами AniList.
       </p>
     </div>
 
-    <GlobalCatalogView client:load items={initialItems} totalCount={catalogIndex.length} winterRadar={winterRadar.items || []} />
+    <GlobalCatalogView client:load items={initialItems} totalCount={catalogIndex.length} initialTropes={initialTropes} winterRadar={winterRadar.items || []} />
   </main>
 </Layout>
