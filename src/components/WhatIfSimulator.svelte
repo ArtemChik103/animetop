@@ -23,7 +23,7 @@
     animeList.find(a => String(a.id) === String(selectedId)) || animeList[0] || {}
   );
 
-  // Real Honest CQI v1.12 counterfactual levers (default = current item's baseline -> 0.000 delta)
+  // Real Honest CQI v1.13 counterfactual levers (default = current item's baseline -> 0.000 delta)
   let reviewScale = $state(1.0);      // 0x..2.5x weight on reviewer signal (rev_adj)
   let curatorialScale = $state(1.0);  // 0x..1.5x weight on CultResidual + Excess 10s + Δ_niche
   let sequelScale = $state(1.0);      // 0x..1.5x weight on Franchise Funnel discount (b_seq)
@@ -66,7 +66,7 @@
   }
 
   /**
-   * Evaluates an item under current slider parameters using exact Honest CQI v1.12 components.
+   * Evaluates an item under current slider parameters using exact Honest CQI v1.13 components.
    * @param {any} item
    */
   function simulateItem(item) {
@@ -158,34 +158,34 @@
       <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
         <div class="flex items-center justify-between mb-1.5">
           <label for="review-scale" class="text-xs font-semibold text-slate-200">
-            Множитель голоса рецензий (Student-t + Mean-Centering):
+            {lang === 'en' ? 'Review voice multiplier (Student-t + Mean-Centering):' : 'Множитель голоса рецензий (Student-t + Mean-Centering):'}
           </label>
           <span class="font-mono text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded">
-            {reviewScale.toFixed(2)}× (~{Math.min(70, baseReviewShare)}% макс.)
+            {reviewScale.toFixed(2)}× (~{Math.min(70, baseReviewShare)}% {lang === 'en' ? 'max' : 'макс.'})
           </span>
         </div>
         <input id="review-scale" type="range" min="0" max="2.5" step="0.05" bind:value={reviewScale} class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500" />
-        <div class="flex justify-between text-[10px] text-slate-500 mt-1 font-mono">
-          <span>0× (только score)</span>
-          <span>1.0× (Кураторский)</span>
-          <span>2.5× (критики доминируют)</span>
+        <div class="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
+          <span>{lang === 'en' ? '0× (score only)' : '0× (только score)'}</span>
+          <span>{lang === 'en' ? '1.0× (Curator)' : '1.0× (Кураторский)'}</span>
+          <span>{lang === 'en' ? '2.5× (critics lead)' : '2.5× (критики доминируют)'}</span>
         </div>
       </div>
 
       <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
         <div class="flex items-center justify-between mb-1.5">
           <label for="curatorial-scale" class="text-xs font-semibold text-slate-200">
-            Кураторский лифт (CultResidual + Excess 10s + Δ_niche):
+            {lang === 'en' ? 'Curatorial lift (CultResidual + Excess 10s + Δ_niche):' : 'Кураторский лифт (CultResidual + Excess 10s + Δ_niche):'}
           </label>
           <span class="font-mono text-xs font-bold text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2 py-0.5 rounded">
             {curatorialScale.toFixed(2)}×
           </span>
         </div>
         <input id="curatorial-scale" type="range" min="0" max="1.5" step="0.05" bind:value={curatorialScale} class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500" />
-        <div class="flex justify-between text-[10px] text-slate-500 mt-1 font-mono">
-          <span>0× (Зал славы)</span>
-          <span>1.0× (Кураторский)</span>
-          <span>1.5× (усиленный нишевый лифт)</span>
+        <div class="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
+          <span>{lang === 'en' ? '0× (Hall of Fame)' : '0× (Зал славы)'}</span>
+          <span>{lang === 'en' ? '1.0× (Curator)' : '1.0× (Кураторский)'}</span>
+          <span>{lang === 'en' ? '1.5× (stronger niche lift)' : '1.5× (усиленный нишевый лифт)'}</span>
         </div>
       </div>
 
@@ -290,7 +290,7 @@
       </div>
 
       <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 flex items-center justify-between">
-        <span>Ядро: Honest CQI v1.12</span>
+        <span>{lang === 'en' ? 'Core: Honest CQI v1.13' : 'Ядро: Honest CQI v1.13'}</span>
         <button
           type="button"
           onclick={() => onSelectAnime && onSelectAnime(selectedAnime)}

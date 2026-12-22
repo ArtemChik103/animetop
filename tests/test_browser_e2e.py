@@ -75,6 +75,7 @@ def test_e2e_dashboard_modals_switching_and_images(static_site_url):
 
         dialog.get_by_role("button", name="5-Осевой профиль (ABSA)").click()
         assert "Честный ABSA" in dialog.inner_text()
+        assert "PNG 1200×630" in dialog.inner_text()
 
         dialog.get_by_role("button", name="Гистограмма 1–10 и Удержание").click()
         assert "Гистограмма" in dialog.inner_text()
@@ -267,6 +268,7 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
             ("en/creators/", "Directors, Composers"),
             ("en/lab/", "Open Validation Lab"),
             ("en/lab/", "Rank Trajectory"),
+            ("en/insights/", "Decade Trajectory"),
             ("en/versus/", "Two Lists (Shared)"),
             ("en/tierlist/", "Anime Tier-List Maker"),
             ("en/explore/", "Interactive 5D Similarity Graph"),
@@ -276,6 +278,42 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
             page.goto(f"{static_site_url}{en_hub}", wait_until="networkidle")
             assert page.evaluate("() => document.documentElement.lang") == "en", f"Wrong lang on {en_hub}"
             assert expected_txt in page.locator("body").inner_text(), f"Missing {expected_txt!r} on {en_hub}"
+
+        # v1.13 checks: zero leaked RU strings on /en/catalog/, Checklist PNG button, /insights/ RU
+        page.goto(f"{static_site_url}en/catalog/", wait_until="networkidle")
+        en_cat_txt = page.locator("body").inner_text()
+        for leaked in ("Только GEM", "Показать ещё", "Найдено:", "Мульти-фильтр"):
+            assert leaked not in en_cat_txt, f"RU string leaked on /en/catalog/: {leaked}"
+        assert "Checklist PNG" in en_cat_txt
+
+        # v1.13 Smart Ctrl+K: Russian trope synonym & "like Frieren" similarity search
+        page.keyboard.press("Control+k")
+        cp_input = page.locator("#cmd-palette-input")
+        cp_input.wait_for(state="visible")
+        cp_input.fill("таймлуп")
+        page.wait_for_function("() => (document.getElementById('cmd-palette-results')?.innerText || '').includes('Steins;Gate')")
+        cp_input.fill("like Frieren")
+        page.wait_for_function("() => (document.getElementById('cmd-palette-results')?.innerText || '').includes('Similar to:')")
+        page.keyboard.press("Escape")
+
+        # v1.13 FranchisesHub search & sort + HypeRadarView + persistent My Preset
+        page.goto(f"{static_site_url}en/franchises/", wait_until="networkidle")
+        fr_inp = page.locator("input[placeholder*='Gintama']")
+        fr_inp.fill("Gintama")
+        page.wait_for_function("() => document.body.innerText.includes('Gintama')")
+
+        page.evaluate("() => localStorage.setItem('animetop_custom_preset_v1', JSON.stringify({wRev:1.8,wCur:1.0,wSeq:0.5}))")
+        page.goto(f"{static_site_url}?lang=en", wait_until="networkidle")
+        assert "What-If custom weights" in page.locator("body").inner_text()
+        page.get_by_role("button", name=re.compile(r"Hype Radar|Радар хайпа")).click()
+        assert page.locator("main svg circle").count() >= 5
+        page.goto(f"{static_site_url}en/catalog/", wait_until="networkidle")
+        assert "My Preset" in page.locator("body").inner_text()
+        page.evaluate("() => localStorage.removeItem('animetop_custom_preset_v1')")
+
+        # /insights/ RU
+        page.goto(f"{static_site_url}insights/", wait_until="networkidle")
+        assert "Карта жанров, эпох и студий" in page.locator("body").inner_text()
 
         # /tierlist/, /explore/, /privacy/
         page.goto(f"{static_site_url}tierlist/?lang=en", wait_until="networkidle")

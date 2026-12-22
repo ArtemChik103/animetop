@@ -4,6 +4,7 @@
   import { formatReleaseType } from '../utils/formatters.js';
   import { filterMoodPool, isMvOrPromoShort } from '../utils/moodFilter.js';
   import { loadCustomWeights, clearCustomWeights, hasCustomWeights, computeCustomPresetScore } from '../utils/customPreset.js';
+  import { downloadChecklistCardPng } from '../utils/exportCard.js';
   import { loadLang, tr } from '../utils/i18n.js';
 
   let { items = [], totalCount = 0, winterRadar = [], initialLang = 'ru' } = $props();
@@ -216,6 +217,27 @@
     edgy_grimdark: 'Гримдарк',
     dense_protagonist: 'Наивный ГГ',
   };
+  const TROPE_LABELS_EN = {
+    time_loop: 'Time Loop',
+    political_drama: 'Politics & Intrigue',
+    coming_of_age: 'Coming of Age',
+    iyashikei_comfort: 'Iyashikei / Comfort',
+    philosophical: 'Philosophical',
+    found_family: 'Found Family',
+    historical_epic: 'Historical Epic',
+    anti_hero: 'Anti-Hero',
+    mystery_detective: 'Mystery / Detective',
+    grounded_sports: 'Grounded Sports',
+    workplace_adult: 'Adult Cast / Workplace',
+    surreal_comedy: 'Surreal / Meta Comedy',
+    war_military: 'War / Military',
+    cultivation_donghua: 'Cultivation',
+    isekai_cheat: 'Isekai',
+    harem_fanservice: 'Harem / Fanservice',
+    magic_school: 'Magic School',
+    edgy_grimdark: 'Grimdark',
+    dense_protagonist: 'Dense Protagonist',
+  };
 
   let query = $state('');
   let preset = $state('curator');
@@ -392,6 +414,9 @@
         {tr(lang, 'backupImport')}
         <input type="file" accept=".json,application/json" onchange={importCatalogBackup} class="sr-only" />
       </label>
+      <button type="button" onclick={() => { downloadChecklistCardPng(allItems, watchedSet, lang); pickToast = lang === 'en' ? 'Checklist PNG saved!' : 'Чеклист PNG сохранён!'; setTimeout(() => { pickToast = ''; }, 2400); }} class="rounded-lg border border-emerald-500/50 bg-emerald-950/60 hover:bg-emerald-900/60 px-2.5 py-1 text-[11px] font-semibold text-emerald-200 cursor-pointer">
+        {lang === 'en' ? 'Checklist PNG' : 'Чеклист PNG'}
+      </button>
       <button type="button" onclick={shareCurrentTop10} class="rounded-lg border border-indigo-500/50 bg-indigo-950/60 hover:bg-indigo-900/60 px-2.5 py-1 text-[11px] font-semibold text-indigo-200 cursor-pointer">
         {pickToast || tr(lang, 'shareSelection')}
       </button>
@@ -500,7 +525,7 @@
         <select bind:value={wizVibe} aria-label={lang === 'en' ? 'Mood / trope' : 'Настроение / троп'} class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200">
           <option value="any">{lang === 'en' ? 'Any vibe' : 'Любой вайб'}</option>
           {#each availableTropes as [tKey]}
-            <option value={tKey}>{TROPE_LABELS[tKey] || tKey}</option>
+            <option value={tKey}>{(lang === 'en' ? TROPE_LABELS_EN[tKey] : TROPE_LABELS[tKey]) || tKey}</option>
           {/each}
         </select>
       </div>
@@ -528,7 +553,7 @@
         </a>
       {/if}
       {#if wizardPicks.length === 0}
-        <p class="text-xs text-slate-400">По этой комбинации тайтлов нет — попробуйте ослабить эпоху или вайб.</p>
+        <p class="text-xs text-slate-400">{lang === 'en' ? 'No titles match this combination — try relaxing era or vibe.' : 'По этой комбинации тайтлов нет — попробуйте ослабить эпоху или вайб.'}</p>
       {:else}
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-1">
           {#each wizardPicks as pick, i (pick.mal_id || pick.id)}
@@ -596,20 +621,20 @@
 
     <div class="flex flex-wrap items-center gap-3 text-xs">
       <div class="flex items-center gap-1.5 font-mono text-slate-300">
-        <span>Годы:</span>
-        <input type="number" min="1970" max="2026" bind:value={yearMin} aria-label="Год от" class="w-16 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white" />
+        <span>{lang === 'en' ? 'Years:' : 'Годы:'}</span>
+        <input type="number" min="1970" max="2026" bind:value={yearMin} aria-label={lang === 'en' ? 'Year from' : 'Год от'} class="w-16 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white" />
         <span>—</span>
-        <input type="number" min="1970" max="2026" bind:value={yearMax} aria-label="Год до" class="w-16 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white" />
+        <input type="number" min="1970" max="2026" bind:value={yearMax} aria-label={lang === 'en' ? 'Year to' : 'Год до'} class="w-16 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white" />
       </div>
 
       <select
-        aria-label="Страна"
+        aria-label={lang === 'en' ? 'Origin' : 'Страна'}
         bind:value={selectedOrigin}
         class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-slate-200"
       >
         <option value="all">JP + CN</option>
-        <option value="anime">Только аниме (JP)</option>
-        <option value="donghua">Только дунхуа (CN)</option>
+        <option value="anime">{lang === 'en' ? 'Anime only (JP)' : 'Только аниме (JP)'}</option>
+        <option value="donghua">{lang === 'en' ? 'Donghua only (CN)' : 'Только дунхуа (CN)'}</option>
       </select>
 
       <button
@@ -618,7 +643,7 @@
         onclick={() => (gemsOnly = !gemsOnly)}
         class="rounded-lg border px-2.5 py-1 text-xs font-semibold cursor-pointer {gemsOnly ? 'border-emerald-500 bg-emerald-600/25 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
       >
-        Только GEM
+        {lang === 'en' ? 'GEM only' : 'Только GEM'}
       </button>
 
       <button
@@ -646,7 +671,7 @@
         onclick={resetAll}
         class="rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 px-2.5 py-1 text-xs text-slate-300 cursor-pointer ml-auto"
       >
-        Сбросить
+        {lang === 'en' ? 'Reset' : 'Сбросить'}
       </button>
     </div>
 
@@ -654,7 +679,7 @@
     {#if availableTropes.length > 0}
       <div class="pt-3 border-t border-slate-800/80">
         <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-          Мульти-фильтр по вайбам и тропам (AniList tags + рецензии):
+          {lang === 'en' ? 'Multi-tag vibe & trope filter (AniList tags + reviews):' : 'Мульти-фильтр по вайбам и тропам (AniList tags + рецензии):'}
         </div>
         <div class="flex flex-wrap gap-1.5">
           {#each availableTropes as [tKey, count] (tKey)}
@@ -665,7 +690,7 @@
               onclick={() => toggleTag(tKey)}
               class="rounded-full border px-2.5 py-0.5 text-[11px] font-medium cursor-pointer transition {active ? 'border-indigo-400 bg-indigo-600/40 text-white' : 'border-slate-700/80 bg-slate-950/80 text-slate-300 hover:border-slate-500'}"
             >
-              {TROPE_LABELS[tKey] || tKey} <span class="text-slate-400 font-mono text-[10px]">{count}</span>
+              {(lang === 'en' ? TROPE_LABELS_EN[tKey] : TROPE_LABELS[tKey]) || tKey} <span class="text-slate-400 font-mono text-[10px]">{count}</span>
             </button>
           {/each}
         </div>
@@ -673,7 +698,7 @@
     {/if}
 
     <div class="text-[11px] font-mono text-slate-400">
-      Найдено: <strong class="text-indigo-300">{filtered.length}</strong> из {allItems.length} уникальных тайтлов
+      {lang === 'en' ? 'Found:' : 'Найдено:'} <strong class="text-indigo-300">{filtered.length}</strong> {lang === 'en' ? `of ${allItems.length} unique titles` : `из ${allItems.length} уникальных тайтлов`}
     </div>
   </div>
 
@@ -722,7 +747,7 @@
             <button
               type="button"
               onclick={(e) => toggleWatched(mid, e)}
-              title={isSeen ? 'Отмечено просмотренным' : 'Отметить просмотренным'}
+              title={isSeen ? (lang === 'en' ? 'Marked watched' : 'Отмечено просмотренным') : (lang === 'en' ? 'Mark watched' : 'Отметить просмотренным')}
               class="ml-auto rounded border px-1.5 py-0.2 cursor-pointer transition {isSeen ? 'border-emerald-500 bg-emerald-600/30 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
             >
               {isSeen ? '✓' : '+'}
@@ -740,7 +765,7 @@
         onclick={() => (visibleLimit += 60)}
         class="rounded-xl border border-indigo-500/50 bg-indigo-950/60 hover:bg-indigo-900/70 px-5 py-2 text-xs font-bold text-indigo-200 cursor-pointer transition"
       >
-        Показать ещё ({filtered.length - visibleLimit} осталось)
+        {lang === 'en' ? `Show more (${filtered.length - visibleLimit} left)` : `Показать ещё (${filtered.length - visibleLimit} осталось)`}
       </button>
     </div>
   {/if}

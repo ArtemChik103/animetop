@@ -2,6 +2,31 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.13.0] — 2026-12-23
+
+### Added & Changed
+- **Catalog Crosses `1 000+` Titles (`24` Collections, `2 220` Slots, `1 047` Unique Titles):**
+  - Added **`2019-year`** (`year_2019.json`, `100` titles from `197` AniList candidates; `#1 Attack on Titan S3 Part 2`, `#2 Mob Psycho 100 II`, `#3 Symphogear XV`). Annual archive now covers **`2019–2026`**.
+  - **Pure Themed Shelves:** fixed `iyashikei_top.json` (`#1 ARIA The ORIGINATION`, `#2 MUSHI-SHI`, `#3 Nichijou`), `psych_mystery.json` (`#1 Steins;Gate`, `#2 Monster`, `#3 MUSHI-SHI`), `scifi_cyberpunk.json` (`#1 LoGH`, `#2 Steins;Gate`, `#3 Gintama S3`), and `short_gems.json` (excluded MV/promo shorts).
+  - **MV / PV / Promo Short Isolation (`src/animetop/core/classification.py`):** shared backend/frontend classifier excludes genuine MVs, trailers, teaser PVs, and 1-ep gacha promo shorts (`Heaven Official's Blessing Short Film`, `IRIS OUT`, `Honkai: Star Rail`, `Genshin Impact`, `GOTCHA!`, `Idol`, `Kawaki wo Ameku`, `BLEACH 20th Trailer`, `HOLOLIVE ALTERNATIVE`) from canonical leaderboards while preserving real movies and concert films — and **fixed the `59193` false positive** (*Mushoku Tensei S3*) in `moodFilter.js`.
+  - **Seasonal 2026 Default Purity:** `newOnly = true` by default on `season_2026` collections so actual 2026 releases lead (`#1 False Memory`, `#2 Re:ZERO S4`, `#3 Mushoku Tensei S3`) while `ONE PIECE` / `Chiikawa` / `Conan` stay neatly accessible in the collapsible ongoing block.
+- **Data Backfill & Audits:**
+  - **Filmarks `--retry-misses` (`50` movie-prioritized misses):** recovered **`25/50` (`50%` hit rate!)** → **`574 → 599/870`** scored (`votes_fm>0: 536 → 559` in `catalog.parquet`), including *The Tale of The Princess Kaguya* (`85K`), *Whisper of the Heart* (`229K`), *Tokyo Godfathers* (`56K`), *100 METERS* (`92K`), *5 Centimeters per Second* (`159K`), *HAIKYU!! Dumpster Battle* (`71K`), *Demon Slayer: Infinity Castle* (`116K`), *Gundam Hathaway* (`31K`).
+  - **ABSA All-Null Repair & Ensemble:** dropped and re-audited `29/29` recoverable all-null Gemini entries (`n=751 → 758`, `ρ = 0.7029`, `ICC = 0.5855`, `MAE = 0.744`); rebuilt **`absa_ensemble_cache.json` (`763` dual-model profiles, `MAE = 0.738`; `757/780` active in catalog = `97.1%`)**; `why_loved_en`: **`780/780` (100%)**.
+  - **AniList Tags & 5/5 Coverage:** `anilist_tags_cache.json` **`1 344 → 1 352`**; **`5/5` observed platforms crossed 500: `489 → 512 / 1 047`** (`{2: 145, 3: 140, 4: 250, 5: 512}`).
+  - **Updated Audits:** ABSA v2 (`N=778`, `ρ vs rev_adj = +0.4217` vs `MAL +0.2389`), expanded holdout (`N=908`, niche `<400K N=739`: `West+Rev vs West Δρ=+0.0168 [+0.0059, +0.0288] P(>0)=0.999 ★`, `MAL+Rev vs MAL Δρ=+0.0108 [+0.0010, +0.0205] P(>0)=0.985 ★`), 3-platform All-Time holdout (`N=488`: `West+Rev ρ = 0.5351` vs `MAL 0.4963`, `Δρ=+0.0388`, `P(>0)=0.995 ★`), **Pareto `rev_multiplier=1.0` jumped `0.5086 → 0.5351` (`+0.0265`!)**, **5-year survival (`N=198`): `rev_adj ρ = +0.5740`**.
+  - **Russian Localization & Zero-Drift `2019-year`:** aligned `37` overlapping `2019-year` titles to authoritative `mal_score`/`members`, cached all `100%` of `year_2019` posters locally (`0` remote URLs), and expanded `ru_titles_cache.json` (`1 076 → 1 174`, **`1 010/1 047 = 96.5%`** Cyrillic RU titles).
+- **Product, UX & EN Parity:**
+  - **Data Confidence Tier (`confidence_score 0..100`, `high / medium / low`):** `high: 587, medium: 252, low: 208`, surfaced in `LeaderboardTable`, `AnimeModal`, `catalog.csv`, and `catalog.parquet` (`1 047 × 56`).
+  - **Genres, Eras & Studios Map (`/insights/` & `/en/insights/`):** decade CQI vs MAL SVG trend (`1970–2026`), `East−West gap`, avg episodes, high-confidence `%`, genre bars, and top studios (`22` routes in `audit_a11y.py`, `sw.js`, `sitemap.xml`).
+  - **Exportable Checklist Progress Card PNG (`1200×630`):** `downloadChecklistCardPng` in `exportCard.js` + `GlobalCatalogView.svelte`.
+  - **Smart `Ctrl+K` Command Palette (`Layout.astro`):** themed shelf shortcuts, trope/tag/RU-EN synonym matching (`«таймлуп»`, `«уют»`, `«космос»`, `«детектив»`, etc.), and **`"как X"` / `"like X"`** instant similarity picks.
+  - **EN Localization Cleanup:** removed hardcoded Russian strings across `GlobalCatalogView.svelte`, `AnimeGrid.svelte` (added `lang` prop), `AnimeModal.svelte`, `FormulaModal.svelte`, `TimeTestView.svelte`, `SmartToolbar.svelte`, `WhatIfSimulator.svelte`, and `Navbar.svelte`.
+- **CI, Tests & Repo Hygiene:**
+  - **4-Category Lighthouse CI Gate (`.github/workflows/e2e.yml`):** upgraded to check `performance` (`≥95` Desktop / `≥92` Mobile), **`accessibility ≥ 95`**, **`best-practices ≥ 95`**, and **`seo ≥ 95`** (gzipped).
+  - **Tests:** added `tests/test_classification_v113.py` and expanded `tests/test_browser_e2e.py` (EN leak check on `/en/catalog/`, `Checklist PNG`, smart `Ctrl+K` `"таймлуп"` & `"like Frieren"`, `FranchisesHub` search, persistent `"My Preset"` across `/` and `/en/catalog/`, `HypeRadarView` tab, `/insights/` & `/en/insights/`, `PNG 1200×630` in `AnimeModal`).
+  - **Safe `git gc`** (zero history rewrite) to pack loose objects.
+
 ## [v1.12.0] — 2026-12-23
 
 ### Added & Changed

@@ -32,7 +32,7 @@
   let selectedOrigin = $state('all');
   let selectedTier = $state('all');
   let onePerFranchise = $state(false);
-  let newOnly = $state(false);
+  let newOnly = $state(true);
   let hideMvShorts = $state(false);
   let customWeights = $state(null); // { wRev, wCur, wSeq } | null
   let activePreset = $state('curator'); // 'curator' | 'critics' | 'reviews_first' | 'hall_of_fame'
@@ -322,7 +322,7 @@
     if (activeCollectionId === id) return;
     activeCollectionId = id;
     onePerFranchise = id === 'all-time';
-    newOnly = false;
+    newOnly = id.startsWith('2026-') && !id.endsWith('-year');
     loadError = '';
     inspectedAnime = null;
     compareIds = [];
@@ -728,8 +728,8 @@
       <span class="text-slate-300">
         {useGlobalSearch
           ? (lang === 'en'
-            ? `Global catalog across all ${manifest.length || 18} collections (${globalCatalog.length} unique titles)`
-            : `Глобальный каталог по всем ${manifest.length || 18} коллекциям (${globalCatalog.length} уникальных тайтлов)`)
+            ? `Global catalog across all ${manifest.length || 24} collections (${globalCatalog.length} unique titles)`
+            : `Глобальный каталог по всем ${manifest.length || 24} коллекциям (${globalCatalog.length} уникальных тайтлов)`)
           : (lang === 'en' ? 'Searching current collection only.' : 'Поиск выполняется только по текущей коллекции.')}
       </span>
       <button
@@ -839,6 +839,7 @@
         <AnimeGrid
           animeList={filteredList}
           {density}
+          {lang}
           {bookmarks}
           {compareIds}
           onSelectAnime={openAnimeDetail}

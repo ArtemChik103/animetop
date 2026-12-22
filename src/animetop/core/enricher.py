@@ -26,6 +26,7 @@ from .aspects import (
     calibrate_cohort_aspects,
     extract_aspect_profile_honest,
 )
+from .classification import compute_confidence_tier, is_mv_or_promo_short
 from .conformal_prediction import run_conformal_prediction_pipeline
 from .cqi import (
     _parse_histogram_buckets,
@@ -496,6 +497,10 @@ def _enrich_single_item(
     new_it["episodes_label"] = ep_cfg["episodes_label"]
     new_it["format_type"] = ep_cfg["format_type"]
     new_it["airing_status"] = ep_cfg["airing_status"]
+    new_it["is_mv_or_short"] = is_mv_or_promo_short(new_it)
+    conf_score, conf_tier = compute_confidence_tier(new_it)
+    new_it["confidence_score"] = conf_score
+    new_it["confidence_tier"] = conf_tier
     if not new_it.get("status"):
         new_it["status"] = "Currently Airing" if is_ongoing else "Finished Airing"
 

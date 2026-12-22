@@ -1,44 +1,44 @@
 {
   "total_cache_entries": 805,
-  "v2_matched_in_catalog": 779,
-  "ref_mal_omitted_count": 779,
+  "v2_matched_in_catalog": 778,
+  "ref_mal_omitted_count": 778,
   "correlations": {
-    "spearman_absa_vs_mal": 0.243,
-    "spearman_absa_vs_cqi_rank": 0.4613,
-    "spearman_absa_vs_rev_adj": 0.4209
+    "spearman_absa_vs_mal": 0.2389,
+    "spearman_absa_vs_cqi_rank": 0.456,
+    "spearman_absa_vs_rev_adj": 0.4217
   },
   "axis_stats": {
     "plot": {
-      "count": 767,
-      "null_pct": 1.5,
+      "count": 768,
+      "null_pct": 1.3,
       "mean": 7.91,
       "std": 1.026,
       "median": 8.0
     },
     "animation": {
-      "count": 673,
-      "null_pct": 13.6,
-      "mean": 8.425,
-      "std": 0.894,
+      "count": 671,
+      "null_pct": 13.8,
+      "mean": 8.421,
+      "std": 0.892,
       "median": 8.5
     },
     "sound": {
-      "count": 459,
-      "null_pct": 41.1,
-      "mean": 8.404,
-      "std": 0.806,
+      "count": 457,
+      "null_pct": 41.3,
+      "mean": 8.398,
+      "std": 0.802,
       "median": 8.5
     },
     "characters": {
-      "count": 751,
-      "null_pct": 3.6,
-      "mean": 8.259,
+      "count": 752,
+      "null_pct": 3.3,
+      "mean": 8.26,
       "std": 1.007,
       "median": 8.5
     },
     "pacing": {
       "count": 688,
-      "null_pct": 11.7,
+      "null_pct": 11.6,
       "mean": 7.463,
       "std": 1.003,
       "median": 7.5
@@ -58,16 +58,16 @@
       "gap_absa_minus_mal": 0.016
     },
     "era_2020_2024": {
-      "n": 363,
-      "mean_absa": 7.937,
-      "mean_mal": 8.089,
-      "gap_absa_minus_mal": -0.152
+      "n": 361,
+      "mean_absa": 7.927,
+      "mean_mal": 8.087,
+      "gap_absa_minus_mal": -0.16
     },
     "recent_2025_2026": {
-      "n": 188,
-      "mean_absa": 7.75,
-      "mean_mal": 8.032,
-      "gap_absa_minus_mal": -0.281
+      "n": 189,
+      "mean_absa": 7.753,
+      "mean_mal": 8.029,
+      "gap_absa_minus_mal": -0.276
     }
   },
   "note": "Blind zero-anchoring audit: balanced_v2 prompts omit Ref MAL; correlations reflect genuine alignment between real review prose and platform consensus."

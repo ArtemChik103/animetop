@@ -51,7 +51,7 @@
       type="button"
       class="fixed inset-0 w-full h-full cursor-default -z-10 bg-transparent border-0"
       onclick={() => onClose?.()}
-      aria-label="Закрыть карточку"
+      aria-label={lang === 'en' ? 'Close modal' : 'Закрыть карточку'}
     ></button>
     <div
       role="dialog"
@@ -61,7 +61,7 @@
     >
       <button
         onclick={onClose}
-        aria-label="Закрыть карточку"
+        aria-label={lang === 'en' ? 'Close modal' : 'Закрыть карточку'}
         class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-800/80 text-slate-400 hover:bg-slate-700 hover:text-white transition"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -83,10 +83,17 @@
           <div class="flex-1 min-w-0">
             <div class="flex flex-wrap items-center gap-2 mb-2">
               <span class="rounded-lg bg-indigo-500/20 text-indigo-300 font-mono text-xs font-bold px-2.5 py-1 border border-indigo-500/30">
-                Ранг #{anime.rank}
+                {lang === 'en' ? `Rank #${anime.rank}` : `Ранг #${anime.rank}`}
               </span>
               {#if anime.is_donghua || anime.country === 'CN'}
-                <span class="rounded bg-rose-500/20 text-rose-300 text-xs font-bold px-2 py-0.5 border border-rose-500/40">ДУНХУА (CN)</span>
+                <span class="rounded bg-rose-500/20 text-rose-300 text-xs font-bold px-2 py-0.5 border border-rose-500/40">{lang === 'en' ? 'DONGHUA (CN)' : 'ДУНХУА (CN)'}</span>
+              {/if}
+              {#if anime.confidence_tier}
+                {@const ct = anime.confidence_tier}
+                {@const cs = anime.confidence_score ?? 0}
+                <span class="rounded px-2 py-0.5 text-[10px] font-mono font-bold border {ct === 'high' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : ct === 'medium' ? 'bg-amber-500/15 text-amber-300 border-amber-500/40' : 'bg-slate-800 text-slate-300 border-slate-600'}">
+                  {lang === 'en' ? `Conf ${cs}/100` : `Надёжн. ${cs}/100`}
+                </span>
               {/if}
               <span class="text-xs text-slate-400 font-semibold uppercase">{anime.studio}</span>
               <span class="text-slate-600">•</span>
@@ -102,11 +109,11 @@
               {/if}
               {#if anime.mal_id || anime.id}
                 <a
-                  href={`${basePrefix}/anime/${anime.mal_id || anime.id}/`}
+                  href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${anime.mal_id || anime.id}/`}
                   class="rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white text-[10px] font-mono px-2 py-0.5 border border-slate-700 transition"
-                  title="Открыть постоянную SEO-страницу тайтла"
+                  title={lang === 'en' ? 'Open permanent SEO page for this title' : 'Открыть постоянную SEO-страницу тайтла'}
                 >
-                  Страница /anime/{anime.mal_id || anime.id} ↗
+                  {lang === 'en' ? `Page /anime/${anime.mal_id || anime.id} ↗` : `Страница /anime/${anime.mal_id || anime.id} ↗`}
                 </a>
                 <button
                   type="button"

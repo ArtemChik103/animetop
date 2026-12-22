@@ -8,14 +8,21 @@ const MV_TITLE_RE =
   /\b(music video|mv|pv|teaser|trailer|official trailer|short film|cm|commercial|anniversary.*trailer|opening|ending)\b/i;
 
 const KNOWN_MUSIC_SHORTS = new Set([
-  '55016', // Idol (YOASOBI MV)
-  '42984', // GOTCHA! (BUMP OF CHICKEN MV)
-  '39112', // Kawaki wo Ameku (MV)
-  '47904', // HOLOLIVE ALTERNATIVE Teaser PVs
-  '60048', // BLEACH 20th Anniversary Trailer
-  '60988', // Heaven Official's Blessing Short Film
-  '59193', // IRIS OUT (if present)
-  '57655', // Honkai: Star Rail promo short (if present)
+  '55016',    // Idol (YOASOBI MV)
+  '42984',    // GOTCHA! (BUMP OF CHICKEN MV)
+  '39112',    // Kawaki wo Ameku (MV)
+  '47904',    // HOLOLIVE ALTERNATIVE Teaser PVs
+  '60048',    // BLEACH 20th Anniversary Official Trailer
+  '60988',    // Heaven Official's Blessing Short Film
+  '58477',    // Honkai: Star Rail - Rondo Across Countless Kalpas
+  '10204080', // IRIS OUT (MV)
+  '58689',    // Genshin Impact: The Song Burning in the Embers
+  '10184750', // Honkai: Star Rail - The Embers of Glamoth
+  '10186618', // Zenless Zone Zero: The Path to Becoming a Hero
+  '58930',    // Genshin Impact: The Road Not Taken
+  '56471',    // Honkai: Star Rail - Ichor of Two Dragons
+  '55303',    // Honkai: Star Rail - A Flash
+  '64403',    // Genshin Impact: "The Final Gift"
 ]);
 
 /**

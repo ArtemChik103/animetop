@@ -154,7 +154,8 @@
        <a href={`${basePrefix}/lab/`} class="block rounded-xl px-3 py-2 text-emerald-200 hover:bg-slate-800 font-semibold">{tr(lang, 'lab')}</a>
        <a href={`${basePrefix}/versus/`} class="block rounded-xl px-3 py-2 text-rose-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? '1v1 Arena & Quiz' : '1v1 Арена и Квиз'}</a>
        <a href={`${basePrefix}/tierlist/`} class="block rounded-xl px-3 py-2 text-amber-100 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Tier-List Maker' : 'Тир-лист (PNG)'}</a>
-       <a href={`${basePrefix}/explore/`} class="block rounded-xl px-3 py-2 text-indigo-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? '5D Similarity Graph' : 'Граф 5D-сходства'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/explore/`} class="block rounded-xl px-3 py-2 text-indigo-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? '5D Similarity Graph' : 'Граф 5D-сходства'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/insights/`} class="block rounded-xl px-3 py-2 text-teal-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Genres & Eras Map' : 'Карта жанров и эпох'}</a>
        <div class="my-1 border-t border-slate-800"></div>
        <a href={`${basePrefix}/developers/`} class="block rounded-xl px-3 py-2 text-cyan-300 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'API & Embeds' : 'API и виджеты'}</a>
        <a href={`${basePrefix}/privacy/`} class="block rounded-xl px-3 py-2 text-slate-400 hover:bg-slate-800">{lang === 'en' ? 'Privacy Policy' : 'Приватность'}</a>
@@ -184,7 +185,7 @@
         type="button"
         onclick={onOpenFormula}
         class="flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold text-amber-300 transition shadow-sm whitespace-nowrap cursor-pointer"
-        title="Открыть методологию и формулы Honest CQI"
+        title={lang === 'en' ? 'Open Honest CQI methodology & formulas' : 'Открыть методологию и формулы Honest CQI'}
       >
  <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
@@ -196,7 +197,7 @@
         type="button"
         onclick={exportJson}
         class="flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800/80 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-slate-700 transition shadow-sm whitespace-nowrap cursor-pointer"
-        title="Скачать данные текущей коллекции в JSON"
+        title={lang === 'en' ? 'Download current collection as JSON' : 'Скачать данные текущей коллекции в JSON'}
       >
  <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
  <span>JSON</span>
@@ -206,7 +207,7 @@
         type="button"
         onclick={exportXml}
         class="flex items-center gap-1 rounded-xl border border-indigo-700/60 bg-indigo-950/60 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-indigo-300 hover:bg-indigo-900/80 transition shadow-sm whitespace-nowrap cursor-pointer"
-        title="Скачать XML экспорт текущей коллекции для MyAnimeList"
+        title={lang === 'en' ? 'Download MyAnimeList XML export' : 'Скачать XML экспорт текущей коллекции для MyAnimeList'}
       >
  <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
  <span>{tr(lang, 'exportXml')}</span>

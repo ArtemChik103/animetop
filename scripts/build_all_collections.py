@@ -25,6 +25,7 @@ if src_dir not in sys.path:
 if base_dir not in sys.path:
     sys.path.insert(0, base_dir)
 
+from animetop.core.classification import is_mv_or_promo_short
 from animetop.core.edt import apply_cohort_edt_quantiles
 from animetop.core.enricher import enrich_dataset, strip_heavy_frontend_fields
 from animetop.data_catalog.all_time_catalog import get_all_time_top100_raw
@@ -50,6 +51,7 @@ CANDIDATE_FILE_MAP = {
     "2022-year": "candidates_2022_year.json",
     "2021-year": "candidates_2021_year.json",
     "2020-year": "candidates_2020_year.json",
+    "2019-year": "candidates_2019_year.json",
 }
 
 
@@ -86,6 +88,10 @@ def deduplicate_and_validate_candidates(
         tkey = _norm_title_key(title)
 
         if eid in seen_ids or (mal_id and mal_id in seen_mal) or (al_id and al_id in seen_al) or (tkey and tkey in seen_titles):
+            continue
+
+        # Keep canonical leaderboards free of MVs, teaser PVs, trailers, and 1-ep gacha promo shorts
+        if is_mv_or_promo_short(it):
             continue
 
         # Guard against multi-arc donghua entries sharing the exact same poster (e.g. Douluo Dalu mini-arcs)
@@ -330,7 +336,7 @@ def main():
             "season": None,
             "status": "Hall of Fame",
             "status_badge": "Золотой фонд аниме",
-            "description": "500 лучших аниме в истории по версии Honest CQI v1.12 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и 2-модельным слепым ансамблем LLM-ABSA.",
+            "description": "500 лучших аниме в истории по версии Honest CQI v1.13 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и 2-модельным слепым ансамблем LLM-ABSA.",
             "target_count": 500,
             "raw_loader": get_all_time_top100_raw,
         },
@@ -501,6 +507,21 @@ def main():
             "target_count": 100,
             "raw_loader": lambda: get_year_top_raw(2020),
         },
+        {
+            "id": "2019-year",
+            "file_name": "year_2019.json",
+            "label": "Топ 2019 года",
+            "group": "years_archive",
+            "type": "year",
+            "icon": "",
+            "year": 2019,
+            "season": None,
+            "status": "Year Summary",
+            "status_badge": "Итоговый топ 2019",
+            "description": "Итоговый рейтинг 2019 года: Сага о Винланде, Атака титанов 3 (ч. 2), Моб Психо 100 II, Кагуя-сама, Обещанный Неверленд, Клинок, рассекающий демонов.",
+            "target_count": 100,
+            "raw_loader": lambda: get_year_top_raw(2019),
+        },
         # 4. Classic Era Archives (derived cleanly from verified All-Time pool — zero drift)
         {
             "id": "era-2010s",
@@ -513,7 +534,7 @@ def main():
             "season": None,
             "status": "Classic Era",
             "status_badge": "Золотая декада 2010-х",
-            "description": "Топ-130 лучших аниме десятилетия 2010–2019 по версии Honest CQI v1.12 (Врата Штейна, Hunter × Hunter 2011, Сказ о четырёх с половиной татами, Мартовский лев 2, Пинг-Понг, Моногатари).",
+            "description": "Топ-130 лучших аниме десятилетия 2010–2019 по версии Honest CQI v1.13 (Врата Штейна, Hunter × Hunter 2011, Сказ о четырёх с половиной татами, Мартовский лев 2, Пинг-Понг, Моногатари).",
             "target_count": 130,
             "raw_loader": get_all_time_top100_raw,
         },
@@ -713,7 +734,8 @@ def main():
             "description": "Топ-60 сериалов и OVA длиной 2–13 серий (без фильмов и клипов) по Honest CQI.",
             "target_count": 60,
             "pred": lambda x: (
-                "movie" not in str(x.get("format_type") or "").lower()
+                not bool(x.get("is_mv_or_short"))
+                and "movie" not in str(x.get("format_type") or "").lower()
                 and 2 <= int(x.get("episodes_total") or x.get("episodes") or 0) <= 13
             ),
         },
@@ -728,11 +750,11 @@ def main():
             "season": None,
             "status": "Themed Shelf",
             "status_badge": "Триллеры и расследования",
-            "description": "Топ-60 психологических триллеров, детективов и майндгеймов из архива Honest CQI.",
+            "description": "Топ-60 психологических триллеров, детективов и майндгеймов по жанрам Psychological / Mystery / Thriller / Suspense.",
             "target_count": 60,
             "pred": lambda x: bool(
                 {"Psychological", "Mystery", "Thriller", "Suspense"} & set(x.get("genres") or [])
-                or "mystery_detective" in (x.get("tropes") or [])
+                and "Sports" not in (x.get("genres") or [])
             ),
         },
         {
@@ -746,9 +768,16 @@ def main():
             "season": None,
             "status": "Themed Shelf",
             "status_badge": "Космос, киберпанк, меха",
-            "description": "Топ-60 лучших научно-фантастических и меха-тайтлов архива Honest CQI.",
+            "description": "Топ-60 лучших научно-фантастических, космических, киберпанк- и меха-тайтлов архива Honest CQI.",
             "target_count": 60,
-            "pred": lambda x: bool({"Sci-Fi", "Mecha"} & set(x.get("genres") or [])),
+            "pred": lambda x: bool(
+                {"Sci-Fi", "Mecha"} & set(x.get("genres") or [])
+                and (
+                    "Slice of Life" not in (x.get("genres") or [])
+                    or bool({"Mecha", "Action", "Cyberpunk"} & set(x.get("genres") or []))
+                    or any(k in str(t).lower() for t in (x.get("tags_top") or []) for k in ("cyberpunk", "mecha", "space", "time manipulation"))
+                )
+            ),
         },
         {
             "id": "grounded-sports",
@@ -763,7 +792,7 @@ def main():
             "status_badge": "Спортивные вершины",
             "description": "Топ-40 спортивных аниме (бокс, бег, баскетбол, волейбол, гонки) по Honest CQI.",
             "target_count": 40,
-            "pred": lambda x: "Sports" in (x.get("genres") or []) or "grounded_sports" in (x.get("tropes") or []),
+            "pred": lambda x: "Sports" in (x.get("genres") or []),
         },
         {
             "id": "iyashikei",
@@ -776,11 +805,21 @@ def main():
             "season": None,
             "status": "Themed Shelf",
             "status_badge": "Ияшикей и Slice of Life",
-            "description": "Топ-50 уютных и атмосферных историй повседневности по Honest CQI.",
+            "description": "Топ-50 по-настоящему уютных историй и ияшикей (без бокса, экшена, триллеров и тяжёлых драм) по Honest CQI.",
             "target_count": 50,
             "pred": lambda x: (
-                "Slice of Life" in (x.get("genres") or [])
-                or "iyashikei_comfort" in (x.get("tropes") or [])
+                (
+                    any("iyashikei" in str(t).lower() for t in (x.get("tags_top") or []))
+                    or (
+                        "iyashikei_comfort" in (x.get("tropes") or [])
+                        and not bool({"Action", "Sports", "Thriller", "Horror", "Drama"} & set(x.get("genres") or []))
+                    )
+                    or (
+                        "Slice of Life" in (x.get("genres") or [])
+                        and not bool({"Action", "Sports", "Thriller", "Psychological", "Horror", "Drama"} & set(x.get("genres") or []))
+                    )
+                )
+                and not bool({"Action", "Sports", "Thriller", "Horror"} & set(x.get("genres") or []))
             ),
         },
     ]
@@ -841,7 +880,7 @@ def main():
 
     # Enrich manifest with clean English localization (100% RU/EN hero parity)
     en_manifest_map = {
-        "all-time": ("All-Time Top-500", "Golden Canon", "Top 500 anime in history by Honest CQI v1.12: 5-platform zero-drift calibration (MAL, AniList, Bangumi, AniDB, Filmarks), sequel funnel adjustment, and 2-model blind LLM-ABSA ensemble."),
+        "all-time": ("All-Time Top-500", "Golden Canon", "Top 500 anime in history by Honest CQI v1.13: 5-platform zero-drift calibration (MAL, AniList, Bangumi, AniDB, Filmarks), sequel funnel adjustment, and 2-model blind LLM-ABSA ensemble."),
         "2026-winter": ("Winter 2026", "Season Finished", "Winter 2026 audit: Journal with Witch, Oshi no Ko S3, Medalist S2, Hell's Paradise S2, Frieren S2, and Jujutsu Kaisen S3."),
         "2026-spring": ("Spring 2026", "Season Finished", "Spring 2026 audit: Re:ZERO S4, Witch Hat Atelier, Lord of the Mysteries Specials, Ice Wall, and Daemons of the Shadow Realm."),
         "2026-summer": ("Summer 2026", "Canonical Audit", "Canonical Summer 2026 audit: Re:ZERO S4, Steel Ball Run, Bleach TYBW, False Memory, Mushoku Tensei S3, and Link Click S3."),
@@ -853,7 +892,8 @@ def main():
         "2022-year": ("2022 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2022: Kaguya-sama S3, The First Slam Dunk, Bocchi the Rock!, Made in Abyss S2, and Summertime Rendering."),
         "2021-year": ("2021 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2021: Fruits Basket Final, Gintama The Final, Link Click, Odd Taxi, and 86 Part 2."),
         "2020-year": ("2020 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2020: Kingdom S3, Kaguya-sama S2, Heaven Official's Blessing, Haikyu!! To the Top, and Attack on Titan Final."),
-        "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-130 anime of the 2010s by Honest CQI v1.12 (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
+        "2019-year": ("2019 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2019: Vinland Saga, Attack on Titan S3 Part 2, Mob Psycho 100 II, Kaguya-sama, The Promised Neverland, and Demon Slayer."),
+        "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-130 anime of the 2010s by Honest CQI v1.13 (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
         "era-2000s": ("2000–2009 Era", "Cult 2000s", "Top-50 classics of the 2000s (Clannad: After Story, FMA: Brotherhood, Monster, NANA, Gintama, Gurren Lagann, Mushishi, Code Geass)."),
         "era-classic": ("1970–1999 Classics", "Foundations", "Top-30 timeless classics before 2000 (LoGH, Ashita no Joe 2, Cowboy Bebop, GTO, Berserk, End of Evangelion, Utena)."),
         "movies-top": ("Top-100 Movies", "Films & Specials", "100 highest-ranked anime films and specials across the verified archive with zero drift vs All-Time."),
@@ -942,6 +982,9 @@ def main():
                     "peak_adj": it.get("peak_adj"),
                     "niche_adj": it.get("niche_adj"),
                     "is_hidden_gem": bool(it.get("is_hidden_gem")),
+                    "is_mv_or_short": bool(it.get("is_mv_or_short")),
+                    "confidence_score": it.get("confidence_score"),
+                    "confidence_tier": it.get("confidence_tier") or "medium",
                     "preset_scores": {
                         pk: {"cqi": pv.get("cqi"), "cqi_rank": pv.get("cqi_rank"), "delta": pv.get("delta")}
                         for pk, pv in (it.get("preset_scores") or {}).items()
@@ -1029,6 +1072,9 @@ def main():
             "country": x.get("country") or "JP",
             "is_donghua": bool(x.get("is_donghua")),
             "is_hidden_gem": bool(x.get("is_hidden_gem")),
+            "is_mv_or_short": bool(x.get("is_mv_or_short")),
+            "confidence_score": x.get("confidence_score"),
+            "confidence_tier": x.get("confidence_tier") or "medium",
             "cqi": x.get("cqi"),
             "cqi_rank": x.get("cqi_rank"),
             "mal_score": x.get("mal_score"),

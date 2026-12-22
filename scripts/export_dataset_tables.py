@@ -89,6 +89,9 @@ def _flatten_row(it: Dict[str, Any]) -> Dict[str, Any]:
         "absa_source": str(it.get("absa_source") or ""),
         "absa_disagreement": _safe_float(it.get("absa_disagreement")),
         "absa_models": "|".join(str(m) for m in (it.get("absa_models") or [])),
+        "confidence_score": int(it["confidence_score"]) if it.get("confidence_score") is not None else None,
+        "confidence_tier": str(it.get("confidence_tier") or ""),
+        "is_mv_or_short": bool(it.get("is_mv_or_short")),
         "timeline_trend": _safe_float(it.get("timeline_trend")),
         "collections": "|".join(str(c) for c in (it.get("collections") or [])),
         "url": f"https://artemchik103.github.io/animetop/anime/{int(it.get('mal_id') or it.get('id') or 0)}/",
@@ -172,7 +175,7 @@ def main() -> None:
     mb = (full_niche.get("bootstrap_2000") or {}).get("mal_plus_rev_vs_mal") or {}
     ed = (full_all.get("bootstrap_2000") or {}).get("west_plus_editorial_vs_mal") or {}
     live_stats = {
-        "version": "1.12",
+        "version": "1.13",
         "catalogCount": len(catalog),
         "collectionsCount": len(json.load(open(os.path.join(BASE_DIR, "public", "data", "collections_manifest.json"), encoding="utf-8"))),
         "allFivePlatforms": sum(1 for x in catalog if len((x.get("cultural") or {}).get("observed_platforms") or []) >= 5),

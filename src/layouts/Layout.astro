@@ -136,31 +136,92 @@ import '../styles/global.css';
    const quickPages = [
      { title: 'Dashboard (Seasons & All-Time)', sub: 'Main Honest CQI ranking', href: `${base}/`, badge: 'PAGE' },
      { title: 'Global Catalog', sub: 'Filter full archive + Winter 2027 radar', href: `${base}/catalog/`, badge: 'PAGE' },
+     { title: 'Genres & Eras Map', sub: 'Decade trends, East−West gap & studio metrics', href: `${base}/insights/`, badge: 'MAP' },
      { title: 'Franchises Hub', sub: 'Chronological watch orders & funnel curves', href: `${base}/franchises/`, badge: 'PAGE' },
      { title: 'Creators Hub', sub: 'Directors, composers, writers & studio duos', href: `${base}/creators/`, badge: 'PAGE' },
      { title: 'Open Validation Lab', sub: 'Pareto curves, bootstrap CIs & ABSA v2 audit', href: `${base}/lab/`, badge: 'PAGE' },
      { title: '1v1 Arena & Higher/Lower Quiz', sub: 'Compare titles or test your CQI intuition', href: `${base}/versus/`, badge: 'GAME' },
-      { title: 'Tier-List Maker (PNG)', sub: 'Build S/A/B/C/D tiers & export 1200x630 PNG', href: `${base}/tierlist/`, badge: 'TOOL' },
-      { title: '5D Similarity Graph Explorer', sub: 'Interactive cluster map of similar anime', href: `${base}/explore/`, badge: 'GRAPH' },
-      { title: 'Privacy Policy', sub: 'Zero tracking & local-first guarantees', href: `${base}/privacy/`, badge: 'INFO' },
+     { title: 'Tier-List Maker (PNG)', sub: 'Build S/A/B/C/D tiers & export 1200x630 PNG', href: `${base}/tierlist/`, badge: 'TOOL' },
+     { title: '5D Similarity Graph Explorer', sub: 'Interactive cluster map of similar anime', href: `${base}/explore/`, badge: 'GRAPH' },
+     { title: 'Short Gems (≤13 eps)', sub: 'One-evening series shelf', href: `${base}/?col=short-gems`, badge: 'SHELF' },
+     { title: 'Psychological & Mystery', sub: 'Thrillers, detectives & mind games shelf', href: `${base}/?col=psych-mystery`, badge: 'SHELF' },
+     { title: 'Sci-Fi & Mecha', sub: 'Space opera, cyberpunk & mecha shelf', href: `${base}/?col=scifi-cyberpunk`, badge: 'SHELF' },
+     { title: 'Sports Drama', sub: 'Boxing, running, baseball & racing shelf', href: `${base}/?col=grounded-sports`, badge: 'SHELF' },
+     { title: 'Iyashikei & Comfort', sub: 'Cozy slice-of-life shelf', href: `${base}/?col=iyashikei`, badge: 'SHELF' },
+     { title: 'Privacy Policy', sub: 'Zero tracking & local-first guarantees', href: `${base}/privacy/`, badge: 'INFO' },
      { title: 'Developers & Embed Builder', sub: 'API v1 playground, iframe widget & SVG badges', href: `${base}/developers/`, badge: 'API' },
    ];
+   const SYNONYMS: Record<string, string[]> = {
+     'таймлуп': ['time_loop', 'time manipulation', 'time'],
+     'петля': ['time_loop', 'time manipulation'],
+     'уют': ['iyashikei_comfort', 'iyashikei', 'slice of life'],
+     'комфорт': ['iyashikei_comfort', 'iyashikei'],
+     'ияшикей': ['iyashikei_comfort', 'iyashikei'],
+     'космос': ['space', 'sci-fi'],
+     'киберпанк': ['cyberpunk', 'sci-fi'],
+     'меха': ['mecha'],
+     'детектив': ['mystery_detective', 'mystery', 'thriller'],
+     'политика': ['political_drama', 'politics'],
+     'спорт': ['grounded_sports', 'sports'],
+     'психология': ['psychological'],
+     'философия': ['philosophical'],
+     'война': ['war_military', 'military'],
+     'антигерой': ['anti_hero', 'anti-hero'],
+     'культивация': ['cultivation_donghua', 'cultivation'],
+   };
    function escHtml(s: string) {
      return String(s || '').replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c] || c));
    }
    function renderCp(qRaw: string) {
      if (!cpResults) return;
      const q = qRaw.trim().toLowerCase();
-     const pages = quickPages.filter((p) => !q || `${p.title} ${p.sub}`.toLowerCase().includes(q));
+     const pages = quickPages.filter((p) => !q || `${p.title} ${p.sub}`.toLowerCase().includes(q)).slice(0, q ? 8 : 6);
+     const likeMatch = q.match(/^(?:как|like|similar to)\s+(.{2,})$/i);
+     let html = '';
+     if (likeMatch && cpData?.length) {
+       const needle = likeMatch[1].trim();
+       const anchor = cpData.find((it) => `${it.en || ''} ${it.ru || ''}`.toLowerCase().includes(needle));
+       if (anchor) {
+         const sims = new Set((anchor.similar_to || []).map((s: string) => s.toLowerCase()));
+         const ag = new Set(anchor.genres || []);
+         const at = new Set(anchor.tropes || []);
+         const scored = cpData
+           .filter((it) => String(it.mal_id || it.id) !== String(anchor.mal_id || anchor.id))
+           .map((it) => {
+             let sc = 0;
+             if (sims.has(String(it.en || '').toLowerCase())) sc += 5;
+             sc += (it.genres || []).filter((g: string) => ag.has(g)).length * 0.7;
+             sc += (it.tropes || []).filter((t: string) => at.has(t)).length * 0.8;
+             sc += Number(it.cqi_rank ?? 7) * 0.05;
+             return { it, sc };
+           })
+           .sort((a, b) => b.sc - a.sc)
+           .slice(0, 8);
+         html += `<div class="px-3 py-1.5 text-[10px] font-mono text-emerald-300">Similar to: ${escHtml(anchor.en)}</div>`;
+         for (const { it } of scored) {
+           const mid = it.mal_id || it.id;
+           html += `<a href="${base}/anime/${mid}/" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-slate-800/80 transition"><div class="min-w-0"><div class="font-semibold text-white truncate">${escHtml(it.en)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml((it.genres || []).slice(0, 3).join(' • '))}</div></div><span class="font-mono font-bold text-emerald-400 shrink-0">CQI ${Number(it.cqi_rank ?? 0).toFixed(2)}</span></a>`;
+         }
+         cpResults.innerHTML = html;
+         return;
+       }
+     }
+     const tokens = [q];
+     for (const [k, vals] of Object.entries(SYNONYMS)) {
+       if (q && q.includes(k)) tokens.push(...vals);
+     }
      const hits = (cpData || [])
-       .filter((it) => !q || `${it.en || ''} ${it.ru || ''} ${it.studio || ''} ${it.mal_id || ''}`.toLowerCase().includes(q))
+       .filter((it) => {
+         if (!q) return true;
+         const blob = `${it.en || ''} ${it.ru || ''} ${it.studio || ''} ${it.mal_id || ''} ${(it.genres || []).join(' ')} ${(it.tropes || []).join(' ')} ${(it.tags_top || []).join(' ')}`.toLowerCase();
+         return tokens.some((tok) => tok && blob.includes(tok));
+       })
        .slice(0, q ? 10 : 6);
      const staffHits = q
        ? (cpStaff || [])
            .filter((st) => `${st.n || ''} ${st.k || ''}`.toLowerCase().includes(q))
            .slice(0, 5)
        : [];
-     let html = '';
      for (const p of pages) {
        html += `<a href="${p.href}" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-slate-800/80 transition"><div class="min-w-0"><div class="font-bold text-slate-100 truncate">${escHtml(p.title)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml(p.sub)}</div></div><span class="rounded bg-indigo-500/20 text-indigo-300 font-mono text-[9px] px-1.5 py-0.5 border border-indigo-500/30 shrink-0">${p.badge}</span></a>`;
      }

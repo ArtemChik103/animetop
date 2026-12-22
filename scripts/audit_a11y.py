@@ -26,6 +26,8 @@ ROUTES = [
     "/en/",
     "/catalog/",
     "/en/catalog/",
+    "/insights/",
+    "/en/insights/",
     "/franchises/",
     "/en/franchises/",
     "/creators/",

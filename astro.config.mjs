@@ -299,7 +299,7 @@ function optimizeDistAssets() {
             openapi: '3.1.0',
             info: {
               title: 'AnimeTop Honest CQI API',
-              version: '1.12.0',
+              version: '1.13.0',
               description: 'Read-only static JSON, CSV & Parquet API providing zero-drift 5-platform anime rankings, two-model 5D blind ABSA profiles, SVG badges, and embed widgets.',
               license: { name: 'MIT', url: 'https://github.com/ArtemChik103/animetop/blob/master/LICENSE' },
             },
@@ -344,7 +344,7 @@ function optimizeDistAssets() {
             JSON.stringify(
               {
                 name: 'AnimeTop — Honest CQI',
-                version: '1.12.0',
+                version: '1.13.0',
                 titles_count: compactCatalog.length,
                 all_five_platforms: catalog.filter((x) => (x.cultural?.observed_platforms?.length || 0) >= 5).length,
                 why_loved_count: catalog.filter((x) => Boolean(x.why_loved)).length,
@@ -387,6 +387,8 @@ function optimizeDistAssets() {
           `${urlBase}/en/`,
           `${urlBase}/catalog/`,
           `${urlBase}/en/catalog/`,
+          `${urlBase}/insights/`,
+          `${urlBase}/en/insights/`,
           `${urlBase}/franchises/`,
           `${urlBase}/en/franchises/`,
           `${urlBase}/creators/`,

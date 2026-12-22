@@ -5,6 +5,7 @@
   let {
     animeList = [],
     density = 'comfortable', // 'compact' | 'comfortable' | 'detailed'
+    lang = 'ru',
     bookmarks = [],
     compareIds = [],
     onSelectAnime = null,
@@ -15,9 +16,9 @@
 
   function aspectVal(aspects, key) {
     const v = aspects?.[key];
-    if (v === undefined || v === null) return 'Н/Д';
+    if (v === undefined || v === null) return lang === 'en' ? 'N/A' : 'Н/Д';
     const num = typeof v === 'object' ? v.score : v;
-    if (num === undefined || num === null) return 'Н/Д';
+    if (num === undefined || num === null) return lang === 'en' ? 'N/A' : 'Н/Д';
     return Number(num).toFixed(1);
   }
 
@@ -37,15 +38,15 @@
 
 {#if animeList.length === 0}
   <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-12 text-center shadow-xl">
-    <div class="text-sm font-bold text-slate-300">По выбранным фильтрам тайтлы не найдены</div>
-    <p class="text-xs text-slate-500 mt-1">Попробуйте изменить поисковый запрос или сбросить фильтры.</p>
+    <div class="text-sm font-bold text-slate-300">{lang === 'en' ? 'No titles match these filters' : 'По выбранным фильтрам тайтлы не найдены'}</div>
+    <p class="text-xs text-slate-400 mt-1">{lang === 'en' ? 'Try changing the search query or resetting filters.' : 'Попробуйте изменить поисковый запрос или сбросить фильтры.'}</p>
     {#if onResetFilters}
       <button
         type="button"
         onclick={onResetFilters}
         class="mt-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-xs font-semibold text-white transition cursor-pointer"
       >
-        Сбросить все фильтры
+        {lang === 'en' ? 'Reset all filters' : 'Сбросить все фильтры'}
       </button>
     {/if}
   </div>
@@ -64,7 +65,7 @@
                 #{item.rank}
               </span>
               {#if item.is_donghua || item.country === 'CN'}
-                <span class="rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-300 border border-rose-500/40" title="Китайская анимация (Дунхуа)">ДУНХУА</span>
+                <span class="rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-300 border border-rose-500/40" title={lang === 'en' ? 'Chinese animation (Donghua)' : 'Китайская анимация (Дунхуа)'}>{lang === 'en' ? 'DONGHUA' : 'ДУНХУА'}</span>
               {/if}
               {#if item.is_dpp_diverse_pick}
                 <span class="rounded bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-bold text-indigo-300 border border-indigo-500/40">DPP</span>

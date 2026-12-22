@@ -184,6 +184,9 @@ def test_static_seo_anime_pages_generated():
     assert os.path.isfile(os.path.join(dist_dir, "developers", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "privacy", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "en", "privacy", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "insights", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "en", "insights", "index.html"))
+    assert 'lang="en"' in open(os.path.join(dist_dir, "en", "insights", "index.html"), encoding="utf-8").read()
     assert 'lang="en"' in open(os.path.join(dist_dir, "en", "privacy", "index.html"), encoding="utf-8").read()
     assert os.path.isfile(os.path.join(dist_dir, "llms.txt"))
     assert "Honest CQI" in open(os.path.join(dist_dir, "llms.txt"), encoding="utf-8").read()
@@ -213,12 +216,19 @@ def test_static_seo_anime_pages_generated():
         "iyashikei_top.json",
     ):
         assert os.path.isfile(os.path.join(dist_dir, "data", "collections", themed_file)), f"Missing {themed_file}"
+    assert os.path.isfile(os.path.join(dist_dir, "data", "collections", "year_2019.json"))
     manifest_data = json.load(open(os.path.join(dist_dir, "data", "collections_manifest.json"), encoding="utf-8"))
-    assert len(manifest_data) >= 23, f"Expected >=23 collections, got {len(manifest_data)}"
+    assert len(manifest_data) >= 24, f"Expected >=24 collections, got {len(manifest_data)}"
+    # Verify pure themed shelves & zero MV/promo leaks
+    iya_top = json.load(open(os.path.join(dist_dir, "data", "collections", "iyashikei_top.json"), encoding="utf-8"))
+    assert all("Sports" not in (x.get("genres") or []) and "Action" not in (x.get("genres") or []) for x in iya_top[:10])
+    cat_idx = json.load(open(os.path.join(dist_dir, "data", "catalog_index.json"), encoding="utf-8"))
+    assert all("confidence_tier" in x and "confidence_score" in x for x in cat_idx[:20])
+    assert all(str(x.get("mal_id")) not in {"55016", "42984", "60988", "10204080", "58477"} for x in cat_idx)
     home_html = open(os.path.join(dist_dir, "index.html"), encoding="utf-8").read()
     assert 'rel="canonical"' in home_html and 'property="og:url"' in home_html and 'hreflang="en"' in home_html
     sm = open(os.path.join(dist_dir, "sitemap.xml"), encoding="utf-8").read()
-    for path_seg in ("/en/", "/catalog/", "/en/catalog/", "/franchises/", "/creators/", "/lab/", "/versus/", "/tierlist/", "/explore/", "/developers/", "/privacy/", "/en/privacy/", "/llms.txt", "/anime/820/", "/en/anime/820/"):
+    for path_seg in ("/en/", "/catalog/", "/en/catalog/", "/insights/", "/en/insights/", "/franchises/", "/creators/", "/lab/", "/versus/", "/tierlist/", "/explore/", "/developers/", "/privacy/", "/en/privacy/", "/llms.txt", "/anime/820/", "/en/anime/820/"):
         assert path_seg in sm, f"{path_seg} missing from sitemap.xml"
     # Ensure zero dead .jpg poster refs and zero double base prefixes in built HTML/JS/JSON
     import re
@@ -239,7 +249,7 @@ def test_static_seo_anime_pages_generated():
     for fname in ("index.json", "catalog.json", "top50.json", "lookup.json", "anilist-lookup.json", "east-lookup.json", "summary.json"):
         assert os.path.isfile(os.path.join(api_dir, fname)), f"Missing API v1 endpoint: {fname}"
     summary_data = json.load(open(os.path.join(api_dir, "summary.json"), encoding="utf-8"))
-    assert summary_data.get("version") == "1.12.0" and summary_data.get("titles_count", 0) >= 900
+    assert summary_data.get("version") == "1.13.0" and summary_data.get("titles_count", 0) >= 950
     east_l = json.load(open(os.path.join(api_dir, "east-lookup.json"), encoding="utf-8"))
     assert len(east_l.get("bangumi") or {}) >= 400
     assert len(east_l.get("anidb") or {}) >= 350

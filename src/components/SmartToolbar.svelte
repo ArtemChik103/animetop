@@ -110,7 +110,7 @@
         type="button"
         onclick={() => viewMode = 'clash'}
         class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'clash' ? 'bg-amber-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
-        title="Витрина «Восток vs Запад» — главные расхождения знатоков и MAL"
+        title={lang === 'en' ? 'East vs West — biggest connoisseur vs MAL gaps' : 'Витрина «Восток vs Запад» — главные расхождения знатоков и MAL'}
       >
         <span>{tr(lang, 'viewClash')}</span>
       </button>
@@ -119,7 +119,7 @@
         type="button"
         onclick={() => viewMode = 'timetest'}
         class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'timetest' ? 'bg-cyan-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
-        title="Проверка временем — кто вырос и кто остыл на реальных рецензиях 2006–2026"
+        title={lang === 'en' ? 'Test of Time — risers & coolers across 2006–2026 dated reviews' : 'Проверка временем — кто вырос и кто остыл на реальных рецензиях 2006–2026'}
       >
         <span>{tr(lang, 'viewTime')}</span>
       </button>
@@ -128,7 +128,7 @@
         type="button"
         onclick={() => viewMode = 'hyperadar'}
         class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'hyperadar' ? 'bg-rose-700 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
-        title="Карта 2×2: разрыв Восток−Запад × тренд рецензий во времени"
+        title={lang === 'en' ? '2×2 Map: East−West gap × review trend slope' : 'Карта 2×2: разрыв Восток−Запад × тренд рецензий во времени'}
       >
         <span>{tr(lang, 'viewHypeRadar')}</span>
       </button>
@@ -169,7 +169,7 @@
         type="button"
         onclick={onOpenQuiz}
         class="flex items-center gap-1.5 rounded-xl border border-indigo-700/60 bg-indigo-950/70 px-3 py-1.5 text-xs font-semibold text-indigo-300 hover:text-white hover:bg-indigo-900/60 transition shadow-sm cursor-pointer"
-        title="Настроить личные предпочтения через байесовский бандит"
+        title={lang === 'en' ? 'Tune personal taste weights via Bayesian bandit' : 'Настроить личные предпочтения через байесовский бандит'}
       >
         <span>{tr(lang, 'toolQuiz')}</span>
       </button>
@@ -178,7 +178,7 @@
         type="button"
         onclick={onOpenDag}
         class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-600 transition cursor-pointer"
-        title="Открыть граф франшиз и дисконт сиквелов"
+        title={lang === 'en' ? 'Open franchise DAG & sequel attrition discounts' : 'Открыть граф франшиз и дисконт сиквелов'}
       >
         <span>{tr(lang, 'toolDag')}</span>
       </button>
@@ -187,7 +187,7 @@
         type="button"
         onclick={onOpenRadar}
         class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-600 transition cursor-pointer"
-        title="Открыть 5D радар совместимости вкусов"
+        title={lang === 'en' ? 'Open 5D taste compatibility radar' : 'Открыть 5D радар совместимости вкусов'}
       >
         <span>{tr(lang, 'toolRadar')}</span>
       </button>
@@ -308,7 +308,7 @@
           type="button"
           aria-pressed={activePreset === 'curator'}
           onclick={() => (activePreset = 'curator')}
-          title="Кураторский CQI v1.12 (ядро v1.2): Знатоки 65% (до 75%) / Запад 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (до +0.28), критики до 28%, живой ранг (0.40·SE)"
+          title={lang === 'en' ? 'Curator CQI v1.13 (core v1.2): Connoisseurs 65% (up to 75%) / West 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (up to +0.28), critics up to 28%, live rank (0.40·SE)' : 'Кураторский CQI v1.13 (ядро v1.2): Знатоки 65% (до 75%) / Запад 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (до +0.28), критики до 28%, живой ранг (0.40·SE)'}
           class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer whitespace-nowrap {activePreset === 'curator'
             ? 'bg-emerald-700 text-white shadow'
             : 'text-slate-400 hover:text-slate-200'}"

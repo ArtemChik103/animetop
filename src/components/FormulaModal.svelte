@@ -27,7 +27,7 @@
     <button
       class="fixed inset-0 w-full h-full cursor-default -z-10 bg-transparent border-0"
       onclick={onClose}
-      aria-label="Закрыть"
+      aria-label={lang === 'en' ? 'Close' : 'Закрыть'}
     ></button>
 
     <div class="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-slate-700/80 bg-[#0f172a] shadow-2xl text-slate-200 overflow-hidden">
@@ -46,7 +46,9 @@
               </span>
             </h2>
             <p class="text-xs text-slate-400">
-              ECDF/MAD-Z калибровка, воронка франшиз, темпоральное сжатие, реальные статусы и Out-of-Time валидация
+              {lang === 'en'
+                ? 'ECDF/MAD-Z calibration, franchise funnel, temporal shrinkage, real retention & Out-of-Time validation'
+                : 'ECDF/MAD-Z калибровка, воронка франшиз, темпоральное сжатие, реальные статусы и Out-of-Time валидация'}
             </p>
           </div>
         </div>
@@ -54,7 +56,7 @@
         <button
           onclick={onClose}
           class="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white transition"
-          title="Закрыть"
+          title={lang === 'en' ? 'Close' : 'Закрыть'}
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -79,14 +81,14 @@
       </div>
 
       <div class="flex items-center justify-between border-t border-slate-800 bg-slate-900/90 px-6 py-3.5">
-        <div class="text-[11px] text-slate-500 font-mono">
-          AnimeTop Honest CQI • Верифицировано на OOT 2019–2022 → 2026
+        <div class="text-[11px] text-slate-400 font-mono">
+          {lang === 'en' ? 'AnimeTop Honest CQI • Verified on OOT 2019–2022 → 2026' : 'AnimeTop Honest CQI • Верифицировано на OOT 2019–2022 → 2026'}
         </div>
         <button
           onclick={onClose}
           class="rounded-xl bg-slate-800 hover:bg-slate-700 px-4 py-1.5 text-xs font-bold text-white transition shadow-sm"
         >
-          Закрыть
+          {lang === 'en' ? 'Close' : 'Закрыть'}
         </button>
       </div>
     </div>

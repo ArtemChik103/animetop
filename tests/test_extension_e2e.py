@@ -87,15 +87,15 @@ def test_extension_bangumi_overlay():
       }}
     }};
     """
-    html = '<!doctype html><html><body><a href="https://bgm.tv/subject/400602">葬送のフリーレン</a></body></html>'
+    html = '<!doctype html><html><head><meta charset="utf-8"></head><body><a href="https://bgm.tv/subject/400602">葬送のフリーレン</a></body></html>'
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome", headless=True)
         page = browser.new_page()
-        page.route("https://bgm.tv/subject/400602", lambda r: r.fulfill(status=200, content_type="text/html", body=html))
+        page.route("https://bgm.tv/subject/400602", lambda r: r.fulfill(status=200, content_type="text/html; charset=utf-8", body=html))
         page.goto("https://bgm.tv/subject/400602")
         page.add_script_tag(content=stub)
         page.add_script_tag(content=src)
-        page.wait_for_timeout(300)
+        page.get_by_text("CQI 8.95").wait_for(state="visible", timeout=5000)
         assert page.locator("#animetop-honest-cqi-overlay-host").is_visible()
         assert "CQI 8.95" in page.locator("body").inner_text()
         browser.close()

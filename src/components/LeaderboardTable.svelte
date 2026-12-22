@@ -207,6 +207,14 @@
                       {#if item.is_review_bombed}
                         <span class="rounded bg-rose-500/20 px-1.5 py-0.2 text-[9px] font-bold text-rose-400 border border-rose-500/40" title={lang === 'en' ? 'High score polarization' : 'Аномальная поляризация оценок'}>WAR</span>
                       {/if}
+                      {#if item.confidence_tier}
+                        {@const ct = item.confidence_tier}
+                        {@const cs = item.confidence_score ?? 0}
+                        <span
+                          class="rounded px-1 py-0.2 text-[9px] font-mono font-bold border {ct === 'high' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35' : ct === 'medium' ? 'bg-amber-500/15 text-amber-300 border-amber-500/35' : 'bg-slate-800 text-slate-300 border-slate-600'}"
+                          title={lang === 'en' ? `Data confidence: ${cs}/100 (${ct}) • ${(item.cultural?.observed_platforms || []).length}/5 platforms • ${(item.absa_models || []).length >= 2 ? '2-model ABSA' : (item.absa_is_llm ? '1-model ABSA' : 'Lexicon/none')}` : `Надёжность данных: ${cs}/100 (${ct === 'high' ? 'высокая' : ct === 'medium' ? 'средняя' : 'предварительная'}) • ${(item.cultural?.observed_platforms || []).length}/5 платформ • ${(item.absa_models || []).length >= 2 ? '2-мод. ABSA' : (item.absa_is_llm ? '1-мод. ABSA' : 'без LLM-ABSA')}`}
+                        >{ct === 'high' ? '●H' : ct === 'medium' ? '◐M' : '○L'}</span>
+                      {/if}
                     </div>
                     <button
                       type="button"

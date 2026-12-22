@@ -72,7 +72,7 @@ jobs:
             python scripts/fetch_season_candidates.py --season WINTER --year 2027 --limit 120 || true
           fi
 
-      - name: Rebuild all 23 Honest CQI collections & export CSV/Parquet
+      - name: Rebuild all 24 Honest CQI collections & export CSV/Parquet
         run: |
           python scripts/build_all_collections.py
           python scripts/export_dataset_tables.py
@@ -104,5 +104,5 @@ jobs:
             - Shikimori RU titles batch
             - Filmarks `data-mark` vote backfill (rate-limited, zero bypass)
             - Rating timeline cache rebuild
-            - All 23 collections rebuilt and verified (`verify_all_requirements.py` + `pytest` core suite)
+            - All 24 collections rebuilt and verified (`verify_all_requirements.py` + `pytest` core suite)
           delete-branch: true

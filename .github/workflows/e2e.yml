@@ -75,28 +75,38 @@ jobs:
       - name: Automated axe-core WCAG 2.1 AA audit
         run: python scripts/audit_a11y.py --fail-on serious
 
-      - name: Lighthouse Desktop & Mobile performance budget check (gzip)
+      - name: Lighthouse Desktop & Mobile 4-category audit (gzip)
         run: |
           python scripts/serve_dist_gzip.py --dir dist --port 4321 &
           SRV_PID=$!
           sleep 2
-          npx --yes lighthouse http://127.0.0.1:4321/ --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance --output=json --output-path=/tmp/lh_desk.json --quiet || true
-          npx --yes lighthouse http://127.0.0.1:4321/ --chrome-flags="--headless --no-sandbox" --only-categories=performance --output=json --output-path=/tmp/lh_mob.json --quiet || true
+          npx --yes lighthouse http://127.0.0.1:4321/ --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh_desk.json --quiet || true
+          npx --yes lighthouse http://127.0.0.1:4321/ --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh_mob.json --quiet || true
           kill $SRV_PID || true
           python -c "
           import json, os, sys
           errs = []
-          for lbl, fp, min_score in (('Desktop', '/tmp/lh_desk.json', 95), ('Mobile', '/tmp/lh_mob.json', 92)):
+          for lbl, fp, min_perf in (('Desktop', '/tmp/lh_desk.json', 95), ('Mobile', '/tmp/lh_mob.json', 92)):
               if not os.path.exists(fp):
                   print(f'Lighthouse {lbl} report unavailable; skipping hard gate.')
                   continue
               d = json.load(open(fp))
-              score = round((d['categories']['performance']['score'] or 0) * 100)
+              cats = d['categories']
+              perf = round((cats['performance']['score'] or 0) * 100)
+              a11y = round((cats['accessibility']['score'] or 0) * 100)
+              bp = round((cats['best-practices']['score'] or 0) * 100)
+              seo = round((cats['seo']['score'] or 0) * 100)
               cls = d['audits'].get('cumulative-layout-shift', {}).get('numericValue', 0)
               fcp = d['audits'].get('first-contentful-paint', {}).get('numericValue', 0)
-              print(f'Lighthouse {lbl}: perf={score}/100, FCP={fcp:.0f}ms, CLS={cls:.4f}')
-              if score < min_score:
-                  errs.append(f'{lbl} performance regression: {score}/100 (< {min_score})')
+              print(f'Lighthouse {lbl}: perf={perf}/100, a11y={a11y}/100, bp={bp}/100, seo={seo}/100, FCP={fcp:.0f}ms, CLS={cls:.4f}')
+              if perf < min_perf:
+                  errs.append(f'{lbl} performance regression: {perf}/100 (< {min_perf})')
+              if a11y < 95:
+                  errs.append(f'{lbl} accessibility regression: {a11y}/100 (< 95)')
+              if bp < 95:
+                  errs.append(f'{lbl} best-practices regression: {bp}/100 (< 95)')
+              if seo < 95:
+                  errs.append(f'{lbl} seo regression: {seo}/100 (< 95)')
               if cls > 0.1:
                   errs.append(f'{lbl} CLS regression: {cls}')
                   for it in d['audits'].get('layout-shifts', {}).get('details', {}).get('items', [])[:5]:

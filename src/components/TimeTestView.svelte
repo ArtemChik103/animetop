@@ -85,28 +85,30 @@
         </div>
 
         <select
-          aria-label="Минимальный интервал лет"
+          aria-label={lang === 'en' ? 'Minimum history span' : 'Минимальный интервал лет'}
           bind:value={minSpanYears}
           class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-200 focus:border-cyan-400 focus:outline-none"
         >
-          <option value={2}>≥ 2 лет истории</option>
-          <option value={3}>≥ 3 лет истории</option>
-          <option value={5}>≥ 5 лет истории</option>
-          <option value={10}>≥ 10 лет истории</option>
+          <option value={2}>{lang === 'en' ? '≥ 2 years span' : '≥ 2 лет истории'}</option>
+          <option value={3}>{lang === 'en' ? '≥ 3 years span' : '≥ 3 лет истории'}</option>
+          <option value={5}>{lang === 'en' ? '≥ 5 years span' : '≥ 5 лет истории'}</option>
+          <option value={10}>{lang === 'en' ? '≥ 10 years span' : '≥ 10 лет истории'}</option>
         </select>
       </div>
     </div>
 
     <div class="mt-3 text-[11px] font-mono text-slate-400">
-      Тайтлов с историей ≥ {minSpanYears} лет: <strong class="text-white">{entries.length}</strong> •
-      Выросли: <strong class="text-emerald-300">{growers.length}</strong> •
-      Остыли: <strong class="text-rose-300">{coolers.length}</strong>
+      {lang === 'en' ? `Titles with ≥ ${minSpanYears} yrs:` : `Тайтлов с историей ≥ ${minSpanYears} лет:`} <strong class="text-white">{entries.length}</strong> •
+      {lang === 'en' ? 'Risers:' : 'Выросли:'} <strong class="text-emerald-300">{growers.length}</strong> •
+      {lang === 'en' ? 'Coolers:' : 'Остыли:'} <strong class="text-rose-300">{coolers.length}</strong>
     </div>
   </div>
 
   {#if entries.length === 0}
     <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-10 text-center text-sm text-slate-400">
-      Нет тайтлов с достаточной многолетней историей рецензий в текущем срезе. Попробуйте «Весь каталог» или уменьшите интервал лет.
+      {lang === 'en'
+        ? 'No titles with sufficient multi-year review history in this slice. Try "Full Catalog" or shorten the year span.'
+        : 'Нет тайтлов с достаточной многолетней историей рецензий в текущем срезе. Попробуйте «Весь каталог» или уменьшите интервал лет.'}
     </div>
   {:else}
     <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
