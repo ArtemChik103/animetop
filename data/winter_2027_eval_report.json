@@ -3,5 +3,22 @@
   "frozen_at": "2026-12-22",
   "sha256": "6d80d74db9ae346ced9a6d16ffe864dc81a5f38822a60611bf9ea3110dd9c5c4",
   "predicted_titles": 37,
-  "note": "Winter 2027 season has not aired yet; evaluation activates automatically once season_2027_winter.json is built."
+  "checkpoints": [
+    {
+      "id": "week2",
+      "label": "Week 2 (mid-Jan 2027)",
+      "status": "pending"
+    },
+    {
+      "id": "week6",
+      "label": "Week 6 (mid-Feb 2027)",
+      "status": "pending"
+    },
+    {
+      "id": "final",
+      "label": "Season Finale (Apr 2027)",
+      "status": "pending"
+    }
+  ],
+  "note": "Winter 2027 season has not aired yet; multi-checkpoint evaluation activates automatically once season_2027_winter.json is built."
 }

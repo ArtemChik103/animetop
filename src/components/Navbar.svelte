@@ -16,6 +16,7 @@
   } = $props();
 
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+  let isMoreOpen = $state(false);
 
   function triggerBlobDownload(content, mimeType, filename) {
     const blob = new Blob([content], { type: mimeType });
@@ -122,57 +123,49 @@
       <SeasonSelector
         {manifest}
         {activeCollectionId}
+        {lang}
         {onSelectCollection}
         {onPrefetchCollection}
       />
 
-      <div class="hidden xl:flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-400">
+      <div class="hidden 2xl:flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-400">
         <span>{tr(lang, 'auditLabel')}: <strong class="text-white font-mono">{animeList.length}</strong> {pluralizeTitles(animeList.length)}</span>
       </div>
  </div>
 
- <!-- Action Buttons -->
- <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-end">
- <a
-        href={`${basePrefix}/franchises/`}
-        class="hidden md:inline-flex items-center gap-1 rounded-xl border border-purple-700/50 bg-purple-950/40 hover:bg-purple-900/50 px-2.5 py-1.5 text-[11px] font-semibold text-purple-200 transition whitespace-nowrap"
-        title="Хаб франшиз и порядок просмотра"
-      >
-        {tr(lang, 'franchises')}
-      </a>
- <a
-        href={`${basePrefix}/creators/`}
-        class="hidden lg:inline-flex items-center gap-1 rounded-xl border border-amber-700/50 bg-amber-950/35 hover:bg-amber-900/45 px-2.5 py-1.5 text-[11px] font-semibold text-amber-200 transition whitespace-nowrap"
-        title="Режиссёры, композиторы и сценаристы"
-      >
-        {tr(lang, 'creators')}
-      </a>
- <a
-        href={`${basePrefix}/lab/`}
-        class="hidden lg:inline-flex items-center gap-1 rounded-xl border border-emerald-700/50 bg-emerald-950/35 hover:bg-emerald-900/45 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-200 transition whitespace-nowrap"
-        title="Открытая лаборатория валидации"
-      >
-        {tr(lang, 'lab')}
-      </a>
- <a
-        href={`${basePrefix}/versus/`}
-        class="hidden xl:inline-flex items-center gap-1 rounded-xl border border-rose-700/50 bg-rose-950/35 hover:bg-rose-900/45 px-2.5 py-1.5 text-[11px] font-semibold text-rose-200 transition whitespace-nowrap"
-        title="1v1 Батл-арена и викторина Honest CQI"
-      >
-        {tr(lang, 'versus')}
-      </a>
- <a
-        href={`${basePrefix}/developers/`}
-        class="hidden xl:inline-flex items-center gap-1 rounded-xl border border-cyan-700/50 bg-cyan-950/35 hover:bg-cyan-900/45 px-2.5 py-1.5 text-[11px] font-semibold text-cyan-200 transition whitespace-nowrap"
-        title="API v1, iframe-виджеты и SVG-бейджи"
-      >
-        {tr(lang, 'developers')}
-      </a>
+ <!-- Action Buttons (strict single-row at 1280px via compact More dropdown) -->
+ <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 shrink-0 justify-end">
+ <div class="relative">
+   <button
+     type="button"
+     onclick={() => (isMoreOpen = !isMoreOpen)}
+     aria-expanded={isMoreOpen}
+     class="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/90 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition whitespace-nowrap cursor-pointer"
+   >
+     <span>{lang === 'en' ? 'Explore' : 'Разделы'}</span>
+     <span class="text-[9px] opacity-75">▾</span>
+   </button>
+   {#if isMoreOpen}
+     <button type="button" aria-label="Close menu" class="fixed inset-0 z-40 cursor-default bg-transparent border-0" onclick={() => (isMoreOpen = false)}></button>
+     <div class="absolute right-0 mt-1.5 z-50 w-52 rounded-2xl border border-slate-700 bg-[#0b1120] p-1.5 shadow-2xl text-xs space-y-0.5">
+       <a href={`${basePrefix}/catalog/`} class="block rounded-xl px-3 py-2 text-cyan-200 hover:bg-slate-800 font-semibold">{tr(lang, 'catalog')}</a>
+       <a href={`${basePrefix}/franchises/`} class="block rounded-xl px-3 py-2 text-purple-200 hover:bg-slate-800 font-semibold">{tr(lang, 'franchises')}</a>
+       <a href={`${basePrefix}/creators/`} class="block rounded-xl px-3 py-2 text-amber-200 hover:bg-slate-800 font-semibold">{tr(lang, 'creators')}</a>
+       <a href={`${basePrefix}/lab/`} class="block rounded-xl px-3 py-2 text-emerald-200 hover:bg-slate-800 font-semibold">{tr(lang, 'lab')}</a>
+       <a href={`${basePrefix}/versus/`} class="block rounded-xl px-3 py-2 text-rose-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? '1v1 Arena & Quiz' : '1v1 Арена и Квиз'}</a>
+       <a href={`${basePrefix}/tierlist/`} class="block rounded-xl px-3 py-2 text-amber-100 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Tier-List Maker' : 'Тир-лист (PNG)'}</a>
+       <a href={`${basePrefix}/explore/`} class="block rounded-xl px-3 py-2 text-indigo-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? '5D Similarity Graph' : 'Граф 5D-сходства'}</a>
+       <div class="my-1 border-t border-slate-800"></div>
+       <a href={`${basePrefix}/developers/`} class="block rounded-xl px-3 py-2 text-cyan-300 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'API & Embeds' : 'API и виджеты'}</a>
+       <a href={`${basePrefix}/privacy/`} class="block rounded-xl px-3 py-2 text-slate-400 hover:bg-slate-800">{lang === 'en' ? 'Privacy Policy' : 'Приватность'}</a>
+     </div>
+   {/if}
+ </div>
  <button
         type="button"
         onclick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))}
         class="hidden sm:inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/90 hover:bg-slate-800 px-2 py-1.5 text-[10px] font-mono text-slate-300 transition cursor-pointer whitespace-nowrap"
-        title="Быстрый поиск по всем 580+ тайтлам (Ctrl+K)"
+        title="Быстрый поиск по всем тайтлам (Ctrl+K)"
         aria-label="Open quick command palette"
       >
         <span>{tr(lang, 'quickSearch')}</span>

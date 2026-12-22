@@ -64,6 +64,7 @@ jobs:
           print(f'Subpath OK! /catalog/index.html = {cat_kb:.1f} KB')
           assert cat_kb < 700, f'Catalog HTML regressed too large: {cat_kb:.1f} KB'
           "
+          ASTRO_BASE=/animetop/ python scripts/check_dist_links.py dist
 
       - name: Build normal root bundle for Playwright E2E tests
         run: pnpm run astro:build
@@ -71,23 +72,25 @@ jobs:
       - name: Run Playwright browser & extension E2E tests
         run: pytest -q tests/test_browser_e2e.py tests/test_extension_e2e.py
 
-      - name: Lighthouse Desktop performance budget check
+      - name: Lighthouse Desktop & Mobile performance budget check
         run: |
           npx --yes http-server dist -p 4321 -s -c-1 &
           SRV_PID=$!
           sleep 2
-          npx --yes lighthouse http://127.0.0.1:4321/ --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance --output=json --output-path=/tmp/lh.json --quiet || true
+          npx --yes lighthouse http://127.0.0.1:4321/ --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance --output=json --output-path=/tmp/lh_desk.json --quiet || true
+          npx --yes lighthouse http://127.0.0.1:4321/ --chrome-flags="--headless --no-sandbox" --only-categories=performance --output=json --output-path=/tmp/lh_mob.json --quiet || true
           kill $SRV_PID || true
           python -c "
           import json, os, sys
-          if not os.path.exists('/tmp/lh.json'):
-              print('Lighthouse report unavailable; skipping hard gate.')
-              sys.exit(0)
-          d = json.load(open('/tmp/lh.json'))
-          score = round((d['categories']['performance']['score'] or 0) * 100)
-          cls = d['audits'].get('cumulative-layout-shift', {}).get('numericValue', 0)
-          fcp = d['audits'].get('first-contentful-paint', {}).get('numericValue', 0)
-          print(f'Lighthouse Desktop: perf={score}/100, FCP={fcp:.0f}ms, CLS={cls:.4f}')
-          assert score >= 85, f'Performance regression: {score}/100'
-          assert cls <= 0.1, f'CLS regression: {cls}'
+          for lbl, fp, min_score in (('Desktop', '/tmp/lh_desk.json', 85), ('Mobile', '/tmp/lh_mob.json', 75)):
+              if not os.path.exists(fp):
+                  print(f'Lighthouse {lbl} report unavailable; skipping hard gate.')
+                  continue
+              d = json.load(open(fp))
+              score = round((d['categories']['performance']['score'] or 0) * 100)
+              cls = d['audits'].get('cumulative-layout-shift', {}).get('numericValue', 0)
+              fcp = d['audits'].get('first-contentful-paint', {}).get('numericValue', 0)
+              print(f'Lighthouse {lbl}: perf={score}/100, FCP={fcp:.0f}ms, CLS={cls:.4f}')
+              assert score >= min_score, f'{lbl} performance regression: {score}/100 (< {min_score})'
+              assert cls <= 0.1, f'{lbl} CLS regression: {cls}'
           "

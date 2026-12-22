@@ -268,6 +268,7 @@ function optimizeDistAssets() {
                   anilist_lookup: `${urlBase}/api/v1/anilist-lookup.json`,
                   east_lookup: `${urlBase}/api/v1/east-lookup.json`,
                   anime_detail: `${urlBase}/api/v1/anime/{mal_id}.json`,
+                  openapi_spec: `${urlBase}/api/v1/openapi.json`,
                   badge_svg: `${urlBase}/badge/{mal_id}.svg`,
                   embed_html: `${urlBase}/embed/{mal_id}/`,
                   rss_feed: `${urlBase}/feed.xml`,
@@ -279,6 +280,42 @@ function optimizeDistAssets() {
             ),
             'utf-8'
           );
+
+          // Emit OpenAPI 3.1.0 specification into dist/api/v1/openapi.json
+          const openapi = {
+            openapi: '3.1.0',
+            info: {
+              title: 'AnimeTop Honest CQI API',
+              version: '1.9.0',
+              description: 'Read-only static JSON API providing zero-drift 5-platform anime rankings, 5D blind ABSA profiles, SVG badges, and embed widgets.',
+              license: { name: 'MIT', url: 'https://github.com/ArtemChik103/animetop/blob/master/LICENSE' },
+            },
+            servers: [{ url: urlBase }],
+            paths: {
+              '/api/v1/index.json': { get: { summary: 'API metadata and endpoint index', responses: { '200': { description: 'OK' } } } },
+              '/api/v1/top50.json': { get: { summary: 'Top-50 All-Time anime by Honest CQI_rank', responses: { '200': { description: 'Array of ranked anime' } } } },
+              '/api/v1/catalog.json': { get: { summary: 'Compact full catalog', responses: { '200': { description: 'Array of catalog entries' } } } },
+              '/api/v1/lookup.json': { get: { summary: 'MAL ID -> CQI & 4-preset lookup map', responses: { '200': { description: 'Dictionary keyed by mal_id' } } } },
+              '/api/v1/anilist-lookup.json': { get: { summary: 'AniList ID -> MAL ID map', responses: { '200': { description: 'Dictionary keyed by AniList ID' } } } },
+              '/api/v1/east-lookup.json': { get: { summary: 'Bangumi / AniDB / Filmarks ID -> MAL ID maps', responses: { '200': { description: 'Platform ID maps' } } } },
+              '/api/v1/anime/{mal_id}.json': {
+                get: {
+                  summary: 'Full Honest CQI profile for a title',
+                  parameters: [{ name: 'mal_id', in: 'path', required: true, schema: { type: 'string' } }],
+                  responses: { '200': { description: 'Title profile JSON' } },
+                },
+              },
+              '/badge/{mal_id}.svg': {
+                get: {
+                  summary: 'Shields-style SVG rating badge',
+                  parameters: [{ name: 'mal_id', in: 'path', required: true, schema: { type: 'string' } }],
+                  responses: { '200': { description: 'SVG image' } },
+                },
+              },
+              '/feed.xml': { get: { summary: 'RSS 2.0 feed of weekly movers and top titles', responses: { '200': { description: 'RSS XML' } } } },
+            },
+          };
+          fs.writeFileSync(path.join(apiDir, 'openapi.json'), JSON.stringify(openapi, null, 2), 'utf-8');
         }
 
         // Generate 1200x630 OpenGraph JPEG cards into dist/og/ (graceful skip if Pillow unavailable)
@@ -296,7 +333,10 @@ function optimizeDistAssets() {
           `${urlBase}/creators/`,
           `${urlBase}/lab/`,
           `${urlBase}/versus/`,
+          `${urlBase}/tierlist/`,
+          `${urlBase}/explore/`,
           `${urlBase}/developers/`,
+          `${urlBase}/privacy/`,
         ];
         const animeOutDir = path.join(distDir, 'anime');
         if (fs.existsSync(animeOutDir)) {

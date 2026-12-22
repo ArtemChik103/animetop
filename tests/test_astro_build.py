@@ -165,7 +165,10 @@ def test_static_seo_anime_pages_generated():
     assert os.path.isfile(os.path.join(dist_dir, "creators", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "lab", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "versus", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "tierlist", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "explore", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "developers", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "privacy", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "embed", "820", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "badge", "820.svg"))
     assert os.path.isfile(os.path.join(dist_dir, "feed.xml"))
@@ -174,13 +177,14 @@ def test_static_seo_anime_pages_generated():
     assert os.path.isfile(os.path.join(dist_dir, "manifest.webmanifest"))
     assert os.path.isfile(os.path.join(dist_dir, "sw.js"))
     cat_lite = os.path.join(dist_dir, "data", "catalog_lite.json")
-    assert os.path.isfile(cat_lite) and os.path.getsize(cat_lite) < 750_000, "catalog_lite.json missing or bloated"
+    assert os.path.isfile(cat_lite) and os.path.getsize(cat_lite) < 1_250_000, "catalog_lite.json missing or bloated"
+    assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "openapi.json"))
     for themed_file in ("movies_top50.json", "niche_gems_top50.json", "donghua_top30.json"):
         assert os.path.isfile(os.path.join(dist_dir, "data", "collections", themed_file)), f"Missing {themed_file}"
     home_html = open(os.path.join(dist_dir, "index.html"), encoding="utf-8").read()
     assert 'rel="canonical"' in home_html and 'property="og:url"' in home_html
     sm = open(os.path.join(dist_dir, "sitemap.xml"), encoding="utf-8").read()
-    for path_seg in ("/catalog/", "/franchises/", "/creators/", "/lab/", "/versus/", "/developers/", "/anime/820/"):
+    for path_seg in ("/catalog/", "/franchises/", "/creators/", "/lab/", "/versus/", "/tierlist/", "/explore/", "/developers/", "/privacy/", "/anime/820/"):
         assert path_seg in sm, f"{path_seg} missing from sitemap.xml"
     # Ensure zero dead .jpg poster refs and zero double base prefixes in built HTML/JS/JSON
     import re

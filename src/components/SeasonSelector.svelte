@@ -4,6 +4,7 @@
   let {
     manifest = [],
     activeCollectionId = '2026-summer',
+    lang = 'ru',
     onSelectCollection = () => {},
     onPrefetchCollection = () => {}
   } = $props();
@@ -50,13 +51,13 @@
   >
     <div class="text-left">
       <div class="flex items-center gap-1.5">
-        <span class="font-extrabold text-white group-hover:text-indigo-300 transition">{activeItem.label}</span>
+        <span class="font-extrabold text-white group-hover:text-indigo-300 transition">{lang === 'en' ? (activeItem.label_en || activeItem.label) : activeItem.label}</span>
         {#if activeItem.id === '2026-fall'}
           <span class="inline-block h-2 w-2 rounded-full bg-emerald-400" title="Онгоинг"></span>
         {/if}
       </div>
       <div class="text-[10px] text-slate-400 font-mono whitespace-nowrap">
-        {activeItem.items_count} {pluralizeTitles(activeItem.items_count)} • {activeItem.status_badge}
+        {activeItem.items_count} {lang === 'en' ? 'titles' : pluralizeTitles(activeItem.items_count)} • {lang === 'en' ? (activeItem.status_badge_en || activeItem.status_badge) : activeItem.status_badge}
       </div>
     </div>
     <svg class="w-4 h-4 text-slate-400 group-hover:text-white transition ml-1 {isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -80,7 +81,7 @@
       <!-- Section 1: All-Time Hall of Fame -->
       <div>
         <div class="text-[10px] uppercase font-bold tracking-wider text-amber-400 mb-1.5 px-1">
-          Зал славы аниме
+          {lang === 'en' ? 'Hall of Fame' : 'Зал славы аниме'}
         </div>
         {#each allTimeColls as col (col.id)}
           {@const isActive = col.id === activeCollectionId}
@@ -112,7 +113,7 @@
       <!-- Section 2: 2026 Seasons -->
       <div class="pt-2 border-t border-slate-800">
         <div class="text-[10px] uppercase font-bold tracking-wider text-indigo-400 mb-1.5 px-1">
-          Сезоны 2026 года
+          {lang === 'en' ? '2026 Seasons' : 'Сезоны 2026 года'}
         </div>
         <div class="grid grid-cols-2 gap-1.5">
           {#each seasons2026 as col (col.id)}
@@ -141,7 +142,7 @@
       <!-- Section 3: Annual Archives (2020-2026) -->
       <div class="pt-2 border-t border-slate-800">
         <div class="text-[10px] uppercase font-bold tracking-wider text-purple-400 mb-1.5 px-1">
-          Годовые топы (2020–2026)
+          {lang === 'en' ? 'Annual Top (2020–2026)' : 'Годовые топы (2020–2026)'}
         </div>
         <div class="grid grid-cols-3 sm:grid-cols-4 gap-1.5">
           {#each yearsArchive as col (col.id)}
@@ -164,7 +165,7 @@
       {#if classicEras.length > 0}
         <div class="pt-2 border-t border-slate-800">
           <div class="text-[10px] uppercase font-bold tracking-wider text-cyan-400 mb-1.5 px-1">
-            Классические эпохи
+            {lang === 'en' ? 'Classic Eras' : 'Классические эпохи'}
           </div>
           <div class="grid grid-cols-3 gap-1.5">
             {#each classicEras as col (col.id)}
@@ -188,7 +189,7 @@
       {#if themedShelves.length > 0}
         <div class="pt-2 border-t border-slate-800">
           <div class="text-[10px] uppercase font-bold tracking-wider text-emerald-400 mb-1.5 px-1">
-            Тематические полки
+            {lang === 'en' ? 'Themed Shelves' : 'Тематические полки'}
           </div>
           <div class="grid grid-cols-3 gap-1.5">
             {#each themedShelves as col (col.id)}
@@ -201,7 +202,7 @@
                 class="p-1.5 rounded-lg border text-center transition cursor-pointer {isActive ? 'bg-emerald-600/30 border-emerald-500 text-emerald-200 font-bold shadow-sm' : 'bg-slate-900/50 border-slate-800 hover:bg-slate-800 text-slate-300'}"
                 title="{col.label} (#1: {col.top_title})"
               >
-                <div class="text-[10px] font-bold text-slate-100 leading-tight truncate">{col.label.replace(/^Топ-\d+\s+/, '')}</div>
+                <div class="text-[10px] font-bold text-slate-100 leading-tight truncate">{(lang === 'en' ? (col.label_en || col.label) : col.label).replace(/^(?:Топ-\d+|Top-\d+)\s+/i, '')}</div>
                 <div class="text-[9px] text-slate-400 font-mono">Топ-{col.items_count}</div>
               </button>
             {/each}

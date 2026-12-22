@@ -1,0 +1,70 @@
+{
+  "model_a": "qwen/qwen3.8-27b (Groq, balanced_v2, ref_mal_omitted=true)",
+  "model_b": "gemini-3.5-flash-lite (Google AI API, blind, ref_mal_omitted=true)",
+  "seed": 42,
+  "sample_requested": 100,
+  "sample_matched": 98,
+  "composite": {
+    "n": 98,
+    "spearman_rho": 0.5669,
+    "pearson_r": 0.4638,
+    "icc_2_1": 0.3851,
+    "mae": 0.859,
+    "bias_gemini_minus_qwen": -0.614,
+    "qwen_mean": 8.027,
+    "gemini_mean": 7.413
+  },
+  "axes": {
+    "plot": {
+      "n": 97,
+      "spearman_rho": 0.5359,
+      "pearson_r": 0.4166,
+      "icc_2_1": 0.3498,
+      "mae": 1.015,
+      "bias_gemini_minus_qwen": -0.675,
+      "qwen_mean": 7.964,
+      "gemini_mean": 7.289
+    },
+    "animation": {
+      "n": 55,
+      "spearman_rho": 0.6166,
+      "pearson_r": 0.7687,
+      "icc_2_1": 0.7185,
+      "mae": 0.64,
+      "bias_gemini_minus_qwen": -0.451,
+      "qwen_mean": 8.236,
+      "gemini_mean": 7.785
+    },
+    "sound": {
+      "n": 29,
+      "spearman_rho": 0.6613,
+      "pearson_r": 0.7142,
+      "icc_2_1": 0.6379,
+      "mae": 0.559,
+      "bias_gemini_minus_qwen": -0.352,
+      "qwen_mean": 8.414,
+      "gemini_mean": 8.062
+    },
+    "characters": {
+      "n": 75,
+      "spearman_rho": 0.5135,
+      "pearson_r": 0.3996,
+      "icc_2_1": 0.3263,
+      "mae": 1.135,
+      "bias_gemini_minus_qwen": -0.788,
+      "qwen_mean": 8.24,
+      "gemini_mean": 7.452
+    },
+    "pacing": {
+      "n": 42,
+      "spearman_rho": 0.7265,
+      "pearson_r": 0.6927,
+      "icc_2_1": 0.5848,
+      "mae": 0.769,
+      "bias_gemini_minus_qwen": -0.579,
+      "qwen_mean": 7.357,
+      "gemini_mean": 6.779
+    }
+  },
+  "note": "Independent blind inter-rater reliability audit on identical balanced_v2 review prose without MAL score anchoring."
+}

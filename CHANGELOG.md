@@ -2,6 +2,25 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.9.0] — 2026-12-22
+
+### Added & Changed
+- **Live `refresh-data.yml` Dry Run Verified:** run `50957626431` passed end-to-end in `3m04s` (Shikimori, Filmarks, AniDB, Winter 2027 radar/eval, 18 collections, rank snapshot, OOT, `verify_all_requirements`, `pytest`).
+- **Inter-Model Blind ABSA Reliability Audit (`Qwen` vs `Gemini 3.5 Flash Lite`):** `scripts/audit_absa_inter_model.py` → `data/absa_inter_model_report.json` (`n=98` matched blind profiles, `ref_mal_omitted=true`, composite `ρ=0.5669`, `pacing ρ=0.7265`, `sound ρ=0.6613`, `animation ρ=0.6166`, `ICC=0.3851`, `MAE=0.859`, `bias=-0.614` Gemini stricter), rendered on `/lab/`.
+- **100% `RU / EN` Parity + Browser Locale Auto-Detect:** translated `533/533` `why_loved` / `main_complaint` summaries into `data/absa_en_cache.json` via `gemini-3.5-flash-lite` (`scripts/translate_absa_en.py`); localized all 18 collection `label_en` / `status_badge_en` / `description_en`, hero banner, `SeasonSelector`, `ModalOverviewTab`, `GlobalCatalogView`, and `VersusArena`; `i18n.js` now auto-detects `navigator.language` on first visit.
+- **Scaled Catalog (`580 → 662` unique titles, `1 030 → 1 267` slots):** expanded `all-time` `250 → 400`, `era-2010s` `50 → 80`, `era-2000s` `30 → 34`, `era-classic` `20 → 23`, `movies-top` `50 → 75`, `niche-gems` `50 → 75`; restored `76` cached posters automatically from `data/posters_archive/`; ABSA `v2` matched profiles rose `534 → 540`.
+- **Genre-Relative Honest CQI (`z_genre`):** computed per-genre z-score across the catalog and added **"Within Genre (`z_genre`)"** sorting in `/catalog/`.
+- **Tier-List Maker (`/tierlist/`):** interactive `S / A / B / C / D` builder with `localStorage` persistence, auto-fill from watchlist/Top-16, and one-click `1200×630` Canvas PNG export.
+- **Interactive 5D Similarity Graph (`/explore/`):** radial cluster explorer combining 5D ABSA cosine similarity, genre Jaccard, and LLM `similar_to` mentions.
+- **Studio vs Studio Head-to-Head Mode (`/versus/`):** compare `Kyoto Animation`, `Madhouse`, `ufotable`, `Shaft`, etc. by average CQI, `Δ vs MAL`, `% ≥ 8.5`, 5D studio fingerprint, and top titles.
+- **Single-Row `Navbar` (`1280px`) & `/developers/` Subpath Fix:** compact `"Разделы / Explore ▾"` dropdown menu keeping the header single-row at `1280px`; fixed public `/animetop` snippet URLs on `/developers/`.
+- **OpenAPI 3.1 Specification (`/api/v1/openapi.json`):** generated automatically in `astro.config.mjs` and linked from `/developers/`.
+- **Store Submission Readiness (`/privacy/` + Branding Assets):** added zero-tracking `/privacy/` page plus `icon_128x128.png`, `promo_tile_440x280.png`, and `marquee_1400x560.png` in `docs/store/` (`scripts/generate_store_assets.py`).
+- **Weekly Rank History Archive (`data/history/`):** `scripts/archive_rank_history.py` seeded `2026-W52.json` (`400` entries) and `public/data/rank_history_summary.json`, wired into `refresh-data.yml`.
+- **Winter 2027 Multi-Checkpoint Tracker (`week2 / week6 / final`):** upgraded `evaluate_winter_2027_predictions.py` to record timestamped checkpoint evaluations once aired.
+- **Mobile Lighthouse Budget & Internal Link Auditor:** added `scripts/check_dist_links.py` (`0` broken links across all HTML pages) and Mobile Lighthouse CI gate in `.github/workflows/e2e.yml`.
+- **Updated `public/sw.js` (`animetop-v1.9.0`), `Ctrl+K` Command Palette, and `sitemap.xml` (`/tierlist/`, `/explore/`, `/privacy/`).**
+
 ## [v1.8.0] — 2026-12-22
 
 ### Added & Changed

@@ -3,7 +3,7 @@
     "id": "all-time",
     "file_name": "all_time_top100.json",
     "url": "/data/collections/all_time_top100.json",
-    "label": "Топ-250 всех времён",
+    "label": "Топ-400 всех времён",
     "group": "all_time",
     "type": "all_time",
     "icon": "",
@@ -11,10 +11,13 @@
     "season": null,
     "status": "Hall of Fame",
     "status_badge": "Золотой фонд аниме",
-    "description": "250 лучших аниме в истории по версии Honest CQI v1.8 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и LLM-ABSA balanced_v2.",
-    "items_count": 250,
-    "avg_cqi": 8.52,
-    "top_title": "Legend of the Galactic Heroes"
+    "description": "400 лучших аниме в истории по версии Honest CQI v1.9 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и LLM-ABSA balanced_v2.",
+    "items_count": 400,
+    "avg_cqi": 8.25,
+    "top_title": "Legend of the Galactic Heroes",
+    "label_en": "All-Time Top-400",
+    "status_badge_en": "Golden Canon",
+    "description_en": "Top 400 anime in history by Honest CQI v1.9: 5-platform zero-drift calibration (MAL, AniList, Bangumi, AniDB, Filmarks), sequel funnel adjustment, and blind LLM-ABSA balanced_v2."
   },
   {
     "id": "2026-winter",
@@ -31,7 +34,10 @@
     "description": "Аудит сезона Зима 2026: Вечная ведьма (Journal with Witch), Звёздное дитя 3, Медалистка 2, Адский рай 2, Фрирен 2 и Магическая битва 3.",
     "items_count": 50,
     "avg_cqi": 8.055,
-    "top_title": "ONE PIECE"
+    "top_title": "ONE PIECE",
+    "label_en": "Winter 2026",
+    "status_badge_en": "Season Finished",
+    "description_en": "Winter 2026 audit: Journal with Witch, Oshi no Ko S3, Medalist S2, Hell's Paradise S2, Frieren S2, and Jujutsu Kaisen S3."
   },
   {
     "id": "2026-spring",
@@ -48,7 +54,10 @@
     "description": "Аудит сезона Весна 2026: Re:ZERO 4 (старт 2-кура), Ателье колдовских колпаков, Повелитель тайн: Спешлы, Ледяная стена, Демоны загробного мира.",
     "items_count": 50,
     "avg_cqi": 7.978,
-    "top_title": "ONE PIECE"
+    "top_title": "ONE PIECE",
+    "label_en": "Spring 2026",
+    "status_badge_en": "Season Finished",
+    "description_en": "Spring 2026 audit: Re:ZERO S4, Witch Hat Atelier, Lord of the Mysteries Specials, Ice Wall, and Daemons of the Shadow Realm."
   },
   {
     "id": "2026-summer",
@@ -65,7 +74,10 @@
     "description": "Канонический аудит сезона Лето 2026: Re:ZERO 4, Steel Ball Run, Блич ТКВ: Бедствие, Неправильная память, Реинкарнация безработного 3, Агент времени 3.",
     "items_count": 50,
     "avg_cqi": 8.093,
-    "top_title": "ONE PIECE"
+    "top_title": "ONE PIECE",
+    "label_en": "Summer 2026",
+    "status_badge_en": "Canonical Audit",
+    "description_en": "Canonical Summer 2026 audit: Re:ZERO S4, Steel Ball Run, Bleach TYBW, False Memory, Mushoku Tensei S3, and Link Click S3."
   },
   {
     "id": "2026-fall",
@@ -82,7 +94,10 @@
     "description": "Финальный аудит сезона Осень 2026 на 22.12.2026: Steel Ball Run, Блич ТКВ (финал), Чёрный клевер 2, Монолог фармацевта 3, Агент времени 3.",
     "items_count": 50,
     "avg_cqi": 7.96,
-    "top_title": "ONE PIECE"
+    "top_title": "ONE PIECE",
+    "label_en": "Fall 2026",
+    "status_badge_en": "Finished (2026-12-22)",
+    "description_en": "Final Fall 2026 audit: Steel Ball Run, Bleach TYBW finale, Black Clover S2, Apothecary Diaries S3, and Link Click S3."
   },
   {
     "id": "2026-year",
@@ -99,7 +114,10 @@
     "description": "Итоговый взвешенный кросс-сезонный баланс лучших аниме-релизов 2026 года: Re:ZERO 4, Вечная ведьма, Steel Ball Run, Jaadugar, Блич ТКВ.",
     "items_count": 50,
     "avg_cqi": 8.261,
-    "top_title": "False Memory (2026)"
+    "top_title": "False Memory (2026)",
+    "label_en": "2026 Annual Top",
+    "status_badge_en": "Year Summary",
+    "description_en": "Weighted cross-season ranking of the best anime releases of 2026."
   },
   {
     "id": "2025-year",
@@ -116,7 +134,10 @@
     "description": "Итоговый рейтинг 2025 года: Монолог фармацевта 2, Девушка-пони: Золушка Грей, Царство 6, Необъятный океан 2, Моя геройская академия: Финал, Первородный грех Такопи.",
     "items_count": 50,
     "avg_cqi": 8.184,
-    "top_title": "Chainsaw Man – The Movie: Reze Arc"
+    "top_title": "Chainsaw Man – The Movie: Reze Arc",
+    "label_en": "2025 Annual Top",
+    "status_badge_en": "Year Summary",
+    "description_en": "Annual Honest CQI ranking of 2025 releases: Apothecary Diaries S2, Cinderella Gray, Kingdom S6, Grand Blue S2, and Takopi's Original Sin."
   },
   {
     "id": "2024-year",
@@ -133,7 +154,10 @@
     "description": "Итоговый рейтинг 2024 года: О движении Земли (Orb), Опасность в моём сердце 2, Царство 5, Тетрадь дружбы Нацумэ 7, Подземелье вкусностей.",
     "items_count": 50,
     "avg_cqi": 8.195,
-    "top_title": "ONE PIECE FAN LETTER"
+    "top_title": "ONE PIECE FAN LETTER",
+    "label_en": "2024 Annual Top",
+    "status_badge_en": "Year Summary",
+    "description_en": "Annual Honest CQI ranking of 2024: Orb, Dangers in My Heart S2, Kingdom S5, Natsume S7, and Dungeon Meshi."
   },
   {
     "id": "2023-year",
@@ -150,7 +174,10 @@
     "description": "Итоговый рейтинг 2023 года: Провожающая в последний путь Фрирен, Агент времени 2, Монолог фармацевта, BanG Dream! It's MyGO!!!!!, Благословение небожителей 2.",
     "items_count": 50,
     "avg_cqi": 8.174,
-    "top_title": "Frieren: Beyond Journey’s End"
+    "top_title": "Frieren: Beyond Journey’s End",
+    "label_en": "2023 Annual Top",
+    "status_badge_en": "Year Summary",
+    "description_en": "Annual Honest CQI ranking of 2023: Frieren, Link Click S2, Apothecary Diaries, It's MyGO!!!!!, and Heaven Official's Blessing S2."
   },
   {
     "id": "2022-year",
@@ -167,7 +194,10 @@
     "description": "Итоговый рейтинг 2022 года: Госпожа Кагуя 3: Ультра-романтика, Первый слэм-данк, Одинокий рокер!, Сделано в Бездне 2, Семья шпиона, Летнее время.",
     "items_count": 50,
     "avg_cqi": 8.179,
-    "top_title": "Attack on Titan Final Season Part 2"
+    "top_title": "Attack on Titan Final Season Part 2",
+    "label_en": "2022 Annual Top",
+    "status_badge_en": "Year Summary",
+    "description_en": "Annual Honest CQI ranking of 2022: Kaguya-sama S3, The First Slam Dunk, Bocchi the Rock!, Made in Abyss S2, and Summertime Rendering."
   },
   {
     "id": "2021-year",
@@ -184,7 +214,10 @@
     "description": "Итоговый рейтинг 2021 года: Корзинка фруктов: Финал, Гинтама: Финал, Агент времени, Необычное такси, 86: Восемьдесят шесть (ч. 2).",
     "items_count": 50,
     "avg_cqi": 8.254,
-    "top_title": "Revue Starlight: The Movie"
+    "top_title": "Revue Starlight: The Movie",
+    "label_en": "2021 Annual Top",
+    "status_badge_en": "Year Summary",
+    "description_en": "Annual Honest CQI ranking of 2021: Fruits Basket Final, Gintama The Final, Link Click, Odd Taxi, and 86 Part 2."
   },
   {
     "id": "2020-year",
@@ -201,7 +234,10 @@
     "description": "Итоговый рейтинг 2020 года: Царство 3, Госпожа Кагуя 2, Благословение небожителей, Корзинка фруктов 2, Волейбол!! К вершине, Атака титанов: Финал.",
     "items_count": 50,
     "avg_cqi": 8.075,
-    "top_title": "Kingdom Season 3"
+    "top_title": "Kingdom Season 3",
+    "label_en": "2020 Annual Top",
+    "status_badge_en": "Year Summary",
+    "description_en": "Annual Honest CQI ranking of 2020: Kingdom S3, Kaguya-sama S2, Heaven Official's Blessing, Haikyu!! To the Top, and Attack on Titan Final."
   },
   {
     "id": "era-2010s",
@@ -215,10 +251,13 @@
     "season": null,
     "status": "Classic Era",
     "status_badge": "Золотая декада 2010-х",
-    "description": "Топ-50 лучших аниме десятилетия 2010–2019 по версии Honest CQI v1.7 (Врата Штейна, Hunter × Hunter 2011, Сказ о четырёх с половиной татами, Мартовский лев 2, Пинг-Понг, Моногатари).",
-    "items_count": 50,
-    "avg_cqi": 8.737,
-    "top_title": "Steins;Gate"
+    "description": "Топ-80 лучших аниме десятилетия 2010–2019 по версии Honest CQI v1.9 (Врата Штейна, Hunter × Hunter 2011, Сказ о четырёх с половиной татами, Мартовский лев 2, Пинг-Понг, Моногатари).",
+    "items_count": 80,
+    "avg_cqi": 8.622,
+    "top_title": "Steins;Gate",
+    "label_en": "2010–2019 Era",
+    "status_badge_en": "Golden Decade",
+    "description_en": "Top-80 anime of the 2010s by Honest CQI v1.9 (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."
   },
   {
     "id": "era-2000s",
@@ -232,10 +271,13 @@
     "season": null,
     "status": "Classic Era",
     "status_badge": "Культовые 2000-е",
-    "description": "Топ-30 главных шедевров 2000–2009 (Кланнад: Продолжение, Стальной алхимик: Братство, Монстр, НАНА, Гинтама, Гуррен-Лаганн, Мастер муси, Код Гиас).",
-    "items_count": 30,
-    "avg_cqi": 8.721,
-    "top_title": "Clannad: After Story"
+    "description": "Топ-34 главных шедевров 2000–2009 (Кланнад: Продолжение, Стальной алхимик: Братство, Монстр, НАНА, Гинтама, Гуррен-Лаганн, Мастер муси, Код Гиас).",
+    "items_count": 34,
+    "avg_cqi": 8.592,
+    "top_title": "Clannad: After Story",
+    "label_en": "2000–2009 Era",
+    "status_badge_en": "Cult 2000s",
+    "description_en": "Top-34 classics of the 2000s (Clannad: After Story, FMA: Brotherhood, Monster, NANA, Gintama, Gurren Lagann, Mushishi, Code Geass)."
   },
   {
     "id": "era-classic",
@@ -249,10 +291,13 @@
     "season": null,
     "status": "Classic Era",
     "status_badge": "Фундамент жанра",
-    "description": "Топ-20 вечной классики до 2000 года (Легенда о героях Галактики, Завтрашний Джо 2, Ковбой Бибоп, Крутой учитель Онидзука, Берсерк, Конец Евангелиона, Утэна).",
-    "items_count": 20,
-    "avg_cqi": 8.761,
-    "top_title": "Legend of the Galactic Heroes"
+    "description": "Топ-23 вечной классики до 2000 года (Легенда о героях Галактики, Завтрашний Джо 2, Ковбой Бибоп, Крутой учитель Онидзука, Берсерк, Конец Евангелиона, Утэна).",
+    "items_count": 23,
+    "avg_cqi": 8.71,
+    "top_title": "Legend of the Galactic Heroes",
+    "label_en": "1970–1999 Classics",
+    "status_badge_en": "Foundations",
+    "description_en": "Top-23 timeless classics before 2000 (LoGH, Ashita no Joe 2, Cowboy Bebop, GTO, Berserk, End of Evangelion, Utena)."
   },
   {
     "id": "movies-top",
@@ -266,10 +311,13 @@
     "season": null,
     "status": "Themed Shelf",
     "status_badge": "Полнометражки и спешлы",
-    "description": "50 лучших полнометражных фильмов и спешлов из верифицированного архива AnimeTop без дрейфа относительно Топ-250.",
-    "items_count": 50,
-    "avg_cqi": 8.55,
-    "top_title": "Revue Starlight: The Movie"
+    "description": "75 лучших полнометражных фильмов и спешлов из верифицированного архива AnimeTop без дрейфа относительно All-Time.",
+    "items_count": 75,
+    "avg_cqi": 8.433,
+    "top_title": "Revue Starlight: The Movie",
+    "label_en": "Top-75 Movies",
+    "status_badge_en": "Films & Specials",
+    "description_en": "75 highest-ranked anime films and specials across the verified archive with zero drift vs All-Time."
   },
   {
     "id": "niche-gems",
@@ -283,10 +331,13 @@
     "season": null,
     "status": "Themed Shelf",
     "status_badge": "Скрытые шедевры (<200K)",
-    "description": "Топ-50 недооценённых и нишевых тайтлов (корневая аудитория < 200 000 зрителей), отобранных Honest CQI.",
-    "items_count": 50,
-    "avg_cqi": 8.359,
-    "top_title": "THE FIRST SLAM DUNK"
+    "description": "Топ-75 недооценённых и нишевых тайтлов (корневая аудитория < 200 000 зрителей), отобранных Honest CQI.",
+    "items_count": 75,
+    "avg_cqi": 8.247,
+    "top_title": "THE FIRST SLAM DUNK",
+    "label_en": "Niche Gems (<200K)",
+    "status_badge_en": "Hidden Classics",
+    "description_en": "Top-75 acclaimed niche titles (root audience < 200,000) surfaced by Honest CQI."
   },
   {
     "id": "donghua-top",
@@ -303,6 +354,9 @@
     "description": "30 сильнейших китайских дунхуа архива с честной калибровкой Bangumi/MAL без двойного нишевого бонуса.",
     "items_count": 30,
     "avg_cqi": 8.321,
-    "top_title": "False Memory (2026)"
+    "top_title": "False Memory (2026)",
+    "label_en": "Top-30 Donghua",
+    "status_badge_en": "Chinese Animation",
+    "description_en": "Top-30 Chinese donghua calibrated across Bangumi and MAL with zero double niche bonus."
   }
 ]

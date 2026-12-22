@@ -304,11 +304,11 @@ def main():
 
     # 1. Define all 12 collections specifications
     collections_specs = [
-        # 1. All-Time Top 250
+        # 1. All-Time Top 400
         {
             "id": "all-time",
             "file_name": "all_time_top100.json",
-            "label": "Топ-250 всех времён",
+            "label": "Топ-400 всех времён",
             "group": "all_time",
             "type": "all_time",
             "icon": "",
@@ -316,8 +316,8 @@ def main():
             "season": None,
             "status": "Hall of Fame",
             "status_badge": "Золотой фонд аниме",
-            "description": "250 лучших аниме в истории по версии Honest CQI v1.8 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и LLM-ABSA balanced_v2.",
-            "target_count": 250,
+            "description": "400 лучших аниме в истории по версии Honest CQI v1.9 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и LLM-ABSA balanced_v2.",
+            "target_count": 400,
             "raw_loader": get_all_time_top100_raw,
         },
         # 2. 2026 Seasons (Winter, Spring, Summer, Fall)
@@ -499,8 +499,8 @@ def main():
             "season": None,
             "status": "Classic Era",
             "status_badge": "Золотая декада 2010-х",
-            "description": "Топ-50 лучших аниме десятилетия 2010–2019 по версии Honest CQI v1.7 (Врата Штейна, Hunter × Hunter 2011, Сказ о четырёх с половиной татами, Мартовский лев 2, Пинг-Понг, Моногатари).",
-            "target_count": 50,
+            "description": "Топ-80 лучших аниме десятилетия 2010–2019 по версии Honest CQI v1.9 (Врата Штейна, Hunter × Hunter 2011, Сказ о четырёх с половиной татами, Мартовский лев 2, Пинг-Понг, Моногатари).",
+            "target_count": 80,
             "raw_loader": get_all_time_top100_raw,
         },
         {
@@ -514,8 +514,8 @@ def main():
             "season": None,
             "status": "Classic Era",
             "status_badge": "Культовые 2000-е",
-            "description": "Топ-30 главных шедевров 2000–2009 (Кланнад: Продолжение, Стальной алхимик: Братство, Монстр, НАНА, Гинтама, Гуррен-Лаганн, Мастер муси, Код Гиас).",
-            "target_count": 30,
+            "description": "Топ-34 главных шедевров 2000–2009 (Кланнад: Продолжение, Стальной алхимик: Братство, Монстр, НАНА, Гинтама, Гуррен-Лаганн, Мастер муси, Код Гиас).",
+            "target_count": 34,
             "raw_loader": get_all_time_top100_raw,
         },
         {
@@ -529,8 +529,8 @@ def main():
             "season": None,
             "status": "Classic Era",
             "status_badge": "Фундамент жанра",
-            "description": "Топ-20 вечной классики до 2000 года (Легенда о героях Галактики, Завтрашний Джо 2, Ковбой Бибоп, Крутой учитель Онидзука, Берсерк, Конец Евангелиона, Утэна).",
-            "target_count": 20,
+            "description": "Топ-23 вечной классики до 2000 года (Легенда о героях Галактики, Завтрашний Джо 2, Ковбой Бибоп, Крутой учитель Онидзука, Берсерк, Конец Евангелиона, Утэна).",
+            "target_count": 23,
             "raw_loader": get_all_time_top100_raw,
         },
     ]
@@ -626,8 +626,8 @@ def main():
             "season": None,
             "status": "Themed Shelf",
             "status_badge": "Полнометражки и спешлы",
-            "description": "50 лучших полнометражных фильмов и спешлов из верифицированного архива AnimeTop без дрейфа относительно Топ-250.",
-            "target_count": 50,
+            "description": "75 лучших полнометражных фильмов и спешлов из верифицированного архива AnimeTop без дрейфа относительно All-Time.",
+            "target_count": 75,
             "pred": lambda x: "movie" in str(x.get("format_type") or x.get("category") or "").lower(),
         },
         {
@@ -641,8 +641,8 @@ def main():
             "season": None,
             "status": "Themed Shelf",
             "status_badge": "Скрытые шедевры (<200K)",
-            "description": "Топ-50 недооценённых и нишевых тайтлов (корневая аудитория < 200 000 зрителей), отобранных Honest CQI.",
-            "target_count": 50,
+            "description": "Топ-75 недооценённых и нишевых тайтлов (корневая аудитория < 200 000 зрителей), отобранных Honest CQI.",
+            "target_count": 75,
             "pred": lambda x: 0 < int(x.get("members") or 0) < 200_000 and not bool((x.get("sequel_info") or {}).get("is_sequel")),
         },
         {
@@ -715,6 +715,32 @@ def main():
         print(f"[OK] Saved {len(candidates)} themed items for {ts['id']} -> {ts['file_name']} (Top 1: {top_t}, Avg CQI: {avg_cqi_t})")
 
     total_built = sum(item["items_count"] for item in manifest)
+
+    # Enrich manifest with clean English localization (100% RU/EN hero parity)
+    en_manifest_map = {
+        "all-time": ("All-Time Top-400", "Golden Canon", "Top 400 anime in history by Honest CQI v1.9: 5-platform zero-drift calibration (MAL, AniList, Bangumi, AniDB, Filmarks), sequel funnel adjustment, and blind LLM-ABSA balanced_v2."),
+        "2026-winter": ("Winter 2026", "Season Finished", "Winter 2026 audit: Journal with Witch, Oshi no Ko S3, Medalist S2, Hell's Paradise S2, Frieren S2, and Jujutsu Kaisen S3."),
+        "2026-spring": ("Spring 2026", "Season Finished", "Spring 2026 audit: Re:ZERO S4, Witch Hat Atelier, Lord of the Mysteries Specials, Ice Wall, and Daemons of the Shadow Realm."),
+        "2026-summer": ("Summer 2026", "Canonical Audit", "Canonical Summer 2026 audit: Re:ZERO S4, Steel Ball Run, Bleach TYBW, False Memory, Mushoku Tensei S3, and Link Click S3."),
+        "2026-fall": ("Fall 2026", "Finished (2026-12-22)", "Final Fall 2026 audit: Steel Ball Run, Bleach TYBW finale, Black Clover S2, Apothecary Diaries S3, and Link Click S3."),
+        "2026-year": ("2026 Annual Top", "Year Summary", "Weighted cross-season ranking of the best anime releases of 2026."),
+        "2025-year": ("2025 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2025 releases: Apothecary Diaries S2, Cinderella Gray, Kingdom S6, Grand Blue S2, and Takopi's Original Sin."),
+        "2024-year": ("2024 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2024: Orb, Dangers in My Heart S2, Kingdom S5, Natsume S7, and Dungeon Meshi."),
+        "2023-year": ("2023 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2023: Frieren, Link Click S2, Apothecary Diaries, It's MyGO!!!!!, and Heaven Official's Blessing S2."),
+        "2022-year": ("2022 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2022: Kaguya-sama S3, The First Slam Dunk, Bocchi the Rock!, Made in Abyss S2, and Summertime Rendering."),
+        "2021-year": ("2021 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2021: Fruits Basket Final, Gintama The Final, Link Click, Odd Taxi, and 86 Part 2."),
+        "2020-year": ("2020 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2020: Kingdom S3, Kaguya-sama S2, Heaven Official's Blessing, Haikyu!! To the Top, and Attack on Titan Final."),
+        "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-80 anime of the 2010s by Honest CQI v1.9 (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
+        "era-2000s": ("2000–2009 Era", "Cult 2000s", "Top-34 classics of the 2000s (Clannad: After Story, FMA: Brotherhood, Monster, NANA, Gintama, Gurren Lagann, Mushishi, Code Geass)."),
+        "era-classic": ("1970–1999 Classics", "Foundations", "Top-23 timeless classics before 2000 (LoGH, Ashita no Joe 2, Cowboy Bebop, GTO, Berserk, End of Evangelion, Utena)."),
+        "movies-top": ("Top-75 Movies", "Films & Specials", "75 highest-ranked anime films and specials across the verified archive with zero drift vs All-Time."),
+        "niche-gems": ("Niche Gems (<200K)", "Hidden Classics", "Top-75 acclaimed niche titles (root audience < 200,000) surfaced by Honest CQI."),
+        "donghua-top": ("Top-30 Donghua", "Chinese Animation", "Top-30 Chinese donghua calibrated across Bangumi and MAL with zero double niche bonus."),
+    }
+    for m in manifest:
+        en_t = en_manifest_map.get(m["id"])
+        if en_t:
+            m["label_en"], m["status_badge_en"], m["description_en"] = en_t
 
     # Save manifest
     manifest_data_path = os.path.join(base_dir, "data", "collections_manifest.json")
@@ -797,13 +823,59 @@ def main():
             elif key in catalog_by_id:
                 catalog_by_id[key].setdefault("collections", [cid])
 
+    # Load English ABSA summary cache (generated by translate_absa_en.py)
+    en_absa_path = os.path.join(base_dir, "data", "absa_en_cache.json")
+    en_absa_map: Dict[str, Dict[str, str]] = _load_json_fast(en_absa_path) if os.path.exists(en_absa_path) else {}
+
+    # Restore any newly active posters from data/posters_archive/ into public/posters/
+    import shutil
+    pub_posters_dir = os.path.join(base_dir, "public", "posters")
+    arc_posters_dir = os.path.join(base_dir, "data", "posters_archive")
+    restored_posters = 0
+
     catalog_index = sorted(
         catalog_by_id.values(),
         key=lambda x: (x.get("cqi_rank") or x.get("cqi") or 0.0, x.get("mal_score") or 0.0),
         reverse=True,
     )
+    # Compute genre-relative Honest CQI (z_genre) across the catalog
+    import math as _math
+    by_genre: Dict[str, List[float]] = {}
+    for row in catalog_index:
+        g = str(row.get("primary_genre") or (row.get("genres") or ["Other"])[0])
+        val = float(row.get("cqi_rank") if row.get("cqi_rank") is not None else row.get("cqi") or 0.0)
+        by_genre.setdefault(g, []).append(val)
+    genre_stats: Dict[str, tuple[float, float, int]] = {}
+    for g, vals in by_genre.items():
+        n_g = len(vals)
+        mu_g = sum(vals) / n_g
+        sd_g = _math.sqrt(sum((v - mu_g) ** 2 for v in vals) / max(1, n_g - 1)) if n_g >= 5 else 0.35
+        genre_stats[g] = (mu_g, max(0.15, sd_g), n_g)
+
     for r_idx, row in enumerate(catalog_index, 1):
         row["global_rank"] = r_idx
+        mid_k = str(row.get("mal_id") or row.get("id") or "")
+        en_ent = en_absa_map.get(mid_k) or {}
+        if en_ent.get("why_loved_en"):
+            row["why_loved_en"] = en_ent["why_loved_en"]
+        if en_ent.get("main_complaint_en"):
+            row["main_complaint_en"] = en_ent["main_complaint_en"]
+        g = str(row.get("primary_genre") or (row.get("genres") or ["Other"])[0])
+        mu_g, sd_g, n_g = genre_stats[g]
+        val = float(row.get("cqi_rank") if row.get("cqi_rank") is not None else row.get("cqi") or 0.0)
+        row["genre_z"] = round(max(-4.0, min(4.0, (val - mu_g) / sd_g)), 3)
+        row["genre_total"] = n_g
+        # Ensure poster file exists in public/posters/
+        poster_ref = str(row.get("poster") or "")
+        if poster_ref.startswith("/posters/"):
+            p_name = os.path.basename(poster_ref)
+            dst_p = os.path.join(pub_posters_dir, p_name)
+            src_p = os.path.join(arc_posters_dir, p_name)
+            if not os.path.exists(dst_p) and os.path.exists(src_p):
+                shutil.copy2(src_p, dst_p)
+                restored_posters += 1
+    if restored_posters:
+        print(f"Restored {restored_posters} posters from data/posters_archive/ -> public/posters/")
     cat_pub_path = os.path.join(base_dir, "public", "data", "catalog_index.json")
     _dump_json_fast(cat_pub_path, catalog_index, pretty=False)
     print(f"Global catalog index written: {len(catalog_index)} unique titles -> {cat_pub_path}")
@@ -834,6 +906,8 @@ def main():
             "tropes": x.get("tropes") or [],
             "tags_top": (x.get("tags_top") or [])[:6],
             "why_loved": x.get("why_loved") or "",
+            "why_loved_en": x.get("why_loved_en") or "",
+            "genre_z": x.get("genre_z"),
             "aspects": x.get("aspects"),
             "collections": x.get("collections") or [x.get("collection_id")],
             "preset_scores": x.get("preset_scores") or {},

@@ -160,7 +160,7 @@
       <!-- Tab Content Area -->
       <div class="p-6 sm:p-8 space-y-6">
         {#if activeTab === 'overview'}
-          <ModalOverviewTab {anime} {animeList} {onSelectAnime} />
+          <ModalOverviewTab {anime} {animeList} {lang} {onSelectAnime} />
         {:else if activeTab === 'aspects'}
           <ModalAspectsTab {anime} />
         {:else if activeTab === 'stats'}

@@ -14,7 +14,7 @@ PUB_COLL_DIR = os.path.join(BASE_DIR, "public", "data", "collections")
 MANIFEST_PATH = os.path.join(BASE_DIR, "public", "data", "collections_manifest.json")
 
 COLLECTION_FILES = [
-    ("all-time", "all_time_top100.json", 250),
+    ("all-time", "all_time_top100.json", 400),
     ("2026-winter", "season_2026_winter.json", 50),
     ("2026-spring", "season_2026_spring.json", 50),
     ("2026-summer", "season_2026_summer.json", 50),
@@ -26,11 +26,11 @@ COLLECTION_FILES = [
     ("2022-year", "year_2022.json", 50),
     ("2021-year", "year_2021.json", 50),
     ("2020-year", "year_2020.json", 50),
-    ("era-2010s", "era_2010s.json", 50),
-    ("era-2000s", "era_2000s.json", 30),
-    ("era-classic", "era_1980_1999.json", 20),
-    ("movies-top", "movies_top50.json", 50),
-    ("niche-gems", "niche_gems_top50.json", 50),
+    ("era-2010s", "era_2010s.json", 80),
+    ("era-2000s", "era_2000s.json", 34),
+    ("era-classic", "era_1980_1999.json", 23),
+    ("movies-top", "movies_top50.json", 75),
+    ("niche-gems", "niche_gems_top50.json", 75),
     ("donghua-top", "donghua_top30.json", 30),
 ]
 

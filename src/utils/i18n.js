@@ -126,6 +126,11 @@ export const I18N = {
     whatIfApply: 'Применить к лидерборду',
     whatIfReset: 'Сбросить к текущему пресету',
     whatIfSelectLabel: 'Выберите тайтл',
+    tierHeading: 'Конструктор тир-листов (PNG 1200×630)',
+    tierSubtitle: 'Соберите свой S/A/B/C/D тир-лист вручную или автозаполните из импортированных оценок (100% локально) и скачайте готовую картинку.',
+    exploreHeading: 'Интерактивный граф «Похожие по 5D-профилю»',
+    exploreSubtitle: 'Нажмите на любой узел, чтобы перецентрировать кластер по косинусному сходству 5D-аспектов, жанрам и отсылкам из рецензий.',
+    sortByGenre: 'Внутри жанра (z_genre)',
   },
   en: {
     brandSubtitle: 'Season Audit & Top-250',
@@ -249,6 +254,11 @@ export const I18N = {
     whatIfApply: 'Apply to leaderboard',
     whatIfReset: 'Reset to active preset',
     whatIfSelectLabel: 'Select title',
+    tierHeading: 'Tier-List Maker (1200×630 PNG)',
+    tierSubtitle: 'Build your own S/A/B/C/D tier list manually or auto-fill from your watchlist scores (100% local) and export a shareable PNG.',
+    exploreHeading: '5D Similarity Graph Explorer',
+    exploreSubtitle: 'Click any node to recenter the cluster by 5D ABSA cosine similarity, genres, and LLM review mentions.',
+    sortByGenre: 'By Genre (z_genre)',
   },
 };
 
@@ -268,7 +278,13 @@ export function loadLang() {
       }
     }
     const v = localStorage.getItem('animetop_lang');
-    const resolved = v === 'en' ? 'en' : 'ru';
+    /** @type {'ru'|'en'} */
+    let resolved = v === 'en' ? 'en' : v === 'ru' ? 'ru' : 'ru';
+    if (v !== 'en' && v !== 'ru' && typeof navigator !== 'undefined') {
+      const langs = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language || 'ru'];
+      const hasCyrillicLocale = langs.some((l) => /^(ru|uk|be|kk)\b/i.test(String(l)));
+      resolved = hasCyrillicLocale ? 'ru' : 'en';
+    }
     if (typeof document !== 'undefined') document.documentElement.lang = resolved;
     return resolved;
   } catch {

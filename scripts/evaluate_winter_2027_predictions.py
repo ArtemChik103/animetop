@@ -50,6 +50,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--freeze", action="store_true")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--checkpoint", default="auto", choices=["auto", "week2", "week6", "final"])
     args = parser.parse_args()
 
     if args.freeze:
@@ -93,7 +94,12 @@ def main() -> None:
             "frozen_at": t0.get("frozen_at"),
             "sha256": t0.get("sha256"),
             "predicted_titles": t0.get("predicted_titles"),
-            "note": "Winter 2027 season has not aired yet; evaluation activates automatically once season_2027_winter.json is built.",
+            "checkpoints": [
+                {"id": "week2", "label": "Week 2 (mid-Jan 2027)", "status": "pending"},
+                {"id": "week6", "label": "Week 6 (mid-Feb 2027)", "status": "pending"},
+                {"id": "final", "label": "Season Finale (Apr 2027)", "status": "pending"},
+            ],
+            "note": "Winter 2027 season has not aired yet; multi-checkpoint evaluation activates automatically once season_2027_winter.json is built.",
         }
         with open(REPORT_PATH, "w", encoding="utf-8") as f:
             json.dump(report, f, ensure_ascii=False, indent=2)
@@ -120,18 +126,52 @@ def main() -> None:
 
     mae = round(sum(abs(p - a) for p, a in zip(preds, actuals, strict=True)) / max(1, len(preds)), 4)
     rho = _spearman(preds, actuals)
+    import datetime
+
+    ckpt_dir = os.path.join(BASE_DIR, "data", "winter_2027_checkpoints")
+    os.makedirs(ckpt_dir, exist_ok=True)
+    today = datetime.date.today()
+    ckpt_id = args.checkpoint
+    if ckpt_id == "auto":
+        if today < datetime.date(2027, 2, 1):
+            ckpt_id = "week2"
+        elif today < datetime.date(2027, 3, 20):
+            ckpt_id = "week6"
+        else:
+            ckpt_id = "final"
+    ckpt_payload = {
+        "checkpoint": ckpt_id,
+        "evaluated_at": today.isoformat(),
+        "matched_titles": len(pairs),
+        "mae": mae,
+        "spearman_rho": rho,
+    }
+    with open(os.path.join(ckpt_dir, f"{ckpt_id}.json"), "w", encoding="utf-8") as cf:
+        json.dump(ckpt_payload, cf, ensure_ascii=False, indent=2)
+
+    checkpoints = []
+    for cid, lbl in (("week2", "Week 2"), ("week6", "Week 6"), ("final", "Season Finale")):
+        cp = os.path.join(ckpt_dir, f"{cid}.json")
+        if os.path.exists(cp):
+            cd = json.load(open(cp, encoding="utf-8"))
+            checkpoints.append({"id": cid, "label": lbl, "status": "done", "mae": cd.get("mae"), "spearman_rho": cd.get("spearman_rho"), "date": cd.get("evaluated_at")})
+        else:
+            checkpoints.append({"id": cid, "label": lbl, "status": "pending"})
+
     report = {
         "status": "evaluated",
+        "checkpoint": ckpt_id,
         "frozen_at": t0.get("frozen_at"),
         "sha256": t0.get("sha256"),
         "matched_titles": len(pairs),
         "mae": mae,
         "spearman_rho": rho,
+        "checkpoints": checkpoints,
         "pairs": sorted(pairs, key=lambda x: -abs(x["error"]))[:10],
     }
     with open(REPORT_PATH, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
-    print(f"EVALUATED n={len(pairs)}: MAE={mae}, Spearman rho={rho}")
+    print(f"EVALUATED [{ckpt_id}] n={len(pairs)}: MAE={mae}, Spearman rho={rho}")
 
 
 if __name__ == "__main__":

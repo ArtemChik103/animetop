@@ -6,10 +6,52 @@
   let { items = [] } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
   let lang = $state('ru');
-  let mode = $state('arena'); // 'arena' | 'quiz'
+  let mode = $state('arena'); // 'arena' | 'studio' | 'quiz'
   let idA = $state(untrack(() => String(items[0]?.mal_id || items[0]?.id || '820')));
   let idB = $state(untrack(() => String(items[1]?.mal_id || items[1]?.id || '52991')));
+  let studioA = $state('Kyoto Animation');
+  let studioB = $state('Madhouse');
   let toast = $state('');
+
+  const studioProfiles = $derived.by(() => {
+    /** @type {Map<string, any[]>} */
+    const groups = new Map();
+    for (const it of items) {
+      const st = String(it.studio || '').trim();
+      if (!st || st === 'Unknown') continue;
+      if (!groups.has(st)) groups.set(st, []);
+      groups.get(st).push(it);
+    }
+    const list = [];
+    for (const [name, arr] of groups.entries()) {
+      if (arr.length < 3) continue;
+      const cqis = arr.map((x) => Number(x.cqi_rank ?? x.cqi ?? 0)).filter((v) => v > 0);
+      if (!cqis.length) continue;
+      const avgCqi = cqis.reduce((s, v) => s + v, 0) / cqis.length;
+      const avgMal = arr.reduce((s, x) => s + Number(x.mal_score ?? 0), 0) / arr.length;
+      const masters = arr.filter((x) => Number(x.cqi_rank ?? 0) >= 8.5).length;
+      /** @type {Record<string, number|null>} */
+      const aspects = {};
+      for (const [k] of DIMS) {
+        const vs = arr.map((x) => asp(x, k)).filter((v) => v != null);
+        aspects[k] = vs.length ? vs.reduce((s, v) => s + v, 0) / vs.length : null;
+      }
+      const best = [...arr].sort((x, y) => Number(y.cqi_rank ?? 0) - Number(x.cqi_rank ?? 0)).slice(0, 3);
+      list.push({
+        name,
+        count: arr.length,
+        avgCqi,
+        avgMal,
+        avgDelta: avgCqi - avgMal,
+        masterPct: Math.round((masters / arr.length) * 100),
+        aspects,
+        best,
+      });
+    }
+    return list.sort((x, y) => y.avgCqi - x.avgCqi);
+  });
+  const stAObj = $derived(studioProfiles.find((s) => s.name === studioA) || studioProfiles[0]);
+  const stBObj = $derived(studioProfiles.find((s) => s.name === studioB) || studioProfiles[1] || studioProfiles[0]);
 
   // Higher / Lower quiz state
   let quizA = $state(/** @type {any} */ (null));
@@ -126,6 +168,9 @@
       <button type="button" onclick={() => (mode = 'arena')} class="px-3.5 py-1.5 rounded-lg font-bold cursor-pointer {mode === 'arena' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'}">
         {lang === 'en' ? '1v1 Battle Arena' : 'Битва 1v1'}
       </button>
+      <button type="button" onclick={() => (mode = 'studio')} class="px-3.5 py-1.5 rounded-lg font-bold cursor-pointer {mode === 'studio' ? 'bg-amber-600 text-white' : 'text-slate-400 hover:text-white'}">
+        {lang === 'en' ? 'Studio vs Studio' : 'Студия vs Студия'}
+      </button>
       <button type="button" onclick={() => (mode = 'quiz')} class="px-3.5 py-1.5 rounded-lg font-bold cursor-pointer {mode === 'quiz' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'}">
         {lang === 'en' ? 'Higher / Lower Quiz' : 'Угадай выше/ниже'}
       </button>
@@ -179,8 +224,8 @@
                 <span class="rounded-lg bg-slate-950 border border-slate-800 px-2 py-1 text-xs text-slate-300">MAL {Number(s.item.mal_score ?? 0).toFixed(2)}</span>
                 <span class="rounded-lg bg-slate-950 border border-slate-800 px-2 py-1 text-xs {Number(s.item.delta ?? 0) >= 0 ? 'text-emerald-300' : 'text-rose-400'}">Δ {Number(s.item.delta ?? 0) >= 0 ? '+' : ''}{Number(s.item.delta ?? 0).toFixed(2)}</span>
               </div>
-              {#if s.item.why_loved}
-                <p class="text-[11px] text-slate-300 line-clamp-3">{s.item.why_loved}</p>
+              {#if lang === 'en' ? (s.item.why_loved_en || s.item.why_loved) : s.item.why_loved}
+                <p class="text-[11px] text-slate-300 line-clamp-3">{lang === 'en' ? (s.item.why_loved_en || s.item.why_loved) : s.item.why_loved}</p>
               {/if}
             </div>
           </div>
@@ -205,6 +250,72 @@
             {#if vb != null}<div class="h-full bg-purple-500 rounded-full" style={`width:${Math.min(100, vb * 10)}%`}></div>{/if}
           </div>
           <div class="col-span-2 font-bold {vb != null && (va == null || vb > va) ? 'text-emerald-400' : 'text-slate-400'}">{vb != null ? vb.toFixed(1) : '—'}</div>
+        </div>
+      {/each}
+    </div>
+  {:else if mode === 'studio' && stAObj && stBObj}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {#each [
+        { slot: 'a', st: stAObj, color: 'border-amber-500/40', val: studioA },
+        { slot: 'b', st: stBObj, color: 'border-cyan-500/40', val: studioB },
+      ] as s (s.slot)}
+        <div class="rounded-2xl border {s.color} bg-slate-900/90 p-5 space-y-4 shadow-xl">
+          <select
+            aria-label={`Select studio ${s.slot.toUpperCase()}`}
+            value={s.st.name}
+            onchange={(e) => {
+              if (s.slot === 'a') studioA = e.currentTarget.value;
+              else studioB = e.currentTarget.value;
+            }}
+            class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100"
+          >
+            {#each studioProfiles as sp (sp.name)}
+              <option value={sp.name}>{sp.name} ({sp.count} titles • avg {sp.avgCqi.toFixed(2)})</option>
+            {/each}
+          </select>
+          <div class="grid grid-cols-3 gap-2 font-mono text-center">
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5">
+              <div class="text-[9px] text-slate-400 font-sans uppercase">Avg CQI</div>
+              <div class="text-lg font-black text-emerald-400">{s.st.avgCqi.toFixed(2)}</div>
+            </div>
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5">
+              <div class="text-[9px] text-slate-400 font-sans uppercase">Δ vs MAL</div>
+              <div class="text-lg font-black {s.st.avgDelta >= 0 ? 'text-emerald-300' : 'text-rose-400'}">{s.st.avgDelta >= 0 ? '+' : ''}{s.st.avgDelta.toFixed(2)}</div>
+            </div>
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5">
+              <div class="text-[9px] text-slate-400 font-sans uppercase">≥ 8.5</div>
+              <div class="text-lg font-black text-amber-300">{s.st.masterPct}%</div>
+            </div>
+          </div>
+          <div class="space-y-1.5 text-xs">
+            <div class="text-[10px] font-bold uppercase text-slate-400">{lang === 'en' ? 'Top Archived Titles' : 'Лучшие тайтлы в архиве'}</div>
+            {#each s.st.best as bt (bt.mal_id || bt.id)}
+              <a href={`${basePrefix}/anime/${bt.mal_id || bt.id}/`} class="flex justify-between rounded-lg bg-slate-950/70 hover:bg-slate-800 px-2.5 py-1.5">
+                <span class="truncate text-slate-200">{bt.en}</span>
+                <span class="font-mono text-emerald-400 ml-2 shrink-0">{Number(bt.cqi_rank ?? 0).toFixed(2)}</span>
+              </a>
+            {/each}
+          </div>
+        </div>
+      {/each}
+    </div>
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-3 shadow-xl">
+      <h2 class="text-sm font-black uppercase tracking-wider text-slate-300 text-center">
+        {lang === 'en' ? '5D Studio Fingerprint' : '5D-почерк студий'}
+      </h2>
+      {#each DIMS as [k, lblEn, lblRu]}
+        {@const va = stAObj.aspects[k]}
+        {@const vb = stBObj.aspects[k]}
+        <div class="grid grid-cols-12 items-center gap-2 text-xs font-mono">
+          <div class="col-span-2 text-right font-bold {va != null && (vb == null || va > vb) ? 'text-amber-300' : 'text-slate-400'}">{va != null ? va.toFixed(2) : '—'}</div>
+          <div class="col-span-3 h-2.5 rounded-full bg-slate-800 overflow-hidden flex justify-end">
+            {#if va != null}<div class="h-full bg-amber-500 rounded-full" style={`width:${Math.min(100, va * 10)}%`}></div>{/if}
+          </div>
+          <div class="col-span-2 text-center font-sans text-[11px] text-slate-300 font-semibold">{lang === 'en' ? lblEn : lblRu}</div>
+          <div class="col-span-3 h-2.5 rounded-full bg-slate-800 overflow-hidden">
+            {#if vb != null}<div class="h-full bg-cyan-500 rounded-full" style={`width:${Math.min(100, vb * 10)}%`}></div>{/if}
+          </div>
+          <div class="col-span-2 font-bold {vb != null && (va == null || vb > va) ? 'text-cyan-300' : 'text-slate-400'}">{vb != null ? vb.toFixed(2) : '—'}</div>
         </div>
       {/each}
     </div>

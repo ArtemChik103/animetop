@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SimilarityGraph from '../components/SimilarityGraph.svelte';
+import catalogIndex from '../../public/data/catalog_index.json';
+
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const leanItems = catalogIndex.map((it: any) => ({
+  id: it.id,
+  mal_id: it.mal_id,
+  en: it.en,
+  ru: it.ru || '',
+  studio: it.studio || '',
+  genres: it.genres || [],
+  cqi_rank: it.cqi_rank ?? it.cqi,
+  aspects: it.aspects,
+  similar_to: it.similar_to || [],
+}));
+---
+
+<Layout
+  title="5D Similarity Graph Explorer — Honest CQI | AnimeTop"
+  description="Interactive radial cluster explorer linking anime by 5D ABSA cosine similarity, genres, and LLM review mentions."
+  ogImage={`${basePrefix}/og/home.jpg`}
+>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href={`${basePrefix}/`} data-i18n="backToDashboard" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← В дашборд</a>
+        <a href={`${basePrefix}/catalog/`} data-i18n="catalog" class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Каталог</a>
+        <a href={`${basePrefix}/tierlist/`} class="inline-flex items-center gap-1.5 rounded-xl border border-amber-800/60 bg-amber-950/40 hover:bg-amber-900/50 px-3.5 py-2 text-xs font-semibold text-amber-200 transition">Tier List</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="subpage-lang-btn" class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200 cursor-pointer">EN</button>
+        <span class="text-xs font-mono text-purple-400">AnimeTop • 5D Graph</span>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-slate-800 bg-gradient-to-r from-purple-950/45 via-indigo-950/35 to-slate-900/90 p-6 sm:p-8 shadow-2xl">
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight" data-i18n="exploreHeading">
+        Интерактивный граф «Похожие по 5D-профилю»
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl" data-i18n="exploreSubtitle">
+        Нажмите на любой узел, чтобы перецентрировать кластер по косинусному сходству 5D-аспектов (сюжет, анимация, звук, персонажи, темп), жанрам и отсылкам из рецензий.
+      </p>
+    </div>
+
+    <SimilarityGraph client:load items={leanItems} />
+  </main>
+</Layout>

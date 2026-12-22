@@ -150,7 +150,7 @@ def test_no_cross_season_flagship_contamination():
 def test_final_collections_item_counts_and_ranks():
     """All-time has 250 items, all other 11 have 50 items. All strictly sorted by CQI descending."""
     files = [
-        ("all_time_top100.json", 250),
+        ("all_time_top100.json", 400),
         ("season_2026_winter.json", 50),
         ("season_2026_spring.json", 50),
         ("season_2026_summer.json", 50),

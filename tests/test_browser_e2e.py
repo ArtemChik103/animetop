@@ -46,7 +46,7 @@ def test_e2e_dashboard_modals_switching_and_images(static_site_url):
 
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome", headless=True)
-        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page = browser.new_page(viewport={"width": 1440, "height": 900}, locale="ru-RU")
         page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
         page.on("pageerror", lambda err: page_errors.append(str(err)))
 
@@ -99,8 +99,8 @@ def test_e2e_dashboard_modals_switching_and_images(static_site_url):
 
         # Switch collection asynchronously via SeasonSelector to All-Time Top 250
         page.locator("button[title='Сменить сезон или год']").click()
-        page.get_by_role("button", name="Топ-250 всех времён").click()
-        page.wait_for_function("() => document.body.innerText.includes('250 тайтлов') && document.body.innerText.includes('Legend of the Galactic Heroes')")
+        page.get_by_role("button", name="Топ-400 всех времён").click()
+        page.wait_for_function("() => document.body.innerText.includes('400 тайтлов') && document.body.innerText.includes('Legend of the Galactic Heroes')")
 
         # Verify 3-preset lens switcher works on All-Time Top 100
         page.get_by_role("button", name="Выбор критиков").click()
@@ -248,6 +248,14 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         page.goto(f"{static_site_url}developers/?lang=en", wait_until="networkidle")
         assert "/api/v1/lookup.json" in page.locator("body").inner_text()
         assert page.locator("#dev-badge-preview").count() == 1
+
+        # /tierlist/, /explore/, /privacy/
+        page.goto(f"{static_site_url}tierlist/?lang=en", wait_until="networkidle")
+        assert "Tier-List Maker" in page.locator("body").inner_text()
+        page.goto(f"{static_site_url}explore/?lang=en", wait_until="networkidle")
+        assert page.locator("main svg circle").count() >= 5
+        page.goto(f"{static_site_url}privacy/?lang=en", wait_until="networkidle")
+        assert "Zero Tracking" in page.locator("body").inner_text()
 
         browser.close()
 

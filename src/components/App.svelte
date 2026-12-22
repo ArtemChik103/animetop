@@ -604,24 +604,26 @@
  <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-400 border border-emerald-500/20 mb-3">
  <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
           {#if activeManifestItem.group === 'all_time'}
-            Зал славы аниме • Исторический консенсус • Honest CQI
+            {lang === 'en' ? 'Hall of Fame • Historical Consensus • Honest CQI' : 'Зал славы аниме • Исторический консенсус • Honest CQI'}
           {:else if activeManifestItem.group === 'season_2026'}
-            Сезонный аудит: {activeManifestItem.label} • {activeManifestItem.status_badge}
+            {lang === 'en' ? `Season Audit: ${activeManifestItem.label_en || activeManifestItem.label} • ${activeManifestItem.status_badge_en || activeManifestItem.status_badge}` : `Сезонный аудит: ${activeManifestItem.label} • ${activeManifestItem.status_badge}`}
           {:else}
-            Годовой архив: {activeManifestItem.label} • {activeManifestItem.status_badge}
+            {lang === 'en' ? `${activeManifestItem.label_en || activeManifestItem.label} • ${activeManifestItem.status_badge_en || activeManifestItem.status_badge}` : `Годовой архив: ${activeManifestItem.label} • ${activeManifestItem.status_badge}`}
           {/if}
  </span>
  <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
           {#if activeManifestItem.group === 'all_time'}
-            Топ-250 лучших аниме всех времён: индекс Honest CQI
+            {lang === 'en' ? `All-Time Top-${activeManifestItem.items_count || animeList.length} Anime: Honest CQI` : `Топ-${activeManifestItem.items_count || animeList.length} лучших аниме всех времён: индекс Honest CQI`}
           {:else if activeManifestItem.group === 'years_archive'}
-            Итоговый рейтинг {activeManifestItem.year} года: индекс Honest CQI
+            {lang === 'en' ? `Best Anime of ${activeManifestItem.year}: Honest CQI` : `Итоговый рейтинг ${activeManifestItem.year} года: индекс Honest CQI`}
           {:else}
-            {activeManifestItem.label}: рейтинг аниме без накруток и фандомного смещения
+            {lang === 'en' ? `${activeManifestItem.label_en || activeManifestItem.label}: Honest CQI Ranking` : `${activeManifestItem.label}: рейтинг аниме без накруток и фандомного смещения`}
           {/if}
  </h1>
  <p class="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">
-          {activeManifestItem.description || 'Ядро Honest CQI вычисляет робастный кросс-платформенный консенсус с нулевым сдвигом (Median/MAD + ECDF), учитывает отсев аудитории в сиквелах, темпоральное сжатие онгоингов и честный ABSA без шаблонных заглушек.'}
+          {lang === 'en'
+            ? (activeManifestItem.description_en || 'Honest CQI computes a zero-drift cross-platform consensus (Median/MAD + ECDF) with sequel funnel adjustment, author-centered reviews, and blind 5D ABSA.')
+            : (activeManifestItem.description || 'Ядро Honest CQI вычисляет робастный кросс-платформенный консенсус с нулевым сдвигом (Median/MAD + ECDF), учитывает отсев аудитории в сиквелах, темпоральное сжатие онгоингов и честный ABSA без шаблонных заглушек.')}
  </p>
  </div>
 

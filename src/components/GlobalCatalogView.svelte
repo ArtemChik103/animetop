@@ -320,6 +320,7 @@
       if (sortBy === 'delta') return b._delta - a._delta;
       if (sortBy === 'year') return Number(b.year ?? 0) - Number(a.year ?? 0);
       if (sortBy === 'rev') return Number(b.rev_adj ?? -9) - Number(a.rev_adj ?? -9);
+      if (sortBy === 'genre_z') return Number(b.genre_z ?? -9) - Number(a.genre_z ?? -9);
       return b._cqiRank - a._cqiRank;
     });
     return out;
@@ -469,8 +470,8 @@
                   <span class="text-emerald-400 font-bold">CQI {Number(pick.cqi_rank ?? pick.cqi ?? 0).toFixed(2)}</span>
                 </div>
                 <div class="text-xs font-bold text-white mt-1 line-clamp-2">{pick.en}</div>
-                {#if pick.why_loved}
-                  <div class="text-[10px] text-slate-400 mt-1 line-clamp-2">{pick.why_loved}</div>
+                {#if lang === 'en' ? (pick.why_loved_en || pick.why_loved) : pick.why_loved}
+                  <div class="text-[10px] text-slate-400 mt-1 line-clamp-2">{lang === 'en' ? (pick.why_loved_en || pick.why_loved) : pick.why_loved}</div>
                 {/if}
               </div>
               <div class="text-[10px] font-mono text-slate-500">{pick.year || '—'} • MAL {Number(pick.mal_score ?? 0).toFixed(2)}</div>
@@ -515,11 +516,12 @@
         bind:value={sortBy}
         class="md:col-span-3 rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
       >
-        <option value="cqi">Сортировать: Honest CQI_rank</option>
-        <option value="delta">Сортировать: Лифт Δ к MAL</option>
-        <option value="rev">Сортировать: Сила рецензий</option>
-        <option value="mal">Сортировать: Оценка MAL</option>
-        <option value="year">Сортировать: Сначала новые</option>
+        <option value="cqi">{lang === 'en' ? 'Sort: Honest CQI_rank' : 'Сортировать: Honest CQI_rank'}</option>
+        <option value="genre_z">{lang === 'en' ? 'Sort: Within Genre (z_genre)' : 'Сортировать: Внутри жанра (z_genre)'}</option>
+        <option value="delta">{lang === 'en' ? 'Sort: Δ Lift vs MAL' : 'Сортировать: Лифт Δ к MAL'}</option>
+        <option value="rev">{lang === 'en' ? 'Sort: Review Voice' : 'Сортировать: Сила рецензий'}</option>
+        <option value="mal">{lang === 'en' ? 'Sort: MAL Score' : 'Сортировать: Оценка MAL'}</option>
+        <option value="year">{lang === 'en' ? 'Sort: Newest First' : 'Сортировать: Сначала новые'}</option>
       </select>
     </div>
 

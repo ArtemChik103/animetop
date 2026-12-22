@@ -3,25 +3,29 @@
   import { computeSimilarTitles } from '../../utils/watchlist.js';
   import { handleImageError } from '../../utils/imageFallback.js';
 
-  let { anime, animeList = [], onSelectAnime = null } = $props();
+  let { anime, animeList = [], lang = 'ru', onSelectAnime = null } = $props();
   let similarTitles = $derived.by(() => computeSimilarTitles(anime, animeList, 6));
+  let whyLovedText = $derived(lang === 'en' ? (anime.why_loved_en || anime.why_loved) : anime.why_loved);
+  let complaintText = $derived(lang === 'en' ? (anime.main_complaint_en || anime.main_complaint) : anime.main_complaint);
 </script>
 
 <div class="space-y-6">
   <ShapWaterfall shapData={anime.shap} />
 
-  {#if anime.why_loved || anime.main_complaint || (anime.similar_to && anime.similar_to.length > 0)}
+  {#if whyLovedText || complaintText || (anime.similar_to && anime.similar_to.length > 0)}
     <div class="rounded-xl border border-indigo-900/40 bg-indigo-950/20 p-4 space-y-2.5 text-xs">
-      <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">Сводка LLM-критика (по сбалансированным отзывам)</div>
-      {#if anime.why_loved}
-        <p class="text-slate-200"><strong class="text-emerald-300">За что любят:</strong> {anime.why_loved}</p>
+      <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">
+        {lang === 'en' ? 'LLM Critic Summary (Balanced Reviews)' : 'Сводка LLM-критика (по сбалансированным отзывам)'}
+      </div>
+      {#if whyLovedText}
+        <p class="text-slate-200"><strong class="text-emerald-300">{lang === 'en' ? 'Why loved:' : 'За что любят:'}</strong> {whyLovedText}</p>
       {/if}
-      {#if anime.main_complaint}
-        <p class="text-slate-200"><strong class="text-rose-300">Главная претензия:</strong> {anime.main_complaint}</p>
+      {#if complaintText}
+        <p class="text-slate-200"><strong class="text-rose-300">{lang === 'en' ? 'Main complaint:' : 'Главная претензия:'}</strong> {complaintText}</p>
       {/if}
       {#if anime.similar_to && anime.similar_to.length > 0}
         <div class="flex flex-wrap items-center gap-1.5 pt-1">
-          <span class="text-slate-400 font-semibold">Похоже на:</span>
+          <span class="text-slate-400 font-semibold">{lang === 'en' ? 'Similar to:' : 'Похоже на:'}</span>
           {#each anime.similar_to as s}
             <span class="rounded bg-slate-800/90 border border-slate-700 px-2 py-0.5 text-[11px] text-slate-200">{s}</span>
           {/each}
