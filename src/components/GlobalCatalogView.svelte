@@ -731,7 +731,7 @@
         <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
           {lang === 'en' ? 'Multi-tag vibe & trope filter (AniList tags + reviews):' : 'Мульти-фильтр по вайбам и тропам (AniList tags + рецензии):'}
         </div>
-        <div class="flex flex-wrap gap-1.5">
+        <div class="flex flex-wrap gap-1.5 content-start min-h-[88px] sm:min-h-[62px]">
           {#each availableTropes as [tKey, count] (tKey)}
             {@const active = selectedTags.includes(tKey)}
             <button

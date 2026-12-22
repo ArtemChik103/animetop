@@ -297,11 +297,13 @@ function optimizeDistAssets() {
           );
 
           // Emit OpenAPI 3.1.0 specification into dist/api/v1/openapi.json
+          const pkgJson = readJsonSafe('package.json');
+          const pkgVersion = String(pkgJson.version || '1.14.0');
           const openapi = {
             openapi: '3.1.0',
             info: {
               title: 'AnimeTop Honest CQI API',
-              version: '1.13.0',
+              version: pkgVersion,
               description: 'Read-only static JSON, CSV & Parquet API providing zero-drift 5-platform anime rankings, two-model 5D blind ABSA profiles, SVG badges, and embed widgets.',
               license: { name: 'MIT', url: 'https://github.com/ArtemChik103/animetop/blob/master/LICENSE' },
             },
@@ -346,7 +348,7 @@ function optimizeDistAssets() {
             JSON.stringify(
               {
                 name: 'AnimeTop — Honest CQI',
-                version: '1.13.0',
+                version: pkgVersion,
                 titles_count: compactCatalog.length,
                 all_five_platforms: catalog.filter((x) => (x.cultural?.observed_platforms?.length || 0) >= 5).length,
                 why_loved_count: catalog.filter((x) => Boolean(x.why_loved)).length,
