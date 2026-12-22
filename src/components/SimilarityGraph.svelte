@@ -2,10 +2,10 @@
   import { onMount, untrack } from 'svelte';
   import { loadLang } from '../utils/i18n.js';
 
-  let { items = [], totalCount = 0 } = $props();
+  let { items = [], totalCount = 0, initialLang = null } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
   let allItems = $state(untrack(() => items));
-  let lang = $state('ru');
+  let lang = $state(untrack(() => (initialLang === 'en' ? 'en' : 'ru')));
   let centerId = $state(untrack(() => String(items.find((x) => String(x.mal_id) === '19')?.mal_id || items[0]?.mal_id || '820')));
   let search = $state('');
   let genreFilter = $state('all');
@@ -88,7 +88,7 @@
   });
 
   onMount(async () => {
-    lang = loadLang();
+    lang = initialLang === 'en' ? 'en' : loadLang();
     const onLang = (e) => { if (e?.detail === 'en' || e?.detail === 'ru') lang = e.detail; };
     window.addEventListener('animetop-lang-change', onLang);
     if (!totalCount || allItems.length < totalCount) {

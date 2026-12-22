@@ -261,6 +261,20 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         page.goto(f"{static_site_url}en/anime/820/", wait_until="networkidle")
         assert "Legend of the Galactic Heroes" in page.locator("body").inner_text()
 
+        # New v1.11 static /en/ hub routes (must declare lang="en" and stay error-free)
+        for en_hub, expected_txt in (
+            ("en/franchises/", "Where the Sequel Truly Beat the Original"),
+            ("en/creators/", "Directors, Composers"),
+            ("en/lab/", "Open Validation Lab"),
+            ("en/versus/", "Two Lists (Shared)"),
+            ("en/tierlist/", "Anime Tier-List Maker"),
+            ("en/explore/", "Interactive 5D Similarity Graph"),
+            ("en/developers/", "Developers API"),
+        ):
+            page.goto(f"{static_site_url}{en_hub}", wait_until="networkidle")
+            assert page.evaluate("() => document.documentElement.lang") == "en", f"Wrong lang on {en_hub}"
+            assert expected_txt in page.locator("body").inner_text(), f"Missing {expected_txt!r} on {en_hub}"
+
         # /tierlist/, /explore/, /privacy/
         page.goto(f"{static_site_url}tierlist/?lang=en", wait_until="networkidle")
         assert "Tier-List Maker" in page.locator("body").inner_text()

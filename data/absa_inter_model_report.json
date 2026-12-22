@@ -1,69 +1,70 @@
 {
   "model_a": "qwen/qwen3.8-27b (Groq, balanced_v2, ref_mal_omitted=true)",
   "model_b": "gemini-3.5-flash-lite (Google AI API, blind, ref_mal_omitted=true)",
-  "sample_requested": 333,
-  "sample_matched": 330,
+  "seed": 42,
+  "sample_requested": 539,
+  "sample_matched": 530,
   "composite": {
-    "n": 330,
-    "spearman_rho": 0.65,
-    "pearson_r": 0.6116,
-    "icc_2_1": 0.5076,
-    "mae": 0.759,
-    "bias_gemini_minus_qwen": -0.582,
-    "qwen_mean": 8.1,
-    "gemini_mean": 7.518
+    "n": 530,
+    "spearman_rho": 0.6503,
+    "pearson_r": 0.6333,
+    "icc_2_1": 0.5114,
+    "mae": 0.788,
+    "bias_gemini_minus_qwen": -0.632,
+    "qwen_mean": 8.103,
+    "gemini_mean": 7.471
   },
   "axes": {
     "plot": {
-      "n": 320,
-      "spearman_rho": 0.5957,
-      "pearson_r": 0.5612,
-      "icc_2_1": 0.4555,
-      "mae": 0.924,
-      "bias_gemini_minus_qwen": -0.717,
-      "qwen_mean": 7.978,
-      "gemini_mean": 7.261
+      "n": 513,
+      "spearman_rho": 0.6109,
+      "pearson_r": 0.5856,
+      "icc_2_1": 0.4852,
+      "mae": 0.912,
+      "bias_gemini_minus_qwen": -0.69,
+      "qwen_mean": 7.943,
+      "gemini_mean": 7.254
     },
     "animation": {
-      "n": 197,
-      "spearman_rho": 0.6207,
-      "pearson_r": 0.7347,
-      "icc_2_1": 0.6979,
-      "mae": 0.614,
-      "bias_gemini_minus_qwen": -0.336,
-      "qwen_mean": 8.486,
-      "gemini_mean": 8.15
+      "n": 317,
+      "spearman_rho": 0.569,
+      "pearson_r": 0.6392,
+      "icc_2_1": 0.5799,
+      "mae": 0.704,
+      "bias_gemini_minus_qwen": -0.432,
+      "qwen_mean": 8.555,
+      "gemini_mean": 8.123
     },
     "sound": {
-      "n": 106,
-      "spearman_rho": 0.6335,
-      "pearson_r": 0.7351,
-      "icc_2_1": 0.7209,
-      "mae": 0.549,
-      "bias_gemini_minus_qwen": -0.191,
-      "qwen_mean": 8.566,
-      "gemini_mean": 8.375
+      "n": 167,
+      "spearman_rho": 0.5808,
+      "pearson_r": 0.6554,
+      "icc_2_1": 0.6126,
+      "mae": 0.601,
+      "bias_gemini_minus_qwen": -0.266,
+      "qwen_mean": 8.596,
+      "gemini_mean": 8.33
     },
     "characters": {
-      "n": 261,
-      "spearman_rho": 0.6272,
-      "pearson_r": 0.5734,
-      "icc_2_1": 0.4505,
+      "n": 428,
+      "spearman_rho": 0.6265,
+      "pearson_r": 0.5837,
+      "icc_2_1": 0.4543,
       "mae": 1.0,
-      "bias_gemini_minus_qwen": -0.815,
-      "qwen_mean": 8.328,
-      "gemini_mean": 7.513
+      "bias_gemini_minus_qwen": -0.832,
+      "qwen_mean": 8.292,
+      "gemini_mean": 7.46
     },
     "pacing": {
-      "n": 159,
-      "spearman_rho": 0.7329,
-      "pearson_r": 0.7031,
-      "icc_2_1": 0.6263,
-      "mae": 0.776,
-      "bias_gemini_minus_qwen": -0.538,
-      "qwen_mean": 7.245,
-      "gemini_mean": 6.707
+      "n": 248,
+      "spearman_rho": 0.7524,
+      "pearson_r": 0.7437,
+      "icc_2_1": 0.6685,
+      "mae": 0.748,
+      "bias_gemini_minus_qwen": -0.525,
+      "qwen_mean": 7.198,
+      "gemini_mean": 6.673
     }
   },
-  "note": "Independent blind inter-rater reliability audit on identical balanced_v2 review prose without MAL score anchoring (stopped cleanly when Gemini API returned HTTP 400 FAILED_PRECONDITION location error after 332 cached profiles)."
+  "note": "Independent blind inter-rater reliability audit on identical balanced_v2 review prose without MAL score anchoring."
 }

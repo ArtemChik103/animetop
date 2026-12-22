@@ -18,7 +18,7 @@ export function downloadPlanToWatchXml(items, filename = 'animetop_plan_to_watch
     <my_watched_episodes>0</my_watched_episodes>
     <my_score>0</my_score>
     <my_status>Plan to Watch</my_status>
-    <my_comments><![CDATA[Honest CQI v1.7: ${(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)} (MAL ${(it.mal_score ?? 0).toFixed(2)})]]></my_comments>
+    <my_comments><![CDATA[Honest CQI v1.11: ${(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)} (MAL ${(it.mal_score ?? 0).toFixed(2)})]]></my_comments>
     <update_on_import>1</update_on_import>
   </anime>`).join('\n');
 
@@ -221,10 +221,10 @@ export async function downloadComparePng(a, b) {
   drawSide(a, imgA, 56, '#34d399');
   drawSide(b, imgB, 636, '#818cf8');
 
-  ctx.fillStyle = '#64748b';
+  ctx.fillStyle = '#94a3b8';
   ctx.font = 'bold 15px monospace';
   ctx.fillText('VS', 589, 325);
-  ctx.fillText('animetop • honest-cqi v1.7', 56, 594);
+  ctx.fillText('animetop • honest-cqi v1.11 • artemchik103.github.io/animetop/versus/', 56, 594);
 
   canvas.toBlob((blob) => {
     if (blob) triggerDownload(blob, `animetop_1v1_${a.id}_vs_${b.id}.png`);
@@ -232,11 +232,13 @@ export async function downloadComparePng(a, b) {
 }
 
 /**
- * Renders and downloads a 1200x630 Personal Taste Card PNG.
+ * Renders and downloads a 1200x630 Personal Taste Card PNG ("My Anime Taste").
  * @param {{ alignments: Array<{label: string, corr: number}>, matchedRated: number, matchedWatched: number }} stats
  * @param {Array<any>} topUnwatched
+ * @param {{ topGenres?: Array<[string, number]>, favoriteStudio?: string, avgDeltaVsMal?: number | null, lang?: string }} [extra]
  */
-export function downloadTasteCardPng(stats, topUnwatched) {
+export function downloadTasteCardPng(stats, topUnwatched, extra = {}) {
+  const isEn = extra.lang === 'en';
   const canvas = document.createElement('canvas');
   canvas.width = 1200;
   canvas.height = 630;
@@ -249,45 +251,123 @@ export function downloadTasteCardPng(stats, topUnwatched) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 1200, 630);
 
+  // Accent bar
+  const bar = ctx.createLinearGradient(0, 0, 1200, 0);
+  bar.addColorStop(0, '#34d399');
+  bar.addColorStop(0.5, '#6366f1');
+  bar.addColorStop(1, '#f59e0b');
+  ctx.fillStyle = bar;
+  ctx.fillRect(0, 0, 1200, 7);
+
   ctx.fillStyle = '#34d399';
-  ctx.font = 'bold 20px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText('МОЯ КАРТОЧКА ВКУСА • ANIMETOP', 64, 66);
+  ctx.font = 'bold 19px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(isEn ? 'MY ANIME TASTE • ANIMETOP HONEST CQI' : 'МОЙ ВКУС В АНИМЕ • ANIMETOP HONEST CQI', 60, 56);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '15px monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText('v1.11 • 100% local', 1140, 56);
+  ctx.textAlign = 'left';
 
   const best = stats.alignments?.[0];
+  const bestPct = best ? Math.max(5, Math.min(99, Math.round(((best.corr + 1) / 2) * 100))) : null;
   ctx.fillStyle = '#ffffff';
-  ctx.font = '900 46px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText(best ? `Ближе всего: ${best.label}` : 'Карточка просмотров AnimeTop', 64, 140);
+  ctx.font = '900 42px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(
+    fitText(
+      ctx,
+      best
+        ? (isEn ? `Closest preset: ${best.label} (${bestPct}%)` : `Ближе всего: ${best.label} (${bestPct}%)`)
+        : (isEn ? 'AnimeTop Taste Card' : 'Карточка вкуса AnimeTop'),
+      1080
+    ),
+    60,
+    122
+  );
 
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '20px monospace';
-  ctx.fillText(`Совпало в базе: ${stats.matchedWatched} просмотренных • ${stats.matchedRated} оценок`, 64, 180);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '18px monospace';
+  ctx.fillText(
+    isEn
+      ? `Matched in archive: ${stats.matchedWatched} watched • ${stats.matchedRated} rated`
+      : `Совпало в базе: ${stats.matchedWatched} просмотренных • ${stats.matchedRated} оценок`,
+    60,
+    160
+  );
 
-  let ay = 250;
+  // Left: Preset alignment bars
+  let ay = 222;
   for (const al of (stats.alignments || []).slice(0, 4)) {
     const pct = Math.max(4, Math.min(100, Math.round(((al.corr + 1) / 2) * 100)));
     ctx.fillStyle = '#e2e8f0';
-    ctx.font = 'bold 22px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillText(al.label, 64, ay);
+    ctx.font = 'bold 20px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText(fitText(ctx, al.label, 200), 60, ay);
     ctx.fillStyle = '#1e293b';
-    ctx.fillRect(280, ay - 20, 340, 22);
-    ctx.fillStyle = ay === 250 ? '#34d399' : '#6366f1';
-    ctx.fillRect(280, ay - 20, (pct / 100) * 340, 22);
+    ctx.fillRect(272, ay - 18, 280, 20);
+    ctx.fillStyle = ay === 222 ? '#34d399' : '#6366f1';
+    ctx.fillRect(272, ay - 18, (pct / 100) * 280, 20);
     ctx.fillStyle = '#cbd5e1';
-    ctx.font = 'bold 20px monospace';
-    ctx.fillText(`r = ${al.corr >= 0 ? '+' : ''}${al.corr.toFixed(2)}`, 640, ay);
-    ay += 54;
+    ctx.font = 'bold 18px monospace';
+    ctx.fillText(`${pct}% (r=${al.corr >= 0 ? '+' : ''}${al.corr.toFixed(2)})`, 566, ay);
+    ay += 48;
   }
 
+  // Right: KPI Summary Card (Top genres, favorite studio, avg delta vs MAL)
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+  ctx.strokeStyle = 'rgba(99, 102, 241, 0.4)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(760, 194, 380, 210, 16);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#818cf8';
+  ctx.font = 'bold 14px monospace';
+  ctx.fillText(isEn ? 'TASTE FINGERPRINT' : 'ПРОФИЛЬ ВКУСА', 784, 224);
+
+  const deltaStr = extra.avgDeltaVsMal != null && Number.isFinite(extra.avgDeltaVsMal)
+    ? `${extra.avgDeltaVsMal >= 0 ? '+' : ''}${extra.avgDeltaVsMal.toFixed(2)}`
+    : 'N/A';
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '15px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(isEn ? 'Avg Δ vs MAL:' : 'Ср. Δ к MAL:', 784, 260);
+  ctx.fillStyle = (extra.avgDeltaVsMal ?? 0) >= 0 ? '#34d399' : '#fb7185';
+  ctx.font = 'bold 28px monospace';
+  ctx.fillText(deltaStr, 916, 263);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '15px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(isEn ? 'Favorite studio:' : 'Любимая студия:', 784, 304);
+  ctx.fillStyle = '#fde68a';
+  ctx.font = 'bold 20px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(fitText(ctx, extra.favoriteStudio || '—', 330), 784, 332);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '15px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(isEn ? 'Top genres:' : 'Топ-3 жанра:', 784, 366);
+  const genreLine = (extra.topGenres || []).slice(0, 3).map(([g, c]) => `${g} (${c})`).join(' • ') || '—';
+  ctx.fillStyle = '#a5f3fc';
+  ctx.font = 'bold 16px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(fitText(ctx, genreLine, 335), 784, 392);
+
+  // Bottom: Top-5 unwatched recommendations
   ctx.fillStyle = '#fbbf24';
-  ctx.font = 'bold 18px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText('ТОП-5 НЕПРОСМОТРЕННЫХ РЕКОМЕНДАЦИЙ:', 64, 480);
-  let ty = 515;
+  ctx.font = 'bold 17px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(isEn ? 'TOP-5 UNWATCHED HONEST CQI PICKS:' : 'ТОП-5 НЕПРОСМОТРЕННЫХ РЕКОМЕНДАЦИЙ:', 60, 466);
+  const ty = 502;
   for (let i = 0; i < Math.min(5, topUnwatched.length); i++) {
     const it = topUnwatched[i];
     ctx.fillStyle = '#e2e8f0';
     ctx.font = '18px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillText(fitText(ctx, `${i + 1}. ${it.en} (${(it.cqi_rank ?? it.cqi)?.toFixed(2)})`, 540), i < 3 ? 64 : 620, i < 3 ? ty + i * 32 : ty + (i - 3) * 32);
+    ctx.fillText(
+      fitText(ctx, `${i + 1}. ${it.en} (${(it.cqi_rank ?? it.cqi)?.toFixed(2)})`, 520),
+      i < 3 ? 60 : 620,
+      i < 3 ? ty + i * 32 : ty + (i - 3) * 32
+    );
   }
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '14px monospace';
+  ctx.fillText('artemchik103.github.io/animetop/', 60, 608);
 
   canvas.toBlob((blob) => {
     if (blob) triggerDownload(blob, 'animetop_taste_card.png');

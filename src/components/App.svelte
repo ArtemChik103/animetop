@@ -213,10 +213,8 @@
     }
     if (initial.col && initial.col !== activeCollectionId && manifest.some((c) => c.id === initial.col)) {
       await handleSelectCollection(initial.col);
-    } else if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-      window.requestIdleCallback(() => ensureActiveFullData(), { timeout: 3000 });
     } else {
-      setTimeout(() => ensureActiveFullData(), 1200);
+      ensureActiveFullData();
     }
     if (typeof initial.dedup === 'boolean') onePerFranchise = initial.dedup;
     if (initial.anime) {
@@ -639,7 +637,7 @@
   <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-slate-800/80 pt-5">
     <div class="rounded-xl bg-slate-950/60 p-3 border border-slate-800/80">
       <div class="text-[10px] uppercase font-bold text-slate-400">{tr(lang, 'analyzed')}</div>
-      <div class="text-xl font-black text-white mt-0.5 font-mono">{animeList.length} {pluralizeTitles(animeList.length, lang)}</div>
+      <div class="text-xl font-black text-white mt-0.5 font-mono">{activeManifestItem.items_count && !hydratedCollections[activeCollectionId] ? activeManifestItem.items_count : animeList.length} {pluralizeTitles(activeManifestItem.items_count && !hydratedCollections[activeCollectionId] ? activeManifestItem.items_count : animeList.length, lang)}</div>
     </div>
     <div class="rounded-xl bg-slate-950/60 p-3 border border-slate-800/80">
       <div class="text-[10px] uppercase font-bold text-slate-400">{tr(lang, 'leader')}</div>

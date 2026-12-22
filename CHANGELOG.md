@@ -2,6 +2,35 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.11.0] — 2026-12-22
+
+### Added & Changed
+- **Data Backfill Across Reviews, Eastern Platforms & Blind ABSA:**
+  - `fetch_missing_reviews_anilist.py` added **`1 223` real authored AniList reviews across `245` previously unreviewed titles** (`anilist_reviews_supplement.json`: `345` titles, `2 468` reviews, **`1 332` zero-drift author baselines** after merging `570` newly aligned baselines into `user_means`). Fixed `fetch_anilist_reviews_supplement.py` to stay strictly additive without truncating cached full-body reviews.
+  - **`All-Time Reviewer Mean-Centering`:** gaps dropped `53/250 → 3/250` (**98.8% coverage** in Top-250) and `98/500 → 29/500` (**94.2%** across Top-500).
+  - **Groq `qwen/qwen3.8-27b` blind ABSA `balanced_v2` (`--no-ref-mal`):** `+252` new profiles (`553 → 805` cached, `0` errors); catalog **`why_loved`: `537 → 784/977`**, **`why_loved_en`: `530 → 757/977`** (added `--provider groq` fallback with 429 key rotation to `translate_absa_en.py`).
+  - **Two-Model Blind ABSA Ensemble (`Qwen + Gemini 3.5 Flash Lite`):** completed `+208` pending Gemini audit pairs (`n=530`, composite `ρ=0.6503`, `ICC=0.5114`, `MAE=0.788`, `bias=-0.632`); rebuilt **`absa_ensemble_cache.json` (`330 → 532` dual-model profiles, `530/977` active in catalog)**.
+  - **ABSA v2 Blind Audit (`N=782`):** `ρ(ABSA, rev_adj) = +0.4217` vs `ρ(ABSA, MAL) = +0.2445`.
+  - **Eastern Backfill:** `AniDB 681 → 798` cached (`590 → 675/977` observed; aborted cleanly on `500: banned`), `Filmarks 504 → 555` valid (`486 → 534/977` observed), `Bangumi 827/977` observed (also wired `fetch_bangumi_cache.py` into `refresh-data.yml`).
+  - **Root-Cause Bugfix (`cultural.platform_votes`):** fixed `scripts/build_all_collections.py` so real Bangumi/AniDB/Filmarks vote counts propagate to all 15 main collections, `catalog_index.json`, `catalog_lite.json`, `catalog.csv`, and `catalog.parquet` (`827` Bangumi, `734` AniDB, `521` Filmarks non-zero rows instead of `0`!).
+- **Mobile Performance & Realistic Gzipped CI Lighthouse:** slimmed `/` and `/en/` SSR payloads to the first `15` above-the-fold rows with immediate `onMount` hydration and `decoding="sync"` on Top-3 posters; added `scripts/serve_dist_gzip.py` and switched `.github/workflows/e2e.yml` from uncompressed `http-server` to gzipped static serving; raised CI `axe-core` gate to **`--fail-on serious` across all 19 routes**.
+- **Product & Viral Features:**
+  - **"My Anime Taste" `1200×630` PNG** (`exportCard.js` + `WatchlistDrawer.svelte`): adds Top-3 genres, avg `Δ vs MAL`, favorite studio, and `%` match to the closest Honest CQI preset.
+  - **1v1 Duel `1200×630` PNG + Quick Debate Presets** (`LoGH vs FMA:B`, `Steins;Gate vs Clannad: AS`, `Frieren vs HxH 2011`) in `VersusArena.svelte`.
+  - **"Two Lists Side-by-Side" (Shared Picks)** mode in `VersusArena.svelte`: enter two AniList/Shikimori nicknames to see overlap, shared favorites, disputes, and Top-10 unwatched titles ranked by dual 5D cosine similarity + Honest CQI.
+  - **Enhanced Mood Picker** (`GlobalCatalogView.svelte`): added `short (≤13 eps)` filter (`episodes` now exposed in `catalog_index`/`catalog_lite`), `CQI ≥ 8.2` toggle, `Hide watched` toggle, and **"I'm Feeling Lucky"** random pick button.
+  - **Staff & Studio Search in `Ctrl+K`** (`scripts/build_staff_search.py` → `public/data/staff_search.json`, `506` entries).
+- **Scientific Transparency & Data Science:**
+  - **Executable Notebook (`notebooks/reproduce_honest_cqi.ipynb`):** loads public `catalog.parquet` (or local fallback), plots East vs West scatter, prints `genre_z` leaders, and runs 2000× paired bootstrap CI on `rev_adj` (all cells executed cleanly!).
+  - **Expanded Holdout Validation (`N=878`, niche `<400K N=712`):** `West+Rev vs West avg` **`Δρ=+0.0197 [0.0088, 0.0316] P(>0)=0.999`**, `MAL+Rev vs MAL` **`Δρ=+0.0136 [0.0038, 0.0241] P(>0)=0.996`**, `5-year survival N=192` (`rev_adj ρ=+0.453` vs `mal ρ=+0.1415`), `Pareto rev_multiplier=1.0` global peak (`0.5184`).
+  - **"Where the Sequel Truly Beat the Original"** net-uplift ranking section (`CQI_rank(sequel) − CQI_rank(root)` after `B_seq`) on `/franchises/` & `/en/franchises/`.
+  - **Winter 2027 `t=0` Baseline Preserved:** `evaluate_winter_2027_predictions.py --checkpoint auto` remains honestly `PENDING`.
+- **SEO & Engineering Hygiene:**
+  - **7 New Static `/en/` Hub Pages (`<html lang="en">`, `hreflang`, `sitemap.xml`):** `/en/franchises/`, `/en/creators/`, `/en/lab/`, `/en/versus/`, `/en/tierlist/`, `/en/explore/`, `/en/developers/`. Added `initialLang` props to `VersusArena`, `SimilarityGraph`, and `TierListBuilder`.
+  - **Separate `/feed-gems.xml` RSS 2.0 Feed** (Top-25 niche gems `<200K`).
+  - **Principled `ALTERNATIVE` Graph Rule** in `franchise_dag.py`: links `MOVIE`/`SPECIAL`/`OVA` entries without `PREQUEL`/`PARENT` ancestors to higher-popularity `TV` counterparts (`MAL 7472` `Gintama - The Movie` → `franchise_id=918`, `discount=0.10`, verified across 13 cached movie/special entries).
+  - **Poster MD5 Dedup Guard** for `Douluo Dalu:` mini-arcs in `scripts/build_all_collections.py`.
+
 ## [v1.10.0] — 2026-12-22
 
 ### Added & Changed

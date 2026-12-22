@@ -35,7 +35,7 @@ import '../styles/global.css';
 ---
 
 <!doctype html>
-<html lang={lang} class="dark">
+<html lang={lang} data-static-lang={lang} class="dark">
  <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -46,6 +46,7 @@ import '../styles/global.css';
  {alternates?.ru && <link rel="alternate" hreflang="x-default" href={alternates.ru.startsWith('http') ? alternates.ru : `${siteOrigin}${alternates.ru}`} />}
  <link rel="icon" type="image/svg+xml" href={`${basePrefix}/favicon.svg`} />
  <link rel="alternate" type="application/rss+xml" title="AnimeTop — Honest CQI RSS Feed" href={`${basePrefix}/feed.xml`} />
+ <link rel="alternate" type="application/rss+xml" title="AnimeTop — Hidden Niche Gems RSS" href={`${basePrefix}/feed-gems.xml`} />
  {resolvedPreloadPoster && <link rel="preload" as="image" href={resolvedPreloadPoster} fetchpriority="high" />}
  <meta name="generator" content={Astro.generator} />
  <title>{title}</title>
@@ -102,14 +103,21 @@ import '../styles/global.css';
      if (btn) btn.textContent = lang === 'ru' ? 'EN' : 'RU';
    }
    const initBtn = document.getElementById('subpage-lang-btn');
-   if (initBtn) {
-     const isStaticEn = document.documentElement.lang === 'en';
-     let curLang: 'ru' | 'en' = isStaticEn ? 'en' : loadLang();
-     if (!isStaticEn) {
-       applySubpageLang(curLang);
-     } else {
-       initBtn.textContent = 'RU';
+   const isStaticEn = document.documentElement.dataset.staticLang === 'en';
+   if (!isStaticEn && (initBtn || document.querySelector('[data-i18n]'))) {
+     let curLang: 'ru' | 'en' = loadLang();
+     applySubpageLang(curLang);
+     if (initBtn) {
+       initBtn.addEventListener('click', () => {
+         curLang = curLang === 'ru' ? 'en' : 'ru';
+         saveLang(curLang);
+         applySubpageLang(curLang);
+         window.dispatchEvent(new CustomEvent('animetop-lang-change', { detail: curLang }));
+       });
      }
+   } else if (initBtn && isStaticEn) {
+     let curLang: 'ru' | 'en' = 'en';
+     initBtn.textContent = 'RU';
      initBtn.addEventListener('click', () => {
        curLang = curLang === 'ru' ? 'en' : 'ru';
        saveLang(curLang);
@@ -124,6 +132,7 @@ import '../styles/global.css';
    const cpResults = document.getElementById('cmd-palette-results');
    const base = (cpRoot?.dataset.base || '').replace(/\/+$/, '');
    let cpData: Array<any> | null = null;
+   let cpStaff: Array<any> | null = null;
    const quickPages = [
      { title: 'Dashboard (Seasons & All-Time)', sub: 'Main Honest CQI ranking', href: `${base}/`, badge: 'PAGE' },
      { title: 'Global Catalog', sub: 'Filter full archive + Winter 2027 radar', href: `${base}/catalog/`, badge: 'PAGE' },
@@ -145,10 +154,19 @@ import '../styles/global.css';
      const pages = quickPages.filter((p) => !q || `${p.title} ${p.sub}`.toLowerCase().includes(q));
      const hits = (cpData || [])
        .filter((it) => !q || `${it.en || ''} ${it.ru || ''} ${it.studio || ''} ${it.mal_id || ''}`.toLowerCase().includes(q))
-       .slice(0, q ? 12 : 8);
+       .slice(0, q ? 10 : 6);
+     const staffHits = q
+       ? (cpStaff || [])
+           .filter((st) => `${st.n || ''} ${st.k || ''}`.toLowerCase().includes(q))
+           .slice(0, 5)
+       : [];
      let html = '';
      for (const p of pages) {
        html += `<a href="${p.href}" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-slate-800/80 transition"><div class="min-w-0"><div class="font-bold text-slate-100 truncate">${escHtml(p.title)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml(p.sub)}</div></div><span class="rounded bg-indigo-500/20 text-indigo-300 font-mono text-[9px] px-1.5 py-0.5 border border-indigo-500/30 shrink-0">${p.badge}</span></a>`;
+     }
+     for (const st of staffHits) {
+       const href = `${base}${String(st.u || '/creators/')}`;
+       html += `<a href="${escHtml(href)}" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-slate-800/80 transition"><div class="min-w-0"><div class="font-semibold text-amber-200 truncate">${escHtml(st.n)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml(st.k)} • ${st.c} works • avg CQI ${Number(st.a || 0).toFixed(2)}</div></div><span class="rounded bg-amber-500/20 text-amber-300 font-mono text-[9px] px-1.5 py-0.5 border border-amber-500/30 shrink-0">${escHtml(st.k.toUpperCase())}</span></a>`;
      }
      for (const it of hits) {
        const mid = it.mal_id || it.id;
@@ -169,6 +187,15 @@ import '../styles/global.css';
          const r2 = r.ok ? r : await fetch(`${base}/data/catalog_index.json`);
          if (r2.ok) {
            cpData = await r2.json();
+           renderCp(cpInput.value);
+         }
+       } catch { /* ignore */ }
+     }
+     if (!cpStaff) {
+       try {
+         const sr = await fetch(`${base}/data/staff_search.json`);
+         if (sr.ok) {
+           cpStaff = await sr.json();
            renderCp(cpInput.value);
          }
        } catch { /* ignore */ }

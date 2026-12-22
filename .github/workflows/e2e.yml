@@ -73,11 +73,11 @@ jobs:
         run: pytest -q tests/test_browser_e2e.py tests/test_extension_e2e.py
 
       - name: Automated axe-core WCAG 2.1 AA audit
-        run: python scripts/audit_a11y.py --fail-on critical
+        run: python scripts/audit_a11y.py --fail-on serious
 
-      - name: Lighthouse Desktop & Mobile performance budget check
+      - name: Lighthouse Desktop & Mobile performance budget check (gzip)
         run: |
-          npx --yes http-server dist -p 4321 -s -c-1 &
+          python scripts/serve_dist_gzip.py --dir dist --port 4321 &
           SRV_PID=$!
           sleep 2
           npx --yes lighthouse http://127.0.0.1:4321/ --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance --output=json --output-path=/tmp/lh_desk.json --quiet || true

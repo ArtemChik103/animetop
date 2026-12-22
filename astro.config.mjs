@@ -282,6 +282,7 @@ function optimizeDistAssets() {
                   badge_svg: `${urlBase}/badge/{mal_id}.svg`,
                   embed_html: `${urlBase}/embed/{mal_id}/`,
                   rss_feed: `${urlBase}/feed.xml`,
+                  rss_gems_feed: `${urlBase}/feed-gems.xml`,
                 },
                 cors_note: 'Static JSON served over GitHub Pages with Access-Control-Allow-Origin: *.',
               },
@@ -296,7 +297,7 @@ function optimizeDistAssets() {
             openapi: '3.1.0',
             info: {
               title: 'AnimeTop Honest CQI API',
-              version: '1.10.0',
+              version: '1.11.0',
               description: 'Read-only static JSON, CSV & Parquet API providing zero-drift 5-platform anime rankings, two-model 5D blind ABSA profiles, SVG badges, and embed widgets.',
               license: { name: 'MIT', url: 'https://github.com/ArtemChik103/animetop/blob/master/LICENSE' },
             },
@@ -325,6 +326,7 @@ function optimizeDistAssets() {
                 },
               },
               '/feed.xml': { get: { summary: 'RSS 2.0 feed of weekly movers and top titles', responses: { '200': { description: 'RSS XML' } } } },
+              '/feed-gems.xml': { get: { summary: 'RSS 2.0 feed of Top-25 niche gems (<200K audience)', responses: { '200': { description: 'RSS XML' } } } },
             },
           };
           fs.writeFileSync(path.join(apiDir, 'openapi.json'), JSON.stringify(openapi, null, 2), 'utf-8');
@@ -344,12 +346,19 @@ function optimizeDistAssets() {
           `${urlBase}/catalog/`,
           `${urlBase}/en/catalog/`,
           `${urlBase}/franchises/`,
+          `${urlBase}/en/franchises/`,
           `${urlBase}/creators/`,
+          `${urlBase}/en/creators/`,
           `${urlBase}/lab/`,
+          `${urlBase}/en/lab/`,
           `${urlBase}/versus/`,
+          `${urlBase}/en/versus/`,
           `${urlBase}/tierlist/`,
+          `${urlBase}/en/tierlist/`,
           `${urlBase}/explore/`,
+          `${urlBase}/en/explore/`,
           `${urlBase}/developers/`,
+          `${urlBase}/en/developers/`,
           `${urlBase}/privacy/`,
         ];
         const animeOutDir = path.join(distDir, 'anime');

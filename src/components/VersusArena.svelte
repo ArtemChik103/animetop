@@ -1,18 +1,145 @@
 <script>
   import { onMount, untrack } from 'svelte';
   import { handleImageError, resolvePosterUrl } from '../utils/imageFallback.js';
+  import { downloadComparePng } from '../utils/exportCard.js';
+  import { fetchAniListWatchlist, fetchShikimoriWatchlist } from '../utils/watchlist.js';
   import { loadLang } from '../utils/i18n.js';
 
-  let { items = [], totalCount = 0 } = $props();
+  let { items = [], totalCount = 0, initialLang = null } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
   let allItems = $state(untrack(() => items));
-  let lang = $state('ru');
-  let mode = $state('arena'); // 'arena' | 'studio' | 'quiz'
+  let lang = $state(untrack(() => (initialLang === 'en' ? 'en' : 'ru')));
+  let mode = $state('arena'); // 'arena' | 'studio' | 'shared' | 'quiz'
   let idA = $state(untrack(() => String(items[0]?.mal_id || items[0]?.id || '820')));
   let idB = $state(untrack(() => String(items[1]?.mal_id || items[1]?.id || '52991')));
   let studioA = $state('Kyoto Animation');
   let studioB = $state('Madhouse');
   let toast = $state('');
+
+  const DUEL_PRESETS = [
+    { a: '820', b: '5114', label: 'LoGH vs FMA:B' },
+    { a: '9253', b: '4181', label: 'Steins;Gate vs Clannad: AS' },
+    { a: '52991', b: '11061', label: 'Frieren vs HxH 2011' },
+  ];
+
+  // Shared Picks (Two Lists Side-by-Side) state
+  let user1Name = $state('');
+  let user1Src = $state('anilist'); // 'anilist' | 'shikimori'
+  let user2Name = $state('');
+  let user2Src = $state('anilist');
+  let sharedLoading = $state(false);
+  let sharedError = $state('');
+  let sharedResult = $state(/** @type {any} */ (null));
+
+  /** @param {string} pa @param {string} pb */
+  function applyPreset(pa, pb) {
+    idA = pa;
+    idB = pb;
+    syncUrl();
+  }
+
+  async function exportArenaDuelPng() {
+    if (!a || !b) return;
+    await downloadComparePng(a, b);
+    toast = lang === 'en' ? '1v1 PNG 1200×630 saved!' : 'PNG дуэли 1200×630 скачан!';
+    setTimeout(() => { toast = ''; }, 2400);
+  }
+
+  /** @param {Record<string, any>} entries */
+  function buildFiveDimProfile(entries) {
+    const keys = ['plot', 'animation', 'sound', 'characters', 'pacing'];
+    const sums = [0, 0, 0, 0, 0];
+    const cnts = [0, 0, 0, 0, 0];
+    for (const it of allItems) {
+      const e = entries[String(it.mal_id || it.id)];
+      if (!e || e.status === 'Plan to Watch' || Number(e.score || 0) < 8) continue;
+      keys.forEach((k, idx) => {
+        const v = asp(it, k);
+        if (v != null) { sums[idx] += v; cnts[idx] += 1; }
+      });
+    }
+    return keys.map((_, idx) => (cnts[idx] > 0 ? sums[idx] / cnts[idx] : null));
+  }
+
+  /** @param {number[]|Array<number|null>} prof @param {any} it */
+  function cosine5D(prof, it) {
+    const keys = ['plot', 'animation', 'sound', 'characters', 'pacing'];
+    let dot = 0, na = 0, nb = 0, used = 0;
+    keys.forEach((k, idx) => {
+      const p = prof[idx];
+      const v = asp(it, k);
+      if (p != null && v != null) {
+        const pc = p - 7.0;
+        const vc = v - 7.0;
+        dot += pc * vc;
+        na += pc * pc;
+        nb += vc * vc;
+        used += 1;
+      }
+    });
+    if (used < 2 || na === 0 || nb === 0) return 0.5;
+    return Math.max(0, Math.min(1, (dot / (Math.sqrt(na) * Math.sqrt(nb)) + 1) / 2));
+  }
+
+  async function computeSharedPicks() {
+    sharedError = '';
+    sharedResult = null;
+    const n1 = user1Name.trim();
+    const n2 = user2Name.trim();
+    if (!n1 || !n2) {
+      sharedError = lang === 'en' ? 'Enter both nicknames.' : 'Введите оба никнейма.';
+      return;
+    }
+    sharedLoading = true;
+    try {
+      const [w1, w2] = await Promise.all([
+        user1Src === 'shikimori' ? fetchShikimoriWatchlist(n1) : fetchAniListWatchlist(n1),
+        user2Src === 'shikimori' ? fetchShikimoriWatchlist(n2) : fetchAniListWatchlist(n2),
+      ]);
+      const e1 = w1.entries || {};
+      const e2 = w2.entries || {};
+      const prof1 = buildFiveDimProfile(e1);
+      const prof2 = buildFiveDimProfile(e2);
+      const overlap = [];
+      for (const it of allItems) {
+        const mid = String(it.mal_id || it.id);
+        const r1 = e1[mid];
+        const r2 = e2[mid];
+        if (r1 && r2 && Number(r1.score) >= 1 && Number(r2.score) >= 1) {
+          overlap.push({ it, s1: Number(r1.score), s2: Number(r2.score), diff: Math.abs(Number(r1.score) - Number(r2.score)) });
+        }
+      }
+      const compatPct = overlap.length > 0
+        ? Math.round(Math.max(0, 100 - (overlap.reduce((s, x) => s + x.diff, 0) / overlap.length) * 18))
+        : null;
+      const sharedFavs = [...overlap].filter((x) => x.s1 >= 8 && x.s2 >= 8).sort((x, y) => (y.s1 + y.s2) - (x.s1 + x.s2)).slice(0, 5);
+      const disputes = [...overlap].sort((x, y) => y.diff - x.diff).filter((x) => x.diff >= 2).slice(0, 5);
+      const picks = allItems
+        .filter((it) => {
+          const mid = String(it.mal_id || it.id);
+          const s1 = e1[mid]?.status;
+          const s2 = e2[mid]?.status;
+          return (!s1 || s1 === 'Plan to Watch') && (!s2 || s2 === 'Plan to Watch');
+        })
+        .map((it) => {
+          const c1 = cosine5D(prof1, it);
+          const c2 = cosine5D(prof2, it);
+          const cqi = Number(it.cqi_rank ?? it.cqi ?? 7.5);
+          const joint = 0.35 * c1 + 0.35 * c2 + 0.30 * Math.max(0, Math.min(1, (cqi - 6.8) / 2.6));
+          return { it, c1, c2, joint, matchPct: Math.round(Math.min(99, 52 + joint * 46)) };
+        })
+        .sort((x, y) => y.joint - x.joint)
+        .slice(0, 10);
+      sharedResult = {
+        n1, n2, count1: w1.count, count2: w2.count,
+        overlapCount: overlap.length, compatPct, sharedFavs, disputes, picks,
+      };
+    } catch (err) {
+      sharedError = err?.message || (lang === 'en' ? 'Failed to load one of the lists.' : 'Не удалось загрузить один из списков.');
+    } finally {
+      sharedLoading = false;
+    }
+  }
 
   const studioProfiles = $derived.by(() => {
     /** @type {Map<string, any[]>} */
@@ -247,7 +374,7 @@
   }
 
   onMount(async () => {
-    lang = loadLang();
+    lang = initialLang === 'en' ? 'en' : loadLang();
     const onLang = (e) => { if (e?.detail === 'en' || e?.detail === 'ru') lang = e.detail; };
     window.addEventListener('animetop-lang-change', onLang);
     if (!totalCount || allItems.length < totalCount) {
@@ -270,6 +397,7 @@
       if (qb && byId.has(qb)) idB = qb;
       if (q.get('mode') === 'quiz') mode = 'quiz';
       if (q.get('mode') === 'studio') mode = 'studio';
+      if (q.get('mode') === 'shared') mode = 'shared';
     } catch { /* ignore */ }
     pickQuizPair();
     return () => window.removeEventListener('animetop-lang-change', onLang);
@@ -278,20 +406,26 @@
 
 <div class="space-y-6">
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <div class="inline-flex rounded-xl border border-slate-700 bg-slate-950 p-1 text-xs">
+    <div class="inline-flex flex-wrap rounded-xl border border-slate-700 bg-slate-950 p-1 text-xs">
       <button type="button" onclick={() => (mode = 'arena')} class="px-3.5 py-1.5 rounded-lg font-bold cursor-pointer {mode === 'arena' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'}">
         {lang === 'en' ? '1v1 Battle Arena' : 'Битва 1v1'}
       </button>
-      <button type="button" onclick={() => (mode = 'studio')} class="px-3.5 py-1.5 rounded-lg font-bold cursor-pointer {mode === 'studio' ? 'bg-amber-600 text-white' : 'text-slate-400 hover:text-white'}">
+      <button type="button" onclick={() => (mode = 'studio')} class="px-3.5 py-1.5 rounded-lg font-bold cursor-pointer {mode === 'studio' ? 'bg-amber-700 text-white' : 'text-slate-400 hover:text-white'}">
         {lang === 'en' ? 'Studio vs Studio' : 'Студия vs Студия'}
       </button>
-      <button type="button" onclick={() => (mode = 'quiz')} class="px-3.5 py-1.5 rounded-lg font-bold cursor-pointer {mode === 'quiz' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'}">
+      <button type="button" onclick={() => (mode = 'shared')} class="px-3.5 py-1.5 rounded-lg font-bold cursor-pointer {mode === 'shared' ? 'bg-cyan-700 text-white' : 'text-slate-400 hover:text-white'}">
+        {lang === 'en' ? 'Two Lists (Shared)' : 'Два списка рядом'}
+      </button>
+      <button type="button" onclick={() => (mode = 'quiz')} class="px-3.5 py-1.5 rounded-lg font-bold cursor-pointer {mode === 'quiz' ? 'bg-emerald-700 text-white' : 'text-slate-400 hover:text-white'}">
         {lang === 'en' ? 'Higher / Lower Quiz' : 'Угадай выше/ниже'}
       </button>
     </div>
 
     {#if mode === 'arena'}
-      <div class="flex items-center gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button type="button" onclick={exportArenaDuelPng} class="rounded-xl border border-emerald-500/50 bg-emerald-950/60 hover:bg-emerald-900/60 px-3 py-1.5 font-semibold text-emerald-200 cursor-pointer">
+          {lang === 'en' ? 'Export PNG (1200×630)' : 'PNG 1200×630'}
+        </button>
         <button type="button" onclick={randomArenaDuel} class="rounded-xl border border-amber-500/50 bg-amber-950/50 hover:bg-amber-900/50 px-3 py-1.5 font-semibold text-amber-200 cursor-pointer">
           {lang === 'en' ? 'Random duel' : 'Случайная пара'}
         </button>
@@ -305,6 +439,10 @@
           {toast || (lang === 'en' ? 'Export PNG (1200×630)' : 'Скачать PNG (1200×630)')}
         </button>
       </div>
+    {:else if mode === 'shared'}
+      <div class="text-xs font-mono text-slate-400">
+        {lang === 'en' ? '100% browser-local • AniList / Shikimori' : '100% локально • AniList / Shikimori'}
+      </div>
     {:else}
       <div class="text-xs font-mono text-slate-300">
         {lang === 'en' ? 'Streak' : 'Серия'}: <strong class="text-emerald-400">{streak}</strong> •
@@ -314,6 +452,14 @@
   </div>
 
   {#if mode === 'arena' && a && b}
+    <div class="flex flex-wrap items-center gap-2 text-[11px]">
+      <span class="text-slate-400 font-semibold">{lang === 'en' ? 'Quick debates:' : 'Готовые споры:'}</span>
+      {#each DUEL_PRESETS as dp (dp.label)}
+        <button type="button" onclick={() => applyPreset(dp.a, dp.b)} class="rounded-lg border border-slate-700 bg-slate-900 hover:border-indigo-400 px-2.5 py-1 font-semibold text-slate-200 cursor-pointer transition">
+          {dp.label}
+        </button>
+      {/each}
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
       {#each [
         { slot: 'a', item: a, color: 'border-indigo-500/40', val: idA },
@@ -438,6 +584,82 @@
           <div class="col-span-2 font-bold {vb != null && (va == null || vb > va) ? 'text-cyan-300' : 'text-slate-400'}">{vb != null ? vb.toFixed(2) : '—'}</div>
         </div>
       {/each}
+    </div>
+  {:else if mode === 'shared'}
+    <div class="rounded-2xl border border-cyan-800/60 bg-slate-900/90 p-5 space-y-4 shadow-xl">
+      <div>
+        <h2 class="text-base font-black text-white">
+          {lang === 'en' ? 'Two Lists Side-by-Side — Shared Picks' : 'Два списка рядом — что посмотреть вдвоём'}
+        </h2>
+        <p class="text-xs text-slate-400 mt-1">
+          {lang === 'en'
+            ? 'Enter two public AniList or Shikimori usernames to find overlap and unwatched anime matching both 5D taste profiles.'
+            : 'Введите два публичных ника AniList или Shikimori: покажем общие оценки и топ-10 непросмотренных тайтлов, которые зайдут обоим по 5D-вкусу и Honest CQI.'}
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="flex gap-2">
+          <select aria-label="List 1 source" bind:value={user1Src} class="rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-200">
+            <option value="anilist">AniList</option>
+            <option value="shikimori">Shikimori</option>
+          </select>
+          <input type="text" bind:value={user1Name} placeholder={lang === 'en' ? 'Nickname #1...' : 'Никнейм #1...'} class="flex-1 min-w-0 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-400" />
+        </div>
+        <div class="flex gap-2">
+          <select aria-label="List 2 source" bind:value={user2Src} class="rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-200">
+            <option value="anilist">AniList</option>
+            <option value="shikimori">Shikimori</option>
+          </select>
+          <input type="text" bind:value={user2Name} placeholder={lang === 'en' ? 'Nickname #2...' : 'Никнейм #2...'} class="flex-1 min-w-0 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-400" />
+        </div>
+      </div>
+      <button type="button" disabled={sharedLoading} onclick={computeSharedPicks} class="rounded-xl bg-emerald-700 hover:bg-emerald-600 disabled:opacity-50 px-4 py-2 text-xs font-bold text-white cursor-pointer">
+        {sharedLoading ? (lang === 'en' ? 'Comparing...' : 'Сравнение...') : (lang === 'en' ? 'Find shared picks' : 'Подобрать общее')}
+      </button>
+      {#if sharedError}
+        <div class="rounded-xl border border-rose-700/60 bg-rose-950/40 px-3 py-2 text-xs text-rose-300">{sharedError}</div>
+      {/if}
+      {#if sharedResult}
+        <div class="space-y-4 pt-3 border-t border-slate-800">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono text-xs">
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5"><div class="text-[10px] font-sans text-slate-400">{sharedResult.n1}</div><div class="text-lg font-black text-indigo-300">{sharedResult.count1}</div></div>
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5"><div class="text-[10px] font-sans text-slate-400">{sharedResult.n2}</div><div class="text-lg font-black text-cyan-300">{sharedResult.count2}</div></div>
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5"><div class="text-[10px] font-sans text-slate-400">{lang === 'en' ? 'Rated overlap' : 'Общих оценок'}</div><div class="text-lg font-black text-white">{sharedResult.overlapCount}</div></div>
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5"><div class="text-[10px] font-sans text-slate-400">{lang === 'en' ? 'Taste match' : 'Совпадение'}</div><div class="text-lg font-black text-emerald-400">{sharedResult.compatPct != null ? `${sharedResult.compatPct}%` : 'N/A'}</div></div>
+          </div>
+          {#if sharedResult.sharedFavs.length > 0 || sharedResult.disputes.length > 0}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              {#if sharedResult.sharedFavs.length > 0}
+                <div class="rounded-xl border border-emerald-800/50 bg-emerald-950/20 p-3 space-y-1">
+                  <div class="font-bold text-emerald-300 uppercase text-[10px]">{lang === 'en' ? 'Shared favorites' : 'Общие фавориты'}</div>
+                  {#each sharedResult.sharedFavs as f (f.it.mal_id || f.it.id)}
+                    <div class="flex justify-between gap-2"><span class="text-slate-200 truncate">{f.it.en}</span><span class="font-mono text-emerald-300 shrink-0">{f.s1} / {f.s2}</span></div>
+                  {/each}
+                </div>
+              {/if}
+              {#if sharedResult.disputes.length > 0}
+                <div class="rounded-xl border border-rose-800/50 bg-rose-950/20 p-3 space-y-1">
+                  <div class="font-bold text-rose-300 uppercase text-[10px]">{lang === 'en' ? 'Biggest disputes' : 'Главные споры'}</div>
+                  {#each sharedResult.disputes as d (d.it.mal_id || d.it.id)}
+                    <div class="flex justify-between gap-2"><span class="text-slate-200 truncate">{d.it.en}</span><span class="font-mono text-rose-300 shrink-0">{d.s1} vs {d.s2}</span></div>
+                  {/each}
+                </div>
+              {/if}
+            </div>
+          {/if}
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">{lang === 'en' ? 'Top-10 Unwatched Picks for Both' : 'Топ-10 непросмотренных для обоих'}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {#each sharedResult.picks as p, i (p.it.mal_id || p.it.id)}
+                <a href={`${basePrefix}/anime/${p.it.mal_id || p.it.id}/`} class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/80 hover:border-emerald-500/50 px-3 py-2 text-xs transition">
+                  <span class="truncate text-slate-200"><strong class="font-mono text-slate-400 mr-1.5">#{i + 1}</strong>{p.it.en}</span>
+                  <span class="font-mono shrink-0 flex gap-1.5"><span class="text-cyan-300 font-bold">{p.matchPct}%</span><span class="text-emerald-400 font-bold">{Number(p.it.cqi_rank ?? 0).toFixed(2)}</span></span>
+                </a>
+              {/each}
+            </div>
+          </div>
+        </div>
+      {/if}
     </div>
   {:else if quizA && quizB}
     <div class="space-y-4 text-center">

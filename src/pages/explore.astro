@@ -22,6 +22,7 @@ const leanItems = catalogIndex.slice(0, 30).map((it: any) => ({
   title="5D Similarity Graph Explorer — Honest CQI | AnimeTop"
   description="Interactive radial cluster explorer linking anime by 5D ABSA cosine similarity, genres, and LLM review mentions."
   ogImage={`${basePrefix}/og/home.jpg`}
+  alternates={{ ru: `${basePrefix}/explore/`, en: `${basePrefix}/en/explore/` }}
 >
   <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -31,7 +32,7 @@ const leanItems = catalogIndex.slice(0, 30).map((it: any) => ({
         <a href={`${basePrefix}/tierlist/`} class="inline-flex items-center gap-1.5 rounded-xl border border-amber-800/60 bg-amber-950/40 hover:bg-amber-900/50 px-3.5 py-2 text-xs font-semibold text-amber-200 transition">Tier List</a>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" id="subpage-lang-btn" class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200 cursor-pointer">EN</button>
+        <a href={`${basePrefix}/en/explore/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">EN</a>
         <span class="text-xs font-mono text-purple-400">AnimeTop • 5D Graph</span>
       </div>
     </div>

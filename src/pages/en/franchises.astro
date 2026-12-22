@@ -1,0 +1,204 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import catalogIndex from '../../../public/data/catalog_index.json';
+
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+type Entry = (typeof catalogIndex)[number];
+
+const groups = new Map<string, Entry[]>();
+for (const it of catalogIndex) {
+  const fid = String(it?.sequel_info?.franchise_id || '').trim();
+  const root = String(it?.sequel_info?.root_title || '').trim();
+  const key = fid || root.toLowerCase();
+  if (!key) continue;
+  if (!groups.has(key)) groups.set(key, []);
+  groups.get(key)!.push(it);
+}
+
+const franchises = Array.from(groups.entries())
+  .filter(([, arr]) => arr.length >= 2)
+  .map(([key, arr]) => {
+    const sorted = [...arr].sort((a, b) => {
+      const ya = Number(a.year || 9999);
+      const yb = Number(b.year || 9999);
+      if (ya !== yb) return ya - yb;
+      return Number(a.sequel_info?.depth || 0) - Number(b.sequel_info?.depth || 0);
+    });
+    const rootItem = sorted.find((x) => !x.sequel_info?.is_sequel) || sorted[0];
+    const cqiVals = sorted.map((x) => Number(x.cqi_rank ?? x.cqi ?? 0));
+    const avgCqi = cqiVals.reduce((a, b) => a + b, 0) / Math.max(1, cqiVals.length);
+    const maxCqi = Math.max(...cqiVals);
+    const minCqi = Math.min(...cqiVals);
+    const title = String(rootItem?.sequel_info?.root_title || rootItem?.en || key);
+    return { key, title, rootItem, entries: sorted, avgCqi, maxCqi, minCqi };
+  })
+  .sort((a, b) => {
+    if (b.entries.length !== a.entries.length) return b.entries.length - a.entries.length;
+    return b.avgCqi - a.avgCqi;
+  });
+
+const sequelUplifts = franchises
+  .flatMap((fr) => {
+    const rootCqi = Number(fr.rootItem?.cqi_rank ?? fr.rootItem?.cqi ?? 0);
+    const rootMal = Number(fr.rootItem?.mal_score ?? 0);
+    if (rootCqi <= 0) return [];
+    return fr.entries
+      .filter((e) => e !== fr.rootItem && e.sequel_info?.is_sequel)
+      .map((e) => {
+        const seqCqi = Number(e.cqi_rank ?? e.cqi ?? 0);
+        const seqMal = Number(e.mal_score ?? 0);
+        return {
+          franchise: fr.title,
+          key: fr.key,
+          root: fr.rootItem,
+          sequel: e,
+          cqiUplift: seqCqi - rootCqi,
+          malDelta: seqMal - rootMal,
+          bSeq: Number(e.sequel_info?.discount || 0),
+        };
+      });
+  })
+  .filter((x) => x.cqiUplift > 0.05)
+  .sort((a, b) => b.cqiUplift - a.cqiUplift)
+  .slice(0, 12);
+
+function sparkPoints(entries: Entry[], width = 260, height = 56): string {
+  const vals = entries.map((e) => Number(e.cqi_rank ?? e.cqi ?? 0));
+  const minV = Math.min(...vals, 6.5);
+  const maxV = Math.max(...vals, 9.3);
+  const span = Math.max(0.4, maxV - minV);
+  return vals
+    .map((v, i) => {
+      const x = entries.length === 1 ? width / 2 : (i / (entries.length - 1)) * (width - 16) + 8;
+      const y = height - 8 - ((v - minV) / span) * (height - 16);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(' ');
+}
+
+function resolvePoster(p: string | undefined): string {
+  if (!p) return '';
+  if (p.startsWith('/posters/') && (!basePrefix || !p.startsWith(`${basePrefix}/`))) return `${basePrefix}${p}`;
+  return p;
+}
+const svgFallbackDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='64' height='92' viewBox='0 0 64 92'><rect width='64' height='92' fill='%230f172a'/><text x='32' y='48' fill='%23818cf8' font-family='sans-serif' font-size='14' font-weight='700' text-anchor='middle'>AT</text></svg>`)}`;
+---
+
+<Layout
+  title={`Anime Franchises Hub (${franchises.length} series) — Watch Order & Honest CQI | AnimeTop`}
+  description="Chronological anime franchise graphs with funnel-attrition discounts (B_seq), sequel uplift ranking, and Honest CQI curves across seasons."
+  ogImage={`${basePrefix}/og/franchises.jpg`}
+  lang="en"
+  alternates={{ ru: `${basePrefix}/franchises/`, en: `${basePrefix}/en/franchises/` }}
+>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href={`${basePrefix}/en/`} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← Dashboard</a>
+        <a href={`${basePrefix}/en/catalog/`} class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Catalog</a>
+        <a href={`${basePrefix}/en/creators/`} class="inline-flex items-center gap-1.5 rounded-xl border border-amber-800/60 bg-amber-950/40 hover:bg-amber-900/50 px-3.5 py-2 text-xs font-semibold text-amber-200 transition">Creators</a>
+        <a href={`${basePrefix}/en/lab/`} class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-800/60 bg-emerald-950/40 hover:bg-emerald-900/50 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition">Open Lab</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href={`${basePrefix}/franchises/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">RU</a>
+        <span class="text-xs font-mono text-emerald-400">AnimeTop • Honest CQI v1.11</span>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-slate-800/80 bg-gradient-to-r from-purple-950/50 via-indigo-950/30 to-slate-900/80 p-6 sm:p-8 shadow-2xl">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-purple-500/15 px-3 py-1 text-xs font-bold text-purple-300 border border-purple-500/30 mb-3">
+        BFS PREQUEL/PARENT DAG • Sequel Funnel Adjustment
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+        Franchises &amp; Watch Order ({franchises.length})
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl">
+        Chronological chains of seasons and films from the AnimeTop archive — separating sequels that genuinely surpass the original from survivorship bias.
+      </p>
+    </div>
+
+    {sequelUplifts.length > 0 && (
+      <section class="rounded-2xl border border-emerald-800/50 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
+        <div>
+          <h2 class="text-lg font-black text-emerald-300">Where the Sequel Truly Beat the Original (after B_seq)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Net uplift <code class="font-mono">CQI_rank(sequel) − CQI_rank(root)</code> after funnel-attrition adjustment, alongside raw MAL delta.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          {sequelUplifts.map((u, idx) => (
+            <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3 space-y-1.5">
+              <div class="flex items-center justify-between font-mono text-[10px]">
+                <span class="text-slate-400">#{idx + 1} • {u.franchise.slice(0, 22)}</span>
+                <span class="font-black text-emerald-400">+{u.cqiUplift.toFixed(2)} CQI</span>
+              </div>
+              <a href={`${basePrefix}/en/anime/${u.sequel.mal_id || u.sequel.id}/`} class="block font-bold text-white hover:text-emerald-300 truncate">{u.sequel.en}</a>
+              <div class="text-[11px] text-slate-400 truncate">vs {u.root.en}</div>
+              <div class="flex justify-between font-mono text-[10px] pt-1 border-t border-slate-800/70">
+                <span class="text-slate-300">MAL Δ {u.malDelta >= 0 ? '+' : ''}{u.malDelta.toFixed(2)}</span>
+                <span class="text-rose-300">B_seq {u.bSeq.toFixed(2)}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      {franchises.map((fr) => (
+        <section id={fr.key.toLowerCase()} class="perf-card scroll-mt-20 rounded-2xl border border-slate-800 bg-slate-900/85 p-5 shadow-xl space-y-4">
+          <div class="flex items-start gap-4">
+            {fr.rootItem?.poster && (
+              <img src={resolvePoster(fr.rootItem.poster)} alt={fr.title} width="64" height="92" loading="lazy" decoding="async" class="w-16 h-[92px] rounded-xl object-cover border border-slate-700 shrink-0 bg-slate-950" onerror={`this.onerror=null;this.src="${svgFallbackDataUri}"`} />
+            )}
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-base sm:text-lg font-black text-white truncate">{fr.title}</h2>
+                <span class="rounded-full bg-indigo-500/20 border border-indigo-500/30 px-2.5 py-0.5 text-[11px] font-mono font-bold text-indigo-300 shrink-0">
+                  {fr.entries.length} entries
+                </span>
+              </div>
+              <div class="mt-1 flex flex-wrap gap-3 text-[11px] font-mono text-slate-400">
+                <span>Avg CQI: <strong class="text-emerald-400">{fr.avgCqi.toFixed(2)}</strong></span>
+                <span>Peak: <strong class="text-amber-300">{fr.maxCqi.toFixed(2)}</strong></span>
+                <span>Min: <strong class="text-slate-300">{fr.minCqi.toFixed(2)}</strong></span>
+              </div>
+              <svg viewBox="0 0 260 56" class="w-full max-w-[260px] h-14 mt-2 overflow-visible" role="img" aria-label={`Quality curve for ${fr.title}`}>
+                <polyline fill="none" stroke="#34d399" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points={sparkPoints(fr.entries)} />
+                {fr.entries.map((e, idx) => {
+                  const vals = fr.entries.map((x) => Number(x.cqi_rank ?? x.cqi ?? 0));
+                  const minV = Math.min(...vals, 6.5);
+                  const maxV = Math.max(...vals, 9.3);
+                  const span = Math.max(0.4, maxV - minV);
+                  const x = fr.entries.length === 1 ? 130 : (idx / (fr.entries.length - 1)) * 244 + 8;
+                  const y = 48 - ((vals[idx] - minV) / span) * 40;
+                  return <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="3.5" fill="#818cf8" stroke="#0f172a" stroke-width="1.5"><title>{`${e.en} (${e.year || '—'}): CQI ${vals[idx].toFixed(2)}`}</title></circle>;
+                })}
+              </svg>
+            </div>
+          </div>
+          <ol class="space-y-1.5 border-t border-slate-800/80 pt-3">
+            {fr.entries.map((e, idx) => {
+              const mid = String(e.mal_id || e.id);
+              const cqiR = Number(e.cqi_rank ?? e.cqi ?? 0);
+              const mal = Number(e.mal_score ?? 0);
+              const disc = Number(e.sequel_info?.discount || 0);
+              return (
+                <li class="flex items-center justify-between gap-2 text-xs rounded-lg bg-slate-950/60 hover:bg-slate-800/60 px-2.5 py-1.5 transition">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="font-mono text-[10px] text-slate-400 w-5 shrink-0">{idx + 1}.</span>
+                    <a href={`${basePrefix}/en/anime/${mid}/`} class="font-medium text-slate-200 hover:text-indigo-300 truncate">{e.en}</a>
+                    {e.year && <span class="text-[10px] font-mono text-slate-400 shrink-0">({e.year})</span>}
+                  </div>
+                  <div class="flex items-center gap-2 font-mono text-[11px] shrink-0">
+                    {disc < -0.005 && <span class="text-rose-400 text-[10px]">{disc.toFixed(2)}</span>}
+                    <span class="text-slate-400">MAL {mal.toFixed(2)}</span>
+                    <span class="font-bold text-emerald-400 w-10 text-right">{cqiR.toFixed(2)}</span>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </main>
+</Layout>

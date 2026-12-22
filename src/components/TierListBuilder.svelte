@@ -3,10 +3,10 @@
   import { handleImageError, resolvePosterUrl } from '../utils/imageFallback.js';
   import { loadLang } from '../utils/i18n.js';
 
-  let { items = [], totalCount = 0 } = $props();
+  let { items = [], totalCount = 0, initialLang = null } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
   let allItems = $state(untrack(() => items));
-  let lang = $state('ru');
+  let lang = $state(untrack(() => (initialLang === 'en' ? 'en' : 'ru')));
   let query = $state('');
   let activeTier = $state('S');
   let toast = $state('');
@@ -167,7 +167,7 @@
   }
 
   onMount(async () => {
-    lang = loadLang();
+    lang = initialLang === 'en' ? 'en' : loadLang();
     const onLang = (e) => { if (e?.detail === 'en' || e?.detail === 'ru') lang = e.detail; };
     window.addEventListener('animetop-lang-change', onLang);
     if (!totalCount || allItems.length < totalCount) {

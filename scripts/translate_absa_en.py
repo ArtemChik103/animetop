@@ -79,6 +79,63 @@ def _translate_batch(api_key: str, rows: List[Dict[str, str]]) -> Dict[str, Dict
     return {}
 
 
+def _load_groq_keys() -> List[str]:
+    raw = os.environ.get("GROQ_API_KEYS", "") or os.environ.get("GROQ_API_KEY", "")
+    keys = [k.strip() for k in raw.split(",") if k.strip()]
+    single = os.environ.get("GROQ_API_KEY", "").strip()
+    if single and single not in keys:
+        keys.append(single)
+    return keys
+
+
+def _translate_batch_groq(api_key: str, model: str, rows: List[Dict[str, str]]) -> Dict[str, Dict[str, str]]:
+    payload_in = {r["id"]: {"why_loved": r["why_loved"], "main_complaint": r["main_complaint"]} for r in rows}
+    url = os.environ.get("ABSA_LLM_BASE_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
+    body = {
+        "model": model,
+        "temperature": 0.1,
+        "max_tokens": min(2800, 140 * len(rows) + 200),
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": json.dumps(payload_in, ensure_ascii=False)},
+        ],
+    }
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {api_key}",
+        "User-Agent": "AnimeTop/1.11",
+    }
+    for attempt in range(4):
+        req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=75) as r:
+                resp = json.loads(r.read().decode("utf-8"))
+            txt = resp["choices"][0]["message"]["content"]
+            m = re.search(r"\{.*\}", txt, re.S)
+            parsed = json.loads(m.group(0) if m else txt)
+            results = parsed.get("results") if isinstance(parsed.get("results"), dict) else parsed
+            out: Dict[str, Dict[str, str]] = {}
+            for mid, ent in results.items():
+                if isinstance(ent, dict):
+                    out[str(mid)] = {
+                        "why_loved_en": str(ent.get("why_loved_en") or "").strip()[:240],
+                        "main_complaint_en": str(ent.get("main_complaint_en") or "").strip()[:240],
+                    }
+            return out
+        except urllib.error.HTTPError as he:
+            if he.code in (429, 500, 502, 503, 504) and attempt < 3:
+                ra = float(he.headers.get("retry-after") or 0)
+                time.sleep(min(65.0, max(ra + 1.5, 4.0 * (attempt + 1))))
+                continue
+            raise
+        except Exception:
+            if attempt >= 3:
+                raise
+            time.sleep(2.5 * (attempt + 1))
+    return {}
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -86,10 +143,18 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch-size", type=int, default=25)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--provider", choices=["gemini", "groq"], default="gemini")
     args = parser.parse_args()
 
+    groq_keys: List[str] = []
+    groq_model = os.environ.get("ABSA_LLM_MODEL", "qwen/qwen3.8-27b").strip()
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
+    if args.provider == "groq":
+        groq_keys = _load_groq_keys()
+        if not groq_keys:
+            print("GROQ_API_KEYS/GROQ_API_KEY missing in .env", file=sys.stderr)
+            sys.exit(1)
+    elif not api_key:
         print("GEMINI_API_KEY missing in .env", file=sys.stderr)
         sys.exit(1)
 
@@ -111,21 +176,38 @@ def main() -> None:
 
     if args.limit > 0:
         pending = pending[: args.limit]
-    print(f"Translating ABSA summaries to EN: already={len(en_cache)}, pending={len(pending)}")
+    print(f"Translating ABSA summaries to EN ({args.provider}): already={len(en_cache)}, pending={len(pending)}")
     if not pending:
         return
 
     bs = max(1, args.batch_size)
+    exhausted_groq = False
     for i in range(0, len(pending), bs):
         batch = pending[i : i + bs]
-        res = _translate_batch(api_key, batch)
+        if args.provider == "groq":
+            res = {}
+            for offset in range(len(groq_keys)):
+                k = groq_keys[((i // bs) + offset) % len(groq_keys)]
+                try:
+                    res = _translate_batch_groq(k, groq_model, batch)
+                    break
+                except urllib.error.HTTPError as he:
+                    if he.code == 429 and offset + 1 < len(groq_keys):
+                        continue
+                    print(f"  Groq rate-limited (HTTP {he.code}); stopping cleanly at total EN={len(en_cache)}", flush=True)
+                    exhausted_groq = True
+                    break
+            if exhausted_groq:
+                break
+        else:
+            res = _translate_batch(api_key, batch)
         for r in batch:
             mid = r["id"]
             if mid in res:
                 en_cache[mid] = res[mid]
         EN_CACHE_PATH.write_text(json.dumps(en_cache, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"  Batch {i // bs + 1}/{(len(pending) + bs - 1) // bs}: +{len(res)}/{len(batch)} (total EN={len(en_cache)})", flush=True)
-        time.sleep(0.4)
+        time.sleep(4.5 if args.provider == "groq" else 0.4)
 
     print(f"DONE! Total EN translations in {EN_CACHE_PATH.name}: {len(en_cache)}")
 

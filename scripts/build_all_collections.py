@@ -73,6 +73,7 @@ def deduplicate_and_validate_candidates(
     seen_mal = set()
     seen_al = set()
     seen_titles = set()
+    seen_dd_poster_md5 = set()
     cleaned: List[Dict[str, Any]] = []
 
     for it in raw_items:
@@ -86,6 +87,19 @@ def deduplicate_and_validate_candidates(
 
         if eid in seen_ids or (mal_id and mal_id in seen_mal) or (al_id and al_id in seen_al) or (tkey and tkey in seen_titles):
             continue
+
+        # Guard against multi-arc donghua entries sharing the exact same poster (e.g. Douluo Dalu mini-arcs)
+        if title.lower().startswith("douluo dalu:"):
+            import hashlib as _hashlib
+            p_cand = os.path.join(base_dir, "public", "posters", f"{eid}.jpg")
+            a_cand = os.path.join(base_dir, "data", "posters_archive", f"{eid}.jpg")
+            p_file = p_cand if os.path.exists(p_cand) else (a_cand if os.path.exists(a_cand) else "")
+            if p_file:
+                with open(p_file, "rb") as pf:
+                    p_md5 = _hashlib.md5(pf.read()).hexdigest()
+                if p_md5 in seen_dd_poster_md5:
+                    continue
+                seen_dd_poster_md5.add(p_md5)
 
         # Validate release year strictly on annual collections (all-time & 2026 seasons allow cross-year/2-cour)
         rel_year = it.get("release_year") or it.get("year")
@@ -316,7 +330,7 @@ def main():
             "season": None,
             "status": "Hall of Fame",
             "status_badge": "Золотой фонд аниме",
-            "description": "500 лучших аниме в истории по версии Honest CQI v1.10 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и 2-модельным ансамблем LLM-ABSA.",
+            "description": "500 лучших аниме в истории по версии Honest CQI v1.11 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и полным 2-модельным ансамблем LLM-ABSA.",
             "target_count": 500,
             "raw_loader": get_all_time_top100_raw,
         },
@@ -499,7 +513,7 @@ def main():
             "season": None,
             "status": "Classic Era",
             "status_badge": "Золотая декада 2010-х",
-            "description": "Топ-130 лучших аниме десятилетия 2010–2019 по версии Honest CQI v1.10 (Врата Штейна, Hunter × Hunter 2011, Сказ о четырёх с половиной татами, Мартовский лев 2, Пинг-Понг, Моногатари).",
+            "description": "Топ-130 лучших аниме десятилетия 2010–2019 по версии Honest CQI v1.11 (Врата Штейна, Hunter × Hunter 2011, Сказ о четырёх с половиной татами, Мартовский лев 2, Пинг-Понг, Моногатари).",
             "target_count": 130,
             "raw_loader": get_all_time_top100_raw,
         },
@@ -614,6 +628,31 @@ def main():
             if votes_obj:
                 cult["platform_votes"] = votes_obj
 
+    # Propagate real eastern vote counts into all 15 main public collection JSONs so
+    # EastWestClashView (collection & global), catalog_index, catalog_lite, CSV & Parquet stay aligned.
+    for ws in worker_specs:
+        pub_fp = os.path.join(public_coll_dir, ws[0]["file_name"])
+        if not os.path.exists(pub_fp):
+            continue
+        rows_pub = _load_json_fast(pub_fp)
+        changed = False
+        for it in rows_pub:
+            key = str(it.get("mal_id") or it.get("id") or "")
+            cult = it.get("cultural")
+            if isinstance(cult, dict):
+                votes_obj = {}
+                if key in bgm_votes_map:
+                    votes_obj["bangumi"] = bgm_votes_map[key]
+                if key in adb_votes_map:
+                    votes_obj["anidb"] = adb_votes_map[key]
+                if key in fm_votes_map:
+                    votes_obj["filmarks"] = fm_votes_map[key]
+                if votes_obj and cult.get("platform_votes") != votes_obj:
+                    cult["platform_votes"] = votes_obj
+                    changed = True
+        if changed:
+            _dump_json_fast(pub_fp, rows_pub, pretty=False)
+
     themed_specs = [
         {
             "id": "movies-top",
@@ -718,7 +757,7 @@ def main():
 
     # Enrich manifest with clean English localization (100% RU/EN hero parity)
     en_manifest_map = {
-        "all-time": ("All-Time Top-500", "Golden Canon", "Top 500 anime in history by Honest CQI v1.10: 5-platform zero-drift calibration (MAL, AniList, Bangumi, AniDB, Filmarks), sequel funnel adjustment, and 2-model blind LLM-ABSA ensemble."),
+        "all-time": ("All-Time Top-500", "Golden Canon", "Top 500 anime in history by Honest CQI v1.11: 5-platform zero-drift calibration (MAL, AniList, Bangumi, AniDB, Filmarks), sequel funnel adjustment, and 2-model blind LLM-ABSA ensemble."),
         "2026-winter": ("Winter 2026", "Season Finished", "Winter 2026 audit: Journal with Witch, Oshi no Ko S3, Medalist S2, Hell's Paradise S2, Frieren S2, and Jujutsu Kaisen S3."),
         "2026-spring": ("Spring 2026", "Season Finished", "Spring 2026 audit: Re:ZERO S4, Witch Hat Atelier, Lord of the Mysteries Specials, Ice Wall, and Daemons of the Shadow Realm."),
         "2026-summer": ("Summer 2026", "Canonical Audit", "Canonical Summer 2026 audit: Re:ZERO S4, Steel Ball Run, Bleach TYBW, False Memory, Mushoku Tensei S3, and Link Click S3."),
@@ -730,7 +769,7 @@ def main():
         "2022-year": ("2022 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2022: Kaguya-sama S3, The First Slam Dunk, Bocchi the Rock!, Made in Abyss S2, and Summertime Rendering."),
         "2021-year": ("2021 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2021: Fruits Basket Final, Gintama The Final, Link Click, Odd Taxi, and 86 Part 2."),
         "2020-year": ("2020 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2020: Kingdom S3, Kaguya-sama S2, Heaven Official's Blessing, Haikyu!! To the Top, and Attack on Titan Final."),
-        "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-130 anime of the 2010s by Honest CQI v1.10 (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
+        "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-130 anime of the 2010s by Honest CQI v1.11 (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
         "era-2000s": ("2000–2009 Era", "Cult 2000s", "Top-50 classics of the 2000s (Clannad: After Story, FMA: Brotherhood, Monster, NANA, Gintama, Gurren Lagann, Mushishi, Code Geass)."),
         "era-classic": ("1970–1999 Classics", "Foundations", "Top-30 timeless classics before 2000 (LoGH, Ashita no Joe 2, Cowboy Bebop, GTO, Berserk, End of Evangelion, Utena)."),
         "movies-top": ("Top-100 Movies", "Films & Specials", "100 highest-ranked anime films and specials across the verified archive with zero drift vs All-Time."),
@@ -776,6 +815,7 @@ def main():
                     "country": it.get("country") or "JP",
                     "is_donghua": bool(it.get("is_donghua")),
                     "format_type": it.get("format_type") or it.get("category") or "TV",
+                    "episodes": it.get("episodes_total") or it.get("episodes") or None,
                     "tropes": it.get("tropes") or [],
                     "tags_top": it.get("tags_top") or [],
                     "rating_timeline": it.get("rating_timeline") or [],
@@ -894,6 +934,7 @@ def main():
             "year": x.get("year"),
             "studio": x.get("studio") or "",
             "format_type": x.get("format_type") or "TV",
+            "episodes": x.get("episodes") or None,
             "genres": x.get("genres") or [],
             "primary_genre": x.get("primary_genre") or "",
             "country": x.get("country") or "JP",

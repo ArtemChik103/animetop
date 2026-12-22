@@ -402,6 +402,33 @@ def resolve_franchise_dag_discount(
                     queue.append((rid_s, dist + 1, rt))
 
         if not ancestors:
+            cur_fmt = str(cur_entry.get("format") or "").upper()
+            if cur_fmt in ("MOVIE", "SPECIAL", "OVA"):
+                alt_candidates: List[Dict[str, Any]] = []
+                for rel in cur_entry.get("relations") or []:
+                    if rel.get("relationType") == "ALTERNATIVE" and rel.get("id"):
+                        rid_s = str(rel["id"])
+                        target_pop = int(rel.get("popularity") or 0)
+                        if target_pop <= cur_pop:
+                            continue
+                        target_entry = cache.get(rid_s)
+                        if isinstance(target_entry, dict):
+                            if str(target_entry.get("format") or "").upper() == "TV":
+                                alt_candidates.append(target_entry)
+                        elif "movie" not in str(rel.get("title") or "").lower():
+                            alt_candidates.append(
+                                {
+                                    "id": rel.get("id"),
+                                    "title": rel.get("title") or "",
+                                    "popularity": target_pop,
+                                }
+                            )
+                if alt_candidates:
+                    best_alt = max(alt_candidates, key=lambda item: int(item.get("popularity") or 0))
+                    ancestors.append((best_alt, 1))
+                    direct_node_type = "side_story"
+
+        if not ancestors:
             return {
                 "discount": 0.0,
                 "depth": 0,

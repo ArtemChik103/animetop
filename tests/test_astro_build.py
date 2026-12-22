@@ -174,11 +174,17 @@ def test_static_seo_anime_pages_generated():
     assert 'lang="en"' in open(os.path.join(dist_dir, "en", "index.html"), encoding="utf-8").read()
     assert os.path.isfile(os.path.join(dist_dir, "en", "catalog", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "en", "anime", "820", "index.html"))
+    for en_hub in ("franchises", "creators", "lab", "versus", "tierlist", "explore", "developers"):
+        p_hub = os.path.join(dist_dir, "en", en_hub, "index.html")
+        assert os.path.isfile(p_hub), f"Missing /en/{en_hub}/index.html"
+        assert 'lang="en"' in open(p_hub, encoding="utf-8").read(), f"/en/{en_hub}/ must declare lang='en'"
     assert os.path.isfile(os.path.join(dist_dir, "developers", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "privacy", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "embed", "820", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "badge", "820.svg"))
     assert os.path.isfile(os.path.join(dist_dir, "feed.xml"))
+    assert os.path.isfile(os.path.join(dist_dir, "feed-gems.xml"))
+    assert os.path.isfile(os.path.join(dist_dir, "data", "staff_search.json"))
     assert os.path.isfile(os.path.join(dist_dir, "sitemap.xml"))
     assert os.path.isfile(os.path.join(dist_dir, "robots.txt"))
     assert os.path.isfile(os.path.join(dist_dir, "manifest.webmanifest"))

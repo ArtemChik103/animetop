@@ -5,9 +5,9 @@ import animeData from '../../public/data/collections/season_2026_summer.json';
 import manifest from '../../public/data/collections_manifest.json';
 import rankDiffData from '../../public/data/rank_diff.json';
 
-// Project only initial above-the-fold table, filter, and banner fields for tiny SSR hydration props;
-// deep analytics (SHAP, histogram, review weights, franchise DAG) hydrate asynchronously from JSON.
-const ssrInitialData = animeData.map((it: any) => ({
+// Project only first 15 above-the-fold rows for ultra-fast Mobile FCP;
+// App.svelte hydrates the full 50-item season JSON immediately on mount.
+const ssrInitialData = animeData.slice(0, 15).map((it: any) => ({
   id: it.id,
   rank: it.rank,
   en: it.en,

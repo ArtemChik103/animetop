@@ -184,7 +184,7 @@
                       height="56"
                       class="h-14 w-10 block object-cover border border-slate-700/80 shadow-md group-hover:border-slate-500 transition bg-slate-900 rounded-md"
                       loading={idx < 5 ? 'eager' : 'lazy'}
-                      decoding="async"
+                      decoding={idx < 3 ? 'sync' : 'async'}
                       fetchpriority={idx === 0 ? 'high' : undefined}
                       referrerpolicy="no-referrer"
                       onerror={(e) => handleImageError(e, item.en, item.primary_genre, item.studio)}

@@ -52,7 +52,7 @@ def test_extension_content_script_badges_and_tooltip_on_mock_mal():
         page.goto("https://myanimelist.net/topanime.php")
         page.add_script_tag(content=stub)
         page.add_script_tag(content=src)
-        page.wait_for_timeout(300)
+        page.get_by_text("CQI 9.31").wait_for(state="visible", timeout=5000)
 
         body_txt = page.locator("body").inner_text()
         assert "CQI 9.31" in body_txt

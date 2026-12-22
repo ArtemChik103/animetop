@@ -1,0 +1,139 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import catalogIndex from '../../../public/data/catalog_index.json';
+
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const siteOrigin = (import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '');
+const publicBase = basePrefix || (siteOrigin.includes('github.io') ? '/animetop' : '');
+const urlBase = `${siteOrigin}${publicBase}`;
+const options = catalogIndex.slice(0, 580).map((it: any) => ({
+  id: String(it.mal_id || it.id),
+  en: String(it.en || it.mal_id || it.id),
+  cqi: Number(it.cqi_rank ?? it.cqi ?? 0).toFixed(2),
+}));
+const endpoints = [
+  { method: 'GET', path: '/api/v1/index.json', desc: 'API metadata and endpoint index' },
+  { method: 'GET', path: '/api/v1/openapi.json', desc: 'OpenAPI 3.1 machine-readable specification' },
+  { method: 'GET', path: '/api/v1/top50.json', desc: 'Top-50 All-Time anime ranked by Honest CQI_rank' },
+  { method: 'GET', path: '/api/v1/catalog.json', desc: 'Compact catalog list (full archive)' },
+  { method: 'GET', path: '/api/v1/catalog.csv', desc: 'Flat UTF-8 CSV dataset (Excel / pandas / R)' },
+  { method: 'GET', path: '/api/v1/catalog.parquet', desc: 'Apache Parquet dataset (Snappy • DuckDB / Polars)' },
+  { method: 'GET', path: '/api/v1/lookup.json', desc: 'Ultra-compact MAL ID -> CQI + 4 presets (ps) map' },
+  { method: 'GET', path: '/api/v1/anilist-lookup.json', desc: 'AniList ID -> MAL ID lookup (100% coverage)' },
+  { method: 'GET', path: '/api/v1/east-lookup.json', desc: 'Bangumi / AniDB / Filmarks ID -> MAL ID lookup' },
+  { method: 'GET', path: '/api/v1/anime/{mal_id}.json', desc: 'Full per-title profile (5D ABSA, East scores, timeline)' },
+  { method: 'GET', path: '/badge/{mal_id}.svg', desc: 'Shields-style SVG rating badge' },
+  { method: 'GET', path: '/embed/{mal_id}/', desc: 'Responsive dark embed widget for iframe' },
+  { method: 'GET', path: '/feed.xml', desc: 'RSS 2.0 feed of weekly movers & seasonal audits' },
+  { method: 'GET', path: '/feed-gems.xml', desc: 'RSS 2.0 feed of Top-25 niche gems (<200K)' },
+];
+---
+
+<Layout
+  title="Developers API v1, Parquet & Embed Builder — Honest CQI | AnimeTop"
+  description="Static zero-key JSON API v1, OpenAPI 3.1 spec, CSV/Parquet downloads, Colab reproducibility notebook, iframe embeds, and SVG rating badges."
+  ogImage={`${basePrefix}/og/home.jpg`}
+  lang="en"
+  alternates={{ ru: `${basePrefix}/developers/`, en: `${basePrefix}/en/developers/` }}
+>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href={`${basePrefix}/en/`} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← Dashboard</a>
+        <a href={`${basePrefix}/en/catalog/`} class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Catalog</a>
+        <a href={`${basePrefix}/en/versus/`} class="inline-flex items-center gap-1.5 rounded-xl border border-rose-800/60 bg-rose-950/40 hover:bg-rose-900/50 px-3.5 py-2 text-xs font-semibold text-rose-200 transition">1v1 Arena</a>
+        <a href={`${basePrefix}/en/lab/`} class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-700/60 bg-emerald-950/40 hover:bg-emerald-900/50 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition">Open Lab</a>
+        <a href={`${basePrefix}/privacy/`} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-300 transition">Privacy</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href={`${basePrefix}/developers/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">RU</a>
+        <span class="text-xs font-mono text-indigo-400">API v1 • Zero Rate Limit • CORS *</span>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-slate-800 bg-gradient-to-r from-indigo-950/50 via-cyan-950/30 to-slate-900/90 p-6 sm:p-8 shadow-2xl">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-bold text-indigo-300 border border-indigo-500/30 mb-3">
+        Open Static JSON API v1 • {catalogIndex.length} titles
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">Developers API &amp; Embed Builder</h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl">
+        Free static JSON API, Apache Parquet &amp; CSV exports, RSS feeds (all movers + niche gems), and embeddable SVG badges hosted on GitHub Pages with no API keys required.
+      </p>
+    </div>
+
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 sm:p-6 shadow-xl space-y-5" id="embed-builder" data-origin={urlBase} data-base={basePrefix}>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-black text-white">Embed Widget &amp; SVG Badge Builder</h2>
+        <select id="dev-anime-select" aria-label="Select anime" class="w-full sm:w-80 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100">
+          {options.map((o) => (<option value={o.id}>#{o.id} — {o.en} (CQI {o.cqi})</option>))}
+        </select>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase text-slate-400">Live iframe preview</div>
+          <iframe id="dev-iframe-preview" src={`${basePrefix}/embed/820/`} width="460" height="128" style="border:0;border-radius:16px;max-width:100%" loading="lazy" title="Embed widget preview"></iframe>
+          <div class="flex items-center gap-3 pt-1">
+            <span class="text-[11px] font-mono uppercase text-slate-400">Badge:</span>
+            <img id="dev-badge-preview" src={`${basePrefix}/badge/820.svg`} alt="Honest CQI badge" height="20" class="h-5" />
+          </div>
+        </div>
+        <div class="space-y-3 text-[11px] font-mono">
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-3 space-y-1.5"><div class="flex items-center justify-between"><span class="text-slate-400 font-sans text-[10px] uppercase font-bold">HTML iframe</span><button type="button" data-copy="dev-code-iframe" class="text-indigo-300 hover:text-white cursor-pointer text-[10px]">Copy</button></div><code id="dev-code-iframe" class="block text-indigo-300 break-all"></code></div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-3 space-y-1.5"><div class="flex items-center justify-between"><span class="text-slate-400 font-sans text-[10px] uppercase font-bold">Markdown Badge</span><button type="button" data-copy="dev-code-md" class="text-emerald-300 hover:text-white cursor-pointer text-[10px]">Copy</button></div><code id="dev-code-md" class="block text-emerald-300 break-all"></code></div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-3 space-y-1.5"><div class="flex items-center justify-between"><span class="text-slate-400 font-sans text-[10px] uppercase font-bold">cURL</span><button type="button" data-copy="dev-code-curl" class="text-cyan-300 hover:text-white cursor-pointer text-[10px]">Copy</button></div><code id="dev-code-curl" class="block text-cyan-300 break-all"></code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 sm:p-6 shadow-xl space-y-3">
+      <h2 class="text-lg font-black text-white">Endpoints Reference</h2>
+      <div class="divide-y divide-slate-800 text-xs">
+        {endpoints.map((ep) => (
+          <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono text-[10px] font-bold px-1.5 py-0.5">{ep.method}</span>
+              <code class="text-indigo-300 font-mono truncate">{ep.path}</code>
+            </div>
+            <span class="text-slate-400">{ep.desc}</span>
+          </div>
+        ))}
+      </div>
+      <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-800">
+        <a href={`${basePrefix}/api/v1/catalog.csv`} download class="rounded-xl border border-emerald-600/50 bg-emerald-950/50 hover:bg-emerald-900/50 px-3.5 py-2 text-xs font-bold text-emerald-200 transition">↓ Download catalog.csv</a>
+        <a href={`${basePrefix}/api/v1/catalog.parquet`} download class="rounded-xl border border-cyan-600/50 bg-cyan-950/50 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-bold text-cyan-200 transition">↓ Download catalog.parquet</a>
+        <a href={`${basePrefix}/api/v1/openapi.json`} class="rounded-xl border border-indigo-600/50 bg-indigo-950/50 hover:bg-indigo-900/50 px-3.5 py-2 text-xs font-bold text-indigo-200 transition">OpenAPI 3.1 Spec</a>
+        <a href="https://github.com/ArtemChik103/animetop/blob/master/notebooks/reproduce_honest_cqi.ipynb" class="rounded-xl border border-amber-600/50 bg-amber-950/50 hover:bg-amber-900/50 px-3.5 py-2 text-xs font-bold text-amber-200 transition">Reproduce Notebook (.ipynb)</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const root = document.getElementById('embed-builder');
+    const sel = document.getElementById('dev-anime-select') as HTMLSelectElement | null;
+    const ifr = document.getElementById('dev-iframe-preview') as HTMLIFrameElement | null;
+    const bdg = document.getElementById('dev-badge-preview') as HTMLImageElement | null;
+    const cIfr = document.getElementById('dev-code-iframe');
+    const cMd = document.getElementById('dev-code-md');
+    const cCurl = document.getElementById('dev-code-curl');
+    const originBase = (root?.dataset.origin || 'https://artemchik103.github.io/animetop').replace(/\/+$/, '');
+    const pref = (root?.dataset.base || '').replace(/\/+$/, '');
+    function updatePreview(id: string) {
+      if (ifr) ifr.src = `${pref}/embed/${id}/`;
+      if (bdg) bdg.src = `${pref}/badge/${id}.svg`;
+      if (cIfr) cIfr.textContent = `<iframe src="${originBase}/embed/${id}/" width="460" height="128" style="border:0;border-radius:16px" loading="lazy"></iframe>`;
+      if (cMd) cMd.textContent = `[![Honest CQI](${originBase}/badge/${id}.svg)](${originBase}/en/anime/${id}/)`;
+      if (cCurl) cCurl.textContent = `curl -s "${originBase}/api/v1/anime/${id}.json" | jq '{en, cqi_rank, mal_score, delta, why_loved_en}'`;
+    }
+    if (sel) { sel.value = '820'; updatePreview('820'); sel.addEventListener('change', () => updatePreview(sel.value)); }
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.copy || '');
+        if (!target?.textContent) return;
+        navigator.clipboard?.writeText(target.textContent).catch(() => {});
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      });
+    });
+  </script>
+</Layout>

@@ -76,30 +76,36 @@ def main() -> None:
     with open(ALL_TIME_PATH, encoding="utf-8") as f:
         all_time = json.load(f)
 
-    # Target all All-Time entries missing Reviewer Mean-Centering + full Top-25
-    target_set: set[int] = set()
+    # Preserve all existing full-body reviews & user baselines (never truncate/overwrite!)
+    prev: Dict[str, Any] = {}
     if os.path.exists(OUT_PATH):
         try:
             prev = json.load(open(OUT_PATH, encoding="utf-8"))
-            for k in (prev.get("reviews_by_mal") or {}).keys():
-                if str(k).isdigit():
-                    target_set.add(int(k))
         except Exception:
-            pass
+            prev = {}
+    existing_reviews: Dict[str, List[Dict[str, Any]]] = dict(prev.get("reviews_by_mal") or {})
+    existing_user_means: Dict[str, float] = dict(prev.get("user_means") or {})
+    existing_user_counts: Dict[str, int] = dict(prev.get("user_counts") or {})
+
+    # Target ONLY All-Time entries missing Reviewer Mean-Centering and not already cached
+    target_set: set[int] = set()
     for it in all_time:
         mid = it.get("mal_id")
         if not mid or not str(mid).isdigit():
             continue
         centered = int((it.get("bayesian_core") or {}).get("centered_reviews_count") or 0)
-        if centered == 0 or int(it.get("rank") or 999) <= 25:
+        if centered == 0 and str(mid) not in existing_reviews:
             target_set.add(int(mid))
 
     targets = sorted(target_set)
-    print(f"Fetching AniList authored reviews + nested author meanScores for {len(targets)} All-Time titles...")
+    print(f"Fetching AniList authored reviews + nested author meanScores for {len(targets)} uncached All-Time titles (preserving {len(existing_reviews)} cached)...")
+    if not targets:
+        print("Nothing new to fetch.")
+        return
 
-    reviews_by_mal: Dict[str, List[Dict[str, Any]]] = {}
+    reviews_by_mal: Dict[str, List[Dict[str, Any]]] = dict(existing_reviews)
     raw_user_means: Dict[str, float] = {}
-    user_counts: Dict[str, int] = {}
+    user_counts: Dict[str, int] = dict(existing_user_counts)
 
     batch_size = 4
     for i in range(0, len(targets), batch_size):
@@ -168,19 +174,19 @@ def main() -> None:
             )
         time.sleep(0.95)
 
-    # Zero-drift align AniList author means to MAL global_mean (7.5149) so centering removes
-    # individual strictness WITHOUT inflating/deflating AniList vs MAL scales
+    # Merge newly fetched raw AniList author means (shifted to MAL 7.5149) without clobbering existing baselines
     al_vals = sorted(raw_user_means.values())
-    al_global_mean = (sum(al_vals) / float(len(al_vals))) if al_vals else 7.00
+    al_global_mean = (sum(al_vals) / float(len(al_vals))) if al_vals else float(prev.get("al_global_author_mean") or 7.0974)
     mal_ref_mean = 7.5149
     scale_shift = mal_ref_mean - al_global_mean
-    aligned_user_means = {
-        uk: round(max(1.0, min(10.0, mv + scale_shift)), 4)
-        for uk, mv in raw_user_means.items()
-    }
+    aligned_user_means: Dict[str, float] = dict(existing_user_means)
+    for uk, mv in raw_user_means.items():
+        if uk not in aligned_user_means:
+            aligned_user_means[uk] = round(max(1.0, min(10.0, mv + scale_shift)), 4)
 
     total_revs = sum(len(v) for v in reviews_by_mal.values())
-    out = {
+    out = dict(prev)
+    out.update({
         "source": "anilist_graphql",
         "al_global_author_mean": round(al_global_mean, 4),
         "mal_ref_mean": mal_ref_mean,
@@ -188,7 +194,7 @@ def main() -> None:
         "reviews_by_mal": reviews_by_mal,
         "user_means": aligned_user_means,
         "user_counts": user_counts,
-    }
+    })
     tmp = OUT_PATH + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)

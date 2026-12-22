@@ -1,4 +1,4 @@
-const CACHE_NAME = 'animetop-v1.10.0';
+const CACHE_NAME = 'animetop-v1.11.0';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -7,7 +7,7 @@ self.addEventListener('install', (event) => {
       .open(CACHE_NAME)
       .then((cache) =>
         cache
-          .addAll(['./', './en/', './catalog/', './en/catalog/', './franchises/', './creators/', './lab/', './versus/', './tierlist/', './explore/', './developers/', './privacy/', './favicon.svg'])
+          .addAll(['./', './en/', './catalog/', './en/catalog/', './franchises/', './en/franchises/', './creators/', './en/creators/', './lab/', './en/lab/', './versus/', './en/versus/', './tierlist/', './en/tierlist/', './explore/', './en/explore/', './developers/', './en/developers/', './privacy/', './favicon.svg'])
           .catch(() => {})
       )
   );

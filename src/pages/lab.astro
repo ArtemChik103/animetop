@@ -49,6 +49,7 @@ const ciRows = [
   title="Открытая лаборатория валидации — Honest CQI | AnimeTop"
   description="Интерактивные графики валидации Honest CQI: Pareto-чувствительность весов, 2000x bootstrap 95% ДИ (p<0.05 на нише <400K), 5-летняя выживаемость оценок и главные расхождения с MAL."
   ogImage={`${basePrefix}/og/home.jpg`}
+  alternates={{ ru: `${basePrefix}/lab/`, en: `${basePrefix}/en/lab/` }}
 >
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -63,7 +64,7 @@ const ciRows = [
         <a href={`${basePrefix}/developers/`} class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-700/60 bg-indigo-950/40 hover:bg-indigo-900/50 px-3.5 py-2 text-xs font-semibold text-indigo-200 transition">API</a>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" id="subpage-lang-btn" class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200 cursor-pointer">EN</button>
+        <a href={`${basePrefix}/en/lab/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">EN</a>
         <span class="text-xs font-mono text-emerald-400">Open Lab • Zero-Leakage Validation</span>
       </div>
     </div>

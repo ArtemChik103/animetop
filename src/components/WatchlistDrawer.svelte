@@ -54,6 +54,47 @@
   let entryCount = $derived(Object.keys(watchlist?.entries || {}).length);
   let stats = $derived.by(() => computePresetAlignment(analysisPool, watchlist?.entries || {}));
   let fiveDimRecs = $derived.by(() => computeFiveDimRecommendations(analysisPool, watchlist?.entries || {}, 8));
+  let tasteExtra = $derived.by(() => {
+    const entries = watchlist?.entries || {};
+    /** @type {Map<string, number>} */
+    const genreCounts = new Map();
+    /** @type {Map<string, { sum: number, n: number }>} */
+    const studioStats = new Map();
+    let deltaSum = 0;
+    let deltaN = 0;
+    for (const it of analysisPool) {
+      const e = entries[String(it.mal_id ?? it.id)];
+      if (!e || e.status === 'Plan to Watch') continue;
+      const sc = Number(e.score || 0);
+      const mal = Number(it.mal_score || 0);
+      const weight = sc >= 8 ? 2 : 1;
+      for (const g of it.genres || []) {
+        genreCounts.set(g, (genreCounts.get(g) || 0) + weight);
+      }
+      const st = String(it.studio || '').trim();
+      if (st && st !== 'Unknown') {
+        const cur = studioStats.get(st) || { sum: 0, n: 0 };
+        cur.sum += sc > 0 ? sc : Number(it.cqi_rank ?? it.cqi ?? 8);
+        cur.n += 1;
+        studioStats.set(st, cur);
+      }
+      if (sc >= 1 && mal > 0) {
+        deltaSum += sc - mal;
+        deltaN += 1;
+      }
+    }
+    const topGenres = Array.from(genreCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const rankedStudios = Array.from(studioStats.entries())
+      .filter(([, v]) => v.n >= 2)
+      .sort((a, b) => (b[1].sum / b[1].n + Math.min(0.6, b[1].n * 0.08)) - (a[1].sum / a[1].n + Math.min(0.6, a[1].n * 0.08)));
+    const favoriteStudio = rankedStudios[0]?.[0] || Array.from(studioStats.entries()).sort((a, b) => b[1].sum - a[1].sum)[0]?.[0] || '';
+    return {
+      topGenres,
+      favoriteStudio,
+      avgDeltaVsMal: deltaN > 0 ? deltaSum / deltaN : null,
+      lang,
+    };
+  });
   const DIM_LABELS = { plot: 'Сюжет', animation: 'Анимация', sound: 'Звук', characters: 'Персонажи', pacing: 'Темп' };
   let unwatchedTop = $derived.by(() => {
     const entries = watchlist?.entries || {};
@@ -425,10 +466,10 @@
               </button>
               <button
                 type="button"
-                onclick={() => downloadTasteCardPng(stats, unwatchedTop)}
+                onclick={() => downloadTasteCardPng(stats, unwatchedTop, tasteExtra)}
                 class="rounded-lg border border-indigo-600/50 bg-indigo-950/60 hover:bg-indigo-900/70 px-2.5 py-1 text-[10px] font-bold text-indigo-200 cursor-pointer"
               >
-                Карточка PNG
+                {lang === 'en' ? 'Taste Card PNG' : 'Мой вкус PNG (1200×630)'}
               </button>
             {/if}
             {#if unwatchedTop.length > 0}
@@ -450,7 +491,7 @@
               class="w-full flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/70 hover:bg-slate-800 px-3 py-2 text-left transition cursor-pointer"
             >
               <div class="min-w-0 flex items-center gap-2">
-                <span class="font-mono text-[11px] font-bold text-slate-500 w-5">#{i + 1}</span>
+                <span class="font-mono text-[11px] font-bold text-slate-400 w-5">#{i + 1}</span>
                 <span class="text-xs font-semibold text-white truncate">{item.en}</span>
               </div>
               <span class="font-mono text-xs font-bold text-indigo-300 shrink-0">{(item.cqi_rank ?? item.cqi)?.toFixed(2)}</span>

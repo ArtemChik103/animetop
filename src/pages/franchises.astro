@@ -38,6 +38,31 @@ const franchises = Array.from(groups.entries())
     return b.avgCqi - a.avgCqi;
   });
 
+const sequelUplifts = franchises
+  .flatMap((fr) => {
+    const rootCqi = Number(fr.rootItem?.cqi_rank ?? fr.rootItem?.cqi ?? 0);
+    const rootMal = Number(fr.rootItem?.mal_score ?? 0);
+    if (rootCqi <= 0) return [];
+    return fr.entries
+      .filter((e) => e !== fr.rootItem && e.sequel_info?.is_sequel)
+      .map((e) => {
+        const seqCqi = Number(e.cqi_rank ?? e.cqi ?? 0);
+        const seqMal = Number(e.mal_score ?? 0);
+        return {
+          franchise: fr.title,
+          key: fr.key,
+          root: fr.rootItem,
+          sequel: e,
+          cqiUplift: seqCqi - rootCqi,
+          malDelta: seqMal - rootMal,
+          bSeq: Number(e.sequel_info?.discount || 0),
+        };
+      });
+  })
+  .filter((x) => x.cqiUplift > 0.05)
+  .sort((a, b) => b.cqiUplift - a.cqiUplift)
+  .slice(0, 12);
+
 function sparkPoints(entries: Entry[], width = 260, height = 56): string {
   const vals = entries.map((e) => Number(e.cqi_rank ?? e.cqi ?? 0));
   const minV = Math.min(...vals, 6.5);
@@ -64,6 +89,7 @@ const svgFallbackDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg x
   title={`Хаб франшиз (${franchises.length} серий) — порядок просмотра и кривая Honest CQI | AnimeTop`}
   description="Сводный хаб крупнейших аниме-франшиз с хронологическим порядком просмотра, штрафом воронки сиквелов и графиками качества по сезонам (Honest CQI vs MAL)."
   ogImage={`${basePrefix}/og/franchises.jpg`}
+  alternates={{ ru: `${basePrefix}/franchises/`, en: `${basePrefix}/en/franchises/` }}
 >
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -98,8 +124,8 @@ const svgFallbackDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg x
         </a>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" id="subpage-lang-btn" class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200 cursor-pointer">EN</button>
-        <span class="text-xs font-mono text-emerald-400">AnimeTop • Honest CQI v1.7</span>
+        <a href={`${basePrefix}/en/franchises/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">EN</a>
+        <span class="text-xs font-mono text-emerald-400">AnimeTop • Honest CQI v1.11</span>
       </div>
     </div>
 
@@ -114,6 +140,31 @@ const svgFallbackDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg x
         Хронологические цепочки сезонов и фильмов из каталога AnimeTop: видно, какие продолжения реально превосходят корень, а какие выигрывают только за счёт отсева аудитории (survivorship bias).
       </p>
     </div>
+
+    {sequelUplifts.length > 0 && (
+      <section class="rounded-2xl border border-emerald-800/50 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
+        <div>
+          <h2 class="text-lg font-black text-emerald-300">Где сиквел реально превзошёл оригинал (после B_seq)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Чистый прирост <code class="font-mono">CQI_rank(сиквел) − CQI_rank(корень)</code> с учётом штрафа воронки выживших зрителей рядом с сырой дельтой MAL.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          {sequelUplifts.map((u, idx) => (
+            <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3 space-y-1.5">
+              <div class="flex items-center justify-between font-mono text-[10px]">
+                <span class="text-slate-400">#{idx + 1} • {u.franchise.slice(0, 22)}</span>
+                <span class="font-black text-emerald-400">+{u.cqiUplift.toFixed(2)} CQI</span>
+              </div>
+              <a href={`${basePrefix}/anime/${u.sequel.mal_id || u.sequel.id}/`} class="block font-bold text-white hover:text-emerald-300 truncate">{u.sequel.en}</a>
+              <div class="text-[11px] text-slate-400 truncate">vs {u.root.en}</div>
+              <div class="flex justify-between font-mono text-[10px] pt-1 border-t border-slate-800/70">
+                <span class="text-slate-300">MAL Δ {u.malDelta >= 0 ? '+' : ''}{u.malDelta.toFixed(2)}</span>
+                <span class="text-rose-300">B_seq {u.bSeq.toFixed(2)}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
       {franchises.map((fr) => (

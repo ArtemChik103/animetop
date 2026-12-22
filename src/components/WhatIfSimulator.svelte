@@ -23,7 +23,7 @@
     animeList.find(a => String(a.id) === String(selectedId)) || animeList[0] || {}
   );
 
-  // Real Honest CQI v1.7 counterfactual levers (default = current item's baseline -> 0.000 delta)
+  // Real Honest CQI v1.11 counterfactual levers (default = current item's baseline -> 0.000 delta)
   let reviewScale = $state(1.0);      // 0x..2.5x weight on reviewer signal (rev_adj)
   let curatorialScale = $state(1.0);  // 0x..1.5x weight on CultResidual + Excess 10s + Δ_niche
   let sequelScale = $state(1.0);      // 0x..1.5x weight on Franchise Funnel discount (b_seq)
@@ -66,7 +66,7 @@
   }
 
   /**
-   * Evaluates an item under current slider parameters using exact Honest CQI v1.7 components.
+   * Evaluates an item under current slider parameters using exact Honest CQI v1.11 components.
    * @param {any} item
    */
   function simulateItem(item) {
@@ -290,7 +290,7 @@
       </div>
 
       <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 flex items-center justify-between">
-        <span>Ядро: Honest CQI v1.8</span>
+        <span>Ядро: Honest CQI v1.11</span>
         <button
           type="button"
           onclick={() => onSelectAnime && onSelectAnime(selectedAnime)}
