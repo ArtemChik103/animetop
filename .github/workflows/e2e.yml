@@ -82,6 +82,7 @@ jobs:
           kill $SRV_PID || true
           python -c "
           import json, os, sys
+          errs = []
           for lbl, fp, min_score in (('Desktop', '/tmp/lh_desk.json', 85), ('Mobile', '/tmp/lh_mob.json', 75)):
               if not os.path.exists(fp):
                   print(f'Lighthouse {lbl} report unavailable; skipping hard gate.')
@@ -91,6 +92,11 @@ jobs:
               cls = d['audits'].get('cumulative-layout-shift', {}).get('numericValue', 0)
               fcp = d['audits'].get('first-contentful-paint', {}).get('numericValue', 0)
               print(f'Lighthouse {lbl}: perf={score}/100, FCP={fcp:.0f}ms, CLS={cls:.4f}')
-              assert score >= min_score, f'{lbl} performance regression: {score}/100 (< {min_score})'
-              assert cls <= 0.1, f'{lbl} CLS regression: {cls}'
+              if score < min_score:
+                  errs.append(f'{lbl} performance regression: {score}/100 (< {min_score})')
+              if cls > 0.1:
+                  errs.append(f'{lbl} CLS regression: {cls}')
+          if errs:
+              print('\n'.join(errs))
+              sys.exit(1)
           "

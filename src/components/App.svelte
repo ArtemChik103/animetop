@@ -8,7 +8,7 @@
   import SmartToolbar from './SmartToolbar.svelte';
   import LeaderboardTable from './LeaderboardTable.svelte';
 
-  let { initialData = [], manifest = [] } = $props();
+  let { initialData = [], manifest = [], initialRankDiff = null } = $props();
 
   let activeCollectionId = $state('2026-summer');
   let collectionsCache = $state({ '2026-summer': untrack(() => initialData) });
@@ -34,7 +34,7 @@
   let shareToast = $state('');
   let urlReady = $state(false);
   let lang = $state('ru');
-  let rankDiff = $state(null);
+  let rankDiff = $state(untrack(() => initialRankDiff));
 
   function toggleLang() {
     lang = lang === 'en' ? 'ru' : 'en';
@@ -176,10 +176,12 @@
       isWatchlistOpen = true;
       ensureGlobalCatalog();
     }
-    fetch(`${basePrefix}/data/rank_diff.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (d && (d.risers?.length || d.fallers?.length)) rankDiff = d; })
-      .catch(() => {});
+    if (!rankDiff) {
+      fetch(`${basePrefix}/data/rank_diff.json`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d && (d.risers?.length || d.fallers?.length)) rankDiff = d; })
+        .catch(() => {});
+    }
     try {
       const saved = localStorage.getItem('animetop_bookmarks');
       if (saved) {
