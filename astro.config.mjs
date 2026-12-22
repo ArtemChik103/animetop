@@ -223,7 +223,7 @@ function optimizeDistAssets() {
             const deltaVal = Number(it.delta ?? (Number(it.cqi_rank ?? it.cqi ?? 0) - Number(it.mal_score ?? 0)));
             const dStr = `${deltaVal >= 0 ? '+' : ''}${deltaVal.toFixed(2)}`;
             const rightColor = deltaVal >= 0 ? '#059669' : '#e11d48';
-            const svgBadge = `<svg xmlns="http://www.w3.org/2000/svg" width="166" height="20" role="img" aria-label="Honest CQI: ${cqiStr}"><rect width="78" height="20" rx="4" fill="#1e293b"/><rect x="74" width="92" height="20" rx="4" fill="${rightColor}"/><rect x="74" width="6" height="20" fill="${rightColor}"/><g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" font-weight="600"><text x="39" y="14">Honest CQI</text><text x="120" y="14">${cqiStr} (${dStr})</text></g></svg>`;
+            const svgBadge = `<svg xmlns="http://www.w3.org/2000/svg" width="182" height="20" role="img" aria-label="Honest CQI: ${cqiStr}"><rect width="88" height="20" rx="4" fill="#1e293b"/><rect x="84" width="98" height="20" rx="4" fill="${rightColor}"/><rect x="84" width="6" height="20" fill="${rightColor}"/><g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" font-weight="600"><text x="43" y="14">Honest CQI</text><text x="133" y="14">${cqiStr} (${dStr})</text></g></svg>`;
             fs.writeFileSync(path.join(badgeDir, `${mid}.svg`), svgBadge, 'utf-8');
           }
 
@@ -288,8 +288,16 @@ function optimizeDistAssets() {
           console.warn('[optimizeDistAssets] OG card generation skipped:', err?.message || err);
         }
 
-        // Generate sitemap.xml for /, /catalog/, /franchises/, /creators/, /lab/, and all static /anime/[id]/ pages
-        const urls = [`${urlBase}/`, `${urlBase}/catalog/`, `${urlBase}/franchises/`, `${urlBase}/creators/`, `${urlBase}/lab/`];
+        // Generate sitemap.xml for all hubs and static /anime/[id]/ pages
+        const urls = [
+          `${urlBase}/`,
+          `${urlBase}/catalog/`,
+          `${urlBase}/franchises/`,
+          `${urlBase}/creators/`,
+          `${urlBase}/lab/`,
+          `${urlBase}/versus/`,
+          `${urlBase}/developers/`,
+        ];
         const animeOutDir = path.join(distDir, 'anime');
         if (fs.existsSync(animeOutDir)) {
           for (const d of fs.readdirSync(animeOutDir).sort()) {

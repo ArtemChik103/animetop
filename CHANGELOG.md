@@ -2,6 +2,20 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.8.0] — 2026-12-22
+
+### Added & Changed
+- **3 New Zero-Drift Themed Collections (`15 → 18`):** added `movies-top` (Top-50 Movies & Specials), `niche-gems` (Top-50 Niche Gems `<200K` members), and `donghua-top` (Top-30 Chinese Donghua) with identical scores vs `all-time` (`SeasonSelector` section 5).
+- **Lean `catalog_lite.json` & Command Palette (`Ctrl+K` / `Cmd+K` / `/`):** global keyboard launcher in `Layout.astro` and async `/catalog/` hydration now load compact `catalog_lite.json` instead of full `1.5 MB` `catalog_index.json`.
+- **1v1 Battle Arena & Higher/Lower Quiz (`/versus/`):** shareable head-to-head duels (`?a=&b=`) with 5D aspect comparison and a `localStorage`-persisted Higher/Lower Honest CQI quiz.
+- **Developers Hub (`/developers/`):** complete static API v1 reference, interactive searchable iframe embed preview, SVG badge builder, and one-click copy snippets.
+- **Winter 2027 `t=0` Forecast Tracker:** locked baseline `data/winter_2027_predictions_t0.json` (`37/40` predicted, SHA-256 checksum) + `scripts/evaluate_winter_2027_predictions.py` + live tracker card on `/lab/`.
+- **ABSA `balanced_v2` Blind Calibration Audit & East/West Confidence Gating:** `scripts/audit_absa_v2.py` → `data/absa_calibration_report.json` (`531+` blind profiles, `ref_mal_omitted=true`, `ρ(ABSA, rev_adj)=+0.3622` > `ρ(ABSA, MAL)=+0.2472`) + `minVotes` filter, vote badges, and `1/3` single-platform flag in `EastWestClashView`.
+- **ABSA & Review Supplement:** wired `data/anilist_reviews_supplement.json` into `build_absa_llm_cache.py` and fetched `+48` real AniList reviews across previously unreviewed titles (`+3` new blind `balanced_v2` profiles, `553` cached total).
+- **Expanded `RU / EN` Parity, Era Progress & Full Backup:** completed `RU / EN` translations across `SmartToolbar`, `Navbar`, `GlobalCatalogView`, `TimeTestView`, `WhatIfSimulator`, `WatchlistDrawer`, `/versus/`, and `/developers/`; added per-era/collection progress bars and full JSON Backup Export/Import (`watchlist`, `bookmarks`, `lang`, `versusBestStreak`).
+- **SEO, a11y, CI & OSS Launch Kit:** `rel="canonical"`, `og:url`, skip-to-content link, Lighthouse Desktop budget in `e2e.yml`, `refresh-data.yml` upgraded to `18` collections + `fetch_anidb_cache.py --limit 15` + Winter 2027 evaluation, `scripts/capture_store_screenshots.py`, `docs/ARCHITECTURE.md` (Mermaid), `CONTRIBUTING.md`, `SECURITY.md`, GitHub issue templates, and `docs/LAUNCH_POST_DRAFT.md`.
+- **Non-destructive Git Compaction:** ran `git gc --aggressive` (loose objects compacted from `344 / 112.52 MiB` down to `0`).
+
 ## [v1.7.0] — 2026-12-22
 
 ### Fixed (Critical & Functional Bugs)

@@ -42,9 +42,10 @@
       // ignore
     }
 
-    // Async hydrate full 580-title catalog_index.json so initial SSR HTML stays tiny (~120 KB)
+    // Async hydrate lean catalog_lite.json (fallback catalog_index.json) so SSR HTML stays tiny
     if (allItems.length < (totalCount || 500)) {
-      fetch(`${basePrefix}/data/catalog_index.json`)
+      fetch(`${basePrefix}/data/catalog_lite.json`)
+        .then((r) => (r.ok ? r : fetch(`${basePrefix}/data/catalog_index.json`)))
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (Array.isArray(data) && data.length > allItems.length) {
@@ -95,6 +96,95 @@
     }
     return { seen, total, pct: Math.round((seen / total) * 100) };
   });
+
+  const ERA_BUCKETS = [
+    { id: 'all-time', ru: 'Топ-250', en: 'Top-250' },
+    { id: 'era-classic', ru: 'Классика', en: 'Classic' },
+    { id: 'era-2000s', ru: '2000-е', en: '2000s' },
+    { id: 'era-2010s', ru: '2010-е', en: '2010s' },
+    { id: '2026-year', ru: '2026', en: '2026' },
+    { id: 'movies-top', ru: 'Фильмы', en: 'Movies' },
+    { id: 'niche-gems', ru: 'Ниша', en: 'Niche' },
+    { id: 'donghua-top', ru: 'Дунхуа', en: 'Donghua' },
+  ];
+
+  let showEraBars = $state(false);
+  let eraProgress = $derived.by(() => {
+    return ERA_BUCKETS.map((b) => {
+      let total = 0;
+      let seen = 0;
+      for (const it of allItems) {
+        const cols = Array.isArray(it.collections) ? it.collections : [];
+        if (cols.includes(b.id)) {
+          total++;
+          if (watchedSet.has(String(it.mal_id || it.id))) seen++;
+        }
+      }
+      return { ...b, total, seen, pct: total > 0 ? Math.round((seen / total) * 100) : 0 };
+    }).filter((b) => b.total > 0);
+  });
+
+  function exportCatalogBackup() {
+    try {
+      const payload = {
+        app: 'animetop',
+        schema: 1,
+        exportedAt: new Date().toISOString(),
+        watchlist: JSON.parse(localStorage.getItem('animetop_watchlist') || '{"entries":{}}'),
+        bookmarks: JSON.parse(localStorage.getItem('animetop_bookmarks') || '[]'),
+        lang: localStorage.getItem('animetop_lang') || lang,
+        versusBestStreak: Number(localStorage.getItem('animetop_versus_best_streak') || '0'),
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `animetop_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      pickToast = lang === 'en' ? 'Backup JSON saved!' : 'Бэкап JSON сохранён!';
+      setTimeout(() => { pickToast = ''; }, 2400);
+    } catch {
+      pickToast = lang === 'en' ? 'Export failed' : 'Ошибка экспорта';
+      setTimeout(() => { pickToast = ''; }, 2400);
+    }
+  }
+
+  function importCatalogBackup(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || '{}'));
+        if (data?.app !== 'animetop' && !data?.watchlist) {
+          pickToast = lang === 'en' ? 'Invalid backup file' : 'Неверный файл бэкапа';
+          setTimeout(() => { pickToast = ''; }, 2400);
+          return;
+        }
+        const entries = data.watchlist?.entries || {};
+        localStorage.setItem('animetop_watchlist', JSON.stringify({ entries, updatedAt: data.watchlist?.updatedAt || new Date().toISOString() }));
+        if (Array.isArray(data.bookmarks)) localStorage.setItem('animetop_bookmarks', JSON.stringify(data.bookmarks));
+        if (data.lang === 'en' || data.lang === 'ru') localStorage.setItem('animetop_lang', data.lang);
+        if (Number.isFinite(Number(data.versusBestStreak)) && Number(data.versusBestStreak) > 0) {
+          localStorage.setItem('animetop_versus_best_streak', String(Math.floor(Number(data.versusBestStreak))));
+        }
+        const next = new Set();
+        for (const [k, v] of Object.entries(entries)) {
+          if (v && v.status !== 'Plan to Watch') next.add(String(k));
+        }
+        watchedSet = next;
+        pickToast = lang === 'en' ? `Restored ${next.size} watched!` : `Восстановлено: ${next.size}`;
+        setTimeout(() => { pickToast = ''; }, 2400);
+      } catch {
+        pickToast = lang === 'en' ? 'Parse error' : 'Ошибка чтения JSON';
+        setTimeout(() => { pickToast = ''; }, 2400);
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
 
   const TROPE_LABELS = {
     time_loop: 'Таймлуп',
@@ -255,11 +345,37 @@
       <button type="button" onclick={() => (watchedOnlyUnseen = !watchedOnlyUnseen)} class="rounded-lg border px-2.5 py-1 text-[11px] cursor-pointer {watchedOnlyUnseen ? 'border-emerald-500 bg-emerald-600/25 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-300'}">
         {lang === 'en' ? 'Unwatched only' : 'Только непросмотренные'}
       </button>
+      <button type="button" onclick={() => (showEraBars = !showEraBars)} class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300 cursor-pointer">
+        {showEraBars ? (lang === 'en' ? 'Hide eras' : 'Скрыть эпохи') : (lang === 'en' ? 'By era' : 'По эпохам')}
+      </button>
+      <button type="button" onclick={exportCatalogBackup} class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300 cursor-pointer">
+        {tr(lang, 'backupExport')}
+      </button>
+      <label class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300 cursor-pointer">
+        {tr(lang, 'backupImport')}
+        <input type="file" accept=".json,application/json" onchange={importCatalogBackup} class="sr-only" />
+      </label>
       <button type="button" onclick={shareCurrentTop10} class="rounded-lg border border-indigo-500/50 bg-indigo-950/60 hover:bg-indigo-900/60 px-2.5 py-1 text-[11px] font-semibold text-indigo-200 cursor-pointer">
         {pickToast || tr(lang, 'shareSelection')}
       </button>
     </div>
   </div>
+  {#if showEraBars && eraProgress.length > 0}
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px]">
+      <div class="col-span-full text-[10px] font-bold uppercase tracking-wider text-slate-400">{tr(lang, 'progressByEra')}</div>
+      {#each eraProgress as ep (ep.id)}
+        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between font-mono">
+            <span class="text-slate-200 font-semibold truncate">{lang === 'en' ? ep.en : ep.ru}</span>
+            <span class="text-emerald-300 shrink-0">{ep.seen}/{ep.total}</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div class="h-full bg-emerald-400" style={`width:${ep.pct}%`}></div>
+          </div>
+        </div>
+      {/each}
+    </div>
+  {/if}
 
   <!-- Winter 2027 Pre-Season Hype & Staff Radar (#6) -->
   {#if winterRadar.length > 0}
@@ -310,15 +426,15 @@
   <div class="rounded-2xl border border-indigo-500/40 bg-gradient-to-r from-indigo-950/50 via-purple-950/30 to-slate-900/80 p-4 shadow-xl space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div>
-        <div class="text-sm font-black text-white">Подбери на вечер (Топ-5 по вкусу)</div>
-        <div class="text-[11px] text-slate-400">Выберите формат, эпоху и настроение — мгновенно получите 5 лучших рекомендаций по Honest CQI.</div>
+        <div class="text-sm font-black text-white">{lang === 'en' ? "Tonight's Pick (Top-5)" : 'Подбери на вечер (Топ-5 по вкусу)'}</div>
+        <div class="text-[11px] text-slate-400">{lang === 'en' ? 'Choose format, era, and vibe for 5 top Honest CQI picks.' : 'Выберите формат, эпоху и настроение — мгновенно получите 5 лучших рекомендаций по Honest CQI.'}</div>
       </div>
       <button
         type="button"
         onclick={() => (showWizard = !showWizard)}
         class="rounded-xl border border-indigo-400/50 bg-indigo-600/30 hover:bg-indigo-600/50 px-3.5 py-1.5 text-xs font-bold text-indigo-100 cursor-pointer transition"
       >
-        {showWizard ? 'Скрыть подбор' : 'Подобрать топ-5'}
+        {showWizard ? (lang === 'en' ? 'Hide picks' : 'Скрыть подбор') : (lang === 'en' ? 'Pick Top-5' : 'Подобрать топ-5')}
       </button>
     </div>
     {#if showWizard}
@@ -371,7 +487,7 @@
       <input
         type="text"
         bind:value={query}
-        placeholder="Поиск по EN / RU / JP названию, студии или тегу..."
+        placeholder={lang === 'en' ? 'Search by EN / RU / JP title, studio, or tag...' : 'Поиск по EN / RU / JP названию, студии или тегу...'}
         class="md:col-span-5 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
       />
       <select
@@ -379,17 +495,17 @@
         bind:value={preset}
         class="md:col-span-2 rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
       >
-        <option value="curator">Кураторский</option>
-        <option value="critics">Выбор критиков</option>
-        <option value="reviews_first">Голос критиков</option>
-        <option value="hall_of_fame">Зал славы</option>
+        <option value="curator">{tr(lang, 'presetCurator')}</option>
+        <option value="critics">{tr(lang, 'presetCritics')}</option>
+        <option value="reviews_first">{tr(lang, 'presetReviews')}</option>
+        <option value="hall_of_fame">{tr(lang, 'presetHof')}</option>
       </select>
       <select
         aria-label="Жанр"
         bind:value={selectedGenre}
         class="md:col-span-2 rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
       >
-        <option value="all">Все жанры</option>
+        <option value="all">{tr(lang, 'allGenres')}</option>
         {#each genres as g}
           <option value={g}>{g}</option>
         {/each}

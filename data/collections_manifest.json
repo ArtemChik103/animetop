@@ -115,7 +115,7 @@
     "status_badge": "Итоговый топ 2025",
     "description": "Итоговый рейтинг 2025 года: Монолог фармацевта 2, Девушка-пони: Золушка Грей, Царство 6, Необъятный океан 2, Моя геройская академия: Финал, Первородный грех Такопи.",
     "items_count": 50,
-    "avg_cqi": 8.181,
+    "avg_cqi": 8.184,
     "top_title": "Chainsaw Man – The Movie: Reze Arc"
   },
   {
@@ -149,7 +149,7 @@
     "status_badge": "Итоговый топ 2023",
     "description": "Итоговый рейтинг 2023 года: Провожающая в последний путь Фрирен, Агент времени 2, Монолог фармацевта, BanG Dream! It's MyGO!!!!!, Благословение небожителей 2.",
     "items_count": 50,
-    "avg_cqi": 8.177,
+    "avg_cqi": 8.174,
     "top_title": "Frieren: Beyond Journey’s End"
   },
   {
@@ -253,5 +253,56 @@
     "items_count": 20,
     "avg_cqi": 8.761,
     "top_title": "Legend of the Galactic Heroes"
+  },
+  {
+    "id": "movies-top",
+    "file_name": "movies_top50.json",
+    "url": "/data/collections/movies_top50.json",
+    "label": "Топ-50 фильмов",
+    "group": "themed",
+    "type": "themed",
+    "icon": "",
+    "year": "Films",
+    "season": null,
+    "status": "Themed Shelf",
+    "status_badge": "Полнометражки и спешлы",
+    "description": "50 лучших полнометражных фильмов и спешлов из верифицированного архива AnimeTop без дрейфа относительно Топ-250.",
+    "items_count": 50,
+    "avg_cqi": 8.55,
+    "top_title": "Revue Starlight: The Movie"
+  },
+  {
+    "id": "niche-gems",
+    "file_name": "niche_gems_top50.json",
+    "url": "/data/collections/niche_gems_top50.json",
+    "label": "Нишевые находки",
+    "group": "themed",
+    "type": "themed",
+    "icon": "",
+    "year": "<200K",
+    "season": null,
+    "status": "Themed Shelf",
+    "status_badge": "Скрытые шедевры (<200K)",
+    "description": "Топ-50 недооценённых и нишевых тайтлов (корневая аудитория < 200 000 зрителей), отобранных Honest CQI.",
+    "items_count": 50,
+    "avg_cqi": 8.359,
+    "top_title": "THE FIRST SLAM DUNK"
+  },
+  {
+    "id": "donghua-top",
+    "file_name": "donghua_top30.json",
+    "url": "/data/collections/donghua_top30.json",
+    "label": "Топ-30 дунхуа",
+    "group": "themed",
+    "type": "themed",
+    "icon": "",
+    "year": "CN",
+    "season": null,
+    "status": "Themed Shelf",
+    "status_badge": "Китайская анимация",
+    "description": "30 сильнейших китайских дунхуа архива с честной калибровкой Bangumi/MAL без двойного нишевого бонуса.",
+    "items_count": 30,
+    "avg_cqi": 8.321,
+    "top_title": "False Memory (2026)"
   }
 ]

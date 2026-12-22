@@ -1,9 +1,11 @@
 <script>
   import { handleImageError } from '../utils/imageFallback.js';
+  import { tr } from '../utils/i18n.js';
 
   let {
     animeList = [],
     activePreset = 'curator',
+    lang = 'ru',
     onSelectAnime = null,
     onApplyWeights = null,
     initialWeights = null,
@@ -125,15 +127,19 @@
         <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
         </div>
-        <h2 class="text-xl font-bold text-white tracking-tight">Симулятор весов Honest CQI v1.7 («What-If»)</h2>
+        <h2 class="text-xl font-bold text-white tracking-tight">{tr(lang, 'whatIfHeading')}</h2>
       </div>
       <p class="text-xs text-slate-400 mt-1">
-        Живой пересчёт позиции по реальным компонентам формулы: голос рецензий, кураторский лифт, воронка сиквелов, удержание и консервативность ранжирования.
+        {#if lang === 'en'}
+          Live re-ranking over exact Honest CQI components: reviewer voice, curatorial lift, sequel funnel, retention, and conservatism k_rank.
+        {:else}
+          Живой пересчёт позиции по реальным компонентам формулы: голос рецензий, кураторский лифт, воронка сиквелов, удержание и консервативность ранжирования.
+        {/if}
       </p>
     </div>
 
     <div class="w-full sm:w-72">
-      <label for="title-select" class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Выберите тайтл</label>
+      <label for="title-select" class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">{tr(lang, 'whatIfSelectLabel')}</label>
       <select
         id="title-select"
         bind:value={selectedId}
@@ -224,7 +230,7 @@
           onclick={resetLevers}
           class="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-700 transition cursor-pointer"
         >
-          Сбросить к текущему пресету
+          {tr(lang, 'whatIfReset')}
         </button>
         {#if onApplyWeights}
           <button
@@ -232,7 +238,7 @@
             onclick={() => onApplyWeights({ wRev: reviewScale, wCur: curatorialScale, wSeq: sequelScale })}
             class="rounded-lg border border-emerald-500/60 bg-emerald-600/80 hover:bg-emerald-500 px-3.5 py-1.5 text-xs font-bold text-white transition cursor-pointer shadow"
           >
-            Применить к лидерборду
+            {tr(lang, 'whatIfApply')}
           </button>
         {/if}
       </div>
@@ -284,7 +290,7 @@
       </div>
 
       <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 flex items-center justify-between">
-        <span>Ядро: Honest CQI v1.7</span>
+        <span>Ядро: Honest CQI v1.8</span>
         <button
           type="button"
           onclick={() => onSelectAnime && onSelectAnime(selectedAnime)}

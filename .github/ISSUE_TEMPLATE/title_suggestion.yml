@@ -1,0 +1,26 @@
+name: Title Suggestion
+description: Suggest an anime, movie, or donghua to include in AnimeTop's next refresh.
+title: "[title] "
+labels: ["enhancement", "data"]
+body:
+  - type: input
+    id: title_name
+    attributes:
+      label: Title (English / Romaji)
+      placeholder: "e.g. Mushishi"
+    validations:
+      required: true
+  - type: input
+    id: mal_url
+    attributes:
+      label: MyAnimeList URL
+      placeholder: "https://myanimelist.net/anime/..."
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why should it be added?
+      description: Mention release year, niche significance, or notable cross-platform split.
+    validations:
+      required: false

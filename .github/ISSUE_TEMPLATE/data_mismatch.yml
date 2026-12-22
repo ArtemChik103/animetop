@@ -1,0 +1,31 @@
+name: Data Mismatch Report
+description: Report a wrong cross-platform mapping (Bangumi/AniDB/Filmarks/AniList), missing poster, or title typo.
+title: "[data] "
+labels: ["data", "bug"]
+body:
+  - type: input
+    id: mal_id
+    attributes:
+      label: MyAnimeList ID / AnimeTop URL
+      placeholder: "e.g. 820 or https://artemchik103.github.io/animetop/anime/820/"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Issue Category
+      options:
+        - Wrong Bangumi / AniDB / Filmarks mapping
+        - Wrong AniList ID or tags
+        - Missing or broken poster
+        - Russian / English title typo
+        - Franchise / prequel link error
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Expected value & reference link
+      description: Include the correct external URL (MAL, AniList, Bangumi, AniDB, or Filmarks).
+    validations:
+      required: true

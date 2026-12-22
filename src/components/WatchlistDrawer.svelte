@@ -138,8 +138,68 @@
   function clearWatchlist() {
     hideWatched = false;
     onUpdateWatchlist({ entries: {}, updatedAt: null });
-    statusMsg = 'Список просмотров очищен.';
+    statusMsg = lang === 'en' ? 'Watchlist cleared.' : 'Список просмотров очищен.';
     errorMsg = '';
+  }
+
+  function exportFullBackup() {
+    try {
+      const payload = {
+        app: 'animetop',
+        schema: 1,
+        exportedAt: new Date().toISOString(),
+        watchlist: watchlist || { entries: {}, updatedAt: null },
+        bookmarks: JSON.parse(localStorage.getItem('animetop_bookmarks') || '[]'),
+        lang: localStorage.getItem('animetop_lang') || lang,
+        versusBestStreak: Number(localStorage.getItem('animetop_versus_best_streak') || '0'),
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `animetop_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      statusMsg = lang === 'en' ? 'Full backup JSON downloaded.' : 'Полный бэкап JSON сохранён.';
+      errorMsg = '';
+    } catch {
+      errorMsg = lang === 'en' ? 'Failed to export backup.' : 'Не удалось выгрузить бэкап.';
+    }
+  }
+
+  function importFullBackup(e) {
+    errorMsg = '';
+    statusMsg = '';
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || '{}'));
+        if (data?.app !== 'animetop' && !data?.watchlist) {
+          errorMsg = lang === 'en' ? 'Invalid AnimeTop backup file.' : 'Файл не похож на бэкап AnimeTop.';
+          return;
+        }
+        if (data.watchlist?.entries && typeof data.watchlist.entries === 'object') {
+          onUpdateWatchlist({ entries: data.watchlist.entries, updatedAt: data.watchlist.updatedAt || new Date().toISOString() });
+        }
+        if (Array.isArray(data.bookmarks)) {
+          localStorage.setItem('animetop_bookmarks', JSON.stringify(data.bookmarks));
+        }
+        if (data.lang === 'en' || data.lang === 'ru') {
+          localStorage.setItem('animetop_lang', data.lang);
+        }
+        if (Number.isFinite(Number(data.versusBestStreak)) && Number(data.versusBestStreak) > 0) {
+          localStorage.setItem('animetop_versus_best_streak', String(Math.floor(Number(data.versusBestStreak))));
+        }
+        statusMsg = lang === 'en' ? 'Backup restored (refresh page to sync bookmarks).' : 'Бэкап восстановлен (обновите страницу для синхронизации закладок).';
+      } catch {
+        errorMsg = lang === 'en' ? 'Could not parse backup JSON.' : 'Не удалось прочитать JSON-бэкап.';
+      }
+    };
+    reader.readAsText(file, 'utf-8');
   }
 
   function handleKeydown(e) {
@@ -344,6 +404,17 @@
             Топ-10 непросмотренных ({analysisPool.length} в пуле)
           </div>
           <div class="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onclick={exportFullBackup}
+              class="rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1 text-[10px] font-bold text-slate-200 cursor-pointer"
+            >
+              {tr(lang, 'backupExport')}
+            </button>
+            <label class="rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1 text-[10px] font-bold text-slate-200 cursor-pointer">
+              {tr(lang, 'backupImport')}
+              <input type="file" accept=".json,application/json" onchange={importFullBackup} class="sr-only" />
+            </label>
             {#if entryCount > 0}
               <button
                 type="button"

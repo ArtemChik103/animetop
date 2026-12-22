@@ -84,7 +84,7 @@
         class="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'table' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
       >
         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" /></svg>
-        <span>Таблица</span>
+        <span>{tr(lang, 'viewTable')}</span>
       </button>
 
       <button
@@ -93,7 +93,7 @@
         class="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'grid' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
       >
         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
-        <span>Карточки</span>
+        <span>{tr(lang, 'viewGrid')}</span>
       </button>
 
       <button
@@ -102,7 +102,7 @@
         class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'gems' ? 'bg-teal-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
       >
         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>
-        <span>Находки</span>
+        <span>{tr(lang, 'viewGems')}</span>
       </button>
 
       <button
@@ -111,7 +111,7 @@
         class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'clash' ? 'bg-amber-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
         title="Витрина «Восток vs Запад» — главные расхождения знатоков и MAL"
       >
-        <span>Восток/Запад</span>
+        <span>{tr(lang, 'viewClash')}</span>
       </button>
 
       <button
@@ -120,7 +120,7 @@
         class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'timetest' ? 'bg-cyan-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
         title="Проверка временем — кто вырос и кто остыл на реальных рецензиях 2006–2026"
       >
-        <span>Время</span>
+        <span>{tr(lang, 'viewTime')}</span>
       </button>
 
       <button
@@ -129,7 +129,7 @@
         class="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'topology' ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
       >
         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-        <span>Топология 2D/3D</span>
+        <span>{tr(lang, 'viewTopology')}</span>
       </button>
 
       <button
@@ -138,7 +138,7 @@
         class="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'whatif' ? 'bg-amber-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
       >
         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
-        <span>What-If</span>
+        <span>{tr(lang, 'viewWhatif')}</span>
       </button>
 
       <button
@@ -147,7 +147,7 @@
         class="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap {viewMode === 'analytics' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}"
       >
         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 13h4v8H3v-8zm7-9h4v17h-4V4zm7 5h4v12h-4V9z" /></svg>
-        <span>Аналитика</span>
+        <span>{tr(lang, 'viewAnalytics')}</span>
       </button>
     </div>
   </div>
@@ -161,7 +161,7 @@
         class="flex items-center gap-1.5 rounded-xl border border-indigo-700/60 bg-indigo-950/70 px-3 py-1.5 text-xs font-semibold text-indigo-300 hover:text-white hover:bg-indigo-900/60 transition shadow-sm cursor-pointer"
         title="Настроить личные предпочтения через байесовский бандит"
       >
-        <span>Квиз вкусов</span>
+        <span>{tr(lang, 'toolQuiz')}</span>
       </button>
 
       <button
@@ -170,7 +170,7 @@
         class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-600 transition cursor-pointer"
         title="Открыть граф франшиз и дисконт сиквелов"
       >
-        <span>Граф франшиз</span>
+        <span>{tr(lang, 'toolDag')}</span>
       </button>
 
       <button
@@ -179,7 +179,7 @@
         class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-600 transition cursor-pointer"
         title="Открыть 5D радар совместимости вкусов"
       >
-        <span>Радар 5D</span>
+        <span>{tr(lang, 'toolRadar')}</span>
       </button>
 
       <button
@@ -188,7 +188,7 @@
         class="flex items-center gap-1.5 rounded-xl border border-indigo-700/60 bg-indigo-950/70 px-3 py-1.5 text-xs font-semibold text-indigo-300 hover:text-white hover:bg-indigo-900/60 transition shadow-sm cursor-pointer"
         title="Выбрать режим просмотра: залпом или по серии в неделю"
       >
-        <span>Режим просмотра</span>
+        <span>{tr(lang, 'toolBinge')}</span>
       </button>
 
       <a
@@ -196,7 +196,7 @@
         class="flex items-center gap-1.5 rounded-xl border border-cyan-700/60 bg-cyan-950/50 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:text-white hover:bg-cyan-900/60 transition shadow-sm"
         title="Открыть полный глобальный каталог с фильтром по годам и мульти-тегам"
       >
-        <span>Глобальный каталог ↗</span>
+        <span>{tr(lang, 'globalCatalogLink')}</span>
       </a>
     </div>
 
@@ -207,7 +207,7 @@
         class="flex items-center gap-1.5 rounded-xl border border-emerald-700/60 bg-emerald-950/50 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:text-white hover:bg-emerald-900/60 transition cursor-pointer"
         title="Импорт MAL XML и скрытие просмотренных тайтлов (локально)"
       >
-        <span>Мои просмотры</span>
+        <span>{tr(lang, 'myWatchlist')}</span>
         {#if watchlistCount > 0}
           <span class="rounded-full bg-emerald-500/20 text-emerald-300 px-1.5 py-0.2 text-[10px] font-bold border border-emerald-500/40">
             {watchlistCount}
@@ -230,7 +230,7 @@
         class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-600 transition cursor-pointer"
       >
         <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
-        <span>Закладки</span>
+        <span>{tr(lang, 'bookmarks')}</span>
         {#if bookmarkCount > 0}
           <span class="rounded-full bg-amber-500/20 text-amber-300 px-1.5 py-0.2 text-[10px] font-bold border border-amber-500/40">
             {bookmarkCount}
@@ -244,7 +244,7 @@
         class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-600 transition cursor-pointer"
       >
         <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
-        <span>Сравнить</span>
+        <span>{tr(lang, 'compare')}</span>
         {#if compareCount > 0}
           <span class="rounded-full bg-indigo-500/20 text-indigo-300 px-1.5 py-0.2 text-[10px] font-bold border border-indigo-500/40">
             {compareCount}
@@ -287,9 +287,9 @@
         bind:value={selectedOrigin}
         class="max-w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-300 focus:border-indigo-500 focus:outline-none"
       >
-        <option value="all">Все релизы</option>
-        <option value="anime">Только аниме (JP)</option>
-        <option value="donghua">Только дунхуа (CN)</option>
+        <option value="all">{tr(lang, 'allReleases')}</option>
+        <option value="anime">{tr(lang, 'animeOnlyJp')}</option>
+        <option value="donghua">{tr(lang, 'donghuaOnlyCn')}</option>
       </select>
 
       <!-- 4-Preset Scoring Lens Switcher -->
@@ -373,12 +373,12 @@
         bind:value={selectedTier}
         class="max-w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-300 focus:border-indigo-500 focus:outline-none"
       >
-        <option value="all">Все категории качества</option>
-        <option value="top10">Топ-10</option>
-        <option value="curated">Кураторский Топ-20</option>
-        <option value="gems">Скрытые самородки (Gems)</option>
-        <option value="dpp">DPP-подборка (Разнообразие)</option>
-        <option value="wars">Поляризованные тайтлы (WAR)</option>
+        <option value="all">{tr(lang, 'allTiers')}</option>
+        <option value="top10">{tr(lang, 'tierTop10')}</option>
+        <option value="curated">{tr(lang, 'tierCurated')}</option>
+        <option value="gems">{tr(lang, 'tierGems')}</option>
+        <option value="dpp">{tr(lang, 'tierDpp')}</option>
+        <option value="wars">{tr(lang, 'tierWars')}</option>
       </select>
 
       {#if hasActiveFilters}
@@ -387,7 +387,7 @@
           onclick={resetFilters}
           class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 hover:text-white hover:bg-slate-700 transition cursor-pointer"
         >
-          Сбросить фильтры
+          {tr(lang, 'clearFiltersShort')}
         </button>
       {/if}
     </div>
@@ -395,34 +395,34 @@
     <div class="flex items-center gap-2.5 ml-auto">
       {#if hasActiveFilters && (viewMode === 'table' || viewMode === 'grid')}
         <span class="text-[11px] font-mono text-slate-400">
-          Найдено: <strong class="text-indigo-300">{filteredCount}</strong> {pluralizeTitles(filteredCount)} из {totalCount}
+          {tr(lang, 'foundLabel')} <strong class="text-indigo-300">{filteredCount}</strong> {lang === 'en' ? '' : pluralizeTitles(filteredCount) + ' '}{tr(lang, 'ofLabel')} {totalCount}
         </span>
       {/if}
 
       <!-- Density toggle (visible in grid mode) -->
       {#if viewMode === 'grid'}
         <div class="flex items-center gap-1 bg-slate-950 rounded-lg p-1 border border-slate-800">
-          <span class="text-[10px] text-slate-500 px-1 font-semibold uppercase">Плотность:</span>
+          <span class="text-[10px] text-slate-500 px-1 font-semibold uppercase">{tr(lang, 'densityLabel')}</span>
           <button
             type="button"
             onclick={() => density = 'compact'}
             class="px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer {density === 'compact' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'}"
           >
-            Компакт
+            {tr(lang, 'densityCompact')}
           </button>
           <button
             type="button"
             onclick={() => density = 'comfortable'}
             class="px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer {density === 'comfortable' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'}"
           >
-            Комфорт
+            {tr(lang, 'densityComfort')}
           </button>
           <button
             type="button"
             onclick={() => density = 'detailed'}
             class="px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer {density === 'detailed' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'}"
           >
-            Детально
+            {tr(lang, 'densityDetail')}
           </button>
         </div>
       {/if}

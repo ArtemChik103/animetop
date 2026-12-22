@@ -14,6 +14,7 @@
   let seasons2026 = $derived.by(() => manifest.filter(c => c.group === 'season_2026'));
   let yearsArchive = $derived.by(() => manifest.filter(c => c.group === 'years_archive'));
   let classicEras = $derived.by(() => manifest.filter(c => c.group === 'classic_eras'));
+  let themedShelves = $derived.by(() => manifest.filter(c => c.group === 'themed'));
 
   let activeItem = $derived.by(() => {
     return manifest.find(c => c.id === activeCollectionId) || {
@@ -177,6 +178,30 @@
                 title="{col.label} (#1: {col.top_title})"
               >
                 <div class="text-[11px] font-bold text-slate-100 leading-tight">{col.year}</div>
+                <div class="text-[9px] text-slate-400 font-mono">Топ-{col.items_count}</div>
+              </button>
+            {/each}
+          </div>
+        </div>
+      {/if}
+      <!-- Section 5: Themed Shelves -->
+      {#if themedShelves.length > 0}
+        <div class="pt-2 border-t border-slate-800">
+          <div class="text-[10px] uppercase font-bold tracking-wider text-emerald-400 mb-1.5 px-1">
+            Тематические полки
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            {#each themedShelves as col (col.id)}
+              {@const isActive = col.id === activeCollectionId}
+              <button
+                type="button"
+                onclick={() => select(col.id)}
+                onmouseenter={() => onPrefetchCollection(col.id)}
+                onfocus={() => onPrefetchCollection(col.id)}
+                class="p-1.5 rounded-lg border text-center transition cursor-pointer {isActive ? 'bg-emerald-600/30 border-emerald-500 text-emerald-200 font-bold shadow-sm' : 'bg-slate-900/50 border-slate-800 hover:bg-slate-800 text-slate-300'}"
+                title="{col.label} (#1: {col.top_title})"
+              >
+                <div class="text-[10px] font-bold text-slate-100 leading-tight truncate">{col.label.replace(/^Топ-\d+\s+/, '')}</div>
                 <div class="text-[9px] text-slate-400 font-mono">Топ-{col.items_count}</div>
               </button>
             {/each}

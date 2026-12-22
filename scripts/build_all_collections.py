@@ -316,7 +316,7 @@ def main():
             "season": None,
             "status": "Hall of Fame",
             "status_badge": "Золотой фонд аниме",
-            "description": "250 лучших аниме в истории по версии Honest CQI v1.7 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и LLM-ABSA balanced_v2.",
+            "description": "250 лучших аниме в истории по версии Honest CQI v1.8 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и LLM-ABSA balanced_v2.",
             "target_count": 250,
             "raw_loader": get_all_time_top100_raw,
         },
@@ -575,8 +575,146 @@ def main():
     else:
         manifest = [_process_single_collection_worker(ws) for ws in worker_specs]
 
+    # Build 3 zero-drift themed shelves straight from the enriched 580-title pool (prioritizing All-Time)
+    enriched_pool_by_id: Dict[str, Dict[str, Any]] = {}
+    for ws in worker_specs:
+        cpath = os.path.join(data_coll_dir, ws[0]["file_name"])
+        if not os.path.exists(cpath):
+            continue
+        for it in _load_json_fast(cpath):
+            key = str(it.get("mal_id") or it.get("id") or "")
+            if not key:
+                continue
+            if key not in enriched_pool_by_id or ws[0]["id"] == "all-time":
+                enriched_pool_by_id[key] = it
+
+    # Load eastern platform vote counts to enrich catalog_index/East-West clash confidence badges
+    bgm_votes_map: Dict[str, int] = {}
+    adb_votes_map: Dict[str, int] = {}
+    fm_votes_map: Dict[str, int] = {}
+    for fn, dst in (("bangumi_cache.json", bgm_votes_map), ("anidb_cache.json", adb_votes_map), ("filmarks_cache.json", fm_votes_map)):
+        fp = os.path.join(base_dir, "data", fn)
+        if os.path.exists(fp):
+            try:
+                for mid_k, row in _load_json_fast(fp).items():
+                    if isinstance(row, dict) and int(row.get("votes") or 0) > 0:
+                        dst[str(mid_k)] = int(row["votes"])
+            except Exception:
+                pass
+    for key, it in enriched_pool_by_id.items():
+        cult = it.get("cultural")
+        if isinstance(cult, dict):
+            votes_obj: Dict[str, int] = {}
+            if key in bgm_votes_map:
+                votes_obj["bangumi"] = bgm_votes_map[key]
+            if key in adb_votes_map:
+                votes_obj["anidb"] = adb_votes_map[key]
+            if key in fm_votes_map:
+                votes_obj["filmarks"] = fm_votes_map[key]
+            if votes_obj:
+                cult["platform_votes"] = votes_obj
+
+    themed_specs = [
+        {
+            "id": "movies-top",
+            "file_name": "movies_top50.json",
+            "label": "Топ-50 фильмов",
+            "group": "themed",
+            "type": "themed",
+            "icon": "",
+            "year": "Films",
+            "season": None,
+            "status": "Themed Shelf",
+            "status_badge": "Полнометражки и спешлы",
+            "description": "50 лучших полнометражных фильмов и спешлов из верифицированного архива AnimeTop без дрейфа относительно Топ-250.",
+            "target_count": 50,
+            "pred": lambda x: "movie" in str(x.get("format_type") or x.get("category") or "").lower(),
+        },
+        {
+            "id": "niche-gems",
+            "file_name": "niche_gems_top50.json",
+            "label": "Нишевые находки",
+            "group": "themed",
+            "type": "themed",
+            "icon": "",
+            "year": "<200K",
+            "season": None,
+            "status": "Themed Shelf",
+            "status_badge": "Скрытые шедевры (<200K)",
+            "description": "Топ-50 недооценённых и нишевых тайтлов (корневая аудитория < 200 000 зрителей), отобранных Honest CQI.",
+            "target_count": 50,
+            "pred": lambda x: 0 < int(x.get("members") or 0) < 200_000 and not bool((x.get("sequel_info") or {}).get("is_sequel")),
+        },
+        {
+            "id": "donghua-top",
+            "file_name": "donghua_top30.json",
+            "label": "Топ-30 дунхуа",
+            "group": "themed",
+            "type": "themed",
+            "icon": "",
+            "year": "CN",
+            "season": None,
+            "status": "Themed Shelf",
+            "status_badge": "Китайская анимация",
+            "description": "30 сильнейших китайских дунхуа архива с честной калибровкой Bangumi/MAL без двойного нишевого бонуса.",
+            "target_count": 30,
+            "pred": lambda x: bool(x.get("is_donghua")) or str(x.get("country") or "").upper() == "CN",
+        },
+    ]
+
+    for ts in themed_specs:
+        seen_t_titles: set[str] = set()
+        seen_t_al: set[Any] = set()
+        candidates = []
+        for it in sorted(
+            enriched_pool_by_id.values(),
+            key=lambda x: (x.get("cqi_rank", x.get("cqi", 0)), x.get("cqi", 0), x.get("mal_score", 0)),
+            reverse=True,
+        ):
+            if not ts["pred"](it):
+                continue
+            tk = _norm_title_key(str(it.get("en") or it.get("title") or ""))
+            alid = it.get("anilist_id")
+            if (tk and tk in seen_t_titles) or (alid and alid in seen_t_al):
+                continue
+            seen_t_titles.add(tk)
+            if alid:
+                seen_t_al.add(alid)
+            cp = dict(it)
+            candidates.append(cp)
+            if len(candidates) >= ts["target_count"]:
+                break
+        for idx, it in enumerate(candidates, 1):
+            it["rank"] = idx
+            it["quality_rank"] = idx
+            it["is_curated_top20"] = bool(idx <= 20)
+            it["collection_id"] = ts["id"]
+        _dump_json_fast(os.path.join(data_coll_dir, ts["file_name"]), candidates, pretty=True)
+        _dump_json_fast(os.path.join(public_coll_dir, ts["file_name"]), strip_heavy_frontend_fields(candidates), pretty=False)
+        avg_cqi_t = round(sum(x.get("cqi", 0) for x in candidates) / max(1, len(candidates)), 3)
+        top_t = candidates[0].get("en", "") if candidates else ""
+        manifest.append(
+            {
+                "id": ts["id"],
+                "file_name": ts["file_name"],
+                "url": f"/data/collections/{ts['file_name']}",
+                "label": ts["label"],
+                "group": ts["group"],
+                "type": ts["type"],
+                "icon": ts["icon"],
+                "year": ts["year"],
+                "season": ts["season"],
+                "status": ts["status"],
+                "status_badge": ts["status_badge"],
+                "description": ts["description"],
+                "items_count": len(candidates),
+                "avg_cqi": avg_cqi_t,
+                "top_title": top_t,
+            }
+        )
+        print(f"[OK] Saved {len(candidates)} themed items for {ts['id']} -> {ts['file_name']} (Top 1: {top_t}, Avg CQI: {avg_cqi_t})")
+
     total_built = sum(item["items_count"] for item in manifest)
-    elapsed_s = time.perf_counter() - t_start
 
     # Save manifest
     manifest_data_path = os.path.join(base_dir, "data", "collections_manifest.json")
@@ -670,6 +808,46 @@ def main():
     _dump_json_fast(cat_pub_path, catalog_index, pretty=False)
     print(f"Global catalog index written: {len(catalog_index)} unique titles -> {cat_pub_path}")
 
+    # Emit ultra-lean catalog_lite.json for instant /catalog/, Ctrl+K command palette, /developers/ & /versus/
+    catalog_lite = [
+        {
+            "id": x.get("id"),
+            "mal_id": x.get("mal_id"),
+            "global_rank": x.get("global_rank"),
+            "en": x.get("en"),
+            "ru": x.get("ru") or "",
+            "jp": x.get("jp") or "",
+            "year": x.get("year"),
+            "studio": x.get("studio") or "",
+            "format_type": x.get("format_type") or "TV",
+            "genres": x.get("genres") or [],
+            "primary_genre": x.get("primary_genre") or "",
+            "country": x.get("country") or "JP",
+            "is_donghua": bool(x.get("is_donghua")),
+            "is_hidden_gem": bool(x.get("is_hidden_gem")),
+            "cqi": x.get("cqi"),
+            "cqi_rank": x.get("cqi_rank"),
+            "mal_score": x.get("mal_score"),
+            "delta": x.get("delta"),
+            "rev_adj": x.get("rev_adj"),
+            "poster": x.get("poster") or "",
+            "tropes": x.get("tropes") or [],
+            "tags_top": (x.get("tags_top") or [])[:6],
+            "why_loved": x.get("why_loved") or "",
+            "aspects": x.get("aspects"),
+            "collections": x.get("collections") or [x.get("collection_id")],
+            "preset_scores": x.get("preset_scores") or {},
+            "platform_votes": ((x.get("cultural") or {}).get("platform_votes")) or {},
+            "east_z": (x.get("cultural") or {}).get("z_east"),
+            "west_z": (x.get("cultural") or {}).get("z_west"),
+        }
+        for x in catalog_index
+    ]
+    cat_lite_path = os.path.join(base_dir, "public", "data", "catalog_lite.json")
+    _dump_json_fast(cat_lite_path, catalog_lite, pretty=False)
+    print(f"Lite catalog index written -> {cat_lite_path} ({os.path.getsize(cat_lite_path) / 1024:.1f} KB)")
+
+    elapsed_s = time.perf_counter() - t_start
     print("\n==========================================")
     print(f"All {len(manifest)} collections successfully built in {elapsed_s:.2f}s (workers={max_workers})!")
     print(f"Total anime titles processed: {total_built}")

@@ -29,16 +29,19 @@ COLLECTION_FILES = [
     ("era-2010s", "era_2010s.json", 50),
     ("era-2000s", "era_2000s.json", 30),
     ("era-classic", "era_1980_1999.json", 20),
+    ("movies-top", "movies_top50.json", 50),
+    ("niche-gems", "niche_gems_top50.json", 50),
+    ("donghua-top", "donghua_top30.json", 30),
 ]
 
 
 def test_collections_manifest_exists_and_valid():
-    """Manifest must exist and contain exactly 15 collection entries (incl. 3 classic eras)."""
+    """Manifest must exist and contain exactly 18 collection entries (incl. 3 classic eras & 3 themed shelves)."""
     assert os.path.exists(MANIFEST_PATH), "Manifest missing in public/data/"
     with open(MANIFEST_PATH, encoding="utf-8") as f:
         manifest = json.load(f)
 
-    assert len(manifest) == 15, f"Expected 15 collections, got {len(manifest)}"
+    assert len(manifest) == 18, f"Expected 18 collections, got {len(manifest)}"
     ids = [item["id"] for item in manifest]
     expected_ids = [c[0] for c in COLLECTION_FILES]
     for eid in expected_ids:

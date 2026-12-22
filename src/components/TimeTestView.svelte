@@ -1,9 +1,11 @@
 <script>
   import { handleImageError } from '../utils/imageFallback.js';
+  import { tr } from '../utils/i18n.js';
 
   let {
     animeList = [],
     globalCatalog = [],
+    lang = 'ru',
     onSelectAnime = null,
   } = $props();
 
@@ -52,11 +54,15 @@
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
         <div class="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300 mb-2">
-          Проверка временем • 2006–2026
+          {tr(lang, 'timeTestBadge')}
         </div>
-        <h2 class="text-xl font-black text-white tracking-tight">Какие аниме переосмыслили, а какие остыли после хайпа</h2>
+        <h2 class="text-xl font-black text-white tracking-tight">{tr(lang, 'timeTestHeading')}</h2>
         <p class="text-xs text-slate-300 mt-1 max-w-2xl">
-          Динамика реальных датированных рецензий MAL (<code class="font-mono text-cyan-200">real_mal_reviews.parquet</code> + свежие отзывы). Тренд считается как разница средних последних и ранних лет.
+          {#if lang === 'en'}
+            Dynamics of dated MAL reviews (<code class="font-mono text-cyan-200">real_mal_reviews.parquet</code> + recent reviews). Trend is the difference between later and early year means.
+          {:else}
+            Динамика реальных датированных рецензий MAL (<code class="font-mono text-cyan-200">real_mal_reviews.parquet</code> + свежие отзывы). Тренд считается как разница средних последних и ранних лет.
+          {/if}
         </p>
       </div>
 
@@ -67,14 +73,14 @@
             onclick={() => (scope = 'global')}
             class="px-2.5 py-1 rounded-md font-semibold cursor-pointer {scope === 'global' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}"
           >
-            Весь каталог
+            {tr(lang, 'timeTestScopeGlobal')}
           </button>
           <button
             type="button"
             onclick={() => (scope = 'collection')}
             class="px-2.5 py-1 rounded-md font-semibold cursor-pointer {scope === 'collection' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}"
           >
-            Коллекция
+            {tr(lang, 'timeTestScopeCol')}
           </button>
         </div>
 
@@ -107,7 +113,7 @@
       <section class="space-y-3">
         <h3 class="text-sm font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-2">
           <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-          Переосмыслены вверх ({growers.length})
+          {tr(lang, 'timeTestGrowers')} ({growers.length})
         </h3>
         <div class="space-y-2.5">
           {#each growers as row (row.item.id)}
@@ -156,7 +162,7 @@
       <section class="space-y-3">
         <h3 class="text-sm font-extrabold uppercase tracking-wider text-rose-300 flex items-center gap-2">
           <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
-          Остыли после релиза ({coolers.length})
+          {tr(lang, 'timeTestCoolers')} ({coolers.length})
         </h3>
         <div class="space-y-2.5">
           {#each coolers as row (row.item.id)}

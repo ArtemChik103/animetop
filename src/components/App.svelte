@@ -37,8 +37,11 @@
   let rankDiff = $state(null);
 
   function toggleLang() {
-    lang = lang === 'ru' ? 'en' : 'ru';
+    lang = lang === 'en' ? 'ru' : 'en';
     saveLang(lang);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('animetop-lang-change', { detail: lang }));
+    }
   }
   let globalCatalog = $state([]);
   let globalCatalogLoaded = $state(false);
@@ -705,8 +708,10 @@
     <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2 text-xs">
       <span class="text-slate-300">
         {useGlobalSearch
-          ? `Глобальный каталог по всем ${manifest.length || 15} коллекциям (${globalCatalog.length} уникальных тайтлов)`
-          : 'Поиск выполняется только по текущей коллекции.'}
+          ? (lang === 'en'
+            ? `Global catalog across all ${manifest.length || 18} collections (${globalCatalog.length} unique titles)`
+            : `Глобальный каталог по всем ${manifest.length || 18} коллекциям (${globalCatalog.length} уникальных тайтлов)`)
+          : (lang === 'en' ? 'Searching current collection only.' : 'Поиск выполняется только по текущей коллекции.')}
       </span>
       <button
         type="button"
@@ -716,7 +721,9 @@
         }}
         class="rounded-lg border px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition {useGlobalSearch ? 'border-emerald-500/60 bg-emerald-950/60 text-emerald-300' : 'border-indigo-500/50 bg-indigo-950/50 text-indigo-300'}"
       >
-        {useGlobalSearch ? 'Вернуться к коллекции' : 'Искать по всем годам'}
+        {useGlobalSearch
+          ? (lang === 'en' ? 'Back to collection' : 'Вернуться к коллекции')
+          : (lang === 'en' ? 'Search all years' : 'Искать по всем годам')}
       </button>
     </div>
   {/if}
@@ -840,6 +847,7 @@
           animeList={presetRankedList}
           {globalCatalog}
           {compareIds}
+          {lang}
           onSelectAnime={openAnimeDetail}
           onToggleCompare={toggleCompare}
         />
@@ -853,6 +861,7 @@
         <TimeTestView
           animeList={presetRankedList}
           {globalCatalog}
+          {lang}
           onSelectAnime={openAnimeDetail}
         />
       {:catch}
@@ -876,6 +885,7 @@
         <WhatIfSimulator
           animeList={presetRankedList}
           {activePreset}
+          {lang}
           initialWeights={customWeights}
           onSelectAnime={openAnimeDetail}
           onApplyWeights={(w) => {

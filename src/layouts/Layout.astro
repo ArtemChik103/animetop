@@ -20,6 +20,9 @@ const resolvedPreloadPoster = preloadPoster
       : preloadPoster)
   : '';
 const siteOrigin = (import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '');
+const rawPath = Astro.url?.pathname || '/';
+const normPath = basePrefix && !rawPath.startsWith(basePrefix) ? `${basePrefix}${rawPath}` : rawPath;
+const canonicalUrl = `${siteOrigin}${normPath.endsWith('/') || normPath.includes('.') ? normPath : `${normPath}/`}`;
 const defaultOg = `${siteOrigin}${basePrefix}/og/home.jpg`;
 const resolvedOg = ogImage
   ? (ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`)
@@ -33,12 +36,14 @@ import '../styles/global.css';
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  <meta name="referrer" content="no-referrer" />
+ <link rel="canonical" href={canonicalUrl} />
  <link rel="icon" type="image/svg+xml" href={`${basePrefix}/favicon.svg`} />
  <link rel="alternate" type="application/rss+xml" title="AnimeTop — Honest CQI RSS Feed" href={`${basePrefix}/feed.xml`} />
  {resolvedPreloadPoster && <link rel="preload" as="image" href={resolvedPreloadPoster} fetchpriority="high" />}
  <meta name="generator" content={Astro.generator} />
  <title>{title}</title>
  <meta name="description" content={description} />
+ <meta property="og:url" content={canonicalUrl} />
  <meta property="og:title" content={title} />
  <meta property="og:description" content={description} />
  <meta property="og:type" content="website" />
@@ -54,7 +59,23 @@ import '../styles/global.css';
  <link rel="apple-touch-icon" href={`${basePrefix}/favicon.svg`} />
  </head>
  <body class="min-h-screen bg-[#090d16] text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
- <slot />
+ <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-xl focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white focus:shadow-xl">
+   Перейти к основному содержимому
+ </a>
+ <div id="main-content">
+   <slot />
+ </div>
+ <!-- Global Ctrl+K / '/' Command Palette (zero-bloat, lazy loads catalog_lite.json on open) -->
+ <div id="cmd-palette-root" data-base={basePrefix} class="hidden fixed inset-0 z-[90] flex items-start justify-center pt-[12vh] px-4 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Quick search command palette">
+   <div class="w-full max-w-xl rounded-2xl border border-slate-700 bg-[#0b1120] shadow-2xl overflow-hidden">
+     <div class="flex items-center gap-2 border-b border-slate-800 px-4 py-3">
+       <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+       <input id="cmd-palette-input" type="text" placeholder="Search 580 anime, pages (/versus, /developers, /lab)..." class="flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" autocomplete="off" />
+       <kbd class="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] font-mono text-slate-400">ESC</kbd>
+     </div>
+     <div id="cmd-palette-results" class="max-h-[55vh] overflow-y-auto divide-y divide-slate-800/60 p-1.5 text-xs"></div>
+   </div>
+ </div>
  <script is:inline define:vars={{ swUrl: `${basePrefix}/sw.js` }}>
    if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
      window.addEventListener('load', () => {
@@ -84,6 +105,79 @@ import '../styles/global.css';
        window.dispatchEvent(new CustomEvent('animetop-lang-change', { detail: curLang }));
      });
    }
+
+   // Global Ctrl+K / Cmd+K / '/' Command Palette
+   const cpRoot = document.getElementById('cmd-palette-root');
+   const cpInput = document.getElementById('cmd-palette-input') as HTMLInputElement | null;
+   const cpResults = document.getElementById('cmd-palette-results');
+   const base = (cpRoot?.dataset.base || '').replace(/\/+$/, '');
+   let cpData: Array<any> | null = null;
+   const quickPages = [
+     { title: 'Dashboard (Seasons & Top-250)', sub: 'Main Honest CQI ranking', href: `${base}/`, badge: 'PAGE' },
+     { title: 'Global Catalog', sub: 'Filter all 580 anime + Winter 2027 radar', href: `${base}/catalog/`, badge: 'PAGE' },
+     { title: 'Franchises Hub', sub: 'Chronological watch orders & funnel curves', href: `${base}/franchises/`, badge: 'PAGE' },
+     { title: 'Creators Hub', sub: 'Directors, composers, writers & studio duos', href: `${base}/creators/`, badge: 'PAGE' },
+     { title: 'Open Validation Lab', sub: 'Pareto curves, bootstrap CIs & ABSA v2 audit', href: `${base}/lab/`, badge: 'PAGE' },
+     { title: '1v1 Arena & Higher/Lower Quiz', sub: 'Compare titles or test your CQI intuition', href: `${base}/versus/`, badge: 'GAME' },
+     { title: 'Developers & Embed Builder', sub: 'API v1 playground, iframe widget & SVG badges', href: `${base}/developers/`, badge: 'API' },
+   ];
+   function escHtml(s: string) {
+     return String(s || '').replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c] || c));
+   }
+   function renderCp(qRaw: string) {
+     if (!cpResults) return;
+     const q = qRaw.trim().toLowerCase();
+     const pages = quickPages.filter((p) => !q || `${p.title} ${p.sub}`.toLowerCase().includes(q));
+     const hits = (cpData || [])
+       .filter((it) => !q || `${it.en || ''} ${it.ru || ''} ${it.studio || ''} ${it.mal_id || ''}`.toLowerCase().includes(q))
+       .slice(0, q ? 12 : 8);
+     let html = '';
+     for (const p of pages) {
+       html += `<a href="${p.href}" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-slate-800/80 transition"><div class="min-w-0"><div class="font-bold text-slate-100 truncate">${escHtml(p.title)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml(p.sub)}</div></div><span class="rounded bg-indigo-500/20 text-indigo-300 font-mono text-[9px] px-1.5 py-0.5 border border-indigo-500/30 shrink-0">${p.badge}</span></a>`;
+     }
+     for (const it of hits) {
+       const mid = it.mal_id || it.id;
+       const cqi = Number(it.cqi_rank ?? it.cqi ?? 0).toFixed(2);
+       html += `<a href="${base}/anime/${mid}/" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-slate-800/80 transition"><div class="min-w-0"><div class="font-semibold text-white truncate">${escHtml(it.en)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml(it.ru || '')}${it.studio ? ` • ${escHtml(it.studio)}` : ''}${it.year ? ` (${it.year})` : ''}</div></div><span class="font-mono font-bold text-emerald-400 shrink-0">CQI ${cqi}</span></a>`;
+     }
+     cpResults.innerHTML = html || '<div class="py-6 text-center text-slate-500">No matches found.</div>';
+   }
+   async function openCp() {
+     if (!cpRoot || !cpInput) return;
+     cpRoot.classList.remove('hidden');
+     cpInput.value = '';
+     renderCp('');
+     setTimeout(() => cpInput.focus(), 10);
+     if (!cpData) {
+       try {
+         const r = await fetch(`${base}/data/catalog_lite.json`);
+         const r2 = r.ok ? r : await fetch(`${base}/data/catalog_index.json`);
+         if (r2.ok) {
+           cpData = await r2.json();
+           renderCp(cpInput.value);
+         }
+       } catch { /* ignore */ }
+     }
+   }
+   function closeCp() {
+     cpRoot?.classList.add('hidden');
+   }
+   cpRoot?.addEventListener('click', (e) => { if (e.target === cpRoot) closeCp(); });
+   cpInput?.addEventListener('input', () => renderCp(cpInput.value));
+   window.addEventListener('keydown', (e) => {
+     const tag = (document.activeElement?.tagName || '').toLowerCase();
+     const isEditing = tag === 'input' || tag === 'textarea' || tag === 'select';
+     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+       e.preventDefault();
+       if (cpRoot?.classList.contains('hidden')) openCp();
+       else closeCp();
+     } else if (e.key === '/' && !isEditing && cpRoot?.classList.contains('hidden')) {
+       e.preventDefault();
+       openCp();
+     } else if (e.key === 'Escape' && !cpRoot?.classList.contains('hidden')) {
+       closeCp();
+     }
+   });
  </script>
  </body>
 </html>

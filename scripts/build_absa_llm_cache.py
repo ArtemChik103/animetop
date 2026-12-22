@@ -26,6 +26,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE_PATH = os.path.join(BASE_DIR, "data", "absa_llm_cache.json")
 REV_PATH = os.path.join(BASE_DIR, "data", "full_aggregated_reviews.json")
 HIST_REV_PATH = os.path.join(BASE_DIR, "data", "historical_reviews_cache.json")
+AL_SUPP_REV_PATH = os.path.join(BASE_DIR, "data", "anilist_reviews_supplement.json")
 
 SYSTEM_PROMPT = (
     "You are an objective anime critic scoring aspects strictly from the provided real user reviews "
@@ -314,6 +315,14 @@ def main() -> None:
             txts = select_balanced_reviews(ent.get("reviews") or [], max_chars=650)
             if txts:
                 rev_map[mid] = txts
+    al_supp = _load_json(AL_SUPP_REV_PATH, {})
+    al_by_mal = al_supp.get("reviews_by_mal") if isinstance(al_supp, dict) else {}
+    if isinstance(al_by_mal, dict):
+        for mid, revs in al_by_mal.items():
+            if mid not in rev_map and isinstance(revs, list):
+                txts = select_balanced_reviews(revs, max_chars=650)
+                if txts:
+                    rev_map[mid] = txts
 
     seen: set[str] = set()
     targets: List[Dict[str, Any]] = []

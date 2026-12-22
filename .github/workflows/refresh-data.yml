@@ -42,6 +42,14 @@ jobs:
       - name: Polite Filmarks vote backfill (stops cleanly on 403/429)
         run: python scripts/fetch_filmarks_cache.py --backfill-votes --limit "${{ github.event.inputs.filmarks_limit || '40' }}" --delay 1.2 || true
 
+      - name: Polite AniDB small backfill (fresh seasonal titles crossing vote gate)
+        run: python scripts/fetch_anidb_cache.py --limit 15 || true
+
+      - name: Refresh Winter 2027 radar & evaluate t=0 predictions if aired
+        run: |
+          python scripts/fetch_winter_2027_radar.py || true
+          python scripts/evaluate_winter_2027_predictions.py || true
+
       - name: Rebuild rating timeline cache (only when historical parquet is present)
         run: |
           if [ -f data/real_mal_reviews.parquet ]; then
@@ -50,7 +58,7 @@ jobs:
             echo "Skipping timeline rebuild: data/real_mal_reviews.parquet not present (preserving committed cache)."
           fi
 
-      - name: Rebuild all 15 Honest CQI collections
+      - name: Rebuild all 18 Honest CQI collections
         run: python scripts/build_all_collections.py
 
       - name: Update weekly rank snapshot & movers diff
@@ -76,5 +84,5 @@ jobs:
             - Shikimori RU titles batch
             - Filmarks `data-mark` vote backfill (rate-limited, zero bypass)
             - Rating timeline cache rebuild
-            - All 15 collections rebuilt and verified (`verify_all_requirements.py` + `pytest` core suite)
+            - All 18 collections rebuilt and verified (`verify_all_requirements.py` + `pytest` core suite)
           delete-branch: true

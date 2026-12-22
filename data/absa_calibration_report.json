@@ -1,0 +1,74 @@
+{
+  "total_cache_entries": 553,
+  "v2_matched_in_catalog": 534,
+  "ref_mal_omitted_count": 534,
+  "correlations": {
+    "spearman_absa_vs_mal": 0.2475,
+    "spearman_absa_vs_cqi_rank": 0.4492,
+    "spearman_absa_vs_rev_adj": 0.3579
+  },
+  "axis_stats": {
+    "plot": {
+      "count": 528,
+      "null_pct": 1.1,
+      "mean": 7.955,
+      "std": 1.011,
+      "median": 8.25
+    },
+    "animation": {
+      "count": 482,
+      "null_pct": 9.7,
+      "mean": 8.452,
+      "std": 0.905,
+      "median": 8.5
+    },
+    "sound": {
+      "count": 346,
+      "null_pct": 35.2,
+      "mean": 8.435,
+      "std": 0.794,
+      "median": 8.5
+    },
+    "characters": {
+      "count": 524,
+      "null_pct": 1.9,
+      "mean": 8.284,
+      "std": 0.988,
+      "median": 8.5
+    },
+    "pacing": {
+      "count": 486,
+      "null_pct": 9.0,
+      "mean": 7.474,
+      "std": 0.989,
+      "median": 7.5
+    }
+  },
+  "era_drift": {
+    "classic_pre2010": {
+      "n": 53,
+      "mean_absa": 8.362,
+      "mean_mal": 8.514,
+      "gap_absa_minus_mal": -0.151
+    },
+    "decade_2010s": {
+      "n": 95,
+      "mean_absa": 8.477,
+      "mean_mal": 8.525,
+      "gap_absa_minus_mal": -0.048
+    },
+    "era_2020_2024": {
+      "n": 226,
+      "mean_absa": 8.049,
+      "mean_mal": 8.265,
+      "gap_absa_minus_mal": -0.216
+    },
+    "recent_2025_2026": {
+      "n": 160,
+      "mean_absa": 7.748,
+      "mean_mal": 8.108,
+      "gap_absa_minus_mal": -0.36
+    }
+  },
+  "note": "Blind zero-anchoring audit: balanced_v2 prompts omit Ref MAL; correlations reflect genuine alignment between real review prose and platform consensus."
+}

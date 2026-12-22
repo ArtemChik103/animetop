@@ -214,3 +214,42 @@ def test_e2e_dashboard_modals_switching_and_images(static_site_url):
 
     assert console_errors == [], f"Unexpected browser console errors: {console_errors}"
     assert page_errors == [], f"Unexpected uncaught page errors: {page_errors}"
+
+
+def test_e2e_v18_routes_lang_and_palette(static_site_url):
+    console_errors = []
+    page_errors = []
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome", headless=True)
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
+        page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+        # ?lang=en switches UI chrome cleanly
+        page.goto(f"{static_site_url}?lang=en", wait_until="networkidle")
+        assert "Methodology" in page.locator("#openFormulaBtn").inner_text()
+        assert "Grid" in page.locator("body").inner_text()
+
+        # Global Ctrl+K Command Palette loads catalog_lite.json
+        page.keyboard.press("Control+k")
+        cp_input = page.locator("#cmd-palette-input")
+        cp_input.wait_for(state="visible")
+        cp_input.fill("Galactic Heroes")
+        page.wait_for_function("() => (document.getElementById('cmd-palette-results')?.innerText || '').includes('Legend of the Galactic Heroes')")
+        page.keyboard.press("Escape")
+
+        # /versus/ 1v1 Battle Arena & Quiz
+        page.goto(f"{static_site_url}versus/?a=820&b=5114&lang=en", wait_until="networkidle")
+        assert "1v1" in page.locator("body").inner_text()
+        assert "Legend of the Galactic Heroes" in page.locator("body").inner_text()
+
+        # /developers/ API reference & live embed/badge builder
+        page.goto(f"{static_site_url}developers/?lang=en", wait_until="networkidle")
+        assert "/api/v1/lookup.json" in page.locator("body").inner_text()
+        assert page.locator("#dev-badge-preview").count() == 1
+
+        browser.close()
+
+    assert console_errors == [], f"Unexpected browser console errors: {console_errors}"
+    assert page_errors == [], f"Unexpected uncaught page errors: {page_errors}"

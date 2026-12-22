@@ -127,7 +127,7 @@
       />
 
       <div class="hidden xl:flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-400">
-        <span>Аудит: <strong class="text-white font-mono">{animeList.length}</strong> {pluralizeTitles(animeList.length)}</span>
+        <span>{tr(lang, 'auditLabel')}: <strong class="text-white font-mono">{animeList.length}</strong> {pluralizeTitles(animeList.length)}</span>
       </div>
  </div>
 
@@ -154,6 +154,30 @@
       >
         {tr(lang, 'lab')}
       </a>
+ <a
+        href={`${basePrefix}/versus/`}
+        class="hidden xl:inline-flex items-center gap-1 rounded-xl border border-rose-700/50 bg-rose-950/35 hover:bg-rose-900/45 px-2.5 py-1.5 text-[11px] font-semibold text-rose-200 transition whitespace-nowrap"
+        title="1v1 Батл-арена и викторина Honest CQI"
+      >
+        {tr(lang, 'versus')}
+      </a>
+ <a
+        href={`${basePrefix}/developers/`}
+        class="hidden xl:inline-flex items-center gap-1 rounded-xl border border-cyan-700/50 bg-cyan-950/35 hover:bg-cyan-900/45 px-2.5 py-1.5 text-[11px] font-semibold text-cyan-200 transition whitespace-nowrap"
+        title="API v1, iframe-виджеты и SVG-бейджи"
+      >
+        {tr(lang, 'developers')}
+      </a>
+ <button
+        type="button"
+        onclick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))}
+        class="hidden sm:inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/90 hover:bg-slate-800 px-2 py-1.5 text-[10px] font-mono text-slate-300 transition cursor-pointer whitespace-nowrap"
+        title="Быстрый поиск по всем 580+ тайтлам (Ctrl+K)"
+        aria-label="Open quick command palette"
+      >
+        <span>{tr(lang, 'quickSearch')}</span>
+        <kbd class="rounded bg-slate-800 px-1 py-0.2 text-[9px] text-slate-400 border border-slate-700">^K</kbd>
+      </button>
  <button
         type="button"
         onclick={onToggleLang}
@@ -194,7 +218,7 @@
         title="Скачать XML экспорт текущей коллекции для MyAnimeList"
       >
  <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
- <span>XML Экспорт</span>
+ <span>{tr(lang, 'exportXml')}</span>
  </button>
  </div>
  </div>
