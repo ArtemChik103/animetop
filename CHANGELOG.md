@@ -2,6 +2,22 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.10.0] — 2026-12-22
+
+### Added & Changed
+- **Scaled Catalog (`662 → 978` unique titles, `1 267 → 1 850` slots):** `All-Time 400 → 500` (`LoGH` #1, `Joe 2` #2, `Clannad: AS` #3, `Steins;Gate` #4, `FMA:B` #5 — all 5/5 platforms in Top-5!), annual tops `2020–2026` `50 → 100`, `era-2010s 80 → 130`, `era-2000s 34 → 50`, `era-classic 23 → 30`, `movies-top 75 → 100`, `niche-gems 75 → 100`, `donghua-top 30 → 40`; `285` posters restored/fetched (`77` new AniList covers + `262+23` archived JPGs).
+- **Major Metadata & Eastern Coverage Backfill:** Bangumi `599 → 896` (`826/978` observed in catalog), AniDB `518 → 645` valid (`589/978` observed), Filmarks `428 → 504` valid (`485/978` observed), AniList tags `1 031 → 1 313` (`901/978` with `tags_top`), AniList staff `580 → 1 005` (`675` directors, `568` composers), Shikimori RU `833 → 1 076` (`914/978` Cyrillic).
+- **Two-Model Blind 5D ABSA Ensemble (`Qwen + Gemini 3.5 Flash Lite`):** `scripts/build_absa_ensemble.py` → `data/absa_ensemble_cache.json` (**`330` dual-model blind profiles**, `328` active in catalog; per-axis bias-aligned `0.5·Qwen + 0.5·Gemini_aligned`, aligned `MAE = 0.735`). Inter-model reliability grew sharply at `n=330` (vs `n=98`): composite **`ρ = 0.6500`**, **`ICC(2,1) = 0.5076`**, **`MAE = 0.759`**, `pacing ρ = 0.7329`, `sound ICC = 0.7209`, `animation ICC = 0.6979`. Wired into `enricher.py` / `catalog_index.json` (`absa_models`, `absa_disagreement`). *(Remaining 209 pending titles skipped cleanly when Gemini API returned `HTTP 400 FAILED_PRECONDITION` location error.)*
+- **Mobile Performance & Slim Subpages:** trimmed `src/styles/global.css` from 20 `.woff2` subsets (`cyrillic-ext`/`vietnamese`/`latin-ext`/`latin`) down to `latin-{400..800}.css` (zero visual loss for RU/EN); slimmed `/versus/`, `/explore/`, and `/tierlist/` SSR props to 30–36 lean items with async `catalog_lite.json` hydration (including `similar_to` edges).
+- **Static English SEO Pages (`/en/`, `/en/catalog/`, `/en/anime/[id]/`):** true `<html lang="en">` SSR pages with English metadata, `hreflang="ru" / "en" / "x-default"` alternates (`Layout.astro`), `sitemap.xml` entries, and zero-CLS hydration. Finished remaining RU strings in `?lang=en` (`pluralizeTitles`, `formatAspectLabel`, `formatReleaseType`, `formatCulturalBadge`, `formatEdtBadge`, `LeaderboardTable`, `App.svelte`).
+- **Open Research Exports (`CSV` & `Parquet`):** `scripts/export_dataset_tables.py` emits `public/data/catalog.csv` (`534.1 KB`) and `public/data/catalog.parquet` (`263.4 KB`), mirrored to `/api/v1/catalog.{csv,parquet}`, `openapi.json`, `api/v1/index.json`, and `/developers/`.
+- **Zero-Touch Winter 2027 Generator (`scripts/fetch_season_candidates.py`):** CLI `--season WINTER --year 2027 --limit 120` wired as an optional dispatch input in `.github/workflows/refresh-data.yml`.
+- **Top-15 Rank Trajectory Bump Chart (`/lab/#rank-trajectory`)** reading `rank_history_summary.json` (1-week baseline cards now, automatic multi-week SVG trajectories once `≥ 2` snapshots exist), linked from `/feed.xml`.
+- **Studio vs Studio `1200×630` PNG Export** (`VersusArena.svelte`) for sharing studio 5D fingerprints.
+- **Browser Extension & Userscript `v1.4.0`:** added `RU / EN` summary toggle (`why_loved_en` vs `why_loved`), `z_genre` badge, fixed popup header `v1.2 → v1.4`, exposed `zg` in `/api/v1/lookup.json`, bumped `SCHEMA_VERSION = 5`, synced `animetop-honest-cqi.user.js`, rebuilt `animetop-extension-v1.4.0.zip` and `animetop-extension-firefox-v1.4.0.zip`.
+- **Automated `axe-core` WCAG 2.1 AA Audit (`scripts/audit_a11y.py`):** added pinned `axe-core 4.14.1` `devDependency` and CI step in `.github/workflows/e2e.yml` covering all 12 main & `/en/` routes.
+- **Updated `public/sw.js` (`animetop-v1.10.0`), `package.json`, `pyproject.toml`, `docs/LAUNCH_POST_DRAFT.md`, and `extension/CHROMEWEBSTORE.md`.**
+
 ## [v1.9.0] — 2026-12-22
 
 ### Added & Changed

@@ -304,11 +304,11 @@ def main():
 
     # 1. Define all 12 collections specifications
     collections_specs = [
-        # 1. All-Time Top 400
+        # 1. All-Time Top 500
         {
             "id": "all-time",
             "file_name": "all_time_top100.json",
-            "label": "Топ-400 всех времён",
+            "label": "Топ-500 всех времён",
             "group": "all_time",
             "type": "all_time",
             "icon": "",
@@ -316,8 +316,8 @@ def main():
             "season": None,
             "status": "Hall of Fame",
             "status_badge": "Золотой фонд аниме",
-            "description": "400 лучших аниме в истории по версии Honest CQI v1.9 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и LLM-ABSA balanced_v2.",
-            "target_count": 400,
+            "description": "500 лучших аниме в истории по версии Honest CQI v1.10 с 5-платформенной калибровкой (MAL, AniList, Bangumi, AniDB, Filmarks), воронкой франшиз и 2-модельным ансамблем LLM-ABSA.",
+            "target_count": 500,
             "raw_loader": get_all_time_top100_raw,
         },
         # 2. 2026 Seasons (Winter, Spring, Summer, Fall)
@@ -394,7 +394,7 @@ def main():
             "status": "Year Summary",
             "status_badge": "Итоговый топ 2026",
             "description": "Итоговый взвешенный кросс-сезонный баланс лучших аниме-релизов 2026 года: Re:ZERO 4, Вечная ведьма, Steel Ball Run, Jaadugar, Блич ТКВ.",
-            "target_count": 50,
+            "target_count": 100,
             "raw_loader": lambda: get_year_top_raw(2026),
         },
         {
@@ -409,7 +409,7 @@ def main():
             "status": "Year Summary",
             "status_badge": "Итоговый топ 2025",
             "description": "Итоговый рейтинг 2025 года: Монолог фармацевта 2, Девушка-пони: Золушка Грей, Царство 6, Необъятный океан 2, Моя геройская академия: Финал, Первородный грех Такопи.",
-            "target_count": 50,
+            "target_count": 100,
             "raw_loader": lambda: get_year_top_raw(2025),
         },
         {
@@ -424,7 +424,7 @@ def main():
             "status": "Year Summary",
             "status_badge": "Итоговый топ 2024",
             "description": "Итоговый рейтинг 2024 года: О движении Земли (Orb), Опасность в моём сердце 2, Царство 5, Тетрадь дружбы Нацумэ 7, Подземелье вкусностей.",
-            "target_count": 50,
+            "target_count": 100,
             "raw_loader": lambda: get_year_top_raw(2024),
         },
         {
@@ -439,7 +439,7 @@ def main():
             "status": "Year Summary",
             "status_badge": "Итоговый топ 2023",
             "description": "Итоговый рейтинг 2023 года: Провожающая в последний путь Фрирен, Агент времени 2, Монолог фармацевта, BanG Dream! It's MyGO!!!!!, Благословение небожителей 2.",
-            "target_count": 50,
+            "target_count": 100,
             "raw_loader": lambda: get_year_top_raw(2023),
         },
         {
@@ -454,7 +454,7 @@ def main():
             "status": "Year Summary",
             "status_badge": "Итоговый топ 2022",
             "description": "Итоговый рейтинг 2022 года: Госпожа Кагуя 3: Ультра-романтика, Первый слэм-данк, Одинокий рокер!, Сделано в Бездне 2, Семья шпиона, Летнее время.",
-            "target_count": 50,
+            "target_count": 100,
             "raw_loader": lambda: get_year_top_raw(2022),
         },
         {
@@ -469,7 +469,7 @@ def main():
             "status": "Year Summary",
             "status_badge": "Итоговый топ 2021",
             "description": "Итоговый рейтинг 2021 года: Корзинка фруктов: Финал, Гинтама: Финал, Агент времени, Необычное такси, 86: Восемьдесят шесть (ч. 2).",
-            "target_count": 50,
+            "target_count": 100,
             "raw_loader": lambda: get_year_top_raw(2021),
         },
         {
@@ -484,7 +484,7 @@ def main():
             "status": "Year Summary",
             "status_badge": "Итоговый топ 2020",
             "description": "Итоговый рейтинг 2020 года: Царство 3, Госпожа Кагуя 2, Благословение небожителей, Корзинка фруктов 2, Волейбол!! К вершине, Атака титанов: Финал.",
-            "target_count": 50,
+            "target_count": 100,
             "raw_loader": lambda: get_year_top_raw(2020),
         },
         # 4. Classic Era Archives (derived cleanly from verified All-Time pool — zero drift)
@@ -499,8 +499,8 @@ def main():
             "season": None,
             "status": "Classic Era",
             "status_badge": "Золотая декада 2010-х",
-            "description": "Топ-80 лучших аниме десятилетия 2010–2019 по версии Honest CQI v1.9 (Врата Штейна, Hunter × Hunter 2011, Сказ о четырёх с половиной татами, Мартовский лев 2, Пинг-Понг, Моногатари).",
-            "target_count": 80,
+            "description": "Топ-130 лучших аниме десятилетия 2010–2019 по версии Honest CQI v1.10 (Врата Штейна, Hunter × Hunter 2011, Сказ о четырёх с половиной татами, Мартовский лев 2, Пинг-Понг, Моногатари).",
+            "target_count": 130,
             "raw_loader": get_all_time_top100_raw,
         },
         {
@@ -514,8 +514,8 @@ def main():
             "season": None,
             "status": "Classic Era",
             "status_badge": "Культовые 2000-е",
-            "description": "Топ-34 главных шедевров 2000–2009 (Кланнад: Продолжение, Стальной алхимик: Братство, Монстр, НАНА, Гинтама, Гуррен-Лаганн, Мастер муси, Код Гиас).",
-            "target_count": 34,
+            "description": "Топ-50 главных шедевров 2000–2009 (Кланнад: Продолжение, Стальной алхимик: Братство, Монстр, НАНА, Гинтама, Гуррен-Лаганн, Мастер муси, Код Гиас).",
+            "target_count": 50,
             "raw_loader": get_all_time_top100_raw,
         },
         {
@@ -529,8 +529,8 @@ def main():
             "season": None,
             "status": "Classic Era",
             "status_badge": "Фундамент жанра",
-            "description": "Топ-23 вечной классики до 2000 года (Легенда о героях Галактики, Завтрашний Джо 2, Ковбой Бибоп, Крутой учитель Онидзука, Берсерк, Конец Евангелиона, Утэна).",
-            "target_count": 23,
+            "description": "Топ-30 вечной классики до 2000 года (Легенда о героях Галактики, Завтрашний Джо 2, Ковбой Бибоп, Крутой учитель Онидзука, Берсерк, Конец Евангелиона, Утэна).",
+            "target_count": 30,
             "raw_loader": get_all_time_top100_raw,
         },
     ]
@@ -618,7 +618,7 @@ def main():
         {
             "id": "movies-top",
             "file_name": "movies_top50.json",
-            "label": "Топ-50 фильмов",
+            "label": "Топ-100 фильмов",
             "group": "themed",
             "type": "themed",
             "icon": "",
@@ -626,8 +626,8 @@ def main():
             "season": None,
             "status": "Themed Shelf",
             "status_badge": "Полнометражки и спешлы",
-            "description": "75 лучших полнометражных фильмов и спешлов из верифицированного архива AnimeTop без дрейфа относительно All-Time.",
-            "target_count": 75,
+            "description": "100 лучших полнометражных фильмов и спешлов из верифицированного архива AnimeTop без дрейфа относительно All-Time.",
+            "target_count": 100,
             "pred": lambda x: "movie" in str(x.get("format_type") or x.get("category") or "").lower(),
         },
         {
@@ -641,14 +641,14 @@ def main():
             "season": None,
             "status": "Themed Shelf",
             "status_badge": "Скрытые шедевры (<200K)",
-            "description": "Топ-75 недооценённых и нишевых тайтлов (корневая аудитория < 200 000 зрителей), отобранных Honest CQI.",
-            "target_count": 75,
+            "description": "Топ-100 недооценённых и нишевых тайтлов (корневая аудитория < 200 000 зрителей), отобранных Honest CQI.",
+            "target_count": 100,
             "pred": lambda x: 0 < int(x.get("members") or 0) < 200_000 and not bool((x.get("sequel_info") or {}).get("is_sequel")),
         },
         {
             "id": "donghua-top",
             "file_name": "donghua_top30.json",
-            "label": "Топ-30 дунхуа",
+            "label": "Топ-40 дунхуа",
             "group": "themed",
             "type": "themed",
             "icon": "",
@@ -656,8 +656,8 @@ def main():
             "season": None,
             "status": "Themed Shelf",
             "status_badge": "Китайская анимация",
-            "description": "30 сильнейших китайских дунхуа архива с честной калибровкой Bangumi/MAL без двойного нишевого бонуса.",
-            "target_count": 30,
+            "description": "40 сильнейших китайских дунхуа архива с честной калибровкой Bangumi/MAL без двойного нишевого бонуса.",
+            "target_count": 40,
             "pred": lambda x: bool(x.get("is_donghua")) or str(x.get("country") or "").upper() == "CN",
         },
     ]
@@ -718,7 +718,7 @@ def main():
 
     # Enrich manifest with clean English localization (100% RU/EN hero parity)
     en_manifest_map = {
-        "all-time": ("All-Time Top-400", "Golden Canon", "Top 400 anime in history by Honest CQI v1.9: 5-platform zero-drift calibration (MAL, AniList, Bangumi, AniDB, Filmarks), sequel funnel adjustment, and blind LLM-ABSA balanced_v2."),
+        "all-time": ("All-Time Top-500", "Golden Canon", "Top 500 anime in history by Honest CQI v1.10: 5-platform zero-drift calibration (MAL, AniList, Bangumi, AniDB, Filmarks), sequel funnel adjustment, and 2-model blind LLM-ABSA ensemble."),
         "2026-winter": ("Winter 2026", "Season Finished", "Winter 2026 audit: Journal with Witch, Oshi no Ko S3, Medalist S2, Hell's Paradise S2, Frieren S2, and Jujutsu Kaisen S3."),
         "2026-spring": ("Spring 2026", "Season Finished", "Spring 2026 audit: Re:ZERO S4, Witch Hat Atelier, Lord of the Mysteries Specials, Ice Wall, and Daemons of the Shadow Realm."),
         "2026-summer": ("Summer 2026", "Canonical Audit", "Canonical Summer 2026 audit: Re:ZERO S4, Steel Ball Run, Bleach TYBW, False Memory, Mushoku Tensei S3, and Link Click S3."),
@@ -730,12 +730,12 @@ def main():
         "2022-year": ("2022 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2022: Kaguya-sama S3, The First Slam Dunk, Bocchi the Rock!, Made in Abyss S2, and Summertime Rendering."),
         "2021-year": ("2021 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2021: Fruits Basket Final, Gintama The Final, Link Click, Odd Taxi, and 86 Part 2."),
         "2020-year": ("2020 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2020: Kingdom S3, Kaguya-sama S2, Heaven Official's Blessing, Haikyu!! To the Top, and Attack on Titan Final."),
-        "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-80 anime of the 2010s by Honest CQI v1.9 (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
-        "era-2000s": ("2000–2009 Era", "Cult 2000s", "Top-34 classics of the 2000s (Clannad: After Story, FMA: Brotherhood, Monster, NANA, Gintama, Gurren Lagann, Mushishi, Code Geass)."),
-        "era-classic": ("1970–1999 Classics", "Foundations", "Top-23 timeless classics before 2000 (LoGH, Ashita no Joe 2, Cowboy Bebop, GTO, Berserk, End of Evangelion, Utena)."),
-        "movies-top": ("Top-75 Movies", "Films & Specials", "75 highest-ranked anime films and specials across the verified archive with zero drift vs All-Time."),
-        "niche-gems": ("Niche Gems (<200K)", "Hidden Classics", "Top-75 acclaimed niche titles (root audience < 200,000) surfaced by Honest CQI."),
-        "donghua-top": ("Top-30 Donghua", "Chinese Animation", "Top-30 Chinese donghua calibrated across Bangumi and MAL with zero double niche bonus."),
+        "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-130 anime of the 2010s by Honest CQI v1.10 (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
+        "era-2000s": ("2000–2009 Era", "Cult 2000s", "Top-50 classics of the 2000s (Clannad: After Story, FMA: Brotherhood, Monster, NANA, Gintama, Gurren Lagann, Mushishi, Code Geass)."),
+        "era-classic": ("1970–1999 Classics", "Foundations", "Top-30 timeless classics before 2000 (LoGH, Ashita no Joe 2, Cowboy Bebop, GTO, Berserk, End of Evangelion, Utena)."),
+        "movies-top": ("Top-100 Movies", "Films & Specials", "100 highest-ranked anime films and specials across the verified archive with zero drift vs All-Time."),
+        "niche-gems": ("Niche Gems (<200K)", "Hidden Classics", "Top-100 acclaimed niche titles (root audience < 200,000) surfaced by Honest CQI."),
+        "donghua-top": ("Top-40 Donghua", "Chinese Animation", "Top-40 Chinese donghua calibrated across Bangumi and MAL with zero double niche bonus."),
     }
     for m in manifest:
         en_t = en_manifest_map.get(m["id"])
@@ -793,6 +793,8 @@ def main():
                     "aspect_score": it.get("aspect_score"),
                     "absa_source": it.get("absa_source"),
                     "absa_is_llm": bool(it.get("absa_is_llm")),
+                    "absa_models": it.get("absa_models") or [],
+                    "absa_disagreement": it.get("absa_disagreement"),
                     "cultural": it.get("cultural"),
                     "retention": {"retention_rate": (it.get("retention") or {}).get("retention_rate")},
                     "sequel_info": {
@@ -907,6 +909,7 @@ def main():
             "tags_top": (x.get("tags_top") or [])[:6],
             "why_loved": x.get("why_loved") or "",
             "why_loved_en": x.get("why_loved_en") or "",
+            "similar_to": (x.get("similar_to") or [])[:4],
             "genre_z": x.get("genre_z"),
             "aspects": x.get("aspects"),
             "collections": x.get("collections") or [x.get("collection_id")],

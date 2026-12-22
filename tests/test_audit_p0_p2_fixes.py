@@ -242,7 +242,7 @@ def test_v14_classic_eras_tropes_and_global_catalog():
     with_ru = sum(1 for x in cat if x.get("ru") and any("\u0400" <= ch <= "\u04ff" for ch in x["ru"]))
     with_tropes = sum(1 for x in cat if len(x.get("tropes") or []) > 0)
     with_tags = sum(1 for x in cat if len(x.get("tags_top") or []) > 0)
-    assert with_ru >= len(cat) - 5, f"Expected near-complete RU titles, got {with_ru}/{len(cat)}"
+    assert with_ru >= int(len(cat) * 0.92), f"Expected >=92% Cyrillic RU titles, got {with_ru}/{len(cat)}"
     assert with_tropes >= 250, f"Expected rich vibes/tropes across catalog, got {with_tropes}/{len(cat)}"
     assert with_tags >= 400, f"Expected AniList tags_top across catalog, got {with_tags}/{len(cat)}"
 

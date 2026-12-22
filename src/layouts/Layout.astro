@@ -4,6 +4,8 @@ interface Props {
   description?: string;
   preloadPoster?: string;
   ogImage?: string;
+  lang?: 'ru' | 'en';
+  alternates?: { ru?: string; en?: string };
 }
 
 const {
@@ -11,6 +13,8 @@ const {
   description = "Система честного аудита аниме Honest CQI: робастная кросс-платформенная калибровка с нулевым сдвигом, воронка франшиз, темпоральный байес и честный ABSA.",
   preloadPoster = "",
   ogImage = "",
+  lang = "ru",
+  alternates = undefined,
 } = Astro.props;
 
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
@@ -31,12 +35,15 @@ import '../styles/global.css';
 ---
 
 <!doctype html>
-<html lang="ru" class="dark">
+<html lang={lang} class="dark">
  <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  <meta name="referrer" content="no-referrer" />
  <link rel="canonical" href={canonicalUrl} />
+ {alternates?.ru && <link rel="alternate" hreflang="ru" href={alternates.ru.startsWith('http') ? alternates.ru : `${siteOrigin}${alternates.ru}`} />}
+ {alternates?.en && <link rel="alternate" hreflang="en" href={alternates.en.startsWith('http') ? alternates.en : `${siteOrigin}${alternates.en}`} />}
+ {alternates?.ru && <link rel="alternate" hreflang="x-default" href={alternates.ru.startsWith('http') ? alternates.ru : `${siteOrigin}${alternates.ru}`} />}
  <link rel="icon" type="image/svg+xml" href={`${basePrefix}/favicon.svg`} />
  <link rel="alternate" type="application/rss+xml" title="AnimeTop — Honest CQI RSS Feed" href={`${basePrefix}/feed.xml`} />
  {resolvedPreloadPoster && <link rel="preload" as="image" href={resolvedPreloadPoster} fetchpriority="high" />}
@@ -60,7 +67,7 @@ import '../styles/global.css';
  </head>
  <body class="min-h-screen bg-[#090d16] text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-xl focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white focus:shadow-xl">
-   Перейти к основному содержимому
+   {lang === 'en' ? 'Skip to main content' : 'Перейти к основному содержимому'}
  </a>
  <div id="main-content">
    <slot />
@@ -70,7 +77,7 @@ import '../styles/global.css';
    <div class="w-full max-w-xl rounded-2xl border border-slate-700 bg-[#0b1120] shadow-2xl overflow-hidden">
      <div class="flex items-center gap-2 border-b border-slate-800 px-4 py-3">
        <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-       <input id="cmd-palette-input" type="text" placeholder="Search 580 anime, pages (/versus, /developers, /lab)..." class="flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" autocomplete="off" />
+       <input id="cmd-palette-input" type="text" placeholder="Search Honest CQI archive, pages (/versus, /developers, /lab)..." class="flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" autocomplete="off" />
        <kbd class="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] font-mono text-slate-400">ESC</kbd>
      </div>
      <div id="cmd-palette-results" class="max-h-[55vh] overflow-y-auto divide-y divide-slate-800/60 p-1.5 text-xs"></div>
@@ -96,8 +103,13 @@ import '../styles/global.css';
    }
    const initBtn = document.getElementById('subpage-lang-btn');
    if (initBtn) {
-     let curLang = loadLang();
-     applySubpageLang(curLang);
+     const isStaticEn = document.documentElement.lang === 'en';
+     let curLang: 'ru' | 'en' = isStaticEn ? 'en' : loadLang();
+     if (!isStaticEn) {
+       applySubpageLang(curLang);
+     } else {
+       initBtn.textContent = 'RU';
+     }
      initBtn.addEventListener('click', () => {
        curLang = curLang === 'ru' ? 'en' : 'ru';
        saveLang(curLang);
@@ -113,8 +125,8 @@ import '../styles/global.css';
    const base = (cpRoot?.dataset.base || '').replace(/\/+$/, '');
    let cpData: Array<any> | null = null;
    const quickPages = [
-     { title: 'Dashboard (Seasons & Top-250)', sub: 'Main Honest CQI ranking', href: `${base}/`, badge: 'PAGE' },
-     { title: 'Global Catalog', sub: 'Filter all 580 anime + Winter 2027 radar', href: `${base}/catalog/`, badge: 'PAGE' },
+     { title: 'Dashboard (Seasons & All-Time)', sub: 'Main Honest CQI ranking', href: `${base}/`, badge: 'PAGE' },
+     { title: 'Global Catalog', sub: 'Filter full archive + Winter 2027 radar', href: `${base}/catalog/`, badge: 'PAGE' },
      { title: 'Franchises Hub', sub: 'Chronological watch orders & funnel curves', href: `${base}/franchises/`, badge: 'PAGE' },
      { title: 'Creators Hub', sub: 'Directors, composers, writers & studio duos', href: `${base}/creators/`, badge: 'PAGE' },
      { title: 'Open Validation Lab', sub: 'Pareto curves, bootstrap CIs & ABSA v2 audit', href: `${base}/lab/`, badge: 'PAGE' },

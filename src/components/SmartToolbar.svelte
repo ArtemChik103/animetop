@@ -298,9 +298,9 @@
           type="button"
           aria-pressed={activePreset === 'curator'}
           onclick={() => (activePreset = 'curator')}
-          title="Кураторский CQI v1.7 (ядро v1.2): Знатоки 65% (до 75%) / Запад 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (до +0.28), критики до 28%, живой ранг (0.40·SE)"
+          title="Кураторский CQI v1.10 (ядро v1.2): Знатоки 65% (до 75%) / Запад 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (до +0.28), критики до 28%, живой ранг (0.40·SE)"
           class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer whitespace-nowrap {activePreset === 'curator'
-            ? 'bg-emerald-600/90 text-white shadow'
+            ? 'bg-emerald-700 text-white shadow'
             : 'text-slate-400 hover:text-slate-200'}"
         >
           {tr(lang, 'presetCurator')}

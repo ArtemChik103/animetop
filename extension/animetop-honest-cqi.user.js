@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      1.3.0
+// @version      1.4.0
 // @description  Honest CQI scores, 4 presets, 5D ABSA mini-charts, eastern platform scores, inline badges, hover tooltips & MAL Top sorting across MAL, Shikimori, AniList, Bangumi, AniDB & Filmarks.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
@@ -41,6 +41,7 @@
   let cachedAlLookup = null;
   let cachedEastLookup = { bangumi: {}, anidb: {}, filmarks: {} };
   let activePreset = GM_getValue('cqi_preset', 'c') || 'c';
+  let activeLang = GM_getValue('cqi_lang', 'en') === 'ru' ? 'ru' : 'en';
   let hoverTimer = null;
   let tooltipShadow = null;
   let tooltipHost = null;
@@ -144,8 +145,13 @@
           return `<div class="arow"><span>${lbl}</span><div class="bar"><i style="width:${pct}%"></i></div><b>${fv != null ? Number(fv).toFixed(1) : '—'}</b></div>`;
         }).join('')}</div>`
       : '';
-    const whyHtml = detail.why_loved ? `<div class="why">${esc(detail.why_loved)}</div>` : '';
-    return `${platHtml}${aspHtml}${whyHtml}`;
+    const rawWhy = activeLang === 'en'
+      ? (detail.why_loved_en || detail.why_loved || '')
+      : (detail.why_loved || detail.why_loved_en || '');
+    const whyHtml = rawWhy ? `<div class="why">${esc(rawWhy)}</div>` : '';
+    const zgVal = detail.genre_z ?? null;
+    const zgHtml = zgVal != null ? `<span class="pill zg">z_genre ${Number(zgVal) >= 0 ? '+' : ''}${Number(zgVal).toFixed(2)}</span>` : '';
+    return `${zgHtml ? `<div class="pills">${zgHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
   }
 
   function buildCardHtml(malId, entry, compact = false, detail = null) {
@@ -154,13 +160,14 @@
     const delta = Number((cqi - mal).toFixed(2));
     const badges = Array.isArray(entry.b) ? entry.b : [];
     const badgesHtml = badges.map((b) => `<span class="pill ${b === 'GEM' ? 'gem' : 'cn'}">${b === 'GEM' ? 'HIDDEN GEM' : 'DONGHUA'}</span>`).join('');
+    const zgPill = !detail && entry.zg != null ? `<span class="pill zg">z_genre ${Number(entry.zg) >= 0 ? '+' : ''}${Number(entry.zg).toFixed(2)}</span>` : '';
     const presetTag = PRESET_LABELS[activePreset] || 'Curator';
     return `
       <div class="top"><span class="brand">Honest CQI · ${presetTag}</span>${compact ? '' : '<button class="close" type="button" aria-label="Close">×</button>'}</div>
       ${compact && entry.en ? `<div class="title">${esc(entry.en)}</div>` : ''}
       <div class="row"><span class="score">${cqi.toFixed(2)}</span><span class="delta" style="color:${delta >= 0 ? '#34d399' : '#fb7185'}">${delta >= 0 ? '+' : ''}${delta.toFixed(2)} vs MAL</span></div>
       <div class="meta">MAL ${mal.toFixed(2)}${entry.r ? ` • Archive #${entry.r}` : ''}</div>
-      ${badgesHtml ? `<div class="pills">${badgesHtml}</div>` : ''}
+      ${badgesHtml || zgPill ? `<div class="pills">${badgesHtml}${zgPill}</div>` : ''}
       ${renderDetailExtraHtml(detail)}
       ${compact ? '' : `<a class="link" href="${SITE_BASE}/anime/${encodeURIComponent(malId)}/" target="_blank" rel="noopener noreferrer">Open full audit →</a>`}
     `;
@@ -172,7 +179,7 @@
     .title{font-size:12px;font-weight:700;color:#f8fafc;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .close{background:transparent;border:none;color:#64748b;font-size:16px;line-height:1;cursor:pointer;padding:0 2px}.close:hover{color:#f8fafc}
     .row{display:flex;align-items:baseline;gap:9px;font-variant-numeric:tabular-nums}.score{font-size:23px;font-weight:900;color:#34d399}.delta{font-size:12px;font-weight:700}.meta{font-size:11px;color:#94a3b8;margin-top:2px}
-    .pills{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}.pill{font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px}.gem{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.4)}.cn{background:rgba(244,63,94,.2);color:#fda4af;border:1px solid rgba(244,63,94,.4)}
+    .pills{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}.pill{font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px}.gem{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.4)}.cn{background:rgba(244,63,94,.2);color:#fda4af;border:1px solid rgba(244,63,94,.4)}.zg{background:rgba(99,102,241,.18);color:#c7d2fe;border:1px solid rgba(99,102,241,.4)}
     .plats{display:flex;gap:8px;margin-top:7px;padding-top:6px;border-top:1px solid #1e293b;font-size:10px;color:#cbd5e1}.plats b{color:#818cf8;margin-right:2px}
     .asp{margin-top:6px;display:flex;flex-direction:column;gap:3px}.arow{display:grid;grid-template-columns:36px 1fr 24px;align-items:center;gap:6px;font-size:9.5px;color:#94a3b8}.arow b{color:#e2e8f0;text-align:right}
     .bar{height:5px;border-radius:4px;background:#1e293b;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6366f1,#34d399)}
@@ -310,7 +317,7 @@
   }
 
   async function loadData(force = false) {
-    const saved = GM_getValue('cqi_cache_v4', null);
+    const saved = GM_getValue('cqi_cache_v5', null);
     const now = Date.now();
     if (!force && saved && now - saved.ts < CACHE_TTL_MS && saved.lookup && saved.eastLookup) {
       cachedLookup = saved.lookup; cachedAlLookup = saved.alLookup || {}; cachedEastLookup = saved.eastLookup;
@@ -322,7 +329,7 @@
       gmFetchJson(`${API_BASE}/east-lookup.json`).catch(() => ({ bangumi: {}, anidb: {}, filmarks: {} })),
     ]);
     cachedLookup = lookup; cachedAlLookup = alLookup; cachedEastLookup = eastLookup;
-    GM_setValue('cqi_cache_v4', { ts: now, lookup, alLookup, eastLookup });
+    GM_setValue('cqi_cache_v5', { ts: now, lookup, alLookup, eastLookup });
     return true;
   }
 
@@ -349,6 +356,12 @@
       inspectCurrentPage(true);
     });
   }
+  GM_registerMenuCommand('Language: English (EN)', () => {
+    activeLang = 'en'; GM_setValue('cqi_lang', 'en'); inspectCurrentPage(true);
+  });
+  GM_registerMenuCommand('Language: Русский (RU)', () => {
+    activeLang = 'ru'; GM_setValue('cqi_lang', 'ru'); inspectCurrentPage(true);
+  });
   GM_registerMenuCommand('Refresh CQI Database', async () => {
     await loadData(true);
     clearInlineBadges();

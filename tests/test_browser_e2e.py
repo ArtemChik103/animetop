@@ -97,10 +97,10 @@ def test_e2e_dashboard_modals_switching_and_images(static_site_url):
         page.keyboard.press("Escape")
         formula_dialog.wait_for(state="hidden")
 
-        # Switch collection asynchronously via SeasonSelector to All-Time Top 250
+        # Switch collection asynchronously via SeasonSelector to All-Time Top 500
         page.locator("button[title='Сменить сезон или год']").click()
-        page.get_by_role("button", name="Топ-400 всех времён").click()
-        page.wait_for_function("() => document.body.innerText.includes('400 тайтлов') && document.body.innerText.includes('Legend of the Galactic Heroes')")
+        page.get_by_role("button", name="Топ-500 всех времён").click()
+        page.wait_for_function("() => document.body.innerText.includes('500 тайтлов') && document.body.innerText.includes('Legend of the Galactic Heroes')")
 
         # Verify 3-preset lens switcher works on All-Time Top 100
         page.get_by_role("button", name="Выбор критиков").click()
@@ -249,6 +249,17 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         page.goto(f"{static_site_url}developers/?lang=en", wait_until="networkidle")
         assert "/api/v1/lookup.json" in page.locator("body").inner_text()
         assert page.locator("#dev-badge-preview").count() == 1
+
+        # /en/ static English SEO route
+        page.goto(f"{static_site_url}en/", wait_until="networkidle")
+        assert page.evaluate("() => document.documentElement.lang") == "en"
+        assert "Methodology" in page.locator("#openFormulaBtn").inner_text()
+
+        # /en/catalog/ and /en/anime/820/
+        page.goto(f"{static_site_url}en/catalog/", wait_until="networkidle")
+        assert "Global Catalog" in page.locator("body").inner_text()
+        page.goto(f"{static_site_url}en/anime/820/", wait_until="networkidle")
+        assert "Legend of the Galactic Heroes" in page.locator("body").inner_text()
 
         # /tierlist/, /explore/, /privacy/
         page.goto(f"{static_site_url}tierlist/?lang=en", wait_until="networkidle")

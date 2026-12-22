@@ -148,6 +148,7 @@ function optimizeDistAssets() {
               r: it.global_rank || null,
               m: mal,
               d: delta,
+              zg: it.genre_z != null ? Number(Number(it.genre_z).toFixed(2)) : null,
               b: badges,
               en: it.en || '',
               rev: it.rev_adj != null ? Number(Number(it.rev_adj).toFixed(3)) : null,
@@ -253,6 +254,13 @@ function optimizeDistAssets() {
           fs.writeFileSync(path.join(apiDir, 'anilist-lookup.json'), JSON.stringify(anilistLookup), 'utf-8');
           fs.writeFileSync(path.join(apiDir, 'catalog.json'), JSON.stringify(compactCatalog), 'utf-8');
           fs.writeFileSync(path.join(apiDir, 'top50.json'), JSON.stringify(compactCatalog.slice(0, 50)), 'utf-8');
+          // Mirror flat CSV & Parquet exports into /api/v1/ when built by scripts/export_dataset_tables.py
+          for (const flatName of ['catalog.csv', 'catalog.parquet']) {
+            const srcFlat = path.join(distDir, 'data', flatName);
+            if (fs.existsSync(srcFlat)) {
+              fs.copyFileSync(srcFlat, path.join(apiDir, flatName));
+            }
+          }
           fs.writeFileSync(
             path.join(apiDir, 'index.json'),
             JSON.stringify(
@@ -263,6 +271,8 @@ function optimizeDistAssets() {
                 titles_count: compactCatalog.length,
                 endpoints: {
                   catalog: `${urlBase}/api/v1/catalog.json`,
+                  catalog_csv: `${urlBase}/api/v1/catalog.csv`,
+                  catalog_parquet: `${urlBase}/api/v1/catalog.parquet`,
                   top50: `${urlBase}/api/v1/top50.json`,
                   lookup: `${urlBase}/api/v1/lookup.json`,
                   anilist_lookup: `${urlBase}/api/v1/anilist-lookup.json`,
@@ -286,8 +296,8 @@ function optimizeDistAssets() {
             openapi: '3.1.0',
             info: {
               title: 'AnimeTop Honest CQI API',
-              version: '1.9.0',
-              description: 'Read-only static JSON API providing zero-drift 5-platform anime rankings, 5D blind ABSA profiles, SVG badges, and embed widgets.',
+              version: '1.10.0',
+              description: 'Read-only static JSON, CSV & Parquet API providing zero-drift 5-platform anime rankings, two-model 5D blind ABSA profiles, SVG badges, and embed widgets.',
               license: { name: 'MIT', url: 'https://github.com/ArtemChik103/animetop/blob/master/LICENSE' },
             },
             servers: [{ url: urlBase }],
@@ -295,6 +305,8 @@ function optimizeDistAssets() {
               '/api/v1/index.json': { get: { summary: 'API metadata and endpoint index', responses: { '200': { description: 'OK' } } } },
               '/api/v1/top50.json': { get: { summary: 'Top-50 All-Time anime by Honest CQI_rank', responses: { '200': { description: 'Array of ranked anime' } } } },
               '/api/v1/catalog.json': { get: { summary: 'Compact full catalog', responses: { '200': { description: 'Array of catalog entries' } } } },
+              '/api/v1/catalog.csv': { get: { summary: 'Flat CSV export of the full catalog (UTF-8)', responses: { '200': { description: 'text/csv dataset' } } } },
+              '/api/v1/catalog.parquet': { get: { summary: 'Apache Parquet export (Snappy) for pandas/Polars/DuckDB', responses: { '200': { description: 'Parquet binary' } } } },
               '/api/v1/lookup.json': { get: { summary: 'MAL ID -> CQI & 4-preset lookup map', responses: { '200': { description: 'Dictionary keyed by mal_id' } } } },
               '/api/v1/anilist-lookup.json': { get: { summary: 'AniList ID -> MAL ID map', responses: { '200': { description: 'Dictionary keyed by AniList ID' } } } },
               '/api/v1/east-lookup.json': { get: { summary: 'Bangumi / AniDB / Filmarks ID -> MAL ID maps', responses: { '200': { description: 'Platform ID maps' } } } },
@@ -328,7 +340,9 @@ function optimizeDistAssets() {
         // Generate sitemap.xml for all hubs and static /anime/[id]/ pages
         const urls = [
           `${urlBase}/`,
+          `${urlBase}/en/`,
           `${urlBase}/catalog/`,
+          `${urlBase}/en/catalog/`,
           `${urlBase}/franchises/`,
           `${urlBase}/creators/`,
           `${urlBase}/lab/`,
@@ -343,6 +357,14 @@ function optimizeDistAssets() {
           for (const d of fs.readdirSync(animeOutDir).sort()) {
             if (fs.existsSync(path.join(animeOutDir, d, 'index.html'))) {
               urls.push(`${urlBase}/anime/${d}/`);
+            }
+          }
+        }
+        const enAnimeOutDir = path.join(distDir, 'en', 'anime');
+        if (fs.existsSync(enAnimeOutDir)) {
+          for (const d of fs.readdirSync(enAnimeOutDir).sort()) {
+            if (fs.existsSync(path.join(enAnimeOutDir, d, 'index.html'))) {
+              urls.push(`${urlBase}/en/anime/${d}/`);
             }
           }
         }

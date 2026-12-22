@@ -4,17 +4,21 @@
   import { formatReleaseType } from '../utils/formatters.js';
   import { loadLang, tr } from '../utils/i18n.js';
 
-  let { items = [], totalCount = 0, winterRadar = [] } = $props();
+  let { items = [], totalCount = 0, winterRadar = [], initialLang = 'ru' } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
   let allItems = $state(untrack(() => items));
-  let lang = $state('ru');
+  let lang = $state(untrack(() => (initialLang === 'en' ? 'en' : 'ru')));
   let showRadar = $state(false);
   let pickToast = $state('');
   let watchedSet = $state(new Set());
   let watchedOnlyUnseen = $state(false);
 
   onMount(() => {
-    lang = loadLang();
+    if (initialLang !== 'en') {
+      lang = loadLang();
+    } else {
+      lang = 'en';
+    }
     const onLang = (e) => { if (e?.detail === 'en' || e?.detail === 'ru') lang = e.detail; };
     window.addEventListener('animetop-lang-change', onLang);
 
@@ -474,7 +478,7 @@
                   <div class="text-[10px] text-slate-400 mt-1 line-clamp-2">{lang === 'en' ? (pick.why_loved_en || pick.why_loved) : pick.why_loved}</div>
                 {/if}
               </div>
-              <div class="text-[10px] font-mono text-slate-500">{pick.year || '—'} • MAL {Number(pick.mal_score ?? 0).toFixed(2)}</div>
+              <div class="text-[10px] font-mono text-slate-400">{pick.year || '—'} • MAL {Number(pick.mal_score ?? 0).toFixed(2)}</div>
             </a>
           {/each}
         </div>
@@ -576,7 +580,7 @@
               onclick={() => toggleTag(tKey)}
               class="rounded-full border px-2.5 py-0.5 text-[11px] font-medium cursor-pointer transition {active ? 'border-indigo-400 bg-indigo-600/40 text-white' : 'border-slate-700/80 bg-slate-950/80 text-slate-300 hover:border-slate-500'}"
             >
-              {TROPE_LABELS[tKey] || tKey} <span class="text-slate-500 font-mono text-[10px]">{count}</span>
+              {TROPE_LABELS[tKey] || tKey} <span class="text-slate-400 font-mono text-[10px]">{count}</span>
             </button>
           {/each}
         </div>
@@ -618,7 +622,7 @@
             {#if it.ru && it.ru !== it.en}
               <div class="text-[11px] text-slate-400 truncate">{it.ru}</div>
             {/if}
-            <div class="text-[10px] text-slate-500 truncate mt-0.5">
+            <div class="text-[10px] text-slate-400 truncate mt-0.5">
               {it.studio || 'Unknown'} • {formatReleaseType(it.format_type)}
             </div>
           </div>

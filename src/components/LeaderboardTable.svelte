@@ -1,6 +1,6 @@
 <script>
   import { handleImageError } from '../utils/imageFallback.js';
-  import { cleanBadgeText, formatReleaseType } from '../utils/formatters.js';
+  import { formatCulturalBadge, formatEdtBadge, formatReleaseType } from '../utils/formatters.js';
   import { tr } from '../utils/i18n.js';
 
   let {
@@ -96,7 +96,7 @@
           <th scope="col" aria-sort={sortColumn === 'en' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-3 cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('en')}>
             {tr(lang, 'titleStudio')} {sortColumn === 'en' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
-          <th scope="col" aria-sort={sortColumn === 'cqi' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('cqi')} title={`Консервативный ранжирующий скор Honest CQI_rank (точечный прогноз − ${kRankLabel}·SE_total)`}>
+          <th scope="col" aria-sort={sortColumn === 'cqi' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('cqi')} title={lang === 'en' ? `Conservative ranking score Honest CQI_rank (point forecast − ${kRankLabel}·SE_total)` : `Консервативный ранжирующий скор Honest CQI_rank (точечный прогноз − ${kRankLabel}·SE_total)`}>
             CQI {sortColumn === 'cqi' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
           <th scope="col" aria-sort={sortColumn === 'kemeny_rank' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('kemeny_rank')}>
@@ -127,7 +127,7 @@
           <tr>
             <td colspan="10" class="py-12 px-4 text-center">
               <div class="text-sm font-bold text-slate-300">{tr(lang, 'noResults')}</div>
-              <p class="text-xs text-slate-500 mt-1">{lang === 'en' ? 'Try changing the search query or resetting filters.' : 'Попробуйте изменить поисковый запрос или сбросить фильтры.'}</p>
+              <p class="text-xs text-slate-400 mt-1">{lang === 'en' ? 'Try changing the search query or resetting filters.' : 'Попробуйте изменить поисковый запрос или сбросить фильтры.'}</p>
               {#if onResetFilters}
                 <button
                   type="button"
@@ -150,7 +150,7 @@
             <tr class="perf-row group hover:bg-slate-800/40 transition duration-150">
               <!-- Rank + shift badge vs MAL -->
               <td class="sticky left-0 z-10 bg-slate-900/95 group-hover:bg-slate-800/95 py-3 px-2.5 text-center font-mono whitespace-nowrap">
-                <div class="inline-flex flex-col items-center leading-tight" title={mRank != null ? `Ранг в коллекции: #${item.rank} | MAL в коллекции: #${mRank}${hRank != null ? ` | Зал славы: #${hRank}` : ''}` : `Ранг: #${item.rank}`}>
+                <div class="inline-flex flex-col items-center leading-tight" title={mRank != null ? (lang === 'en' ? `Collection rank: #${item.rank} | MAL in collection: #${mRank}${hRank != null ? ` | Hall of Fame: #${hRank}` : ''}` : `Ранг в коллекции: #${item.rank} | MAL в коллекции: #${mRank}${hRank != null ? ` | Зал славы: #${hRank}` : ''}`) : (lang === 'en' ? `Rank: #${item.rank}` : `Ранг: #${item.rank}`)}>
                   {#if displayRank === 1}
                     <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-amber-400/20 text-amber-300 font-bold border border-amber-400/40 shadow-sm shadow-amber-500/20">1</span>
                   {:else if displayRank === 2}
@@ -174,7 +174,7 @@
                   <button
                     type="button"
                     onclick={() => onSelectAnime && onSelectAnime(item)}
-                    aria-label={`Открыть ${item.en}`}
+                    aria-label={lang === 'en' ? `Open ${item.en}` : `Открыть ${item.en}`}
                     class="shrink-0 bg-transparent border-0 p-0 cursor-pointer rounded-md overflow-hidden"
                   >
                     <img
@@ -194,18 +194,18 @@
                     <div class="flex flex-wrap items-center gap-1 mb-0.5">
                       <span class="text-[10px] font-semibold text-slate-400 uppercase truncate max-w-[130px]">{item.studio || 'Unknown'}</span>
                       <span class="text-[10px] text-slate-600">•</span>
-                      <span class="text-[10px] text-slate-400">{formatReleaseType(item.format_type || item.category)}</span>
+                      <span class="text-[10px] text-slate-400">{formatReleaseType(item.format_type || item.category, lang)}</span>
                       {#if item.is_donghua || item.country === 'CN'}
-                        <span class="rounded bg-rose-500/20 px-1.5 py-0.2 text-[9px] font-bold text-rose-300 border border-rose-500/40" title="Китайская анимация (Дунхуа)">ДУНХУА</span>
+                        <span class="rounded bg-rose-500/20 px-1.5 py-0.2 text-[9px] font-bold text-rose-300 border border-rose-500/40" title={lang === 'en' ? 'Chinese animation (Donghua)' : 'Китайская анимация (Дунхуа)'}>{lang === 'en' ? 'DONGHUA' : 'ДУНХУА'}</span>
                       {/if}
                       {#if item.is_dpp_diverse_pick}
-                        <span class="rounded bg-indigo-500/20 px-1.5 py-0.2 text-[9px] font-bold text-indigo-300 border border-indigo-500/40" title="DPP-выборка">DPP</span>
+                        <span class="rounded bg-indigo-500/20 px-1.5 py-0.2 text-[9px] font-bold text-indigo-300 border border-indigo-500/40" title={lang === 'en' ? 'DPP diverse pick' : 'DPP-выборка'}>DPP</span>
                       {/if}
                       {#if item.is_hidden_gem}
                         <span class="rounded bg-emerald-500/20 px-1.5 py-0.2 text-[9px] font-bold text-emerald-400 border border-emerald-500/40">GEM</span>
                       {/if}
                       {#if item.is_review_bombed}
-                        <span class="rounded bg-rose-500/20 px-1.5 py-0.2 text-[9px] font-bold text-rose-400 border border-rose-500/40" title="Аномальная поляризация оценок">WAR</span>
+                        <span class="rounded bg-rose-500/20 px-1.5 py-0.2 text-[9px] font-bold text-rose-400 border border-rose-500/40" title={lang === 'en' ? 'High score polarization' : 'Аномальная поляризация оценок'}>WAR</span>
                       {/if}
                     </div>
                     <button
@@ -224,7 +224,7 @@
                         CQI {(item.cqi_rank ?? item.cqi)?.toFixed(2)}
                       </span>
                       <span class="text-slate-400">MAL {item.mal_score?.toFixed(2)}</span>
-                      <span class={displayDelta(item) > 0.001 ? 'text-emerald-400 font-semibold' : displayDelta(item) < -0.001 ? 'text-rose-400 font-semibold' : 'text-slate-500'}>
+                      <span class={displayDelta(item) > 0.001 ? 'text-emerald-400 font-semibold' : displayDelta(item) < -0.001 ? 'text-rose-400 font-semibold' : 'text-slate-400'}>
                         {displayDelta(item) > 0.001 ? '+' : ''}{displayDelta(item).toFixed(2)}
                       </span>
                     </div>
@@ -234,16 +234,16 @@
 
               <!-- Honest CQI_rank + Point Forecast & 95% CI (2-decimal consistent precision) -->
               <td class="py-3 px-2.5 text-right whitespace-nowrap">
-                <div class="inline-flex items-center justify-end gap-1 font-mono text-base font-extrabold text-indigo-400" title={item.ci_95 ? `Ранг CQI: ${(item.cqi_rank ?? item.cqi)?.toFixed(2)} | Прогноз: ${item.cqi?.toFixed(2)} (95% ДИ: [${item.ci_95[0]?.toFixed(2)}, ${item.ci_95[1]?.toFixed(2)}], возраст: ${item.age_months ?? '—'} мес.)` : 'Консервативный ранжирующий скор CQI_rank'}>
+                <div class="inline-flex items-center justify-end gap-1 font-mono text-base font-extrabold text-indigo-400" title={item.ci_95 ? (lang === 'en' ? `CQI rank: ${(item.cqi_rank ?? item.cqi)?.toFixed(2)} | Forecast: ${item.cqi?.toFixed(2)} (95% CI: [${item.ci_95[0]?.toFixed(2)}, ${item.ci_95[1]?.toFixed(2)}], age: ${item.age_months ?? '—'} mo.)` : `Ранг CQI: ${(item.cqi_rank ?? item.cqi)?.toFixed(2)} | Прогноз: ${item.cqi?.toFixed(2)} (95% ДИ: [${item.ci_95[0]?.toFixed(2)}, ${item.ci_95[1]?.toFixed(2)}], возраст: ${item.age_months ?? '—'} мес.)`) : (lang === 'en' ? 'Conservative ranking score CQI_rank' : 'Консервативный ранжирующий скор CQI_rank')}>
                   {#if showForecastRow(item)}
-                    <span class="text-xs text-amber-400" title={`Повышенная неопределённость оценки (возраст: ${item.age_months ?? '—'} мес.)`}>⏳</span>
+                    <span class="text-xs text-amber-400" title={lang === 'en' ? `Higher score uncertainty (age: ${item.age_months ?? '—'} mo.)` : `Повышенная неопределённость оценки (возраст: ${item.age_months ?? '—'} мес.)`}>⏳</span>
                   {/if}
                   <span>{(item.cqi_rank ?? item.cqi)?.toFixed(2)}</span>
                 </div>
                 {#if showForecastRow(item)}
                   {@const halfCi = item.ci_95 ? (item.ci_95[1] - item.ci_95[0]) / 2.0 : null}
-                  <div class="font-mono text-[10px] text-slate-400 whitespace-nowrap" title={item.ci_95 ? `95% ДИ прогноза: [${item.ci_95[0]?.toFixed(2)}, ${item.ci_95[1]?.toFixed(2)}]` : ''}>
-                    прогноз {item.cqi?.toFixed(2)}{halfCi !== null ? ` ± ${halfCi.toFixed(2)}` : ''}
+                  <div class="font-mono text-[10px] text-slate-400 whitespace-nowrap" title={item.ci_95 ? (lang === 'en' ? `95% forecast CI: [${item.ci_95[0]?.toFixed(2)}, ${item.ci_95[1]?.toFixed(2)}]` : `95% ДИ прогноза: [${item.ci_95[0]?.toFixed(2)}, ${item.ci_95[1]?.toFixed(2)}]`) : ''}>
+                    {lang === 'en' ? 'est.' : 'прогноз'} {item.cqi?.toFixed(2)}{halfCi !== null ? ` ± ${halfCi.toFixed(2)}` : ''}
                   </div>
                 {/if}
               </td>
@@ -255,13 +255,13 @@
                   <div class="inline-flex items-center gap-1">
                     <span class="font-bold text-slate-200">#{item.kemeny_rank}</span>
                     {#if rankDiff !== 0}
-                      <span class="text-[9px] font-bold px-1 rounded {rankDiff > 0 ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/40' : 'bg-rose-950 text-rose-400 border border-rose-800/40'}" title="Разница Kemeny vs CQI">
+                      <span class="text-[9px] font-bold px-1 rounded {rankDiff > 0 ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/40' : 'bg-rose-950 text-rose-400 border border-rose-800/40'}" title={lang === 'en' ? 'Kemeny vs CQI diff' : 'Разница Kemeny vs CQI'}>
                         {rankDiff > 0 ? '▲' : '▼'}{Math.abs(rankDiff)}
                       </span>
                     {/if}
                   </div>
                 {:else}
-                  <span class="text-slate-500 text-xs">—</span>
+                  <span class="text-slate-400 text-xs">—</span>
                 {/if}
               </td>
 
@@ -271,7 +271,7 @@
               </td>
 
               <!-- Delta (synced with displayed score to eliminate 0.01 rounding mismatch) -->
-              <td class="py-3 px-2.5 text-right font-mono font-semibold whitespace-nowrap" title={`Дельта прогноза к MAL: ${(item.delta ?? 0) > 0 ? '+' : ''}${(item.delta ?? 0).toFixed(3)}`}>
+              <td class="py-3 px-2.5 text-right font-mono font-semibold whitespace-nowrap" title={lang === 'en' ? `Forecast delta vs MAL: ${(item.delta ?? 0) > 0 ? '+' : ''}${(item.delta ?? 0).toFixed(3)}` : `Дельта прогноза к MAL: ${(item.delta ?? 0) > 0 ? '+' : ''}${(item.delta ?? 0).toFixed(3)}`}>
                 <span class={displayDelta(item) > 0.001 ? 'text-emerald-400' : displayDelta(item) < -0.001 ? 'text-rose-400' : 'text-slate-400'}>
                   {displayDelta(item) > 0.001 ? '+' : ''}{displayDelta(item).toFixed(2)}
                 </span>
@@ -280,13 +280,13 @@
               <!-- Retention -->
               <td class="py-3 px-2.5 text-center font-mono whitespace-nowrap">
                 <div class="font-semibold text-slate-200">{item.retention?.retention_rate}%</div>
-                <div class="text-[10px] text-slate-500">drop {item.retention?.drop_rate}%</div>
+                <div class="text-[10px] text-slate-400">drop {item.retention?.drop_rate}%</div>
               </td>
 
               <!-- Cultural CRI -->
               <td class="py-3 px-2.5 text-center whitespace-nowrap">
                 <span class="inline-block rounded-md bg-slate-800/80 px-2 py-0.5 font-mono text-[10px] text-slate-300 border border-slate-700/60 whitespace-nowrap">
-                  {cleanBadgeText(item.cultural?.badge) || 'CRI 1.00'}
+                  {formatCulturalBadge(item.cultural?.badge, lang) || 'CRI 1.00'}
                 </span>
               </td>
 
@@ -294,10 +294,10 @@
               <td class="py-3 px-2.5 text-center max-w-[160px]">
                 {#if item.edt}
                   <span class="inline-block rounded-md px-2 py-1 text-[10px] leading-snug font-medium {item.edt.edt_regime === 'POSITIVE_DISCONFIRMATION' ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-800/60' : item.edt.edt_regime === 'NEGATIVE_DISCONFIRMATION' ? 'bg-rose-950/60 text-rose-300 border border-rose-800/60' : 'bg-slate-800 text-slate-300 border border-slate-700'}">
-                    {cleanBadgeText(item.edt.status_badge)}
+                    {formatEdtBadge(item.edt.status_badge, lang)}
                   </span>
                 {:else}
-                  <span class="text-slate-500 text-[10px]">—</span>
+                  <span class="text-slate-400 text-[10px]">—</span>
                 {/if}
               </td>
 
@@ -308,7 +308,7 @@
                   <button
                     type="button"
                     onclick={() => onToggleBookmark && onToggleBookmark(item.id)}
-                    title={isBookmarked ? "Удалить из закладок" : "В закладки"}
+                    title={isBookmarked ? (lang === 'en' ? 'Remove bookmark' : 'Удалить из закладок') : (lang === 'en' ? 'Bookmark' : 'В закладки')}
                     class="p-1.5 rounded-lg border transition cursor-pointer {isBookmarked ? 'bg-amber-400/20 text-amber-300 border-amber-400/40' : 'bg-slate-800/60 text-slate-400 border-slate-700/60 hover:text-white'}"
                   >
                     <svg class="w-3.5 h-3.5" fill={isBookmarked ? "currentColor" : "none"} stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
@@ -318,7 +318,7 @@
                   <button
                     type="button"
                     onclick={() => onToggleCompare && onToggleCompare(item.id)}
-                    title={isCompared ? "Убрать из сравнения" : "Сравнить 1v1"}
+                    title={isCompared ? (lang === 'en' ? 'Remove from compare' : 'Убрать из сравнения') : (lang === 'en' ? 'Compare 1v1' : 'Сравнить 1v1')}
                     class="p-1.5 rounded-lg border transition cursor-pointer {isCompared ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40' : 'bg-slate-800/60 text-slate-400 border-slate-700/60 hover:text-white'}"
                   >
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
@@ -328,7 +328,7 @@
                   <button
                     type="button"
                     onclick={() => onSelectAnime && onSelectAnime(item)}
-                    title="Подробный аудит"
+                    title={lang === 'en' ? 'Detailed audit' : 'Подробный аудит'}
                     class="p-1.5 rounded-lg bg-indigo-600/80 text-white hover:bg-indigo-500 transition shadow-sm cursor-pointer"
                   >
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>

@@ -7,8 +7,8 @@ export const FORMULA_TABS = [
 
 export const FORMULA_SPECS = {
   core: {
-    badge: 'КУРАТОРСКИЙ CQI v1.9',
-    title: 'Кураторский CQI v1.9 (ядро v1.2 • 5 платформ • LLM-ABSA v2)',
+    badge: 'КУРАТОРСКИЙ CQI v1.10',
+    title: 'Кураторский CQI v1.10 (ядро v1.2 • 5 платформ • 2-Model ABSA)',
     summary: 'Отвечает на вопрос «что считают великим взыскательные зрители по всему миру?»: асимметричный кластер знатоков (MAL, AniList, Bangumi, AniDB, Filmarks), очистка Passion от гейтвей-эффекта, индекс непопсового гения по гистограммам 1–10, лифт нишевых шедевров и центрирование строгости рецензентов.',
     metaLines: ['5 платформ: MAL / AL / BGM / AniDB / FM', 'Знатоки 65% (до 75%) • 4-й пресет «Голос критиков» (58%)', 'LLM-ABSA balanced_v2 (без Ref MAL) + AniList теги'],
     theme: 'emerald',

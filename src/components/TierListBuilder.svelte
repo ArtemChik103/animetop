@@ -1,31 +1,32 @@
 <script>
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { handleImageError, resolvePosterUrl } from '../utils/imageFallback.js';
   import { loadLang } from '../utils/i18n.js';
 
-  let { items = [] } = $props();
+  let { items = [], totalCount = 0 } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+  let allItems = $state(untrack(() => items));
   let lang = $state('ru');
   let query = $state('');
   let activeTier = $state('S');
   let toast = $state('');
 
   const TIERS = [
-    { id: 'S', label: 'S', bg: '#e11d48', descRu: 'Шедевры', descEn: 'Masterpieces' },
-    { id: 'A', label: 'A', bg: '#f59e0b', descRu: 'Отлично', descEn: 'Great' },
-    { id: 'B', label: 'B', bg: '#10b981', descRu: 'Хорошо', descEn: 'Good' },
-    { id: 'C', label: 'C', bg: '#3b82f6', descRu: 'Норм', descEn: 'Solid' },
-    { id: 'D', label: 'D', bg: '#64748b', descRu: 'Мимо', descEn: 'Skip' },
+    { id: 'S', label: 'S', bg: '#be123c', descRu: 'Шедевры', descEn: 'Masterpieces' },
+    { id: 'A', label: 'A', bg: '#92400e', descRu: 'Отлично', descEn: 'Great' },
+    { id: 'B', label: 'B', bg: '#047857', descRu: 'Хорошо', descEn: 'Good' },
+    { id: 'C', label: 'C', bg: '#1d4ed8', descRu: 'Норм', descEn: 'Solid' },
+    { id: 'D', label: 'D', bg: '#475569', descRu: 'Мимо', descEn: 'Skip' },
   ];
 
   /** @type {Record<string, string[]>} */
   let tiers = $state({ S: [], A: [], B: [], C: [], D: [] });
-  const byId = $derived(new Map(items.map((x) => [String(x.mal_id || x.id), x])));
+  const byId = $derived(new Map(allItems.map((x) => [String(x.mal_id || x.id), x])));
   const placedIds = $derived(new Set(Object.values(tiers).flat()));
 
   const pool = $derived.by(() => {
     const q = query.trim().toLowerCase();
-    return items
+    return allItems
       .filter((it) => {
         const id = String(it.mal_id || it.id);
         if (placedIds.has(id)) return false;
@@ -79,10 +80,10 @@
         added++;
       }
       if (added === 0) {
-        // Fallback: seed Top-15 by Honest CQI
-        items.slice(0, 5).forEach((it) => next.S.push(String(it.mal_id || it.id)));
-        items.slice(5, 11).forEach((it) => next.A.push(String(it.mal_id || it.id)));
-        items.slice(11, 16).forEach((it) => next.B.push(String(it.mal_id || it.id)));
+        // Fallback: seed Top-16 by Honest CQI
+        allItems.slice(0, 5).forEach((it) => next.S.push(String(it.mal_id || it.id)));
+        allItems.slice(5, 11).forEach((it) => next.A.push(String(it.mal_id || it.id)));
+        allItems.slice(11, 16).forEach((it) => next.B.push(String(it.mal_id || it.id)));
         toast = lang === 'en' ? 'Seeded from Honest CQI Top-16' : 'Заполнено из Топ-16 Honest CQI';
       } else {
         toast = lang === 'en' ? `Filled ${added} rated titles!` : `Добавлено оценок: ${added}!`;
@@ -165,10 +166,21 @@
     setTimeout(() => { toast = ''; }, 2400);
   }
 
-  onMount(() => {
+  onMount(async () => {
     lang = loadLang();
     const onLang = (e) => { if (e?.detail === 'en' || e?.detail === 'ru') lang = e.detail; };
     window.addEventListener('animetop-lang-change', onLang);
+    if (!totalCount || allItems.length < totalCount) {
+      try {
+        const res = await fetch(`${basePrefix}/data/catalog_lite.json`);
+        if (res.ok) {
+          const full = await res.json();
+          if (Array.isArray(full) && full.length > allItems.length) {
+            allItems = full;
+          }
+        }
+      } catch { /* ignore */ }
+    }
     try {
       const saved = JSON.parse(localStorage.getItem('animetop_tierlist_v1') || 'null');
       if (saved && typeof saved === 'object') {
@@ -202,7 +214,7 @@
       <button type="button" onclick={autoFillWatchlist} class="rounded-xl border border-indigo-500/50 bg-indigo-950/60 hover:bg-indigo-900/60 px-3 py-1.5 font-semibold text-indigo-200 cursor-pointer">
         {lang === 'en' ? 'Auto-fill (Watchlist / Top-16)' : 'Автозаполнить (Оценки / Топ-16)'}
       </button>
-      <button type="button" onclick={exportPng} class="rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3.5 py-1.5 font-bold text-white cursor-pointer">
+      <button type="button" onclick={exportPng} class="rounded-xl bg-emerald-700 hover:bg-emerald-600 px-3.5 py-1.5 font-bold text-white cursor-pointer">
         {toast || (lang === 'en' ? 'Export PNG 1200×630' : 'Скачать PNG 1200×630')}
       </button>
       <button type="button" onclick={clearAll} class="rounded-xl border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1.5 text-slate-300 cursor-pointer">
@@ -217,7 +229,7 @@
       <div class="flex items-stretch rounded-2xl border border-slate-800 bg-slate-900/90 overflow-hidden min-h-[104px]">
         <div style={`background:${t.bg}`} class="w-20 shrink-0 flex flex-col items-center justify-center text-white font-black">
           <span class="text-2xl">{t.label}</span>
-          <span class="text-[9px] font-semibold opacity-90">{lang === 'en' ? t.descEn : t.descRu}</span>
+          <span class="text-[9px] font-semibold">{lang === 'en' ? t.descEn : t.descRu}</span>
         </div>
         <div class="flex-1 flex flex-wrap gap-2 p-2.5 items-center">
           {#each tiers[t.id] || [] as id (id)}
@@ -234,7 +246,7 @@
               </button>
             {/if}
           {:else}
-            <span class="text-xs text-slate-600 px-2">{lang === 'en' ? 'Click any poster below to add' : 'Нажмите на постер ниже, чтобы добавить'}</span>
+            <span class="text-xs text-slate-400 px-2">{lang === 'en' ? 'Click any poster below to add' : 'Нажмите на постер ниже, чтобы добавить'}</span>
           {/each}
         </div>
       </div>

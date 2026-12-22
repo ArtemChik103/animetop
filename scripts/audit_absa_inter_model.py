@@ -108,6 +108,8 @@ def _call_gemini_batch(api_key: str, prompt: str) -> Dict[str, Dict[str, Optiona
             if he.code in (429, 500, 502, 503, 504) and attempt < 4:
                 time.sleep(3.0 * (attempt + 1))
                 continue
+            if he.code == 400:
+                print(f"    HTTP 400 body: {he.read().decode('utf-8', 'ignore')[:220]}", flush=True)
             raise
         except Exception:
             if attempt >= 4:
@@ -250,7 +252,20 @@ def main() -> None:
             revs_block = "\n---\n".join(rev_map[mid][:6])[:2100]
             sections.append(f"=== MAL_ID: {mid} | Anime: {it.get('en')} | Genres: {genres} ===\n{revs_block}")
         prompt = "\n\n".join(sections)
-        res = _call_gemini_batch(api_key, prompt)
+        try:
+            res = _call_gemini_batch(api_key, prompt)
+        except urllib.error.HTTPError as he:
+            if he.code != 400:
+                raise
+            print(f"  Batch {i // bs + 1}: HTTP 400, retrying {len(batch)} items individually...", flush=True)
+            res = {}
+            for mid, sec in zip(batch, sections, strict=True):
+                try:
+                    sub = _call_gemini_batch(api_key, sec)
+                    res.update(sub)
+                except Exception as exc:
+                    print(f"    SKIP {mid}: {exc}", flush=True)
+                time.sleep(0.25)
         for mid in batch:
             if mid in res:
                 gem_cache[mid] = res[mid]

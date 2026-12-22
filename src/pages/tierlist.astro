@@ -4,7 +4,8 @@ import TierListBuilder from '../components/TierListBuilder.svelte';
 import catalogIndex from '../../public/data/catalog_index.json';
 
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
-const leanItems = catalogIndex.map((it: any) => ({
+// Slim SSR slice keeps /tierlist/ HTML tiny (~40 KB); TierListBuilder hydrates catalog_lite.json on mount.
+const leanItems = catalogIndex.slice(0, 36).map((it: any) => ({
   id: it.id,
   mal_id: it.mal_id,
   en: it.en,
@@ -43,6 +44,6 @@ const leanItems = catalogIndex.map((it: any) => ({
       </p>
     </div>
 
-    <TierListBuilder client:load items={leanItems} />
+    <TierListBuilder client:load items={leanItems} totalCount={catalogIndex.length} />
   </main>
 </Layout>

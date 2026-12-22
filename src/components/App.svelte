@@ -8,7 +8,7 @@
   import SmartToolbar from './SmartToolbar.svelte';
   import LeaderboardTable from './LeaderboardTable.svelte';
 
-  let { initialData = [], manifest = [], initialRankDiff = null } = $props();
+  let { initialData = [], manifest = [], initialRankDiff = null, initialLang = 'ru' } = $props();
 
   let activeCollectionId = $state('2026-summer');
   let collectionsCache = $state({ '2026-summer': untrack(() => initialData) });
@@ -33,7 +33,7 @@
   let watchlist = $state({ entries: {}, updatedAt: null });
   let shareToast = $state('');
   let urlReady = $state(false);
-  let lang = $state('ru');
+  let lang = $state(untrack(() => (initialLang === 'en' ? 'en' : 'ru')));
   let rankDiff = $state(untrack(() => initialRankDiff));
 
   function toggleLang() {
@@ -170,7 +170,11 @@
   }
 
   onMount(async () => {
-    lang = loadLang();
+    if (initialLang !== 'en') {
+      lang = loadLang();
+    } else {
+      lang = 'en';
+    }
     watchlist = loadWatchlist();
     if (typeof window !== 'undefined' && (window.location.hash || '').includes('taste=')) {
       isWatchlistOpen = true;
@@ -284,7 +288,7 @@
     if (navigator.clipboard?.writeText && url) {
       navigator.clipboard.writeText(url).catch(() => {});
     }
-    shareToast = 'Ссылка скопирована!';
+    shareToast = lang === 'en' ? 'Link copied!' : 'Ссылка скопирована!';
     if (shareToastTimer) clearTimeout(shareToastTimer);
     shareToastTimer = setTimeout(() => { shareToast = ''; }, 2400);
   }
@@ -327,7 +331,9 @@
       }
     } catch (e) {
       console.error("Failed to load collection", id, e);
-      loadError = `Не удалось загрузить коллекцию (${id}). Проверьте наличие файла данных.`;
+      loadError = lang === 'en'
+        ? `Failed to load collection (${id}). Check that the data file exists.`
+        : `Не удалось загрузить коллекцию (${id}). Проверьте наличие файла данных.`;
     } finally {
       isLoadingCollection = false;
     }
@@ -588,7 +594,7 @@
     {#if loadError}
  <div class="rounded-2xl border border-rose-500/40 bg-rose-950/50 px-4 py-3 text-xs text-rose-200 flex items-center justify-between">
  <span>{loadError}</span>
- <button type="button" onclick={() => loadError = ''} aria-label="Скрыть уведомление об ошибке" class="text-rose-300 hover:text-white font-bold px-2">×</button>
+ <button type="button" onclick={() => loadError = ''} aria-label={lang === 'en' ? 'Dismiss error' : 'Скрыть уведомление об ошибке'} class="text-rose-300 hover:text-white font-bold px-2">×</button>
  </div>
     {/if}
  <!-- Hero Banner / Stats Summary -->
@@ -597,7 +603,7 @@
  <div class="absolute inset-0 bg-[#080c14]/75 backdrop-blur-xs flex items-center justify-center z-20">
  <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-900/90 border border-indigo-500/50 shadow-2xl">
  <span class="inline-block w-4 h-4 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin"></span>
- <span class="text-xs font-bold text-emerald-300">Загрузка данных Honest CQI ({activeManifestItem.label})...</span>
+ <span class="text-xs font-bold text-emerald-300">{lang === 'en' ? `Loading Honest CQI (${activeManifestItem.label_en || activeManifestItem.label})...` : `Загрузка данных Honest CQI (${activeManifestItem.label})...`}</span>
  </div>
  </div>
       {/if}
@@ -633,18 +639,20 @@
   <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-slate-800/80 pt-5">
     <div class="rounded-xl bg-slate-950/60 p-3 border border-slate-800/80">
       <div class="text-[10px] uppercase font-bold text-slate-400">{tr(lang, 'analyzed')}</div>
-      <div class="text-xl font-black text-white mt-0.5 font-mono">{animeList.length} {pluralizeTitles(animeList.length)}</div>
+      <div class="text-xl font-black text-white mt-0.5 font-mono">{animeList.length} {pluralizeTitles(animeList.length, lang)}</div>
     </div>
     <div class="rounded-xl bg-slate-950/60 p-3 border border-slate-800/80">
       <div class="text-[10px] uppercase font-bold text-slate-400">{tr(lang, 'leader')}</div>
-      <div class="text-sm font-black text-amber-400 mt-1 font-mono truncate" title={presetRankedList[0]?.ru || presetRankedList[0]?.en || activeManifestItem.top_title}>
-        {presetRankedList[0]?.ru || presetRankedList[0]?.en || activeManifestItem.top_title || 'N/A'}
+      <div class="text-sm font-black text-amber-400 mt-1 font-mono truncate" title={lang === 'en' ? (presetRankedList[0]?.en || activeManifestItem.top_title) : (presetRankedList[0]?.ru || presetRankedList[0]?.en || activeManifestItem.top_title)}>
+        {lang === 'en'
+          ? (presetRankedList[0]?.en || activeManifestItem.top_title || 'N/A')
+          : (presetRankedList[0]?.ru || presetRankedList[0]?.en || activeManifestItem.top_title || 'N/A')}
       </div>
     </div>
     <div class="rounded-xl bg-slate-950/60 p-3 border border-slate-800/80">
       <div class="text-[10px] uppercase font-bold text-slate-400">{tr(lang, 'dppPick')}</div>
       <div class="text-xl font-black text-emerald-400 mt-0.5 font-mono">
-        {dppCount} {pluralizeTitles(dppCount)}
+        {dppCount} {pluralizeTitles(dppCount, lang)}
       </div>
     </div>
     <div class="rounded-xl bg-slate-950/60 p-3 border border-slate-800/80">
@@ -735,14 +743,16 @@
   {#if hasCustomWeights(customWeights) && customWeights}
     <div class="rounded-2xl border border-amber-600/50 bg-amber-950/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
       <span class="text-amber-200 font-medium font-mono">
-        Кастомные веса What-If: рецензии {customWeights.wRev.toFixed(2)}× • кураторство {customWeights.wCur.toFixed(2)}× • воронка сиквелов {Math.round(customWeights.wSeq * 100)}%
+        {lang === 'en'
+          ? `What-If custom weights: reviews ${customWeights.wRev.toFixed(2)}× • curation ${customWeights.wCur.toFixed(2)}× • sequel funnel ${Math.round(customWeights.wSeq * 100)}%`
+          : `Кастомные веса What-If: рецензии ${customWeights.wRev.toFixed(2)}× • кураторство ${customWeights.wCur.toFixed(2)}× • воронка сиквелов ${Math.round(customWeights.wSeq * 100)}%`}
       </span>
       <button
         type="button"
         onclick={() => { customWeights = null; }}
         class="rounded-lg border border-amber-500/50 bg-amber-900/60 hover:bg-amber-800 px-3 py-1 text-[11px] font-semibold text-white transition cursor-pointer"
       >
-        Сбросить к пресету
+        {lang === 'en' ? 'Reset to preset' : 'Сбросить к пресету'}
       </button>
     </div>
   {/if}
@@ -750,14 +760,16 @@
   {#if isPersonalized}
     <div class="rounded-2xl border border-indigo-600/50 bg-indigo-950/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
       <span class="text-indigo-200 font-medium">
-        Активна персональная сортировка по результатам квиза вкусов (Thompson Sampling).
+        {lang === 'en'
+          ? 'Personalized ranking active based on taste quiz (Thompson Sampling).'
+          : 'Активна персональная сортировка по результатам квиза вкусов (Thompson Sampling).'}
       </span>
       <button
         type="button"
         onclick={resetPersonalizedRanking}
         class="rounded-lg border border-indigo-500/50 bg-indigo-900/60 hover:bg-indigo-800 px-3 py-1 text-[11px] font-semibold text-white transition cursor-pointer"
       >
-        Вернуть порядок Honest CQI
+        {lang === 'en' ? 'Restore Honest CQI order' : 'Вернуть порядок Honest CQI'}
       </button>
     </div>
   {/if}
@@ -784,10 +796,10 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-extrabold text-slate-100">
-                Продолжающиеся долгострои сезона ({seasonalLongRunningList.length})
+                {lang === 'en' ? `Continuing long-running titles (${seasonalLongRunningList.length})` : `Продолжающиеся долгострои сезона (${seasonalLongRunningList.length})`}
               </h3>
               <p class="text-[11px] text-slate-400">
-                Сериалы в эфире больше 12 месяцев — вынесены отдельно, чтобы не перекрывать новинки сезона.
+                {lang === 'en' ? 'Series airing for over 12 months — grouped separately so seasonal premieres stay clear.' : 'Сериалы в эфире больше 12 месяцев — вынесены отдельно, чтобы не перекрывать новинки сезона.'}
               </p>
             </div>
             <button
@@ -795,7 +807,7 @@
               onclick={() => { newOnly = false; }}
               class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1.5 text-[11px] font-semibold text-slate-300 cursor-pointer"
             >
-              Вернуть в общую таблицу
+              {lang === 'en' ? 'Show in main table' : 'Вернуть в общую таблицу'}
             </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -1045,10 +1057,10 @@
  <footer class="mt-16 border-t border-slate-800/80 bg-slate-950 py-8 text-center text-xs text-slate-500">
  <div class="max-w-7xl mx-auto px-4 space-y-2">
  <p class="font-medium text-slate-400">
-        AnimeTop • Honest CQI • Стек: Astro + Svelte 5 + Tailwind CSS • Python & Pytest
+        {lang === 'en' ? 'AnimeTop • Honest CQI • Stack: Astro + Svelte 5 + Tailwind CSS • Python & Pytest' : 'AnimeTop • Honest CQI • Стек: Astro + Svelte 5 + Tailwind CSS • Python & Pytest'}
  </p>
- <p class="text-[11px] text-slate-600">
-        Разработано для объективного аудита аниме-сезонов. Все права на постеры и названия принадлежат их правообладателям.
+ <p class="text-[11px] text-slate-400">
+        {lang === 'en' ? 'Built for objective seasonal anime auditing. All poster and title rights belong to their respective owners.' : 'Разработано для объективного аудита аниме-сезонов. Все права на постеры и названия принадлежат их правообладателям.'}
  </p>
  </div>
  </footer>

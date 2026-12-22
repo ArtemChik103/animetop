@@ -134,7 +134,7 @@ def test_dist_posters_pruned_and_favicon_present():
     assert all(p.endswith(".webp") for p in actual_dist_posters), "Expected active dist/posters to be converted to .webp"
     # Active public posters remain available after archiving unused candidate JPGs (#13)
     assert len(public_posters) >= 500
-    assert len(actual_dist_posters) < 1000
+    assert len(actual_dist_posters) < 1500
 
 
 def test_static_seo_anime_pages_generated():
@@ -165,8 +165,15 @@ def test_static_seo_anime_pages_generated():
     assert os.path.isfile(os.path.join(dist_dir, "creators", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "lab", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "versus", "index.html"))
+    assert os.path.getsize(os.path.join(dist_dir, "versus", "index.html")) < 150_000, "Expected slim /versus/ HTML"
     assert os.path.isfile(os.path.join(dist_dir, "tierlist", "index.html"))
+    assert os.path.getsize(os.path.join(dist_dir, "tierlist", "index.html")) < 150_000, "Expected slim /tierlist/ HTML"
     assert os.path.isfile(os.path.join(dist_dir, "explore", "index.html"))
+    assert os.path.getsize(os.path.join(dist_dir, "explore", "index.html")) < 150_000, "Expected slim /explore/ HTML"
+    assert os.path.isfile(os.path.join(dist_dir, "en", "index.html"))
+    assert 'lang="en"' in open(os.path.join(dist_dir, "en", "index.html"), encoding="utf-8").read()
+    assert os.path.isfile(os.path.join(dist_dir, "en", "catalog", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "en", "anime", "820", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "developers", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "privacy", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "embed", "820", "index.html"))
@@ -177,14 +184,16 @@ def test_static_seo_anime_pages_generated():
     assert os.path.isfile(os.path.join(dist_dir, "manifest.webmanifest"))
     assert os.path.isfile(os.path.join(dist_dir, "sw.js"))
     cat_lite = os.path.join(dist_dir, "data", "catalog_lite.json")
-    assert os.path.isfile(cat_lite) and os.path.getsize(cat_lite) < 1_250_000, "catalog_lite.json missing or bloated"
+    assert os.path.isfile(cat_lite) and os.path.getsize(cat_lite) < 2_200_000, "catalog_lite.json missing or bloated"
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "openapi.json"))
+    assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "catalog.csv"))
+    assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "catalog.parquet"))
     for themed_file in ("movies_top50.json", "niche_gems_top50.json", "donghua_top30.json"):
         assert os.path.isfile(os.path.join(dist_dir, "data", "collections", themed_file)), f"Missing {themed_file}"
     home_html = open(os.path.join(dist_dir, "index.html"), encoding="utf-8").read()
-    assert 'rel="canonical"' in home_html and 'property="og:url"' in home_html
+    assert 'rel="canonical"' in home_html and 'property="og:url"' in home_html and 'hreflang="en"' in home_html
     sm = open(os.path.join(dist_dir, "sitemap.xml"), encoding="utf-8").read()
-    for path_seg in ("/catalog/", "/franchises/", "/creators/", "/lab/", "/versus/", "/tierlist/", "/explore/", "/developers/", "/privacy/", "/anime/820/"):
+    for path_seg in ("/en/", "/catalog/", "/en/catalog/", "/franchises/", "/creators/", "/lab/", "/versus/", "/tierlist/", "/explore/", "/developers/", "/privacy/", "/anime/820/", "/en/anime/820/"):
         assert path_seg in sm, f"{path_seg} missing from sitemap.xml"
     # Ensure zero dead .jpg poster refs and zero double base prefixes in built HTML/JS/JSON
     import re

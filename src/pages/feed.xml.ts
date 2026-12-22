@@ -56,6 +56,13 @@ export async function GET() {
       pubDate: updatedDate,
     });
   }
+  items.push({
+    title: `Open Lab: Top-15 Rank Trajectory & ABSA Ensemble`,
+    link: `${urlBase}/lab/#rank-trajectory`,
+    guid: `animetop-lab-trajectory-${rankDiff.updated_at}`,
+    desc: `Weekly Top-15 Honest CQI rank trajectory bump chart, Pareto curves, and inter-model ABSA reliability.`,
+    pubDate: updatedDate,
+  });
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">

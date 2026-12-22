@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import App from '../../components/App.svelte';
+import animeData from '../../../public/data/collections/season_2026_summer.json';
+import manifest from '../../../public/data/collections_manifest.json';
+import rankDiffData from '../../../public/data/rank_diff.json';
+
+const ssrInitialData = animeData.map((it: any) => ({
+  id: it.id,
+  rank: it.rank,
+  en: it.en,
+  ru: it.ru,
+  jp: it.jp,
+  poster: it.poster,
+  image: it.image,
+  studio: it.studio,
+  format_type: it.format_type,
+  category: it.category,
+  genres: it.genres,
+  primary_genre: it.primary_genre,
+  country: it.country,
+  is_donghua: it.is_donghua,
+  is_dpp_diverse_pick: it.is_dpp_diverse_pick,
+  is_hidden_gem: it.is_hidden_gem,
+  is_review_bombed: it.is_review_bombed,
+  is_curated_top20: it.is_curated_top20,
+  cross_sigma: it.cross_sigma,
+  cqi: it.cqi,
+  cqi_rank: it.cqi_rank,
+  ci_95: it.ci_95,
+  sigma_age: it.sigma_age,
+  age_months: it.age_months,
+  passion_ratio: it.passion_ratio,
+  passion_z: it.passion_z,
+  peak_excess: it.peak_excess,
+  niche_adj: it.niche_adj,
+  preset_scores: it.preset_scores
+    ? Object.fromEntries(
+        Object.entries(it.preset_scores).map(([k, v]: [string, any]) => [
+          k,
+          { cqi: v?.cqi, cqi_rank: v?.cqi_rank, delta: v?.delta },
+        ])
+      )
+    : undefined,
+  kemeny_rank: it.kemeny_rank,
+  mal_score: it.mal_score,
+  delta: it.delta,
+  sequel_info: it.sequel_info
+    ? {
+        is_sequel: Boolean(it.sequel_info.is_sequel),
+        franchise_id: it.sequel_info.franchise_id,
+        root_title: it.sequel_info.root_title,
+        discount: it.sequel_info.discount,
+      }
+    : undefined,
+  retention: it.retention ? { retention_rate: it.retention.retention_rate } : undefined,
+  cultural: it.cultural ? { badge: it.cultural.badge } : undefined,
+  edt: it.edt ? { edt_regime: it.edt.edt_regime, status_badge: it.edt.status_badge } : undefined,
+}));
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const allTimeCount = manifest.find((m: any) => m.id === 'all-time')?.items_count || 400;
+---
+
+<Layout
+  title={`AnimeTop | Honest CQI — Anime Season Audit & All-Time Top-${allTimeCount}`}
+  description="Interactive anime audit dashboard built with Astro, Svelte 5 & Tailwind CSS. Honest CQI: zero-drift 5-platform calibration, sequel funnel adjustment, temporal Bayes, and two-model blind ABSA."
+  preloadPoster={ssrInitialData[0]?.poster || ""}
+  ogImage={`${basePrefix}/og/home.jpg`}
+  lang="en"
+  alternates={{ ru: `${basePrefix}/`, en: `${basePrefix}/en/` }}
+>
+ <App client:load initialData={ssrInitialData} manifest={manifest} initialRankDiff={rankDiffData} initialLang="en" />
+</Layout>

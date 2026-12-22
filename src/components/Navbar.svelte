@@ -129,7 +129,7 @@
       />
 
       <div class="hidden 2xl:flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-400">
-        <span>{tr(lang, 'auditLabel')}: <strong class="text-white font-mono">{animeList.length}</strong> {pluralizeTitles(animeList.length)}</span>
+        <span>{tr(lang, 'auditLabel')}: <strong class="text-white font-mono">{animeList.length}</strong> {pluralizeTitles(animeList.length, lang)}</span>
       </div>
  </div>
 
@@ -165,8 +165,7 @@
         type="button"
         onclick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))}
         class="hidden sm:inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/90 hover:bg-slate-800 px-2 py-1.5 text-[10px] font-mono text-slate-300 transition cursor-pointer whitespace-nowrap"
-        title="Быстрый поиск по всем тайтлам (Ctrl+K)"
-        aria-label="Open quick command palette"
+        title={lang === 'en' ? 'Quick search across archive (Ctrl+K)' : 'Быстрый поиск по всем тайтлам (Ctrl+K)'}
       >
         <span>{tr(lang, 'quickSearch')}</span>
         <kbd class="rounded bg-slate-800 px-1 py-0.2 text-[9px] text-slate-400 border border-slate-700">^K</kbd>
@@ -176,7 +175,6 @@
         onclick={onToggleLang}
         class="inline-flex items-center rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2 py-1 sm:py-1.5 text-[11px] font-mono font-bold text-slate-200 transition cursor-pointer"
         title="Switch language RU / EN"
-        aria-label="Switch language"
       >
         {lang === 'ru' ? 'EN' : 'RU'}
       </button>

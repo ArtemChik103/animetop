@@ -2,17 +2,18 @@
   import { onMount, untrack } from 'svelte';
   import { loadLang } from '../utils/i18n.js';
 
-  let { items = [] } = $props();
+  let { items = [], totalCount = 0 } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+  let allItems = $state(untrack(() => items));
   let lang = $state('ru');
   let centerId = $state(untrack(() => String(items.find((x) => String(x.mal_id) === '19')?.mal_id || items[0]?.mal_id || '820')));
   let search = $state('');
   let genreFilter = $state('all');
 
   const AXES = ['plot', 'animation', 'sound', 'characters', 'pacing'];
-  const byId = $derived(new Map(items.map((x) => [String(x.mal_id || x.id), x])));
-  const center = $derived(byId.get(centerId) || items[0]);
-  const genres = $derived(Array.from(new Set(items.flatMap((x) => x.genres || []))).sort());
+  const byId = $derived(new Map(allItems.map((x) => [String(x.mal_id || x.id), x])));
+  const center = $derived(byId.get(centerId) || allItems[0]);
+  const genres = $derived(Array.from(new Set(allItems.flatMap((x) => x.genres || []))).sort());
 
   /** @param {any} it */
   function vec(it) {
@@ -54,7 +55,7 @@
   const neighbors = $derived.by(() => {
     if (!center) return [];
     const cid = String(center.mal_id || center.id);
-    return items
+    return allItems
       .filter((it) => {
         const id = String(it.mal_id || it.id);
         if (id === cid) return false;
@@ -83,13 +84,24 @@
   const searchHits = $derived.by(() => {
     const q = search.trim().toLowerCase();
     if (!q) return [];
-    return items.filter((it) => `${it.en || ''} ${it.ru || ''}`.toLowerCase().includes(q)).slice(0, 8);
+    return allItems.filter((it) => `${it.en || ''} ${it.ru || ''}`.toLowerCase().includes(q)).slice(0, 8);
   });
 
-  onMount(() => {
+  onMount(async () => {
     lang = loadLang();
     const onLang = (e) => { if (e?.detail === 'en' || e?.detail === 'ru') lang = e.detail; };
     window.addEventListener('animetop-lang-change', onLang);
+    if (!totalCount || allItems.length < totalCount) {
+      try {
+        const res = await fetch(`${basePrefix}/data/catalog_lite.json`);
+        if (res.ok) {
+          const full = await res.json();
+          if (Array.isArray(full) && full.length > allItems.length) {
+            allItems = full;
+          }
+        }
+      } catch { /* ignore */ }
+    }
     const qId = new URLSearchParams(window.location.search).get('id');
     if (qId && byId.has(qId)) centerId = qId;
     return () => window.removeEventListener('animetop-lang-change', onLang);

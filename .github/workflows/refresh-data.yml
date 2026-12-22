@@ -14,6 +14,11 @@ on:
         required: false
         type: boolean
         default: false
+      season_2027_winter:
+        description: 'Generate Winter 2027 candidates via AniList GraphQL'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -58,8 +63,14 @@ jobs:
             echo "Skipping timeline rebuild: data/real_mal_reviews.parquet not present (preserving committed cache)."
           fi
 
-      - name: Rebuild all 18 Honest CQI collections
-        run: python scripts/build_all_collections.py
+      - name: Optional Winter 2027 candidate pool generator
+        if: ${{ inputs.season_2027_winter == true }}
+        run: python scripts/fetch_season_candidates.py --season WINTER --year 2027 --limit 120 || true
+
+      - name: Rebuild all 18 Honest CQI collections & export CSV/Parquet
+        run: |
+          python scripts/build_all_collections.py
+          python scripts/export_dataset_tables.py
 
       - name: Update weekly rank snapshot, history archive & movers diff
         run: |

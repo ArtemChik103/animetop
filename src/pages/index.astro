@@ -63,10 +63,12 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 ---
 
 <Layout
-  title="AnimeTop | Honest CQI — аудит сезонов аниме (2020–2026 и Топ-400)"
+  title="AnimeTop | Honest CQI — аудит сезонов аниме (2020–2026 и Топ-500)"
   description="Интерактивный дашборд аудита аниме на Astro, Svelte 5 и Tailwind CSS. Honest CQI: робастная кросс-платформенная калибровка с нулевым сдвигом, воронка сиквелов, темпоральный байес и честный ABSA."
   preloadPoster={ssrInitialData[0]?.poster || ""}
   ogImage={`${basePrefix}/og/home.jpg`}
+  lang="ru"
+  alternates={{ ru: `${basePrefix}/`, en: `${basePrefix}/en/` }}
 >
  <App client:load initialData={ssrInitialData} manifest={manifest} initialRankDiff={rankDiffData} />
 </Layout>

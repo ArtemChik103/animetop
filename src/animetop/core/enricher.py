@@ -52,6 +52,7 @@ from .enricher_helpers import (
     attach_combined_reviews_detailed,
     classify_origin,
     compute_age_months,
+    load_absa_ensemble_cache,
     load_absa_llm_cache,
     load_aggregated_reviews_map,
     load_anidb_cache,
@@ -334,7 +335,9 @@ def _enrich_single_item(
     # 8. Honest ABSA: use offline LLM ABSA cache when present, else lexicon anchored to fixed Base_ref
     llm_absa_entry = absa_llm_cache.get(mal_id_str)
     if isinstance(llm_absa_entry, dict) and isinstance(llm_absa_entry.get("aspects"), dict):
-        llm_asp = llm_absa_entry["aspects"]
+        ens_entry = load_absa_ensemble_cache().get(mal_id_str)
+        use_ens = isinstance(ens_entry, dict) and isinstance(ens_entry.get("aspects"), dict)
+        llm_asp = ens_entry["aspects"] if (use_ens and ens_entry is not None) else llm_absa_entry["aspects"]
         llm_aspects_clean: Dict[str, Optional[float]] = {
             k: (round(float(llm_asp[k]), 2) if llm_asp.get(k) is not None else None)
             for k in ASPECT_KEYS
@@ -348,7 +351,12 @@ def _enrich_single_item(
                 for k in ASPECT_KEYS
             },
         }
-        new_it["absa_source"] = f"llm:{llm_absa_entry.get('model', 'cached')}"
+        if use_ens and ens_entry:
+            new_it["absa_source"] = "llm:ensemble(qwen+gemini_aligned)"
+            new_it["absa_models"] = list(ens_entry.get("absa_models") or ["qwen/qwen3.8-27b", "gemini-3.5-flash-lite"])
+            new_it["absa_disagreement"] = ens_entry.get("absa_disagreement")
+        else:
+            new_it["absa_source"] = f"llm:{llm_absa_entry.get('model', 'cached')}"
         new_it["absa_is_llm"] = True
         if llm_absa_entry.get("pros"):
             new_it["pros"] = list(llm_absa_entry["pros"])[:3]

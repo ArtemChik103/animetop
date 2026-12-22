@@ -174,14 +174,14 @@ const svgFallbackDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg x
               return (
                 <li class="flex items-center justify-between gap-2 text-xs rounded-lg bg-slate-950/60 hover:bg-slate-800/60 px-2.5 py-1.5 transition">
                   <div class="flex items-center gap-2 min-w-0">
-                    <span class="font-mono text-[10px] text-slate-500 w-5 shrink-0">{idx + 1}.</span>
+                    <span class="font-mono text-[10px] text-slate-400 w-5 shrink-0">{idx + 1}.</span>
                     <a
                       href={`${basePrefix}/anime/${mid}/`}
                       class="font-medium text-slate-200 hover:text-indigo-300 truncate"
                     >
                       {e.en}
                     </a>
-                    {e.year && <span class="text-[10px] font-mono text-slate-500 shrink-0">({e.year})</span>}
+                    {e.year && <span class="text-[10px] font-mono text-slate-400 shrink-0">({e.year})</span>}
                   </div>
                   <div class="flex items-center gap-2 font-mono text-[11px] shrink-0">
                     {disc < -0.005 && (

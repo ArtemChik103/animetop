@@ -190,6 +190,18 @@ def load_absa_llm_cache() -> Dict[str, Dict[str, Any]]:
 
 
 @lru_cache(maxsize=1)
+def _load_absa_ensemble_cache_cached() -> Dict[str, Dict[str, Any]]:
+    data = _load_first_existing_json(os.path.join("data", "absa_ensemble_cache.json"))
+    if isinstance(data, dict) and isinstance(data.get("titles"), dict):
+        return data["titles"]
+    return {}
+
+
+def load_absa_ensemble_cache() -> Dict[str, Dict[str, Any]]:
+    return _load_absa_ensemble_cache_cached()
+
+
+@lru_cache(maxsize=1)
 def _load_rating_timeline_cache_cached() -> Dict[str, List[Dict[str, Any]]]:
     data = _load_first_existing_json(os.path.join("data", "rating_timeline_cache.json"))
     return data if isinstance(data, dict) else {}

@@ -39,9 +39,11 @@ const initialItems = catalogIndex
 ---
 
 <Layout
-  title={`Глобальный каталог ${catalogIndex.length} аниме — Honest CQI v1.7 | AnimeTop`}
+  title={`Глобальный каталог ${catalogIndex.length} аниме — Honest CQI v1.10 | AnimeTop`}
   description={`Полный кросс-эпоховый каталог AnimeTop (${catalogIndex.length} уникальных тайтлов от 1970-х до 2026 года) с фильтрами по годам, жанрам, мульти-тегам AniList, пресетам Honest CQI и радаром Зимы 2027.`}
   ogImage={`${basePrefix}/og/catalog.jpg`}
+  lang="ru"
+  alternates={{ ru: `${basePrefix}/catalog/`, en: `${basePrefix}/en/catalog/` }}
 >
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -76,8 +78,9 @@ const initialItems = catalogIndex
         </a>
       </div>
       <div class="flex items-center gap-2">
+        <a href={`${basePrefix}/en/catalog/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">EN Page</a>
         <button type="button" id="subpage-lang-btn" class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200 cursor-pointer">EN</button>
-        <span class="text-xs font-mono text-emerald-400">AnimeTop • Honest CQI v1.7</span>
+        <span class="text-xs font-mono text-emerald-400">AnimeTop • Honest CQI v1.10</span>
       </div>
     </div>
 
@@ -86,7 +89,7 @@ const initialItems = catalogIndex
         <span data-i18n="catalogHeading">Глобальный каталог</span> ({catalogIndex.length})
       </h1>
       <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl" data-i18n="catalogSubtitle">
-        Все тайтлы из Топ-250 всех времён, классических эпох (1970–2019), годовых топов (2020–2026) и сезонов 2026 года в одном фильтруемом архиве с мульти-тегами и вайбами AniList.
+        Все тайтлы из зала славы All-Time, классических эпох (1970–2019), годовых топов (2020–2026) и сезонов 2026 года в одном фильтруемом архиве с мульти-тегами и вайбами AniList.
       </p>
     </div>
 

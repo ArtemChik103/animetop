@@ -3,12 +3,14 @@
  */
 
 /**
- * Returns the grammatically correct Russian plural form for "тайтл".
+ * Returns the grammatically correct plural form for "тайтл" (RU) or "title(s)" (EN).
  * @param {number} n
+ * @param {'ru'|'en'} [lang='ru']
  * @returns {string}
  */
-export function pluralizeTitles(n) {
+export function pluralizeTitles(n, lang = 'ru') {
   const num = Math.abs(Math.trunc(Number(n) || 0));
+  if (lang === 'en') return num === 1 ? 'title' : 'titles';
   const mod100 = num % 100;
   const mod10 = num % 10;
   if (mod100 >= 11 && mod100 <= 19) return 'тайтлов';
@@ -54,13 +56,25 @@ export const ASPECT_LABELS_RU = {
   pacing: 'Темп',
 };
 
+/** @type {Record<string, string>} */
+export const ASPECT_LABELS_EN = {
+  plot: 'Plot',
+  story: 'Plot',
+  animation: 'Animation',
+  sound: 'Sound',
+  characters: 'Characters',
+  pacing: 'Pacing',
+};
+
 /**
- * Translates an aspect key to its Russian display label.
+ * Translates an aspect key to its localized display label.
  * @param {string} key
+ * @param {'ru'|'en'} [lang='ru']
  * @returns {string}
  */
-export function formatAspectLabel(key) {
-  return ASPECT_LABELS_RU[String(key || '').toLowerCase()] || key;
+export function formatAspectLabel(key, lang = 'ru') {
+  const map = lang === 'en' ? ASPECT_LABELS_EN : ASPECT_LABELS_RU;
+  return map[String(key || '').toLowerCase()] || key;
 }
 
 /** @type {Record<string, string>} */
@@ -74,14 +88,72 @@ export const RELEASE_FORMAT_LABELS_RU = {
   long_running: 'Долгострой',
 };
 
+/** @type {Record<string, string>} */
+export const RELEASE_FORMAT_LABELS_EN = {
+  tv_series: 'TV',
+  tv_ongoing: 'TV (airing)',
+  ona_series: 'ONA',
+  ona_ongoing: 'ONA (airing)',
+  ova: 'OVA',
+  movie_special: 'Movie / Special',
+  long_running: 'Long-running',
+};
+
 /**
- * Translates raw format_type enums (e.g. long_running, ona_series) to clean Russian UI labels.
+ * Translates raw format_type enums (e.g. long_running, ona_series) to clean UI labels.
  * @param {string | null | undefined} fmt
+ * @param {'ru'|'en'} [lang='ru']
  * @returns {string}
  */
-export function formatReleaseType(fmt) {
+export function formatReleaseType(fmt, lang = 'ru') {
   const key = String(fmt || 'TV').trim();
-  return RELEASE_FORMAT_LABELS_RU[key.toLowerCase()] || key;
+  const map = lang === 'en' ? RELEASE_FORMAT_LABELS_EN : RELEASE_FORMAT_LABELS_RU;
+  return map[key.toLowerCase()] || key;
+}
+
+/** @type {Record<string, string>} */
+const CULTURAL_BADGES_EN = {
+  'Азиатский фаворит': 'East Favorite',
+  'Высокий консенсус': 'High Consensus',
+  'Выше на AniList': 'Higher on AniList',
+  'Выше на MAL': 'Higher on MAL',
+  'Глобальный шедевр': 'Global Classic',
+  'Дунхуа-релиз (CN)': 'Donghua (CN)',
+  'Международный релиз': 'Global Release',
+  'Одобрение аудитории': 'Audience Approved',
+  'Расхождение платформ': 'Platform Split',
+  'Японский фаворит': 'Japan Favorite',
+};
+
+/** @type {Record<string, string>} */
+const EDT_BADGES_EN = {
+  'Ниже ожиданий аудитории': 'Below Expectations',
+  'Скрытый триумф (Топ-12% сверх ожиданий)': 'Hidden Triumph (Top 12%)',
+  'Соответствует ожиданиям': 'Meets Expectations',
+};
+
+/**
+ * Localizes a cultural consensus badge string.
+ * @param {string | null | undefined} text
+ * @param {'ru'|'en'} [lang='ru']
+ * @returns {string}
+ */
+export function formatCulturalBadge(text, lang = 'ru') {
+  const clean = cleanBadgeText(text);
+  if (!clean || lang !== 'en') return clean;
+  return CULTURAL_BADGES_EN[clean] || clean;
+}
+
+/**
+ * Localizes an EDT disconfirmation verdict badge string.
+ * @param {string | null | undefined} text
+ * @param {'ru'|'en'} [lang='ru']
+ * @returns {string}
+ */
+export function formatEdtBadge(text, lang = 'ru') {
+  const clean = cleanBadgeText(text);
+  if (!clean || lang !== 'en') return clean;
+  return EDT_BADGES_EN[clean] || clean;
 }
 
 /**

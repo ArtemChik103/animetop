@@ -12,6 +12,7 @@
   let cachedAlLookup = null;
   let cachedEastLookup = { bangumi: {}, anidb: {}, filmarks: {} };
   let activePreset = 'c';
+  let activeLang = 'en';
   let isEnabled = true;
   let hoverTimer = null;
   let tooltipShadow = null;
@@ -134,8 +135,13 @@
           })
           .join('')}</div>`
       : '';
-    const whyHtml = detail.why_loved ? `<div class="why">${esc(detail.why_loved)}</div>` : '';
-    return `${platHtml}${aspHtml}${whyHtml}`;
+    const rawWhy = activeLang === 'en'
+      ? (detail.why_loved_en || detail.why_loved || '')
+      : (detail.why_loved || detail.why_loved_en || '');
+    const whyHtml = rawWhy ? `<div class="why">${esc(rawWhy)}</div>` : '';
+    const zgVal = detail.genre_z ?? null;
+    const zgHtml = zgVal != null ? `<span class="pill zg">z_genre ${Number(zgVal) >= 0 ? '+' : ''}${Number(zgVal).toFixed(2)}</span>` : '';
+    return `${zgHtml ? `<div class="pills">${zgHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
   }
 
   function buildCardHtml(malId, entry, compact = false, detail = null) {
@@ -147,6 +153,9 @@
     const badgesHtml = badges
       .map((b) => `<span class="pill ${b === 'GEM' ? 'gem' : 'cn'}">${b === 'GEM' ? 'HIDDEN GEM' : 'DONGHUA'}</span>`)
       .join('');
+    const zgPill = !detail && entry.zg != null
+      ? `<span class="pill zg">z_genre ${Number(entry.zg) >= 0 ? '+' : ''}${Number(entry.zg).toFixed(2)}</span>`
+      : '';
     const titleHtml = compact && entry.en ? `<div class="title">${esc(entry.en)}</div>` : '';
     const presetTag = PRESET_LABELS[activePreset] || 'Curator';
     return `
@@ -160,7 +169,7 @@
         <span class="delta" style="color:${delta >= 0 ? '#34d399' : '#fb7185'}">${deltaSign}${delta.toFixed(2)} vs MAL</span>
       </div>
       <div class="meta">MAL ${mal.toFixed(2)}${entry.r ? ` • Archive #${entry.r}` : ''}</div>
-      ${badgesHtml ? `<div class="pills">${badgesHtml}</div>` : ''}
+      ${badgesHtml || zgPill ? `<div class="pills">${badgesHtml}${zgPill}</div>` : ''}
       ${renderDetailExtraHtml(detail)}
       ${compact ? '' : `<a class="link" href="${SITE_BASE}/anime/${encodeURIComponent(malId)}/" target="_blank" rel="noopener noreferrer">Open full audit →</a>`}
     `;
@@ -194,6 +203,7 @@
     .pill { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 6px; letter-spacing: 0.04em; }
     .gem { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
     .cn { background: rgba(244,63,94,0.2); color: #fda4af; border: 1px solid rgba(244,63,94,0.4); }
+    .zg { background: rgba(99,102,241,0.18); color: #c7d2fe; border: 1px solid rgba(99,102,241,0.4); }
     .plats { display: flex; gap: 8px; margin-top: 7px; padding-top: 6px; border-top: 1px solid #1e293b; font-size: 10px; color: #cbd5e1; font-variant-numeric: tabular-nums; }
     .plats b { color: #818cf8; margin-right: 2px; }
     .asp { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
@@ -428,6 +438,7 @@
       cachedAlLookup = resp.alLookup || {};
       cachedEastLookup = resp.eastLookup || { bangumi: {}, anidb: {}, filmarks: {} };
       activePreset = resp.preset || 'c';
+      activeLang = resp.lang === 'ru' ? 'ru' : 'en';
       return true;
     } catch {
       return false;
@@ -463,6 +474,10 @@
         activePreset = changes.preset.newValue || 'c';
         clearInlineBadges();
         updateMalTopButtonLabel();
+        inspectCurrentPage(true);
+      }
+      if (changes.lang) {
+        activeLang = changes.lang.newValue === 'ru' ? 'ru' : 'en';
         inspectCurrentPage(true);
       }
       if (changes.enabled) {

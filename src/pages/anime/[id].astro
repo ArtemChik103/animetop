@@ -180,6 +180,8 @@ const jsonLd = {
   description={ogDesc}
   preloadPoster={resolvedPoster}
   ogImage={`${basePrefix}/og/${mid}.jpg`}
+  lang="ru"
+  alternates={{ ru: `${basePrefix}/anime/${mid}/`, en: `${basePrefix}/en/anime/${mid}/` }}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">

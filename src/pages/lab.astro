@@ -37,11 +37,11 @@ function chartPoints(rows: Array<any>, yKey: string, minY: number, maxY: number,
 }
 
 const ciRows = [
-  { label: 'All (n=551) • West+Rev vs West avg', b: fullAll.bootstrap_2000?.west_plus_rev_vs_west_avg },
-  { label: 'All (n=551) • MAL+Rev vs MAL', b: fullAll.bootstrap_2000?.mal_plus_rev_vs_mal },
-  { label: 'Niche <400K (n=425) • West+Rev vs West ★', b: fullNiche.bootstrap_2000?.west_plus_rev_vs_west_avg },
-  { label: 'Niche <400K (n=425) • MAL+Rev vs MAL ★', b: fullNiche.bootstrap_2000?.mal_plus_rev_vs_mal },
-  { label: 'All (n=551) • Editorial (passion+peak) vs MAL', b: fullAll.bootstrap_2000?.west_plus_editorial_vs_mal },
+  { label: `All (n=${fullAll.sample_size || '?'}) • West+Rev vs West avg`, b: fullAll.bootstrap_2000?.west_plus_rev_vs_west_avg },
+  { label: `All (n=${fullAll.sample_size || '?'}) • MAL+Rev vs MAL`, b: fullAll.bootstrap_2000?.mal_plus_rev_vs_mal },
+  { label: `Niche <400K (n=${fullNiche.sample_size || '?'}) • West+Rev vs West ★`, b: fullNiche.bootstrap_2000?.west_plus_rev_vs_west_avg },
+  { label: `Niche <400K (n=${fullNiche.sample_size || '?'}) • MAL+Rev vs MAL`, b: fullNiche.bootstrap_2000?.mal_plus_rev_vs_mal },
+  { label: `All (n=${fullAll.sample_size || '?'}) • Editorial (passion+peak) vs MAL`, b: fullAll.bootstrap_2000?.west_plus_editorial_vs_mal },
 ].filter((r) => r.b);
 ---
 
@@ -178,7 +178,7 @@ const ciRows = [
             <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
               <div class="text-[10px] uppercase text-slate-400">{lbl}</div>
               <div class={`text-2xl font-black mt-1 ${cls}`}>{Number(val ?? 0) >= 0 ? '+' : ''}{Number(val ?? 0).toFixed(3)}</div>
-              <div class="text-[10px] text-slate-500">ρ с поздней оценкой</div>
+              <div class="text-[10px] text-slate-400">ρ с поздней оценкой</div>
             </div>
           ))}
         </div>
@@ -209,7 +209,7 @@ const ciRows = [
             <div class="rounded-lg bg-slate-950/70 border border-slate-800/80 p-1.5">
               <div class="text-slate-400 uppercase">{ax.slice(0, 4)}</div>
               <div class="text-white font-bold">{st.mean?.toFixed(2)}</div>
-              <div class="text-[9px] text-slate-500">null {st.null_pct}%</div>
+              <div class="text-[9px] text-slate-400">null {st.null_pct}%</div>
             </div>
           ))}
         </div>
@@ -235,7 +235,7 @@ const ciRows = [
           ]).map((ck: any) => (
             <div class="rounded-lg border border-slate-800 bg-slate-950/70 p-1.5">
               <div class="text-slate-300 font-bold truncate">{ck.label}</div>
-              <div class={ck.status === 'done' ? 'text-emerald-400' : 'text-slate-500'}>{ck.status === 'done' ? `ρ=${ck.spearman_rho}` : 'pending'}</div>
+              <div class={ck.status === 'done' ? 'text-emerald-400' : 'text-slate-400'}>{ck.status === 'done' ? `ρ=${ck.spearman_rho}` : 'pending'}</div>
             </div>
           ))}
         </div>
@@ -262,10 +262,74 @@ const ciRows = [
             <div class="text-[10px] uppercase text-slate-400 font-bold">{ax} (n={st.n})</div>
             <div class="text-lg font-black text-emerald-400">ρ {st.spearman_rho.toFixed(3)}</div>
             <div class="text-[10px] text-cyan-300">ICC {st.icc_2_1.toFixed(3)} • MAE {st.mae.toFixed(2)}</div>
-            <div class="text-[9px] text-slate-500">bias {st.bias_gemini_minus_qwen >= 0 ? '+' : ''}{st.bias_gemini_minus_qwen.toFixed(2)}</div>
+            <div class="text-[9px] text-slate-400">bias {st.bias_gemini_minus_qwen >= 0 ? '+' : ''}{st.bias_gemini_minus_qwen.toFixed(2)}</div>
           </div>
         ))}
       </div>
+    </section>
+
+    <!-- Top-15 Rank Trajectory Chart (Bump Chart) -->
+    <section id="rank-trajectory" class="rounded-2xl border border-purple-800/50 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-black text-purple-300">Траектория Топ-15 Honest CQI (Bump Chart)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Еженедельные архивные снимки из <code class="font-mono">rank_history_summary.json</code>. При ≥ 2 неделях линии строятся автоматически без пересборки.</p>
+        </div>
+        <span class="rounded-lg border border-purple-500/40 bg-purple-950/50 px-2.5 py-1 font-mono text-xs text-purple-200">{rankHist.weeks_count} week(s)</span>
+      </div>
+      {rankHist.weeks_count >= 2 ? (
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 760 360" class="w-full min-w-[600px] h-auto" role="img" aria-label="Top-15 Honest CQI rank trajectory bump chart">
+            {(rankHist.weeks || []).map((wk: string, wi: number) => {
+              const x = 180 + (wi / Math.max(1, (rankHist.weeks || []).length - 1)) * 520;
+              return (
+                <g>
+                  <line x1={x} y1="26" x2={x} y2="342" stroke="#1e293b" stroke-width="1" />
+                  <text x={x} y="16" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">{wk}</text>
+                </g>
+              );
+            })}
+            {(rankHist.top_series || []).slice(0, 15).map((s: any, si: number) => {
+              const colors = ['#34d399', '#818cf8', '#f59e0b', '#22d3ee', '#f472b6', '#a78bfa', '#4ade80', '#fb923c', '#38bdf8', '#facc15', '#c084fc', '#2dd4bf', '#fb7185', '#93c5fd', '#94a3b8'];
+              const col = colors[si % colors.length];
+              const pts = (rankHist.weeks || [])
+                .map((wk: string, wi: number) => {
+                  const pt = s.points?.[wk];
+                  if (!pt) return null;
+                  const x = 180 + (wi / Math.max(1, (rankHist.weeks || []).length - 1)) * 520;
+                  const y = 34 + (Math.min(16, Number(pt.rank || 16)) - 1) * 20;
+                  return `${x.toFixed(1)},${y.toFixed(1)}`;
+                })
+                .filter(Boolean)
+                .join(' ');
+              const firstPt = s.points?.[(rankHist.weeks || [])[0]];
+              const labelY = firstPt ? 38 + (Math.min(16, Number(firstPt.rank || 16)) - 1) * 20 : 38 + si * 20;
+              return (
+                <g>
+                  <polyline fill="none" stroke={col} stroke-width="2.2" points={pts} stroke-opacity="0.88" />
+                  <text x="170" y={labelY} text-anchor="end" fill="#e2e8f0" font-size="9.5" font-weight="600">{String(s.en || '').slice(0, 24)}</text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+      ) : (
+        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-xs">
+          {(rankHist.top_series || []).slice(0, 15).map((s: any) => {
+            const wk = (rankHist.weeks || [])[0];
+            const pt = s.points?.[wk] || {};
+            return (
+              <a href={`${basePrefix}/anime/${s.mal_id}/`} class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-purple-500/50 p-2.5 flex items-center justify-between gap-2 transition">
+                <div class="min-w-0">
+                  <div class="font-mono text-[10px] text-purple-300 font-bold">#{pt.rank ?? '?'} • {wk}</div>
+                  <div class="text-[11px] font-semibold text-slate-200 truncate">{s.en}</div>
+                </div>
+                <span class="font-mono text-[11px] font-bold text-emerald-400 shrink-0">{Number(pt.cqi_rank ?? 0).toFixed(2)}</span>
+              </a>
+            );
+          })}
+        </div>
+      )}
     </section>
 
     <!-- Biggest Divergences vs MAL -->

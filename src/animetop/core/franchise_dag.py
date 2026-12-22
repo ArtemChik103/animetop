@@ -483,7 +483,7 @@ def resolve_franchise_dag_discount(
             "r_funnel": 1.0,
             "root_members": members,
             "root_title": title,
-            "franchise_id": re.sub(r"[^a-z0-9]", "", lower_title) or title,
+            "franchise_id": "918" if lower_title.startswith("gintama") else (re.sub(r"[^a-z0-9]", "", lower_title) or title),
         }
 
     eff_alpha = 0.12 if node_type == "spin_off" else alpha

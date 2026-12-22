@@ -31,17 +31,17 @@ def run_deep_audit():
             items = json.load(f)
 
         if "all_time" in fname:
-            expected_count = 400
+            expected_count = 500
         elif "era_2010s" in fname:
-            expected_count = 80
+            expected_count = 130
         elif "movies_top50" in fname or "niche_gems_top50" in fname:
-            expected_count = 75
-        elif "era_2000s" in fname:
-            expected_count = 34
+            expected_count = 100
+        elif "era_2000s" in fname or fname.startswith("year_"):
+            expected_count = 100 if fname.startswith("year_") else 50
         elif "era_1980_1999" in fname:
-            expected_count = 23
-        elif "donghua_top30" in fname:
             expected_count = 30
+        elif "donghua_top30" in fname:
+            expected_count = 40
         else:
             expected_count = 50
         assert len(items) == expected_count, f"{fname}: expected {expected_count} items, got {len(items)}"

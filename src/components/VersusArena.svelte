@@ -3,8 +3,9 @@
   import { handleImageError, resolvePosterUrl } from '../utils/imageFallback.js';
   import { loadLang } from '../utils/i18n.js';
 
-  let { items = [] } = $props();
+  let { items = [], totalCount = 0 } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+  let allItems = $state(untrack(() => items));
   let lang = $state('ru');
   let mode = $state('arena'); // 'arena' | 'studio' | 'quiz'
   let idA = $state(untrack(() => String(items[0]?.mal_id || items[0]?.id || '820')));
@@ -16,7 +17,7 @@
   const studioProfiles = $derived.by(() => {
     /** @type {Map<string, any[]>} */
     const groups = new Map();
-    for (const it of items) {
+    for (const it of allItems) {
       const st = String(it.studio || '').trim();
       if (!st || st === 'Unknown') continue;
       if (!groups.has(st)) groups.set(st, []);
@@ -61,9 +62,9 @@
   let streak = $state(0);
   let bestStreak = $state(0);
 
-  const byId = $derived(new Map(items.map((x) => [String(x.mal_id || x.id), x])));
-  const a = $derived(byId.get(idA) || items[0]);
-  const b = $derived(byId.get(idB) || items[1] || items[0]);
+  const byId = $derived(new Map(allItems.map((x) => [String(x.mal_id || x.id), x])));
+  const a = $derived(byId.get(idA) || allItems[0]);
+  const b = $derived(byId.get(idB) || allItems[1] || allItems[0]);
 
   const DIMS = [
     ['plot', 'Plot', 'Сюжет'],
@@ -82,8 +83,8 @@
   }
 
   function pickQuizPair() {
-    if (items.length < 4) return;
-    const pool = items.slice(0, Math.min(items.length, 320));
+    if (allItems.length < 4) return;
+    const pool = allItems.slice(0, Math.min(allItems.length, 320));
     let i = Math.floor(Math.random() * pool.length);
     let j = Math.floor(Math.random() * pool.length);
     let tries = 0;
@@ -119,8 +120,8 @@
   }
 
   function randomArenaDuel() {
-    if (items.length < 2) return;
-    const pool = items.slice(0, Math.min(items.length, 250));
+    if (allItems.length < 2) return;
+    const pool = allItems.slice(0, Math.min(allItems.length, 250));
     const i = Math.floor(Math.random() * pool.length);
     let j = Math.floor(Math.random() * pool.length);
     while (j === i) j = Math.floor(Math.random() * pool.length);
@@ -144,10 +145,122 @@
     setTimeout(() => { toast = ''; }, 1800);
   }
 
-  onMount(() => {
+  function exportStudioDuelPng() {
+    if (!stAObj || !stBObj) return;
+    const W = 1200;
+    const H = 630;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.fillStyle = '#090d16';
+    ctx.fillRect(0, 0, W, H);
+    const grad = ctx.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0, '#f59e0b');
+    grad.addColorStop(0.5, '#6366f1');
+    grad.addColorStop(1, '#06b6d4');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, 7);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = 'bold 16px monospace';
+    ctx.fillText('ANIMETOP • HONEST CQI • STUDIO VS STUDIO', 48, 50);
+
+    ctx.fillStyle = '#f59e0b';
+    ctx.font = 'bold 42px system-ui, sans-serif';
+    ctx.fillText(stAObj.name.slice(0, 22), 48, 114);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = 'bold 26px monospace';
+    ctx.fillText(`avg ${stAObj.avgCqi.toFixed(2)}  •  Δ ${stAObj.avgDelta >= 0 ? '+' : ''}${stAObj.avgDelta.toFixed(2)}  •  ${stAObj.count} titles`, 48, 152);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = 'bold 34px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('VS', W / 2, 114);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#22d3ee';
+    ctx.font = 'bold 42px system-ui, sans-serif';
+    ctx.fillText(stBObj.name.slice(0, 22), W - 48, 114);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = 'bold 26px monospace';
+    ctx.fillText(`avg ${stBObj.avgCqi.toFixed(2)}  •  Δ ${stBObj.avgDelta >= 0 ? '+' : ''}${stBObj.avgDelta.toFixed(2)}  •  ${stBObj.count} titles`, W - 48, 152);
+
+    ctx.textAlign = 'left';
+    const startY = 228;
+    const rowH = 58;
+    DIMS.forEach(([k, lblEn, lblRu], idx) => {
+      const y = startY + idx * rowH;
+      const va = stAObj.aspects[k];
+      const vb = stBObj.aspects[k];
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(140, y - 14, 340, 18);
+      ctx.fillRect(720, y - 14, 340, 18);
+      if (va != null) {
+        ctx.fillStyle = '#f59e0b';
+        const w = Math.min(340, Math.max(8, (va / 10) * 340));
+        ctx.fillRect(480 - w, y - 14, w, 18);
+      }
+      if (vb != null) {
+        ctx.fillStyle = '#06b6d4';
+        const w = Math.min(340, Math.max(8, (vb / 10) * 340));
+        ctx.fillRect(720, y - 14, w, 18);
+      }
+      ctx.font = 'bold 20px monospace';
+      ctx.fillStyle = va != null && (vb == null || va >= vb) ? '#fde68a' : '#94a3b8';
+      ctx.textAlign = 'right';
+      ctx.fillText(va != null ? va.toFixed(2) : '—', 124, y + 2);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 18px system-ui, sans-serif';
+      ctx.fillText(lang === 'en' ? lblEn : lblRu, W / 2, y + 2);
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 20px monospace';
+      ctx.fillStyle = vb != null && (va == null || vb >= va) ? '#a5f3fc' : '#94a3b8';
+      ctx.fillText(vb != null ? vb.toFixed(2) : '—', 1076, y + 2);
+    });
+
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(48, 526, W - 96, 62);
+    ctx.strokeStyle = '#334155';
+    ctx.strokeRect(48, 526, W - 96, 62);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '15px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`Top: ${(stAObj.best[0]?.en || '').slice(0, 34)} (${Number(stAObj.best[0]?.cqi_rank ?? 0).toFixed(2)})`, 68, 563);
+    ctx.textAlign = 'right';
+    ctx.fillText(`Top: ${(stBObj.best[0]?.en || '').slice(0, 34)} (${Number(stBObj.best[0]?.cqi_rank ?? 0).toFixed(2)})`, W - 68, 563);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#64748b';
+    ctx.font = '14px monospace';
+    ctx.fillText('artemchik103.github.io/animetop/versus/', W / 2, 614);
+
+    const link = document.createElement('a');
+    link.download = `animetop_studio_${stAObj.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_vs_${stBObj.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    toast = lang === 'en' ? 'Studio PNG 1200×630 downloaded!' : 'PNG дуэли студий скачан!';
+    setTimeout(() => { toast = ''; }, 2400);
+  }
+
+  onMount(async () => {
     lang = loadLang();
     const onLang = (e) => { if (e?.detail === 'en' || e?.detail === 'ru') lang = e.detail; };
     window.addEventListener('animetop-lang-change', onLang);
+    if (!totalCount || allItems.length < totalCount) {
+      try {
+        const res = await fetch(`${basePrefix}/data/catalog_lite.json`);
+        if (res.ok) {
+          const full = await res.json();
+          if (Array.isArray(full) && full.length > allItems.length) {
+            allItems = full;
+          }
+        }
+      } catch { /* ignore */ }
+    }
     try {
       bestStreak = Number(localStorage.getItem('animetop_hl_best') || 0);
       const q = new URLSearchParams(window.location.search);
@@ -156,6 +269,7 @@
       if (qa && byId.has(qa)) idA = qa;
       if (qb && byId.has(qb)) idB = qb;
       if (q.get('mode') === 'quiz') mode = 'quiz';
+      if (q.get('mode') === 'studio') mode = 'studio';
     } catch { /* ignore */ }
     pickQuizPair();
     return () => window.removeEventListener('animetop-lang-change', onLang);
@@ -185,6 +299,12 @@
           {toast || (lang === 'en' ? 'Share duel' : 'Поделиться дуэлью')}
         </button>
       </div>
+    {:else if mode === 'studio'}
+      <div class="flex items-center gap-2 text-xs">
+        <button type="button" onclick={exportStudioDuelPng} class="rounded-xl border border-cyan-500/50 bg-cyan-950/60 hover:bg-cyan-900/60 px-3 py-1.5 font-semibold text-cyan-200 cursor-pointer">
+          {toast || (lang === 'en' ? 'Export PNG (1200×630)' : 'Скачать PNG (1200×630)')}
+        </button>
+      </div>
     {:else}
       <div class="text-xs font-mono text-slate-300">
         {lang === 'en' ? 'Streak' : 'Серия'}: <strong class="text-emerald-400">{streak}</strong> •
@@ -210,7 +330,7 @@
             }}
             class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100"
           >
-            {#each items as it (it.mal_id || it.id)}
+            {#each allItems as it (it.mal_id || it.id)}
               <option value={String(it.mal_id || it.id)}>#{it.global_rank || '?'} {it.en} ({Number(it.cqi_rank ?? 0).toFixed(2)})</option>
             {/each}
           </select>

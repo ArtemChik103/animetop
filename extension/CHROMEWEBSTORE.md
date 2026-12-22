@@ -7,7 +7,7 @@ Last Updated: 2026-12-22
 - **Short description:** Honest CQI scores, 4 scoring presets, 5D aspect profiles, eastern ratings, and hover tooltips on MAL, Shikimori, AniList, Bangumi, AniDB & Filmarks.
 - **Category:** Productivity / Fun
 - **Language:** English & Russian
-- **Version:** 1.3.0
+- **Version:** 1.4.0
 
 ## Detailed Description
 See honest cross-platform anime scores directly where you browse. This lightweight extension overlays **Honest CQI** ratings, delta vs MyAnimeList, global archive rank, **Hidden Gem** / **Donghua** badges, 5-axis aspect breakdowns, and Bangumi/AniDB/Filmarks scores on:
@@ -21,7 +21,7 @@ See honest cross-platform anime scores directly where you browse. This lightweig
 Features:
 - Instant inline `CQI` score chips next to titles in lists, search results, and top charts (skipping sub-routes like `/reviews`, `/characters`, `/staff`).
 - Hover tooltips with score delta vs MAL and archive rank.
-- Full page card showing 5D aspect bars (`Plot`, `Anim`, `Sound`, `Cast`, `Pace`), eastern ratings, and concise audience summary (`why_loved`).
+- Full page card showing 5D aspect bars (`Plot`, `Anim`, `Sound`, `Cast`, `Pace`), `z_genre` relative score, eastern ratings, and concise audience summary (`why_loved` / `why_loved_en` with `RU / EN` toggle).
 - Live preset switcher inside the popup (`Curator`, `Critics Choice`, `Reviews First`, `Hall of Fame`) — updates open tabs immediately via `storage.onChanged` with zero page reload.
 - Toggleable **Sort by Honest CQI / Restore original MAL order** button on MyAnimeList Top Anime pages.
 
@@ -37,5 +37,5 @@ Features:
 
 ## Build Packages (Chrome + Firefox)
 Run `python scripts/package_extension.py` to generate:
-- `animetop-extension-v1.3.0.zip` (Chrome / Edge / Brave Web Store)
-- `animetop-extension-firefox-v1.3.0.zip` (Firefox Add-ons / AMO, MV3 with `browser_specific_settings.gecko` and `background.scripts`)
+- `animetop-extension-v1.4.0.zip` (Chrome / Edge / Brave Web Store)
+- `animetop-extension-firefox-v1.4.0.zip` (Firefox Add-ons / AMO, MV3 with `browser_specific_settings.gecko` and `background.scripts`)

@@ -2,14 +2,17 @@ async function renderStatus() {
   const statsEl = document.getElementById('stats');
   const toggleEl = document.getElementById('toggleEnabled');
   const presetEl = document.getElementById('presetSelect');
-  const { enabled = true, preset = 'c', cqiLookup = null, updatedAt = null } = await chrome.storage.local.get([
+  const langEl = document.getElementById('langSelect');
+  const { enabled = true, preset = 'c', lang = 'en', cqiLookup = null, updatedAt = null } = await chrome.storage.local.get([
     'enabled',
     'preset',
+    'lang',
     'cqiLookup',
     'updatedAt',
   ]);
   toggleEl.checked = Boolean(enabled);
   presetEl.value = preset || 'c';
+  if (langEl) langEl.value = lang === 'ru' ? 'ru' : 'en';
   const count = cqiLookup ? Object.keys(cqiLookup).length : 0;
   if (count > 0 && updatedAt) {
     const dt = new Date(updatedAt).toLocaleString();
@@ -23,6 +26,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   await renderStatus();
   const toggleEl = document.getElementById('toggleEnabled');
   const presetEl = document.getElementById('presetSelect');
+  const langEl = document.getElementById('langSelect');
   const refreshBtn = document.getElementById('refreshBtn');
   const statusEl = document.getElementById('status');
 
@@ -35,6 +39,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     await chrome.storage.local.set({ preset: presetEl.value });
     statusEl.textContent = 'Preset saved — open tabs updated live.';
   });
+
+  if (langEl) {
+    langEl.addEventListener('change', async () => {
+      await chrome.storage.local.set({ lang: langEl.value });
+      statusEl.textContent = langEl.value === 'ru' ? 'Язык: RU (вкладки обновлены).' : 'Language: EN (tabs updated live).';
+    });
+  }
 
   refreshBtn.addEventListener('click', async () => {
     refreshBtn.disabled = true;

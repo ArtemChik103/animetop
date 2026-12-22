@@ -148,20 +148,20 @@ def test_no_cross_season_flagship_contamination():
 
 
 def test_final_collections_item_counts_and_ranks():
-    """All-time has 250 items, all other 11 have 50 items. All strictly sorted by CQI descending."""
+    """All-time has 500 items, seasons have 50, annual tops have 100. All strictly sorted by CQI descending."""
     files = [
-        ("all_time_top100.json", 400),
+        ("all_time_top100.json", 500),
         ("season_2026_winter.json", 50),
         ("season_2026_spring.json", 50),
         ("season_2026_summer.json", 50),
         ("season_2026_fall.json", 50),
-        ("year_2026.json", 50),
-        ("year_2025.json", 50),
-        ("year_2024.json", 50),
-        ("year_2023.json", 50),
-        ("year_2022.json", 50),
-        ("year_2021.json", 50),
-        ("year_2020.json", 50),
+        ("year_2026.json", 100),
+        ("year_2025.json", 100),
+        ("year_2024.json", 100),
+        ("year_2023.json", 100),
+        ("year_2022.json", 100),
+        ("year_2021.json", 100),
+        ("year_2020.json", 100),
     ]
     for fn, exp_count in files:
         for folder in [DATA_COLL_DIR, PUB_COLL_DIR]:

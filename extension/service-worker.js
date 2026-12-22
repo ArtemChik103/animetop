@@ -1,6 +1,6 @@
 const API_BASE = 'https://artemchik103.github.io/animetop/api/v1';
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
-const SCHEMA_VERSION = 4;
+const SCHEMA_VERSION = 5;
 
 async function fetchAndCacheData(force = false) {
   const stored = await chrome.storage.local.get([
@@ -10,8 +10,10 @@ async function fetchAndCacheData(force = false) {
     'updatedAt',
     'schemaVersion',
     'preset',
+    'lang',
   ]);
   const preset = stored.preset || 'c';
+  const lang = stored.lang === 'ru' ? 'ru' : 'en';
   const now = Date.now();
   const hasValidAl = stored.alLookup && Object.keys(stored.alLookup).length > 50;
   const hasValidEast = stored.eastLookup && stored.eastLookup.bangumi && Object.keys(stored.eastLookup.bangumi).length > 50;
@@ -30,6 +32,7 @@ async function fetchAndCacheData(force = false) {
       eastLookup: stored.eastLookup,
       updatedAt: stored.updatedAt,
       preset,
+      lang,
       count: Object.keys(stored.cqiLookup).length,
     };
   }
@@ -58,14 +61,16 @@ async function fetchAndCacheData(force = false) {
     eastLookup,
     updatedAt: now,
     preset,
+    lang,
     count: Object.keys(lookup).length,
   };
 }
 
 chrome.runtime.onInstalled.addListener(async () => {
-  const { enabled, preset } = await chrome.storage.local.get(['enabled', 'preset']);
+  const { enabled, preset, lang } = await chrome.storage.local.get(['enabled', 'preset', 'lang']);
   if (enabled === undefined) await chrome.storage.local.set({ enabled: true });
   if (!preset) await chrome.storage.local.set({ preset: 'c' });
+  if (!lang) await chrome.storage.local.set({ lang: 'en' });
   try {
     await fetchAndCacheData(true);
   } catch (err) {

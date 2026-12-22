@@ -72,6 +72,9 @@ jobs:
       - name: Run Playwright browser & extension E2E tests
         run: pytest -q tests/test_browser_e2e.py tests/test_extension_e2e.py
 
+      - name: Automated axe-core WCAG 2.1 AA audit
+        run: python scripts/audit_a11y.py --fail-on critical
+
       - name: Lighthouse Desktop & Mobile performance budget check
         run: |
           npx --yes http-server dist -p 4321 -s -c-1 &

@@ -4,7 +4,8 @@ import VersusArena from '../components/VersusArena.svelte';
 import catalogIndex from '../../public/data/catalog_index.json';
 
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
-const leanItems = catalogIndex.map((it: any) => ({
+// Slim SSR slice keeps /versus/ HTML tiny (~50 KB); VersusArena hydrates catalog_lite.json on mount.
+const leanItems = catalogIndex.slice(0, 30).map((it: any) => ({
   id: it.id,
   mal_id: it.mal_id,
   global_rank: it.global_rank,
@@ -51,6 +52,6 @@ const leanItems = catalogIndex.map((it: any) => ({
       </p>
     </div>
 
-    <VersusArena client:load items={leanItems} />
+    <VersusArena client:load items={leanItems} totalCount={catalogIndex.length} />
   </main>
 </Layout>

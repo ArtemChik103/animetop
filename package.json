@@ -1,7 +1,7 @@
 {
   "name": "animetop",
-  "version": "1.9.0",
-  "description": "MyAnimeList Season Audit & Honest CQI v1.9 Ranking System (Top-400 All-Time, 18 Collections, 5 Platforms, Inter-Model ABSA, 100% RU/EN, Tier-List, 5D Graph, OpenAPI 3.1)",
+  "version": "1.10.0",
+  "description": "MyAnimeList Season Audit & Honest CQI v1.10 Ranking System (1000+ Scale Target, 18 Collections, 5 Platforms, 2-Model 5D ABSA Ensemble, Static /en/ SEO, CSV/Parquet, axe-core WCAG, Extension v1.4.0)",
   "private": true,
   "type": "module",
   "scripts": {
@@ -39,6 +39,7 @@
     "@astrojs/svelte": "^9.1.7",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.5.2",
+    "axe-core": "^4.14.1",
     "lucide-svelte": "^1.0.1",
     "svelte": "^5.57.1",
     "svelte-check": "^4.7.8",
