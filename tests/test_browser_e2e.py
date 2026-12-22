@@ -130,6 +130,7 @@ def test_e2e_dashboard_modals_switching_and_images(static_site_url):
         assert "What-If" in page.locator("main").inner_text()
 
         page.get_by_role("button", name="Аналитика").click()
+        page.get_by_text("Сравнение эпох").wait_for(state="visible")
         analytics_text = page.locator("main").inner_text()
         assert "Сравнение эпох" in analytics_text
         assert "Рейтинг студий" in analytics_text
