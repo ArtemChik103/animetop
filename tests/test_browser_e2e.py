@@ -306,7 +306,7 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         page.goto(f"{static_site_url}?lang=en", wait_until="networkidle")
         assert "What-If custom weights" in page.locator("body").inner_text()
         page.get_by_role("button", name=re.compile(r"Hype Radar|Радар хайпа")).click()
-        assert page.locator("main svg circle").count() >= 5
+        page.wait_for_function("() => document.querySelectorAll('main svg circle').length >= 5", timeout=10000)
         page.goto(f"{static_site_url}en/catalog/", wait_until="networkidle")
         assert "My Preset" in page.locator("body").inner_text()
         page.evaluate("() => localStorage.removeItem('animetop_custom_preset_v1')")
@@ -319,7 +319,7 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         page.goto(f"{static_site_url}tierlist/?lang=en", wait_until="networkidle")
         assert "Tier-List Maker" in page.locator("body").inner_text()
         page.goto(f"{static_site_url}explore/?lang=en", wait_until="networkidle")
-        assert page.locator("main svg circle").count() >= 5
+        page.wait_for_function("() => document.querySelectorAll('main svg circle').length >= 5", timeout=10000)
         page.goto(f"{static_site_url}privacy/?lang=en", wait_until="networkidle")
         assert "Zero Tracking" in page.locator("body").inner_text()
 
