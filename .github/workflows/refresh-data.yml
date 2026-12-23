@@ -39,7 +39,7 @@ jobs:
           cache: 'pip'
 
       - name: Install Python dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt pandas pyarrow
 
       - name: Refresh canonical Russian titles (Shikimori batch)
         run: python scripts/fetch_ru_titles_cache.py || true
