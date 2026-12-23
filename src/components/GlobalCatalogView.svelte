@@ -661,7 +661,7 @@
       </select>
     </div>
 
-    <div class="flex flex-wrap items-center gap-3 text-xs">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
       <div class="flex items-center gap-1.5 font-mono text-slate-300">
         <span>{lang === 'en' ? 'Years:' : 'Годы:'}</span>
         <input type="number" min="1970" max="2026" bind:value={yearMin} aria-label={lang === 'en' ? 'Year from' : 'Год от'} class="w-16 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white" />
