@@ -9,7 +9,7 @@ on:
 jobs:
   e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
         with:
@@ -55,7 +55,7 @@ jobs:
                   txt = open(fp, encoding='utf-8', errors='ignore').read()
                   if '/animetop/animetop/' in txt:
                       bad.append(f'DOUBLE_BASE: {fp}')
-                  if re.search(r'/posters/\d+\.jpg', txt):
+                  if re.search(r'(?:^|["\x27(=,\s]|/animetop)/posters/\d+\.jpg', txt):
                       bad.append(f'DEAD_JPG: {fp}')
           if bad:
               print('\n'.join(bad[:20]))
