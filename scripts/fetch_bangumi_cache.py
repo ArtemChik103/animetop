@@ -224,6 +224,7 @@ def fetch_one(item: Dict[str, Any], al_cache: Dict[str, Any]) -> Tuple[str, Opti
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0, help="Max missing titles to query (0 = all)")
+    ap.add_argument("--prefer-prefix", default="", help="Prioritize collection JSON filenames starting with this prefix (e.g. year_201)")
     args = ap.parse_args()
 
     with open(AL_CACHE_PATH, encoding="utf-8") as f:
@@ -235,7 +236,10 @@ def main() -> None:
             cache = json.load(f)
 
     unique_items: Dict[str, Dict[str, Any]] = {}
-    for p in sorted(glob.glob(os.path.join(COLL_DIR, "*.json"))):
+    paths = sorted(glob.glob(os.path.join(COLL_DIR, "*.json")))
+    if args.prefer_prefix:
+        paths.sort(key=lambda p: (0 if os.path.basename(p).startswith(args.prefer_prefix) else 1, os.path.basename(p)))
+    for p in paths:
         with open(p, encoding="utf-8") as f:
             for it in json.load(f):
                 mid = str(it.get("mal_id") or it.get("id"))

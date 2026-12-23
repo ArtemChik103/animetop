@@ -1,0 +1,296 @@
+{
+  "n_holdout": 1642,
+  "flat_baseline": {
+    "n": 1642,
+    "rho_base": 0.5523,
+    "rho_cand": 0.5539,
+    "delta_rho": 0.0016,
+    "ci95_low": -0.0047,
+    "ci95_high": 0.0078,
+    "p_gt_zero": 0.6955,
+    "sig95": false
+  },
+  "methods": [
+    {
+      "id": "eb_members",
+      "label": "EB Members: m/(m+m₀) (East-blind)",
+      "east_blind": true,
+      "chosen_ks": [
+        100000,
+        100000,
+        150000,
+        100000,
+        150000
+      ],
+      "median_k": 100000.0,
+      "vs_west_avg": {
+        "n": 1642,
+        "rho_base": 0.5523,
+        "rho_cand": 0.5559,
+        "delta_rho": 0.0036,
+        "ci95_low": 0.0001,
+        "ci95_high": 0.0071,
+        "p_gt_zero": 0.977,
+        "sig95": true
+      },
+      "vs_flat_rev": {
+        "n": 1642,
+        "rho_base": 0.5539,
+        "rho_cand": 0.5559,
+        "delta_rho": 0.002,
+        "ci95_low": -0.0013,
+        "ci95_high": 0.0053,
+        "p_gt_zero": 0.894,
+        "sig95": false
+      }
+    },
+    {
+      "id": "eb_log_members",
+      "label": "Log-Members EB (East-blind)",
+      "east_blind": true,
+      "chosen_ks": [
+        1.5,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "median_k": 2.0,
+      "vs_west_avg": {
+        "n": 1642,
+        "rho_base": 0.5523,
+        "rho_cand": 0.5564,
+        "delta_rho": 0.0041,
+        "ci95_low": 0.0002,
+        "ci95_high": 0.0079,
+        "p_gt_zero": 0.9795,
+        "sig95": true
+      },
+      "vs_flat_rev": {
+        "n": 1642,
+        "rho_base": 0.5539,
+        "rho_cand": 0.5564,
+        "delta_rho": 0.0025,
+        "ci95_low": -0.0009,
+        "ci95_high": 0.0059,
+        "p_gt_zero": 0.925,
+        "sig95": false
+      }
+    },
+    {
+      "id": "global_scalar",
+      "label": "Global Scalar α·rev_adj (East-blind)",
+      "east_blind": true,
+      "chosen_ks": [
+        0.8,
+        0.8,
+        0.6,
+        0.4,
+        0.8
+      ],
+      "median_k": 0.8,
+      "vs_west_avg": {
+        "n": 1642,
+        "rho_base": 0.5523,
+        "rho_cand": 0.5541,
+        "delta_rho": 0.0018,
+        "ci95_low": -0.0025,
+        "ci95_high": 0.0063,
+        "p_gt_zero": 0.8065,
+        "sig95": false
+      },
+      "vs_flat_rev": {
+        "n": 1642,
+        "rho_base": 0.5539,
+        "rho_cand": 0.5541,
+        "delta_rho": 0.0003,
+        "ci95_low": -0.0017,
+        "ci95_high": 0.0024,
+        "p_gt_zero": 0.6065,
+        "sig95": false
+      }
+    },
+    {
+      "id": "conf_power",
+      "label": "Confidence Proxy c^γ (includes East count)",
+      "east_blind": false,
+      "chosen_ks": [
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ],
+      "median_k": 4.0,
+      "vs_west_avg": {
+        "n": 1642,
+        "rho_base": 0.5523,
+        "rho_cand": 0.5574,
+        "delta_rho": 0.0051,
+        "ci95_low": 0.0015,
+        "ci95_high": 0.0087,
+        "p_gt_zero": 0.9975,
+        "sig95": true
+      },
+      "vs_flat_rev": {
+        "n": 1642,
+        "rho_base": 0.5539,
+        "rho_cand": 0.5574,
+        "delta_rho": 0.0035,
+        "ci95_low": 0.0003,
+        "ci95_high": 0.007,
+        "p_gt_zero": 0.983,
+        "sig95": true
+      }
+    },
+    {
+      "id": "eb_members_east",
+      "label": "EB Members × East Coverage (diagnostic bound)",
+      "east_blind": false,
+      "chosen_ks": [
+        50000,
+        50000,
+        100000,
+        100000,
+        50000
+      ],
+      "median_k": 50000.0,
+      "vs_west_avg": {
+        "n": 1642,
+        "rho_base": 0.5523,
+        "rho_cand": 0.5564,
+        "delta_rho": 0.0041,
+        "ci95_low": 0.0006,
+        "ci95_high": 0.0077,
+        "p_gt_zero": 0.9865,
+        "sig95": true
+      },
+      "vs_flat_rev": {
+        "n": 1642,
+        "rho_base": 0.5539,
+        "rho_cand": 0.5564,
+        "delta_rho": 0.0026,
+        "ci95_low": -0.0007,
+        "ci95_high": 0.0059,
+        "p_gt_zero": 0.9435,
+        "sig95": false
+      }
+    }
+  ],
+  "best_east_blind_id": "eb_log_members",
+  "best_east_blind_label": "Log-Members EB",
+  "slice_comparison": [
+    {
+      "label": "All",
+      "n": 1642,
+      "rho_west": 0.5523,
+      "rho_flat": 0.5539,
+      "rho_shrunk": 0.5567,
+      "delta_shrunk_vs_west": 0.0044,
+      "delta_shrunk_vs_flat": 0.0028
+    },
+    {
+      "label": "High conf",
+      "n": 770,
+      "rho_west": 0.7202,
+      "rho_flat": 0.7414,
+      "rho_shrunk": 0.7394,
+      "delta_shrunk_vs_west": 0.0192,
+      "delta_shrunk_vs_flat": -0.002
+    },
+    {
+      "label": "Medium conf",
+      "n": 634,
+      "rho_west": 0.3812,
+      "rho_flat": 0.3744,
+      "rho_shrunk": 0.3774,
+      "delta_shrunk_vs_west": -0.0038,
+      "delta_shrunk_vs_flat": 0.003
+    },
+    {
+      "label": "Low conf",
+      "n": 238,
+      "rho_west": 0.1253,
+      "rho_flat": 0.1259,
+      "rho_shrunk": 0.1252,
+      "delta_shrunk_vs_west": -0.0001,
+      "delta_shrunk_vs_flat": -0.0007
+    },
+    {
+      "label": "<150K members",
+      "n": 1109,
+      "rho_west": 0.417,
+      "rho_flat": 0.4075,
+      "rho_shrunk": 0.4157,
+      "delta_shrunk_vs_west": -0.0013,
+      "delta_shrunk_vs_flat": 0.0082
+    },
+    {
+      "label": "150K-400K",
+      "n": 332,
+      "rho_west": 0.6765,
+      "rho_flat": 0.7083,
+      "rho_shrunk": 0.7025,
+      "delta_shrunk_vs_west": 0.026,
+      "delta_shrunk_vs_flat": -0.0058
+    },
+    {
+      "label": ">=400K",
+      "n": 201,
+      "rho_west": 0.7665,
+      "rho_flat": 0.7726,
+      "rho_shrunk": 0.7726,
+      "delta_shrunk_vs_west": 0.0061,
+      "delta_shrunk_vs_flat": 0.0
+    },
+    {
+      "label": "3/3 East",
+      "n": 712,
+      "rho_west": 0.7499,
+      "rho_flat": 0.7616,
+      "rho_shrunk": 0.7622,
+      "delta_shrunk_vs_west": 0.0123,
+      "delta_shrunk_vs_flat": 0.0006
+    },
+    {
+      "label": "1/3 East",
+      "n": 418,
+      "rho_west": 0.1725,
+      "rho_flat": 0.1667,
+      "rho_shrunk": 0.1691,
+      "delta_shrunk_vs_west": -0.0034,
+      "delta_shrunk_vs_flat": 0.0024
+    }
+  ],
+  "temporal_split_2022_to_2023plus": {
+    "train_n": 1236,
+    "test_n": 406,
+    "train_selected_m0": 100000,
+    "vs_west_avg": {
+      "n": 406,
+      "rho_base": 0.5947,
+      "rho_cand": 0.5816,
+      "delta_rho": -0.0131,
+      "ci95_low": -0.0221,
+      "ci95_high": -0.0043,
+      "p_gt_zero": 0.0025,
+      "sig95": false
+    },
+    "vs_flat_rev": {
+      "n": 406,
+      "rho_base": 0.5763,
+      "rho_cand": 0.5816,
+      "delta_rho": 0.0054,
+      "ci95_low": -0.0042,
+      "ci95_high": 0.015,
+      "p_gt_zero": 0.8625,
+      "sig95": false
+    }
+  },
+  "niche_preservation_top100": {
+    "flat_niche_under_400k": 64,
+    "shrunk_niche_under_400k": 62,
+    "overlap_pct": 94
+  },
+  "verdict": "Log-Members EB improves point OOF Spearman (0.5564 vs flat 0.5539), but the improvement over flat rev_adj is NOT yet statistically significant (CI [-0.0009, +0.0059]) — keeping production flat rev_adj transparent and exposing EB shrinkage as an audited lab candidate."
+}

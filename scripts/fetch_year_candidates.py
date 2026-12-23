@@ -8,6 +8,7 @@ posters into public/posters/{mal_id}.jpg. Strictly read-only with polite 429 bac
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import os
 import sys
@@ -192,6 +193,7 @@ def fetch_year(year: int, target: int = 200) -> int:
 
     candidates: List[Dict[str, Any]] = []
     posters_dl = 0
+    poster_jobs: List[tuple[str, str]] = []
     for m in selected:
         aid = int(m["id"])
         mid = int(m["idMal"])
@@ -235,9 +237,7 @@ def fetch_year(year: int, target: int = 200) -> int:
                 "coverImage": m.get("coverImage"),
             }
         poster_dst = os.path.join(POSTER_DIR, f"{mid}.jpg")
-        if _download_poster(cover, poster_dst):
-            posters_dl += 1
-        poster_ref = f"/posters/{mid}.jpg" if os.path.exists(poster_dst) else cover
+        poster_jobs.append((cover, poster_dst))
 
         candidates.append({
             "id": mid,
@@ -269,12 +269,22 @@ def fetch_year(year: int, target: int = 200) -> int:
             "episodes_total": eps_i,
             "episodes_aired": eps_i,
             "episodes_label": eps_label,
-            "poster": poster_ref,
+            "poster": cover,
+            "_poster_dst": poster_dst,
             "source": "anilist_graphql",
             "info": f"{fmt} • {studio} • {year}",
             "is_carryover": False,
             "cross_platform_scores": {"mal": al_sc, "anilist": al_sc},
         })
+
+    # Download missing CDN posters concurrently (CDN only, AniList GraphQL stays strictly sequential!)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(lambda job: _download_poster(job[0], job[1]), poster_jobs))
+    posters_dl = sum(1 for ok in results if ok)
+    for cand in candidates:
+        pdst = cand.pop("_poster_dst", "")
+        if pdst and os.path.exists(pdst):
+            cand["poster"] = f"/posters/{cand['mal_id']}.jpg"
 
     out_path = os.path.join(CAND_DIR, f"candidates_{year}_year.json")
     _save_json(out_path, candidates, pretty=True)

@@ -738,8 +738,8 @@
       <span class="text-slate-300">
         {useGlobalSearch
           ? (lang === 'en'
-            ? `Global catalog across all ${manifest.length || 24} collections (${globalCatalog.length} unique titles)`
-            : `Глобальный каталог по всем ${manifest.length || 24} коллекциям (${globalCatalog.length} уникальных тайтлов)`)
+            ? `Global catalog across all ${manifest.length || 33} collections (${globalCatalog.length} unique titles)`
+            : `Глобальный каталог по всем ${manifest.length || 33} коллекциям (${globalCatalog.length} уникальных тайтлов)`)
           : (lang === 'en' ? 'Searching current collection only.' : 'Поиск выполняется только по текущей коллекции.')}
       </span>
       <button

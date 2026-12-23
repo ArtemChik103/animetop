@@ -18,7 +18,7 @@ export function downloadPlanToWatchXml(items, filename = 'animetop_plan_to_watch
     <my_watched_episodes>0</my_watched_episodes>
     <my_score>0</my_score>
     <my_status>Plan to Watch</my_status>
-    <my_comments><![CDATA[Honest CQI v1.14: ${(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)} (MAL ${(it.mal_score ?? 0).toFixed(2)})]]></my_comments>
+    <my_comments><![CDATA[Honest CQI v1.16: ${(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)} (MAL ${(it.mal_score ?? 0).toFixed(2)})]]></my_comments>
     <update_on_import>1</update_on_import>
   </anime>`).join('\n');
 
@@ -224,7 +224,7 @@ export async function downloadComparePng(a, b) {
   ctx.fillStyle = '#94a3b8';
   ctx.font = 'bold 15px monospace';
   ctx.fillText('VS', 589, 325);
-  ctx.fillText('animetop • honest-cqi v1.14 • artemchik103.github.io/animetop/versus/', 56, 594);
+  ctx.fillText('animetop • honest-cqi v1.16 • artemchik103.github.io/animetop/versus/', 56, 594);
 
   canvas.toBlob((blob) => {
     if (blob) triggerDownload(blob, `animetop_1v1_${a.id}_vs_${b.id}.png`);
@@ -265,7 +265,7 @@ export function downloadTasteCardPng(stats, topUnwatched, extra = {}) {
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('v1.14 • 100% local', 1140, 56);
+  ctx.fillText('v1.16 • 100% local', 1140, 56);
   ctx.textAlign = 'left';
 
   const best = stats.alignments?.[0];
@@ -405,7 +405,7 @@ export async function downloadAnimeCardPng(item, lang = 'ru') {
 
   ctx.fillStyle = '#818cf8';
   ctx.font = 'bold 18px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText('ANIMETOP • HONEST CQI v1.14', 56, 54);
+  ctx.fillText('ANIMETOP • HONEST CQI v1.16', 56, 54);
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
@@ -594,7 +594,7 @@ export function downloadChecklistCardPng(allItems, watchedSet, lang = 'ru') {
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('v1.14 • 100% local', 1140, 56);
+  ctx.fillText('v1.16 • 100% local', 1140, 56);
   ctx.textAlign = 'left';
 
   ctx.fillStyle = '#ffffff';
@@ -692,7 +692,7 @@ export function downloadBacklogCardPng(backlogItems, lang = 'ru') {
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('v1.14 • 100% local', 1140, 56);
+  ctx.fillText('v1.16 • 100% local', 1140, 56);
   ctx.textAlign = 'left';
 
   ctx.fillStyle = '#ffffff';
@@ -745,5 +745,104 @@ export function downloadBacklogCardPng(backlogItems, lang = 'ru') {
 
   canvas.toBlob((blob) => {
     if (blob) triggerDownload(blob, `animetop_backlog_${new Date().toISOString().slice(0, 10)}.png`);
+  }, 'image/png');
+}
+
+/**
+ * Renders and downloads a 1200x630 "My Anime DNA" profile card PNG (East/West balance,
+ * hidden gems ratio, era sweet spot, favorite studio, and top genres).
+ * @param {any} dna
+ * @param {string} [lang]
+ */
+export function downloadAnimeDnaCardPng(dna, lang = 'ru') {
+  if (!dna) return;
+  const isEn = lang === 'en';
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const grad = ctx.createLinearGradient(0, 0, 1200, 630);
+  grad.addColorStop(0, '#09091b');
+  grad.addColorStop(1, '#1d1038');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1200, 630);
+
+  const bar = ctx.createLinearGradient(0, 0, 1200, 0);
+  bar.addColorStop(0, '#e879f9');
+  bar.addColorStop(0.5, '#6366f1');
+  bar.addColorStop(1, '#34d399');
+  ctx.fillStyle = bar;
+  ctx.fillRect(0, 0, 1200, 8);
+
+  ctx.fillStyle = '#e879f9';
+  ctx.font = 'bold 19px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(isEn ? 'MY ANIME DNA • ANIMETOP HONEST CQI' : 'МОЙ ANIME DNA • ANIMETOP HONEST CQI', 60, 58);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '15px monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText('v1.16 • 100% local', 1140, 58);
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 44px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(isEn ? 'Personal Taste Fingerprint' : 'Персональный профиль вкуса', 60, 126);
+
+  const stats = [
+    [isEn ? 'WATCHED' : 'ПРОСМОТРЕНО', String(dna.watchedCount || 0), '#f8fafc'],
+    [isEn ? 'HIDDEN GEMS' : 'СКРЫТЫЕ ГЕМЫ', `${dna.gemsPct || 0}%`, '#34d399'],
+    [isEn ? 'ERA SWEET SPOT' : 'ЭПОХА', String(dna.topEra || '—'), '#fbbf24'],
+    [isEn ? 'VS MAL' : 'Δ К MAL', dna.avgDeltaVsMal != null ? `${dna.avgDeltaVsMal >= 0 ? '+' : ''}${dna.avgDeltaVsMal.toFixed(2)}` : '—', '#67e8f9'],
+  ];
+  let sx = 60;
+  for (const [lbl, val, col] of stats) {
+    ctx.fillStyle = 'rgba(15,23,42,0.85)';
+    ctx.strokeStyle = 'rgba(100,116,139,0.45)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(sx, 172, 250, 118, 16);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = 'bold 13px monospace';
+    ctx.fillText(lbl, sx + 22, 208);
+    ctx.fillStyle = col;
+    ctx.font = '900 38px monospace';
+    ctx.fillText(fitText(ctx, val, 206), sx + 22, 260);
+    sx += 276;
+  }
+
+  // East vs West bar
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = 'bold 20px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(isEn ? `West (MAL/AniList) ${dna.westPct}%` : `Запад (MAL/AniList) ${dna.westPct}%`, 60, 358);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#34d399';
+  ctx.fillText(isEn ? `East (BGM/ADB/FM) ${dna.eastPct}%` : `Восток (BGM/ADB/FM) ${dna.eastPct}%`, 1140, 358);
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(60, 376, 1080, 28);
+  const wPx = Math.round(((dna.westPct || 50) / 100) * 1080);
+  ctx.fillStyle = '#6366f1';
+  ctx.fillRect(60, 376, wPx, 28);
+  ctx.fillStyle = '#34d399';
+  ctx.fillRect(60 + wPx, 376, 1080 - wPx, 28);
+
+  // Favorite studio & genres
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '18px monospace';
+  ctx.fillText(isEn ? `Favorite Studio: ${dna.topStudio || '—'}` : `Любимая студия: ${dna.topStudio || '—'}`, 60, 466);
+  const gLine = (dna.topGenres || []).map((/** @type {[string, number]} */ [g, c]) => `${g} (${c})`).join('  •  ') || '—';
+  ctx.fillStyle = '#c4b5fd';
+  ctx.font = 'bold 22px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(fitText(ctx, gLine, 1080), 60, 512);
+  ctx.fillStyle = '#64748b';
+  ctx.font = '15px monospace';
+  ctx.fillText(`Completed franchises: ${dna.completedFranchises || 0}  •  artemchik103.github.io/animetop/`, 60, 594);
+
+  canvas.toBlob((blob) => {
+    if (blob) triggerDownload(blob, 'animetop_anime_dna.png');
   }, 'image/png');
 }

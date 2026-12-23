@@ -311,7 +311,7 @@
           type="button"
           aria-pressed={activePreset === 'curator'}
           onclick={() => (activePreset = 'curator')}
-          title={lang === 'en' ? 'Curator CQI v1.13 (core v1.2): Connoisseurs 65% (up to 75%) / West 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (up to +0.28), critics up to 28%, live rank (0.40·SE)' : 'Кураторский CQI v1.13 (ядро v1.2): Знатоки 65% (до 75%) / Запад 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (до +0.28), критики до 28%, живой ранг (0.40·SE)'}
+          title={lang === 'en' ? 'Curator CQI v1.16 (core v1.2): Connoisseurs 65% (up to 75%) / West 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (up to +0.28), critics up to 28%, live rank (0.40·SE)' : 'Кураторский CQI v1.16 (ядро v1.2): Знатоки 65% (до 75%) / Запад 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (до +0.28), критики до 28%, живой ранг (0.40·SE)'}
           class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer whitespace-nowrap {activePreset === 'curator'
             ? 'bg-emerald-700 text-white shadow'
             : 'text-slate-400 hover:text-slate-200'}"

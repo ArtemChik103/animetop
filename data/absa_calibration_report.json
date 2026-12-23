@@ -1,46 +1,46 @@
 {
-  "total_cache_entries": 1116,
-  "v2_matched_in_catalog": 1031,
-  "ref_mal_omitted_count": 1031,
+  "total_cache_entries": 1341,
+  "v2_matched_in_catalog": 1252,
+  "ref_mal_omitted_count": 1252,
   "correlations": {
-    "spearman_absa_vs_mal": 0.2063,
-    "spearman_absa_vs_cqi_rank": 0.4394,
-    "spearman_absa_vs_rev_adj": 0.4489
+    "spearman_absa_vs_mal": 0.2231,
+    "spearman_absa_vs_cqi_rank": 0.4422,
+    "spearman_absa_vs_rev_adj": 0.4841
   },
   "axis_stats": {
     "plot": {
-      "count": 1015,
-      "null_pct": 1.6,
-      "mean": 7.864,
-      "std": 1.063,
+      "count": 1235,
+      "null_pct": 1.4,
+      "mean": 7.838,
+      "std": 1.109,
       "median": 8.0
     },
     "animation": {
-      "count": 851,
-      "null_pct": 17.5,
-      "mean": 8.356,
-      "std": 0.898,
+      "count": 1007,
+      "null_pct": 19.6,
+      "mean": 8.322,
+      "std": 0.885,
       "median": 8.5
     },
     "sound": {
-      "count": 572,
-      "null_pct": 44.5,
-      "mean": 8.35,
-      "std": 0.799,
+      "count": 694,
+      "null_pct": 44.6,
+      "mean": 8.309,
+      "std": 0.817,
       "median": 8.5
     },
     "characters": {
-      "count": 989,
-      "null_pct": 4.1,
-      "mean": 8.235,
-      "std": 1.007,
+      "count": 1189,
+      "null_pct": 5.0,
+      "mean": 8.214,
+      "std": 1.033,
       "median": 8.5
     },
     "pacing": {
-      "count": 888,
-      "null_pct": 13.9,
-      "mean": 7.435,
-      "std": 1.012,
+      "count": 1057,
+      "null_pct": 15.6,
+      "mean": 7.456,
+      "std": 0.998,
       "median": 7.5
     }
   },
@@ -52,16 +52,16 @@
       "gap_absa_minus_mal": 0.008
     },
     "decade_2010s": {
-      "n": 383,
-      "mean_absa": 8.084,
-      "mean_mal": 7.872,
-      "gap_absa_minus_mal": 0.212
+      "n": 603,
+      "mean_absa": 7.97,
+      "mean_mal": 7.723,
+      "gap_absa_minus_mal": 0.248
     },
     "era_2020_2024": {
-      "n": 376,
+      "n": 377,
       "mean_absa": 7.922,
-      "mean_mal": 8.065,
-      "gap_absa_minus_mal": -0.143
+      "mean_mal": 8.064,
+      "gap_absa_minus_mal": -0.141
     },
     "recent_2025_2026": {
       "n": 193,

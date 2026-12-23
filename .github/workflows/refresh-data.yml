@@ -45,7 +45,9 @@ jobs:
         run: python scripts/fetch_ru_titles_cache.py || true
 
       - name: Polite Filmarks vote backfill (stops cleanly on 403/429)
-        run: python scripts/fetch_filmarks_cache.py --backfill-votes --limit "${{ github.event.inputs.filmarks_limit || '40' }}" --delay 1.2 || true
+        run: |
+          python scripts/fetch_filmarks_cache.py --backfill-votes --limit "${{ github.event.inputs.filmarks_limit || '40' }}" --delay 1.2 || true
+          python scripts/dedup_filmarks_cache.py || true
 
       - name: Polite AniDB small backfill (fresh seasonal titles crossing vote gate)
         run: python scripts/fetch_anidb_cache.py --limit 15 || true
@@ -72,26 +74,33 @@ jobs:
             python scripts/fetch_season_candidates.py --season WINTER --year 2027 --limit 120 || true
           fi
 
-      - name: Rebuild all 28 Honest CQI collections & export CSV/Parquet
+      - name: Rebuild all 33 Honest CQI collections & indices
         run: |
           python scripts/build_all_collections.py
-          python scripts/export_dataset_tables.py
           python scripts/build_staff_search.py
           python scripts/evaluate_winter_2027_predictions.py --checkpoint auto || true
+          python scripts/build_winter_2027_v2.py || true
           python scripts/run_signal_dilution_audit.py || true
+          python scripts/run_shrinkage_audit.py || true
+          python scripts/run_absa_disagreement_audit.py || true
+          python scripts/build_data_health_matrix.py || true
 
       - name: Update weekly rank snapshot, history archive & movers diff
         run: |
           python scripts/update_rank_snapshot.py --update
           python scripts/archive_rank_history.py
 
-      - name: Run OOT validation & requirements check
+      - name: Run OOT validation, export CSV/Parquet/liveFormulaStats & verify
         run: |
           python scripts/run_oot_ablation.py
+          python scripts/export_dataset_tables.py
           python scripts/verify_all_requirements.py
 
       - name: Run data & core pytest suite (excluding Astro dist/ and Playwright E2E)
         run: pytest -q -m "not e2e" --ignore=tests/test_browser_e2e.py --ignore=tests/test_extension_e2e.py --ignore=tests/test_astro_build.py
+
+      - name: Generate PR diff summary
+        run: python scripts/generate_pr_summary.py
 
       - name: Open PR if data changed
         if: ${{ inputs.dry_run != true }}
@@ -100,10 +109,5 @@ jobs:
           commit-message: 'chore(data): weekly Honest CQI data refresh'
           branch: chore/weekly-data-refresh
           title: 'chore(data): Weekly Honest CQI data refresh'
-          body: |
-            Automated polite data refresh:
-            - Shikimori RU titles batch
-            - Filmarks `data-mark` vote backfill (rate-limited, zero bypass)
-            - Rating timeline cache rebuild
-            - All 28 collections rebuilt and verified (`verify_all_requirements.py` + `pytest` core suite)
+          body-path: pr_refresh_summary.md
           delete-branch: true

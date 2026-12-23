@@ -164,7 +164,7 @@ def test_extension_card_grid_badges_compare_link_and_disagreement_pill():
         page2.wait_for_function(
             """() => {
                 const h = document.getElementById('animetop-honest-cqi-overlay-host');
-                return h && h.shadowRoot && h.shadowRoot.innerHTML.includes('±0.42') && h.shadowRoot.innerHTML.includes('/versus/?a=820') && h.shadowRoot.innerHTML.includes('HIGH CONF') && h.shadowRoot.innerHTML.includes('/insights/');
+                return h && h.shadowRoot && h.shadowRoot.innerHTML.includes('±0.42') && h.shadowRoot.innerHTML.includes('/versus/?a=820') && h.shadowRoot.innerHTML.includes('HIGH CONF') && h.shadowRoot.innerHTML.includes('/catalog/?backlog=820') && h.shadowRoot.innerHTML.includes('/franchises/');
             }""",
             timeout=5000,
         )
@@ -226,7 +226,7 @@ def test_extension_list_page_bulk_overlay_gems_low_and_1v1():
         page.add_script_tag(content=src)
         page.locator("#animetop-cqi-list-bar").wait_for(state="visible", timeout=5000)
         body = page.locator("body").inner_text()
-        assert "GEM" in body and "LOW" in body and "1v1" in body
+        assert "GEM" in body and "LOW" in body and "1v1" in body and "+BL" in body
         page.get_by_role("button", name="Highlight GEMs").click()
         assert page.locator('tr[data-cqi-list-row="norm"]').evaluate("el => el.style.opacity") == "0.42"
         browser.close()

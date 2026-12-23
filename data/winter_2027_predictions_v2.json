@@ -1,0 +1,841 @@
+{
+  "season": "WINTER 2027",
+  "t0_frozen_at": "2026-12-22",
+  "t0_sha256": "6d80d74db9ae346ced9a6d16ffe864dc81a5f38822a60611bf9ea3110dd9c5c4",
+  "prior_mu0": 7.962,
+  "model": "v2_empirical_bayes_shrinkage",
+  "note": "Parallel calibrated forecast; data/winter_2027_predictions_t0.json remains strictly immutable for honest multi-checkpoint evaluation.",
+  "items": [
+    {
+      "anilist_id": 206874,
+      "mal_id": 63632,
+      "en": "Guimi Zhi Zhu: Wu Mian Ren Pian",
+      "studio": "B.CMAY PICTURES",
+      "studio_works": 11,
+      "studio_eb_cqi": 8.04,
+      "qualified_creators": [],
+      "prequel": {
+        "mal_id": "49818",
+        "en": "Lord of Mysteries",
+        "cqi_rank": 8.18
+      },
+      "t0_expectation": 8.18,
+      "v2_expectation": 8.1,
+      "delta_v2_minus_t0": -0.08,
+      "risk_v2": "sequel_proven",
+      "t0_risk": "sequel_safe"
+    },
+    {
+      "anilist_id": 210199,
+      "mal_id": 63885,
+      "en": "The Fable Season 2",
+      "studio": "Tezuka Productions",
+      "studio_works": 3,
+      "studio_eb_cqi": 8.05,
+      "qualified_creators": [
+        {
+          "name": "Mayumi Morita",
+          "works": 2,
+          "eb_cqi": 7.98
+        }
+      ],
+      "prequel": {
+        "mal_id": "55911",
+        "en": "The Fable",
+        "cqi_rank": 8.29
+      },
+      "t0_expectation": 8.29,
+      "v2_expectation": 8.1,
+      "delta_v2_minus_t0": -0.19,
+      "risk_v2": "sequel_proven",
+      "t0_risk": "sequel_safe"
+    },
+    {
+      "anilist_id": 194213,
+      "mal_id": 61813,
+      "en": "ghost – end of night",
+      "studio": "MADHOUSE",
+      "studio_works": 50,
+      "studio_eb_cqi": 8.24,
+      "qualified_creators": [
+        {
+          "name": "Shingo Natsume",
+          "works": 7,
+          "eb_cqi": 7.95
+        },
+        {
+          "name": "Tomohiro Suzuki",
+          "works": 3,
+          "eb_cqi": 7.93
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.44,
+      "v2_expectation": 8.08,
+      "delta_v2_minus_t0": -0.36,
+      "risk_v2": "pedigree_verified",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 206298,
+      "mal_id": 63326,
+      "en": "Medalist Movie",
+      "studio": "ENGI",
+      "studio_works": 2,
+      "studio_eb_cqi": 8.05,
+      "qualified_creators": [],
+      "prequel": {
+        "mal_id": "61335",
+        "en": "Medalist Season 2",
+        "cqi_rank": 8.14
+      },
+      "t0_expectation": 8.17,
+      "v2_expectation": 8.08,
+      "delta_v2_minus_t0": -0.09,
+      "risk_v2": "sequel_proven",
+      "t0_risk": "sequel_safe"
+    },
+    {
+      "anilist_id": 210073,
+      "mal_id": 63850,
+      "en": "Golden Kamuy: Saishuushou - Bousou Ressha-hen",
+      "studio": "Unknown",
+      "studio_works": 0,
+      "studio_eb_cqi": 7.96,
+      "qualified_creators": [],
+      "prequel": {
+        "mal_id": "55772",
+        "en": "Golden Kamuy Final Season",
+        "cqi_rank": 8.2
+      },
+      "t0_expectation": 8.2,
+      "v2_expectation": 8.08,
+      "delta_v2_minus_t0": -0.12,
+      "risk_v2": "sequel_proven",
+      "t0_risk": "sequel_safe"
+    },
+    {
+      "anilist_id": 181951,
+      "mal_id": 59928,
+      "en": "Spice and Wolf: MERCHANT MEETS THE WISE WOLF Season 2",
+      "studio": "Passione",
+      "studio_works": 4,
+      "studio_eb_cqi": 8.0,
+      "qualified_creators": [
+        {
+          "name": "Takeo Takahashi",
+          "works": 3,
+          "eb_cqi": 8.08
+        }
+      ],
+      "prequel": {
+        "mal_id": "51122",
+        "en": "Spice and Wolf: MERCHANT MEETS THE WISE WOLF",
+        "cqi_rank": 8.14
+      },
+      "t0_expectation": 8.15,
+      "v2_expectation": 8.07,
+      "delta_v2_minus_t0": -0.08,
+      "risk_v2": "sequel_proven",
+      "t0_risk": "sequel_safe"
+    },
+    {
+      "anilist_id": 197619,
+      "mal_id": 62311,
+      "en": "Bride of the Barrier Master",
+      "studio": "TROYCA",
+      "studio_works": 9,
+      "studio_eb_cqi": 8.11,
+      "qualified_creators": [
+        {
+          "name": "Yuuko Kakihara",
+          "works": 28,
+          "eb_cqi": 8.01
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.37,
+      "v2_expectation": 8.05,
+      "delta_v2_minus_t0": -0.32,
+      "risk_v2": "pedigree_verified",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 189121,
+      "mal_id": 61324,
+      "en": "BanG Dream! MyGO!!!!! // Ave Mujica",
+      "studio": "NICHICALINE",
+      "studio_works": 0,
+      "studio_eb_cqi": 7.96,
+      "qualified_creators": [
+        {
+          "name": "Akiko Waba",
+          "works": 3,
+          "eb_cqi": 8.13
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.45,
+      "v2_expectation": 8.05,
+      "delta_v2_minus_t0": -0.4,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 216624,
+      "mal_id": 64950,
+      "en": "SSS-Class Revival Hunter",
+      "studio": "STUDIO fu",
+      "studio_works": 0,
+      "studio_eb_cqi": 7.96,
+      "qualified_creators": [
+        {
+          "name": "Hiroaki Sakurai",
+          "works": 6,
+          "eb_cqi": 8.11
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.12,
+      "v2_expectation": 8.04,
+      "delta_v2_minus_t0": -0.08,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 219548,
+      "mal_id": 65323,
+      "en": "Spirit Circle",
+      "studio": "EOTA",
+      "studio_works": 2,
+      "studio_eb_cqi": 8.02,
+      "qualified_creators": [],
+      "prequel": null,
+      "t0_expectation": 8.27,
+      "v2_expectation": 8.02,
+      "delta_v2_minus_t0": -0.25,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 196333,
+      "mal_id": 62100,
+      "en": "Hirayasumi",
+      "studio": "Production +h",
+      "studio_works": 1,
+      "studio_eb_cqi": 8.06,
+      "qualified_creators": [
+        {
+          "name": "Naoyuki Asano",
+          "works": 2,
+          "eb_cqi": 7.98
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.18,
+      "v2_expectation": 8.02,
+      "delta_v2_minus_t0": -0.16,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 171630,
+      "mal_id": 57557,
+      "en": "THE ONE PIECE",
+      "studio": "WIT STUDIO",
+      "studio_works": 32,
+      "studio_eb_cqi": 8.0,
+      "qualified_creators": [
+        {
+          "name": "Taku Kishimoto",
+          "works": 16,
+          "eb_cqi": 8.01
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.31,
+      "v2_expectation": 8.0,
+      "delta_v2_minus_t0": -0.31,
+      "risk_v2": "pedigree_verified",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 186822,
+      "mal_id": 61035,
+      "en": "The Guy She Was Interested In Wasn't a Guy At All",
+      "studio": "CloverWorks",
+      "studio_works": 30,
+      "studio_eb_cqi": 7.93,
+      "qualified_creators": [
+        {
+          "name": "Masashi Ishihama",
+          "works": 3,
+          "eb_cqi": 8.05
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.13,
+      "v2_expectation": 8.0,
+      "delta_v2_minus_t0": -0.13,
+      "risk_v2": "pedigree_verified",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 204579,
+      "mal_id": 63174,
+      "en": "Are You a Jirai Girl, Chihara-san?",
+      "studio": "SynergySP",
+      "studio_works": 7,
+      "studio_eb_cqi": 8.03,
+      "qualified_creators": [
+        {
+          "name": "Keiichirou Oochi",
+          "works": 8,
+          "eb_cqi": 7.95
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 7.75,
+      "v2_expectation": 7.99,
+      "delta_v2_minus_t0": 0.24,
+      "risk_v2": "pedigree_verified",
+      "t0_risk": "pedigree_solid"
+    },
+    {
+      "anilist_id": 197620,
+      "mal_id": 65066,
+      "en": "Sekiro: No Defeat",
+      "studio": "Qzil.la",
+      "studio_works": 0,
+      "studio_eb_cqi": 7.96,
+      "qualified_creators": [
+        {
+          "name": "Takuya Satou",
+          "works": 13,
+          "eb_cqi": 8.02
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.48,
+      "v2_expectation": 7.99,
+      "delta_v2_minus_t0": -0.49,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 217070,
+      "mal_id": 65032,
+      "en": "Though I Am an Inept Villainess Cour 2",
+      "studio": "Doga Kobo",
+      "studio_works": 24,
+      "studio_eb_cqi": 7.98,
+      "qualified_creators": [
+        {
+          "name": "Yoshiko Nakamura",
+          "works": 10,
+          "eb_cqi": 7.98
+        },
+        {
+          "name": "Mitsue Yamazaki",
+          "works": 4,
+          "eb_cqi": 7.9
+        }
+      ],
+      "prequel": {
+        "mal_id": "61240",
+        "en": "Though I Am an Inept Villainess",
+        "cqi_rank": 8.02
+      },
+      "t0_expectation": 8.09,
+      "v2_expectation": 7.98,
+      "delta_v2_minus_t0": -0.11,
+      "risk_v2": "sequel_proven",
+      "t0_risk": "sequel_safe"
+    },
+    {
+      "anilist_id": 204363,
+      "mal_id": 63139,
+      "en": "SAKAMOTO DAYS Season 2",
+      "studio": "TMS Entertainment",
+      "studio_works": 52,
+      "studio_eb_cqi": 7.92,
+      "qualified_creators": [
+        {
+          "name": "You Moriyama",
+          "works": 2,
+          "eb_cqi": 8.02
+        },
+        {
+          "name": "Taku Kishimoto",
+          "works": 16,
+          "eb_cqi": 8.01
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.24,
+      "v2_expectation": 7.97,
+      "delta_v2_minus_t0": -0.27,
+      "risk_v2": "pedigree_verified",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 190244,
+      "mal_id": 63934,
+      "en": "Date A Live F Last Date",
+      "studio": "Fugaku",
+      "studio_works": 0,
+      "studio_eb_cqi": 7.96,
+      "qualified_creators": [
+        {
+          "name": "Fumihiko Shimo",
+          "works": 18,
+          "eb_cqi": 7.97
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.33,
+      "v2_expectation": 7.97,
+      "delta_v2_minus_t0": -0.36,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 208766,
+      "mal_id": 63640,
+      "en": "Bless",
+      "studio": "A-1 Pictures",
+      "studio_works": 79,
+      "studio_eb_cqi": 7.96,
+      "qualified_creators": [],
+      "prequel": null,
+      "t0_expectation": 8.26,
+      "v2_expectation": 7.96,
+      "delta_v2_minus_t0": -0.3,
+      "risk_v2": "studio_backed",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 209980,
+      "mal_id": 63822,
+      "en": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too 2nd Season",
+      "studio": "Millepensee",
+      "studio_works": 0,
+      "studio_eb_cqi": 7.96,
+      "qualified_creators": [],
+      "prequel": null,
+      "t0_expectation": 8.56,
+      "v2_expectation": 7.96,
+      "delta_v2_minus_t0": -0.6,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 197095,
+      "mal_id": 62188,
+      "en": "Mercedes and the Waning Moon",
+      "studio": "Teddy",
+      "studio_works": 0,
+      "studio_eb_cqi": 7.96,
+      "qualified_creators": [],
+      "prequel": null,
+      "t0_expectation": 8.07,
+      "v2_expectation": 7.96,
+      "delta_v2_minus_t0": -0.11,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_solid"
+    },
+    {
+      "anilist_id": 183960,
+      "mal_id": 60253,
+      "en": "Otherworldly Munchkin: Let's Speedrun the Dungeon with Only 1 HP!",
+      "studio": "Durandal",
+      "studio_works": 0,
+      "studio_eb_cqi": 7.96,
+      "qualified_creators": [],
+      "prequel": null,
+      "t0_expectation": null,
+      "v2_expectation": 7.96,
+      "delta_v2_minus_t0": null,
+      "risk_v2": "unproven_original",
+      "t0_risk": "unknown"
+    },
+    {
+      "anilist_id": 202503,
+      "mal_id": 62978,
+      "en": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
+      "studio": "Studio Palette",
+      "studio_works": 0,
+      "studio_eb_cqi": 7.96,
+      "qualified_creators": [],
+      "prequel": null,
+      "t0_expectation": null,
+      "v2_expectation": 7.96,
+      "delta_v2_minus_t0": null,
+      "risk_v2": "unproven_original",
+      "t0_risk": "unknown"
+    },
+    {
+      "anilist_id": 177704,
+      "mal_id": 58934,
+      "en": "MASHLE: MAGIC AND MUSCLES The Tri-Magicathlon Divine Visionary Final Exam Arc",
+      "studio": "A-1 Pictures",
+      "studio_works": 79,
+      "studio_eb_cqi": 7.96,
+      "qualified_creators": [
+        {
+          "name": "Yousuke Kuroda",
+          "works": 17,
+          "eb_cqi": 7.93
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.12,
+      "v2_expectation": 7.94,
+      "delta_v2_minus_t0": -0.18,
+      "risk_v2": "pedigree_verified",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 207251,
+      "mal_id": 63419,
+      "en": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
+      "studio": "Tatsunoko Production",
+      "studio_works": 11,
+      "studio_eb_cqi": 8.05,
+      "qualified_creators": [
+        {
+          "name": "Kazuyuki Fudeyasu",
+          "works": 29,
+          "eb_cqi": 7.85
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.34,
+      "v2_expectation": 7.94,
+      "delta_v2_minus_t0": -0.4,
+      "risk_v2": "pedigree_verified",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 213360,
+      "mal_id": 64439,
+      "en": "Akane-banashi Season 2",
+      "studio": "ZEXCS",
+      "studio_works": 9,
+      "studio_eb_cqi": 7.85,
+      "qualified_creators": [
+        {
+          "name": "Ayumu Watanabe",
+          "works": 7,
+          "eb_cqi": 7.89
+        },
+        {
+          "name": "Michihiro Tsuchiya",
+          "works": 7,
+          "eb_cqi": 8.12
+        }
+      ],
+      "prequel": {
+        "mal_id": "62164",
+        "en": "Akane-banashi",
+        "cqi_rank": 7.94
+      },
+      "t0_expectation": 7.97,
+      "v2_expectation": 7.94,
+      "delta_v2_minus_t0": -0.03,
+      "risk_v2": "sequel_proven",
+      "t0_risk": "sequel_watch"
+    },
+    {
+      "anilist_id": 200578,
+      "mal_id": 62808,
+      "en": "Isshiki-san Wants to Know Love",
+      "studio": "Sakura Create",
+      "studio_works": 0,
+      "studio_eb_cqi": 7.96,
+      "qualified_creators": [
+        {
+          "name": "Hitomi Mieno",
+          "works": 24,
+          "eb_cqi": 7.93
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.19,
+      "v2_expectation": 7.94,
+      "delta_v2_minus_t0": -0.25,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 205130,
+      "mal_id": 63215,
+      "en": "Historié",
+      "studio": "LIDENFILMS",
+      "studio_works": 18,
+      "studio_eb_cqi": 7.83,
+      "qualified_creators": [
+        {
+          "name": "Toshiya Oono",
+          "works": 13,
+          "eb_cqi": 8.01
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.14,
+      "v2_expectation": 7.93,
+      "delta_v2_minus_t0": -0.21,
+      "risk_v2": "pedigree_verified",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 188892,
+      "mal_id": 61304,
+      "en": "Medaka Kuroiwa is Impervious to My Charms Season 2",
+      "studio": "SynergySP",
+      "studio_works": 7,
+      "studio_eb_cqi": 8.03,
+      "qualified_creators": [
+        {
+          "name": "Yoriko Tomita",
+          "works": 5,
+          "eb_cqi": 7.84
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.25,
+      "v2_expectation": 7.93,
+      "delta_v2_minus_t0": -0.32,
+      "risk_v2": "pedigree_verified",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 202564,
+      "mal_id": 62989,
+      "en": "Now That We Draw",
+      "studio": "ROLL2",
+      "studio_works": 1,
+      "studio_eb_cqi": 7.9,
+      "qualified_creators": [
+        {
+          "name": "Hitomi Mieno",
+          "works": 24,
+          "eb_cqi": 7.93
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.05,
+      "v2_expectation": 7.92,
+      "delta_v2_minus_t0": -0.13,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_solid"
+    },
+    {
+      "anilist_id": 204747,
+      "mal_id": 63193,
+      "en": "One Punch Man Season 3 Part 2",
+      "studio": "J.C.STAFF",
+      "studio_works": 65,
+      "studio_eb_cqi": 7.88,
+      "qualified_creators": [
+        {
+          "name": "Tomohiro Suzuki",
+          "works": 3,
+          "eb_cqi": 7.93
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.17,
+      "v2_expectation": 7.91,
+      "delta_v2_minus_t0": -0.26,
+      "risk_v2": "pedigree_verified",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 169579,
+      "mal_id": 56732,
+      "en": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2",
+      "studio": "SILVER LINK.",
+      "studio_works": 25,
+      "studio_eb_cqi": 7.91,
+      "qualified_creators": [],
+      "prequel": null,
+      "t0_expectation": 7.64,
+      "v2_expectation": 7.91,
+      "delta_v2_minus_t0": 0.27,
+      "risk_v2": "studio_backed",
+      "t0_risk": "pedigree_solid"
+    },
+    {
+      "anilist_id": 186741,
+      "mal_id": 61015,
+      "en": "The Kept Man of the Princess Knight",
+      "studio": "BLADE",
+      "studio_works": 1,
+      "studio_eb_cqi": 7.88,
+      "qualified_creators": [
+        {
+          "name": "Hitomi Mieno",
+          "works": 24,
+          "eb_cqi": 7.93
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.26,
+      "v2_expectation": 7.91,
+      "delta_v2_minus_t0": -0.35,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 207782,
+      "mal_id": 63476,
+      "en": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
+      "studio": "Studio Lings",
+      "studio_works": 1,
+      "studio_eb_cqi": 7.87,
+      "qualified_creators": [
+        {
+          "name": "Mitsutaka Hirota",
+          "works": 9,
+          "eb_cqi": 7.95
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 7.86,
+      "v2_expectation": 7.91,
+      "delta_v2_minus_t0": 0.05,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_solid"
+    },
+    {
+      "anilist_id": 189323,
+      "mal_id": 61338,
+      "en": "Shangri-La Frontier Season 3",
+      "studio": "C2C",
+      "studio_works": 6,
+      "studio_eb_cqi": 7.78,
+      "qualified_creators": [
+        {
+          "name": "Kazuyuki Fudeyasu",
+          "works": 29,
+          "eb_cqi": 7.85
+        },
+        {
+          "name": "Toshiyuki Kubooka",
+          "works": 5,
+          "eb_cqi": 7.96
+        }
+      ],
+      "prequel": {
+        "mal_id": "58572",
+        "en": "Shangri-La Frontier Season 2",
+        "cqi_rank": 7.97
+      },
+      "t0_expectation": 8.0,
+      "v2_expectation": 7.9,
+      "delta_v2_minus_t0": -0.1,
+      "risk_v2": "sequel_proven",
+      "t0_risk": "sequel_watch"
+    },
+    {
+      "anilist_id": 213497,
+      "mal_id": 64467,
+      "en": "The Fledgling Demon Lord's Starter Shop",
+      "studio": "project No.9",
+      "studio_works": 2,
+      "studio_eb_cqi": 7.84,
+      "qualified_creators": [
+        {
+          "name": "Keiichirou Oochi",
+          "works": 8,
+          "eb_cqi": 7.95
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 7.94,
+      "v2_expectation": 7.9,
+      "delta_v2_minus_t0": -0.04,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_solid"
+    },
+    {
+      "anilist_id": 213052,
+      "mal_id": 64374,
+      "en": "Dengeki Daisy",
+      "studio": "Studio DEEN",
+      "studio_works": 34,
+      "studio_eb_cqi": 7.92,
+      "qualified_creators": [
+        {
+          "name": "Sawako Hirabayashi",
+          "works": 6,
+          "eb_cqi": 7.85
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.23,
+      "v2_expectation": 7.88,
+      "delta_v2_minus_t0": -0.35,
+      "risk_v2": "pedigree_verified",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 209661,
+      "mal_id": 63763,
+      "en": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
+      "studio": "J.C.STAFF",
+      "studio_works": 65,
+      "studio_eb_cqi": 7.88,
+      "qualified_creators": [
+        {
+          "name": "Takao Yoshioka",
+          "works": 15,
+          "eb_cqi": 7.86
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 7.98,
+      "v2_expectation": 7.87,
+      "delta_v2_minus_t0": -0.11,
+      "risk_v2": "pedigree_verified",
+      "t0_risk": "pedigree_solid"
+    },
+    {
+      "anilist_id": 213877,
+      "mal_id": 64555,
+      "en": "MURCIÉLAGO",
+      "studio": "Satelight",
+      "studio_works": 13,
+      "studio_eb_cqi": 7.85,
+      "qualified_creators": [],
+      "prequel": null,
+      "t0_expectation": null,
+      "v2_expectation": 7.85,
+      "delta_v2_minus_t0": null,
+      "risk_v2": "studio_backed",
+      "t0_risk": "unknown"
+    },
+    {
+      "anilist_id": 213752,
+      "mal_id": 64524,
+      "en": "MARRIAGETOXIN Season 2",
+      "studio": "bones film",
+      "studio_works": 5,
+      "studio_eb_cqi": 7.87,
+      "qualified_creators": [
+        {
+          "name": "Kimiko Ueno",
+          "works": 6,
+          "eb_cqi": 7.76
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 7.89,
+      "v2_expectation": 7.81,
+      "delta_v2_minus_t0": -0.08,
+      "risk_v2": "pedigree_verified",
+      "t0_risk": "pedigree_solid"
+    }
+  ]
+}

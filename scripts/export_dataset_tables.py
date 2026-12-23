@@ -174,8 +174,17 @@ def main() -> None:
     wb = (full_niche.get("bootstrap_2000") or {}).get("west_plus_rev_vs_west_avg") or {}
     mb = (full_niche.get("bootstrap_2000") or {}).get("mal_plus_rev_vs_mal") or {}
     ed = (full_all.get("bootstrap_2000") or {}).get("west_plus_editorial_vs_mal") or {}
+    pkg_ver = "1.16"
+    pkg_path = os.path.join(BASE_DIR, "package.json")
+    if os.path.exists(pkg_path):
+        try:
+            raw_v = str(json.load(open(pkg_path, encoding="utf-8")).get("version") or "1.16.0")
+            parts = raw_v.split(".")
+            pkg_ver = ".".join(parts[:2]) if len(parts) >= 2 else raw_v
+        except Exception:
+            pass
     live_stats = {
-        "version": "1.15",
+        "version": pkg_ver,
         "catalogCount": len(catalog),
         "collectionsCount": len(json.load(open(os.path.join(BASE_DIR, "public", "data", "collections_manifest.json"), encoding="utf-8"))),
         "allFivePlatforms": sum(1 for x in catalog if len((x.get("cultural") or {}).get("observed_platforms") or []) >= 5),

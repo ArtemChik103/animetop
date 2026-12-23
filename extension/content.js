@@ -151,12 +151,16 @@
     const whyHtml = rawWhy ? `<div class="why">${esc(rawWhy)}</div>` : '';
     const zgVal = detail.genre_z ?? null;
     const zgHtml = zgVal != null ? `<span class="pill zg">z_genre ${Number(zgVal) >= 0 ? '+' : ''}${Number(zgVal).toFixed(2)}</span>` : '';
+    const ewVal = (cult.z_east != null && cult.z_west != null) ? (Number(cult.z_east) - Number(cult.z_west)) : null;
+    const ewHtml = ewVal != null && Number.isFinite(ewVal) ? `<span class="pill zg" title="East vs West Z-score gap">E−W ${ewVal >= 0 ? '+' : ''}${ewVal.toFixed(2)}</span>` : '';
+    const revVal = detail.rev_adj ?? null;
+    const revHtml = revVal != null && Number.isFinite(Number(revVal)) ? `<span class="pill ${Number(revVal) >= 0 ? 'gem' : 'cn'}" title="Mean-centered review sentiment lift">rev ${Number(revVal) >= 0 ? '+' : ''}${Number(revVal).toFixed(2)}</span>` : '';
     const disVal = detail.absa_disagreement ?? null;
     const modelCnt = Array.isArray(detail.absa_models) ? detail.absa_models.length : 0;
     const disHtml = disVal != null && Number.isFinite(Number(disVal))
       ? `<span class="pill dis" title="Inter-model 5D ABSA disagreement${modelCnt >= 2 ? ' (2 blind models)' : ''}">±${Number(disVal).toFixed(2)}${modelCnt >= 2 ? ' · 2M' : ''}</span>`
       : '';
-    return `${zgHtml || disHtml ? `<div class="pills">${zgHtml}${disHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
+    return `${zgHtml || ewHtml || revHtml || disHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${disHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
   }
 
   function buildCardHtml(malId, entry, compact = false, detail = null) {
@@ -194,7 +198,7 @@
       <div class="meta">MAL ${mal.toFixed(2)}${entry.r ? ` • Archive #${entry.r}` : ''}</div>
       ${badgesHtml || zgPill || ctPill ? `<div class="pills">${ctPill}${badgesHtml}${zgPill}</div>` : ''}
       ${renderDetailExtraHtml(detail)}
-      ${compact ? '' : `<div class="actions"><a class="link" href="${SITE_BASE}/anime/${encodeURIComponent(malId)}/" target="_blank" rel="noopener noreferrer">Full audit →</a><a class="link cmp" href="${SITE_BASE}/versus/?a=${encodeURIComponent(malId)}" target="_blank" rel="noopener noreferrer">Compare 1v1 ⚔</a><a class="link ins" href="${SITE_BASE}/insights/" target="_blank" rel="noopener noreferrer">Insights</a></div>`}
+      ${compact ? '' : `<div class="actions"><a class="link" href="${SITE_BASE}/anime/${encodeURIComponent(malId)}/" target="_blank" rel="noopener noreferrer">Audit →</a><a class="link cmp" href="${SITE_BASE}/versus/?a=${encodeURIComponent(malId)}" target="_blank" rel="noopener noreferrer">1v1 ⚔</a><a class="link ins" href="${SITE_BASE}/catalog/?backlog=${encodeURIComponent(malId)}" target="_blank" rel="noopener noreferrer">+ Backlog</a><a class="link" href="${SITE_BASE}/franchises/" target="_blank" rel="noopener noreferrer">Order</a></div>`}
     `;
   }
 
@@ -322,7 +326,9 @@
       'mouseover',
       (e) => {
         if (!isEnabled || !cachedLookup) return;
-        const a = e.target?.closest?.('a[href]');
+        const rawA = e.target?.closest?.('a[href]');
+        const cardA = !rawA ? e.target?.closest?.(CARD_CONTAINER_SEL)?.querySelector?.('a[href]') : null;
+        const a = rawA || cardA;
         if (!a || a === activeAnchor) return;
         const parsed = parseAnimeIdFromUrl(a.href);
         if (!parsed || SUBROUTE_RE.test(parsed.path || '')) return;
@@ -403,7 +409,15 @@
     cmp.title = 'Compare in AnimeTop 1v1 Arena';
     cmp.style.cssText = 'padding:1px 4px;border-radius:4px;font-size:9px;font-weight:700;text-decoration:none;background:rgba(99,102,241,0.2);color:#a5b4fc;border:1px solid rgba(129,140,248,0.4);';
     cmp.addEventListener('click', (e) => e.stopPropagation());
-    wrap.appendChild(cmp);
+    const blLink = document.createElement('a');
+    blLink.href = `${SITE_BASE}/catalog/?backlog=${encodeURIComponent(resolved.malId)}`;
+    blLink.target = '_blank';
+    blLink.rel = 'noopener noreferrer';
+    blLink.textContent = '+BL';
+    blLink.title = 'Save to AnimeTop Plan to Watch backlog';
+    blLink.style.cssText = 'padding:1px 4px;border-radius:4px;font-size:9px;font-weight:700;text-decoration:none;background:rgba(16,185,129,0.16);color:#6ee7b7;border:1px solid rgba(52,211,153,0.4);';
+    blLink.addEventListener('click', (e) => e.stopPropagation());
+    wrap.append(cmp, blLink);
     container.appendChild(wrap);
   }
 

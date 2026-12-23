@@ -2,6 +2,29 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.16.0] — 2026-12-23
+
+### Added & Changed
+- **Catalog Expanded to `1 812` Unique Titles (`33` Collections, `3 120` Slots, Annual Archive `2010–2026`):**
+  - Added 5 golden-era annual collections (`100` titles each, `0` remote posters after caching `14833.jpg` locally): **`2014-year`** (`#1 Ping Pong the Animation 8.944`, avg `7.977`), **`2013-year`** (`#1 Gintama: The Final Chapter - Be Forever Yorozuya 8.778`, avg `7.945`), **`2012-year`** (`#1 Gintama Season 2 Part 2 8.924`, avg `8.002`), **`2011-year`** (`#1 Steins;Gate 9.135`, avg `7.936`), and **`2010-year`** (`#1 The Tatami Galaxy 8.913`, avg `7.914`).
+  - Refactored `fetch_year_candidates.py` with parallel poster downloads (`ThreadPoolExecutor(8)`, sequential AniList GraphQL).
+- **Platform, RU, Tag, Staff, Review & Blind 2-Model ABSA Backfill:**
+  - **Observed Platforms:** `{2: 170, 3: 418, 4: 512, 5: 712}` (`5/5`: **`712 / 1 812`**); `confidence_tier`: **`high: 770, medium: 655, low: 387`**.
+  - **Votes `>0` in `catalog.parquet` (`1 812 × 56`):** Bangumi **`1 544`** (`1 659` cache, `+367`), AniDB **`1 083`** (`1 200` cache), Filmarks **`954`** (`1 046` matched / `1 672` cache, **`0` duplicate URLs** after auto-deduplicating `35` OVA/Special/Cour-2 entries via `scripts/dedup_filmarks_cache.py` + `tests/test_filmarks_invariants.py`).
+  - **Shikimori RU & AniList:** `ru_titles_cache.json` **`1 554 → 1 993`** (**`1 754 / 1 812 = 96.8%` Cyrillic!**), `anilist_tags_cache.json` **`1 856 → 2 303`** (`tags_top: 1 748 / 1 812`), `anilist_staff_cache.json` **`1 442 → 1 892`** (`staff_search.json: 827` entries), `fetch_missing_reviews_anilist.py` **`+894` real reviews across `236` titles**, `rating_timeline_cache.json` **`9 033` titles (`5 576` with `≥2` years)**.
+  - **Blind 2-Model ABSA (`Qwen + Gemini 3.5 Flash Lite`):** `absa_llm_cache.json` **`1 116 → 1 341`**, `absa_gemini_audit_cache.json` **`1 105 → 1 330`**, `absa_ensemble_cache.json` **`1 023 → 1 204`** (`1 143` active dual-model in catalog; `absa_en_cache.json: 1 273`, **`why_loved: 1 257`, `why_loved_en: 1 256` = `99.9%`**).
+- **New Scientific Audits & `/lab/` Insights (`LabInsightsPanels.svelte`):**
+  - **Empirical Bayes Shrinkage Audit (`scripts/run_shrinkage_audit.py`, `N=1 642`):** flat `rev_adj` `+0.0016 [-0.0047, +0.0078], P=0.6955` vs East-blind **`eb_members` (`+0.0036 [+0.0001, +0.0071], P=0.9770 ★`)** and **`eb_log_members` (`+0.0041 [+0.0002, +0.0079], P=0.9795 ★`)** against West average; `eb_log_members` vs flat `+0.0025, P=0.9250`.
+  - **Signal-Dilution Diagnostic (`N=1 642`):** overall `+0.0016 (P=0.6955)`, strongly significant on **`High` confidence (`n=770, +0.0212 [0.0097, 0.0331], P=0.9995 ★`)**, **`3/3 East` (`n=712, +0.0117 [0.0008, 0.0224], P=0.9845 ★`)**, and **`150K–400K` (`n=332, +0.0318 [0.0144, 0.0512], P=1.0000 ★`)** vs thin `<150K` (`n=1 109, −0.0095`).
+  - **ABSA v2 & Disagreement Audit:** **ABSA v2 (`n=1 252`): `ρ vs rev_adj = +0.4841`** vs `MAL +0.2231`; Inter-Model **`n=1 146, ρ = 0.7159, ICC(2,1) = 0.6368, MAE = 0.69`**; Disagreement Audit (`scripts/run_absa_disagreement_audit.py`, **`n=1 204`**: **`ρ = 0.7301`**, raw MAE `0.6951` → aligned MAE `0.6467`, bias `−0.4557`), 5-fold CV affine calibration beats mean-shift across all 5 axes.
+  - **5-Year Survival (`N=397`):** **`rev_adj ρ = +0.6049`** vs `mal_score ρ = +0.4900`.
+  - **Data Health Matrix (`scripts/build_data_health_matrix.py`) & Winter 2027 `t0` vs `v2` (`scripts/build_winter_2027_v2.py`):** frozen `winter_2027_predictions_t0.json` kept strictly immutable alongside parallel EB-calibrated `v2` (`#1 Guimi Zhi Zhu: Wu Mian Ren Pian 8.10`, `#2 The Fable S2 8.10`, `#3 ghost – end of night 8.08`, `#4 Medalist Movie 8.08`, `#5 Golden Kamuy Final 8.08`).
+- **Product, Modular Refactoring, CI & Extension `v1.8.0`:**
+  - **My Anime DNA (`AnimeDnaPanel.svelte`, `profileBackup.js`)** with `1200×630` PNG export and unified `localStorage` JSON backup/restore, plus **Hidden Gem Roulette (`GemRouletteWidget.svelte`)**.
+  - **Modularized monoliths:** `scripts/collections_builder/` (`specs.py`, `io_utils.py`, `index_builder.py`), `GlobalCatalogGrid.svelte`, `VersusStudioPanel.svelte`, `VersusQuizPanel.svelte`.
+  - **Extension & Userscript `v1.8.0`:** hover previews (`E−W gap`, `rev_adj`, `confidence`, `why_loved`), `+ Backlog` sync, rebuilt Chrome & Firefox ZIPs.
+  - **CI & Hygiene:** `scripts/generate_pr_summary.py` PR diff summary & `dedup_filmarks_cache.py` in `refresh-data.yml`, fixed `export_dataset_tables.py` ordering after `run_oot_ablation.py` so `liveFormulaStats.js` never lags, removed unused `public/data/anime_top50_enriched.json`, kept `App.svelte` on `catalog_index.json` for `HypeRadarView`, updated `package.json`, `pyproject.toml`, `exportCard.js`, and `i18n.js` to `v1.16.0`.
+
 ## [v1.15.0] — 2026-12-23
 
 ### Added & Changed

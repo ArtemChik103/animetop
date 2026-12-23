@@ -6,8 +6,13 @@ import interModel from '../../../data/absa_inter_model_report.json';
 import rankHist from '../../../public/data/rank_history_summary.json';
 import winterEval from '../../../data/winter_2027_eval_report.json';
 import dilutionReport from '../../../data/signal_dilution_report.json';
+import shrinkageAudit from '../../../data/shrinkage_audit_report.json';
+import absaDisagree from '../../../data/absa_disagreement_report.json';
+import healthMatrix from '../../../data/data_health_matrix.json';
+import winterV2 from '../../../data/winter_2027_predictions_v2.json';
 import catalogIndex from '../../../public/data/catalog_index.json';
 import SignalDilutionLab from '../../components/SignalDilutionLab.svelte';
+import LabInsightsPanels from '../../components/LabInsightsPanels.svelte';
 import ResearchExportBar from '../../components/ResearchExportBar.svelte';
 
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
@@ -78,6 +83,8 @@ const ciRows = [
     </div>
 
     <SignalDilutionLab client:load report={dilutionReport} lang="en" />
+
+    <LabInsightsPanels client:load shrinkage={shrinkageAudit} {absaDisagree} {healthMatrix} {winterV2} {winterEval} lang="en" {basePrefix} />
 
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 shadow-xl space-y-3">

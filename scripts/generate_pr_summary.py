@@ -1,0 +1,105 @@
+"""Generate a concise Markdown diff summary for automated refresh-data.yml Pull Requests."""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+from collections import Counter
+from typing import Any, Dict, List
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CATALOG_PATH = os.path.join(BASE_DIR, "public", "data", "catalog_index.json")
+RANK_DIFF_PATH = os.path.join(BASE_DIR, "public", "data", "rank_diff.json")
+MANIFEST_PATH = os.path.join(BASE_DIR, "public", "data", "collections_manifest.json")
+FM_CACHE_PATH = os.path.join(BASE_DIR, "data", "filmarks_cache.json")
+OUT_PATH = os.path.join(BASE_DIR, "pr_refresh_summary.md")
+
+
+def _load_json(path: str, default: Any) -> Any:
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return default
+    return default
+
+
+def _check_filmarks_dups() -> int:
+    fm = _load_json(FM_CACHE_PATH, {})
+    seen: dict[str, int] = {}
+    for v in fm.values():
+        if isinstance(v, dict) and v.get("url"):
+            u = str(v["url"]).strip().rstrip("/")
+            seen[u] = seen.get(u, 0) + 1
+    return sum(1 for c in seen.values() if c > 1)
+
+
+def _git_stat() -> str:
+    try:
+        res = subprocess.run(
+            ["git", "diff", "--shortstat"],
+            cwd=BASE_DIR,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        return (res.stdout or "").strip() or "No uncommitted working-tree changes."
+    except Exception:
+        return "Unavailable"
+
+
+def build_summary() -> str:
+    manifest: List[Dict[str, Any]] = _load_json(MANIFEST_PATH, [])
+    catalog: List[Dict[str, Any]] = _load_json(CATALOG_PATH, [])
+    rank_diff: Dict[str, Any] = _load_json(RANK_DIFF_PATH, {})
+
+    obs = Counter(len(((x.get("cultural") or {}).get("observed_platforms")) or []) for x in catalog)
+    conf = Counter(str(x.get("confidence_tier") or "unknown") for x in catalog)
+    fm_dups = _check_filmarks_dups()
+
+    lines = [
+        "### Automated Honest CQI Data Refresh Summary",
+        "",
+        f"- **Collections:** `{len(manifest)}`",
+        f"- **Unique titles:** `{len(catalog)}`",
+        f"- **Observed platforms:** `{dict(sorted(obs.items()))}` (`5/5`: `{obs.get(5, 0)}`)",
+        f"- **Confidence tiers:** `high={conf.get('high', 0)}`, `medium={conf.get('medium', 0)}`, `low={conf.get('low', 0)}`",
+        f"- **Filmarks duplicate URLs:** `{fm_dups}` {'⚠️' if fm_dups else '✅'}",
+        f"- **Git diff:** `{_git_stat()}`",
+    ]
+
+    movers_up = rank_diff.get("climbers") or rank_diff.get("risers") or []
+    movers_down = rank_diff.get("fallers") or rank_diff.get("drops") or []
+    def _fmt_mover(m: Dict[str, Any], arrow: str) -> str:
+        rd = m.get("rank_delta")
+        sd = m.get("score_delta")
+        rd_s = f"{int(rd):+d}" if rd is not None else "n/a"
+        sd_s = f"{float(sd):+.3f}" if sd is not None else "n/a"
+        return f"- {arrow} **{m.get('en') or m.get('title')}** (`{rd_s}` rank, `{sd_s}` CQI)"
+
+    if movers_up or movers_down:
+        lines.append("")
+        lines.append("#### Notable Rank Movers")
+        for m in movers_up[:5]:
+            lines.append(_fmt_mover(m, "▲"))
+        for m in movers_down[:5]:
+            lines.append(_fmt_mover(m, "▼"))
+
+    return "\n".join(lines) + "\n"
+
+
+def main() -> None:
+    md = build_summary()
+    with open(OUT_PATH, "w", encoding="utf-8") as f:
+        f.write(md)
+    gh_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if gh_summary:
+        with open(gh_summary, "a", encoding="utf-8") as sf:
+            sf.write(md)
+    print(md)
+
+
+if __name__ == "__main__":
+    main()

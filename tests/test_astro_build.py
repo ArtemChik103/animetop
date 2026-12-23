@@ -134,7 +134,7 @@ def test_dist_posters_pruned_and_favicon_present():
     assert all(p.endswith(".webp") for p in actual_dist_posters), "Expected active dist/posters to be converted to .webp"
     # Active public posters remain available after archiving unused candidate JPGs (#13)
     assert len(public_posters) >= 500
-    assert len(actual_dist_posters) < 1500
+    assert len(actual_dist_posters) < 2500
 
 
 def test_static_seo_anime_pages_generated():
@@ -201,7 +201,9 @@ def test_static_seo_anime_pages_generated():
     assert os.path.isfile(os.path.join(dist_dir, "manifest.webmanifest"))
     assert os.path.isfile(os.path.join(dist_dir, "sw.js"))
     cat_lite = os.path.join(dist_dir, "data", "catalog_lite.json")
-    assert os.path.isfile(cat_lite) and os.path.getsize(cat_lite) < 2_200_000, "catalog_lite.json missing or bloated"
+    assert os.path.isfile(cat_lite) and os.path.getsize(cat_lite) < 3_000_000, "catalog_lite.json missing or bloated"
+    search_idx = os.path.join(dist_dir, "data", "search_index.json")
+    assert os.path.isfile(search_idx) and os.path.getsize(search_idx) < 800_000, "search_index.json missing or bloated"
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "openapi.json"))
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "catalog.csv"))
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "catalog.parquet"))

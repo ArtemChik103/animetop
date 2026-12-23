@@ -1,0 +1,463 @@
+{
+  "n_pairs": 1204,
+  "overall_bias_gemini_minus_qwen": -0.4557,
+  "overall_spearman": 0.7301,
+  "overall_raw_mae": 0.6951,
+  "overall_aligned_mae": 0.6467,
+  "per_axis": [
+    {
+      "axis": "plot",
+      "n": 1113,
+      "spearman": 0.6821,
+      "bias_gem_minus_qwen": -0.4723,
+      "raw_mae": 0.7538,
+      "cv_mean_shift_mae": 0.7249,
+      "cv_affine_mae": 0.6403,
+      "affine_slope": 0.6228
+    },
+    {
+      "axis": "animation",
+      "n": 520,
+      "spearman": 0.5952,
+      "bias_gem_minus_qwen": -0.4212,
+      "raw_mae": 0.7031,
+      "cv_mean_shift_mae": 0.6815,
+      "cv_affine_mae": 0.5881,
+      "affine_slope": 0.5101
+    },
+    {
+      "axis": "sound",
+      "n": 256,
+      "spearman": 0.6019,
+      "bias_gem_minus_qwen": -0.2492,
+      "raw_mae": 0.5891,
+      "cv_mean_shift_mae": 0.6302,
+      "cv_affine_mae": 0.5035,
+      "affine_slope": 0.5013
+    },
+    {
+      "axis": "characters",
+      "n": 756,
+      "spearman": 0.6867,
+      "bias_gem_minus_qwen": -0.7204,
+      "raw_mae": 0.9013,
+      "cv_mean_shift_mae": 0.784,
+      "cv_affine_mae": 0.6137,
+      "affine_slope": 0.5454
+    },
+    {
+      "axis": "pacing",
+      "n": 393,
+      "spearman": 0.7458,
+      "bias_gem_minus_qwen": -0.4415,
+      "raw_mae": 0.7524,
+      "cv_mean_shift_mae": 0.7174,
+      "cv_affine_mae": 0.6245,
+      "affine_slope": 0.6371
+    }
+  ],
+  "by_genre": [
+    {
+      "label": "Unknown",
+      "n": 61,
+      "spearman": 0.8035,
+      "raw_mae": 0.759,
+      "aligned_mae": 0.858,
+      "bias": -0.0803
+    },
+    {
+      "label": "Ecchi",
+      "n": 41,
+      "spearman": 0.5247,
+      "raw_mae": 0.9315,
+      "aligned_mae": 0.8215,
+      "bias": -0.773
+    },
+    {
+      "label": "Mecha",
+      "n": 35,
+      "spearman": 0.4037,
+      "raw_mae": 0.9347,
+      "aligned_mae": 0.8007,
+      "bias": -0.7562
+    },
+    {
+      "label": "Adventure",
+      "n": 244,
+      "spearman": 0.7235,
+      "raw_mae": 0.7448,
+      "aligned_mae": 0.7217,
+      "bias": -0.4646
+    },
+    {
+      "label": "Action",
+      "n": 485,
+      "spearman": 0.677,
+      "raw_mae": 0.7509,
+      "aligned_mae": 0.6984,
+      "bias": -0.4829
+    },
+    {
+      "label": "Fantasy",
+      "n": 343,
+      "spearman": 0.7488,
+      "raw_mae": 0.7077,
+      "aligned_mae": 0.6724,
+      "bias": -0.4425
+    },
+    {
+      "label": "Psychological",
+      "n": 158,
+      "spearman": 0.7153,
+      "raw_mae": 0.7979,
+      "aligned_mae": 0.6489,
+      "bias": -0.6794
+    },
+    {
+      "label": "Sci-Fi",
+      "n": 190,
+      "spearman": 0.696,
+      "raw_mae": 0.6928,
+      "aligned_mae": 0.6374,
+      "bias": -0.4508
+    },
+    {
+      "label": "Drama",
+      "n": 514,
+      "spearman": 0.7077,
+      "raw_mae": 0.7651,
+      "aligned_mae": 0.637,
+      "bias": -0.6537
+    },
+    {
+      "label": "Sports",
+      "n": 77,
+      "spearman": 0.7912,
+      "raw_mae": 0.6429,
+      "aligned_mae": 0.6294,
+      "bias": -0.4119
+    },
+    {
+      "label": "Supernatural",
+      "n": 270,
+      "spearman": 0.7304,
+      "raw_mae": 0.6998,
+      "aligned_mae": 0.6277,
+      "bias": -0.4933
+    },
+    {
+      "label": "Romance",
+      "n": 287,
+      "spearman": 0.6944,
+      "raw_mae": 0.7289,
+      "aligned_mae": 0.6271,
+      "bias": -0.5209
+    },
+    {
+      "label": "Comedy",
+      "n": 468,
+      "spearman": 0.7251,
+      "raw_mae": 0.6454,
+      "aligned_mae": 0.6262,
+      "bias": -0.4127
+    },
+    {
+      "label": "Thriller",
+      "n": 60,
+      "spearman": 0.6802,
+      "raw_mae": 0.7356,
+      "aligned_mae": 0.5985,
+      "bias": -0.6692
+    },
+    {
+      "label": "Mystery",
+      "n": 166,
+      "spearman": 0.6802,
+      "raw_mae": 0.6688,
+      "aligned_mae": 0.5728,
+      "bias": -0.5492
+    },
+    {
+      "label": "Horror",
+      "n": 41,
+      "spearman": 0.4777,
+      "raw_mae": 0.6789,
+      "aligned_mae": 0.5618,
+      "bias": -0.5846
+    }
+  ],
+  "by_era": [
+    {
+      "label": "2010-2016",
+      "n": 329,
+      "spearman": 0.7433,
+      "raw_mae": 0.591,
+      "aligned_mae": 0.5873,
+      "bias": -0.355
+    },
+    {
+      "label": "2017-2020",
+      "n": 246,
+      "spearman": 0.742,
+      "raw_mae": 0.6812,
+      "aligned_mae": 0.6138,
+      "bias": -0.492
+    },
+    {
+      "label": "2021-2023",
+      "n": 226,
+      "spearman": 0.5755,
+      "raw_mae": 0.8431,
+      "aligned_mae": 0.7432,
+      "bias": -0.6578
+    },
+    {
+      "label": "2024-2026",
+      "n": 263,
+      "spearman": 0.7369,
+      "raw_mae": 0.7089,
+      "aligned_mae": 0.6544,
+      "bias": -0.4394
+    },
+    {
+      "label": "<2010",
+      "n": 79,
+      "spearman": 0.6859,
+      "raw_mae": 0.6531,
+      "aligned_mae": 0.5313,
+      "bias": -0.5278
+    },
+    {
+      "label": "Unknown",
+      "n": 61,
+      "spearman": 0.8035,
+      "raw_mae": 0.759,
+      "aligned_mae": 0.858,
+      "bias": -0.0803
+    }
+  ],
+  "by_trope": [
+    {
+      "label": "isekai_cheat",
+      "n": 101,
+      "spearman": 0.5993,
+      "raw_mae": 0.8254,
+      "aligned_mae": 0.8093,
+      "bias": -0.5642
+    },
+    {
+      "label": "harem_fanservice",
+      "n": 103,
+      "spearman": 0.5884,
+      "raw_mae": 0.836,
+      "aligned_mae": 0.7953,
+      "bias": -0.6035
+    },
+    {
+      "label": "political_drama",
+      "n": 154,
+      "spearman": 0.6795,
+      "raw_mae": 0.8002,
+      "aligned_mae": 0.7515,
+      "bias": -0.5951
+    },
+    {
+      "label": "time_loop",
+      "n": 95,
+      "spearman": 0.7326,
+      "raw_mae": 0.7881,
+      "aligned_mae": 0.6943,
+      "bias": -0.4981
+    },
+    {
+      "label": "anti_hero",
+      "n": 230,
+      "spearman": 0.6653,
+      "raw_mae": 0.7732,
+      "aligned_mae": 0.686,
+      "bias": -0.6091
+    },
+    {
+      "label": "cultivation_donghua",
+      "n": 103,
+      "spearman": 0.7496,
+      "raw_mae": 0.6976,
+      "aligned_mae": 0.6713,
+      "bias": -0.3529
+    },
+    {
+      "label": "war_military",
+      "n": 166,
+      "spearman": 0.7174,
+      "raw_mae": 0.7185,
+      "aligned_mae": 0.6364,
+      "bias": -0.5434
+    },
+    {
+      "label": "found_family",
+      "n": 197,
+      "spearman": 0.7098,
+      "raw_mae": 0.7375,
+      "aligned_mae": 0.6306,
+      "bias": -0.5542
+    },
+    {
+      "label": "philosophical",
+      "n": 279,
+      "spearman": 0.74,
+      "raw_mae": 0.76,
+      "aligned_mae": 0.6094,
+      "bias": -0.6481
+    },
+    {
+      "label": "coming_of_age",
+      "n": 285,
+      "spearman": 0.7285,
+      "raw_mae": 0.729,
+      "aligned_mae": 0.6043,
+      "bias": -0.5915
+    },
+    {
+      "label": "surreal_comedy",
+      "n": 187,
+      "spearman": 0.7298,
+      "raw_mae": 0.6788,
+      "aligned_mae": 0.5992,
+      "bias": -0.5034
+    },
+    {
+      "label": "mystery_detective",
+      "n": 223,
+      "spearman": 0.6543,
+      "raw_mae": 0.6794,
+      "aligned_mae": 0.5903,
+      "bias": -0.5477
+    },
+    {
+      "label": "historical_epic",
+      "n": 111,
+      "spearman": 0.813,
+      "raw_mae": 0.6179,
+      "aligned_mae": 0.5875,
+      "bias": -0.4511
+    },
+    {
+      "label": "workplace_adult",
+      "n": 336,
+      "spearman": 0.7221,
+      "raw_mae": 0.6316,
+      "aligned_mae": 0.5824,
+      "bias": -0.4298
+    }
+  ],
+  "largest_gaps": [
+    {
+      "mal_id": "19815",
+      "en": "No Game, No Life",
+      "year": 2014,
+      "qwen_mean": 8.5,
+      "gemini_mean": 1.0,
+      "gemini_aligned": 1.46,
+      "abs_gap": 7.04
+    },
+    {
+      "mal_id": "56215",
+      "en": "A Will Eternal 3rd Season",
+      "year": 2024,
+      "qwen_mean": 4.5,
+      "gemini_mean": 10.0,
+      "gemini_aligned": 10.46,
+      "abs_gap": 5.96
+    },
+    {
+      "mal_id": "36838",
+      "en": "Gintama.: Silver Soul Arc",
+      "year": 2018,
+      "qwen_mean": 7.83,
+      "gemini_mean": 2.67,
+      "gemini_aligned": 3.12,
+      "abs_gap": 4.71
+    },
+    {
+      "mal_id": "16870",
+      "en": "The Last: Naruto the Movie",
+      "year": 2014,
+      "qwen_mean": 6.5,
+      "gemini_mean": 2.0,
+      "gemini_aligned": 2.46,
+      "abs_gap": 4.04
+    },
+    {
+      "mal_id": "49052",
+      "en": "Aoashi",
+      "year": 2022,
+      "qwen_mean": 8.25,
+      "gemini_mean": 3.8,
+      "gemini_aligned": 4.26,
+      "abs_gap": 3.99
+    },
+    {
+      "mal_id": "21",
+      "en": "ONE PIECE",
+      "year": 1999,
+      "qwen_mean": 8.0,
+      "gemini_mean": 3.75,
+      "gemini_aligned": 4.21,
+      "abs_gap": 3.79
+    },
+    {
+      "mal_id": "39535",
+      "en": "Mushoku Tensei: Jobless Reincarnation",
+      "year": 2021,
+      "qwen_mean": 8.5,
+      "gemini_mean": 4.5,
+      "gemini_aligned": 4.96,
+      "abs_gap": 3.54
+    },
+    {
+      "mal_id": "39199",
+      "en": "39199",
+      "year": null,
+      "qwen_mean": 3.5,
+      "gemini_mean": 6.5,
+      "gemini_aligned": 6.96,
+      "abs_gap": 3.46
+    },
+    {
+      "mal_id": "34504",
+      "en": "34504",
+      "year": null,
+      "qwen_mean": 4.0,
+      "gemini_mean": 7.0,
+      "gemini_aligned": 7.46,
+      "abs_gap": 3.46
+    },
+    {
+      "mal_id": "59939",
+      "en": "Swallowed Star: Blood Luo Continent",
+      "year": 2024,
+      "qwen_mean": 4.0,
+      "gemini_mean": 7.0,
+      "gemini_aligned": 7.46,
+      "abs_gap": 3.46
+    },
+    {
+      "mal_id": "39783",
+      "en": "The Quintessential Quintuplets 2",
+      "year": 2021,
+      "qwen_mean": 7.0,
+      "gemini_mean": 3.1,
+      "gemini_aligned": 3.56,
+      "abs_gap": 3.44
+    },
+    {
+      "mal_id": "40571",
+      "en": "Wandering Witch: The Journey of Elaina",
+      "year": 2020,
+      "qwen_mean": 7.75,
+      "gemini_mean": 4.0,
+      "gemini_aligned": 4.46,
+      "abs_gap": 3.29
+    }
+  ]
+}

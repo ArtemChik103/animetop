@@ -1,11 +1,12 @@
 <script>
   import { onMount, untrack } from 'svelte';
-  import { handleImageError, resolvePosterUrl } from '../utils/imageFallback.js';
-  import { formatReleaseType } from '../utils/formatters.js';
   import { filterMoodPool, isMvOrPromoShort } from '../utils/moodFilter.js';
   import { loadCustomWeights, clearCustomWeights, hasCustomWeights, computeCustomPresetScore } from '../utils/customPreset.js';
   import { downloadChecklistCardPng } from '../utils/exportCard.js';
   import { loadLang, tr } from '../utils/i18n.js';
+  import AnimeDnaPanel from './AnimeDnaPanel.svelte';
+  import GemRouletteWidget from './GemRouletteWidget.svelte';
+  import GlobalCatalogGrid from './GlobalCatalogGrid.svelte';
 
   let { items = [], totalCount = 0, winterRadar = [], initialLang = 'ru', initialTropes = [] } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
@@ -52,6 +53,22 @@
       if (qval) query = qval;
       const qc = qs.get('conf');
       if (qc === 'high' || qc === 'no_low') confFilter = qc;
+      const qbl = qs.get('backlog');
+      if (qbl && /^\d+$/.test(qbl)) {
+        try {
+          const wl = JSON.parse(localStorage.getItem('animetop_watchlist') || '{"entries":{}}');
+          if (!wl.entries) wl.entries = {};
+          if (!wl.entries[qbl]) {
+            wl.entries[qbl] = { status: 'Plan to Watch', score: 0 };
+            wl.updatedAt = new Date().toISOString();
+            localStorage.setItem('animetop_watchlist', JSON.stringify(wl));
+          }
+          pickToast = lang === 'en' ? `Added #${qbl} to Backlog!` : `#${qbl} добавлен в бэклог!`;
+          setTimeout(() => { pickToast = ''; }, 3200);
+        } catch {
+          // ignore storage error
+        }
+      }
       const qd = qs.get('decade');
       if (qd) {
         const dm = qd.match(/^(\d{4})[-–](\d{4})$/);
@@ -522,6 +539,33 @@
     </div>
   {/if}
 
+  <!-- My Anime DNA & Unified Backup -->
+  <AnimeDnaPanel
+    pool={allItems}
+    entries={(() => {
+      const m = {};
+      for (const id of watchedSet) m[id] = { status: 'Completed', score: 0 };
+      try {
+        const wl = JSON.parse(localStorage.getItem('animetop_watchlist') || '{}');
+        return wl?.entries || m;
+      } catch {
+        return m;
+      }
+    })()}
+    {lang}
+    onProfileRestored={(parsed) => {
+      const next = new Set();
+      for (const [k, v] of Object.entries(parsed?.watchlist?.entries || {})) {
+        if (v && v.status !== 'Plan to Watch') next.add(String(k));
+      }
+      watchedSet = next;
+      customWeights = loadCustomWeights();
+    }}
+  />
+
+  <!-- 3-Click Hidden Gem Roulette -->
+  <GemRouletteWidget items={allItems} {watchedSet} {lang} {basePrefix} />
+
   <!-- Tonight's Pick Wizard (item #15) -->
   <div class="rounded-2xl border border-indigo-500/40 bg-gradient-to-r from-indigo-950/50 via-purple-950/30 to-slate-900/80 p-4 shadow-xl space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -774,70 +818,14 @@
   </div>
 
   <!-- Results Grid -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-    {#each filtered.slice(0, visibleLimit) as it, idx (it.mal_id || it.id)}
-      {@const mid = String(it.mal_id || it.id)}
-      {@const isSeen = watchedSet.has(mid)}
-      <a
-        href={`${basePrefix}/anime/${mid}/`}
-        class="perf-card group flex gap-3 rounded-2xl border {isSeen ? 'border-emerald-700/60 bg-emerald-950/15' : 'border-slate-800/90 bg-slate-900/80'} hover:border-indigo-500/60 p-3 transition shadow-lg"
-      >
-        <img
-          src={resolvePosterUrl(it.poster, basePrefix)}
-          alt={it.en}
-          width="64"
-          height="92"
-          loading="lazy"
-          decoding="async"
-          referrerpolicy="no-referrer"
-          onerror={(e) => handleImageError(e, it.en, it.primary_genre, it.studio)}
-          class="w-16 h-[92px] shrink-0 object-cover rounded-xl border border-slate-700 bg-slate-950"
-        />
-        <div class="flex-1 min-w-0 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
-              <span class="text-slate-400">#{idx + 1} • {it.year || '—'}</span>
-              <span class="font-bold text-indigo-300">CQI {it._cqiRank.toFixed(2)}</span>
-            </div>
-            <h2 class="font-bold text-sm text-white group-hover:text-indigo-300 truncate mt-0.5">{it.en}</h2>
-            {#if it.ru && it.ru !== it.en}
-              <div class="text-[11px] text-slate-400 truncate">{it.ru}</div>
-            {/if}
-            <div class="text-[10px] text-slate-400 truncate mt-0.5">
-              {it.studio || 'Unknown'} • {formatReleaseType(it.format_type)}
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[10px] font-mono">
-            <span class="text-slate-400">MAL {Number(it.mal_score ?? 0).toFixed(2)}</span>
-            <span class={it._delta >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
-              {it._delta >= 0 ? '+' : ''}{it._delta.toFixed(2)}
-            </span>
-            {#if it.is_hidden_gem}
-              <span class="rounded bg-emerald-500/20 text-emerald-300 px-1 py-0.2 border border-emerald-500/30">GEM</span>
-            {/if}
-            <button
-              type="button"
-              onclick={(e) => toggleWatched(mid, e)}
-              title={isSeen ? (lang === 'en' ? 'Marked watched' : 'Отмечено просмотренным') : (lang === 'en' ? 'Mark watched' : 'Отметить просмотренным')}
-              class="ml-auto inline-flex items-center justify-center min-w-[24px] min-h-[24px] rounded border px-2 py-0.5 cursor-pointer transition {isSeen ? 'border-emerald-500 bg-emerald-600/30 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
-            >
-              {isSeen ? '✓' : '+'}
-            </button>
-          </div>
-        </div>
-      </a>
-    {/each}
-  </div>
-
-  {#if filtered.length > visibleLimit}
-    <div class="text-center pt-2">
-      <button
-        type="button"
-        onclick={() => (visibleLimit += 60)}
-        class="rounded-xl border border-indigo-500/50 bg-indigo-950/60 hover:bg-indigo-900/70 px-5 py-2 text-xs font-bold text-indigo-200 cursor-pointer transition"
-      >
-        {lang === 'en' ? `Show more (${filtered.length - visibleLimit} left)` : `Показать ещё (${filtered.length - visibleLimit} осталось)`}
-      </button>
-    </div>
-  {/if}
+  <GlobalCatalogGrid
+    items={filtered}
+    {visibleLimit}
+    totalFiltered={filtered.length}
+    {watchedSet}
+    {lang}
+    {basePrefix}
+    onToggleWatched={toggleWatched}
+    onLoadMore={() => (visibleLimit += 60)}
+  />
 </div>
