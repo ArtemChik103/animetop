@@ -25,13 +25,13 @@ print(f"Total MAL rows: {len(rows)}")
 
 # Check available candidates per collection
 # 1. 2026 Winter
-winter_2026 = []
+winter_2026: list[dict[str, str]] = []
 # 2. 2026 Spring
-spring_2026 = []
+spring_2026: list[dict[str, str]] = []
 # 3. 2026 Summer
-summer_2026 = []
+summer_2026: list[dict[str, str]] = []
 # 4. 2026 Fall
-fall_2026 = []
+fall_2026: list[dict[str, str]] = []
 
 for r in rows:
     p = r.get("Premiered", "").strip()

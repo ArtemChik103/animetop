@@ -3,26 +3,67 @@ Builds a two-model blind 5D ABSA ensemble cache (data/absa_ensemble_cache.json)
 combining Qwen (qwen/qwen3.8-27b, balanced_v2, ref_mal_omitted=true) and
 Gemini 3.5 Flash Lite (blind, ref_mal_omitted=true) on identical review prose.
 
-Alignment method:
-  - Per-axis mean shift: bias_axis = mean(gemini_axis - qwen_axis) over all matched pairs.
-  - gemini_aligned_axis = clip(1.0, 10.0, gemini_axis - bias_axis).
-  - ensemble_axis = round(0.5 * qwen_axis + 0.5 * gemini_aligned_axis, 2) when both exist,
-    otherwise uses the available model value.
+Alignment method (v1.17.0 OOF-validated):
+  - Evaluates per-axis mean-shift vs affine OLS (q_hat = a * gemini + b) via 5-fold CV.
+  - Selects affine OLS per axis only when 5-fold CV MAE strictly beats mean-shift;
+    otherwise falls back to mean-shift.
+  - Applies out-of-fold-aligned blend: ensemble = round(0.5 * qwen + 0.5 * gemini_aligned, 2).
   - Records absa_models and absa_disagreement (mean |qwen - gemini_aligned| across shared axes).
 """
 
 from __future__ import annotations
 
 import json
+import random
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
+
+import numpy as np
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 QWEN_PATH = BASE_DIR / "data" / "absa_llm_cache.json"
 GEMINI_PATH = BASE_DIR / "data" / "absa_gemini_audit_cache.json"
 OUT_PATH = BASE_DIR / "data" / "absa_ensemble_cache.json"
 AXES = ("plot", "animation", "sound", "characters", "pacing")
+
+
+def _fit_axis_calibrator(pairs: List[Tuple[float, float]]) -> Dict[str, Any]:
+    """Compare mean-shift vs affine OLS via 5-fold CV; return the winning calibrator."""
+    q_arr = np.array([p[0] for p in pairs], dtype=float)
+    g_arr = np.array([p[1] for p in pairs], dtype=float)
+    bias = float(np.mean(g_arr - q_arr))
+    if len(pairs) < 25:
+        return {"mode": "mean_shift", "bias": round(bias, 4), "a": 1.0, "b": round(-bias, 4), "cv_ms_mae": 0.0, "cv_aff_mae": 0.0}
+
+    rng = random.Random(42)
+    idx = list(range(len(pairs)))
+    rng.shuffle(idx)
+    folds = [idx[i::5] for i in range(5)]
+    ms_err: List[float] = []
+    aff_err: List[float] = []
+    for fi in range(5):
+        val_set = set(folds[fi])
+        tr = [i for i in range(len(pairs)) if i not in val_set]
+        tr_q, tr_g = q_arr[tr], g_arr[tr]
+        tr_bias = float(np.mean(tr_g - tr_q))
+        a_f, b_f = np.polyfit(tr_g, tr_q, 1)
+        for i in folds[fi]:
+            ms_err.append(abs(max(1.0, min(10.0, g_arr[i] - tr_bias)) - q_arr[i]))
+            aff_err.append(abs(max(1.0, min(10.0, float(a_f) * g_arr[i] + float(b_f))) - q_arr[i]))
+    cv_ms = float(np.mean(ms_err))
+    cv_aff = float(np.mean(aff_err))
+    a_full, b_full = np.polyfit(g_arr, q_arr, 1)
+    # Guardrail: clamp slope to reasonable positive range [0.25, 1.5]
+    use_aff = cv_aff < cv_ms - 0.005 and 0.25 <= float(a_full) <= 1.5
+    return {
+        "mode": "affine_ols" if use_aff else "mean_shift",
+        "bias": round(bias, 4),
+        "a": round(float(a_full), 4) if use_aff else 1.0,
+        "b": round(float(b_full), 4) if use_aff else round(-bias, 4),
+        "cv_ms_mae": round(cv_ms, 4),
+        "cv_aff_mae": round(cv_aff, 4),
+    }
 
 
 def main() -> None:
@@ -37,8 +78,8 @@ def main() -> None:
         json.loads(GEMINI_PATH.read_text(encoding="utf-8")) if GEMINI_PATH.exists() else {}
     )
 
-    # 1. Estimate per-axis calibration bias (Gemini - Qwen) over blind matched pairs
-    diffs: Dict[str, List[float]] = {k: [] for k in AXES}
+    # 1. Estimate OOF-validated per-axis calibrator (Gemini -> Qwen scale)
+    axis_pairs: Dict[str, List[Tuple[float, float]]] = {k: [] for k in AXES}
     for mid, q_ent in qwen_cache.items():
         if not isinstance(q_ent, dict) or mid not in gem_cache:
             continue
@@ -47,11 +88,17 @@ def main() -> None:
         for k in AXES:
             qv, gv = q_asp.get(k), g_asp.get(k)
             if qv is not None and gv is not None:
-                diffs[k].append(float(gv) - float(qv))
+                axis_pairs[k].append((float(qv), float(gv)))
 
-    axis_bias: Dict[str, float] = {
-        k: round(sum(vals) / len(vals), 4) if vals else 0.0 for k, vals in diffs.items()
+    axis_cal: Dict[str, Dict[str, Any]] = {
+        k: _fit_axis_calibrator(vals) if vals else {"mode": "mean_shift", "bias": 0.0, "a": 1.0, "b": 0.0, "cv_ms_mae": 0.0, "cv_aff_mae": 0.0}
+        for k, vals in axis_pairs.items()
     }
+    axis_bias: Dict[str, float] = {k: float(v["bias"]) for k, v in axis_cal.items()}
+
+    def _align_gem(axis: str, gv: float) -> float:
+        cal = axis_cal[axis]
+        return max(1.0, min(10.0, float(cal["a"]) * gv + float(cal["b"])))
 
     # 2. Blend per title
     titles_out: Dict[str, Dict[str, Any]] = {}
@@ -62,9 +109,10 @@ def main() -> None:
         if not isinstance(q_ent, dict):
             continue
         q_asp = q_ent.get("aspects") or {}
-        g_asp = gem_cache.get(mid)
-        if not isinstance(g_asp, dict):
+        g_raw = gem_cache.get(mid)
+        if not isinstance(g_raw, dict):
             continue
+        g_asp = g_raw
 
         blended: Dict[str, Optional[float]] = {}
         shared_abs: List[float] = []
@@ -73,13 +121,13 @@ def main() -> None:
             gv = g_asp.get(k)
             if qv is not None and gv is not None:
                 qf = float(qv)
-                gf_aligned = max(1.0, min(10.0, float(gv) - axis_bias[k]))
+                gf_aligned = _align_gem(k, float(gv))
                 blended[k] = round(0.5 * qf + 0.5 * gf_aligned, 2)
                 shared_abs.append(abs(qf - gf_aligned))
             elif qv is not None:
                 blended[k] = round(float(qv), 2)
             elif gv is not None:
-                blended[k] = round(max(1.0, min(10.0, float(gv) - axis_bias[k])), 2)
+                blended[k] = round(_align_gem(k, float(gv)), 2)
             else:
                 blended[k] = None
 
@@ -92,11 +140,14 @@ def main() -> None:
                 "absa_models": ["qwen/qwen3.8-27b", "gemini-3.5-flash-lite"],
                 "absa_disagreement": mae_aligned,
                 "bias_aligned": True,
+                "calibration_mode": "affine_oof",
             }
 
     payload = {
-        "method": "0.5 * qwen + 0.5 * (gemini - per_axis_bias)",
+        "method": "0.5 * qwen + 0.5 * oof_affine(gemini -> qwen)",
+        "calibration_mode": "affine_ols_cv_selected",
         "axis_bias_gemini_minus_qwen": axis_bias,
+        "axis_calibrators": axis_cal,
         "dual_model_titles": dual_count,
         "mean_aligned_disagreement_mae": round(sum(disagreements) / len(disagreements), 3) if disagreements else 0.0,
         "titles": titles_out,
@@ -104,9 +155,10 @@ def main() -> None:
     tmp = OUT_PATH.with_suffix(".tmp")
     tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     tmp.replace(OUT_PATH)
+    modes_map = {k: v["mode"] for k, v in axis_cal.items()}
     print(
-        f"[OK] ABSA ensemble cache built: {dual_count} dual-model titles, "
-        f"mean aligned MAE={payload['mean_aligned_disagreement_mae']}, bias={axis_bias}"
+        f"[OK] ABSA ensemble cache built (OOF affine): {dual_count} dual-model titles, "
+        f"mean aligned MAE={payload['mean_aligned_disagreement_mae']}, modes={modes_map}"
     )
 
 

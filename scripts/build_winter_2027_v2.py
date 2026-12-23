@@ -48,7 +48,7 @@ def main() -> None:
     t0 = json.load(open(T0_PATH, encoding="utf-8"))
     t0_by_al = {str(x.get("anilist_id")): x for x in (t0.get("items") or [])}
 
-    all_scores = [float(x.get("cqi_rank") if x.get("cqi_rank") is not None else x.get("cqi") or 0.0) for x in catalog]
+    all_scores = [float(x["cqi_rank"]) if x.get("cqi_rank") is not None else float(x.get("cqi") or 0.0) for x in catalog]
     mu0 = sum(s for s in all_scores if s > 0) / max(1, sum(1 for s in all_scores if s > 0))
 
     studio_scores: Dict[str, List[float]] = {}
@@ -58,7 +58,7 @@ def main() -> None:
         mid = str(x.get("mal_id") or x.get("id") or "")
         if mid:
             by_mal[mid] = x
-        sc = float(x.get("cqi_rank") if x.get("cqi_rank") is not None else x.get("cqi") or 0.0)
+        sc = float(x["cqi_rank"]) if x.get("cqi_rank") is not None else float(x.get("cqi") or 0.0)
         if sc <= 0:
             continue
         st = str(x.get("studio") or "").strip().lower()

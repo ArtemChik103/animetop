@@ -148,12 +148,15 @@
    {#if isMoreOpen}
      <button type="button" aria-label="Close menu" class="fixed inset-0 z-40 cursor-default bg-transparent border-0" onclick={() => (isMoreOpen = false)}></button>
      <div class="absolute right-0 mt-1.5 z-50 w-52 rounded-2xl border border-slate-700 bg-[#0b1120] p-1.5 shadow-2xl text-xs space-y-0.5">
-       <a href={`${basePrefix}/catalog/`} class="block rounded-xl px-3 py-2 text-cyan-200 hover:bg-slate-800 font-semibold">{tr(lang, 'catalog')}</a>
-       <a href={`${basePrefix}/franchises/`} class="block rounded-xl px-3 py-2 text-purple-200 hover:bg-slate-800 font-semibold">{tr(lang, 'franchises')}</a>
-       <a href={`${basePrefix}/creators/`} class="block rounded-xl px-3 py-2 text-amber-200 hover:bg-slate-800 font-semibold">{tr(lang, 'creators')}</a>
-       <a href={`${basePrefix}/lab/`} class="block rounded-xl px-3 py-2 text-emerald-200 hover:bg-slate-800 font-semibold">{tr(lang, 'lab')}</a>
-       <a href={`${basePrefix}/versus/`} class="block rounded-xl px-3 py-2 text-rose-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? '1v1 Arena & Quiz' : '1v1 Арена и Квиз'}</a>
-       <a href={`${basePrefix}/tierlist/`} class="block rounded-xl px-3 py-2 text-amber-100 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Tier-List Maker' : 'Тир-лист (PNG)'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/catalog/`} class="block rounded-xl px-3 py-2 text-cyan-200 hover:bg-slate-800 font-semibold">{tr(lang, 'catalog')}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/reading/`} class="block rounded-xl px-3 py-2 text-amber-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Manga & Novels' : 'Манга и новеллы'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/dna/`} class="block rounded-xl px-3 py-2 text-fuchsia-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Anime DNA & Roulette' : 'Anime DNA и рулетка'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/winter-2027/`} class="block rounded-xl px-3 py-2 text-indigo-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Winter 2027 Forecast' : 'Прогноз Зима 2027'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/franchises/`} class="block rounded-xl px-3 py-2 text-purple-200 hover:bg-slate-800 font-semibold">{tr(lang, 'franchises')}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/creators/`} class="block rounded-xl px-3 py-2 text-amber-200 hover:bg-slate-800 font-semibold">{tr(lang, 'creators')}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/lab/`} class="block rounded-xl px-3 py-2 text-emerald-200 hover:bg-slate-800 font-semibold">{tr(lang, 'lab')}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/versus/`} class="block rounded-xl px-3 py-2 text-rose-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? '1v1 Arena & Quiz' : '1v1 Арена и Квиз'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/tierlist/`} class="block rounded-xl px-3 py-2 text-amber-100 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Tier-List Maker' : 'Тир-лист (PNG)'}</a>
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/explore/`} class="block rounded-xl px-3 py-2 text-indigo-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? '5D Similarity Graph' : 'Граф 5D-сходства'}</a>
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/insights/`} class="block rounded-xl px-3 py-2 text-teal-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Genres & Eras Map' : 'Карта жанров и эпох'}</a>
        <div class="my-1 border-t border-slate-800"></div>

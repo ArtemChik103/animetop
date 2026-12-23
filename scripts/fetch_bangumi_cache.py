@@ -149,7 +149,8 @@ def fetch_one(item: Dict[str, Any], al_cache: Dict[str, Any]) -> Tuple[str, Opti
     en = str(item.get("en") or "")
     jp = str(item.get("jp") or "")
     aid = str(item.get("anilist_id") or "")
-    al = al_cache.get(aid) if isinstance(al_cache.get(aid), dict) else {}
+    al_raw = al_cache.get(aid)
+    al: Dict[str, Any] = al_raw if isinstance(al_raw, dict) else {}
 
     sd = al.get("startDate") or {}
     al_date = None

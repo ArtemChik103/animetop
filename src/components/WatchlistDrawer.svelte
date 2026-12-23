@@ -1,5 +1,6 @@
 <script>
   import { parseMalXmlExport, parseQuickIds, parseShikimoriRatesJson, fetchShikimoriWatchlist, fetchAniListWatchlist, computePresetAlignment, computeFiveDimRecommendations } from '../utils/watchlist.js';
+  import { computeTasteExtra, computeBacklogAdvice, buildFullBackupPayload, applyFullBackupPayload } from '../utils/watchlistActions.js';
   import { downloadPlanToWatchXml, downloadTasteCardPng, downloadBacklogCardPng } from '../utils/exportCard.js';
   import { encodeTasteHash, decodeTasteHash, computeTasteCompatibility } from '../utils/tasteShare.js';
   import { tr } from '../utils/i18n.js';
@@ -54,47 +55,7 @@
   let entryCount = $derived(Object.keys(watchlist?.entries || {}).length);
   let stats = $derived.by(() => computePresetAlignment(analysisPool, watchlist?.entries || {}));
   let fiveDimRecs = $derived.by(() => computeFiveDimRecommendations(analysisPool, watchlist?.entries || {}, 8));
-  let tasteExtra = $derived.by(() => {
-    const entries = watchlist?.entries || {};
-    /** @type {Map<string, number>} */
-    const genreCounts = new Map();
-    /** @type {Map<string, { sum: number, n: number }>} */
-    const studioStats = new Map();
-    let deltaSum = 0;
-    let deltaN = 0;
-    for (const it of analysisPool) {
-      const e = entries[String(it.mal_id ?? it.id)];
-      if (!e || e.status === 'Plan to Watch') continue;
-      const sc = Number(e.score || 0);
-      const mal = Number(it.mal_score || 0);
-      const weight = sc >= 8 ? 2 : 1;
-      for (const g of it.genres || []) {
-        genreCounts.set(g, (genreCounts.get(g) || 0) + weight);
-      }
-      const st = String(it.studio || '').trim();
-      if (st && st !== 'Unknown') {
-        const cur = studioStats.get(st) || { sum: 0, n: 0 };
-        cur.sum += sc > 0 ? sc : Number(it.cqi_rank ?? it.cqi ?? 8);
-        cur.n += 1;
-        studioStats.set(st, cur);
-      }
-      if (sc >= 1 && mal > 0) {
-        deltaSum += sc - mal;
-        deltaN += 1;
-      }
-    }
-    const topGenres = Array.from(genreCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 3);
-    const rankedStudios = Array.from(studioStats.entries())
-      .filter(([, v]) => v.n >= 2)
-      .sort((a, b) => (b[1].sum / b[1].n + Math.min(0.6, b[1].n * 0.08)) - (a[1].sum / a[1].n + Math.min(0.6, a[1].n * 0.08)));
-    const favoriteStudio = rankedStudios[0]?.[0] || Array.from(studioStats.entries()).sort((a, b) => b[1].sum - a[1].sum)[0]?.[0] || '';
-    return {
-      topGenres,
-      favoriteStudio,
-      avgDeltaVsMal: deltaN > 0 ? deltaSum / deltaN : null,
-      lang,
-    };
-  });
+  let tasteExtra = $derived.by(() => computeTasteExtra(analysisPool, watchlist?.entries || {}, lang));
   const DIM_LABELS = { plot: 'Сюжет', animation: 'Анимация', sound: 'Звук', characters: 'Персонажи', pacing: 'Темп' };
   let unwatchedTop = $derived.by(() => {
     const entries = watchlist?.entries || {};
@@ -105,22 +66,7 @@
       })
       .slice(0, 10);
   });
-  let backlogAdvice = $derived.by(() => {
-    const entries = watchlist?.entries || {};
-    const recMap = new Map(fiveDimRecs.recs.map((r) => [String(r.mal_id ?? r.id), r.matchPct]));
-    const planned = analysisPool
-      .filter((it) => entries[String(it.mal_id ?? it.id)]?.status === 'Plan to Watch')
-      .map((it) => {
-        const mid = String(it.mal_id ?? it.id);
-        const cqi = Number(it.cqi_rank ?? it.cqi ?? 0);
-        const matchPct = recMap.has(mid) ? recMap.get(mid) : null;
-        const gz = Number(it.genre_z ?? 0);
-        const priority = cqi + (matchPct != null ? (matchPct - 50) * 0.012 : 0) + Math.max(-0.2, Math.min(0.3, gz * 0.08));
-        return { ...it, matchPct, priority };
-      });
-    planned.sort((a, b) => b.priority - a.priority);
-    return planned;
-  });
+  let backlogAdvice = $derived.by(() => computeBacklogAdvice(analysisPool, watchlist?.entries || {}, fiveDimRecs.recs));
 
   function handleFile(e) {
     errorMsg = '';
@@ -201,15 +147,7 @@
 
   function exportFullBackup() {
     try {
-      const payload = {
-        app: 'animetop',
-        schema: 1,
-        exportedAt: new Date().toISOString(),
-        watchlist: watchlist || { entries: {}, updatedAt: null },
-        bookmarks: JSON.parse(localStorage.getItem('animetop_bookmarks') || '[]'),
-        lang: localStorage.getItem('animetop_lang') || lang,
-        versusBestStreak: Number(localStorage.getItem('animetop_versus_best_streak') || '0'),
-      };
+      const payload = buildFullBackupPayload(watchlist, lang);
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -235,21 +173,9 @@
     reader.onload = () => {
       try {
         const data = JSON.parse(String(reader.result || '{}'));
-        if (data?.app !== 'animetop' && !data?.watchlist) {
+        if (!applyFullBackupPayload(data, onUpdateWatchlist)) {
           errorMsg = lang === 'en' ? 'Invalid AnimeTop backup file.' : 'Файл не похож на бэкап AnimeTop.';
           return;
-        }
-        if (data.watchlist?.entries && typeof data.watchlist.entries === 'object') {
-          onUpdateWatchlist({ entries: data.watchlist.entries, updatedAt: data.watchlist.updatedAt || new Date().toISOString() });
-        }
-        if (Array.isArray(data.bookmarks)) {
-          localStorage.setItem('animetop_bookmarks', JSON.stringify(data.bookmarks));
-        }
-        if (data.lang === 'en' || data.lang === 'ru') {
-          localStorage.setItem('animetop_lang', data.lang);
-        }
-        if (Number.isFinite(Number(data.versusBestStreak)) && Number(data.versusBestStreak) > 0) {
-          localStorage.setItem('animetop_versus_best_streak', String(Math.floor(Number(data.versusBestStreak))));
         }
         statusMsg = lang === 'en' ? 'Backup restored (refresh page to sync bookmarks).' : 'Бэкап восстановлен (обновите страницу для синхронизации закладок).';
       } catch {

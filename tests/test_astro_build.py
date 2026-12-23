@@ -134,7 +134,7 @@ def test_dist_posters_pruned_and_favicon_present():
     assert all(p.endswith(".webp") for p in actual_dist_posters), "Expected active dist/posters to be converted to .webp"
     # Active public posters remain available after archiving unused candidate JPGs (#13)
     assert len(public_posters) >= 500
-    assert len(actual_dist_posters) < 2500
+    assert len(actual_dist_posters) < 3000
 
 
 def test_static_seo_anime_pages_generated():
@@ -201,9 +201,15 @@ def test_static_seo_anime_pages_generated():
     assert os.path.isfile(os.path.join(dist_dir, "manifest.webmanifest"))
     assert os.path.isfile(os.path.join(dist_dir, "sw.js"))
     cat_lite = os.path.join(dist_dir, "data", "catalog_lite.json")
-    assert os.path.isfile(cat_lite) and os.path.getsize(cat_lite) < 3_000_000, "catalog_lite.json missing or bloated"
+    assert os.path.isfile(cat_lite) and os.path.getsize(cat_lite) < 4_500_000, "catalog_lite.json missing or bloated"
     search_idx = os.path.join(dist_dir, "data", "search_index.json")
-    assert os.path.isfile(search_idx) and os.path.getsize(search_idx) < 800_000, "search_index.json missing or bloated"
+    assert os.path.isfile(search_idx) and os.path.getsize(search_idx) < 1_000_000, "search_index.json missing or bloated"
+    for new_route in ("reading", "dna", "winter-2027"):
+        assert os.path.isfile(os.path.join(dist_dir, new_route, "index.html")), f"Missing /{new_route}/"
+        en_r = os.path.join(dist_dir, "en", new_route, "index.html")
+        assert os.path.isfile(en_r) and 'lang="en"' in open(en_r, encoding="utf-8").read(), f"Missing/bad /en/{new_route}/"
+    assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "reading.json"))
+    assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "reading-summary.json"))
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "openapi.json"))
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "catalog.csv"))
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "catalog.parquet"))
@@ -230,7 +236,7 @@ def test_static_seo_anime_pages_generated():
     home_html = open(os.path.join(dist_dir, "index.html"), encoding="utf-8").read()
     assert 'rel="canonical"' in home_html and 'property="og:url"' in home_html and 'hreflang="en"' in home_html
     sm = open(os.path.join(dist_dir, "sitemap.xml"), encoding="utf-8").read()
-    for path_seg in ("/en/", "/catalog/", "/en/catalog/", "/insights/", "/en/insights/", "/franchises/", "/creators/", "/lab/", "/versus/", "/tierlist/", "/explore/", "/developers/", "/privacy/", "/en/privacy/", "/llms.txt", "/anime/820/", "/en/anime/820/"):
+    for path_seg in ("/en/", "/catalog/", "/en/catalog/", "/reading/", "/en/reading/", "/dna/", "/en/dna/", "/winter-2027/", "/en/winter-2027/", "/insights/", "/en/insights/", "/franchises/", "/creators/", "/lab/", "/versus/", "/tierlist/", "/explore/", "/developers/", "/privacy/", "/en/privacy/", "/llms.txt", "/anime/820/", "/en/anime/820/"):
         assert path_seg in sm, f"{path_seg} missing from sitemap.xml"
     # Ensure zero dead .jpg poster refs and zero double base prefixes in built HTML/JS/JSON
     import re

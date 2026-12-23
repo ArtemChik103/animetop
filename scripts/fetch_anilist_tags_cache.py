@@ -108,7 +108,7 @@ def main() -> None:
                 for t in (m.get("tags") or [])
                 if t.get("name") and not t.get("isMediaSpoiler") and int(t.get("rank") or 0) >= 55
             ]
-            clean_tags.sort(key=lambda x: x["rank"], reverse=True)
+            clean_tags.sort(key=lambda x: int(str(x["rank"])), reverse=True)
             cache[aid_s] = {
                 "idMal": m.get("idMal"),
                 "title": m.get("title") or {},

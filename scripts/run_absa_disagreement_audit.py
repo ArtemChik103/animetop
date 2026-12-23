@@ -82,6 +82,7 @@ def main() -> None:
     cat_by_mid = {str(x.get("mal_id") or x.get("id")): x for x in catalog}
 
     pairs: List[Dict[str, Any]] = []
+    archived_outside_catalog = 0
     for mid, q_ent in qwen.items():
         if not isinstance(q_ent, dict) or mid not in gem or not isinstance(gem[mid], dict):
             continue
@@ -98,7 +99,10 @@ def main() -> None:
                 axis_map[k] = (qf, gf)
         if not qs:
             continue
-        meta = cat_by_mid.get(str(mid)) or {}
+        meta = cat_by_mid.get(str(mid))
+        if meta is None:
+            archived_outside_catalog += 1
+            continue
         pairs.append({
             "mal_id": str(mid),
             "en": str(meta.get("en") or mid),
@@ -106,6 +110,9 @@ def main() -> None:
             "era": _bucket_era(meta.get("year")),
             "genres": list(meta.get("genres") or []),
             "tropes": list(meta.get("tropes") or []),
+            "members": int(meta.get("members") or 0),
+            "n_axes": len(axis_map),
+            "mal_score": float(meta.get("mal_score") or 0.0),
             "q_mean": sum(qs) / len(qs),
             "g_mean": sum(gs) / len(gs),
             "axes": axis_map,
@@ -174,10 +181,14 @@ def main() -> None:
                 "raw_mae": round(float(np.mean(np.abs(gv - qv))), 4),
                 "aligned_mae": round(float(np.mean(np.abs((gv - ov_bias) - qv))), 4),
                 "bias": round(float(np.mean(gv - qv)), 4),
+                "qwen_std": round(float(np.std(qv)), 3),
+                "gemini_std": round(float(np.std(gv)), 3),
+                "mean_shared_axes": round(float(np.mean([x["n_axes"] for x in arr])), 2),
+                "median_members": int(np.median([x["members"] for x in arr])),
             })
         return sorted(rows, key=lambda r: -r["aligned_mae"])
 
-    by_genre = _group_stats(lambda p: p["genres"] or ["Unknown"])
+    by_genre = _group_stats(lambda p: p["genres"] or ["Other"])
     by_era = sorted(_group_stats(lambda p: [p["era"]]), key=lambda r: r["label"])
     by_trope = _group_stats(lambda p: p["tropes"][:6])[:14]
 
@@ -202,6 +213,7 @@ def main() -> None:
 
     report = {
         "n_pairs": len(pairs),
+        "archived_outside_catalog": archived_outside_catalog,
         "overall_bias_gemini_minus_qwen": round(ov_bias, 4),
         "overall_spearman": _spearman(
             np.array([p["q_mean"] for p in pairs], dtype=float),

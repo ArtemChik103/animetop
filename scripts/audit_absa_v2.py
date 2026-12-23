@@ -101,7 +101,7 @@ def main() -> None:
     rev_vals = [r["rev_adj"] for r in v2_rows]
     cqi_vals = [r["cqi"] for r in v2_rows]
 
-    report = {
+    report: Dict[str, Any] = {
         "total_cache_entries": len(cache),
         "v2_matched_in_catalog": len(v2_rows),
         "ref_mal_omitted_count": sum(1 for r in v2_rows if r["ref_mal_omitted"]),

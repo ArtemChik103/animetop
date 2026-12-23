@@ -40,6 +40,11 @@ export async function GET() {
 - RSS (niche gems <200K): ${urlBase}/feed-gems.xml
 - Reproducibility Notebook: https://github.com/ArtemChik103/animetop/blob/master/notebooks/reproduce_honest_cqi.ipynb
 - Open Validation Lab: ${urlBase}/en/lab/
+- Forecast vs Reality (Winter 2027): ${urlBase}/en/winter-2027/
+- My Anime DNA & Gem Roulette: ${urlBase}/en/dna/
+- Reading Edition (Manga / Light Novels / Manhwa / Manhua / Web Novels): ${urlBase}/en/reading/
+- Reading API JSON: ${urlBase}/api/v1/reading.json
+- Reading Summary JSON: ${urlBase}/api/v1/reading-summary.json
 `;
   return new Response(text, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },

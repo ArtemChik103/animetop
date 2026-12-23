@@ -2,6 +2,28 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.17.0] — 2026-12-23
+
+### Added & Changed
+- **Reading Edition — Manga, Light Novels, Manhwa, Manhua & Web Novels (`/reading/` & `/en/reading/`):**
+  - New zero-synthetic multi-platform scoring core ([`src/animetop/core/reading_cqi.py`](src/animetop/core/reading_cqi.py), unit tests in `tests/test_reading_cqi.py`) + fetchers ([`scripts/fetch_reading_catalog.py`](scripts/fetch_reading_catalog.py), [`scripts/fetch_web_novels_shiki.py`](scripts/fetch_web_novels_shiki.py)).
+  - **`405` real titles (`400` local covers in `public/posters_reading/`, `11.1 MB`, Git LFS, `0` remote URLs):** **`manga: 100`** (`#1 Berserk 9.22`, `#2 Steel Ball Run 9.21`), **`light_novel: 90`** (`#1 Re:ZERO 8.69`), **`manhwa: 90`** (`#1 The Greatest Estate Developer 8.88`), **`manhua: 70`** (`#1 Here U Are 8.44`), **`web_novel: 55`** (`#1 Guimi Zhi Zhu / Lord of Mysteries 8.81`, `#2 Omniscient Reader's Viewpoint 8.73`, honest `votes=0` / `conf=low`).
+  - Coverage: **`198` multi-platform titles**, **Shikimori: `218`**, **RU Cyrillic: `217`**, **MangaDex: `150`**, **Bangumi books: `66`**.
+  - **Cross-Media Linking (`136` anime adaptations):** direct **"Первоисточник / Source Material"** badge on `/anime/[id]/` and `/en/anime/[id]/` comparing Reading CQI vs Anime CQI; static API endpoints **`/api/v1/reading.json`** & **`/api/v1/reading-summary.json`**.
+- **Anime Catalog Expanded to `2 276` Unique Titles (`38` Collections, `3 620` Slots, 22-Year Archive `2005–2026`):**
+  - Added 5 golden-era annual collections (`100` titles each, `0` remote posters, `0` MD5 collisions): **`2009-year`** (`#1 FMA: Brotherhood 9.084`), **`2008-year`** (`#1 Clannad: After Story 9.177`), **`2007-year`** (`#1 Gurren Lagann 8.918`), **`2006-year`** (`#1 Gintama 8.970`), **`2005-year`** (`#1 MUSHI-SHI 8.916`).
+  - **Backfill:** **`Bangumi 1 659 → 1 985/2 276` (`1 870` votes >0 in parquet)**, **`Filmarks 1 046 → 1 236` (`1 117` votes >0, `0` duplicate URLs; restored canonical `3297` *ARIA The ORIGINATION* & hardened `dedup_filmarks_cache.py`)**, **`ru_titles_cache 1 993 → 2 453` (`2 209/2 276 = 97.1%` Cyrillic!)**, **`anilist_tags_cache 2 303 → 2 735` (`2 170/2 276`)**, **`anilist_staff_cache 1 892 → 2 360`**, **`+574` AniList reviews (`227` titles)**, **`rating_timeline_cache 9 034` (`5 579` ≥2y)**.
+- **Major Scientific Upgrades (OOF Affine ABSA + Significant 2D East-Blind EB-Shrink):**
+  - **Blind 2-Model ABSA Record:** `Qwen 1 557` / `Gemini 1 546` / **`1 369` OOF-Affine Ensemble** (`1 308` active dual-model, **`why_loved: 1 472`, `why_loved_en: 1 471 = 99.9%`**). Inter-model: **`n=1 309, ρ=0.7185, ICC(2,1)=0.6752 (+0.0384!), MAE=0.679`**. ABSA v2 (`n=1 465`): **`ρ(ABSA, rev_adj) = +0.5132`** (first time >0.50!) vs `MAL +0.2742`.
+  - **OOF-Validated Affine Calibration (`scripts/build_absa_ensemble.py`):** beats mean-shift on 5-fold CV across all 5 axes (`mean aligned MAE: 0.720 → 0.639`); root-cause diagnostic explains `2021–2023` & `Mecha`/`Ecchi` spread (Gemini `std` 20–45% wider than Qwen) and removes 61 archived-outside-catalog pairs from slices.
+  - **2D East-Blind EB-Shrinkage Breakthrough (`N=2 005`, `eb_2d_log_neff`, `k=16.0`):** **`vs West Δρ=+0.0055`, `vs Flat Δρ=+0.0050 (P=0.999 ★)`** — now available as the optional **`EB-Shrink`** preset in `SmartToolbar` / `App.svelte` without altering the default `Curator` formula!
+  - **Signal Dilution (`N=2 005`):** `High (n=778): +0.0236 P=1.0000 ★`, `3/3 East (n=712): +0.0117 P=0.9880 ★`, `150K–400K (n=352): +0.0326 P=1.0000 ★`. **5-Year Survival (`N=544`):** `rev_adj ρ = +0.5735` vs `MAL +0.5368`.
+- **New Public Routes, Build Caching, Payload & Refactoring:**
+  - **`/winter-2027/` & `/en/winter-2027/`** (`Winter2027Tracker.svelte`): pre-registered `t0` (SHA-256) vs EB `v2` forecast tracker before mid-Jan 2027 airing.
+  - **`/dna/` & `/en/dna/`** (`AnimeDnaHub.svelte`): shareable 3-click onboarding hub combining `My Anime DNA` (1200×630 PNG + JSON backup) & `Hidden Gem Roulette`.
+  - **Build & payload optimization:** SHA-256 cached WebP (`astro.config.mjs`) and OG card generation (`generate_og_cards.py` with dynamic version/counts), `App.svelte` back on lean `catalog_lite.json` (`timeline_trend` + `cultural_lite` + `tl_c`).
+  - **Refactored monoliths & hygiene:** extracted `src/utils/leaderboardFilter.js` & `src/utils/watchlistActions.js` from `App.svelte` / `WatchlistDrawer.svelte`; removed 13 old extension ZIPs; **`mypy src scripts`: 0 errors (102 files)**; re-executed `reproduce_honest_cqi.ipynb` on `2 276`-row `catalog.parquet` (`ruff` clean); updated `sw.js`, `sitemap.xml`, `llms.txt`, `openapi.json`, `audit_a11y.py` (28 routes).
+
 ## [v1.16.0] — 2026-12-23
 
 ### Added & Changed

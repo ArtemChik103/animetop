@@ -31,7 +31,7 @@ URL = "https://graphql.anilist.co"
 
 
 def post_graphql(query: str, variables: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
-    payload = {"query": query}
+    payload: Dict[str, Any] = {"query": query}
     if variables:
         payload["variables"] = variables
     data = json.dumps(payload).encode("utf-8")

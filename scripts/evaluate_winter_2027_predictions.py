@@ -80,7 +80,7 @@ def main() -> None:
         }
         with open(T0_PATH, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=2)
-        print(f"Locked Winter 2027 t=0 baseline ({payload['predicted_titles']}/{payload['total_titles']} predicted, sha256={payload['sha256'][:12]}...)")
+        print(f"Locked Winter 2027 t=0 baseline ({payload['predicted_titles']}/{payload['total_titles']} predicted, sha256={str(payload['sha256'])[:12]}...)")
         return
 
     if not os.path.exists(T0_PATH):

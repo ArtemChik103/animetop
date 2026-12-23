@@ -224,7 +224,7 @@ export async function downloadComparePng(a, b) {
   ctx.fillStyle = '#94a3b8';
   ctx.font = 'bold 15px monospace';
   ctx.fillText('VS', 589, 325);
-  ctx.fillText('animetop • honest-cqi v1.16 • artemchik103.github.io/animetop/versus/', 56, 594);
+  ctx.fillText('animetop • honest-cqi v1.17 • artemchik103.github.io/animetop/versus/', 56, 594);
 
   canvas.toBlob((blob) => {
     if (blob) triggerDownload(blob, `animetop_1v1_${a.id}_vs_${b.id}.png`);

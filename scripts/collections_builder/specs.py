@@ -27,6 +27,11 @@ CANDIDATE_FILE_MAP: Dict[str, str] = {
     "2012-year": "candidates_2012_year.json",
     "2011-year": "candidates_2011_year.json",
     "2010-year": "candidates_2010_year.json",
+    "2009-year": "candidates_2009_year.json",
+    "2008-year": "candidates_2008_year.json",
+    "2007-year": "candidates_2007_year.json",
+    "2006-year": "candidates_2006_year.json",
+    "2005-year": "candidates_2005_year.json",
 }
 
 ANNUAL_DESCRIPTIONS_RU: Dict[int, str] = {
@@ -47,6 +52,11 @@ ANNUAL_DESCRIPTIONS_RU: Dict[int, str] = {
     2012: "Итоговый рейтинг 2012 года: Психопаспорт, Невероятные приключения ДжоДжо, Бакэмоногатари: Нисэ, Космические братья, Шинсекай Йори, Волчьи дети Амэ и Юки.",
     2011: "Итоговый рейтинг 2011 года: Врата Штейна, Hunter × Hunter (2011), Девочка-волшебница Мадока, Fate/Zero, Гинтама', Дневник будущего, Повседневная жизнь.",
     2010: "Итоговый рейтинг 2010 года: Сказ о четырёх с половиной татами, Дюрарара!!, Исчезновение Харухи Судзумии, Радуга, Ангельские ритмы!, Бакуман, К-Он!!.",
+    2009: "Итоговый рейтинг 2009 года: Стальной алхимик: Братство, Истории монстров (Bakemonogatari), Кросс-гейм, К-Он!, Токийское восьмибалльное, Кайдзи, Тёмный дворецкий.",
+    2008: "Итоговый рейтинг 2008 года: Кланнад: Продолжение истории, Код Гиас R2, Торадора!, Тетрадь дружбы Нацумэ, Граница пустоты, Волчица и пряности, Соул Итер.",
+    2007: "Итоговый рейтинг 2007 года: Гуррен-Лаганн, Мононоке, Кланнад, Баккано!, Кайдзи, Клеймор, Тёмный дворецкий, Пять сантиметров в секунду.",
+    2006: "Итоговый рейтинг 2006 года: Код Гиас, Тетрадь смерти, Гинтама, Меланхолия Харухи Судзумии, Паприка, Добро пожаловать в NHK, Девочка, покорившая время, Чёрная лагуна.",
+    2005: "Итоговый рейтинг 2005 года: Мушиши, Ария, Первый шаг, Эврика 7, Радужный шум, Клуб свиданий, Кровь+, Мед и клевер, Адская девочка.",
 }
 
 EN_MANIFEST_MAP: Dict[str, tuple[str, str, str]] = {
@@ -72,6 +82,11 @@ EN_MANIFEST_MAP: Dict[str, tuple[str, str, str]] = {
     "2012-year": ("2012 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2012: Psycho-Pass, JoJo's Bizarre Adventure, Shinsekai yori, Space Brothers, Wolf Children, and Gintama': Enchousen."),
     "2011-year": ("2011 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2011: Steins;Gate, Hunter x Hunter (2011), Madoka Magica, Fate/Zero, Gintama', and Nichijou."),
     "2010-year": ("2010 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2010: The Tatami Galaxy, The Disappearance of Haruhi Suzumiya, Durarara!!, Rainbow, Bakuman, and K-On!!."),
+    "2009-year": ("2009 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2009: Fullmetal Alchemist: Brotherhood, Bakemonogatari, Cross Game, K-On!, Tokyo Magnitude 8.0, and Redline."),
+    "2008-year": ("2008 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2008: Clannad: After Story, Code Geass R2, Toradora!, Natsume's Book of Friends, Spice and Wolf, and Kara no Kyoukai."),
+    "2007-year": ("2007 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2007: Gurren Lagann, Mononoke, Baccano!, Clannad, Kaiji, 5 Centimeters per Second, and Darker than Black."),
+    "2006-year": ("2006 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2006: Code Geass, Death Note, Gintama, Haruhi Suzumiya, Welcome to the NHK, Paprika, and Black Lagoon."),
+    "2005-year": ("2005 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2005: Mushishi, ARIA The ANIMATION, Eureka Seven, Honey and Clover, Kino's Journey, and Hell Girl."),
     "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-130 anime of the 2010s by Honest CQI (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
     "era-2000s": ("2000–2009 Era", "Cult 2000s", "Top-50 classics of the 2000s (Clannad: After Story, FMA: Brotherhood, Monster, NANA, Gintama, Gurren Lagann, Mushishi, Code Geass)."),
     "era-classic": ("1970–1999 Classics", "Foundations", "Top-30 timeless classics before 2000 (LoGH, Ashita no Joe 2, Cowboy Bebop, GTO, Berserk, End of Evangelion, Utena)."),
@@ -160,7 +175,7 @@ def build_main_collection_specs() -> List[Dict[str, Any]]:
         },
     ]
 
-    for yr in range(2026, 2009, -1):
+    for yr in range(2026, 2004, -1):
         specs.append({
             "id": f"{yr}-year",
             "file_name": f"year_{yr}.json",

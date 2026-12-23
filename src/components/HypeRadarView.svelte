@@ -9,8 +9,10 @@
     const out = [];
     for (const it of pool) {
       const c = it.cultural || {};
-      const hasEW = c.z_east != null && c.z_west != null;
-      const gap = hasEW ? Number(c.z_east) - Number(c.z_west) : Number(it.delta ?? 0) * 1.4;
+      const ez = c.z_east ?? it.east_z;
+      const wz = c.z_west ?? it.west_z;
+      const hasEW = ez != null && wz != null;
+      const gap = hasEW ? Number(ez) - Number(wz) : Number(it.delta ?? 0) * 1.4;
       const trend = Number(it.timeline_trend ?? 0);
       const war = Boolean(it.is_review_bombed) || Number(it.cross_sigma ?? 0) >= 1.5;
       if (!hasEW && !it.timeline_trend) continue;

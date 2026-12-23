@@ -116,7 +116,7 @@
       {#each picks as p (p.mal_id || p.id)}
         {@const delta = Number(p.delta ?? 0)}
         {@const why = lang === 'en' ? (p.why_loved_en || p.why_loved || '') : (p.why_loved || p.why_loved_en || '')}
-        <a href={`${basePrefix}/anime/${p.mal_id || p.id}/`} class="rounded-xl border border-slate-700/80 hover:border-emerald-400/70 bg-slate-950/85 p-3.5 space-y-2 transition flex flex-col justify-between">
+        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${p.mal_id || p.id}/`} class="rounded-xl border border-slate-700/80 hover:border-emerald-400/70 bg-slate-950/85 p-3.5 space-y-2 transition flex flex-col justify-between">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-[10px] font-mono">
               <span class="text-emerald-400 font-bold">CQI {Number(p.cqi_rank ?? p.cqi ?? 0).toFixed(2)}</span>

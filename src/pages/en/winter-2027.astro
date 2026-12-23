@@ -1,0 +1,41 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Winter2027Tracker from '../../components/Winter2027Tracker.svelte';
+import winterV2 from '../../../data/winter_2027_predictions_v2.json';
+import winterEval from '../../../data/winter_2027_eval_report.json';
+
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+---
+
+<Layout
+  title="Forecast vs Reality: Winter 2027 — t0 vs v2 | AnimeTop"
+  description="Pre-registered public tracker for Winter 2027 anime: immutable SHA-256 t0 baseline vs Empirical Bayes v2 model, with automatic week2 / week6 / final evaluation."
+  ogImage={`${basePrefix}/og/home.jpg`}
+  lang="en"
+  alternates={{ ru: `${basePrefix}/winter-2027/`, en: `${basePrefix}/en/winter-2027/` }}
+>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href={`${basePrefix}/en/`} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← Dashboard</a>
+        <a href={`${basePrefix}/en/lab/`} class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-700/60 bg-emerald-950/40 hover:bg-emerald-900/50 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition">Open Lab</a>
+        <a href={`${basePrefix}/en/catalog/`} class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Catalog</a>
+        <a href={`${basePrefix}/en/reading/`} class="inline-flex items-center gap-1.5 rounded-xl border border-amber-700/60 bg-amber-950/40 hover:bg-amber-900/50 px-3.5 py-2 text-xs font-semibold text-amber-200 transition">Manga &amp; Novels</a>
+        <a href={`${basePrefix}/en/dna/`} class="inline-flex items-center gap-1.5 rounded-xl border border-fuchsia-700/60 bg-fuchsia-950/40 hover:bg-fuchsia-900/50 px-3.5 py-2 text-xs font-semibold text-fuchsia-200 transition">Anime DNA</a>
+      </div>
+      <a href={`${basePrefix}/winter-2027/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">RU</a>
+    </div>
+
+    <div class="rounded-3xl border border-slate-800/80 bg-gradient-to-r from-indigo-950/45 via-slate-900/90 to-emerald-950/35 p-6 sm:p-8 shadow-2xl">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-bold text-indigo-300 border border-indigo-500/30 mb-3">
+        Forecast vs Reality • Winter 2027
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">Forecast vs Reality: Winter 2027</h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl">
+        Side-by-side comparison of the immutable SHA-256 frozen <strong>t0</strong> baseline and the Empirical Bayes calibrated <strong>v2</strong> forecast. Checkpoints (week2, week6, finale) activate automatically as Winter 2027 airs.
+      </p>
+    </div>
+
+    <Winter2027Tracker client:load {winterV2} {winterEval} lang="en" {basePrefix} />
+  </main>
+</Layout>

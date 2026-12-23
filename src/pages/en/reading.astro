@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ReadingCatalogView from '../../components/ReadingCatalogView.svelte';
+import readingCatalog from '../../../public/data/reading_catalog.json';
+import readingManifest from '../../../public/data/reading_manifest.json';
+
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const initialItems = readingCatalog.slice(0, 60);
+---
+
+<Layout
+  title="Manga, Light Novels, Manhwa, Manhua & Web Novels — Reading Edition | AnimeTop"
+  description="Independent multi-platform Honest CQI Reading Edition across AniList, Shikimori/MAL, MangaDex, and Bangumi with direct source-vs-anime adaptation deltas."
+  ogImage={`${basePrefix}/og/catalog.jpg`}
+  lang="en"
+  alternates={{ ru: `${basePrefix}/reading/`, en: `${basePrefix}/en/reading/` }}
+>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href={`${basePrefix}/en/`} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← Dashboard</a>
+        <a href={`${basePrefix}/en/catalog/`} class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Anime Catalog</a>
+        <a href={`${basePrefix}/en/dna/`} class="inline-flex items-center gap-1.5 rounded-xl border border-fuchsia-700/60 bg-fuchsia-950/40 hover:bg-fuchsia-900/50 px-3.5 py-2 text-xs font-semibold text-fuchsia-200 transition">Anime DNA</a>
+        <a href={`${basePrefix}/en/winter-2027/`} class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-700/60 bg-indigo-950/40 hover:bg-indigo-900/50 px-3.5 py-2 text-xs font-semibold text-indigo-200 transition">Winter 2027</a>
+        <a href={`${basePrefix}/en/lab/`} class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-700/60 bg-emerald-950/40 hover:bg-emerald-900/50 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition">Open Lab</a>
+      </div>
+      <a href={`${basePrefix}/reading/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">RU</a>
+    </div>
+
+    <div class="rounded-3xl border border-slate-800/80 bg-gradient-to-r from-amber-950/40 via-rose-950/25 to-slate-900/90 p-6 sm:p-8 shadow-2xl space-y-2">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-300 border border-amber-500/30">
+        Honest CQI • Reading Edition
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">Manga, Light Novels, Manhwa, Manhua &amp; Web Novels</h1>
+      <p class="text-xs sm:text-sm text-slate-300 max-w-3xl">
+        Dedicated scale calibration (kept separate from anime) across observed <strong>AniList</strong>, <strong>Shikimori / MAL</strong>, <strong>MangaDex</strong>, and <strong>Bangumi</strong> ratings, with reader drop-rate retention, serialization status adjustments, and direct source-vs-anime adaptation deltas.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2 font-mono text-[11px] text-slate-300">
+        <span>Total: <strong class="text-white">{readingManifest.total_titles}</strong></span>
+        <span>Multi-platform: <strong class="text-emerald-300">{readingManifest.multi_platform_titles}</strong></span>
+        <span>Linked to anime: <strong class="text-cyan-300">{readingManifest.linked_anime_adaptations}</strong></span>
+        <span>Bangumi: <strong class="text-amber-300">{readingManifest.with_bangumi}</strong></span>
+        <span>MangaDex: <strong class="text-rose-300">{readingManifest.with_mangadex}</strong></span>
+      </div>
+    </div>
+
+    <ReadingCatalogView client:load {initialItems} manifest={readingManifest} lang="en" {basePrefix} />
+  </main>
+</Layout>

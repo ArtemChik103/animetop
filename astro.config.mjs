@@ -46,26 +46,38 @@ function optimizeDistAssets() {
           fs.rmSync(dupDistJson, { force: true });
         }
 
-        // Convert active dist JPEG posters to compact WebP via Pillow and update ALL dist HTML/JSON/JS refs.
+        // Convert active dist JPEG posters to compact WebP via Pillow (SHA-256 cached in .astro/webp_cache/) and update dist refs.
         // Idempotent regex strips any existing BASE_PREFIX occurrences so /animetop/posters/*.jpg never becomes /animetop/animetop/posters/*.webp.
         const posterPrefix = `${BASE_PREFIX}/posters/`;
+        const webpCacheDir = path.resolve('.astro/webp_cache');
         let webpConverted = false;
         try {
           const pyScript = [
-            'import glob, os, re',
+            'import glob, hashlib, json, os, re, shutil',
             'from PIL import Image',
             `dist_dir = ${JSON.stringify(distDir)}`,
             `pdir = ${JSON.stringify(distPostersDir)}`,
+            `cdir = ${JSON.stringify(webpCacheDir)}`,
             `base_pref = ${JSON.stringify(BASE_PREFIX)}`,
             `prefix = ${JSON.stringify(posterPrefix)}`,
+            'os.makedirs(cdir, exist_ok=True)',
             'converted = set()',
+            'reused = 0',
             'for p in glob.glob(os.path.join(pdir, "*.jpg")):',
+            '    stem = os.path.splitext(os.path.basename(p))[0]',
             '    out = os.path.splitext(p)[0] + ".webp"',
             '    try:',
-            '        with Image.open(p) as im:',
-            '            im.convert("RGB").save(out, "WEBP", quality=82, method=4)',
+            '        h = hashlib.sha256(open(p, "rb").read()).hexdigest()[:16]',
+            '        cached = os.path.join(cdir, f"{stem}_{h}.webp")',
+            '        if os.path.exists(cached):',
+            '            shutil.copy2(cached, out)',
+            '            reused += 1',
+            '        else:',
+            '            with Image.open(p) as im:',
+            '                im.convert("RGB").save(out, "WEBP", quality=82, method=4)',
+            '            shutil.copy2(out, cached)',
             '        os.remove(p)',
-            '        converted.add(os.path.splitext(os.path.basename(p))[0])',
+            '        converted.add(stem)',
             '    except Exception as exc:',
             '        print(f"WARN: WebP conversion failed for {p}: {exc}")',
             'if converted:',
@@ -89,7 +101,7 @@ function optimizeDistAssets() {
             '                rewritten += 1',
             '        except Exception:',
             '            pass',
-            '    print(f"[optimizeDistAssets] Converted {len(converted)} posters to WebP; rewrote {rewritten} dist files.")',
+            '    print(f"[optimizeDistAssets] Prepared {len(converted)} WebP posters ({reused} cached); rewrote {rewritten} dist files.")',
           ].join('\n');
           execFileSync('python', ['-c', pyScript], { stdio: 'inherit' });
           webpConverted = true;
@@ -297,6 +309,15 @@ function optimizeDistAssets() {
           );
 
           // Emit OpenAPI 3.1.0 specification into dist/api/v1/openapi.json
+          const rCatDist = path.join(distDir, 'data', 'reading_catalog.json');
+          const rManDist = path.join(distDir, 'data', 'reading_manifest.json');
+          if (fs.existsSync(rCatDist)) {
+            fs.copyFileSync(rCatDist, path.join(apiDir, 'reading.json'));
+          }
+          if (fs.existsSync(rManDist)) {
+            fs.copyFileSync(rManDist, path.join(apiDir, 'reading-summary.json'));
+          }
+
           const pkgJson = readJsonSafe('package.json');
           const pkgVersion = String(pkgJson.version || '1.14.0');
           const openapi = {
@@ -334,6 +355,8 @@ function optimizeDistAssets() {
               '/feed.xml': { get: { summary: 'RSS 2.0 feed of weekly movers and top titles', responses: { '200': { description: 'RSS XML' } } } },
               '/feed-gems.xml': { get: { summary: 'RSS 2.0 feed of Top-25 niche gems (<200K audience)', responses: { '200': { description: 'RSS XML' } } } },
               '/api/v1/summary.json': { get: { summary: 'Machine-readable Honest CQI validation & coverage summary', responses: { '200': { description: 'JSON summary' } } } },
+              '/api/v1/reading.json': { get: { summary: 'Reading Edition Honest CQI catalog (manga, light novels, manhwa, manhua, web novels)', responses: { '200': { description: 'Array of ranked reading entries' } } } },
+              '/api/v1/reading-summary.json': { get: { summary: 'Reading Edition category & platform coverage manifest', responses: { '200': { description: 'JSON summary' } } } },
               '/llms.txt': { get: { summary: 'Plain-text project brief for AI/research tools', responses: { '200': { description: 'text/plain summary' } } } },
             },
           };
@@ -391,6 +414,12 @@ function optimizeDistAssets() {
           `${urlBase}/en/`,
           `${urlBase}/catalog/`,
           `${urlBase}/en/catalog/`,
+          `${urlBase}/reading/`,
+          `${urlBase}/en/reading/`,
+          `${urlBase}/dna/`,
+          `${urlBase}/en/dna/`,
+          `${urlBase}/winter-2027/`,
+          `${urlBase}/en/winter-2027/`,
           `${urlBase}/insights/`,
           `${urlBase}/en/insights/`,
           `${urlBase}/franchises/`,

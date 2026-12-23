@@ -1,4 +1,4 @@
-const CACHE_NAME = 'animetop-v1.13.0';
+const CACHE_NAME = 'animetop-v1.17.0';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -7,7 +7,7 @@ self.addEventListener('install', (event) => {
       .open(CACHE_NAME)
       .then((cache) =>
         cache
-          .addAll(['./', './en/', './catalog/', './en/catalog/', './insights/', './en/insights/', './franchises/', './en/franchises/', './creators/', './en/creators/', './lab/', './en/lab/', './versus/', './en/versus/', './tierlist/', './en/tierlist/', './explore/', './en/explore/', './developers/', './en/developers/', './privacy/', './en/privacy/', './favicon.svg'])
+          .addAll(['./', './en/', './catalog/', './en/catalog/', './reading/', './en/reading/', './dna/', './en/dna/', './winter-2027/', './en/winter-2027/', './insights/', './en/insights/', './franchises/', './en/franchises/', './creators/', './en/creators/', './lab/', './en/lab/', './versus/', './en/versus/', './tierlist/', './en/tierlist/', './explore/', './en/explore/', './developers/', './en/developers/', './privacy/', './en/privacy/', './favicon.svg'])
           .catch(() => {})
       )
   );

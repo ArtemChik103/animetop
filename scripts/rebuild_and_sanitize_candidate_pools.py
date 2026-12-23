@@ -48,12 +48,14 @@ if os.path.exists(MAL_DATASET_CSV):
                 continue
 
             sc_raw = r.get("Score", "")
+            sc: Optional[float] = None
             try:
                 sc = float(sc_raw)
             except ValueError:
                 sc = None
 
             mem_raw = r.get("Members", "").replace(",", "").strip()
+            mem: Optional[int] = None
             try:
                 mem = int(mem_raw)
             except ValueError:
@@ -152,9 +154,9 @@ def resolve_mal_record(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             if not k or not re.search(r'[a-z]', k) or len(k) < 3:
                 continue
             if k in MANUAL_MAL_MAP:
-                mid = MANUAL_MAL_MAP[k]
-                if mid in mal_by_id:
-                    return mal_by_id[mid]
+                mapped_mid = MANUAL_MAL_MAP[k]
+                if mapped_mid in mal_by_id:
+                    return mal_by_id[mapped_mid]
             if k in mal_by_clean_title:
                 return mal_by_clean_title[k]
 

@@ -311,12 +311,23 @@
           type="button"
           aria-pressed={activePreset === 'curator'}
           onclick={() => (activePreset = 'curator')}
-          title={lang === 'en' ? 'Curator CQI v1.16 (core v1.2): Connoisseurs 65% (up to 75%) / West 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (up to +0.28), critics up to 28%, live rank (0.40·SE)' : 'Кураторский CQI v1.16 (ядро v1.2): Знатоки 65% (до 75%) / Запад 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (до +0.28), критики до 28%, живой ранг (0.40·SE)'}
+          title={lang === 'en' ? 'Curator CQI v1.17: Connoisseurs 65% (up to 75%) / West 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (up to +0.28), critics up to 28%, live rank (0.40·SE)' : 'Кураторский CQI v1.17: Знатоки 65% (до 75%) / Запад 35%, CultResidual (±0.18), Excess 10s (±0.18), Δ_niche (до +0.28), критики до 28%, живой ранг (0.40·SE)'}
           class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer whitespace-nowrap {activePreset === 'curator'
             ? 'bg-emerald-700 text-white shadow'
             : 'text-slate-400 hover:text-slate-200'}"
         >
           {tr(lang, 'presetCurator')}
+        </button>
+        <button
+          type="button"
+          aria-pressed={activePreset === 'curator_eb'}
+          onclick={() => (activePreset = 'curator_eb')}
+          title={lang === 'en' ? 'Experimental East-blind 2D EB-Shrink (Δρ=+0.0054 vs flat, P=0.998): log(members) × n_eff/(n_eff+16)' : 'Экспериментальный 2D EB-Shrink без Востока (Δρ=+0.0054 к базовому, P=0.998): log(members) × n_eff/(n_eff+16)'}
+          class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer whitespace-nowrap {activePreset === 'curator_eb'
+            ? 'bg-teal-600 text-white shadow'
+            : 'text-slate-400 hover:text-slate-200'}"
+        >
+          EB-Shrink
         </button>
         <button
           type="button"

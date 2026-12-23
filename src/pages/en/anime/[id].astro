@@ -29,6 +29,30 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 const siteOrigin = (import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '');
 const mid = String(anime.mal_id || anime.id);
 
+// Cross-media Reading Edition lookup (cached once per build process)
+const _globalAnyEn = globalThis as any;
+if (!_globalAnyEn.__readingSourceByMal) {
+  const mp = new Map<string, any>();
+  const rPath = path.resolve('public/data/reading_catalog.json');
+  if (fs.existsSync(rPath)) {
+    try {
+      const rArr = JSON.parse(fs.readFileSync(rPath, 'utf-8'));
+      if (Array.isArray(rArr)) {
+        for (const r of rArr) {
+          const am = String(r?.anime_adaptation?.mal_id || '');
+          if (am && (!mp.has(am) || Number(r.cqi_rank ?? 0) > Number(mp.get(am).cqi_rank ?? 0))) {
+            mp.set(am, r);
+          }
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }
+  _globalAnyEn.__readingSourceByMal = mp;
+}
+const sourceWork = _globalAnyEn.__readingSourceByMal.get(mid) || null;
+
 // Build-time 5D cosine + genre + LLM similar_to internal links
 const catalogPath = path.resolve('public/data/catalog_index.json');
 let similarTitles: Array<any> = [];
@@ -239,6 +263,21 @@ const absaModels: string[] = Array.isArray(anime.absa_models) ? anime.absa_model
                 </a>
               ))}
             </div>
+          )}
+          {sourceWork && (
+            <a
+              href={`${basePrefix}/en/reading/`}
+              class="inline-flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-950/35 hover:bg-amber-900/40 px-3 py-1.5 text-xs transition"
+            >
+              <span class="font-bold text-amber-300">Source ({sourceWork.reading_category}):</span>
+              <span class="text-white font-semibold">{sourceWork.en}</span>
+              <span class="font-mono text-emerald-300">CQI {Number(sourceWork.cqi_rank ?? sourceWork.cqi ?? 0).toFixed(2)}</span>
+              {sourceWork.adaptation_delta != null && (
+                <span class={`font-mono ${Number(sourceWork.adaptation_delta) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  (anime {Number(sourceWork.adaptation_delta) >= 0 ? '+' : ''}{Number(sourceWork.adaptation_delta).toFixed(2)})
+                </span>
+              )}
+            </a>
           )}
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">

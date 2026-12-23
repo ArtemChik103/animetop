@@ -1,15 +1,14 @@
 <script>
   import { onMount, untrack } from 'svelte';
-  import { pluralizeTitles, rebuildShapWaterfall } from '../utils/formatters.js';
+  import { pluralizeTitles } from '../utils/formatters.js';
   import { readUrlState, writeUrlState } from '../utils/urlState.js';
   import { loadWatchlist, saveWatchlist } from '../utils/watchlist.js';
-  import { isMvOrPromoShort } from '../utils/moodFilter.js';
+  import { computePresetRankedList, filterLeaderboardItems } from '../utils/leaderboardFilter.js';
   import {
     loadCustomWeights,
     saveCustomWeights,
     clearCustomWeights,
     hasCustomWeights,
-    computeCustomPresetScore,
   } from '../utils/customPreset.js';
   import { tr, loadLang, saveLang } from '../utils/i18n.js';
   import Navbar from './Navbar.svelte';
@@ -62,7 +61,8 @@
   async function ensureGlobalCatalog() {
     if (globalCatalogLoaded) return globalCatalog;
     try {
-      const res = await fetch(`${basePrefix}/data/catalog_index.json`);
+      let res = await fetch(`${basePrefix}/data/catalog_lite.json`);
+      if (!res.ok) res = await fetch(`${basePrefix}/data/catalog_index.json`);
       if (res.ok) {
         const data = await res.json();
         globalCatalog = Array.isArray(data) ? data : [];
@@ -425,55 +425,10 @@
     return map;
   });
 
-  // Apply selected scoring preset + optional custom What-If slider weights
-  let presetRankedList = $derived.by(() => {
-    const applyCw = hasCustomWeights(customWeights);
-    if (isPersonalized || (activePreset === 'curator' && !applyCw)) {
-      return animeList;
-    }
-    const mapped = animeList.map(item => {
-      const ps = activePreset !== 'curator' ? item.preset_scores?.[activePreset] : null;
-      let next = ps ? {
-        ...item,
-        cqi: ps.cqi,
-        cqi_rank: ps.cqi_rank,
-        delta: ps.delta,
-        ci_95: ps.ci_95 ?? item.ci_95,
-        calibrated_base: ps.calibrated_base ?? item.calibrated_base,
-        rev_adj: ps.rev_adj ?? item.rev_adj,
-        ret_adj: ps.ret_adj ?? item.ret_adj,
-        passion_adj: ps.passion_adj ?? item.passion_adj,
-        peak_adj: ps.peak_adj ?? item.peak_adj,
-        niche_adj: ps.niche_adj ?? item.niche_adj,
-        curatorial_adj: ps.curatorial_adj ?? item.curatorial_adj,
-        curatorial_compression: ps.curatorial_compression ?? item.curatorial_compression,
-        cooling_drift: ps.cooling_drift ?? item.cooling_drift,
-        sigma_age: ps.sigma_age ?? item.sigma_age,
-        se_total: ps.se_total ?? item.se_total,
-        sequel_info: item.sequel_info ? { ...item.sequel_info, discount: ps.b_seq ?? item.sequel_info.discount } : item.sequel_info,
-        cultural: item.cultural ? { ...item.cultural, west_share: ps.west_share ?? item.cultural.west_share, east_share: ps.east_share ?? item.cultural.east_share } : item.cultural,
-        shap: rebuildShapWaterfall(item, ps),
-      } : { ...item };
-
-      if (applyCw && customWeights) {
-        const sc = computeCustomPresetScore(next, customWeights, activePreset);
-        next.cqi = sc.cqi;
-        next.cqi_rank = sc.cqi_rank;
-        next.delta = sc.delta;
-      }
-      return next;
-    });
-    mapped.sort((a, b) => {
-      const ra = a.cqi_rank ?? a.cqi ?? 0;
-      const rb = b.cqi_rank ?? b.cqi ?? 0;
-      if (rb !== ra) return rb - ra;
-      const ca = a.cqi ?? 0;
-      const cb = b.cqi ?? 0;
-      if (cb !== ca) return cb - ca;
-      return (b.mal_score ?? 0) - (a.mal_score ?? 0);
-    });
-    return mapped.map((it, idx) => ({ ...it, rank: idx + 1, is_curated_top20: idx < 20 }));
-  });
+  // Apply selected scoring preset (incl. experimental EB-Shrink) + optional custom What-If slider weights
+  let presetRankedList = $derived.by(() =>
+    computePresetRankedList(animeList, activePreset, customWeights, isPersonalized)
+  );
 
   // Reference rank maps for ▲/▼ rank-shift badges vs MAL and Hall of Fame
   let malRankMap = $derived.by(() => {
@@ -503,91 +458,35 @@
     );
   });
 
-  // Filtered dataset (supports global search across all 12 collections with full filter parity)
+  // Filtered dataset (supports global search across all collections with full filter parity)
   let filteredList = $derived.by(() => {
-    const q = searchQuery.toLowerCase().trim();
     const wlEntries = watchlist?.entries || {};
-    const sourceList = (useGlobalSearch && globalCatalog.length)
+    const basePreset = activePreset === 'curator_eb' ? 'curator' : activePreset;
+    const isGlobal = useGlobalSearch && globalCatalog.length > 0;
+    const sourceList = isGlobal
       ? globalCatalog.map((it, idx) => {
-          const ps = activePreset !== 'curator' ? it.preset_scores?.[activePreset] : null;
+          const ps = basePreset !== 'curator' ? it.preset_scores?.[basePreset] : null;
           return ps
             ? { ...it, cqi: ps.cqi, cqi_rank: ps.cqi_rank, delta: ps.delta, rank: it.global_rank || idx + 1 }
             : { ...it, rank: it.global_rank || idx + 1 };
         })
       : presetRankedList;
-    const isGlobal = useGlobalSearch && globalCatalog.length > 0;
-    const filtered = sourceList.filter(item => {
-      // Hide already watched (from local MAL XML import)
-      if (hideWatched) {
-        const w = wlEntries[String(item.mal_id ?? item.id)];
-        if (w && w.status !== 'Plan to Watch') return false;
-      }
-
-      // Hide MV / PV / promo shorts
-      if (hideMvShorts && isMvOrPromoShort(item)) return false;
-
-      // Seasonal "new releases only" filter (hides long-running titles >12 months)
-      if (newOnly && !isGlobal && activeManifestItem.group === 'season_2026') {
-        const isLongRunning = (item.format_type === 'long_running') || (item.airing_status === 'currently_airing' && Number(item.age_months ?? 0) >= 12);
-        if (isLongRunning) return false;
-      }
-
-      // Search filter
-      if (q) {
-        const blob = isGlobal
-          ? `${item.en || ''} ${item.ru || ''} ${item.jp || ''} ${item.studio || ''} ${(item.genres || []).join(' ')}`.toLowerCase()
-          : (searchIndex.get(item.id) || '');
-        if (!blob.includes(q)) return false;
-      }
-
-      // Genre filter
-      if (selectedGenre !== 'all') {
-        const genres = item.genres || [item.primary_genre];
-        if (!genres.includes(selectedGenre)) return false;
-      }
-
-      // Studio filter
-      if (selectedStudio !== 'all') {
-        if (item.studio !== selectedStudio) return false;
-      }
-
-      // Origin filter (Anime vs Donghua)
-      if (selectedOrigin === 'anime') {
-        if (item.is_donghua || item.country === 'CN') return false;
-      } else if (selectedOrigin === 'donghua') {
-        if (!(item.is_donghua || item.country === 'CN')) return false;
-      }
-
-      // Data confidence filter
-      if (selectedConf === 'high') {
-        if (String(item.confidence_tier || '') !== 'high') return false;
-      } else if (selectedConf === 'no_low') {
-        if (String(item.confidence_tier || '') === 'low') return false;
-      }
-
-      // Tier filter (skipped only for fields absent from compact globalCatalog)
-      if (selectedTier === 'top10') {
-        if (item.rank > 10) return false;
-      } else if (selectedTier === 'curated') {
-        if (item.rank > 20) return false;
-      } else if (!isGlobal && selectedTier === 'gems') {
-        if (!item.is_hidden_gem) return false;
-      } else if (!isGlobal && selectedTier === 'dpp') {
-        if (!item.is_dpp_diverse_pick) return false;
-      } else if (!isGlobal && selectedTier === 'wars') {
-        if (!item.is_review_bombed && (item.cross_sigma || 0) < 1.6) return false;
-      }
-
-      return true;
-    });
-
-    if (!onePerFranchise) return filtered;
-    const seenFranchises = new Set();
-    return filtered.filter(item => {
-      const fKey = item.sequel_info?.franchise_id || item.sequel_info?.root_title || String(item.id);
-      if (seenFranchises.has(fKey)) return false;
-      seenFranchises.add(fKey);
-      return true;
+    return filterLeaderboardItems({
+      sourceList,
+      isGlobal,
+      isSeasonalGroup: activeManifestItem.group === 'season_2026',
+      searchIndex,
+      wlEntries,
+      searchQuery,
+      selectedGenre,
+      selectedStudio,
+      selectedOrigin,
+      selectedTier,
+      selectedConf,
+      onePerFranchise,
+      newOnly,
+      hideMvShorts,
+      hideWatched,
     });
   });
 </script>
@@ -738,8 +637,8 @@
       <span class="text-slate-300">
         {useGlobalSearch
           ? (lang === 'en'
-            ? `Global catalog across all ${manifest.length || 33} collections (${globalCatalog.length} unique titles)`
-            : `Глобальный каталог по всем ${manifest.length || 33} коллекциям (${globalCatalog.length} уникальных тайтлов)`)
+            ? `Global catalog across all ${manifest.length || 38} collections (${globalCatalog.length} unique titles)`
+            : `Глобальный каталог по всем ${manifest.length || 38} коллекциям (${globalCatalog.length} уникальных тайтлов)`)
           : (lang === 'en' ? 'Searching current collection only.' : 'Поиск выполняется только по текущей коллекции.')}
       </span>
       <button

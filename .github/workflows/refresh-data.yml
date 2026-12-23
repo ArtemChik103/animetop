@@ -74,7 +74,7 @@ jobs:
             python scripts/fetch_season_candidates.py --season WINTER --year 2027 --limit 120 || true
           fi
 
-      - name: Rebuild all 33 Honest CQI collections & indices
+      - name: Rebuild all 38 Honest CQI collections & indices
         run: |
           python scripts/build_all_collections.py
           python scripts/build_staff_search.py

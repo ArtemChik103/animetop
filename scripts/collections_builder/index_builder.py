@@ -110,7 +110,7 @@ def build_catalog_indices(
     by_genre: Dict[str, List[float]] = {}
     for row in catalog_index:
         g = str(row.get("primary_genre") or (row.get("genres") or ["Other"])[0])
-        val = float(row.get("cqi_rank") if row.get("cqi_rank") is not None else row.get("cqi") or 0.0)
+        val = float(row["cqi_rank"]) if row.get("cqi_rank") is not None else float(row.get("cqi") or 0.0)
         by_genre.setdefault(g, []).append(val)
     genre_stats: Dict[str, tuple[float, float, int]] = {}
     for g, vals in by_genre.items():
@@ -129,7 +129,7 @@ def build_catalog_indices(
             row["main_complaint_en"] = en_ent["main_complaint_en"]
         g = str(row.get("primary_genre") or (row.get("genres") or ["Other"])[0])
         mu_g, sd_g, n_g = genre_stats[g]
-        val = float(row.get("cqi_rank") if row.get("cqi_rank") is not None else row.get("cqi") or 0.0)
+        val = float(row["cqi_rank"]) if row.get("cqi_rank") is not None else float(row.get("cqi") or 0.0)
         row["genre_z"] = round(max(-4.0, min(4.0, (val - mu_g) / sd_g)), 3)
         row["genre_total"] = n_g
         poster_ref = str(row.get("poster") or "")
@@ -186,8 +186,20 @@ def build_catalog_indices(
             "platform_votes": ((x.get("cultural") or {}).get("platform_votes")) or {},
             "east_z": (x.get("cultural") or {}).get("z_east"),
             "west_z": (x.get("cultural") or {}).get("z_west"),
+            "timeline_trend": x.get("timeline_trend"),
+            "cultural_lite": {
+                "b": (x.get("cultural") or {}).get("bangumi"),
+                "a": (x.get("cultural") or {}).get("anidb"),
+                "f": (x.get("cultural") or {}).get("filmarks"),
+                "zs": (x.get("cultural") or {}).get("z_scores") or {},
+            },
             "tl": [
                 [int(pt["year"]), round(float(pt["mean"]), 2)]
+                for pt in (x.get("rating_timeline") or [])
+                if isinstance(pt, dict) and pt.get("year") and pt.get("mean") is not None
+            ] if len(x.get("rating_timeline") or []) >= 2 else [],
+            "tl_c": [
+                int(pt.get("count") or 0)
                 for pt in (x.get("rating_timeline") or [])
                 if isinstance(pt, dict) and pt.get("year") and pt.get("mean") is not None
             ] if len(x.get("rating_timeline") or []) >= 2 else [],

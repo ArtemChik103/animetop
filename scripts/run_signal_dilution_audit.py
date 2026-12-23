@@ -146,7 +146,7 @@ def main() -> None:
         res["label"] = label
         return res
 
-    report = {
+    report: Dict[str, Any] = {
         "total_holdout_n": len(records),
         "method": "Exact match to validation.py: Spearman(0.5*(MAL+AL) + rev_adj, mean_z(East)) vs Spearman(0.5*(MAL+AL), mean_z(East)), 2000x paired bootstrap",
         "overall": _slice_stats("All holdout titles", lambda r: True, 42),

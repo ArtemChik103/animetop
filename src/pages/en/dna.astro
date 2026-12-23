@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AnimeDnaHub from '../../components/AnimeDnaHub.svelte';
+import catalogLite from '../../../public/data/catalog_lite.json';
+
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const initialItems = catalogLite.slice(0, 60);
+---
+
+<Layout
+  title="My Anime DNA & Hidden Gem Roulette | AnimeTop"
+  description="Discover your anime taste fingerprint in 3 clicks: East vs West affinity, favorite era, hidden gems ratio, 1200×630 PNG export, and standalone gem roulette."
+  ogImage={`${basePrefix}/og/catalog.jpg`}
+  lang="en"
+  alternates={{ ru: `${basePrefix}/dna/`, en: `${basePrefix}/en/dna/` }}
+>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href={`${basePrefix}/en/`} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← Dashboard</a>
+        <a href={`${basePrefix}/en/catalog/`} class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Catalog</a>
+        <a href={`${basePrefix}/en/reading/`} class="inline-flex items-center gap-1.5 rounded-xl border border-amber-700/60 bg-amber-950/40 hover:bg-amber-900/50 px-3.5 py-2 text-xs font-semibold text-amber-200 transition">Manga &amp; Novels</a>
+        <a href={`${basePrefix}/en/winter-2027/`} class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-700/60 bg-indigo-950/40 hover:bg-indigo-900/50 px-3.5 py-2 text-xs font-semibold text-indigo-200 transition">Winter 2027</a>
+      </div>
+      <a href={`${basePrefix}/dna/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">RU</a>
+    </div>
+
+    <div class="rounded-3xl border border-slate-800/80 bg-gradient-to-r from-fuchsia-950/40 via-slate-900/90 to-emerald-950/35 p-6 sm:p-8 shadow-2xl">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-fuchsia-500/15 px-3 py-1 text-xs font-bold text-fuchsia-300 border border-fuchsia-500/30 mb-3">
+        3-Click Discovery • 100% Local
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">My Anime DNA &amp; Gem Roulette</h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl">
+        Fast onboarding without browsing 1,800+ rows: shareable 1200×630 PNG taste card, unified JSON profile backup, and 3 clicks to an underrated pick for tonight.
+      </p>
+    </div>
+
+    <AnimeDnaHub client:load {initialItems} totalCount={catalogLite.length} lang="en" {basePrefix} />
+  </main>
+</Layout>

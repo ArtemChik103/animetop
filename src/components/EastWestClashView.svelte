@@ -18,9 +18,9 @@
     scope === 'global' && globalCatalog?.length > 0 ? globalCatalog : animeList
   );
 
-  /** @param {any} c @param {string} pf */
-  function votesFor(c, pf) {
-    const pv = c?.platform_votes || {};
+  /** @param {any} it @param {string} pf */
+  function votesFor(it, pf) {
+    const pv = it?.cultural?.platform_votes || it?.platform_votes || {};
     if (pf === 'all') {
       const vals = [pv.bangumi, pv.anidb, pv.filmarks].filter((v) => Number(v) > 0).map(Number);
       return vals.length ? Math.max(...vals) : 0;
@@ -39,25 +39,30 @@
     const rows = [];
     for (const it of pool) {
       const c = it.cultural || {};
-      let zW = c.z_west;
-      let zE = c.z_east;
+      const cl = it.cultural_lite || {};
+      const zW = c.z_west ?? it.west_z;
+      const zE = c.z_east ?? it.east_z;
+      const bgm = c.bangumi ?? cl.b;
+      const adb = c.anidb ?? cl.a;
+      const fm = c.filmarks ?? cl.f;
+      const zs = c.z_scores || cl.zs || {};
       if (zW == null || zE == null) continue;
-      if (platformFocus === 'bangumi' && c.bangumi == null) continue;
-      if (platformFocus === 'anidb' && c.anidb == null) continue;
-      if (platformFocus === 'filmarks' && c.filmarks == null) continue;
+      if (platformFocus === 'bangumi' && bgm == null) continue;
+      if (platformFocus === 'anidb' && adb == null) continue;
+      if (platformFocus === 'filmarks' && fm == null) continue;
 
-      const vCount = votesFor(c, platformFocus);
+      const vCount = votesFor(it, platformFocus);
       if (minVotes > 0 && vCount > 0 && vCount < minVotes) continue;
       if (minVotes > 0 && vCount === 0) continue;
 
       let diff = Number(zE) - Number(zW);
       let note = 'Z_Conn − Z_West';
-      if (platformFocus !== 'all' && c.z_scores && c.z_scores[platformFocus] != null && c.z_scores.mal != null) {
-        diff = Number(c.z_scores[platformFocus]) - Number(c.z_scores.mal);
+      if (platformFocus !== 'all' && zs[platformFocus] != null && zs.mal != null) {
+        diff = Number(zs[platformFocus]) - Number(zs.mal);
         const lbl = platformFocus === 'bangumi' ? 'Bangumi' : platformFocus === 'anidb' ? 'AniDB' : 'Filmarks';
         note = `Z_${lbl} − Z_MAL`;
       }
-      const eastCount = [c.bangumi, c.anidb, c.filmarks].filter((x) => x != null).length;
+      const eastCount = [bgm, adb, fm].filter((x) => x != null).length;
       rows.push({ item: it, diff, zWest: Number(zW), zEast: Number(zE), note, votes: vCount, eastCount });
     }
     return rows;

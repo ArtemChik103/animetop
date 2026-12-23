@@ -186,6 +186,7 @@ def main() -> None:
             "conf_score": float(x.get("confidence_score") or 50.0),
             "year": int(x["year"]) if str(x.get("year") or "").isdigit() else 0,
             "has_absa": bool(x.get("why_loved")),
+            "n_revs": int(x.get("n_revs") or sum(int(pt.get("count") or 0) for pt in (x.get("rating_timeline") or []) if isinstance(pt, dict))),
         })
 
     # Candidate 1: Strictly East-blind EB shrinkage by root audience members (m / (m + m0))
@@ -214,11 +215,20 @@ def main() -> None:
         base = max(0.0, min(1.0, (math.log10(m) - 4.0) / 1.6))
         return math.pow(base, k)
 
+    # Candidate 6: 2D East-blind Empirical Bayes shrinkage (log_members x review depth proxy n_revs / (n_revs + 6))
+    def w_2d_eb_neff(r: Dict[str, Any], k: float) -> float:
+        m = max(1000.0, float(r["members"]))
+        m_fac = max(0.0, min(1.0, (math.log10(m) - 4.0) / 1.6))
+        n_eff = float(r["n_revs"]) if r["n_revs"] > 0 else (12.0 if r["has_absa"] else 1.5)
+        r_fac = n_eff / (n_eff + k)
+        return m_fac * r_fac
+
     cv_scalar = _k_fold_cv(rows, w_scalar, [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2])
     cv_members = _k_fold_cv(rows, w_members, [25_000, 50_000, 100_000, 150_000, 250_000, 400_000, 600_000])
     cv_conf = _k_fold_cv(rows, w_conf_power, [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0])
     cv_mem_east = _k_fold_cv(rows, w_members_east, [0, 50_000, 100_000, 150_000, 250_000, 400_000])
     cv_log_eb = _k_fold_cv(rows, w_log_eb, [0.0, 0.5, 1.0, 1.5, 2.0, 3.0])
+    cv_2d_eb = _k_fold_cv(rows, w_2d_eb_neff, [1.0, 3.0, 6.0, 10.0, 16.0, 24.0])
 
     # Baseline West vs Flat across full pool
     w_all = np.array([r["west"] for r in rows], dtype=float)
@@ -230,6 +240,7 @@ def main() -> None:
     east_blind = [
         ("eb_members", "EB Members: m/(m+m₀)", cv_members, lambda r: r["west"] + w_members(r, cv_members["median_k"]) * r["rev"]),
         ("eb_log_members", "Log-Members EB", cv_log_eb, lambda r: r["west"] + w_log_eb(r, cv_log_eb["median_k"]) * r["rev"]),
+        ("eb_2d_log_neff", "2D EB: log(m) × n_eff/(n_eff+k)", cv_2d_eb, lambda r: r["west"] + w_2d_eb_neff(r, cv_2d_eb["median_k"]) * r["rev"]),
         ("global_scalar", "Global Scalar α·rev_adj", cv_scalar, lambda r: r["west"] + w_scalar(r, cv_scalar["median_k"]) * r["rev"]),
     ]
     best_eb = max(east_blind, key=lambda t: t[2]["vs_west_avg"]["rho_cand"])
@@ -285,6 +296,7 @@ def main() -> None:
         "methods": [
             {"id": "eb_members", "label": "EB Members: m/(m+m₀) (East-blind)", "east_blind": True, **cv_members},
             {"id": "eb_log_members", "label": "Log-Members EB (East-blind)", "east_blind": True, **cv_log_eb},
+            {"id": "eb_2d_log_neff", "label": "2D EB: log(m) × n_eff/(n_eff+k) (East-blind)", "east_blind": True, **cv_2d_eb},
             {"id": "global_scalar", "label": "Global Scalar α·rev_adj (East-blind)", "east_blind": True, **cv_scalar},
             {"id": "conf_power", "label": "Confidence Proxy c^γ (includes East count)", "east_blind": False, **cv_conf},
             {"id": "eb_members_east", "label": "EB Members × East Coverage (diagnostic bound)", "east_blind": False, **cv_mem_east},

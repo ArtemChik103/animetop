@@ -34,7 +34,7 @@ def main() -> None:
     print(f"Found {len(dups)} duplicate Filmarks URLs:")
     removed = 0
 
-    def _score_key(mid: str) -> tuple[int, int, int, int, int]:
+    def _score_key(mid: str) -> tuple[int, int, int, int, int, int]:
         x = cat.get(mid) or {}
         en = str(x.get("en") or "").lower()
         fmt = str(x.get("format_type") or x.get("category") or "").lower()
@@ -42,11 +42,13 @@ def main() -> None:
             "special", "ova", "oad", "recap", "cour", "part 2", "x bridge",
             "honeycomb", "runaway", "ghost girl", "lala", "bento", "live house",
             "hana no miyako", "x2 the second", "ketsu", "ten ",
+            "secret place", "episode 0", "prologue", "zenyasai", "tokubetsu",
         )
         is_sp = int(any(w in en for w in bad_tokens) or fmt in ("ova", "special"))
+        mem_neg = -int(x.get("members") or 0)
         is_seq = int(bool((x.get("sequel_info") or {}).get("is_sequel")))
         yr = int(x.get("year") or 9999) if str(x.get("year") or "").isdigit() else 9999
-        return (is_sp, is_seq, yr, len(en), int(mid) if mid.isdigit() else 999999)
+        return (is_sp, mem_neg // 25000, is_seq, yr, len(en), int(mid) if mid.isdigit() else 999999)
 
     for u, ks in sorted(dups.items()):
         ks_sorted = sorted(ks, key=_score_key)

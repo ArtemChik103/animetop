@@ -32,7 +32,7 @@ def main() -> None:
 
     for it in catalog:
         mid = str(it.get("mal_id") or it.get("id") or "")
-        sc = float(it.get("cqi_rank") if it.get("cqi_rank") is not None else it.get("cqi") or 0.0)
+        sc = float(it["cqi_rank"]) if it.get("cqi_rank") is not None else float(it.get("cqi") or 0.0)
         st = str(it.get("studio") or "").strip()
         if st and st != "Unknown" and sc > 0:
             studio_scores.setdefault(st, []).append(sc)

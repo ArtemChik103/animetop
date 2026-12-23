@@ -45,7 +45,7 @@ test('formulaSpecs covers every FormulaModal tab without broken mappings', () =>
 test('frontend public JSON artifacts exclude bloated internal fields and uphold Honest CQI schema', () => {
   const manifestPath = path.join(ROOT_DIR, 'public', 'data', 'collections_manifest.json');
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
-  assert.equal(manifest.length, 33);
+  assert.equal(manifest.length, 38);
 
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf-8'));
   assert.equal(

@@ -19,7 +19,9 @@
   let entries = $derived.by(() => {
     const rows = [];
     for (const it of pool) {
-      const tl = Array.isArray(it.rating_timeline) ? it.rating_timeline : [];
+      const tl = Array.isArray(it.rating_timeline) && it.rating_timeline.length >= 2
+        ? it.rating_timeline
+        : (Array.isArray(it.tl) ? it.tl.map((pt, idx) => ({ year: pt[0], mean: pt[1], count: Number((it.tl_c || [])[idx] ?? 0) })) : []);
       if (tl.length < 2) continue;
       const span = Number(tl[tl.length - 1].year) - Number(tl[0].year);
       if (span < minSpanYears) continue;

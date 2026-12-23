@@ -129,7 +129,7 @@ def main() -> None:
             key=lambda x: (int(x.get("year") or 9999), int((x.get("sequel_info") or {}).get("depth") or 0)),
         )
         root_it = next((x for x in srt if not (x.get("sequel_info") or {}).get("is_sequel")), srt[0])
-        vals = [float(x.get("cqi_rank") if x.get("cqi_rank") is not None else x.get("cqi") or 0.0) for x in srt]
+        vals = [float(x["cqi_rank"]) if x.get("cqi_rank") is not None else float(x.get("cqi") or 0.0) for x in srt]
         franchises_out.append({
             "key": key,
             "title": str((root_it.get("sequel_info") or {}).get("root_title") or root_it.get("en") or key),
@@ -143,14 +143,14 @@ def main() -> None:
                     "en": str(e.get("en") or ""),
                     "year": e.get("year") or None,
                     "mal": round(float(e.get("mal_score") or 0.0), 2),
-                    "cqi_rank": round(float(e.get("cqi_rank") if e.get("cqi_rank") is not None else e.get("cqi") or 0.0), 2),
+                    "cqi_rank": round(float(e["cqi_rank"]) if e.get("cqi_rank") is not None else float(e.get("cqi") or 0.0), 2),
                     "is_sequel": bool((e.get("sequel_info") or {}).get("is_sequel")),
                     "discount": round(float((e.get("sequel_info") or {}).get("discount") or 0.0), 2),
                 }
                 for e in srt
             ],
         })
-    franchises_out.sort(key=lambda f: (-len(f["entries"]), -f["avgCqi"]))
+    franchises_out.sort(key=lambda f: (-len(f["entries"]) if isinstance(f["entries"], list) else 0, -float(str(f["avgCqi"]))))
     fr_path = os.path.join(BASE_DIR, "public", "data", "franchises_index.json")
     with open(fr_path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(franchises_out, f, ensure_ascii=False, separators=(",", ":"))
@@ -170,7 +170,7 @@ def main() -> None:
     surv = oot.get("five_year_survival_validation") or {}
     oot_prior = oot.get("production_prior_oot") or {}
     sweep = (oot.get("pareto_sensitivity") or {}).get("review_weight_sweep") or []
-    peak_pt = next((r for r in sweep if r.get("rev_multiplier") == 1.0), {})
+    peak_pt: Dict[str, Any] = next((r for r in sweep if r.get("rev_multiplier") == 1.0), {})
     wb = (full_niche.get("bootstrap_2000") or {}).get("west_plus_rev_vs_west_avg") or {}
     mb = (full_niche.get("bootstrap_2000") or {}).get("mal_plus_rev_vs_mal") or {}
     ed = (full_all.get("bootstrap_2000") or {}).get("west_plus_editorial_vs_mal") or {}

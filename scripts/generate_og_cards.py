@@ -109,7 +109,7 @@ def _draw_poster_card(
 
     # Right column content
     rx = 434
-    brand_txt = "ANIMETOP  •  HONEST CQI v1.9"
+    brand_txt = f"ANIMETOP  •  HONEST CQI v{item.get('_pkg_ver', '1.17')}"
     draw.text((rx, 76), brand_txt, font=f_badge, fill=(129, 140, 248))
 
     badges: List[tuple[str, tuple[int, int, int]]] = []
@@ -140,9 +140,9 @@ def _draw_poster_card(
     draw.text((rx, 218), _truncate("  •  ".join(meta_parts), 56), font=f_sm, fill=(100, 116, 139))
 
     # Metric boxes
-    cqi_r = float(item.get("cqi_rank") if item.get("cqi_rank") is not None else item.get("cqi") or 0.0)
+    cqi_r = float(item["cqi_rank"]) if item.get("cqi_rank") is not None else float(item.get("cqi") or 0.0)
     mal = float(item.get("mal_score") or 0.0)
-    delta = float(item.get("delta") if item.get("delta") is not None else (cqi_r - mal))
+    delta = float(item["delta"]) if item.get("delta") is not None else (cqi_r - mal)
     g_rank = item.get("global_rank")
 
     boxes = [
@@ -218,21 +218,39 @@ def _draw_banner_card(title: str, subtitle: str, badge: str, stats: List[tuple[s
 
 
 def main() -> None:
+    import hashlib
+    import shutil
+
     if not os.path.isdir(DIST_DIR):
         print("dist/ not found, skipping OG card generation.")
         return
     og_dir = os.path.join(DIST_DIR, "og")
+    cache_dir = os.path.join(BASE_DIR, ".astro", "og_cache")
     os.makedirs(og_dir, exist_ok=True)
+    os.makedirs(cache_dir, exist_ok=True)
     catalog = json.load(open(CATALOG_PATH, encoding="utf-8"))
+
+    pkg_ver = "1.17"
+    pkg_path = os.path.join(BASE_DIR, "package.json")
+    if os.path.exists(pkg_path):
+        try:
+            rv = str(json.load(open(pkg_path, encoding="utf-8")).get("version") or "1.17.0")
+            pkg_ver = ".".join(rv.split(".")[:2])
+        except Exception:
+            pass
+    manifest_path = os.path.join(BASE_DIR, "public", "data", "collections_manifest.json")
+    coll_count = len(json.load(open(manifest_path, encoding="utf-8"))) if os.path.exists(manifest_path) else 33
+    min_yr = min((int(x["year"]) for x in catalog if str(x.get("year") or "").isdigit()), default=1970)
+    max_yr = max((int(x["year"]) for x in catalog if str(x.get("year") or "").isdigit()), default=2026)
 
     _draw_banner_card(
         "AnimeTop — Honest CQI",
         "Cross-platform anime audit: MAL • AniList • Bangumi • AniDB • Filmarks",
-        "HONEST CQI  •  ZERO-DRIFT CALIBRATION",
+        f"HONEST CQI v{pkg_ver}  •  ZERO-DRIFT CALIBRATION",
         [
             ("TITLES", str(len(catalog))),
             ("PLATFORMS", "5"),
-            ("COLLECTIONS", "15"),
+            ("COLLECTIONS", str(coll_count)),
             ("LIGHTHOUSE", "100 / 100"),
         ],
         os.path.join(og_dir, "home.jpg"),
@@ -243,8 +261,8 @@ def main() -> None:
         "ANIMETOP  •  /CATALOG/",
         [
             ("TITLES", str(len(catalog))),
-            ("TAGS", "548+"),
-            ("ERAS", "1970–2026"),
+            ("ERAS", f"{min_yr}–{max_yr}"),
+            ("COLLECTIONS", str(coll_count)),
             ("PRESETS", "4"),
         ],
         os.path.join(og_dir, "catalog.jpg"),
@@ -269,19 +287,64 @@ def main() -> None:
     f_lbl = _load_font(13, bold=True)
     f_sm = _load_font(16, bold=False)
 
-    # Generate OG cards for all anime pages (only overwrite if missing or requested)
+    # Incremental SHA-256 cached OG card generation for fast rebuilds
+    cache_index_path = os.path.join(cache_dir, "index.json")
+    try:
+        cache_idx: Dict[str, str] = json.load(open(cache_index_path, encoding="utf-8")) if os.path.exists(cache_index_path) else {}
+    except Exception:
+        cache_idx = {}
+    force_all = "--force" in sys.argv
     only_missing = "--missing" in sys.argv
     generated = 0
+    reused = 0
+    new_idx: Dict[str, str] = {}
+
     for it in catalog:
         mid = str(it.get("mal_id") or it.get("id") or "")
         if not mid:
             continue
         out = os.path.join(og_dir, f"{mid}.jpg")
+        cached = os.path.join(cache_dir, f"{mid}.jpg")
         if only_missing and os.path.exists(out):
             continue
-        _draw_poster_card(it, out, f_badge, f_title, f_sub, f_big, f_lbl, f_sm)
+        poster_rel = str(it.get("poster") or "")
+        p_sig = ""
+        if poster_rel.startswith("/posters/"):
+            pf = os.path.join(POSTERS_DIR, poster_rel[len("/posters/") :])
+            if os.path.exists(pf):
+                st = os.stat(pf)
+                p_sig = f"{st.st_size}:{int(st.st_mtime)}"
+        payload_sig = {
+            "v": pkg_ver,
+            "en": it.get("en"),
+            "ru": it.get("ru"),
+            "st": it.get("studio"),
+            "yr": it.get("year"),
+            "ft": it.get("format_type"),
+            "cqi": it.get("cqi_rank") if it.get("cqi_rank") is not None else it.get("cqi"),
+            "mal": it.get("mal_score"),
+            "d": it.get("delta"),
+            "gr": it.get("global_rank"),
+            "hg": bool(it.get("is_hidden_gem")),
+            "dn": bool(it.get("is_donghua")),
+            "asp": it.get("aspects"),
+            "psig": p_sig,
+        }
+        sig = hashlib.sha256(json.dumps(payload_sig, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:20]
+        new_idx[mid] = sig
+        if not force_all and cache_idx.get(mid) == sig and os.path.exists(cached):
+            shutil.copy2(cached, out)
+            reused += 1
+            continue
+        it_copy = dict(it)
+        it_copy["_pkg_ver"] = pkg_ver
+        _draw_poster_card(it_copy, out, f_badge, f_title, f_sub, f_big, f_lbl, f_sm)
+        shutil.copy2(out, cached)
         generated += 1
-    print(f"Generated {generated} anime OG cards + 3 section banners in dist/og/")
+    with open(cache_index_path + ".tmp", "w", encoding="utf-8") as cf:
+        json.dump(new_idx, cf, separators=(",", ":"))
+    os.replace(cache_index_path + ".tmp", cache_index_path)
+    print(f"Generated {generated} anime OG cards ({reused} cached) + 3 section banners in dist/og/")
 
 
 if __name__ == "__main__":

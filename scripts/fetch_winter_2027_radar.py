@@ -136,15 +136,15 @@ def main() -> None:
                     prequel_match = {
                         "mal_id": str(hit.get("mal_id") or hit.get("id")),
                         "en": str(hit.get("en") or ""),
-                        "cqi_rank": round(float(hit.get("cqi_rank") if hit.get("cqi_rank") is not None else hit.get("cqi") or 0.0), 2),
+                        "cqi_rank": round(float(hit["cqi_rank"]) if hit.get("cqi_rank") is not None else float(hit.get("cqi") or 0.0), 2),
                     }
                     break
 
         # Transparent expectation index (strictly a pre-season signal, NOT an Honest CQI rating)
         signals: List[float] = []
         weights: List[float] = []
-        if prequel_match and prequel_match["cqi_rank"] > 0:
-            signals.append(prequel_match["cqi_rank"])
+        if prequel_match and float(str(prequel_match["cqi_rank"])) > 0:
+            signals.append(float(str(prequel_match["cqi_rank"])))
             weights.append(0.45)
         if matched_creators:
             top_c = sorted(matched_creators, key=lambda x: (-x["works"], -x["avg_cqi"]))[:3]
@@ -158,7 +158,7 @@ def main() -> None:
 
         risk_tag = "unknown"
         if prequel_match:
-            risk_tag = "sequel_safe" if prequel_match["cqi_rank"] >= 8.0 else "sequel_watch"
+            risk_tag = "sequel_safe" if float(str(prequel_match["cqi_rank"])) >= 8.0 else "sequel_watch"
         elif expect_score is not None and expect_score >= 8.1:
             risk_tag = "pedigree_high"
         elif expect_score is not None and expect_score >= 7.6:

@@ -223,7 +223,8 @@ def _search_filmarks(
 
         if conf > best_score and conf >= 90.0:
             best_score = conf
-            href = link_el.get("href") if link_el else ""
+            raw_href = link_el.get("href") if link_el else ""
+            href = raw_href if isinstance(raw_href, str) else ""
             best_entry = {
                 "score": round(score, 2),
                 "votes": marks,
@@ -288,7 +289,7 @@ def main() -> None:
         # Build quick format map from collection JSONs
         fmt_map: Dict[int, str] = {}
         for cp in sorted(glob.glob(os.path.join(BASE_DIR, "public", "data", "collections", "*.json"))):
-            for it in _load_json(cp, []):
+            for it in (_load_json(cp, []) or []):
                 mid = it.get("mal_id") or it.get("id")
                 aid = str(it.get("anilist_id") or it.get("id") or "")
                 if mid and str(mid).isdigit():
@@ -297,8 +298,8 @@ def main() -> None:
                         fmt_map[int(mid)] = af
         pending = []
         for t in targets:
-            ent = cache.get(str(t["mal_id"]))
-            if isinstance(ent, dict) and ent.get("miss"):
+            c_ent = cache.get(str(t["mal_id"]))
+            if isinstance(c_ent, dict) and c_ent.get("miss"):
                 t["format"] = fmt_map.get(t["mal_id"], "")
                 pending.append(t)
         # Prioritize MOVIE entries first (highest recovery yield on /search/movies)
