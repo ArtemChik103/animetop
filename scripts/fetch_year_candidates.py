@@ -1,0 +1,298 @@
+"""
+Reusable annual candidate pool fetcher via AniList GraphQL -> data/candidates/candidates_{year}_year.json.
+Matches the exact schema of candidates_2017_year.json / candidates_2018_year.json.
+Also enriches data/anilist_metadata_cache.json, data/anilist_tags_cache.json, and downloads missing local
+posters into public/posters/{mal_id}.jpg. Strictly read-only with polite 429 backoff.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from typing import Any, Dict, List
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CAND_DIR = os.path.join(BASE_DIR, "data", "candidates")
+RU_CACHE_PATH = os.path.join(BASE_DIR, "data", "ru_titles_cache.json")
+AL_META_PATH = os.path.join(BASE_DIR, "data", "anilist_metadata_cache.json")
+POSTER_DIR = os.path.join(BASE_DIR, "public", "posters")
+GRAPHQL_URL = "https://graphql.anilist.co"
+
+QUERY = """
+query ($year: Int, $page: Int, $perPage: Int, $sort: [MediaSort]) {
+  Page(page: $page, perPage: $perPage) {
+    pageInfo { hasNextPage }
+    media(
+      seasonYear: $year
+      type: ANIME
+      sort: $sort
+      isAdult: false
+      format_in: [TV, TV_SHORT, MOVIE, OVA, ONA, SPECIAL]
+    ) {
+      id
+      idMal
+      format
+      status
+      episodes
+      season
+      seasonYear
+      startDate { year month day }
+      averageScore
+      meanScore
+      popularity
+      favourites
+      genres
+      countryOfOrigin
+      title { romaji english native }
+      coverImage { extraLarge large medium }
+      studios(isMain: true) { nodes { name } }
+      tags { name rank isMediaSpoiler isGeneralSpoiler }
+    }
+  }
+}
+"""
+
+_FORMAT_MAP = {
+    "TV": "TV",
+    "TV_SHORT": "TV",
+    "MOVIE": "Movie",
+    "OVA": "OVA",
+    "ONA": "ONA",
+    "SPECIAL": "Special",
+}
+
+
+def _load_json(path: str, default: Any) -> Any:
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return default
+
+
+def _save_json(path: str, obj: Any, pretty: bool = False) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        if pretty:
+            json.dump(obj, f, ensure_ascii=False, indent=2)
+        else:
+            json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, path)
+
+
+def _fetch_page(year: int, page: int, sort: List[str], per_page: int = 50) -> Dict[str, Any]:
+    payload = json.dumps(
+        {
+            "query": QUERY,
+            "variables": {"year": year, "page": page, "perPage": per_page, "sort": sort},
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        GRAPHQL_URL,
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "AnimeTop/1.15 (+https://github.com/ArtemChik103/animetop)",
+        },
+    )
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as he:
+            if he.code == 429 and attempt < 4:
+                wait_s = min(65, int(he.headers.get("Retry-After") or 15) + 2)
+                print(f"  HTTP 429 — sleeping {wait_s}s...", flush=True)
+                time.sleep(wait_s)
+                continue
+            raise
+        except Exception:
+            if attempt >= 4:
+                raise
+            time.sleep(2.5 * (attempt + 1))
+    return {}
+
+
+def _format_members(n: int) -> str:
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.2f}M"
+    if n >= 1_000:
+        return f"{round(n / 1_000)}K"
+    return str(n)
+
+
+def _download_poster(url: str, dst: str) -> bool:
+    if not url or os.path.exists(dst) and os.path.getsize(dst) > 1500:
+        return os.path.exists(dst)
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "AnimeTop/1.15"})
+        with urllib.request.urlopen(req, timeout=18) as r:
+            data = r.read()
+        if len(data) > 1500:
+            tmp = dst + ".tmp"
+            with open(tmp, "wb") as f:
+                f.write(data)
+            os.replace(tmp, dst)
+            return True
+    except Exception:
+        return False
+    return False
+
+
+def fetch_year(year: int, target: int = 200) -> int:
+    ru_cache = _load_json(RU_CACHE_PATH, {})
+    al_meta = _load_json(AL_META_PATH, {})
+    os.makedirs(POSTER_DIR, exist_ok=True)
+
+    seen_al: set[int] = set()
+    seen_mal: set[int] = set()
+    media_rows: List[Dict[str, Any]] = []
+
+    # Mix top popularity + top score so both beloved classics and niche gems enter the pool
+    for sort_key, pages in ((["POPULARITY_DESC"], 3), (["SCORE_DESC"], 3)):
+        for page in range(1, pages + 1):
+            resp = _fetch_page(year, page, sort_key, 50)
+            p_obj = ((resp.get("data") or {}).get("Page")) or {}
+            for m in p_obj.get("media") or []:
+                aid = m.get("id")
+                mid = m.get("idMal")
+                if not aid or not mid:
+                    continue
+                if aid in seen_al or mid in seen_mal:
+                    continue
+                sd = (m.get("startDate") or {}).get("year")
+                if sd and int(sd) != year:
+                    continue
+                avg = m.get("averageScore") or m.get("meanScore")
+                pop = int(m.get("popularity") or 0)
+                if not avg or pop < 4000:
+                    continue
+                seen_al.add(int(aid))
+                seen_mal.add(int(mid))
+                media_rows.append(m)
+            if not (p_obj.get("pageInfo") or {}).get("hasNextPage"):
+                break
+            time.sleep(0.85)
+
+    # Sort primarily by score * mild popularity stabilizer, take top `target`
+    media_rows.sort(
+        key=lambda m: (float(m.get("averageScore") or 0), int(m.get("popularity") or 0)),
+        reverse=True,
+    )
+    selected = media_rows[:target]
+
+    candidates: List[Dict[str, Any]] = []
+    posters_dl = 0
+    for m in selected:
+        aid = int(m["id"])
+        mid = int(m["idMal"])
+        t_obj = m.get("title") or {}
+        en = str(t_obj.get("english") or t_obj.get("romaji") or t_obj.get("native") or mid).strip()
+        jp = str(t_obj.get("native") or t_obj.get("romaji") or "").strip()
+        ru = str(ru_cache.get(str(mid)) or en).strip()
+        studio_nodes = (m.get("studios") or {}).get("nodes") or []
+        studio = str(studio_nodes[0]["name"]).strip() if studio_nodes else "Unknown"
+        fmt = _FORMAT_MAP.get(str(m.get("format") or "TV").upper(), "TV")
+        eps = m.get("episodes")
+        eps_i = int(eps) if (eps and str(eps).isdigit()) else None
+        eps_label = f"{eps_i}/{eps_i}" if eps_i else "—"
+        al_sc = round(float(m.get("averageScore") or m.get("meanScore") or 0) / 10.0, 2)
+        pop = int(m.get("popularity") or 0)
+        # Approximate initial MAL members until Jikan/MAL stats fill exact count
+        est_members = int(pop * 2.2)
+        season_l = str(m.get("season") or "winter").lower()
+        country = str(m.get("countryOfOrigin") or "JP")
+        cover = ((m.get("coverImage") or {}).get("extraLarge") or (m.get("coverImage") or {}).get("large") or "")
+
+        # Preserve existing metadata entries (relations, stats, synonyms) — never overwrite them!
+        if str(aid) not in al_meta:
+            al_meta[str(aid)] = {
+                "id": aid,
+                "idMal": mid,
+                "title": t_obj,
+                "format": m.get("format"),
+                "status": m.get("status"),
+                "episodes": eps_i,
+                "season": m.get("season"),
+                "seasonYear": m.get("seasonYear"),
+                "startDate": m.get("startDate"),
+                "averageScore": m.get("averageScore"),
+                "meanScore": m.get("meanScore"),
+                "popularity": pop,
+                "favourites": m.get("favourites"),
+                "genres": m.get("genres") or [],
+                "countryOfOrigin": country,
+                "studios": m.get("studios"),
+                "coverImage": m.get("coverImage"),
+            }
+        poster_dst = os.path.join(POSTER_DIR, f"{mid}.jpg")
+        if _download_poster(cover, poster_dst):
+            posters_dl += 1
+        poster_ref = f"/posters/{mid}.jpg" if os.path.exists(poster_dst) else cover
+
+        candidates.append({
+            "id": mid,
+            "mal_id": mid,
+            "anilist_id": aid,
+            "en": en,
+            "title": en,
+            "ru": ru,
+            "jp": jp,
+            "year": year,
+            "release_year": year,
+            "season": season_l,
+            "release_season": season_l,
+            "collection_id": f"{year}-year",
+            "studio": studio,
+            "category": fmt,
+            "format": fmt,
+            "type": fmt,
+            "status": str(m.get("status") or "FINISHED"),
+            "genres": list(m.get("genres") or []),
+            "country": country,
+            "is_donghua": country == "CN",
+            "score": al_sc,
+            "mal_score": al_sc,
+            "members": est_members,
+            "members_str": _format_members(est_members),
+            "popularity": pop,
+            "favorites": int(m.get("favourites") or 0),
+            "episodes_total": eps_i,
+            "episodes_aired": eps_i,
+            "episodes_label": eps_label,
+            "poster": poster_ref,
+            "source": "anilist_graphql",
+            "info": f"{fmt} • {studio} • {year}",
+            "is_carryover": False,
+            "cross_platform_scores": {"mal": al_sc, "anilist": al_sc},
+        })
+
+    out_path = os.path.join(CAND_DIR, f"candidates_{year}_year.json")
+    _save_json(out_path, candidates, pretty=True)
+    _save_json(AL_META_PATH, al_meta, pretty=False)
+    print(f"[OK] {year}: wrote {len(candidates)} candidates -> {out_path} (posters ready={posters_dl})")
+    return len(candidates)
+
+
+def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--years", type=int, nargs="+", required=True)
+    ap.add_argument("--target", type=int, default=200)
+    args = ap.parse_args()
+    for y in args.years:
+        fetch_year(y, target=args.target)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,21 +1,22 @@
 {
   "name": "animetop",
-  "version": "1.14.0",
-  "description": "MyAnimeList Season Audit & Honest CQI v1.14 Ranking System (26 Collections 2017–2026, Clickable /insights/, Backlog Advisor PNG, Versus Longevity Curve, Confidence Filter, Extension v1.6.0, Mobile E2E & Multi-Route Lighthouse CI)",
+  "version": "1.15.0",
+  "description": "MyAnimeList Season Audit & Honest CQI v1.15 Ranking System (28 Collections 2015–2026, 1368 Unique Titles, Signal-Dilution Lab, Franchise Progress Tracker, Standalone Filter, Full EN Parity, Cyrillic Manrope, Compact Search Index, Extension v1.7.0)",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 127.0.0.1 --port 4321",
     "start": "astro preview --host 127.0.0.1 --port 4321",
     "serve": "astro preview --host 127.0.0.1 --port 4321",
-    "build": "python src/main.py enrich && astro build",
+    "build": "astro build",
+    "build:all": "python scripts/build_all_collections.py && python scripts/export_dataset_tables.py && astro build",
     "build:collections": "python scripts/build_all_collections.py",
     "astro:build": "astro build",
     "check": "astro check && tsc --noEmit && svelte-check --tsconfig ./tsconfig.svelte.json --threshold error",
     "typecheck": "tsc --noEmit",
     "test:frontend": "node --test tests/frontend/*.test.mjs",
     "preview": "astro preview --host 127.0.0.1 --port 4321",
-    "enrich": "python src/main.py enrich",
+    "enrich:legacy": "python src/main.py enrich",
     "test": "pytest -n auto",
     "test:fast": "pytest -n auto -m \"not e2e\"",
     "export:xml": "python src/main.py export --format xml",
@@ -47,6 +48,7 @@
     "typescript": "^6.0.3"
   },
   "dependencies": {
+    "@fontsource/manrope": "^5.3.2",
     "@fontsource/plus-jakarta-sans": "^5.3.1"
   }
 }

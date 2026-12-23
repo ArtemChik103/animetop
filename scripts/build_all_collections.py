@@ -54,6 +54,8 @@ CANDIDATE_FILE_MAP = {
     "2019-year": "candidates_2019_year.json",
     "2018-year": "candidates_2018_year.json",
     "2017-year": "candidates_2017_year.json",
+    "2016-year": "candidates_2016_year.json",
+    "2015-year": "candidates_2015_year.json",
 }
 
 
@@ -553,6 +555,36 @@ def main():
             "description": "Итоговый рейтинг 2017 года: Сделано в Бездне, Мартовский лев 2, Оваримоногатари 2, Страна самоцветов, Сказ о девушках, Мастер из Киото.",
             "target_count": 100,
             "raw_loader": lambda: get_year_top_raw(2017),
+        },
+        {
+            "id": "2016-year",
+            "file_name": "year_2016.json",
+            "label": "Топ 2016 года",
+            "group": "years_archive",
+            "type": "year",
+            "icon": "",
+            "year": 2016,
+            "season": None,
+            "status": "Year Summary",
+            "status_badge": "Итоговый топ 2016",
+            "description": "Итоговый рейтинг 2016 года: Твоё имя, Форма голоса, Моб Психо 100, Re:Zero, Мартовский лев, Город, в котором меня нет, Сёва-Гэнроку ракуго.",
+            "target_count": 100,
+            "raw_loader": lambda: get_year_top_raw(2016),
+        },
+        {
+            "id": "2015-year",
+            "file_name": "year_2015.json",
+            "label": "Топ 2015 года",
+            "group": "years_archive",
+            "type": "year",
+            "icon": "",
+            "year": 2015,
+            "season": None,
+            "status": "Year Summary",
+            "status_badge": "Итоговый топ 2015",
+            "description": "Итоговый рейтинг 2015 года: Гинтама°, Ванпанчмен, Оваримоногатари, Звучи! Эуфониум, Парад смерти, Норагами Арагото, Дюрарара!! ×2.",
+            "target_count": 100,
+            "raw_loader": lambda: get_year_top_raw(2015),
         },
         # 4. Classic Era Archives (derived cleanly from verified All-Time pool — zero drift)
         {
@@ -1105,6 +1137,7 @@ def main():
             "is_donghua": bool(x.get("is_donghua")),
             "is_hidden_gem": bool(x.get("is_hidden_gem")),
             "is_mv_or_short": bool(x.get("is_mv_or_short")),
+            "is_sequel": bool((x.get("sequel_info") or {}).get("is_sequel")),
             "confidence_score": x.get("confidence_score"),
             "confidence_tier": x.get("confidence_tier") or "medium",
             "cqi": x.get("cqi"),
@@ -1136,6 +1169,27 @@ def main():
     cat_lite_path = os.path.join(base_dir, "public", "data", "catalog_lite.json")
     _dump_json_fast(cat_lite_path, catalog_lite, pretty=False)
     print(f"Lite catalog index written -> {cat_lite_path} ({os.path.getsize(cat_lite_path) / 1024:.1f} KB)")
+
+    # Emit ultra-compact search_index.json for Ctrl+K Command Palette (~4-6x smaller than catalog_lite.json)
+    search_index = [
+        {
+            "id": x.get("id"),
+            "mal_id": x.get("mal_id"),
+            "en": x.get("en"),
+            "ru": x.get("ru") or "",
+            "year": x.get("year"),
+            "studio": x.get("studio") or "",
+            "cqi_rank": x.get("cqi_rank"),
+            "genres": (x.get("genres") or [])[:4],
+            "tropes": (x.get("tropes") or [])[:5],
+            "tags_top": (x.get("tags_top") or [])[:5],
+            "similar_to": (x.get("similar_to") or [])[:3],
+        }
+        for x in catalog_index
+    ]
+    search_idx_path = os.path.join(base_dir, "public", "data", "search_index.json")
+    _dump_json_fast(search_idx_path, search_index, pretty=False)
+    print(f"Compact search index written -> {search_idx_path} ({os.path.getsize(search_idx_path) / 1024:.1f} KB)")
 
     elapsed_s = time.perf_counter() - t_start
     print("\n==========================================")

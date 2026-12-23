@@ -3,11 +3,15 @@
   const PAGE_HOST_ID = 'animetop-honest-cqi-overlay-host';
   const TOOLTIP_HOST_ID = 'animetop-honest-cqi-tooltip-host';
   const SORT_BTN_ID = 'animetop-cqi-sort-top-btn';
+  const LIST_BAR_ID = 'animetop-cqi-list-bar';
   const BADGE_ATTR = 'data-cqi-badged';
   const CARD_BADGE_ATTR = 'data-cqi-badged-card';
+  const LIST_ROW_ATTR = 'data-cqi-list-row';
   const CARD_CONTAINER_SEL = 'article.c-anime, .b-catalog_entry, .media-card, .entry-card, .seasonal-anime';
+  const LIST_PAGE_RE = /\/(animelist|list\/anime)(?:\/|$|\?)/i;
   const PRESET_LABELS = { c: 'Curator', cr: 'Critics', rf: 'Reviews', hf: 'HoF' };
   const SUBROUTE_RE = /\/(reviews|characters|stats|episodes|videos|pics|clubs|forum|recommendations|social|staff|watch|news|ep|persons|relations|edit|mark)/i;
+  let gemsHighlighted = false;
 
   let lastUrl = '';
   let cachedLookup = null;
@@ -364,6 +368,81 @@
     return true;
   }
 
+  function isListPage() {
+    const site = detectSite(location.hostname);
+    return (site === 'mal' || site === 'anilist' || site === 'shikimori') && LIST_PAGE_RE.test(location.pathname || '');
+  }
+
+  function appendListMetaPills(container, resolved) {
+    if (!container || container.querySelector('.animetop-cqi-meta-group')) return;
+    const entry = resolved.entry || {};
+    const isGem = Array.isArray(entry.b) && entry.b.includes('GEM');
+    const isLow = String(entry.ct || '').toLowerCase() === 'low';
+    const wrap = document.createElement('span');
+    wrap.className = 'animetop-cqi-inline-chip animetop-cqi-meta-group';
+    wrap.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-left:4px;vertical-align:middle;';
+    if (isGem) {
+      const gem = document.createElement('span');
+      gem.textContent = 'GEM';
+      gem.title = 'Hidden niche gem (Honest CQI)';
+      gem.style.cssText = 'padding:1px 4px;border-radius:4px;font-size:9px;font-weight:800;background:rgba(16,185,129,0.22);color:#34d399;border:1px solid rgba(52,211,153,0.45);';
+      wrap.appendChild(gem);
+    }
+    if (isLow) {
+      const low = document.createElement('span');
+      low.textContent = 'LOW';
+      low.title = 'Low cross-platform confidence (few observed platforms)';
+      low.style.cssText = 'padding:1px 4px;border-radius:4px;font-size:9px;font-weight:800;background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid rgba(251,191,36,0.45);';
+      wrap.appendChild(low);
+    }
+    const cmp = document.createElement('a');
+    cmp.href = `${SITE_BASE}/versus/?a=${encodeURIComponent(resolved.malId)}`;
+    cmp.target = '_blank';
+    cmp.rel = 'noopener noreferrer';
+    cmp.textContent = '1v1';
+    cmp.title = 'Compare in AnimeTop 1v1 Arena';
+    cmp.style.cssText = 'padding:1px 4px;border-radius:4px;font-size:9px;font-weight:700;text-decoration:none;background:rgba(99,102,241,0.2);color:#a5b4fc;border:1px solid rgba(129,140,248,0.4);';
+    cmp.addEventListener('click', (e) => e.stopPropagation());
+    wrap.appendChild(cmp);
+    container.appendChild(wrap);
+  }
+
+  function maybeInjectListBar() {
+    const prev = document.getElementById(LIST_BAR_ID);
+    if (!isListPage() || !isEnabled || !cachedLookup) {
+      if (prev) prev.remove();
+      return;
+    }
+    if (prev) return;
+    const bar = document.createElement('div');
+    bar.id = LIST_BAR_ID;
+    bar.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:2147483640;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:12px;background:rgba(9,13,22,0.94);border:1px solid rgba(99,102,241,0.45);box-shadow:0 8px 24px rgba(0,0,0,0.45);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:11px;color:#e2e8f0;';
+    const title = document.createElement('span');
+    title.textContent = 'Honest CQI';
+    title.style.cssText = 'font-weight:800;color:#818cf8;margin-right:2px;';
+    const gemBtn = document.createElement('button');
+    gemBtn.type = 'button';
+    gemBtn.textContent = 'Highlight GEMs';
+    gemBtn.style.cssText = 'padding:4px 8px;border-radius:7px;border:1px solid rgba(52,211,153,0.45);background:rgba(6,78,59,0.55);color:#6ee7b7;font-size:11px;font-weight:700;cursor:pointer;';
+    gemBtn.addEventListener('click', () => {
+      gemsHighlighted = !gemsHighlighted;
+      gemBtn.textContent = gemsHighlighted ? 'Clear GEMs' : 'Highlight GEMs';
+      document.querySelectorAll(`[${LIST_ROW_ATTR}]`).forEach((row) => {
+        const isGemRow = row.getAttribute(LIST_ROW_ATTR) === 'gem';
+        row.style.outline = gemsHighlighted && isGemRow ? '2px solid rgba(52,211,153,0.85)' : '';
+        row.style.opacity = gemsHighlighted && !isGemRow ? '0.42' : '';
+      });
+    });
+    const link = document.createElement('a');
+    link.href = `${SITE_BASE}/catalog/`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Catalog ↗';
+    link.style.cssText = 'padding:4px 8px;border-radius:7px;border:1px solid rgba(148,163,184,0.35);background:rgba(30,41,59,0.8);color:#cbd5e1;font-size:11px;font-weight:600;text-decoration:none;';
+    bar.append(title, gemBtn, link);
+    document.body.appendChild(bar);
+  }
+
   function makeChipElement(resolved, overlay = false) {
     const cqi = getScore(resolved.entry);
     const delta = Number((cqi - Number(resolved.entry.m ?? 0)).toFixed(2));
@@ -439,7 +518,8 @@
       a.appendChild(makeChipElement(resolved, true));
     }
 
-    // Pass 2: Text links (MAL ranking rows, forums, wiki, relation lists, etc.)
+    // Pass 2: Text links (MAL ranking rows, forums, wiki, relation lists, Plan to Watch / animelist rows)
+    const listMode = isListPage();
     const anchors = Array.from(document.querySelectorAll(`a[href]:not([${BADGE_ATTR}])`));
     const BATCH = 30;
     for (let i = 0; i < anchors.length; i += BATCH) {
@@ -448,7 +528,7 @@
           for (const a of anchors.slice(i, i + BATCH)) {
             if (a.getAttribute(BADGE_ATTR) === '1' || a.querySelector('.animetop-cqi-inline-chip')) continue;
             a.setAttribute(BADGE_ATTR, '1');
-            if (a.closest(`#${PAGE_HOST_ID}`) || a.querySelector('img')) continue;
+            if (a.closest(`#${PAGE_HOST_ID}`) || a.closest(`#${LIST_BAR_ID}`) || a.querySelector('img')) continue;
             if (a.closest(`[${CARD_BADGE_ATTR}="1"]`)) continue;
             const txt = (a.textContent || '').trim();
             if (txt.length < 2 || txt.length > 140) continue;
@@ -457,11 +537,20 @@
             const resolved = resolveEntry(parsed);
             if (!resolved || !passesChipFilters(resolved.entry)) continue;
             a.appendChild(makeChipElement(resolved, false));
+            if (listMode) {
+              const row = a.closest('tr, .list-table-data, .entry, .entry-row, .list-group-item, .user_rate') || a.parentElement;
+              const isGem = Array.isArray(resolved.entry.b) && resolved.entry.b.includes('GEM');
+              if (row && !row.getAttribute(LIST_ROW_ATTR)) {
+                row.setAttribute(LIST_ROW_ATTR, isGem ? 'gem' : 'norm');
+              }
+              appendListMetaPills(a.parentElement, resolved);
+            }
           }
           resolve();
         })
       );
     }
+    maybeInjectListBar();
   }
 
   function updateMalTopButtonLabel() {

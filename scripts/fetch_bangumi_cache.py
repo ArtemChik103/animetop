@@ -63,18 +63,19 @@ def _bgm_query(keyword: str, air_date_range: Optional[List[str]] = None) -> List
             "User-Agent": "AnimeTop/1.0 (https://github.com/animetop)",
         },
     )
-    for attempt in range(3):
+    for attempt in range(2):
         try:
-            with urllib.request.urlopen(req, timeout=12) as resp:
+            with urllib.request.urlopen(req, timeout=8) as resp:
                 if resp.status == 200:
                     return (json.loads(resp.read().decode("utf-8")).get("data")) or []
         except urllib.error.HTTPError as e:
             if e.code == 429:
-                time.sleep(2.5 + attempt * 2.0)
+                time.sleep(2.0 + attempt * 2.0)
             else:
                 return []
         except Exception:
-            time.sleep(1.0 + attempt)
+            if attempt == 0:
+                time.sleep(0.6)
     return []
 
 
@@ -244,14 +245,18 @@ def main() -> None:
         time.sleep(0.12)
         return fetch_one(it, al_cache)
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        for mid, entry in pool.map(_worker, missing):
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        futs = [pool.submit(_worker, it) for it in missing]
+        for fut in concurrent.futures.as_completed(futs):
+            mid, entry = fut.result()
             done += 1
             if entry is not None:
                 cache[mid] = entry
-            if done % 50 == 0:
-                with open(CACHE_PATH, "w", encoding="utf-8") as f:
+            if done % 25 == 0:
+                tmp_p = CACHE_PATH + ".tmp"
+                with open(tmp_p, "w", encoding="utf-8") as f:
                     json.dump(cache, f, ensure_ascii=False, indent=2)
+                os.replace(tmp_p, CACHE_PATH)
                 print(f"  Progress: {done}/{len(missing)} fetched (matched: {len(cache)})", flush=True)
 
     with open(CACHE_PATH, "w", encoding="utf-8") as f:

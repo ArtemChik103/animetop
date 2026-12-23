@@ -73,7 +73,7 @@ import '../styles/global.css';
  <div id="main-content">
    <slot />
  </div>
- <!-- Global Ctrl+K / '/' Command Palette (zero-bloat, lazy loads catalog_lite.json on open) -->
+ <!-- Global Ctrl+K / '/' Command Palette (zero-bloat, lazy loads compact search_index.json on open) -->
  <div id="cmd-palette-root" data-base={basePrefix} class="hidden fixed inset-0 z-[90] flex items-start justify-center pt-[12vh] px-4 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Quick search command palette">
    <div class="w-full max-w-xl rounded-2xl border border-slate-700 bg-[#0b1120] shadow-2xl overflow-hidden">
      <div class="flex items-center gap-2 border-b border-slate-800 px-4 py-3">
@@ -244,8 +244,8 @@ import '../styles/global.css';
      setTimeout(() => cpInput.focus(), 10);
      if (!cpData) {
        try {
-         const r = await fetch(`${base}/data/catalog_lite.json`);
-         const r2 = r.ok ? r : await fetch(`${base}/data/catalog_index.json`);
+         const r = await fetch(`${base}/data/search_index.json`);
+         const r2 = r.ok ? r : await fetch(`${base}/data/catalog_lite.json`);
          if (r2.ok) {
            cpData = await r2.json();
            renderCp(cpInput.value);

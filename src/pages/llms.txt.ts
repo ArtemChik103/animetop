@@ -1,3 +1,4 @@
+import pkg from '../../package.json';
 import catalogIndex from '../../public/data/catalog_index.json';
 import manifest from '../../public/data/collections_manifest.json';
 import oot from '../../data/oot_ablation_report.json';
@@ -13,7 +14,7 @@ export async function GET() {
   const malBoot = fullNiche.bootstrap_2000?.mal_plus_rev_vs_mal || {};
   const top5 = catalogIndex.slice(0, 5).map((x: any) => `#${x.global_rank} ${x.en} (${Number(x.cqi_rank ?? 0).toFixed(2)}, MAL ${Number(x.mal_score ?? 0).toFixed(2)})`);
 
-  const text = `# AnimeTop — Honest CQI (v1.14.0)
+  const text = `# AnimeTop — Honest CQI (v${pkg.version})
 
 > Open-source, zero-backend statistical anime audit aggregating 5 platforms (MyAnimeList, AniList, Bangumi, AniDB, Filmarks), author-centered reviews, franchise funnel attrition, and two-model blind 5D LLM-ABSA.
 

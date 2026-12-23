@@ -175,7 +175,7 @@ def main() -> None:
     mb = (full_niche.get("bootstrap_2000") or {}).get("mal_plus_rev_vs_mal") or {}
     ed = (full_all.get("bootstrap_2000") or {}).get("west_plus_editorial_vs_mal") or {}
     live_stats = {
-        "version": "1.14",
+        "version": "1.15",
         "catalogCount": len(catalog),
         "collectionsCount": len(json.load(open(os.path.join(BASE_DIR, "public", "data", "collections_manifest.json"), encoding="utf-8"))),
         "allFivePlatforms": sum(1 for x in catalog if len((x.get("cultural") or {}).get("observed_platforms") or []) >= 5),

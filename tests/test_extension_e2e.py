@@ -189,3 +189,44 @@ def test_extension_card_grid_badges_compare_link_and_disagreement_pill():
         assert "CQI 7.10" not in page3.locator("body").inner_text()
         page3.close()
         browser.close()
+
+
+def test_extension_list_page_bulk_overlay_gems_low_and_1v1():
+    src = open(CONTENT_JS_PATH, encoding="utf-8").read()
+    mock_lookup = {
+        "820": {"cqi": 9.31, "r": 1, "m": 9.02, "d": 0.29, "b": ["GEM"], "en": "LoGH", "ct": "high", "mv": 0, "ps": {"c": 9.31}},
+        "99999": {"cqi": 7.10, "r": 999, "m": 7.00, "d": 0.10, "b": [], "en": "LowConfDemo", "ct": "low", "mv": 0, "ps": {"c": 7.10}},
+    }
+    stub = f"""
+    window.chrome = {{
+      runtime: {{
+        sendMessage: async (msg) => {{
+          if (msg.type === 'GET_CQI_DATA') {{
+            return {{ ok: true, enabled: true, preset: 'c', lookup: {json.dumps(mock_lookup)}, alLookup: {{}}, eastLookup: {{ bangumi: {{}}, anidb: {{}}, filmarks: {{}} }} }};
+          }}
+          return {{ ok: false }};
+        }}
+      }}
+    }};
+    """
+    html = """
+    <!doctype html><html><body>
+      <table><tbody>
+        <tr class="list-table-data"><td><a href="https://myanimelist.net/anime/820/Ginga">LoGH</a></td></tr>
+        <tr class="list-table-data"><td><a href="https://myanimelist.net/anime/99999/LowConf">LowConfDemo</a></td></tr>
+      </tbody></table>
+    </body></html>
+    """
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome", headless=True)
+        page = browser.new_page()
+        page.route("https://myanimelist.net/animelist/testuser", lambda r: r.fulfill(status=200, content_type="text/html", body=html))
+        page.goto("https://myanimelist.net/animelist/testuser")
+        page.add_script_tag(content=stub)
+        page.add_script_tag(content=src)
+        page.locator("#animetop-cqi-list-bar").wait_for(state="visible", timeout=5000)
+        body = page.locator("body").inner_text()
+        assert "GEM" in body and "LOW" in body and "1v1" in body
+        page.get_by_role("button", name="Highlight GEMs").click()
+        assert page.locator('tr[data-cqi-list-row="norm"]').evaluate("el => el.style.opacity") == "0.42"
+        browser.close()

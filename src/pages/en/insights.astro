@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import catalogIndex from '../../../public/data/catalog_index.json';
+import ResearchExportBar from '../../components/ResearchExportBar.svelte';
 
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 
@@ -113,6 +114,11 @@ const linePts = (rows: Bucket[], key: 'avgCqi' | 'avgMal', minY: number, maxY: n
       <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl">
         How average Honest CQI, Δ vs MAL, East−West taste gap, and series length evolve from 1970s classics to 2026 seasonal releases.
       </p>
+      <div class="pt-3 flex flex-wrap gap-3">
+        <ResearchExportBar client:load dataset={decadeRows} filename="animetop_insights_decades" label="Decades" lang="en" />
+        <ResearchExportBar client:load dataset={genreRows} filename="animetop_insights_genres" label="Genres" lang="en" />
+        <ResearchExportBar client:load dataset={studioAll} filename="animetop_insights_studios" label="Studios" lang="en" />
+      </div>
     </div>
 
     <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">

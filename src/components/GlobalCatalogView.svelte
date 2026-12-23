@@ -271,6 +271,7 @@
   let yearMin = $state(1970);
   let yearMax = $state(2026);
   let gemsOnly = $state(false);
+  let standaloneOnly = $state(false);
   let selectedTags = $state(/** @type {string[]} */ ([]));
   let sortBy = $state('cqi'); // 'cqi' | 'mal' | 'delta' | 'year' | 'rev'
   let visibleLimit = $state(60);
@@ -280,11 +281,12 @@
   let wizVibe = $state('any');
   let wizMinCqi = $state(false);
   let wizHideWatched = $state(true);
+  let wizStandalone = $state(false);
   let luckyPick = $state(/** @type {any} */ (null));
 
   let wizardPool = $derived.by(() => {
     if (!showWizard) return [];
-    return filterMoodPool(allItems, {
+    const base = filterMoodPool(allItems, {
       format: wizFormat,
       era: wizEra,
       vibe: wizVibe,
@@ -293,6 +295,7 @@
       hideMvShorts,
       watchedSet,
     });
+    return wizStandalone ? base.filter((it) => !it.is_sequel) : base;
   });
 
   let wizardPicks = $derived.by(() => {
@@ -352,6 +355,7 @@
     yearMin = 1970;
     yearMax = 2026;
     gemsOnly = false;
+    standaloneOnly = false;
     hideMvShorts = false;
     selectedTags = [];
     sortBy = 'cqi';
@@ -383,6 +387,7 @@
       if (selectedOrigin === 'anime' && (it.is_donghua || it.country === 'CN')) continue;
       if (selectedOrigin === 'donghua' && !(it.is_donghua || it.country === 'CN')) continue;
       if (gemsOnly && !it.is_hidden_gem) continue;
+      if (standaloneOnly && it.is_sequel) continue;
       if (selectedTags.length > 0) {
         const itSet = new Set([...(it.tropes || []), ...(it.tags_top || [])]);
         if (!selectedTags.every((t) => itSet.has(t))) continue;
@@ -571,6 +576,10 @@
           <input type="checkbox" bind:checked={wizHideWatched} class="rounded border-slate-600 bg-slate-900 text-emerald-500" />
           <span>{lang === 'en' ? 'Hide watched' : 'Скрыть просмотренное'}</span>
         </label>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+          <input type="checkbox" bind:checked={wizStandalone} class="rounded border-slate-600 bg-slate-900 text-emerald-500" />
+          <span>{lang === 'en' ? 'Standalone (no prequel needed)' : 'Без приквелов (standalone)'}</span>
+        </label>
         <span class="font-mono text-[11px] text-slate-400">{lang === 'en' ? `Pool: ${wizardPool.length}` : `В пуле: ${wizardPool.length}`}</span>
       </div>
       {#if luckyPick}
@@ -697,6 +706,15 @@
         class="rounded-lg border px-2.5 py-1 text-xs font-semibold cursor-pointer {gemsOnly ? 'border-emerald-500 bg-emerald-600/25 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
       >
         {lang === 'en' ? 'GEM only' : 'Только GEM'}
+      </button>
+
+      <button
+        type="button"
+        aria-pressed={standaloneOnly}
+        onclick={() => (standaloneOnly = !standaloneOnly)}
+        class="rounded-lg border px-2.5 py-1 text-xs font-semibold cursor-pointer {standaloneOnly ? 'border-purple-500 bg-purple-600/25 text-purple-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
+      >
+        {lang === 'en' ? 'Standalone' : 'Без приквелов'}
       </button>
 
       <button

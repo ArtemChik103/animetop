@@ -5,7 +5,10 @@ import absaAudit from '../../data/absa_calibration_report.json';
 import interModel from '../../data/absa_inter_model_report.json';
 import rankHist from '../../public/data/rank_history_summary.json';
 import winterEval from '../../data/winter_2027_eval_report.json';
+import dilutionReport from '../../data/signal_dilution_report.json';
 import catalogIndex from '../../public/data/catalog_index.json';
+import SignalDilutionLab from '../components/SignalDilutionLab.svelte';
+import ResearchExportBar from '../components/ResearchExportBar.svelte';
 
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 
@@ -79,7 +82,14 @@ const ciRows = [
       <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl" data-i18n="labSubtitle">
         Честная статистическая проверка без подгонки под константу: где текстовые рецензии дают доказанный прирост (<strong class="text-emerald-300">p &lt; 0.05 на нише &lt;400K</strong>), где редакционная надбавка осознанно уводит ранг от восточного среднего и как оценки выживают спустя 5+ лет.
       </p>
+      <div class="pt-3 flex flex-wrap gap-3">
+        <ResearchExportBar client:load dataset={ciRows.map((r) => ({ metric: r.label, ...r.b }))} filename="animetop_bootstrap_ci" label="Bootstrap" lang="ru" />
+        <ResearchExportBar client:load dataset={biggestLifts.concat(biggestDrops).map((x) => ({ mal_id: x.mal_id || x.id, en: x.en, year: x.year, mal: x.mal_score, cqi_rank: x.cqi_rank, delta: x.delta, confidence_tier: x.confidence_tier }))} filename="animetop_extremes_delta" label="Топ ±Δ" lang="ru" />
+      </div>
     </div>
+
+    <!-- Signal Dilution Diagnostic (N=486 vs full catalog) -->
+    <SignalDilutionLab client:load report={dilutionReport} lang="ru" />
 
     <!-- Pareto Curves -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">

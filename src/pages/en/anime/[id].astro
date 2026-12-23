@@ -6,6 +6,13 @@ import AnimeShareButton from '../../../components/AnimeShareButton.svelte';
 import staffCache from '../../../../data/anilist_staff_cache.json';
 import enAbsaCache from '../../../../data/absa_en_cache.json';
 
+function slugifyCreator(name: string): string {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 export function getStaticPaths() {
   const catPath = path.resolve('public/data/catalog_index.json');
   if (!fs.existsSync(catPath)) return [];
@@ -21,6 +28,68 @@ const { anime } = Astro.props;
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 const siteOrigin = (import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '');
 const mid = String(anime.mal_id || anime.id);
+
+// Build-time 5D cosine + genre + LLM similar_to internal links
+const catalogPath = path.resolve('public/data/catalog_index.json');
+let similarTitles: Array<any> = [];
+if (fs.existsSync(catalogPath)) {
+  try {
+    const allItems = JSON.parse(fs.readFileSync(catalogPath, 'utf-8'));
+    const dims = ['plot', 'animation', 'sound', 'characters', 'pacing'];
+    const vecOf = (it: any) => {
+      const asp = it?.aspects;
+      if (!asp) return null;
+      const vals = dims.map((k) => asp[k]);
+      const valid = vals.filter((v: any) => v != null && Number.isFinite(Number(v)));
+      if (valid.length < 3) return null;
+      const avg = valid.reduce((a: number, b: number) => a + Number(b), 0) / valid.length;
+      return vals.map((v: any) => (v != null && Number.isFinite(Number(v)) ? Number(v) : avg));
+    };
+    const tVec = vecOf(anime);
+    const tMean = tVec ? tVec.reduce((a: number, b: number) => a + b, 0) / 5 : 0;
+    const tCent = tVec ? tVec.map((v: number) => v - tMean) : null;
+    const tNorm = tCent ? Math.sqrt(tCent.reduce((a: number, b: number) => a + b * b, 0)) : 0;
+    const tGenres = new Set<string>(anime.genres || []);
+    const tHints = new Set<string>((anime.similar_to || []).map((s: string) => String(s).toLowerCase()));
+    const scored: Array<any> = [];
+    for (const c of allItems) {
+      const cid = String(c.mal_id || c.id || '');
+      if (!cid || cid === mid) continue;
+      let cos = 0;
+      if (tCent && tNorm > 1e-4) {
+        const cVec = vecOf(c);
+        if (cVec) {
+          const cMean = cVec.reduce((a: number, b: number) => a + b, 0) / 5;
+          const cCent = cVec.map((v: number) => v - cMean);
+          const cNorm = Math.sqrt(cCent.reduce((a: number, b: number) => a + b * b, 0));
+          if (cNorm > 1e-4) {
+            cos = cCent.reduce((a: number, b: number, i: number) => a + b * tCent[i], 0) / (cNorm * tNorm);
+          }
+        }
+      }
+      const cGenres = new Set<string>(c.genres || []);
+      let overlap = 0;
+      for (const g of cGenres) if (tGenres.has(g)) overlap++;
+      const union = new Set([...tGenres, ...cGenres]).size || 1;
+      const jaccard = overlap / union;
+      const llmHit = tHints.has(String(c.en || '').toLowerCase()) ? 0.45 : 0;
+      const cqiBoost = (Number(c.cqi_rank ?? c.cqi ?? 7.5) - 7.5) * 0.08;
+      const total = 0.5 * Math.max(0, cos) + 0.4 * jaccard + llmHit + cqiBoost;
+      if (total > 0.25) {
+        scored.push({
+          ...c,
+          _matchPct: Math.max(55, Math.min(98, Math.round(52 + total * 45))),
+          _sim: total,
+        });
+      }
+    }
+    scored.sort((a, b) => b._sim - a._sim);
+    similarTitles = scored.slice(0, 6);
+  } catch {
+    similarTitles = [];
+  }
+}
+
 const enTitle = String(anime.en || mid);
 const cqiRank = Number(anime.cqi_rank ?? anime.cqi ?? 0);
 const cqi = Number(anime.cqi ?? cqiRank);
@@ -34,10 +103,15 @@ const absolutePoster = resolvedPoster
   ? (resolvedPoster.startsWith('http') ? resolvedPoster : `${siteOrigin}${resolvedPoster}`)
   : undefined;
 const enAbsa = (enAbsaCache as Record<string, { why_loved_en?: string; main_complaint_en?: string }>)[mid] || {};
-const whyEn = String(anime.why_loved_en || enAbsa.why_loved_en || anime.why_loved || '').trim();
-const compEn = String(anime.main_complaint_en || enAbsa.main_complaint_en || anime.main_complaint || '').trim();
+const whyEn = String(anime.why_loved_en || enAbsa.why_loved_en || '').trim();
+const compEn = String(anime.main_complaint_en || enAbsa.main_complaint_en || '').trim();
 const staffMap = staffCache as Record<string, { directors?: string[]; composers?: string[]; writers?: string[] }>;
 const staffInfo = staffMap[mid] || staffMap[String(anime.id || '')] || {};
+const franchiseKey = String(anime.sequel_info?.franchise_id || anime.sequel_info?.root_title || '').trim().toLowerCase();
+const comparePartner = similarTitles[0] ? String(similarTitles[0].mal_id || similarTitles[0].id || '') : '';
+const embedUrl = `${siteOrigin}${basePrefix}/embed/${mid}/`;
+const badgeUrl = `${siteOrigin}${basePrefix}/badge/${mid}.svg`;
+const svgFallbackDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='224' viewBox='0 0 160 224'><rect width='160' height='224' fill='%230f172a'/><text x='80' y='112' fill='%23818cf8' font-family='sans-serif' font-size='22' font-weight='700' text-anchor='middle'>AT</text><text x='80' y='138' fill='%2364748b' font-family='monospace' font-size='9' text-anchor='middle'>NO POSTER</text></svg>`)}`;
 const cult = anime.cultural || {};
 const platforms = [
   ['MyAnimeList (West)', cult.mal != null ? Number(cult.mal).toFixed(2) : (mal ? mal.toFixed(2) : '—')],
@@ -54,6 +128,8 @@ const aspectRows = [
   ['Characters', aspects.characters],
   ['Pacing', aspects.pacing],
 ];
+const timeline = Array.isArray(anime.rating_timeline) ? anime.rating_timeline : [];
+const trend = anime.timeline_trend;
 const ogDesc = `${enTitle} — Honest CQI_rank ${cqiRank.toFixed(2)} (MAL ${mal.toFixed(2)}, Δ ${delta >= 0 ? '+' : ''}${delta.toFixed(2)}). ${anime.studio || ''} • ${(anime.genres || []).slice(0, 3).join(', ')}.`;
 const isMovie = String(anime.format_type || '').toLowerCase().includes('movie');
 const jsonLd = {
@@ -78,155 +154,291 @@ const absaModels: string[] = Array.isArray(anime.absa_models) ? anime.absa_model
 <Layout
   title={`${enTitle} — Honest CQI ${cqiRank.toFixed(2)} (MAL ${mal.toFixed(2)}) | AnimeTop`}
   description={ogDesc}
+  preloadPoster={resolvedPoster}
   ogImage={`${basePrefix}/og/${mid}.jpg`}
   lang="en"
   alternates={{ ru: `${basePrefix}/anime/${mid}/`, en: `${basePrefix}/en/anime/${mid}/` }}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <a href={`${basePrefix}/en/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← Dashboard</a>
-        <a href={`${basePrefix}/en/catalog/`} class="rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Catalog</a>
-        <a href={`${basePrefix}/versus/?a=${mid}`} class="rounded-xl border border-rose-800/60 bg-rose-950/40 hover:bg-rose-900/50 px-3.5 py-2 text-xs font-semibold text-rose-200 transition">1v1 Arena</a>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href={`${basePrefix}/en/?col=${encodeURIComponent(anime.collection_id || 'all-time')}&anime=${encodeURIComponent(anime.id || mid)}`} class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 transition">← Dashboard</a>
         <AnimeShareButton
           client:load
           lang="en"
           anime={{ id: anime.id, mal_id: mid, en: enTitle, studio: anime.studio, year: anime.year, cqi: cqi, cqi_rank: cqiRank, mal_score: mal, delta: delta, poster: resolvedPoster, cultural: cult, aspects: aspects, why_loved_en: whyEn, why_loved: whyEn, genre_z: anime.genre_z ?? null }}
         />
+        <a href={`${basePrefix}/en/catalog/`} class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3 py-1.5 text-xs font-semibold text-cyan-200 transition">Catalog</a>
+        <a href={`${basePrefix}/en/franchises/${franchiseKey ? `#${encodeURIComponent(franchiseKey)}` : ''}`} class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-purple-800/60 bg-purple-950/40 hover:bg-purple-900/50 px-3 py-1.5 text-xs font-semibold text-purple-200 transition">Franchises</a>
+        {comparePartner && (
+          <a href={`${basePrefix}/en/versus/?a=${mid}&b=${comparePartner}`} class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-700/60 bg-amber-950/40 hover:bg-amber-900/50 px-3 py-1.5 text-xs font-semibold text-amber-200 transition">Compare 1v1</a>
+        )}
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <a href={`${basePrefix}/anime/${mid}/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">RU</a>
-        <span class="text-xs font-mono text-indigo-400">MAL #{mid}</span>
+        <a href={`${basePrefix}/en/`} class="whitespace-nowrap text-xs font-mono text-indigo-400 hover:text-indigo-300">Honest CQI v1.15</a>
       </div>
     </div>
 
-    <article class="rounded-3xl border border-slate-800 bg-slate-900/90 p-6 sm:p-8 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-      <div class="md:col-span-4 lg:col-span-3">
+    <article class="rounded-3xl border border-slate-800 bg-slate-900/90 p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex flex-col sm:flex-row gap-6 items-start">
         {resolvedPoster && (
           <img
             src={resolvedPoster}
             alt={enTitle}
-            width="240"
-            height="340"
-            class="w-full max-w-[240px] mx-auto rounded-2xl border border-slate-700 shadow-xl object-cover aspect-[2/3] bg-slate-950"
+            width="160"
+            height="224"
+            class="w-36 sm:w-40 h-52 sm:h-56 shrink-0 rounded-2xl object-cover border border-slate-700 shadow-xl bg-slate-950"
+            referrerpolicy="no-referrer"
+            onerror={`this.onerror=null;this.src="${svgFallbackDataUri}"`}
           />
         )}
+        <div class="flex-1 min-w-0 space-y-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="rounded-lg bg-indigo-500/20 text-indigo-300 font-mono font-bold px-2.5 py-1 border border-indigo-500/30">
+              MAL ID #{mid}
+            </span>
+            <span class="text-slate-400 font-semibold uppercase">{anime.studio || 'Unknown'}</span>
+            {anime.year && <span class="text-slate-400">• {anime.year}</span>}
+            {anime.format_type && <span class="text-slate-400">• {anime.format_type}</span>}
+            {anime.global_rank && <span class="text-emerald-300 font-mono font-bold">#{anime.global_rank}</span>}
+            {anime.is_hidden_gem && (
+              <span class="rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 border border-emerald-500/40">GEM</span>
+            )}
+            {anime.confidence_tier && (
+              <span class={`rounded px-2 py-0.5 text-[10px] font-mono border ${anime.confidence_tier === 'high' ? 'border-emerald-700/50 bg-emerald-950/50 text-emerald-300' : anime.confidence_tier === 'low' ? 'border-rose-700/50 bg-rose-950/50 text-rose-300' : 'border-slate-700 bg-slate-950 text-slate-300'}`}>
+                {anime.confidence_tier} conf
+              </span>
+            )}
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">{enTitle}</h1>
+          {Array.isArray(anime.genres) && anime.genres.length > 0 && (
+            <div class="flex flex-wrap gap-1.5">
+              {anime.genres.map((g: string) => (
+                <a href={`${basePrefix}/en/catalog/?genre=${encodeURIComponent(g)}`} class="rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-0.5 text-[11px] text-slate-300 transition">{g}</a>
+              ))}
+            </div>
+          )}
+          {((staffInfo.directors?.length || 0) > 0 || (staffInfo.composers?.length || 0) > 0 || (staffInfo.writers?.length || 0) > 0) && (
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              {(staffInfo.directors || []).slice(0, 2).map((nm) => (
+                <a href={`${basePrefix}/en/creators/#${slugifyCreator(nm)}`} class="rounded-lg border border-amber-700/50 bg-amber-950/40 hover:bg-amber-900/50 px-2 py-0.5 text-amber-200 transition">
+                  Director: {nm}
+                </a>
+              ))}
+              {(staffInfo.writers || []).slice(0, 1).map((nm) => (
+                <a href={`${basePrefix}/en/creators/#${slugifyCreator(nm)}`} class="rounded-lg border border-purple-700/50 bg-purple-950/40 hover:bg-purple-900/50 px-2 py-0.5 text-purple-200 transition">
+                  Writer: {nm}
+                </a>
+              ))}
+              {(staffInfo.composers || []).slice(0, 2).map((nm) => (
+                <a href={`${basePrefix}/en/creators/#${slugifyCreator(nm)}`} class="rounded-lg border border-cyan-700/50 bg-cyan-950/40 hover:bg-cyan-900/50 px-2 py-0.5 text-cyan-200 transition">
+                  Music: {nm}
+                </a>
+              ))}
+            </div>
+          )}
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="rounded-xl bg-emerald-950/60 border border-emerald-700/50 p-3 text-center">
+              <div class="text-[10px] uppercase font-bold text-emerald-300">CQI_rank</div>
+              <div class="text-2xl font-black text-emerald-400 font-mono">{cqiRank.toFixed(2)}</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-center">
+              <div class="text-[10px] uppercase font-bold text-slate-400">Est. CQI</div>
+              <div class="text-2xl font-black text-indigo-300 font-mono">{cqi.toFixed(2)}</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-center">
+              <div class="text-[10px] uppercase font-bold text-slate-400">MAL</div>
+              <div class="text-2xl font-bold text-slate-200 font-mono">{mal.toFixed(2)}</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-center">
+              <div class="text-[10px] uppercase font-bold text-slate-400">Delta Δ</div>
+              <div class={`text-2xl font-bold font-mono ${delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                {delta >= 0 ? '+' : ''}{delta.toFixed(2)}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 text-xs pt-1">
+            <a href={`${basePrefix}/api/v1/anime/${mid}.json`} class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1 font-mono text-indigo-300">JSON API</a>
+            <a href={`${basePrefix}/badge/${mid}.svg`} class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1 font-mono text-emerald-300">SVG Badge</a>
+            <a href={`https://myanimelist.net/anime/${mid}`} target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1 text-slate-300">MyAnimeList ↗</a>
+          </div>
+        </div>
       </div>
-      <div class="md:col-span-8 lg:col-span-9 space-y-4 min-w-0">
-        <div>
-          <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400 mb-2">
-            <span class="rounded bg-slate-800 px-2 py-0.5 text-slate-200">{anime.studio || 'Unknown'}</span>
-            <span>{anime.year || '—'}</span>
-            <span>•</span>
-            <span>{anime.format_type || 'TV'}</span>
-            {anime.global_rank && <span class="text-emerald-300 font-bold">Archive #{anime.global_rank}</span>}
-          </div>
-          <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">{enTitle}</h1>
+
+      <!-- 5 Platforms -->
+      <section class="border-t border-slate-800 pt-5 space-y-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">5-Platform Consensus (Observed-Only)</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+          {platforms.map(([lbl, val]) => (
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+              <div class="text-[10px] font-bold uppercase text-slate-400">{lbl}</div>
+              <div class="text-base font-black text-slate-100 font-mono mt-1">{val}</div>
+            </div>
+          ))}
         </div>
+      </section>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
-          <div class="rounded-2xl border border-emerald-500/40 bg-emerald-950/30 p-3">
-            <div class="text-[10px] uppercase text-emerald-300 font-sans font-bold">Honest CQI</div>
-            <div class="text-2xl font-black text-emerald-400">{cqiRank.toFixed(2)}</div>
-            <div class="text-[10px] text-slate-400">est. {cqi.toFixed(2)}</div>
-          </div>
-          <div class="rounded-2xl border border-slate-700 bg-slate-950/70 p-3">
-            <div class="text-[10px] uppercase text-slate-400 font-sans font-bold">MAL Score</div>
-            <div class="text-2xl font-black text-white">{mal.toFixed(2)}</div>
-          </div>
-          <div class="rounded-2xl border border-slate-700 bg-slate-950/70 p-3">
-            <div class="text-[10px] uppercase text-slate-400 font-sans font-bold">Delta vs MAL</div>
-            <div class={`text-2xl font-black ${delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>{delta >= 0 ? '+' : ''}{delta.toFixed(2)}</div>
-          </div>
-          <div class="rounded-2xl border border-indigo-500/30 bg-indigo-950/25 p-3">
-            <div class="text-[10px] uppercase text-indigo-300 font-sans font-bold">z_genre</div>
-            <div class="text-2xl font-black text-indigo-300">{anime.genre_z != null ? `${Number(anime.genre_z) >= 0 ? '+' : ''}${Number(anime.genre_z).toFixed(2)}` : '—'}</div>
-            <div class="text-[10px] text-slate-400">{anime.primary_genre || ''}</div>
-          </div>
-        </div>
-
-        {(anime.genres || []).length > 0 && (
-          <div class="flex flex-wrap gap-1.5">
-            {(anime.genres || []).map((g: string) => (
-              <span class="rounded-full border border-slate-700 bg-slate-950/70 px-2.5 py-0.5 text-[11px] text-slate-300">{g}</span>
-            ))}
-          </div>
-        )}
-
-        {(staffInfo.directors?.length || staffInfo.composers?.length || staffInfo.writers?.length) && (
-          <div class="text-xs text-slate-400 space-y-0.5">
-            {staffInfo.directors?.length ? <div><strong class="text-slate-200">Director:</strong> {staffInfo.directors.join(', ')}</div> : null}
-            {staffInfo.writers?.length ? <div><strong class="text-slate-200">Writer:</strong> {staffInfo.writers.join(', ')}</div> : null}
-            {staffInfo.composers?.length ? <div><strong class="text-slate-200">Music:</strong> {staffInfo.composers.join(', ')}</div> : null}
-          </div>
-        )}
-
-        <div class="flex flex-wrap gap-2 text-xs pt-1">
-          <a href={`${basePrefix}/api/v1/anime/${mid}.json`} class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1.5 font-mono text-indigo-300">JSON API</a>
-          <a href={`${basePrefix}/badge/${mid}.svg`} class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1.5 font-mono text-emerald-300">SVG Badge</a>
-          <a href={`https://myanimelist.net/anime/${mid}`} target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1.5 text-slate-300">MyAnimeList ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-base font-black text-indigo-300">5D Blind ABSA Profile</h2>
-          {absaModels.length > 1 && (
-            <span class="rounded bg-cyan-500/15 border border-cyan-500/30 px-2 py-0.5 font-mono text-[10px] text-cyan-300">2-Model Ensemble</span>
+      <!-- 5D Blind ABSA Aspects -->
+      <section class="border-t border-slate-800 pt-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">
+            5D Aspect Profile ({absaModels.length > 1 ? '2-Model Blind ABSA' : 'ABSA'})
+          </h2>
+          {anime.absa_disagreement != null && (
+            <span class="text-[11px] font-mono text-slate-400">Qwen vs Gemini MAE: <strong class="text-cyan-300">{Number(anime.absa_disagreement).toFixed(2)}</strong></span>
           )}
         </div>
-        <div class="space-y-2.5 text-xs font-mono">
+        <div class="space-y-2">
           {aspectRows.map(([lbl, raw]) => {
             const val = raw != null && typeof raw === 'object' ? (raw as any).score : raw;
             const num = val != null && Number.isFinite(Number(val)) ? Number(val) : null;
-            const pct = num != null ? Math.max(4, Math.min(100, ((num - 4) / 6) * 100)) : 0;
             return (
-              <div class="grid grid-cols-12 items-center gap-2">
-                <span class="col-span-4 font-sans text-slate-300">{lbl}</span>
-                <div class="col-span-6 h-2 rounded-full bg-slate-800 overflow-hidden">
-                  {num != null && <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400" style={`width:${pct}%`} />}
+              <div class="flex items-center gap-3 text-xs">
+                <span class="w-28 text-slate-400 font-medium">{lbl}</span>
+                <div class="flex-1 h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                  {num != null && (
+                    <div
+                      class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400"
+                      style={`width: ${Math.max(5, Math.min(100, num * 10))}%`}
+                    />
+                  )}
                 </div>
-                <span class="col-span-2 text-right font-bold text-white">{num != null ? num.toFixed(1) : '—'}</span>
+                <span class="w-12 text-right font-mono font-bold text-slate-200">
+                  {num != null ? num.toFixed(1) : 'N/A'}
+                </span>
               </div>
             );
           })}
         </div>
-        {anime.absa_disagreement != null && (
-          <p class="text-[11px] font-mono text-slate-400">Qwen vs Gemini aligned disagreement (MAE): <strong class="text-cyan-300">{Number(anime.absa_disagreement).toFixed(2)}</strong></p>
-        )}
-      </div>
-
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-3">
-        <h2 class="text-base font-black text-emerald-300">5-Platform Consensus</h2>
-        <div class="divide-y divide-slate-800 text-xs">
-          {platforms.map(([name, val]) => (
-            <div class="py-2 flex justify-between items-center">
-              <span class="text-slate-300">{name}</span>
-              <span class="font-mono font-bold text-white">{val}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {(whyEn || compEn) && (
-      <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {whyEn && (
-          <div class="rounded-2xl border border-emerald-900/50 bg-emerald-950/20 p-5 space-y-1.5">
-            <h2 class="text-sm font-black text-emerald-300 uppercase tracking-wide">Why Critics & Viewers Love It</h2>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">{whyEn}</p>
-          </div>
-        )}
-        {compEn && (
-          <div class="rounded-2xl border border-rose-900/50 bg-rose-950/20 p-5 space-y-1.5">
-            <h2 class="text-sm font-black text-rose-300 uppercase tracking-wide">Main Criticism</h2>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">{compEn}</p>
-          </div>
-        )}
       </section>
-    )}
+
+      <!-- English Summary -->
+      {(whyEn || compEn) && (
+        <section class="border-t border-slate-800 pt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {whyEn && (
+            <div class="rounded-xl border border-emerald-900/40 bg-emerald-950/20 p-4 space-y-1">
+              <div class="text-xs font-bold uppercase text-emerald-400">Why Critics &amp; Viewers Love It</div>
+              <p class="text-xs text-slate-200 leading-relaxed">{whyEn}</p>
+            </div>
+          )}
+          {compEn && (
+            <div class="rounded-xl border border-rose-900/40 bg-rose-950/20 p-4 space-y-1">
+              <div class="text-xs font-bold uppercase text-rose-400">Main Criticism</div>
+              <p class="text-xs text-slate-200 leading-relaxed">{compEn}</p>
+            </div>
+          )}
+        </section>
+      )}
+
+      <!-- Timeline SVG -->
+      {timeline.length >= 2 && (
+        <section class="border-t border-slate-800 pt-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-cyan-300">Rating Timeline (Review Mean by Year)</h2>
+            {trend != null && (
+              <span class="rounded border border-slate-700 bg-slate-950 px-2 py-0.5 text-[11px] font-mono text-slate-200">
+                trend: {Number(trend) >= 0 ? '+' : ''}{Number(trend).toFixed(2)}
+              </span>
+            )}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {timeline.map((pt: { year: number; mean: number; count: number }) => (
+              <div class="rounded-lg bg-slate-950/80 border border-slate-800 px-2.5 py-1.5 text-[11px] font-mono text-center">
+                <div class="text-slate-400">{pt.year}</div>
+                <div class="text-cyan-300 font-bold">{Number(pt.mean).toFixed(2)}</div>
+                <div class="text-[9px] text-slate-400">n={pt.count}</div>
+              </div>
+            ))}
+          </div>
+          {(() => {
+            const ys = timeline.map((p: any) => Number(p.mean));
+            const minY = Math.min(...ys, 5) - 0.3;
+            const maxY = Math.max(...ys, 9.5) + 0.3;
+            const span = Math.max(0.5, maxY - minY);
+            const pts = timeline
+              .map((p: any, i: number) => {
+                const x = (i / Math.max(1, timeline.length - 1)) * 560 + 20;
+                const y = 90 - ((Number(p.mean) - minY) / span) * 72;
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+              })
+              .join(' ');
+            return (
+              <svg viewBox="0 0 600 110" class="w-full h-28 rounded-xl bg-slate-950/80 border border-slate-800/80 p-2" role="img" aria-label={`Rating trajectory for ${enTitle}`}>
+                <polyline fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points={pts} />
+                {timeline.map((p: any, i: number) => {
+                  const x = (i / Math.max(1, timeline.length - 1)) * 560 + 20;
+                  const y = 90 - ((Number(p.mean) - minY) / span) * 72;
+                  return <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="3.5" fill="#34d399"><title>{`${p.year}: ${Number(p.mean).toFixed(2)} (n=${p.count})`}</title></circle>;
+                })}
+              </svg>
+            );
+          })()}
+        </section>
+      )}
+
+      <!-- Embed widget & README badge -->
+      <section class="border-t border-slate-800 pt-5 space-y-2.5">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">Embed Card / SVG Badge</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px] font-mono">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5 overflow-x-auto">
+            <div class="text-slate-400 font-sans text-[10px] uppercase font-bold">HTML Embed (iframe)</div>
+            <code class="block text-indigo-300 whitespace-nowrap">{`<iframe src="${embedUrl}" width="460" height="128" style="border:0;border-radius:16px" loading="lazy"></iframe>`}</code>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5 overflow-x-auto">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-400 font-sans text-[10px] uppercase font-bold">Markdown SVG Badge</span>
+              <img src={`${basePrefix}/badge/${mid}.svg`} alt={`Honest CQI ${cqiRank.toFixed(2)}`} height="20" class="h-5" />
+            </div>
+            <code class="block text-emerald-300 whitespace-nowrap">{`[![Honest CQI](${badgeUrl})](${siteOrigin}${basePrefix}/en/anime/${mid}/)`}</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- Similar by 5D Profile -->
+      {similarTitles.length > 0 && (
+        <section class="border-t border-slate-800 pt-5 space-y-3">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-indigo-300">Similar by 5D Profile &amp; Genres</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {similarTitles.map((sim: any) => {
+              const sPoster = String(sim.poster || '');
+              const sResPoster = sPoster && sPoster.startsWith('/posters/') && (!basePrefix || !sPoster.startsWith(`${basePrefix}/`))
+                ? `${basePrefix}${sPoster}`
+                : sPoster;
+              return (
+                <a
+                  href={`${basePrefix}/en/anime/${sim.mal_id || sim.id}/`}
+                  class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/70 hover:border-indigo-500/60 p-2.5 transition"
+                >
+                  {sResPoster && (
+                    <img
+                      src={sResPoster}
+                      alt={sim.en}
+                      width="44"
+                      height="62"
+                      loading="lazy"
+                      class="w-11 h-[62px] shrink-0 rounded-lg object-cover border border-slate-700 bg-slate-900"
+                      referrerpolicy="no-referrer"
+                      onerror={`this.onerror=null;this.src="${svgFallbackDataUri}"`}
+                    />
+                  )}
+                  <div class="min-w-0 flex-1">
+                    <div class="text-xs font-bold text-slate-100 truncate">{sim.en}</div>
+                    <div class="flex items-center gap-1.5 text-[10px] font-mono mt-0.5">
+                      <span class="text-emerald-300 font-bold">{sim._matchPct}%</span>
+                      <span class="text-indigo-300">CQI {Number(sim.cqi_rank ?? sim.cqi ?? 0).toFixed(2)}</span>
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </article>
   </main>
 </Layout>

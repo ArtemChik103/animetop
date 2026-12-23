@@ -2,6 +2,33 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.15.0] — 2026-12-23
+
+### Added & Changed
+- **Catalog Expanded to `1 367` Unique Titles (`28` Collections, `2 620` Slots, Annual Archive `2015–2026`):**
+  - Added **`2016-year`** (`year_2016.json`, `100` titles; `#1 Your Name. 8.73`, `Avg CQI: 7.944`, `why_loved=64`, `5/5: 13`, `low: 37`) and **`2015-year`** (`year_2015.json`, `100` titles; `#1 Gintama Season 3 9.10`, `Avg CQI: 7.953`, `why_loved=57`, `5/5: 42`, `low: 24`), generated via reusable [`scripts/fetch_year_candidates.py`](scripts/fetch_year_candidates.py) with local posters (`0` remote posters).
+  - Refreshed Fall 2026 metadata (`season_2026_fall.json`, `50` titles via `refresh_fall_2026_metadata.py`) and verified frozen **`winter_2027_predictions_t0.json`** (`frozen_at: 2026-12-22`, SHA-256 intact, `40` titles / `37` predicted).
+- **Platform, RU, Tag, Staff & Blind 2-Model ABSA Backfill:**
+  - **Observed `5/5` Platforms:** **`668 → 710 / 1 367`** (`{2: 99, 3: 227, 4: 331, 5: 710}`); `confidence_tier`: **`high: 743, medium: 410, low: 214`**.
+  - **Platform Votes `>0` in `catalog.parquet` (`1 367 × 56`):** Bangumi **`1 070 → 1 178`** (`1 292/1 368` cache), AniDB **`1 018 → 1 082`** (`+66` before polite `500` abort), Filmarks **`716 → 778`** (`+106` matches, cleaned **`26` duplicate OVA/Special/Cour-2 TV-URL entries**!).
+  - **Shikimori RU & AniList:** `ru_titles_cache.json` **`1 387 → 1 554`** (**`1 317/1 367 = 96.3%` Cyrillic!**), `anilist_tags_cache.json` **`1 685 → 1 856`** (`tags_top: 1 313/1 367 = 96.0%`), `anilist_staff_cache.json` **`1 005 → 1 442`** (`staff_search.json`: `690` entries), `fetch_missing_reviews_anilist.py` **`+479` real authored reviews across `126` titles**.
+  - **Blind 2-Model ABSA (`Qwen + Gemini 3.5 Flash Lite`):** `absa_llm_cache.json` **`1 000 → 1 116`**, `absa_gemini_audit_cache.json` **`989 → 1 105`**, `absa_ensemble_cache.json` **`933 → 1 023`** (`964` active dual-model pairs; `n=967`, **`ρ=0.7048`, `ICC(2,1)=0.624`, `MAE=0.705`**); **`why_loved: 1 034`, `why_loved_en: 1 034` (`100.0%` EN parity!)**.
+  - **`2019-year` kept improving:** `low` confidence **`7 → 4`**, `why_loved: 66 → 76`.
+- **Signal-Dilution Diagnostic & New Benchmark Highs:**
+  - New [`scripts/run_signal_dilution_audit.py`](scripts/run_signal_dilution_audit.py) + interactive **`SignalDilutionLab.svelte`** on `/lab/` & `/en/lab/` (`N=1 268`, exact `validation.py` formula): proves why `West+Rev` dilutes on the full pool (`+0.0044 [-0.0024, +0.0116], P=0.892`) while staying strongly significant on **`High` confidence (`n=743, Δρ=+0.0184, P=0.9995 ★`)**, **`3/3 East` (`n=710, Δρ=+0.0114, P=0.9855 ★`)**, and **`150K–400K` (`n=296, Δρ=+0.0341, P=1.0000 ★`)** vs thin `<150K` (`−0.0090`), `Medium` (`−0.0090`), and `1/3 East` (`−0.0029`).
+  - **Strict 3-Platform Holdout (`N=486`):** **`West+Rev = 0.5473`** (Pareto peak `0.5473`) vs `MAL = 0.5054` (`Δρ=+0.0419 [0.010, 0.0726], P=0.998 ★`); niche `<400K` (`N=254`): **`Δρ=+0.0594 [0.015, 0.1067], P=0.995 ★`**.
+  - **ABSA v2 Audit (`N=1 031`):** **`ρ(ABSA, rev_adj) = +0.4489`** (up from `+0.4403`), **`ρ(ABSA, CQI_rank) = +0.4394`** vs `ρ(ABSA, MAL) = +0.2063`.
+  - **5-Year Survival (`N=230`):** `rev_adj ρ = +0.5827` vs `mal_score = +0.3688`.
+- **Product, UX, Parity, Perf & Build Hygiene:**
+  - **Decoupled `pnpm run build` from legacy `src/main.py enrich`** (`build: astro build`, `build:all`, `enrich:legacy`) + regression guard test in `tests/frontend/frontend.test.mjs`.
+  - **Bundled local Cyrillic font (`@fontsource/manrope/cyrillic-400..800.css`)** after checking `@fontsource/plus-jakarta-sans` lacks `А-Яа-яЁё`, plus ultra-compact **`public/data/search_index.json` (`527.1 KB` vs `2 048.3 KB` `catalog_lite.json`)** for `Ctrl+K`.
+  - **Full `/en/anime/[id]/` parity:** Share Card PNG, 5D similar grid, timeline SVG, staff & franchise links, embed iframe & SVG badge, zero-CLS nav bar.
+  - **Franchise Progress Tracker** on `/franchises/` & `/en/franchises/` (`%`, `NEXT` entry highlight, inline watched toggle, progress filters & sort).
+  - **Standalone ("No Prequel Needed") filter** in `/catalog/`, `/en/catalog/`, and `Tonight's Pick` wizard.
+  - **Research CSV/JSON Export (`ResearchExportBar.svelte`)** on `/lab/`, `/en/lab/`, `/insights/`, and `/en/insights/`.
+  - **Browser Extension & Userscript `v1.7.0`:** bulk list-page overlay on MAL/AniList/Shikimori (`GEM`, `LOW`, `1v1` links & floating `Highlight GEMs` bar) + Playwright E2E test; Chrome & Firefox ZIPs rebuilt.
+  - **Fixed Linux CI CLS regressions** on `/anime/820/` (`0.3158 → 0.0012`) and `/catalog/` (`0.1187 → 0.0023`), bringing all 4 Lighthouse CI routes to **`100/100/100/100`**, plus dynamic `package.json` version reading in `astro.config.mjs`, `llms.txt.ts`, and `test_astro_build.py`.
+
 ## [v1.14.0] — 2026-12-23
 
 ### Added & Changed

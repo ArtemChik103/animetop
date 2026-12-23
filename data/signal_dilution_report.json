@@ -1,0 +1,269 @@
+{
+  "total_holdout_n": 1268,
+  "method": "Exact match to validation.py: Spearman(0.5*(MAL+AL) + rev_adj, mean_z(East)) vs Spearman(0.5*(MAL+AL), mean_z(East)), 2000x paired bootstrap",
+  "overall": {
+    "n": 1268,
+    "rho_west": 0.6394,
+    "rho_west_rev": 0.6438,
+    "delta_rho": 0.0044,
+    "ci95_low": -0.0027,
+    "ci95_high": 0.0116,
+    "p_gt_zero": 0.9035,
+    "sig95": false,
+    "label": "All holdout titles"
+  },
+  "by_confidence": [
+    {
+      "n": 743,
+      "rho_west": 0.74,
+      "rho_west_rev": 0.7584,
+      "delta_rho": 0.0184,
+      "ci95_low": 0.0066,
+      "ci95_high": 0.0309,
+      "p_gt_zero": 0.9995,
+      "sig95": true,
+      "label": "High"
+    },
+    {
+      "n": 396,
+      "rho_west": 0.4556,
+      "rho_west_rev": 0.4465,
+      "delta_rho": -0.009,
+      "ci95_low": -0.0224,
+      "ci95_high": 0.0037,
+      "p_gt_zero": 0.091,
+      "sig95": false,
+      "label": "Medium"
+    },
+    {
+      "n": 129,
+      "rho_west": 0.1441,
+      "rho_west_rev": 0.1451,
+      "delta_rho": 0.001,
+      "ci95_low": -0.0032,
+      "ci95_high": 0.0081,
+      "p_gt_zero": 0.5465,
+      "sig95": false,
+      "label": "Low"
+    }
+  ],
+  "by_east_platforms": [
+    {
+      "n": 710,
+      "rho_west": 0.7499,
+      "rho_west_rev": 0.7613,
+      "delta_rho": 0.0114,
+      "ci95_low": 0.0009,
+      "ci95_high": 0.0223,
+      "p_gt_zero": 0.9855,
+      "sig95": true,
+      "label": "3/3 East (BGM+ADB+FM)"
+    },
+    {
+      "n": 331,
+      "rho_west": 0.6478,
+      "rho_west_rev": 0.6478,
+      "delta_rho": 0.0001,
+      "ci95_low": -0.0134,
+      "ci95_high": 0.0137,
+      "p_gt_zero": 0.508,
+      "sig95": false,
+      "label": "2/3 East"
+    },
+    {
+      "n": 227,
+      "rho_west": 0.1881,
+      "rho_west_rev": 0.1852,
+      "delta_rho": -0.0029,
+      "ci95_low": -0.0157,
+      "ci95_high": 0.0095,
+      "p_gt_zero": 0.3225,
+      "sig95": false,
+      "label": "1/3 East"
+    }
+  ],
+  "by_era": [
+    {
+      "n": 80,
+      "rho_west": 0.5961,
+      "rho_west_rev": 0.6043,
+      "delta_rho": 0.0082,
+      "ci95_low": -0.0482,
+      "ci95_high": 0.0737,
+      "p_gt_zero": 0.6005,
+      "sig95": false,
+      "label": "<2010"
+    },
+    {
+      "n": 213,
+      "rho_west": 0.7713,
+      "rho_west_rev": 0.7769,
+      "delta_rho": 0.0056,
+      "ci95_low": -0.007,
+      "ci95_high": 0.0182,
+      "p_gt_zero": 0.81,
+      "sig95": false,
+      "label": "2010–2016"
+    },
+    {
+      "n": 384,
+      "rho_west": 0.6593,
+      "rho_west_rev": 0.6508,
+      "delta_rho": -0.0086,
+      "ci95_low": -0.0232,
+      "ci95_high": 0.0058,
+      "p_gt_zero": 0.1185,
+      "sig95": false,
+      "label": "2017–2020"
+    },
+    {
+      "n": 279,
+      "rho_west": 0.5851,
+      "rho_west_rev": 0.5753,
+      "delta_rho": -0.0098,
+      "ci95_low": -0.0313,
+      "ci95_high": 0.0122,
+      "p_gt_zero": 0.1895,
+      "sig95": false,
+      "label": "2021–2023"
+    },
+    {
+      "n": 312,
+      "rho_west": 0.5906,
+      "rho_west_rev": 0.5753,
+      "delta_rho": -0.0153,
+      "ci95_low": -0.0326,
+      "ci95_high": 0.0035,
+      "p_gt_zero": 0.0545,
+      "sig95": false,
+      "label": "2024–2026"
+    }
+  ],
+  "by_members": [
+    {
+      "n": 782,
+      "rho_west": 0.5064,
+      "rho_west_rev": 0.4974,
+      "delta_rho": -0.009,
+      "ci95_low": -0.0183,
+      "ci95_high": 0.0004,
+      "p_gt_zero": 0.0305,
+      "sig95": false,
+      "label": "<150K"
+    },
+    {
+      "n": 296,
+      "rho_west": 0.7045,
+      "rho_west_rev": 0.7385,
+      "delta_rho": 0.0341,
+      "ci95_low": 0.0159,
+      "ci95_high": 0.0559,
+      "p_gt_zero": 1.0,
+      "sig95": true,
+      "label": "150K–400K"
+    },
+    {
+      "n": 170,
+      "rho_west": 0.7912,
+      "rho_west_rev": 0.7879,
+      "delta_rho": -0.0033,
+      "ci95_low": -0.0359,
+      "ci95_high": 0.0261,
+      "p_gt_zero": 0.4325,
+      "sig95": false,
+      "label": "400K–1M"
+    },
+    {
+      "n": 20,
+      "rho_west": 0.8767,
+      "rho_west_rev": 0.9429,
+      "delta_rho": 0.0662,
+      "ci95_low": -0.0548,
+      "ci95_high": 0.2468,
+      "p_gt_zero": 0.8205,
+      "sig95": false,
+      "label": ">1M"
+    }
+  ],
+  "by_east_votes": [
+    {
+      "n": 331,
+      "rho_west": 0.3073,
+      "rho_west_rev": 0.3056,
+      "delta_rho": -0.0017,
+      "ci95_low": -0.0159,
+      "ci95_high": 0.0121,
+      "p_gt_zero": 0.4025,
+      "sig95": false,
+      "label": "<2 000 votes"
+    },
+    {
+      "n": 455,
+      "rho_west": 0.5899,
+      "rho_west_rev": 0.5761,
+      "delta_rho": -0.0138,
+      "ci95_low": -0.0275,
+      "ci95_high": -0.0003,
+      "p_gt_zero": 0.022,
+      "sig95": false,
+      "label": "2K–10K votes"
+    },
+    {
+      "n": 370,
+      "rho_west": 0.7076,
+      "rho_west_rev": 0.7364,
+      "delta_rho": 0.0288,
+      "ci95_low": 0.0098,
+      "ci95_high": 0.0486,
+      "p_gt_zero": 0.9985,
+      "sig95": true,
+      "label": "10K–40K votes"
+    },
+    {
+      "n": 112,
+      "rho_west": 0.7005,
+      "rho_west_rev": 0.7616,
+      "delta_rho": 0.0611,
+      "ci95_low": 0.0096,
+      "ci95_high": 0.1151,
+      "p_gt_zero": 0.9915,
+      "sig95": true,
+      "label": ">40K votes"
+    }
+  ],
+  "by_review_signal": [
+    {
+      "n": 1015,
+      "rho_west": 0.6889,
+      "rho_west_rev": 0.6965,
+      "delta_rho": 0.0076,
+      "ci95_low": -0.0012,
+      "ci95_high": 0.0163,
+      "p_gt_zero": 0.9535,
+      "sig95": false,
+      "label": "Has non-zero rev_adj"
+    },
+    {
+      "n": 253,
+      "rho_west": 0.3335,
+      "rho_west_rev": 0.3335,
+      "delta_rho": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "p_gt_zero": 0.0,
+      "sig95": false,
+      "label": "Zero/thin rev_adj"
+    },
+    {
+      "n": 1006,
+      "rho_west": 0.6905,
+      "rho_west_rev": 0.6987,
+      "delta_rho": 0.0082,
+      "ci95_low": -0.0011,
+      "ci95_high": 0.0173,
+      "p_gt_zero": 0.9585,
+      "sig95": false,
+      "label": "Has LLM ABSA"
+    }
+  ]
+}
