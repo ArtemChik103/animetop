@@ -44,9 +44,10 @@ jobs:
 
       - name: Verify zero double base prefixes and zero dead .jpg poster refs
         run: |
-          python -c "
+          python - <<'EOF'
           import os, re, sys
           bad = []
+          pat = re.compile(r'(?:^|["\x27(=,\s]|/animetop)/posters/\d+\.jpg')
           for root, _, files in os.walk('dist'):
               for fn in files:
                   if not fn.endswith(('.html', '.json', '.js', '.xml')):
@@ -55,7 +56,7 @@ jobs:
                   txt = open(fp, encoding='utf-8', errors='ignore').read()
                   if '/animetop/animetop/' in txt:
                       bad.append(f'DOUBLE_BASE: {fp}')
-                  if re.search(r'(?:^|["\x27(=,\s]|/animetop)/posters/\d+\.jpg', txt):
+                  if pat.search(txt):
                       bad.append(f'DEAD_JPG: {fp}')
           if bad:
               print('\n'.join(bad[:20]))
@@ -63,7 +64,7 @@ jobs:
           cat_kb = os.path.getsize('dist/catalog/index.html') / 1024.0
           print(f'Subpath OK! /catalog/index.html = {cat_kb:.1f} KB')
           assert cat_kb < 700, f'Catalog HTML regressed too large: {cat_kb:.1f} KB'
-          "
+          EOF
           ASTRO_BASE=/animetop/ python scripts/check_dist_links.py dist
 
       - name: Build normal root bundle for Playwright E2E tests
