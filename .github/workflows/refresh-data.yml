@@ -50,8 +50,8 @@ jobs:
       - name: Polite AniDB small backfill (fresh seasonal titles crossing vote gate)
         run: python scripts/fetch_anidb_cache.py --limit 15 || true
 
-      - name: Polite Bangumi backfill (missing matches in catalog)
-        run: python scripts/fetch_bangumi_cache.py || true
+      - name: Polite Bangumi backfill (bounded per weekly run)
+        run: python scripts/fetch_bangumi_cache.py --limit 30 || true
 
       - name: Refresh Winter 2027 radar & evaluate t=0 predictions if aired
         run: |

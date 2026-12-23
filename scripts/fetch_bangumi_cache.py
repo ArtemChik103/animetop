@@ -1,5 +1,6 @@
 """Fetch and cache real Bangumi scores and vote counts for all 12 collections via api.bgm.tv."""
 
+import argparse
 import concurrent.futures
 import datetime
 import glob
@@ -221,6 +222,10 @@ def fetch_one(item: Dict[str, Any], al_cache: Dict[str, Any]) -> Tuple[str, Opti
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int, default=0, help="Max missing titles to query (0 = all)")
+    args = ap.parse_args()
+
     with open(AL_CACHE_PATH, encoding="utf-8") as f:
         al_cache = json.load(f)
 
@@ -238,6 +243,8 @@ def main() -> None:
                     unique_items[mid] = it
 
     missing = [it for mid, it in unique_items.items() if mid not in cache]
+    if args.limit and args.limit > 0:
+        missing = missing[: args.limit]
     print(f"Unique collection titles: {len(unique_items)}, cached: {len(cache)}, to fetch: {len(missing)}", flush=True)
 
     done = 0
