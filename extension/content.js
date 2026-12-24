@@ -17,6 +17,7 @@
   let cachedLookup = null;
   let cachedAlLookup = null;
   let cachedEastLookup = { bangumi: {}, anidb: {}, filmarks: {} };
+  let cachedReadingLookup = { mal: {}, anilist: {} };
   let activePreset = 'c';
   let activeLang = 'en';
   let hideLowConf = false;
@@ -631,6 +632,7 @@
       cachedLookup = resp.lookup || {};
       cachedAlLookup = resp.alLookup || {};
       cachedEastLookup = resp.eastLookup || { bangumi: {}, anidb: {}, filmarks: {} };
+      cachedReadingLookup = resp.readingLookup || { mal: {}, anilist: {} };
       activePreset = resp.preset || 'c';
       activeLang = resp.lang === 'ru' ? 'ru' : 'en';
       hideLowConf = Boolean(resp.hideLowConf);
@@ -640,6 +642,62 @@
     } catch {
       return false;
     }
+  }
+
+  function parseReadingIdFromUrl(urlStr) {
+    try {
+      const u = new URL(urlStr, location.origin);
+      const site = detectSite(u.hostname);
+      if (!site) return null;
+      const path = u.pathname;
+      if (site === 'mal') {
+        const m = path.match(/^\/manga\/(\d+)(?:\/|$)/);
+        return m ? { source: 'mal', id: m[1], path } : null;
+      }
+      if (site === 'anilist') {
+        const m = path.match(/^\/manga\/(\d+)(?:\/|$)/);
+        return m ? { source: 'anilist', id: m[1], path } : null;
+      }
+      if (site === 'shikimori') {
+        const m = path.match(/^\/(?:mangas|ranobe)\/[a-z]?(\d+)(?:[-/]|$)/i);
+        return m ? { source: 'mal', id: m[1], path } : null;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
+  function renderReadingCard(row) {
+    removePageCard();
+    const host = document.createElement('div');
+    host.id = PAGE_HOST_ID;
+    host.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:2147483640;font-family:system-ui,-apple-system,sans-serif;';
+    const sh = host.attachShadow({ mode: 'open' });
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'background:#0f172a;color:#f8fafc;border:1px solid #f59e0b;border-radius:14px;padding:12px 14px;min-width:220px;box-shadow:0 12px 30px rgba(0,0,0,0.45);font-size:12px;';
+    const top = document.createElement('div');
+    top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#fbbf24;text-transform:uppercase;font-size:10px;letter-spacing:0.06em;';
+    top.textContent = `Reading CQI • ${row.cat || 'manga'}`;
+    const score = document.createElement('div');
+    score.style.cssText = 'font-size:24px;font-weight:900;color:#34d399;margin-top:4px;font-family:monospace;';
+    score.textContent = Number(row.cqi || 0).toFixed(2);
+    const meta = document.createElement('div');
+    meta.style.cssText = 'color:#cbd5e1;font-size:11px;margin-top:3px;font-family:monospace;';
+    const parts = [`conf: ${row.conf || 'low'}`];
+    if (row.ref != null) parts.push(`ref: ${Number(row.ref).toFixed(2)}`);
+    if (row.drop != null) parts.push(`drop: ${(Number(row.drop) * 100).toFixed(1)}%`);
+    if (row.anime != null) parts.push(`anime: ${Number(row.anime).toFixed(2)}`);
+    meta.textContent = parts.join(' • ');
+    const link = document.createElement('a');
+    link.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}reading/${row.id}/`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = activeLang === 'en' ? 'Open Reading Profile →' : 'Открыть профиль Reading →';
+    link.style.cssText = 'display:inline-block;margin-top:8px;color:#38bdf8;font-weight:700;font-size:11px;text-decoration:none;';
+    wrap.append(top, score, meta, link);
+    sh.appendChild(wrap);
+    document.documentElement.appendChild(host);
   }
 
   async function inspectCurrentPage(force = false) {
@@ -657,7 +715,15 @@
       await new Promise((resolve) => requestAnimationFrame(resolve));
       renderPageCard(resolved.malId, resolved.entry);
     } else {
-      removePageCard();
+      const rParsed = parseReadingIdFromUrl(url);
+      const rRow = rParsed && !SUBROUTE_RE.test(rParsed.path || '')
+        ? (rParsed.source === 'anilist' ? cachedReadingLookup?.anilist?.[rParsed.id] : cachedReadingLookup?.mal?.[rParsed.id])
+        : null;
+      if (rRow) {
+        renderReadingCard(rRow);
+      } else {
+        removePageCard();
+      }
     }
     maybeInjectMalTopSortButton();
     annotateVisibleLinks();

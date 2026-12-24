@@ -32,6 +32,11 @@ CANDIDATE_FILE_MAP: Dict[str, str] = {
     "2007-year": "candidates_2007_year.json",
     "2006-year": "candidates_2006_year.json",
     "2005-year": "candidates_2005_year.json",
+    "2004-year": "candidates_2004_year.json",
+    "2003-year": "candidates_2003_year.json",
+    "2002-year": "candidates_2002_year.json",
+    "2001-year": "candidates_2001_year.json",
+    "2000-year": "candidates_2000_year.json",
 }
 
 ANNUAL_DESCRIPTIONS_RU: Dict[int, str] = {
@@ -57,6 +62,11 @@ ANNUAL_DESCRIPTIONS_RU: Dict[int, str] = {
     2007: "Итоговый рейтинг 2007 года: Гуррен-Лаганн, Мононоке, Кланнад, Баккано!, Кайдзи, Клеймор, Тёмный дворецкий, Пять сантиметров в секунду.",
     2006: "Итоговый рейтинг 2006 года: Код Гиас, Тетрадь смерти, Гинтама, Меланхолия Харухи Судзумии, Паприка, Добро пожаловать в NHK, Девочка, покорившая время, Чёрная лагуна.",
     2005: "Итоговый рейтинг 2005 года: Мушиши, Ария, Первый шаг, Эврика 7, Радужный шум, Клуб свиданий, Кровь+, Мед и клевер, Адская девочка.",
+    2004: "Итоговый рейтинг 2004 года: Монстр, Самурай Чамплу, Блич, Ганкуцуо, Как я влюбилась в сестру, Ходячий замок, Бек, Парад, Школьный переполох.",
+    2003: "Итоговый рейтинг 2003 года: Стальной алхимик (2003), Кино: Прекрасный мир, Технолайз, Планэтес, Кристофер, Last Exile, Девочка-стрелок.",
+    2002: "Итоговый рейтинг 2002 года: Призрак в доспехах: Синдром одиночки, Союз Серокрылых, Наруто, Князь тьмы с задней парты, Адзуманга, 12 королевств, Голоса далёкой звезды.",
+    2001: "Итоговый рейтинг 2001 года: Унесённые призраками, Корзинка фруктов, Шаман Кинг, Хеллсинг, Ковбой Бибоп: Фильм, Хикару и го, Инициал Д 3.",
+    2000: "Итоговый рейтинг 2000 года: Фури-Кури (FLCL), Hajime no Ippo, Инуяся, Бугипоп, Вампир Охотник D, Эскафлон: Фильм, Ю-Ги-О!.",
 }
 
 EN_MANIFEST_MAP: Dict[str, tuple[str, str, str]] = {
@@ -87,6 +97,11 @@ EN_MANIFEST_MAP: Dict[str, tuple[str, str, str]] = {
     "2007-year": ("2007 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2007: Gurren Lagann, Mononoke, Baccano!, Clannad, Kaiji, 5 Centimeters per Second, and Darker than Black."),
     "2006-year": ("2006 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2006: Code Geass, Death Note, Gintama, Haruhi Suzumiya, Welcome to the NHK, Paprika, and Black Lagoon."),
     "2005-year": ("2005 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2005: Mushishi, ARIA The ANIMATION, Eureka Seven, Honey and Clover, Kino's Journey, and Hell Girl."),
+    "2004-year": ("2004 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2004: Monster, Samurai Champloo, Howl's Moving Castle, Gankutsuou, Beck, and Paranoia Agent."),
+    "2003-year": ("2003 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2003: Fullmetal Alchemist (2003), Kino's Journey, Planetes, Texhnolyze, Last Exile, and Gunslinger Girl."),
+    "2002-year": ("2002 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2002: Ghost in the Shell: SAC, Haibane Renmei, The Twelve Kingdoms, Azumanga Daioh, Naruto, and Voices of a Distant Star."),
+    "2001-year": ("2001 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2001: Spirited Away, Cowboy Bebop Movie, Hikaru no Go, Fruits Basket, Hellsing, and Millennium Actress."),
+    "2000-year": ("2000 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2000: FLCL, Hajime no Ippo, Vampire Hunter D: Bloodlust, Boogiepop Phantom, and Inuyasha."),
     "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-130 anime of the 2010s by Honest CQI (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
     "era-2000s": ("2000–2009 Era", "Cult 2000s", "Top-50 classics of the 2000s (Clannad: After Story, FMA: Brotherhood, Monster, NANA, Gintama, Gurren Lagann, Mushishi, Code Geass)."),
     "era-classic": ("1970–1999 Classics", "Foundations", "Top-30 timeless classics before 2000 (LoGH, Ashita no Joe 2, Cowboy Bebop, GTO, Berserk, End of Evangelion, Utena)."),
@@ -175,7 +190,7 @@ def build_main_collection_specs() -> List[Dict[str, Any]]:
         },
     ]
 
-    for yr in range(2026, 2004, -1):
+    for yr in range(2026, 1999, -1):
         specs.append({
             "id": f"{yr}-year",
             "file_name": f"year_{yr}.json",

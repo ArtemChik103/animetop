@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ReadingCatalogView from '../../components/ReadingCatalogView.svelte';
+import SourceVsAnimeHub from '../../components/SourceVsAnimeHub.svelte';
 import readingCatalog from '../../../public/data/reading_catalog.json';
 import readingManifest from '../../../public/data/reading_manifest.json';
 
@@ -45,5 +46,7 @@ const initialItems = readingCatalog.slice(0, 60);
     </div>
 
     <ReadingCatalogView client:load {initialItems} manifest={readingManifest} lang="en" {basePrefix} />
+
+    <SourceVsAnimeHub client:load items={readingCatalog} lang="en" {basePrefix} />
   </main>
 </Layout>

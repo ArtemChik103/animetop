@@ -1,12 +1,14 @@
 const API_BASE = 'https://artemchik103.github.io/animetop/api/v1';
+const READING_LOOKUP_URL = 'https://artemchik103.github.io/animetop/data/reading_lookup.json';
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
-const SCHEMA_VERSION = 7;
+const SCHEMA_VERSION = 8;
 
 async function fetchAndCacheData(force = false) {
   const stored = await chrome.storage.local.get([
     'cqiLookup',
     'alLookup',
     'eastLookup',
+    'readingLookup',
     'updatedAt',
     'schemaVersion',
     'preset',
@@ -23,12 +25,14 @@ async function fetchAndCacheData(force = false) {
   const now = Date.now();
   const hasValidAl = stored.alLookup && Object.keys(stored.alLookup).length > 50;
   const hasValidEast = stored.eastLookup && stored.eastLookup.bangumi && Object.keys(stored.eastLookup.bangumi).length > 50;
+  const hasValidReading = stored.readingLookup && stored.readingLookup.mal && Object.keys(stored.readingLookup.mal).length > 20;
   if (
     !force &&
     stored.schemaVersion === SCHEMA_VERSION &&
     stored.cqiLookup &&
     hasValidAl &&
     hasValidEast &&
+    hasValidReading &&
     stored.updatedAt &&
     now - stored.updatedAt < CACHE_TTL_MS
   ) {
@@ -36,6 +40,7 @@ async function fetchAndCacheData(force = false) {
       lookup: stored.cqiLookup,
       alLookup: stored.alLookup,
       eastLookup: stored.eastLookup,
+      readingLookup: stored.readingLookup,
       updatedAt: stored.updatedAt,
       preset,
       lang,
@@ -46,10 +51,11 @@ async function fetchAndCacheData(force = false) {
     };
   }
 
-  const [lookupRes, alRes, eastRes] = await Promise.all([
+  const [lookupRes, alRes, eastRes, readingRes] = await Promise.all([
     fetch(`${API_BASE}/lookup.json`, { cache: 'no-store' }),
     fetch(`${API_BASE}/anilist-lookup.json`, { cache: 'no-store' }),
     fetch(`${API_BASE}/east-lookup.json`, { cache: 'no-store' }),
+    fetch(READING_LOOKUP_URL, { cache: 'no-store' }),
   ]);
   if (!lookupRes.ok) {
     throw new Error(`API HTTP ${lookupRes.status}`);
@@ -57,10 +63,12 @@ async function fetchAndCacheData(force = false) {
   const lookup = await lookupRes.json();
   const alLookup = alRes.ok ? await alRes.json() : {};
   const eastLookup = eastRes.ok ? await eastRes.json() : { bangumi: {}, anidb: {}, filmarks: {} };
+  const readingLookup = readingRes.ok ? await readingRes.json() : { mal: {}, anilist: {} };
   await chrome.storage.local.set({
     cqiLookup: lookup,
     alLookup,
     eastLookup,
+    readingLookup,
     updatedAt: now,
     schemaVersion: SCHEMA_VERSION,
   });
@@ -68,6 +76,7 @@ async function fetchAndCacheData(force = false) {
     lookup,
     alLookup,
     eastLookup,
+    readingLookup,
     updatedAt: now,
     preset,
     lang,

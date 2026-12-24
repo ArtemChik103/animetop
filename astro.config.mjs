@@ -241,6 +241,21 @@ function optimizeDistAssets() {
             const svgBadge = `<svg xmlns="http://www.w3.org/2000/svg" width="182" height="20" role="img" aria-label="Honest CQI: ${cqiStr}"><rect width="88" height="20" rx="4" fill="#1e293b"/><rect x="84" width="98" height="20" rx="4" fill="${rightColor}"/><rect x="84" width="6" height="20" fill="${rightColor}"/><g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" font-weight="600"><text x="43" y="14">Honest CQI</text><text x="133" y="14">${cqiStr} (${dStr})</text></g></svg>`;
             fs.writeFileSync(path.join(badgeDir, `${mid}.svg`), svgBadge, 'utf-8');
           }
+          // Emit Reading Edition SVG badges into dist/badge/reading-{id}.svg
+          const readingCatPath = path.resolve('public/data/reading_catalog.json');
+          if (fs.existsSync(readingCatPath)) {
+            const rItems = JSON.parse(fs.readFileSync(readingCatPath, 'utf-8'));
+            for (const it of rItems) {
+              const rid = String(it.id || '');
+              if (!rid) continue;
+              const sc = Number(it.cqi_rank ?? it.cqi ?? 0);
+              if (sc <= 0) continue;
+              const scStr = sc.toFixed(2);
+              const rightCol = sc >= 8.5 ? '#059669' : sc >= 8.0 ? '#0891b2' : sc >= 7.5 ? '#4f46e5' : '#d97706';
+              const rSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="20" role="img" aria-label="Reading CQI: ${scStr}"><rect width="88" height="20" rx="4" fill="#1e293b"/><rect x="84" width="60" height="20" rx="4" fill="${rightCol}"/><rect x="84" width="6" height="20" fill="${rightCol}"/><g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" font-weight="600"><text x="43" y="14">Reading CQI</text><text x="114" y="14">${scStr}</text></g></svg>`;
+              fs.writeFileSync(path.join(badgeDir, `reading-${rid}.svg`), rSvg, 'utf-8');
+            }
+          }
 
           // Emit exact eastern-platform ID -> MAL ID lookup (Bangumi, AniDB, Filmarks)
           const eastLookup = { bangumi: {}, anidb: {}, filmarks: {} };

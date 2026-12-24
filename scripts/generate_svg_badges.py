@@ -1,0 +1,124 @@
+"""
+Generates compact, self-contained embeddable SVG badges (`public/badge/<mal_id>.svg`)
+for every anime in `public/data/catalog_index.json`, plus Reading Edition badges
+(`public/badge/reading-<id>.svg`) for `public/data/reading_catalog.json`.
+
+Usage in GitHub READMEs / Shikimori / forums:
+  ![Honest CQI](https://artemchik103.github.io/animetop/badge/820.svg)
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from typing import Any, Dict, List
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CATALOG_PATH = os.path.join(BASE_DIR, "public", "data", "catalog_index.json")
+READING_PATH = os.path.join(BASE_DIR, "public", "data", "reading_catalog.json")
+OUT_DIR = os.path.join(BASE_DIR, "public", "badge")
+
+
+def _score_color(score: float) -> str:
+    if score >= 8.8:
+        return "#10b981"  # emerald
+    if score >= 8.3:
+        return "#06b6d4"  # cyan
+    if score >= 7.8:
+        return "#6366f1"  # indigo
+    if score >= 7.2:
+        return "#f59e0b"  # amber
+    return "#64748b"  # slate
+
+
+def _render_badge(label: str, value: str, color: str) -> str:
+    lw = max(72, int(len(label) * 6.8 + 16))
+    vw = max(48, int(len(value) * 7.2 + 16))
+    tw = lw + vw
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{tw}" height="20" role="img" aria-label="{label}: {value}">'
+        f'<linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#fff" stop-opacity=".12"/>'
+        f'<stop offset="1" stop-opacity=".12"/></linearGradient>'
+        f'<clipPath id="r"><rect width="{tw}" height="20" rx="4" fill="#fff"/></clipPath>'
+        f'<g clip-path="url(#r)">'
+        f'<rect width="{lw}" height="20" fill="#1e293b"/>'
+        f'<rect x="{lw}" width="{vw}" height="20" fill="{color}"/>'
+        f'<rect width="{tw}" height="20" fill="url(#s)"/>'
+        f'</g>'
+        f'<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" font-weight="700">'
+        f'<text x="{lw / 2:.1f}" y="14">{label}</text>'
+        f'<text x="{lw + vw / 2:.1f}" y="14">{value}</text>'
+        f'</g></svg>'
+    )
+
+
+def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--write-svgs", action="store_true", help="Also emit SVG files to public/badge/ (astro.config.mjs emits dist/badge/ at build time)")
+    args = ap.parse_args()
+    anime_count = 0
+    reading_count = 0
+    if args.write_svgs:
+        os.makedirs(OUT_DIR, exist_ok=True)
+        if os.path.exists(CATALOG_PATH):
+            items: List[Dict[str, Any]] = json.load(open(CATALOG_PATH, encoding="utf-8"))
+            for it in items:
+                mid = str(it.get("mal_id") or it.get("id") or "")
+                if not mid.isdigit():
+                    continue
+                raw_sc = it.get("cqi_rank")
+                sc = float(raw_sc) if raw_sc is not None else float(it.get("cqi") or 0.0)
+                if sc <= 0:
+                    continue
+                conf = str(it.get("confidence_tier") or "low")
+                svg = _render_badge("Honest CQI", f"{sc:.2f} {conf[0].upper()}", _score_color(sc))
+                with open(os.path.join(OUT_DIR, f"{mid}.svg"), "w", encoding="utf-8") as f:
+                    f.write(svg)
+                anime_count += 1
+        if os.path.exists(READING_PATH):
+            r_items_s: List[Dict[str, Any]] = json.load(open(READING_PATH, encoding="utf-8"))
+            for it in r_items_s:
+                rid = str(it.get("id") or "")
+                if not rid:
+                    continue
+                raw_sc = it.get("cqi_rank")
+                sc = float(raw_sc) if raw_sc is not None else float(it.get("cqi") or 0.0)
+                if sc <= 0:
+                    continue
+                svg = _render_badge("Reading CQI", f"{sc:.2f}", _score_color(sc))
+                with open(os.path.join(OUT_DIR, f"reading-{rid}.svg"), "w", encoding="utf-8") as f:
+                    f.write(svg)
+                reading_count += 1
+
+    # Also build a compact lookup JSON for browser extension v1.9.0 Reading Edition badges
+    lookup_out = os.path.join(BASE_DIR, "public", "data", "reading_lookup.json")
+    if os.path.exists(READING_PATH):
+        r_items = json.load(open(READING_PATH, encoding="utf-8"))
+        by_mal: Dict[str, Any] = {}
+        by_al: Dict[str, Any] = {}
+        for it in r_items:
+            row = {
+                "id": it["id"],
+                "cqi": round(float(it.get("cqi_rank") or it.get("cqi") or 0), 2),
+                "cat": it.get("reading_category"),
+                "conf": it.get("confidence_tier"),
+                "ref": it.get("ref_score"),
+                "drop": it.get("drop_rate"),
+                "anime": it.get("anime_adaptation", {}).get("cqi_rank") if isinstance(it.get("anime_adaptation"), dict) else None,
+            }
+            if it.get("mal_id"):
+                by_mal[str(it["mal_id"])] = row
+            if it.get("anilist_id"):
+                by_al[str(it["anilist_id"])] = row
+        with open(lookup_out, "w", encoding="utf-8") as lf:
+            json.dump({"mal": by_mal, "anilist": by_al}, lf, ensure_ascii=False, separators=(",", ":"))
+
+    print(f"[OK] Generated {anime_count} anime + {reading_count} reading SVG badges in public/badge/ + reading_lookup.json")
+
+
+if __name__ == "__main__":
+    main()

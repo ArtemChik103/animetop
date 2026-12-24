@@ -1,45 +1,45 @@
 {
   "total_cache_entries": 1557,
-  "v2_matched_in_catalog": 1465,
-  "ref_mal_omitted_count": 1465,
+  "v2_matched_in_catalog": 1464,
+  "ref_mal_omitted_count": 1464,
   "correlations": {
-    "spearman_absa_vs_mal": 0.2742,
-    "spearman_absa_vs_cqi_rank": 0.46,
-    "spearman_absa_vs_rev_adj": 0.5132
+    "spearman_absa_vs_mal": 0.2733,
+    "spearman_absa_vs_cqi_rank": 0.4607,
+    "spearman_absa_vs_rev_adj": 0.514
   },
   "axis_stats": {
     "plot": {
-      "count": 1444,
+      "count": 1443,
       "null_pct": 1.4,
-      "mean": 7.78,
-      "std": 1.178,
+      "mean": 7.782,
+      "std": 1.177,
       "median": 8.0
     },
     "animation": {
-      "count": 1128,
+      "count": 1127,
       "null_pct": 23.0,
-      "mean": 8.278,
-      "std": 0.896,
+      "mean": 8.277,
+      "std": 0.897,
       "median": 8.5
     },
     "sound": {
-      "count": 779,
-      "null_pct": 46.8,
+      "count": 778,
+      "null_pct": 46.9,
       "mean": 8.279,
       "std": 0.819,
       "median": 8.5
     },
     "characters": {
-      "count": 1362,
+      "count": 1361,
       "null_pct": 7.0,
-      "mean": 8.164,
-      "std": 1.073,
+      "mean": 8.166,
+      "std": 1.07,
       "median": 8.5
     },
     "pacing": {
-      "count": 1195,
+      "count": 1194,
       "null_pct": 18.4,
-      "mean": 7.433,
+      "mean": 7.434,
       "std": 1.032,
       "median": 7.5
     }
@@ -52,10 +52,10 @@
       "gap_absa_minus_mal": 0.121
     },
     "decade_2010s": {
-      "n": 606,
-      "mean_absa": 7.971,
-      "mean_mal": 7.723,
-      "gap_absa_minus_mal": 0.248
+      "n": 605,
+      "mean_absa": 7.973,
+      "mean_mal": 7.724,
+      "gap_absa_minus_mal": 0.249
     },
     "era_2020_2024": {
       "n": 377,

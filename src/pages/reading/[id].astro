@@ -1,0 +1,167 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import readingCatalog from '../../../public/data/reading_catalog.json';
+
+export async function getStaticPaths() {
+  return (readingCatalog as any[]).map((item) => ({
+    params: { id: String(item.id) },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props as { item: any };
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const posterSrc = item.poster ? `${basePrefix}${item.poster}` : '';
+const adapt = item.anime_adaptation;
+const platEntries = Object.entries(item.platforms || {}).filter(([, v]: [string, any]) => v && Number(v.score) > 0);
+---
+
+<Layout
+  title={`${item.ru || item.en} — Honest CQI ${Number(item.cqi_rank || item.cqi || 0).toFixed(2)} | Reading Edition`}
+  description={`Кросс-платформенный профиль ${item.en} (${item.reading_category}): Honest CQI ${Number(item.cqi_rank || item.cqi || 0).toFixed(2)}, confidence ${item.confidence_tier}, наблюдённые платформы ${(item.observed_platforms || []).join(', ')}.`}
+  ogImage={`${basePrefix}/og/catalog.jpg`}
+  alternates={{ ru: `${basePrefix}/reading/${item.id}/`, en: `${basePrefix}/en/reading/${item.id}/` }}
+>
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href={`${basePrefix}/reading/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← Reading Edition</a>
+        <a href={`${basePrefix}/reading/#source-vs-anime`} class="rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Первоисточник vs Аниме</a>
+      </div>
+      <a href={`${basePrefix}/en/reading/${item.id}/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">EN</a>
+    </div>
+
+    <article class="rounded-3xl border border-slate-800 bg-slate-900/90 p-6 sm:p-8 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div class="md:col-span-4 space-y-3">
+        {posterSrc && (
+          <img
+            src={posterSrc}
+            alt={item.en}
+            width="320"
+            height="460"
+            class="w-full rounded-2xl border border-slate-800 object-cover shadow-lg aspect-[2/3]"
+          />
+        )}
+        <div class="flex flex-wrap gap-1.5" id="reading-status-controls" data-id={String(item.id)} data-title={item.en} data-cat={item.reading_category}>
+          <button type="button" data-status="Reading" class="rd-btn flex-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 hover:border-cyan-400 cursor-pointer">Читаю</button>
+          <button type="button" data-status="Plan to Read" class="rd-btn flex-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 hover:border-amber-400 cursor-pointer">В планы</button>
+          <button type="button" data-status="Completed" class="rd-btn flex-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 hover:border-emerald-400 cursor-pointer">Прочитано</button>
+        </div>
+      </div>
+
+      <div class="md:col-span-8 space-y-5">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+            <span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-amber-300 font-bold uppercase">{item.reading_category}</span>
+            <span class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-slate-300">#{item.global_rank}</span>
+            <span class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-slate-300">{item.country} • {item.status}</span>
+            <span class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 {item.confidence_tier === 'high' ? 'text-emerald-300' : item.confidence_tier === 'medium' ? 'text-cyan-300' : 'text-amber-300'}">conf: {item.confidence_tier}</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black text-white">{item.ru || item.en}</h1>
+          {item.ru && item.ru !== item.en && <p class="text-sm text-slate-400">{item.en}</p>}
+          {item.native && <p class="text-xs font-mono text-slate-400">{item.native}</p>}
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+            <div class="text-[10px] text-slate-400">CQI Rank</div>
+            <div class="text-2xl font-black text-emerald-400">{Number(item.cqi_rank || item.cqi || 0).toFixed(2)}</div>
+            <div class="text-[9px] text-slate-400">95% CI [{item.ci_95?.[0]}, {item.ci_95?.[1]}]</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+            <div class="text-[10px] text-slate-400">Ref Score</div>
+            <div class="text-2xl font-black text-white">{Number(item.ref_score || 0).toFixed(2)}</div>
+            <div class="text-[9px] {Number(item.delta_vs_ref || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">Δ {Number(item.delta_vs_ref || 0) >= 0 ? '+' : ''}{Number(item.delta_vs_ref || 0).toFixed(2)}</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+            <div class="text-[10px] text-slate-400">Drop Rate</div>
+            <div class="text-lg font-black text-slate-200">{item.drop_rate != null ? `${(item.drop_rate * 100).toFixed(1)}%` : '—'}</div>
+            <div class="text-[9px] text-slate-400">ret_adj {item.ret_adj >= 0 ? '+' : ''}{item.ret_adj}</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+            <div class="text-[10px] text-slate-400">Объём</div>
+            <div class="text-sm font-bold text-slate-200 mt-1">
+              {item.volumes ? `${item.volumes} т.` : ''} {item.chapters ? `${item.chapters} гл.` : ''}
+              {!item.volumes && !item.chapters ? (item.year || '—') : ''}
+            </div>
+            <div class="text-[9px] text-slate-400">status_adj {item.status_adj >= 0 ? '+' : ''}{item.status_adj}</div>
+          </div>
+        </div>
+
+        <!-- Observed Platform Scores -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 space-y-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">Наблюдённые платформы ({platEntries.length})</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs">
+            {platEntries.map(([pk, pv]: [string, any]) => (
+              <div class="rounded-lg border border-slate-800 bg-slate-900/90 p-2.5">
+                <div class="text-[10px] uppercase text-slate-400">{pk}</div>
+                <div class="text-lg font-black text-white">{Number(pv.score).toFixed(2)}</div>
+                <div class="text-[9px] text-cyan-300">z={item.z_scores?.[pk] ?? '—'} {pv.votes ? `• ${Number(pv.votes).toLocaleString('en-US')}` : ''}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {adapt && (
+          <a href={`${basePrefix}/anime/${adapt.mal_id}/`} class="block rounded-2xl border border-cyan-700/50 bg-cyan-950/30 hover:bg-cyan-950/50 p-4 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Аниме-адаптация в AnimeTop</div>
+                <div class="text-sm font-black text-white mt-0.5">{adapt.ru || adapt.en} ({adapt.year || '—'})</div>
+              </div>
+              <div class="font-mono text-right">
+                <div class="text-lg font-black text-cyan-300">CQI {Number(adapt.cqi_rank).toFixed(2)}</div>
+                <div class="text-[11px] font-bold {Number(item.adaptation_delta ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+                  Аниме − Книга: {Number(item.adaptation_delta ?? 0) >= 0 ? '+' : ''}{Number(item.adaptation_delta ?? 0).toFixed(2)}
+                </div>
+              </div>
+            </div>
+          </a>
+        )}
+
+        {(item.genres?.length || item.tags_top?.length) && (
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            {(item.genres || []).map((g: string) => (
+              <span class="rounded-md border border-slate-700 bg-slate-950 px-2 py-0.5 text-slate-300">{g}</span>
+            ))}
+            {(item.tags_top || []).map((t: string) => (
+              <span class="rounded-md border border-indigo-800/50 bg-indigo-950/40 px-2 py-0.5 text-indigo-200">{t}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </article>
+  </main>
+
+  <script is:inline>
+    (function () {
+      const box = document.getElementById('reading-status-controls');
+      if (!box) return;
+      const KEY = 'animetop_reading_list_v1';
+      const id = box.dataset.id || '';
+      const title = box.dataset.title || '';
+      const cat = box.dataset.cat || '';
+      const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{"entries":{}}'); } catch { return { entries: {} }; } };
+      const paint = () => {
+        const cur = (load().entries || {})[id]?.status || '';
+        box.querySelectorAll('.rd-btn').forEach((b) => {
+          const active = b.dataset.status === cur;
+          b.className = 'rd-btn flex-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold cursor-pointer ' + (active ? 'border-emerald-400 bg-emerald-500/20 text-white' : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-cyan-400');
+        });
+      };
+      box.querySelectorAll('.rd-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const d = load();
+          d.entries = d.entries || {};
+          const st = b.dataset.status || '';
+          if (d.entries[id]?.status === st) delete d.entries[id];
+          else d.entries[id] = { status: st, title, category: cat, updatedAt: new Date().toISOString() };
+          d.updatedAt = new Date().toISOString();
+          localStorage.setItem(KEY, JSON.stringify(d));
+          paint();
+        });
+      });
+      paint();
+    })();
+  </script>
+</Layout>

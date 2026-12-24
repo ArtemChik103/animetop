@@ -1,6 +1,7 @@
 <script>
   import { onMount, untrack } from 'svelte';
   import { loadWatchlist, saveWatchlist, fetchShikimoriWatchlist, fetchAniListWatchlist } from '../utils/watchlist.js';
+  import { loadReadingList, saveReadingList } from '../utils/readingList.js';
   import AnimeDnaPanel from './AnimeDnaPanel.svelte';
   import GemRouletteWidget from './GemRouletteWidget.svelte';
 
@@ -9,6 +10,8 @@
 
   let pool = $state(untrack(() => initialItems));
   let watchlist = $state({ entries: {}, updatedAt: null });
+  let readingList = $state({ entries: {}, updatedAt: null });
+  const rEntries = $derived(Object.entries(readingList?.entries || {}));
   let syncSource = $state('shikimori');
   let syncUsername = $state('');
   let syncBusy = $state(false);
@@ -25,6 +28,7 @@
 
   onMount(async () => {
     watchlist = loadWatchlist();
+    readingList = loadReadingList();
     if (pool.length < (totalCount || 500)) {
       try {
         const res = await fetch(`${basePrefix}/data/catalog_lite.json`);
@@ -94,6 +98,58 @@
   {#if syncErr}<div class="text-xs font-mono text-rose-400 px-1">{syncErr}</div>{/if}
 
   <AnimeDnaPanel {pool} entries={watchlist?.entries || {}} {lang} onProfileRestored={() => { watchlist = loadWatchlist(); }} />
+
+  <!-- Local Reading Edition Progress & Unified Backup -->
+  <section class="rounded-2xl border border-amber-800/50 bg-slate-900/90 p-5 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Reading Edition Tracker</div>
+        <h2 class="text-sm font-black text-white">
+          {isEn ? `Local Reading List (${rEntries.length} titles)` : `Локальный трекер чтения (${rEntries.length} тайтлов)`}
+        </h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/`} class="rounded-xl border border-amber-600/50 bg-amber-950/40 px-3 py-1.5 font-semibold text-amber-200 hover:bg-amber-900/50 transition">
+          {isEn ? 'Browse Reading →' : 'К рейтингу манги и новелл →'}
+        </a>
+        <button
+          type="button"
+          onclick={() => {
+            const blob = new Blob([JSON.stringify({ watchlist, readingList }, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'animetop_full_profile_backup.json';
+            a.click();
+          }}
+          class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 font-semibold text-slate-200 hover:border-emerald-400 cursor-pointer"
+        >
+          {isEn ? 'Export Full JSON' : 'Бэкап Anime+Reading'}
+        </button>
+        <label class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 font-semibold text-slate-200 hover:border-cyan-400 cursor-pointer">
+          {isEn ? 'Import JSON' : 'Импорт JSON'}
+          <input type="file" accept="application/json" class="hidden" onchange={async (e) => {
+            const f = e.currentTarget?.files?.[0];
+            if (!f) return;
+            try {
+              const d = JSON.parse(await f.text());
+              if (d?.watchlist?.entries) { watchlist = d.watchlist; saveWatchlist(d.watchlist); }
+              if (d?.readingList?.entries) { readingList = d.readingList; saveReadingList(d.readingList); }
+            } catch { /* ignore invalid json */ }
+          }} />
+        </label>
+      </div>
+    </div>
+    {#if rEntries.length > 0}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+        {#each rEntries.slice(0, 12) as [rid, rv] (rid)}
+          <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${rid}/`} class="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 flex items-center justify-between gap-2 hover:border-amber-500/40">
+            <span class="text-slate-200 truncate">{rv.title || rid}</span>
+            <span class="font-mono text-[10px] text-amber-300 shrink-0">{rv.status}</span>
+          </a>
+        {/each}
+      </div>
+    {/if}
+  </section>
 
   <GemRouletteWidget items={pool} {watchedSet} {lang} {basePrefix} />
 </div>

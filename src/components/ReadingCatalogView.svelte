@@ -152,7 +152,7 @@
         {@const title = isEn ? it.en : (it.ru || it.en)}
         {@const subTitle = isEn ? (it.romaji !== it.en ? it.romaji : '') : (it.ru && it.ru !== it.en ? it.en : '')}
         <article class="rounded-2xl border border-slate-800 hover:border-amber-500/50 bg-slate-900/90 p-3.5 shadow-lg transition flex gap-3.5">
-          <div class="shrink-0 w-20 h-28 rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+          <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${it.id}/`} class="shrink-0 w-20 h-28 rounded-xl overflow-hidden bg-slate-950 border border-slate-800 block">
             {#if it.poster}
               <img
                 src={resolvePoster(it.poster)}
@@ -164,7 +164,7 @@
             {:else}
               <div class="w-full h-full flex items-center justify-center text-[10px] font-mono text-slate-500 p-1 text-center">{it.reading_category}</div>
             {/if}
-          </div>
+          </a>
 
           <div class="flex-1 min-w-0 flex flex-col justify-between space-y-1.5">
             <div class="space-y-1">
@@ -174,7 +174,9 @@
                   {CAT_LABELS[it.reading_category] || it.reading_category}
                 </span>
               </div>
-              <h3 class="text-sm font-black text-white leading-snug line-clamp-2">{title}</h3>
+              <h3 class="text-sm font-black text-white leading-snug line-clamp-2">
+                <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${it.id}/`} class="hover:text-amber-300 transition">{title}</a>
+              </h3>
               {#if subTitle}
                 <div class="text-[11px] text-slate-400 truncate">{subTitle}</div>
               {/if}

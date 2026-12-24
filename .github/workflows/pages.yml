@@ -35,6 +35,16 @@ jobs:
         run: python -m pip install pillow
       - name: Install JS dependencies
         run: pnpm install --frozen-lockfile
+      - name: Cache WebP poster and OG card build caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            .astro/webp_cache
+            .astro/og_cache
+          key: animetop-media-cache-${{ hashFiles('astro.config.mjs', 'scripts/generate_og_cards.py') }}-${{ github.run_id }}
+          restore-keys: |
+            animetop-media-cache-${{ hashFiles('astro.config.mjs', 'scripts/generate_og_cards.py') }}-
+            animetop-media-cache-
       - name: Build Astro static bundle
         env:
           ASTRO_BASE: /animetop

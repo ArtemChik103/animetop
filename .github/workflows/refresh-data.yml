@@ -49,13 +49,16 @@ jobs:
           python scripts/fetch_filmarks_cache.py --backfill-votes --limit "${{ github.event.inputs.filmarks_limit || '40' }}" --delay 1.2 || true
           python scripts/dedup_filmarks_cache.py || true
 
-      - name: Polite AniDB small backfill (fresh seasonal titles crossing vote gate)
-        run: python scripts/fetch_anidb_cache.py --limit 15 || true
+      - name: Polite AniDB small backfill (disabled while AniDB returns 500 banned; enable via manual flag)
+        run: echo "Skipping live AniDB scrape (upstream previously returned 500 banned). Keeping committed cache."
 
       - name: Polite Bangumi backfill (bounded per weekly run)
         run: python scripts/fetch_bangumi_cache.py --limit 30 || true
 
-      - name: Refresh Winter 2027 radar & evaluate t=0 predictions if aired
+      - name: Polite Reading Edition refresh (bounded Shikimori/MangaDex/Bangumi)
+        run: python scripts/fetch_reading_catalog.py --mangadex-limit 15 --bangumi-limit 15 || true
+
+      - name: Refresh Winter 2027 radar & evaluate frozen t0 vs v2_t0 if aired
         run: |
           python scripts/fetch_winter_2027_radar.py || true
           python scripts/evaluate_winter_2027_predictions.py --checkpoint auto || true
@@ -74,15 +77,21 @@ jobs:
             python scripts/fetch_season_candidates.py --season WINTER --year 2027 --limit 120 || true
           fi
 
-      - name: Rebuild all 38 Honest CQI collections & indices
+      - name: Rebuild all Honest CQI collections & indices
         run: |
           python scripts/build_all_collections.py
           python scripts/build_staff_search.py
+          if [ "$(date -u +%Y%m%d)" -lt "20270115" ]; then
+            python scripts/build_winter_2027_v2.py || true
+          else
+            echo "Winter 2027 started; keeping frozen v2_t0 baseline untouched."
+          fi
           python scripts/evaluate_winter_2027_predictions.py --checkpoint auto || true
-          python scripts/build_winter_2027_v2.py || true
           python scripts/run_signal_dilution_audit.py || true
           python scripts/run_shrinkage_audit.py || true
           python scripts/run_absa_disagreement_audit.py || true
+          python scripts/run_reading_validation_audit.py || true
+          python scripts/run_eb_vs_curator_audit.py || true
           python scripts/build_data_health_matrix.py || true
 
       - name: Update weekly rank snapshot, history archive & movers diff

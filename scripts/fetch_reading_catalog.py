@@ -120,13 +120,13 @@ def _fetch_anilist_slice(label: str, variables: Dict[str, Any], target: int) -> 
     return collected[:target]
 
 
-def _fetch_shikimori_batch(mal_ids: List[str]) -> Dict[str, Dict[str, Any]]:
+def _fetch_shikimori_batch(mal_ids: List[str], endpoint: str = "mangas") -> Dict[str, Dict[str, Any]]:
     out: Dict[str, Dict[str, Any]] = {}
     unique_ids = sorted({m for m in mal_ids if m.isdigit()})
     batch_size = 45
     for i in range(0, len(unique_ids), batch_size):
         chunk = unique_ids[i : i + batch_size]
-        url = f"https://shikimori.one/api/mangas?ids={','.join(chunk)}&limit=50"
+        url = f"https://shikimori.one/api/{endpoint}?ids={','.join(chunk)}&limit=50"
         for attempt in range(2):
             try:
                 rows = _http_json(url, timeout=22)
@@ -137,6 +137,7 @@ def _fetch_shikimori_batch(mal_ids: List[str]) -> Dict[str, Dict[str, Any]]:
                             out[mid] = {
                                 "score": float(r.get("score") or 0),
                                 "russian": str(r.get("russian") or "").strip(),
+                                "japanese": str((r.get("japanese") or [""])[0] if isinstance(r.get("japanese"), list) else "").strip(),
                                 "kind": str(r.get("kind") or ""),
                                 "status": str(r.get("status") or ""),
                                 "volumes": int(r.get("volumes") or 0),
@@ -145,17 +146,17 @@ def _fetch_shikimori_batch(mal_ids: List[str]) -> Dict[str, Dict[str, Any]]:
                 break
             except urllib.error.HTTPError as he:
                 if he.code in (403, 429):
-                    print(f"  [WARN] Shikimori HTTP {he.code} — stopping politely.")
+                    print(f"  [WARN] Shikimori /{endpoint} HTTP {he.code} — stopping politely.")
                     return out
                 if attempt == 1:
-                    print(f"  [WARN] Shikimori batch {i} HTTP {he.code}")
+                    print(f"  [WARN] Shikimori /{endpoint} batch {i} HTTP {he.code}")
             except Exception as exc:
                 if attempt == 1:
-                    print(f"  [WARN] Shikimori batch {i}: {exc}")
+                    print(f"  [WARN] Shikimori /{endpoint} batch {i}: {exc}")
                 time.sleep(1.2)
         if i + batch_size < len(unique_ids):
             time.sleep(0.8)
-    print(f"  Shikimori enriched: {len(out)}/{len(unique_ids)} MAL IDs")
+    print(f"  Shikimori /{endpoint} enriched: {len(out)}/{len(unique_ids)} MAL IDs")
     return out
 
 
@@ -255,6 +256,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--mangadex-limit", type=int, default=120)
     parser.add_argument("--bangumi-limit", type=int, default=100)
+    parser.add_argument("--retry-bangumi-misses", action="store_true")
+    parser.add_argument("--skip-anilist", action="store_true", help="Reuse cached AniList records, still refresh Shikimori/MangaDex/Bangumi")
     parser.add_argument("--skip-external", action="store_true", help="Reuse cached raw data and only re-score")
     args = parser.parse_args()
 
@@ -269,7 +272,7 @@ def main() -> None:
         except Exception:
             raw_cache = {}
 
-    if not args.skip_external or not raw_cache.get("anilist"):
+    if not args.skip_external and not args.skip_anilist or not raw_cache.get("anilist"):
         slices: List[tuple[str, Dict[str, Any], int]] = [
             ("manga_jp", {"country": "JP", "formatIn": ["MANGA", "ONE_SHOT"]}, 100),
             ("light_novel_jp", {"country": "JP", "format": "NOVEL"}, 90),
@@ -285,9 +288,16 @@ def main() -> None:
                     by_id[mid_al] = m
         raw_cache["anilist"] = by_id
 
-        mal_ids = [str(m["idMal"]) for m in by_id.values() if m.get("idMal")]
+    if not args.skip_external:
+        by_id_cur = raw_cache.get("anilist") or {}
         shiki = dict(raw_cache.get("shikimori") or {})
-        shiki.update(_fetch_shikimori_batch([m for m in mal_ids if m not in shiki]))
+        manga_mal_ids = [str(m["idMal"]) for m in by_id_cur.values() if m.get("idMal") and str(m.get("format") or "").upper() != "NOVEL" and str(m["idMal"]) not in shiki]
+        ranobe_mal_ids = [str(m["idMal"]) for m in by_id_cur.values() if m.get("idMal") and str(m.get("format") or "").upper() == "NOVEL" and str(m["idMal"]) not in shiki]
+        if manga_mal_ids:
+            shiki.update(_fetch_shikimori_batch(manga_mal_ids, endpoint="mangas"))
+        if ranobe_mal_ids:
+            # Light novels live under /api/ranobe on Shikimori, NOT /api/mangas!
+            shiki.update(_fetch_shikimori_batch(ranobe_mal_ids, endpoint="ranobe"))
         raw_cache["shikimori"] = shiki
 
         with open(RAW_CACHE_PATH + ".tmp", "w", encoding="utf-8") as f:
@@ -399,7 +409,10 @@ def main() -> None:
 
     # Polite Bangumi books enrichment (type=1)
     if not args.skip_external and args.bangumi_limit > 0:
-        bgm_todo = [x for x in sorted(normalized, key=lambda r: -r["popularity"]) if str(x["id"]) not in bgm_cache][: args.bangumi_limit]
+        if args.retry_bangumi_misses:
+            bgm_todo = [x for x in sorted(normalized, key=lambda r: (0 if r["format"] == "NOVEL" or r["country"] in ("CN", "TW") else 1, -r["popularity"])) if not (isinstance(bgm_cache.get(str(x["id"])), dict) and bgm_cache[str(x["id"])].get("score"))][: args.bangumi_limit]
+        else:
+            bgm_todo = [x for x in sorted(normalized, key=lambda r: -r["popularity"]) if str(x["id"]) not in bgm_cache][: args.bangumi_limit]
         print(f"Fetching Bangumi books (type=1) for {len(bgm_todo)} titles...")
         bgm_hits = 0
         for idx, it in enumerate(bgm_todo, 1):
@@ -433,6 +446,79 @@ def main() -> None:
     # Strip cover_url from public output
     for it in normalized:
         it.pop("cover_url", None)
+
+    # Preserve Shikimori web novels from raw_cache["shiki_web_novels"] so weekly refreshes never wipe them
+    shiki_wn = raw_cache.get("shiki_web_novels") or {}
+    if isinstance(shiki_wn, dict) and shiki_wn:
+        existing_mal_set = {str(x.get("mal_id")) for x in normalized if x.get("mal_id")}
+        anime_by_title: Dict[str, Dict[str, Any]] = {}
+        for a in anime_cat:
+            for tk in (a.get("en"), a.get("jp")):
+                nk = re.sub(r"[^a-z0-9]", "", str(tk or "").lower())
+                if len(nk) >= 5 and nk not in anime_by_title:
+                    anime_by_title[nk] = a
+        known_wn_anime = {
+            "162032": "49818",
+            "6978": "820",
+            "35513": "12189",
+            "121781": "32281",
+            "117077": "36098",
+        }
+        status_map = {"released": "FINISHED", "ongoing": "RELEASING", "paused": "HIATUS", "discontinued": "CANCELLED", "anons": "NOT_YET_RELEASED"}
+        for rid, r in shiki_wn.items():
+            if rid in existing_mal_set or not isinstance(r, dict):
+                continue
+            sc = float(r.get("score") or 0)
+            if sc <= 0:
+                continue
+            name = str(r.get("name") or "").strip()
+            ru_raw = str(r.get("russian") or "").strip()
+            ru_val = ru_raw if _CYR_RE.search(ru_raw) else ""
+            aired_on = str(r.get("aired_on") or "")
+            yr = int(aired_on[:4]) if len(aired_on) >= 4 and aired_on[:4].isdigit() else None
+            out_jpg = os.path.join(POSTERS_DIR, f"shiki_{rid}.jpg")
+            poster_path = f"/posters_reading/shiki_{rid}.jpg" if os.path.exists(out_jpg) and os.path.getsize(out_jpg) > 1500 else ""
+            nk_name = re.sub(r"[^a-z0-9]", "", name.lower())
+            hit_a = anime_by_mal.get(known_wn_anime.get(rid, "")) or anime_by_title.get(nk_name)
+            anime_adapt = None
+            if hit_a:
+                rc_val = hit_a.get("cqi_rank")
+                anime_adapt = {
+                    "mal_id": str(hit_a.get("mal_id") or hit_a.get("id")),
+                    "en": str(hit_a.get("en") or ""),
+                    "ru": str(hit_a.get("ru") or ""),
+                    "cqi_rank": round(float(rc_val) if rc_val is not None else float(hit_a.get("cqi") or 0.0), 3),
+                    "year": hit_a.get("year"),
+                }
+            wn_plats: Dict[str, Dict[str, Any]] = {"shikimori": {"score": round(sc, 2), "votes": 0}}
+            bgm_wn = bgm_cache.get(f"wn_{rid}")
+            if isinstance(bgm_wn, dict) and bgm_wn.get("score"):
+                wn_plats["bangumi"] = {"score": float(bgm_wn["score"]), "votes": int(bgm_wn.get("votes") or 0)}
+            normalized.append({
+                "id": f"wn_{rid}",
+                "anilist_id": None,
+                "mal_id": rid,
+                "en": name,
+                "romaji": name,
+                "ru": ru_val,
+                "native": "",
+                "country": "CN" if "guimi" in name.lower() or "zhu" in name.lower() else ("KR" if "omniscient" in name.lower() or "solo" in name.lower() else "JP"),
+                "format": "NOVEL",
+                "source": "WEB_NOVEL",
+                "is_web_novel": True,
+                "status": status_map.get(str(r.get("status") or "").lower(), "FINISHED"),
+                "chapters": int(r.get("chapters") or 0) or None,
+                "volumes": int(r.get("volumes") or 0) or None,
+                "year": yr,
+                "popularity": 0,
+                "favourites": 0,
+                "genres": ["Novel", "Web Novel"],
+                "tags_top": ["Web Novel"],
+                "status_dist": {},
+                "platforms": wn_plats,
+                "poster": poster_path,
+                "anime_adaptation": anime_adapt,
+            })
 
     scored = score_reading_catalog(normalized)
 

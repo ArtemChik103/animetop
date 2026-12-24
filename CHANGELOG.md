@@ -2,6 +2,26 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.18.0] — 2026-12-24
+
+### Added & Changed
+- **Winter 2027 Pre-Registered Freeze (`t0` vs `v2_t0`) & CI Speedups:**
+  - Frozen `data/winter_2027_predictions_v2_t0.json` (`40/40`, `sha256=f2c1a427366e...`) alongside immutable `winter_2027_predictions_t0.json`; upgraded `scripts/evaluate_winter_2027_predictions.py` to score both models head-to-head (`Spearman ρ`, `RMSE`, `MAE`); guarded `refresh-data.yml` after `2027-01-15` + added bounded Reading refresh + skipped banned live AniDB scrape (`500: banned`).
+  - Added `actions/cache@v4` for `.astro/webp_cache` and `.astro/og_cache` across `ci.yml`, `pages.yml`, and `e2e.yml`; stripped **`3.86 MB`** of raw `reviews` from `public/data/collections/year_2005..2009.json`.
+- **Reading Edition Major Upgrade (`405` Titles, `319` Multi-Platform, `/reading/[id]/` & Source vs Anime):**
+  - Fixed Shikimori Light Novel endpoint bug (`/api/mangas` → **`/api/ranobe`**) and preserved `shiki_web_novels` across weekly refreshes in `scripts/fetch_reading_catalog.py`.
+  - **`multi_platform_titles: 198 → 319/405 (+121)`**, **`Bangumi: 66 → 208 (+142)`**, **`MangaDex: 150 → 204 (+54)`**, **`Shikimori: 218 → 273 (+55)`**, **`RU: 217 → 272 (+55)`**. `light_novel` `low` conf collapsed **`85 → 6`** (`H=47, M=37, L=6`); `manhua` `low` collapsed **`39 → 8`**.
+  - Added static detail pages **`/reading/[id]/` & `/en/reading/[id]/`**, interactive **`SourceVsAnimeHub.svelte`** scatter & comparison lists (`136` pairs), local reading tracker **`src/utils/readingList.js`** + unified JSON backup in `/dna/`, and Reading SVG badges (`/badge/reading-{id}.svg` in `astro.config.mjs`).
+  - Added empirical validation audit **`scripts/run_reading_validation_audit.py`** on `/lab/`: **`adapt_rho: +0.3941 → +0.4898`** (`mean Δ = -0.322`, `drop_rho = -0.3387`, `n=350`).
+- **27-Year Anime Archive (`2000–2026`, `43` Collections, `2 648` Unique Titles, `4 007` Slots):**
+  - Added **`2004-year` (`100`, `#1 Monster`)**, **`2003-year` (`84`, `#1 Kino's Journey`)**, **`2002-year` (`83`, `#1 Princess Tutu`)**, **`2001-year` (`66`, `#1 Spirited Away`)**, and **`2000-year` (`54`, `#1 Hajime no Ippo: The Fighting!`)** with `390/390` local posters and zero cross-collection drift.
+  - Backfilled **`Bangumi: 1 985 → 2 416/2 648 (+431)`**, **`Filmarks: 1 236 → 1 319 (+83 net, 0 dupes)`**, **`ru_titles_cache: 2 453 → 2 822` (`2 577/2 648 = 97.3%` Cyrillic!)**, **`anilist_tags_cache: 2 735 → 3 147` (`2 574/2 648`)**, **`anilist_staff_cache: 2 360 → 2 738`**, and rescued **`67`** previously all-null Gemini ABSA pairs (**`1 436` ensemble, `1 374` active dual-model, `n=1 375: ρ=0.7171, ICC=0.6687, MAE=0.68`**).
+- **Scientific Audits, Extension `v1.9.0` & Refactoring:**
+  - Zero-leakage **`EB-Shrink` vs `Curator` stress-test** (`scripts/run_eb_vs_curator_audit.py`, `N=2 648`): East-blind **`Δρ=+0.0041 (P=0.9995 ★)`**, Top-100 overlap **`89/100`**, niche `<200K` **`50 → 44`** — honest verdict: **`KEEP_OPTIONAL_PRESET`**.
+  - **ABSA v2 (`n=1 464`)**: `ρ(ABSA, rev_adj) = +0.514` vs `MAL +0.2733`; **5-Yr Survival (`N=679`)**: `rev_adj ρ = +0.5261`; **Signal Dilution (`N=2 399`)**: High `+0.0233 P=1.0 ★`, 3/3 East `+0.0117 P=0.9835 ★`, 150K–400K `+0.0309 P=1.0 ★`; **2D EB-Shrink (`N=2 399`)**: vs Flat **`+0.0039 P=0.999 ★`**.
+  - **Extension & Userscript `v1.9.0`**: added Reading Edition overlay badges on MAL/AniList/Shikimori manga & LN pages via `reading_lookup.json`, rebuilt Chrome/Firefox ZIPs, removed `v1.8.0` ZIPs.
+  - Extracted `src/animetop/core/preset_configs.py` and `src/utils/canvasHelpers.js`; `mypy src scripts` **0 errors (109 files)**, `ruff` clean, `test:frontend` **26/26**.
+
 ## [v1.17.0] — 2026-12-23
 
 ### Added & Changed

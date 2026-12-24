@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      1.8.0
-// @description  Honest CQI v1.8 overlay: card-grid hover preview (E-W gap, rev_adj, confidence, why_loved), one-click + Backlog sync, Plan to Watch bulk overlay, 4 presets, 5D ABSA mini-charts & MAL Top sorting.
+// @version      1.9.0
+// @description  Honest CQI v1.9 overlay: anime + Reading Edition (manga/LN/manhwa/manhua/web novels) badges on MAL, AniList & Shikimori, card-grid hover preview, + Backlog sync, 4 presets & 5D ABSA mini-charts.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*

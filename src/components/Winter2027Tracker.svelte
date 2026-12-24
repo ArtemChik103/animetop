@@ -55,12 +55,24 @@
         {isEn ? 'Pre-Registered Experiment • Immutable t0' : 'Пререгистрированный эксперимент • Неизменяемый t0'}
       </div>
       <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-200">
-        <span>{isEn ? 'Frozen:' : 'Заморожено:'} <strong class="text-white">{winterEval?.frozen_at || winterV2?.t0_frozen_at || '2026-12-22'}</strong></span>
+        <span>{isEn ? 't0 Frozen:' : 't0 заморожен:'} <strong class="text-white">{winterEval?.frozen_at || winterV2?.t0_frozen_at || '2026-12-22'}</strong></span>
         <span>•</span>
-        <span>SHA-256: <code class="text-emerald-300">{String(winterEval?.sha256 || winterV2?.t0_sha256 || '').slice(0, 16)}…</code></span>
+        <span>t0 SHA-256: <code class="text-emerald-300">{String(winterEval?.sha256 || winterV2?.t0_sha256 || '').slice(0, 12)}…</code></span>
+        {#if winterEval?.v2_sha256}
+          <span>•</span>
+          <span>v2_t0 SHA-256: <code class="text-cyan-300">{String(winterEval.v2_sha256).slice(0, 12)}…</code></span>
+        {/if}
         <span>•</span>
         <span>μ₀: <strong class="text-amber-300">{Number(winterV2?.prior_mu0 ?? 7.96).toFixed(3)}</strong></span>
       </div>
+      {#if winterEval?.head_to_head}
+        {@const h = winterEval.head_to_head}
+        <div class="mt-2 rounded-xl border border-emerald-500/35 bg-emerald-950/30 p-3 flex flex-wrap gap-4 font-mono text-[11px] text-slate-200">
+          <span>t0: ρ=<strong>{h.t0.spearman_rho}</strong> • RMSE=<strong>{h.t0.rmse}</strong> • MAE=<strong>{h.t0.mae}</strong></span>
+          <span>v2_t0: ρ=<strong class="text-emerald-300">{h.v2_t0.spearman_rho}</strong> • RMSE=<strong class="text-emerald-300">{h.v2_t0.rmse}</strong> • MAE=<strong class="text-emerald-300">{h.v2_t0.mae}</strong></span>
+          <span class="text-amber-300">{isEn ? 'Leader:' : 'Лидер:'} <strong>{h.leader}</strong></span>
+        </div>
+      {/if}
       <p class="text-xs text-slate-400">
         {#if isEn}
           <code>winter_2027_predictions_t0.json</code> stays strictly untouched for honest evaluation. Model <strong>v2 (Empirical Bayes)</strong> runs in parallel with studio/creator shrinkage to suppress small-sample hype spikes.

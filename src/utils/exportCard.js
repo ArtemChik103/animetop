@@ -3,6 +3,8 @@
  * Uses Canvas 2D directly for crisp 1200x630 social cards (Telegram/Discord/Reddit).
  */
 
+import { triggerDownload, fitText, loadPosterImage } from './canvasHelpers.js';
+
 /**
  * Generates and downloads a valid MyAnimeList <myanimelist> Plan-to-Watch XML file.
  * @param {Array<any>} items
@@ -18,7 +20,7 @@ export function downloadPlanToWatchXml(items, filename = 'animetop_plan_to_watch
     <my_watched_episodes>0</my_watched_episodes>
     <my_score>0</my_score>
     <my_status>Plan to Watch</my_status>
-    <my_comments><![CDATA[Honest CQI v1.16: ${(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)} (MAL ${(it.mal_score ?? 0).toFixed(2)})]]></my_comments>
+    <my_comments><![CDATA[Honest CQI v1.18: ${(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)} (MAL ${(it.mal_score ?? 0).toFixed(2)})]]></my_comments>
     <update_on_import>1</update_on_import>
   </anime>`).join('\n');
 
@@ -32,60 +34,6 @@ ${blocks}
 </myanimelist>\n`;
   const blob = new Blob([xml], { type: 'application/xml;charset=utf-8' });
   triggerDownload(blob, filename);
-}
-
-/** @param {Blob} blob @param {string} filename */
-function triggerDownload(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-/** @param {CanvasRenderingContext2D} ctx @param {string} text @param {number} maxW */
-function fitText(ctx, text, maxW) {
-  const s = String(text || '');
-  if (ctx.measureText(s).width <= maxW) return s;
-  let out = s;
-  while (out.length > 3 && ctx.measureText(`${out}…`).width > maxW) {
-    out = out.slice(0, -1);
-  }
-  return `${out}…`;
-}
-
-/**
- * Loads a same-origin poster image cleanly for Canvas 2D rendering.
- * @param {any} item
- * @returns {Promise<HTMLImageElement | null>}
- */
-function loadPosterImage(item) {
-  return new Promise((resolve) => {
-    const raw = item?.poster || item?.image || '';
-    if (!raw || typeof Image === 'undefined') {
-      resolve(null);
-      return;
-    }
-    const metaEnv = /** @type {any} */ (import.meta)?.env;
-    const base = metaEnv?.BASE_URL ? String(metaEnv.BASE_URL).replace(/\/+$/, '') : '';
-    const src = raw.startsWith('/') && base && !raw.startsWith(`${base}/`) ? `${base}${raw}` : raw;
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.referrerPolicy = 'no-referrer';
-    const timer = setTimeout(() => resolve(null), 2500);
-    img.onload = () => {
-      clearTimeout(timer);
-      resolve(img);
-    };
-    img.onerror = () => {
-      clearTimeout(timer);
-      resolve(null);
-    };
-    img.src = src;
-  });
 }
 
 /**
