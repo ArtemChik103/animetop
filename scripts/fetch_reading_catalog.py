@@ -274,11 +274,11 @@ def main() -> None:
 
     if not args.skip_external and not args.skip_anilist or not raw_cache.get("anilist"):
         slices: List[tuple[str, Dict[str, Any], int]] = [
-            ("manga_jp", {"country": "JP", "formatIn": ["MANGA", "ONE_SHOT"]}, 100),
-            ("light_novel_jp", {"country": "JP", "format": "NOVEL"}, 90),
-            ("manhwa_kr", {"country": "KR"}, 90),
-            ("manhua_cn", {"country": "CN"}, 70),
-            ("web_novel", {"format": "NOVEL", "source": "WEB_NOVEL"}, 60),
+            ("manga_jp", {"country": "JP", "formatIn": ["MANGA", "ONE_SHOT"]}, 130),
+            ("light_novel_jp", {"country": "JP", "format": "NOVEL"}, 120),
+            ("manhwa_kr", {"country": "KR"}, 120),
+            ("manhua_cn", {"country": "CN"}, 95),
+            ("web_novel", {"format": "NOVEL", "source": "WEB_NOVEL"}, 80),
         ]
         by_id: Dict[str, Dict[str, Any]] = dict(raw_cache.get("anilist") or {})
         for label, vars_d, tgt in slices:
@@ -491,6 +491,29 @@ def main() -> None:
                     "year": hit_a.get("year"),
                 }
             wn_plats: Dict[str, Dict[str, Any]] = {"shikimori": {"score": round(sc, 2), "votes": 0}}
+            wn_st_dist: Dict[str, int] = {}
+            wn_native = ""
+            wn_pop = 0
+            wn_genres = ["Novel", "Web Novel"]
+            wn_tags = ["Web Novel"]
+            det = (raw_cache.get("shiki_ranobe_details") or {}).get(rid)
+            if isinstance(det, dict) and det:
+                jp_l = det.get("japanese") or []
+                if isinstance(jp_l, list) and jp_l and jp_l[0]:
+                    wn_native = str(jp_l[0]).strip()
+                rv = sum(int(s.get("value") or 0) for s in (det.get("rates_scores_stats") or []) if isinstance(s, dict))
+                if rv > 0:
+                    wn_plats["shikimori"]["votes"] = rv
+                st_m = {"Запланировано": "PLANNING", "Прочитано": "COMPLETED", "Читаю": "CURRENT", "Брошено": "DROPPED", "Отложено": "PAUSED"}
+                for s in det.get("rates_statuses_stats") or []:
+                    if isinstance(s, dict) and s.get("name") in st_m:
+                        ks = st_m[s["name"]]
+                        wn_st_dist[ks] = wn_st_dist.get(ks, 0) + int(s.get("value") or 0)
+                wn_pop = sum(wn_st_dist.values())
+                gr = [str(g.get("name") or "") for g in (det.get("genres") or []) if isinstance(g, dict) and g.get("name")]
+                if gr:
+                    wn_genres = gr[:6]
+                    wn_tags = list(dict.fromkeys(["Web Novel"] + gr[:5]))[:8]
             bgm_wn = bgm_cache.get(f"wn_{rid}")
             if isinstance(bgm_wn, dict) and bgm_wn.get("score"):
                 wn_plats["bangumi"] = {"score": float(bgm_wn["score"]), "votes": int(bgm_wn.get("votes") or 0)}
@@ -501,7 +524,7 @@ def main() -> None:
                 "en": name,
                 "romaji": name,
                 "ru": ru_val,
-                "native": "",
+                "native": wn_native,
                 "country": "CN" if "guimi" in name.lower() or "zhu" in name.lower() else ("KR" if "omniscient" in name.lower() or "solo" in name.lower() else "JP"),
                 "format": "NOVEL",
                 "source": "WEB_NOVEL",
@@ -510,11 +533,11 @@ def main() -> None:
                 "chapters": int(r.get("chapters") or 0) or None,
                 "volumes": int(r.get("volumes") or 0) or None,
                 "year": yr,
-                "popularity": 0,
+                "popularity": wn_pop,
                 "favourites": 0,
-                "genres": ["Novel", "Web Novel"],
-                "tags_top": ["Web Novel"],
-                "status_dist": {},
+                "genres": wn_genres,
+                "tags_top": wn_tags,
+                "status_dist": wn_st_dist,
                 "platforms": wn_plats,
                 "poster": poster_path,
                 "anime_adaptation": anime_adapt,

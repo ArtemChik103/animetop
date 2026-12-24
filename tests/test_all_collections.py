@@ -46,6 +46,11 @@ COLLECTION_FILES = [
     ("2002-year", "year_2002.json", 83),
     ("2001-year", "year_2001.json", 66),
     ("2000-year", "year_2000.json", 54),
+    ("1999-year", "year_1999.json", 43),
+    ("1998-year", "year_1998.json", 42),
+    ("1997-year", "year_1997.json", 31),
+    ("1996-year", "year_1996.json", 36),
+    ("1995-year", "year_1995.json", 37),
     ("era-2010s", "era_2010s.json", 130),
     ("era-2000s", "era_2000s.json", 50),
     ("era-classic", "era_1980_1999.json", 30),
@@ -61,12 +66,12 @@ COLLECTION_FILES = [
 
 
 def test_collections_manifest_exists_and_valid():
-    """Manifest must exist and contain exactly 43 collection entries (2000–2026 annuals, 3 classic eras & 8 themed shelves)."""
+    """Manifest must exist and contain exactly 48 collection entries (1995–2026 annuals, 3 classic eras & 8 themed shelves)."""
     assert os.path.exists(MANIFEST_PATH), "Manifest missing in public/data/"
     with open(MANIFEST_PATH, encoding="utf-8") as f:
         manifest = json.load(f)
 
-    assert len(manifest) == 43, f"Expected 43 collections, got {len(manifest)}"
+    assert len(manifest) == 48, f"Expected 48 collections, got {len(manifest)}"
     ids = [item["id"] for item in manifest]
     expected_ids = [c[0] for c in COLLECTION_FILES]
     for eid in expected_ids:

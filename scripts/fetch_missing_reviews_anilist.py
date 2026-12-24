@@ -55,9 +55,23 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
 
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--year-min", type=int, default=0)
+    ap.add_argument("--year-max", type=int, default=9999)
+    ap.add_argument("--limit", type=int, default=0)
+    args = ap.parse_args()
+
     catalog = json.load(open(CATALOG_PATH, encoding="utf-8"))
-    missing = [it for it in catalog if not it.get("why_loved")]
-    print(f"Found {len(missing)} active titles missing why_loved. Querying AniList GraphQL reviews...")
+    missing = [
+        it for it in catalog
+        if not it.get("why_loved")
+        and (args.year_min <= int(it.get("year") or 0) <= args.year_max if str(it.get("year") or "").isdigit() else args.year_min == 0)
+    ]
+    missing.sort(key=lambda x: -float(x.get("members") or 0))
+    if args.limit > 0:
+        missing = missing[: args.limit]
+    print(f"Found {len(missing)} active titles missing why_loved (years {args.year_min}-{args.year_max}). Querying AniList GraphQL reviews...")
 
     supp = json.load(open(SUPP_PATH, encoding="utf-8")) if os.path.exists(SUPP_PATH) else {}
     revs_by_mal: Dict[str, List[Dict[str, Any]]] = supp.setdefault("reviews_by_mal", {})

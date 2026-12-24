@@ -76,10 +76,10 @@ if (!_globalAny.__readingSourceByMal) {
 }
 const sourceWork = _globalAny.__readingSourceByMal.get(mid) || null;
 
-// Build-time 5D cosine + genre + LLM similar_to internal links
+// Build-time 5D cosine + genre + LLM similar_to internal links (cached ONCE per build process)
 const catalogPath = path.resolve('public/data/catalog_index.json');
 let similarTitles: Array<any> = [];
-if (fs.existsSync(catalogPath)) {
+if (!_globalAny.__animeSimCache && fs.existsSync(catalogPath)) {
   try {
     const allItems = JSON.parse(fs.readFileSync(catalogPath, 'utf-8'));
     const dims = ['plot', 'animation', 'sound', 'characters', 'pacing'];
@@ -92,49 +92,64 @@ if (fs.existsSync(catalogPath)) {
       const avg = valid.reduce((a: number, b: number) => a + Number(b), 0) / valid.length;
       return vals.map((v: any) => (v != null && Number.isFinite(Number(v)) ? Number(v) : avg));
     };
-    const tVec = vecOf(anime);
-    const tMean = tVec ? tVec.reduce((a: number, b: number) => a + b, 0) / 5 : 0;
-    const tCent = tVec ? tVec.map((v: number) => v - tMean) : null;
-    const tNorm = tCent ? Math.sqrt(tCent.reduce((a: number, b: number) => a + b * b, 0)) : 0;
-    const tGenres = new Set<string>(anime.genres || []);
-    const tHints = new Set<string>((anime.similar_to || []).map((s: string) => String(s).toLowerCase()));
-    const scored: Array<any> = [];
+    const entries = [];
     for (const c of allItems) {
       const cid = String(c.mal_id || c.id || '');
-      if (!cid || cid === mid) continue;
-      let cos = 0;
-      if (tCent && tNorm > 1e-4) {
-        const cVec = vecOf(c);
-        if (cVec) {
-          const cMean = cVec.reduce((a: number, b: number) => a + b, 0) / 5;
-          const cCent = cVec.map((v: number) => v - cMean);
-          const cNorm = Math.sqrt(cCent.reduce((a: number, b: number) => a + b * b, 0));
-          if (cNorm > 1e-4) {
-            cos = cCent.reduce((a: number, b: number, i: number) => a + b * tCent[i], 0) / (cNorm * tNorm);
-          }
-        }
+      if (!cid) continue;
+      const cVec = vecOf(c);
+      let cCent: number[] | null = null;
+      let cNorm = 0;
+      if (cVec) {
+        const cMean = cVec.reduce((a: number, b: number) => a + b, 0) / 5;
+        cCent = cVec.map((v: number) => v - cMean);
+        cNorm = Math.sqrt(cCent.reduce((a: number, b: number) => a + b * b, 0));
       }
-      const cGenres = new Set<string>(c.genres || []);
-      let overlap = 0;
-      for (const g of cGenres) if (tGenres.has(g)) overlap++;
-      const union = new Set([...tGenres, ...cGenres]).size || 1;
-      const jaccard = overlap / union;
-      const llmHit = tHints.has(String(c.en || '').toLowerCase()) ? 0.45 : 0;
-      const cqiBoost = (Number(c.cqi_rank ?? c.cqi ?? 7.5) - 7.5) * 0.08;
-      const total = 0.5 * Math.max(0, cos) + 0.4 * jaccard + llmHit + cqiBoost;
-      if (total > 0.25) {
-        scored.push({
-          ...c,
-          _matchPct: Math.max(55, Math.min(98, Math.round(52 + total * 45))),
-          _sim: total,
-        });
-      }
+      entries.push({
+        cid,
+        item: c,
+        cent: cCent,
+        norm: cNorm,
+        genres: new Set<string>(c.genres || []),
+        enLower: String(c.en || '').toLowerCase(),
+        cqiBoost: (Number(c.cqi_rank ?? c.cqi ?? 7.5) - 7.5) * 0.08,
+      });
     }
-    scored.sort((a, b) => b._sim - a._sim);
-    similarTitles = scored.slice(0, 6);
+    const byCid = new Map(entries.map((e) => [e.cid, e]));
+    _globalAny.__animeSimCache = { entries, byCid };
   } catch {
-    similarTitles = [];
+    _globalAny.__animeSimCache = { entries: [], byCid: new Map() };
   }
+}
+if (_globalAny.__animeSimCache?.entries?.length) {
+  const { entries, byCid } = _globalAny.__animeSimCache;
+  const selfEnt = byCid.get(mid);
+  const tCent = selfEnt?.cent || null;
+  const tNorm = selfEnt?.norm || 0;
+  const tGenres: Set<string> = selfEnt?.genres || new Set<string>(anime.genres || []);
+  const tHints = new Set<string>((anime.similar_to || []).map((s: string) => String(s).toLowerCase()));
+  const scored: Array<any> = [];
+  for (const e of entries) {
+    if (e.cid === mid) continue;
+    let cos = 0;
+    if (tCent && tNorm > 1e-4 && e.cent && e.norm > 1e-4) {
+      cos = (e.cent[0] * tCent[0] + e.cent[1] * tCent[1] + e.cent[2] * tCent[2] + e.cent[3] * tCent[3] + e.cent[4] * tCent[4]) / (e.norm * tNorm);
+    }
+    let overlap = 0;
+    for (const g of e.genres) if (tGenres.has(g)) overlap++;
+    const union = tGenres.size + e.genres.size - overlap || 1;
+    const jaccard = overlap / union;
+    const llmHit = tHints.has(e.enLower) ? 0.45 : 0;
+    const total = 0.5 * Math.max(0, cos) + 0.4 * jaccard + llmHit + e.cqiBoost;
+    if (total > 0.25) {
+      scored.push({
+        ...e.item,
+        _matchPct: Math.max(55, Math.min(98, Math.round(52 + total * 45))),
+        _sim: total,
+      });
+    }
+  }
+  scored.sort((a, b) => b._sim - a._sim);
+  similarTitles = scored.slice(0, 6);
 }
 const enTitle = String(anime.en || anime.title || mid);
 const ruTitle = String(anime.ru || '').trim();

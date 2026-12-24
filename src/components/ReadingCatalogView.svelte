@@ -10,6 +10,7 @@
   let statusFilter = $state('all'); // 'all' | 'FINISHED' | 'RELEASING' | 'HIATUS' | 'CANCELLED'
   let confFilter = $state('all'); // 'all' | 'no_low' | 'high'
   let adaptedOnly = $state(false);
+  let unadaptedOnly = $state(false);
   let sortBy = $state('cqi'); // 'cqi' | 'ref' | 'east' | 'adapt' | 'pop'
   let search = $state('');
   let showCount = $state(60);
@@ -54,6 +55,7 @@
       if (confFilter === 'high' && it.confidence_tier !== 'high') return false;
       if (confFilter === 'no_low' && it.confidence_tier === 'low') return false;
       if (adaptedOnly && !it.anime_adaptation) return false;
+      if (unadaptedOnly && it.anime_adaptation) return false;
       if (q) {
         const hay = `${it.en || ''} ${it.romaji || ''} ${it.ru || ''} ${(it.genres || []).join(' ')} ${(it.tags_top || []).join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -122,10 +124,18 @@
       <button
         type="button"
         aria-pressed={adaptedOnly}
-        onclick={() => (adaptedOnly = !adaptedOnly)}
+        onclick={() => { adaptedOnly = !adaptedOnly; if (adaptedOnly) unadaptedOnly = false; }}
         class="rounded-xl border px-3 py-2 font-semibold cursor-pointer {adaptedOnly ? 'border-emerald-400 bg-emerald-600/25 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-300'}"
       >
         {isEn ? 'Has Anime' : 'Есть аниме'}
+      </button>
+      <button
+        type="button"
+        aria-pressed={unadaptedOnly}
+        onclick={() => { unadaptedOnly = !unadaptedOnly; if (unadaptedOnly) adaptedOnly = false; }}
+        class="rounded-xl border px-3 py-2 font-semibold cursor-pointer {unadaptedOnly ? 'border-amber-400 bg-amber-600/25 text-amber-200' : 'border-slate-700 bg-slate-950 text-slate-300'}"
+      >
+        {isEn ? 'No Anime' : 'Без аниме'}
       </button>
     </div>
 

@@ -37,6 +37,11 @@ CANDIDATE_FILE_MAP: Dict[str, str] = {
     "2002-year": "candidates_2002_year.json",
     "2001-year": "candidates_2001_year.json",
     "2000-year": "candidates_2000_year.json",
+    "1999-year": "candidates_1999_year.json",
+    "1998-year": "candidates_1998_year.json",
+    "1997-year": "candidates_1997_year.json",
+    "1996-year": "candidates_1996_year.json",
+    "1995-year": "candidates_1995_year.json",
 }
 
 ANNUAL_DESCRIPTIONS_RU: Dict[int, str] = {
@@ -67,6 +72,11 @@ ANNUAL_DESCRIPTIONS_RU: Dict[int, str] = {
     2002: "Итоговый рейтинг 2002 года: Призрак в доспехах: Синдром одиночки, Союз Серокрылых, Наруто, Князь тьмы с задней парты, Адзуманга, 12 королевств, Голоса далёкой звезды.",
     2001: "Итоговый рейтинг 2001 года: Унесённые призраками, Корзинка фруктов, Шаман Кинг, Хеллсинг, Ковбой Бибоп: Фильм, Хикару и го, Инициал Д 3.",
     2000: "Итоговый рейтинг 2000 года: Фури-Кури (FLCL), Hajime no Ippo, Инуяся, Бугипоп, Вампир Охотник D, Эскафлон: Фильм, Ю-Ги-О!.",
+    1999: "Итоговый рейтинг 1999 года: Крутой учитель Онидзука (GTO), Rurouni Kenshin: Tsuioku-hen, One Piece, Hunter × Hunter (1999), Now and Then Here and There.",
+    1998: "Итоговый рейтинг 1998 года: Ковбой Бибоп, Эксперименты Лэйн, Триган, Сакура — собирательница карт, Инициал Д, Его и её обстоятельства.",
+    1997: "Итоговый рейтинг 1997 года: Конец Евангелиона, Принцесса Мононоке, Берсерк, Юная революционерка Утэна, Perfect Blue.",
+    1996: "Итоговый рейтинг 1996 года: Бродяга Кэнсин, Видение Эскафлона, Слэм-данк, Конан, Синдром.",
+    1995: "Итоговый рейтинг 1995 года: Евангелион нового поколения, Призрак в доспехах (1995), Шёпот сердца, Крылья Хоннеамиз, Золотой парень, Рубаки.",
 }
 
 EN_MANIFEST_MAP: Dict[str, tuple[str, str, str]] = {
@@ -102,6 +112,11 @@ EN_MANIFEST_MAP: Dict[str, tuple[str, str, str]] = {
     "2002-year": ("2002 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2002: Ghost in the Shell: SAC, Haibane Renmei, The Twelve Kingdoms, Azumanga Daioh, Naruto, and Voices of a Distant Star."),
     "2001-year": ("2001 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2001: Spirited Away, Cowboy Bebop Movie, Hikaru no Go, Fruits Basket, Hellsing, and Millennium Actress."),
     "2000-year": ("2000 Annual Top", "Year Summary", "Annual Honest CQI ranking of 2000: FLCL, Hajime no Ippo, Vampire Hunter D: Bloodlust, Boogiepop Phantom, and Inuyasha."),
+    "1999-year": ("1999 Annual Top", "Year Summary", "Annual Honest CQI ranking of 1999: Great Teacher Onizuka, Rurouni Kenshin: Trust & Betrayal, One Piece, and Hunter x Hunter (1999)."),
+    "1998-year": ("1998 Annual Top", "Year Summary", "Annual Honest CQI ranking of 1998: Cowboy Bebop, Serial Experiments Lain, Trigun, Cardcaptor Sakura, and Initial D."),
+    "1997-year": ("1997 Annual Top", "Year Summary", "Annual Honest CQI ranking of 1997: The End of Evangelion, Princess Mononoke, Berserk, Perfect Blue, and Revolutionary Girl Utena."),
+    "1996-year": ("1996 Annual Top", "Year Summary", "Annual Honest CQI ranking of 1996: Rurouni Kenshin, The Vision of Escaflowne, Detective Conan, and Dragon Ball GT."),
+    "1995-year": ("1995 Annual Top", "Year Summary", "Annual Honest CQI ranking of 1995: Neon Genesis Evangelion, Ghost in the Shell (1995), Whisper of the Heart, Golden Boy, and Slayers."),
     "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-130 anime of the 2010s by Honest CQI (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
     "era-2000s": ("2000–2009 Era", "Cult 2000s", "Top-50 classics of the 2000s (Clannad: After Story, FMA: Brotherhood, Monster, NANA, Gintama, Gurren Lagann, Mushishi, Code Geass)."),
     "era-classic": ("1970–1999 Classics", "Foundations", "Top-30 timeless classics before 2000 (LoGH, Ashita no Joe 2, Cowboy Bebop, GTO, Berserk, End of Evangelion, Utena)."),
@@ -190,7 +205,7 @@ def build_main_collection_specs() -> List[Dict[str, Any]]:
         },
     ]
 
-    for yr in range(2026, 1999, -1):
+    for yr in range(2026, 1994, -1):
         specs.append({
             "id": f"{yr}-year",
             "file_name": f"year_{yr}.json",

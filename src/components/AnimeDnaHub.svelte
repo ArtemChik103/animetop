@@ -4,6 +4,7 @@
   import { loadReadingList, saveReadingList } from '../utils/readingList.js';
   import AnimeDnaPanel from './AnimeDnaPanel.svelte';
   import GemRouletteWidget from './GemRouletteWidget.svelte';
+  import ReadingDnaRecommender from './ReadingDnaRecommender.svelte';
 
   let { initialItems = [], totalCount = 0, lang = 'ru', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
@@ -11,6 +12,7 @@
   let pool = $state(untrack(() => initialItems));
   let watchlist = $state({ entries: {}, updatedAt: null });
   let readingList = $state({ entries: {}, updatedAt: null });
+  let readingItems = $state([]);
   const rEntries = $derived(Object.entries(readingList?.entries || {}));
   let syncSource = $state('shikimori');
   let syncUsername = $state('');
@@ -29,6 +31,10 @@
   onMount(async () => {
     watchlist = loadWatchlist();
     readingList = loadReadingList();
+    fetch(`${basePrefix}/data/reading_catalog.json`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d) => { if (Array.isArray(d)) readingItems = d; })
+      .catch(() => {});
     if (pool.length < (totalCount || 500)) {
       try {
         const res = await fetch(`${basePrefix}/data/catalog_lite.json`);
@@ -150,6 +156,8 @@
       </div>
     {/if}
   </section>
+
+  <ReadingDnaRecommender animePool={pool} watchlistEntries={watchlist?.entries || {}} {readingItems} {lang} {basePrefix} />
 
   <GemRouletteWidget items={pool} {watchedSet} {lang} {basePrefix} />
 </div>

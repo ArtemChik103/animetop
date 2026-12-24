@@ -2,6 +2,28 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.19.0] — 2026-12-24
+
+### Added & Changed
+- **5× Build Speedup & Payload/CI Optimizations:**
+  - Cached `catalog_index.json` and precomputed normalized 5D vectors + genre Sets once in `globalThis` inside `src/pages/anime/[id].astro` and `src/pages/en/anime/[id].astro` (eliminating ~39 GB of repeated `JSON.parse()` calls per build).
+  - Upgraded `actions/cache@v4` → **`actions/cache@v6`** (Node 24 native) across `ci.yml`, `pages.yml`, and `e2e.yml`.
+  - Trimmed falsy/empty optional keys in `catalog_lite.json` (`4 102.4 KB` even at `2 819` titles) and compacted `search_index.json` (`933.4 KB`).
+  - Dry-run verified Winter 2027 paired evaluator (`t0`: 37 matched, `v2_t0`: 40 matched) cleanly without touching frozen files.
+- **Exact MAL Score Backfill (`2000–2016` & `1995–1999`) & Zero-Drift Sync:**
+  - New `scripts/fix_rounded_mal_scores.py` replaced **`2 185`** rounded AniList fallback scores across 18 candidate files (`2000–2016`) + **`181`** across `1995–1999` with authentic 2-decimal MAL scores from Shikimori (`+812` Cyrillic RU titles cached).
+  - Synced canonical `anilist_id`/`popularity`/`mal_score` mismatches (`51039`, `61469`, and 6 minor 0.01–0.02 diffs) — **`test_cross_collection_zero_drift_invariants` 17/17 green**.
+- **32-Year Anime Archive (`1995–2026`, `48` Collections, `2 819` Unique Titles, `4 196` Slots):**
+  - Added golden 90s annual collections (`189/189` local posters): **`1999-year` (`43`, `#1 ONE PIECE 8.967`)**, **`1998-year` (`42`, `#1 Cowboy Bebop 8.968`)**, **`1997-year` (`31`, `#1 Berserk 8.848`)**, **`1996-year` (`36`, `#1 Sailor Moon Sailor Stars 8.554`)**, **`1995-year` (`37`, `#1 Neon Genesis Evangelion 8.700`)**.
+  - Backfilled **`Bangumi: 2 416 → 2 568/2 819 (+152)`**, **`Filmarks: 1 319 → 1 397 (+78 net, 0 dupes; verified Rurouni Kenshin 1997 movies/14972)`**, **`RU: 2 744/2 819 (97.3%)`**, **`tags_top: 2 742` (`3 335` cache)**, **`staff_cache: 2 926`**, **`+491` classic AniList reviews (`120` titles)**, and **`124`** blind classic 2M ABSA profiles (**`1 681` Qwen / `1 661` Gemini / `1 525` OOF-Affine Ensemble / `1 456` active dual-model / `1 613` EN**).
+  - **Records:** **`ABSA v2 (n=1 578): ρ vs rev_adj = +0.5219`** vs `MAL +0.2869`; **`Inter-model (n=1 457): ρ=0.717, ICC(2,1)=0.6778, MAE=0.673`**; **`Signal Dilution (N=2 549): 150K–400K +0.0386 P=1.0 ★, High +0.0236 P=1.0 ★, 3/3 East +0.0105 P=0.974 ★`**; **`2D EB-Shrink (N=2 549): vs Flat +0.0054 P=1.000 ★`**; **`EB vs Curator (N=2 819): Δρ=+0.0053 P=1.0 ★, overlap 89/100, niche 52→47 (KEEP_OPTIONAL_PRESET)`**; **`5-Yr Survival (N=727): rev_adj ρ=+0.5119`**.
+- **Reading Edition Expanded (`405 → 519` Titles, `463` Multi-Platform, `0` Missing Covers) + New UX:**
+  - Deep-enriched web novels via `scripts/enrich_web_novels_deep.py` (Shikimori `/api/ranobe/{id}` real votes + `status_dist` + `native` → Bangumi `type=1`): **`52/54` real votes**, **`40/54` Bangumi**, `web_novel low` dropped **`55/55 → 15/54`**.
+  - Totals: **`manga: 130`, `light_novel: 120`, `manhwa: 120`, `manhua: 95`, `web_novel: 54`**, **`multi_platform: 463/519 (89.2%)`**, **`Bangumi: 326`**, **`MangaDex: 268`**, **`Shikimori/RU: 344`**, **`175` anime adaptations**, **`adapt_rho = +0.5245` (`mean Δ = -0.305`)**, **`drop_rho = -0.3465` (`n=484`)**.
+  - Added cross-media recommender **`ReadingDnaRecommender.svelte`** + **`readingRecommender.js`** ("What to Read from Your Anime DNA" + "No Anime Yet"), **`ReadingComparePanel.svelte`** (`1v1` Reading compare + CSV export), and "No Anime" filter in `ReadingCatalogView.svelte`.
+- **Refactoring & Reproducibility:**
+  - Extracted `src/animetop/core/cqi_primitives.py` from `cqi.py`; re-executed `notebooks/reproduce_honest_cqi.ipynb` on `2 819`-row `catalog.parquet`; `mypy src scripts` **0 errors (112 files)**, `ruff` clean, `test:frontend` **27/27**.
+
 ## [v1.18.0] — 2026-12-24
 
 ### Added & Changed

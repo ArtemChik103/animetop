@@ -1,220 +1,220 @@
 {
-  "total_titles": 2648,
+  "total_titles": 2819,
   "eb_k": 16.0,
   "overall_holdout": {
-    "n": 2399,
-    "rho_curator": 0.5244,
-    "rho_eb": 0.5285,
-    "delta_rho": 0.0041,
-    "ci95_low": 0.0016,
-    "ci95_high": 0.0066,
-    "p_gt_zero": 0.9995,
+    "n": 2549,
+    "rho_curator": 0.5507,
+    "rho_eb": 0.556,
+    "delta_rho": 0.0053,
+    "ci95_low": 0.0025,
+    "ci95_high": 0.008,
+    "p_gt_zero": 1.0,
     "sig95": true
   },
   "survival_5yr_le2021": {
-    "n": 1901,
-    "rho_curator": 0.6169,
-    "rho_eb": 0.6201,
-    "delta_rho": 0.0031,
-    "ci95_low": 0.0008,
-    "ci95_high": 0.0055,
-    "p_gt_zero": 0.9975,
+    "n": 2052,
+    "rho_curator": 0.6351,
+    "rho_eb": 0.6397,
+    "delta_rho": 0.0047,
+    "ci95_low": 0.0021,
+    "ci95_high": 0.0075,
+    "p_gt_zero": 0.9995,
     "sig95": true
   },
   "by_era": {
     "pre_2010": {
-      "n": 812,
-      "rho_curator": 0.7676,
-      "rho_eb": 0.7684,
-      "delta_rho": 0.0009,
-      "ci95_low": -0.0011,
-      "ci95_high": 0.0029,
-      "p_gt_zero": 0.808,
+      "n": 967,
+      "rho_curator": 0.7498,
+      "rho_eb": 0.7526,
+      "delta_rho": 0.0028,
+      "ci95_low": -0.0002,
+      "ci95_high": 0.0061,
+      "p_gt_zero": 0.9645,
       "sig95": false
     },
     "era_2010s": {
-      "n": 905,
-      "rho_curator": 0.6188,
-      "rho_eb": 0.6235,
-      "delta_rho": 0.0047,
-      "ci95_low": 0.0003,
-      "ci95_high": 0.0094,
-      "p_gt_zero": 0.9785,
+      "n": 901,
+      "rho_curator": 0.6269,
+      "rho_eb": 0.6335,
+      "delta_rho": 0.0066,
+      "ci95_low": 0.0015,
+      "ci95_high": 0.0119,
+      "p_gt_zero": 0.995,
       "sig95": true
     },
     "era_2020_2024": {
       "n": 466,
-      "rho_curator": 0.5796,
-      "rho_eb": 0.5872,
-      "delta_rho": 0.0076,
-      "ci95_low": -0.0019,
-      "ci95_high": 0.0173,
-      "p_gt_zero": 0.9375,
+      "rho_curator": 0.5785,
+      "rho_eb": 0.5871,
+      "delta_rho": 0.0085,
+      "ci95_low": -0.0009,
+      "ci95_high": 0.0177,
+      "p_gt_zero": 0.9675,
       "sig95": false
     },
     "era_2025_2026": {
-      "n": 216,
-      "rho_curator": 0.5535,
-      "rho_eb": 0.5714,
-      "delta_rho": 0.0179,
-      "ci95_low": 0.0003,
-      "ci95_high": 0.0353,
-      "p_gt_zero": 0.977,
+      "n": 215,
+      "rho_curator": 0.5546,
+      "rho_eb": 0.5738,
+      "delta_rho": 0.0191,
+      "ci95_low": 0.0021,
+      "ci95_high": 0.0371,
+      "p_gt_zero": 0.9855,
       "sig95": true
     }
   },
   "by_confidence": {
     "high": {
-      "n": 797,
-      "rho_curator": 0.7204,
-      "rho_eb": 0.7212,
-      "delta_rho": 0.0008,
+      "n": 803,
+      "rho_curator": 0.7273,
+      "rho_eb": 0.7281,
+      "delta_rho": 0.0009,
       "ci95_low": -0.0052,
-      "ci95_high": 0.0066,
-      "p_gt_zero": 0.6035,
+      "ci95_high": 0.0072,
+      "p_gt_zero": 0.603,
       "sig95": false
     },
     "medium": {
-      "n": 934,
-      "rho_curator": 0.4187,
-      "rho_eb": 0.4239,
-      "delta_rho": 0.0051,
-      "ci95_low": -0.0003,
-      "ci95_high": 0.0109,
-      "p_gt_zero": 0.967,
-      "sig95": false
+      "n": 1079,
+      "rho_curator": 0.446,
+      "rho_eb": 0.4543,
+      "delta_rho": 0.0083,
+      "ci95_low": 0.0023,
+      "ci95_high": 0.0142,
+      "p_gt_zero": 0.997,
+      "sig95": true
     },
     "low": {
-      "n": 668,
-      "rho_curator": 0.4449,
-      "rho_eb": 0.4449,
-      "delta_rho": -0.0,
-      "ci95_low": -0.0003,
-      "ci95_high": 0.0002,
-      "p_gt_zero": 0.4835,
+      "n": 667,
+      "rho_curator": 0.4678,
+      "rho_eb": 0.4677,
+      "delta_rho": -0.0001,
+      "ci95_low": -0.0005,
+      "ci95_high": 0.0001,
+      "p_gt_zero": 0.247,
       "sig95": false
     }
   },
   "top100_stability": {
     "overlap_count": 89,
     "jaccard": 0.8018,
-    "mean_abs_rank_shift": 12.34,
-    "niche_gems_lt200k_curator": 50,
-    "niche_gems_lt200k_eb": 44,
+    "mean_abs_rank_shift": 13.39,
+    "niche_gems_lt200k_curator": 52,
+    "niche_gems_lt200k_eb": 47,
     "promoted": [
       {
-        "en": "Fullmetal Alchemist: Brotherhood OVA Collection",
-        "rank_cur": 101,
-        "rank_eb": 63,
-        "shift": 0.026,
-        "w_eb": 0.082
-      },
-      {
         "en": "Ghost in the Shell: Stand Alone Complex - Solid State Society",
-        "rank_cur": 149,
-        "rank_eb": 81,
-        "shift": 0.09,
+        "rank_cur": 148,
+        "rank_eb": 70,
+        "shift": 0.091,
         "w_eb": 0.085
       },
       {
+        "en": "Kill la Kill",
+        "rank_cur": 102,
+        "rank_eb": 76,
+        "shift": -0.0073,
+        "w_eb": 0.956
+      },
+      {
+        "en": "Ghost in the Shell 2.0",
+        "rank_cur": 149,
+        "rank_eb": 79,
+        "shift": 0.0772,
+        "w_eb": 0.065
+      },
+      {
+        "en": "HAIKYU!!",
+        "rank_cur": 106,
+        "rank_eb": 81,
+        "shift": -0.0119,
+        "w_eb": 0.919
+      },
+      {
+        "en": "Romeo's Blue Skies",
+        "rank_cur": 114,
+        "rank_eb": 85,
+        "shift": 0.0,
+        "w_eb": 0.038
+      },
+      {
         "en": "Ojamajo Doremi Dokkaan!",
-        "rank_cur": 104,
-        "rank_eb": 82,
+        "rank_cur": 118,
+        "rank_eb": 89,
         "shift": 0.0,
         "w_eb": 0.0
       },
       {
+        "en": "Chainsaw Man – The Movie: Reze Arc",
+        "rank_cur": 116,
+        "rank_eb": 90,
+        "shift": -0.0075,
+        "w_eb": 0.556
+      },
+      {
         "en": "Black Clover Season 2",
-        "rank_cur": 136,
-        "rank_eb": 84,
-        "shift": 0.0657,
+        "rank_cur": 164,
+        "rank_eb": 92,
+        "shift": 0.0655,
         "w_eb": 0.448
-      },
-      {
-        "en": "Attack on Titan",
-        "rank_cur": 110,
-        "rank_eb": 93,
-        "shift": -0.0001,
-        "w_eb": 0.978
-      },
-      {
-        "en": "86 EIGHTY-SIX Part 2",
-        "rank_cur": 105,
-        "rank_eb": 95,
-        "shift": -0.0107,
-        "w_eb": 0.532
-      },
-      {
-        "en": "Hikaru no Go",
-        "rank_cur": 114,
-        "rank_eb": 96,
-        "shift": 0.0,
-        "w_eb": 0.201
-      },
-      {
-        "en": "Vinland Saga Season 2",
-        "rank_cur": 123,
-        "rank_eb": 97,
-        "shift": 0.0199,
-        "w_eb": 0.686
       }
     ],
     "displaced": [
       {
-        "en": "Heartcatch Precure!",
-        "rank_cur": 68,
-        "rank_eb": 113,
-        "shift": -0.1085,
-        "w_eb": 0.038
-      },
-      {
-        "en": "False Memory (2026)",
-        "rank_cur": 73,
-        "rank_eb": 114,
-        "shift": -0.1057,
-        "w_eb": 0.13
-      },
-      {
-        "en": "Blue Giant",
-        "rank_cur": 77,
-        "rank_eb": 129,
-        "shift": -0.1234,
-        "w_eb": 0.144
-      },
-      {
-        "en": "Umamusume: Pretty Derby - Beginning of a New Era",
-        "rank_cur": 79,
-        "rank_eb": 115,
-        "shift": -0.101,
-        "w_eb": 0.34
-      },
-      {
-        "en": "Umamusume: Pretty Derby Season 2",
-        "rank_cur": 81,
-        "rank_eb": 119,
-        "shift": -0.1059,
-        "w_eb": 0.34
+        "en": "Haibane Renmei",
+        "rank_cur": 63,
+        "rank_eb": 107,
+        "shift": -0.098,
+        "w_eb": 0.559
       },
       {
         "en": "The Founder of Diabolism",
-        "rank_cur": 82,
-        "rank_eb": 150,
-        "shift": -0.147,
+        "rank_cur": 70,
+        "rank_eb": 144,
+        "shift": -0.1456,
         "w_eb": 0.406
       },
       {
+        "en": "Vampire Hunter D: Bloodlust",
+        "rank_cur": 72,
+        "rank_eb": 114,
+        "shift": -0.0997,
+        "w_eb": 0.266
+      },
+      {
+        "en": "The Twelve Kingdoms",
+        "rank_cur": 76,
+        "rank_eb": 123,
+        "shift": -0.1008,
+        "w_eb": 0.294
+      },
+      {
+        "en": "False Memory (2026)",
+        "rank_cur": 78,
+        "rank_eb": 125,
+        "shift": -0.1042,
+        "w_eb": 0.13
+      },
+      {
+        "en": "Heartcatch Precure!",
+        "rank_cur": 80,
+        "rank_eb": 131,
+        "shift": -0.1084,
+        "w_eb": 0.038
+      },
+      {
         "en": "Rainbow",
-        "rank_cur": 86,
-        "rank_eb": 112,
-        "shift": -0.086,
+        "rank_cur": 84,
+        "rank_eb": 113,
+        "shift": -0.0845,
         "w_eb": 0.531
       },
       {
-        "en": "Millennium Actress",
-        "rank_cur": 93,
-        "rank_eb": 121,
-        "shift": -0.0903,
-        "w_eb": 0.39
+        "en": "Umamusume: Pretty Derby - Beginning of a New Era",
+        "rank_cur": 89,
+        "rank_eb": 130,
+        "shift": -0.1,
+        "w_eb": 0.34
       }
     ]
   },

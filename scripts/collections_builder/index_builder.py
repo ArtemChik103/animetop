@@ -147,14 +147,14 @@ def build_catalog_indices(
     dump_json_fast(cat_pub_path, catalog_index, pretty=False)
     print(f"Global catalog index written: {len(catalog_index)} unique titles -> {cat_pub_path}")
 
-    catalog_lite = [
-        {
+    catalog_lite = []
+    for x in catalog_index:
+        row_lite: Dict[str, Any] = {
             "id": x.get("id"),
             "mal_id": x.get("mal_id"),
             "global_rank": x.get("global_rank"),
             "en": x.get("en"),
             "ru": x.get("ru") or "",
-            "jp": x.get("jp") or "",
             "year": x.get("year"),
             "studio": x.get("studio") or "",
             "format_type": x.get("format_type") or "TV",
@@ -162,10 +162,6 @@ def build_catalog_indices(
             "genres": x.get("genres") or [],
             "primary_genre": x.get("primary_genre") or "",
             "country": x.get("country") or "JP",
-            "is_donghua": bool(x.get("is_donghua")),
-            "is_hidden_gem": bool(x.get("is_hidden_gem")),
-            "is_mv_or_short": bool(x.get("is_mv_or_short")),
-            "is_sequel": bool((x.get("sequel_info") or {}).get("is_sequel")),
             "confidence_score": x.get("confidence_score"),
             "confidence_tier": x.get("confidence_tier") or "medium",
             "cqi": x.get("cqi"),
@@ -174,58 +170,74 @@ def build_catalog_indices(
             "delta": x.get("delta"),
             "rev_adj": x.get("rev_adj"),
             "poster": x.get("poster") or "",
-            "tropes": x.get("tropes") or [],
-            "tags_top": (x.get("tags_top") or [])[:6],
-            "why_loved": x.get("why_loved") or "",
-            "why_loved_en": x.get("why_loved_en") or "",
-            "similar_to": (x.get("similar_to") or [])[:4],
             "genre_z": x.get("genre_z"),
             "aspects": x.get("aspects"),
             "collections": x.get("collections") or [x.get("collection_id")],
             "preset_scores": x.get("preset_scores") or {},
-            "platform_votes": ((x.get("cultural") or {}).get("platform_votes")) or {},
             "east_z": (x.get("cultural") or {}).get("z_east"),
             "west_z": (x.get("cultural") or {}).get("z_west"),
-            "timeline_trend": x.get("timeline_trend"),
             "cultural_lite": {
                 "b": (x.get("cultural") or {}).get("bangumi"),
                 "a": (x.get("cultural") or {}).get("anidb"),
                 "f": (x.get("cultural") or {}).get("filmarks"),
                 "zs": (x.get("cultural") or {}).get("z_scores") or {},
             },
-            "tl": [
-                [int(pt["year"]), round(float(pt["mean"]), 2)]
-                for pt in (x.get("rating_timeline") or [])
-                if isinstance(pt, dict) and pt.get("year") and pt.get("mean") is not None
-            ] if len(x.get("rating_timeline") or []) >= 2 else [],
-            "tl_c": [
-                int(pt.get("count") or 0)
-                for pt in (x.get("rating_timeline") or [])
-                if isinstance(pt, dict) and pt.get("year") and pt.get("mean") is not None
-            ] if len(x.get("rating_timeline") or []) >= 2 else [],
         }
-        for x in catalog_index
-    ]
+        # Omit falsy/empty optional keys cleanly (frontend reads `|| ''`, `|| []`, `Boolean(...)`)
+        for bk in ("is_donghua", "is_hidden_gem", "is_mv_or_short"):
+            if x.get(bk):
+                row_lite[bk] = True
+        if (x.get("sequel_info") or {}).get("is_sequel"):
+            row_lite["is_sequel"] = True
+        if x.get("jp") and x.get("jp") != x.get("en"):
+            row_lite["jp"] = x["jp"]
+        if x.get("tropes"):
+            row_lite["tropes"] = x["tropes"]
+        if x.get("tags_top"):
+            row_lite["tags_top"] = x["tags_top"][:6]
+        if x.get("why_loved"):
+            row_lite["why_loved"] = x["why_loved"]
+        if x.get("why_loved_en"):
+            row_lite["why_loved_en"] = x["why_loved_en"]
+        if x.get("similar_to"):
+            row_lite["similar_to"] = x["similar_to"][:4]
+        pv_map = (x.get("cultural") or {}).get("platform_votes")
+        if pv_map:
+            row_lite["platform_votes"] = pv_map
+        if x.get("timeline_trend") is not None:
+            row_lite["timeline_trend"] = x["timeline_trend"]
+        rt = x.get("rating_timeline") or []
+        if len(rt) >= 2:
+            pts = [(int(pt["year"]), round(float(pt["mean"]), 2), int(pt.get("count") or 0)) for pt in rt if isinstance(pt, dict) and pt.get("year") and pt.get("mean") is not None]
+            if len(pts) >= 2:
+                row_lite["tl"] = [[a, b] for a, b, _ in pts]
+                row_lite["tl_c"] = [c for _, _, c in pts]
+        catalog_lite.append(row_lite)
     cat_lite_path = os.path.join(base_dir, "public", "data", "catalog_lite.json")
     dump_json_fast(cat_lite_path, catalog_lite, pretty=False)
     print(f"Lite catalog index written -> {cat_lite_path} ({os.path.getsize(cat_lite_path) / 1024:.1f} KB)")
 
-    search_index = [
-        {
+    search_index = []
+    for x in catalog_index:
+        sr: Dict[str, Any] = {
             "id": x.get("id"),
             "mal_id": x.get("mal_id"),
             "en": x.get("en"),
             "ru": x.get("ru") or "",
             "year": x.get("year"),
-            "studio": x.get("studio") or "",
             "cqi_rank": x.get("cqi_rank"),
-            "genres": (x.get("genres") or [])[:4],
-            "tropes": (x.get("tropes") or [])[:5],
-            "tags_top": (x.get("tags_top") or [])[:5],
-            "similar_to": (x.get("similar_to") or [])[:3],
         }
-        for x in catalog_index
-    ]
+        if x.get("studio") and x.get("studio") != "Unknown":
+            sr["studio"] = x["studio"]
+        if x.get("genres"):
+            sr["genres"] = x["genres"][:4]
+        if x.get("tropes"):
+            sr["tropes"] = x["tropes"][:4]
+        if x.get("tags_top"):
+            sr["tags_top"] = x["tags_top"][:4]
+        if x.get("similar_to"):
+            sr["similar_to"] = x["similar_to"][:2]
+        search_index.append(sr)
     search_idx_path = os.path.join(base_dir, "public", "data", "search_index.json")
     dump_json_fast(search_idx_path, search_index, pretty=False)
     print(f"Compact search index written -> {search_idx_path} ({os.path.getsize(search_idx_path) / 1024:.1f} KB)")
