@@ -221,7 +221,7 @@
                         <a
                           href={`${basePrefix}${lang === 'en' ? '/en' : ''}/reading/${srcHit.id}/`}
                           onclick={(e) => e.stopPropagation()}
-                          aria-label={lang === 'en' ? `Read source: ${srcHit.en || ''}` : `Первоисточник: ${srcHit.en || ''}`}
+                          aria-label={lang === 'en' ? `SRC: ${srcHit.en || 'Source material'}` : `КНИГА: ${srcHit.en || 'Первоисточник'}`}
                           class="inline-flex items-center justify-center min-h-[24px] min-w-[24px] rounded bg-amber-950/90 hover:bg-amber-900 px-1.5 py-0.5 text-[10px] leading-none font-mono font-bold text-amber-200 border border-amber-500/60 transition"
                           title={lang === 'en' ? `Source material: ${srcHit.en || ''} (Reading CQI ${Number(srcHit.cqi_rank ?? 0).toFixed(2)})` : `Первоисточник: ${srcHit.en || ''} (Reading CQI ${Number(srcHit.cqi_rank ?? 0).toFixed(2)})`}
                         >{lang === 'en' ? 'SRC' : 'КНИГА'}</a>
