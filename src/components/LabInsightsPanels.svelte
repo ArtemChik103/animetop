@@ -2,6 +2,8 @@
   let {
     shrinkage = null,
     absaDisagree = null,
+    absaAffine = null,
+    absaSweep = null,
     healthMatrix = null,
     winterV2 = null,
     winterEval = null,
@@ -126,6 +128,53 @@
           {/each}
         </div>
       </div>
+
+      {#if absaAffine || absaSweep}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+          {#if absaAffine}
+            <div class="rounded-xl border border-emerald-800/40 bg-emerald-950/20 p-3.5 space-y-2 text-[11px]">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                {lang === 'en' ? `Criterion Validity: Mean-Shift vs Affine (n=${absaAffine.n_paired})` : `Критериальная валидность: Mean-Shift vs Affine (n=${absaAffine.n_paired})`}
+              </div>
+              <div class="grid grid-cols-2 gap-2 font-mono">
+                <div class="rounded-lg bg-slate-950/70 border border-slate-800 p-2">Qwen only: <strong class="text-slate-200">{absaAffine.spearman_vs_rev_adj?.qwen_only}</strong></div>
+                <div class="rounded-lg bg-slate-950/70 border border-slate-800 p-2">Raw 50/50: <strong class="text-emerald-300">{absaAffine.spearman_vs_rev_adj?.raw_mean}</strong></div>
+                <div class="rounded-lg bg-slate-950/70 border border-emerald-700/50 p-2">Mean-Shift: <strong class="text-emerald-300">{absaAffine.spearman_vs_rev_adj?.mean_shift_ensemble}</strong></div>
+                <div class="rounded-lg bg-slate-950/70 border border-rose-800/40 p-2">OOF Affine: <strong class="text-rose-300">{absaAffine.spearman_vs_rev_adj?.oof_affine_ensemble}</strong></div>
+              </div>
+              <p class="text-[10px] text-slate-300 leading-relaxed">
+                {lang === 'en'
+                  ? 'Affine OLS reduces MAE against Qwen only by compressing Gemini’s wider real spread, which lowers correlation with review sentiment (rev_adj). Variance-preserving mean-shift stays active.'
+                  : 'Аффинное сжатие снижает MAE только за счёт обрезания реальной дисперсии Gemini, ухудшая корреляцию с рецензиями (rev_adj). Активен mean-shift с сохранением дисперсии.'}
+              </p>
+            </div>
+          {/if}
+          {#if absaSweep?.sweep?.length}
+            <div class="rounded-xl border border-indigo-800/40 bg-slate-950/75 p-3.5 space-y-2 text-[11px]">
+              <div class="flex justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">
+                  {lang === 'en' ? 'Pareto Weight Sweep (w·Gemini + (1−w)·Qwen)' : 'Pareto-веса (w·Gemini + (1−w)·Qwen)'}
+                </span>
+                <span class="font-mono text-[10px] text-amber-300">best w={absaSweep.best_balanced?.w_gemini}</span>
+              </div>
+              <svg viewBox="0 0 360 110" class="w-full h-auto" role="group" aria-label="ABSA weight sweep Pareto curves">
+                <polyline fill="none" stroke="#34d399" stroke-width="2" points={absaSweep.sweep.map((pt, idx) => `${26 + idx * 31},${94 - ((pt.rho_rev_adj - 0.15) / 0.50) * 80}`).join(' ')} />
+                <polyline fill="none" stroke="#38bdf8" stroke-width="2" points={absaSweep.sweep.map((pt, idx) => `${26 + idx * 31},${94 - ((pt.rho_z_east - 0.15) / 0.50) * 80}`).join(' ')} />
+                <polyline fill="none" stroke="#fbbf24" stroke-dasharray="3 2" stroke-width="1.8" points={absaSweep.sweep.map((pt, idx) => `${26 + idx * 31},${94 - ((pt.balanced_mean_rho - 0.15) / 0.50) * 80}`).join(' ')} />
+                <text x="26" y="106" fill="#94a3b8" font-size="8" font-family="monospace">0.0 (Qwen)</text>
+                <text x="180" y="106" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="monospace">0.5</text>
+                <text x="336" y="106" text-anchor="end" fill="#94a3b8" font-size="8" font-family="monospace">1.0 (Gemini)</text>
+              </svg>
+              <div class="flex flex-wrap gap-3 font-mono text-[10px] text-slate-300">
+                <span class="text-emerald-300">● rev_adj</span>
+                <span class="text-sky-300">● z_east</span>
+                <span class="text-amber-300">┄ balanced</span>
+                <span>MAL leak: 0→1 ({absaSweep.sweep[0].rho_mal_leakage}→{absaSweep.sweep[absaSweep.sweep.length - 1].rho_mal_leakage})</span>
+              </div>
+            </div>
+          {/if}
+        </div>
+      {/if}
     </div>
   {:else if activeTab === 'health' && healthMatrix}
     <div class="overflow-x-auto">

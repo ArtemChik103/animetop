@@ -133,6 +133,7 @@ import '../styles/global.css';
    const base = (cpRoot?.dataset.base || '').replace(/\/+$/, '');
    let cpData: Array<any> | null = null;
    let cpStaff: Array<any> | null = null;
+   let cpReading: Array<any> | null = null;
    const quickPages = [
      { title: 'Dashboard (Seasons & All-Time)', sub: 'Main Honest CQI ranking', href: `${base}/`, badge: 'PAGE' },
      { title: 'Global Catalog', sub: 'Filter full archive + Winter 2027 radar', href: `${base}/catalog/`, badge: 'PAGE' },
@@ -225,8 +226,17 @@ import '../styles/global.css';
            .filter((st) => `${st.n || ''} ${st.k || ''}`.toLowerCase().includes(q))
            .slice(0, 5)
        : [];
+     const readingHits = q
+       ? (cpReading || [])
+           .filter((rd) => `${rd.en || ''} ${rd.ru || ''} ${rd.cat || ''} ${(rd.g || []).join(' ')}`.toLowerCase().includes(q))
+           .slice(0, 4)
+       : [];
      for (const p of pages) {
        html += `<a href="${p.href}" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-slate-800/80 transition"><div class="min-w-0"><div class="font-bold text-slate-100 truncate">${escHtml(p.title)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml(p.sub)}</div></div><span class="rounded bg-indigo-500/20 text-indigo-300 font-mono text-[9px] px-1.5 py-0.5 border border-indigo-500/30 shrink-0">${p.badge}</span></a>`;
+     }
+     for (const rd of readingHits) {
+       const rPath = document.documentElement.lang === 'en' ? `${base}/en/reading/${rd.id}/` : `${base}/reading/${rd.id}/`;
+       html += `<a href="${escHtml(rPath)}" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-slate-800/80 transition"><div class="min-w-0"><div class="font-semibold text-amber-100 truncate">${escHtml(rd.en)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml(rd.ru || '')}${rd.cat ? ` • ${escHtml(rd.cat)}` : ''} • CQI ${Number(rd.c || 0).toFixed(2)}</div></div><span class="rounded bg-amber-500/20 text-amber-300 font-mono text-[9px] px-1.5 py-0.5 border border-amber-500/30 shrink-0">READ</span></a>`;
      }
      for (const st of staffHits) {
        const href = `${base}${String(st.u || '/creators/')}`;
@@ -262,6 +272,15 @@ import '../styles/global.css';
          const sr = await fetch(`${base}/data/staff_search.json`);
          if (sr.ok) {
            cpStaff = await sr.json();
+           renderCp(cpInput.value);
+         }
+       } catch { /* ignore */ }
+     }
+     if (!cpReading) {
+       try {
+         const rr = await fetch(`${base}/data/reading_search.json`);
+         if (rr.ok) {
+           cpReading = await rr.json();
            renderCp(cpInput.value);
          }
        } catch { /* ignore */ }

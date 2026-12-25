@@ -95,6 +95,24 @@
               {(it.observed_platforms || []).join(' + ')}
               {#if it.anime_adaptation?.cqi_rank != null} • {isEn ? 'Anime' : 'Аниме'} {Number(it.anime_adaptation.cqi_rank).toFixed(2)}{/if}
             </div>
+            {#if it.aspects}
+              <div class="grid grid-cols-5 gap-1 pt-1">
+                {#each [['plot', 'P'], ['art', 'Art'], ['worldbuilding', 'W'], ['characters', 'Ch'], ['pacing', 'Pa']] as [ak, lbl] (ak)}
+                  {@const fv = it.aspects[ak] != null ? Number(it.aspects[ak]) : null}
+                  <div class="space-y-0.5">
+                    <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                      {#if fv != null}
+                        <div class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400" style="width:{Math.max(8, Math.min(100, ((fv - 4) / 6) * 100))}%"></div>
+                      {/if}
+                    </div>
+                    <div class="text-[8px] text-center text-slate-400">{lbl}{fv != null ? ` ${fv.toFixed(1)}` : ''}</div>
+                  </div>
+                {/each}
+              </div>
+            {/if}
+            {#if it.why_loved_en || it.why_loved}
+              <p class="font-sans text-[10px] text-emerald-200/80 line-clamp-2 pt-0.5">{isEn ? (it.why_loved_en || it.why_loved) : (it.why_loved || it.why_loved_en)}</p>
+            {/if}
           </div>
         </a>
       {/each}

@@ -14,7 +14,7 @@ def run_deep_audit():
     # 1. Check all collections exist in both data/ and public/data/
     colls = sorted(glob.glob(os.path.join(COLL_DIR, "*.json")))
     print(f"Found {len(colls)} collections in {COLL_DIR}.")
-    assert len(colls) == 53, f"Expected 53 collections, got {len(colls)}"
+    assert len(colls) == 63, f"Expected 63 collections, got {len(colls)}"
 
     total_titles = 0
     missing_scores = []
@@ -56,6 +56,26 @@ def run_deep_audit():
             expected_count = 21
         elif fname == "year_1990.json":
             expected_count = 15
+        elif fname == "year_1989.json":
+            expected_count = 20
+        elif fname == "year_1988.json":
+            expected_count = 21
+        elif fname == "year_1987.json":
+            expected_count = 21
+        elif fname == "year_1986.json":
+            expected_count = 16
+        elif fname == "year_1985.json":
+            expected_count = 13
+        elif fname == "year_1984.json":
+            expected_count = 9
+        elif fname == "year_1983.json":
+            expected_count = 12
+        elif fname == "year_1982.json":
+            expected_count = 11
+        elif fname == "year_1981.json":
+            expected_count = 6
+        elif fname == "year_1980.json":
+            expected_count = 5
         elif fname == "year_2003.json":
             expected_count = 84
         elif fname == "year_2002.json":

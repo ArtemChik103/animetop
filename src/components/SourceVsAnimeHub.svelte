@@ -1,5 +1,5 @@
 <script>
-  let { items = [], lang = 'ru', basePrefix = '' } = $props();
+  let { items = [], gapReport = null, lang = 'ru', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
 
   let catFilter = $state('all');
@@ -155,4 +155,34 @@
       </div>
     </div>
   </div>
+
+  {#if gapReport?.axis_comparison?.length}
+    <div class="rounded-2xl border border-indigo-800/40 bg-slate-950/75 p-4 space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 class="text-xs font-black uppercase tracking-wider text-indigo-300">
+          {isEn ? `Blind ABSA Axis Audit (${gapReport.paired_source_vs_anime_absa} pairs)` : `Аспектный ABSA-аудит (${gapReport.paired_source_vs_anime_absa} пар)`}
+        </h3>
+        <span class="font-mono text-[10px] text-slate-400">
+          {isEn ? 'Cross-corpus shift:' : 'Сдвиг корпусов:'} {Number(gapReport.global_cross_corpus_shift ?? 0).toFixed(3)}
+        </span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[11px] font-mono">
+        {#each gapReport.axis_comparison as ax (ax.pair)}
+          {@const rel = Number(ax.relative_vs_corpus_shift ?? 0)}
+          <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-3 space-y-1.5">
+            <div class="font-sans text-xs font-bold text-white capitalize">{ax.anime_axis} vs {ax.source_axis}</div>
+            <div class="text-[10px] text-slate-400">n={ax.n_pairs} • raw {Number(ax.mean_anime_minus_source).toFixed(3)}</div>
+            <div class="flex items-center justify-between">
+              <span class="{rel >= 0 ? 'text-emerald-400' : 'text-rose-400'} font-bold">{isEn ? 'Rel' : 'Отн.'}: {rel >= 0 ? '+' : ''}{rel.toFixed(3)}</span>
+              <span class="text-[10px] text-slate-400">{ax.anime_wins}A / {ax.source_wins}S</span>
+            </div>
+            <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full {rel >= 0 ? 'bg-emerald-400' : 'bg-rose-400'}" style="width:{Math.max(12, Math.min(100, 50 + rel * 75))}%"></div>
+            </div>
+          </div>
+        {/each}
+      </div>
+      <p class="text-[10px] text-slate-400 leading-relaxed">{gapReport.scale_note}</p>
+    </div>
+  {/if}
 </section>

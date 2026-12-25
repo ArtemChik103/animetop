@@ -11,6 +11,7 @@
   let confFilter = $state('all'); // 'all' | 'no_low' | 'high'
   let adaptedOnly = $state(false);
   let unadaptedOnly = $state(false);
+  let absaOnly = $state(false);
   let sortBy = $state('cqi'); // 'cqi' | 'ref' | 'east' | 'adapt' | 'pop'
   let search = $state('');
   let showCount = $state(60);
@@ -56,6 +57,7 @@
       if (confFilter === 'no_low' && it.confidence_tier === 'low') return false;
       if (adaptedOnly && !it.anime_adaptation) return false;
       if (unadaptedOnly && it.anime_adaptation) return false;
+      if (absaOnly && !it.aspects && !it.why_loved) return false;
       if (q) {
         const hay = `${it.en || ''} ${it.romaji || ''} ${it.ru || ''} ${(it.genres || []).join(' ')} ${(it.tags_top || []).join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -137,6 +139,14 @@
       >
         {isEn ? 'No Anime' : 'Без аниме'}
       </button>
+      <button
+        type="button"
+        aria-pressed={absaOnly}
+        onclick={() => (absaOnly = !absaOnly)}
+        class="rounded-xl border px-3 py-2 font-semibold cursor-pointer {absaOnly ? 'border-fuchsia-400 bg-fuchsia-600/25 text-fuchsia-200' : 'border-slate-700 bg-slate-950 text-slate-300'}"
+      >
+        {isEn ? 'Has ABSA' : 'С ABSA'}
+      </button>
     </div>
 
     <div class="flex items-center gap-2">
@@ -207,6 +217,19 @@
                 </span>
               {/each}
             </div>
+
+            {#if it.why_loved_en || it.why_loved}
+              <p class="text-[10px] leading-snug text-emerald-200/85 line-clamp-2">{isEn ? (it.why_loved_en || it.why_loved) : (it.why_loved || it.why_loved_en)}</p>
+            {/if}
+            {#if it.aspects}
+              <div class="flex flex-wrap gap-1 text-[9px] font-mono text-slate-300">
+                {#each [['plot', 'P'], ['art', 'Art'], ['worldbuilding', 'W'], ['characters', 'Ch'], ['pacing', 'Pa']] as [ak, lbl] (ak)}
+                  {#if it.aspects[ak] != null}
+                    <span class="rounded bg-indigo-950/60 border border-indigo-800/40 px-1 py-0.5">{lbl} {Number(it.aspects[ak]).toFixed(1)}</span>
+                  {/if}
+                {/each}
+              </div>
+            {/if}
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/70 text-[10px] text-slate-400 font-mono">
               <span>

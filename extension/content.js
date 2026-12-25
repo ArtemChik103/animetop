@@ -289,6 +289,19 @@
         card.querySelector('.close')?.addEventListener('click', () => host.remove());
       }
     }
+    const srcInfo = cachedReadingLookup?.by_anime?.[String(malId)];
+    if (srcInfo && document.body.contains(host)) {
+      const sBox = document.createElement('a');
+      sBox.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}reading/${srcInfo.id}/`;
+      sBox.target = '_blank';
+      sBox.rel = 'noopener noreferrer';
+      const diffTxt = Number(srcInfo.d || 0) < 0 ? `${Math.abs(Number(srcInfo.d)).toFixed(2)} higher` : `CQI ${Number(srcInfo.cqi).toFixed(2)}`;
+      sBox.textContent = activeLang === 'en'
+        ? `Source (${srcInfo.cat}): ${diffTxt} →`
+        : `Первоисточник (${srcInfo.cat}): ${Number(srcInfo.d || 0) < 0 ? `выше на +${Math.abs(Number(srcInfo.d)).toFixed(2)}` : `CQI ${Number(srcInfo.cqi).toFixed(2)}`} →`;
+      sBox.style.cssText = 'display:block;margin-top:6px;padding:4px 8px;border-radius:8px;background:#451a03;border:1px solid #f59e0b;color:#fde68a;font-size:10px;font-weight:700;text-decoration:none;';
+      card.appendChild(sBox);
+    }
   }
 
   function ensureTooltip() {
@@ -709,7 +722,37 @@
     addBtn.textContent = activeLang === 'en' ? '+ Reading List' : '+ В список чтения';
     addBtn.style.cssText = 'padding:3px 8px;border-radius:7px;background:#1e293b;border:1px solid #f59e0b;color:#fde68a;font-weight:700;font-size:10px;text-decoration:none;';
     btnRow.append(addBtn);
-    wrap.append(top, score, meta, link, btnRow);
+    wrap.append(top, score, meta);
+    if (row.asp && typeof row.asp === 'object') {
+      const bars = document.createElement('div');
+      bars.style.cssText = 'display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:7px;';
+      for (const [k, lbl] of [['plot', 'P'], ['art', 'Art'], ['worldbuilding', 'W'], ['characters', 'Ch'], ['pacing', 'Pa']]) {
+        const col = document.createElement('div');
+        const track = document.createElement('div');
+        track.style.cssText = 'height:4px;border-radius:4px;background:#1e293b;overflow:hidden;';
+        const fv = row.asp[k];
+        if (fv != null) {
+          const fill = document.createElement('div');
+          const pct = Math.max(10, Math.min(100, ((Number(fv) - 4) / 6) * 100));
+          fill.style.cssText = `height:100%;width:${pct}%;background:linear-gradient(90deg,#f59e0b,#34d399);`;
+          track.appendChild(fill);
+        }
+        const cap = document.createElement('div');
+        cap.style.cssText = 'font-size:8px;color:#94a3b8;text-align:center;font-family:monospace;margin-top:1px;';
+        cap.textContent = fv != null ? `${lbl} ${Number(fv).toFixed(1)}` : lbl;
+        col.append(track, cap);
+        bars.appendChild(col);
+      }
+      wrap.appendChild(bars);
+    }
+    const whyTxt = activeLang === 'en' ? (row.why_en || row.why || '') : (row.why || row.why_en || '');
+    if (whyTxt) {
+      const qEl = document.createElement('div');
+      qEl.style.cssText = 'margin-top:6px;font-size:10px;line-height:1.35;color:#cbd5e1;max-width:240px;';
+      qEl.textContent = String(whyTxt).slice(0, 125);
+      wrap.appendChild(qEl);
+    }
+    wrap.append(link, btnRow);
     sh.appendChild(wrap);
     document.documentElement.appendChild(host);
   }

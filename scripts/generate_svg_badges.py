@@ -94,8 +94,9 @@ def main() -> None:
                     f.write(svg)
                 reading_count += 1
 
-    # Also build a compact lookup JSON for browser extension v2.0.0 Reading Edition badges (MAL + AniList + MangaDex)
+    # Also build compact lookup + search JSONs for browser extension v2.1.0 & Ctrl+K palette
     lookup_out = os.path.join(BASE_DIR, "public", "data", "reading_lookup.json")
+    search_out = os.path.join(BASE_DIR, "public", "data", "reading_search.json")
     raw_cache_path = os.path.join(BASE_DIR, "data", "reading_raw_cache.json")
     mdex_cache: Dict[str, Any] = {}
     if os.path.exists(raw_cache_path):
@@ -108,16 +109,31 @@ def main() -> None:
         by_mal: Dict[str, Any] = {}
         by_al: Dict[str, Any] = {}
         by_mdex: Dict[str, Any] = {}
+        by_anime: Dict[str, Any] = {}
+        r_search: List[Dict[str, Any]] = []
         for it in r_items:
-            row = {
+            asp_raw = it.get("aspects")
+            asp_slim = (
+                {k: round(float(v), 1) for k, v in asp_raw.items() if v is not None}
+                if isinstance(asp_raw, dict)
+                else None
+            )
+            adapt = it.get("anime_adaptation") if isinstance(it.get("anime_adaptation"), dict) else None
+            row: Dict[str, Any] = {
                 "id": it["id"],
                 "cqi": round(float(it.get("cqi_rank") or it.get("cqi") or 0), 2),
                 "cat": it.get("reading_category"),
                 "conf": it.get("confidence_tier"),
                 "ref": it.get("ref_score"),
                 "drop": it.get("drop_rate"),
-                "anime": it.get("anime_adaptation", {}).get("cqi_rank") if isinstance(it.get("anime_adaptation"), dict) else None,
+                "anime": adapt.get("cqi_rank") if adapt else None,
             }
+            if asp_slim:
+                row["asp"] = asp_slim
+            if it.get("why_loved"):
+                row["why"] = str(it["why_loved"])[:140]
+            if it.get("why_loved_en"):
+                row["why_en"] = str(it["why_loved_en"])[:140]
             if it.get("mal_id"):
                 by_mal[str(it["mal_id"])] = row
             if it.get("anilist_id"):
@@ -126,8 +142,32 @@ def main() -> None:
                 md_ent = mdex_cache.get(aid_s)
                 if isinstance(md_ent, dict) and md_ent.get("mangadex_id"):
                     by_mdex[str(md_ent["mangadex_id"]).lower()] = row
+            if adapt and adapt.get("mal_id"):
+                amid = str(adapt["mal_id"])
+                r_cqi = float(it.get("cqi_rank") or it.get("cqi") or 0)
+                if amid not in by_anime or r_cqi > float(by_anime[amid]["cqi"]):
+                    by_anime[amid] = {
+                        "id": it["id"],
+                        "en": str(it.get("en") or "")[:60],
+                        "cat": it.get("reading_category"),
+                        "cqi": round(r_cqi, 2),
+                        "d": round(float(it.get("adaptation_delta") or 0.0), 2),
+                    }
+            sr: Dict[str, Any] = {
+                "id": it["id"],
+                "en": it.get("en"),
+                "cat": it.get("reading_category"),
+                "c": round(float(it.get("cqi_rank") or it.get("cqi") or 0), 2),
+            }
+            if it.get("ru") and it.get("ru") != it.get("en"):
+                sr["ru"] = it["ru"]
+            if it.get("genres"):
+                sr["g"] = it["genres"][:3]
+            r_search.append(sr)
         with open(lookup_out, "w", encoding="utf-8") as lf:
-            json.dump({"mal": by_mal, "anilist": by_al, "mangadex": by_mdex}, lf, ensure_ascii=False, separators=(",", ":"))
+            json.dump({"mal": by_mal, "anilist": by_al, "mangadex": by_mdex, "by_anime": by_anime}, lf, ensure_ascii=False, separators=(",", ":"))
+        with open(search_out, "w", encoding="utf-8") as sf:
+            json.dump(r_search, sf, ensure_ascii=False, separators=(",", ":"))
 
     print(f"[OK] Generated {anime_count} anime + {reading_count} reading SVG badges in public/badge/ + reading_lookup.json")
 

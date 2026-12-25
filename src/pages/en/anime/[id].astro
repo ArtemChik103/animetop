@@ -50,8 +50,17 @@ if (!_globalAnyEn.__readingSourceByMal) {
     }
   }
   _globalAnyEn.__readingSourceByMal = mp;
+  const rAllPathEn = path.resolve('public/data/reading_catalog.json');
+  _globalAnyEn.__readingAllItems = fs.existsSync(rAllPathEn) ? JSON.parse(fs.readFileSync(rAllPathEn, 'utf-8')) : [];
 }
 const sourceWork = _globalAnyEn.__readingSourceByMal.get(mid) || null;
+const _aGenresEn = new Set<string>(Array.isArray(anime.genres) ? anime.genres : []);
+const readNextPicks: Array<any> = (_globalAnyEn.__readingAllItems as Array<any> || [])
+  .filter((r) => (!sourceWork || String(r.id) !== String(sourceWork.id)) && (r.genres || []).some((g: string) => _aGenresEn.has(g)))
+  .map((r) => ({ r, sc: (r.genres || []).filter((g: string) => _aGenresEn.has(g)).length * 2 + Number(r.cqi_rank ?? 0) * 0.25 + (r.anime_adaptation ? 0 : 0.4) }))
+  .sort((a, b) => b.sc - a.sc)
+  .slice(0, 3)
+  .map((x) => x.r);
 
 // Build-time 5D cosine + genre + LLM similar_to internal links (cached ONCE per build process)
 const catalogPath = path.resolve('public/data/catalog_index.json');
@@ -216,7 +225,7 @@ const absaModels: string[] = Array.isArray(anime.absa_models) ? anime.absa_model
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <a href={`${basePrefix}/anime/${mid}/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">RU</a>
-        <a href={`${basePrefix}/en/`} class="whitespace-nowrap text-xs font-mono text-indigo-400 hover:text-indigo-300">Honest CQI v1.16</a>
+        <a href={`${basePrefix}/en/`} class="whitespace-nowrap text-xs font-mono text-indigo-400 hover:text-indigo-300">Honest CQI v1.21</a>
       </div>
     </div>
 
@@ -281,7 +290,7 @@ const absaModels: string[] = Array.isArray(anime.absa_models) ? anime.absa_model
           )}
           {sourceWork && (
             <a
-              href={`${basePrefix}/en/reading/`}
+              href={`${basePrefix}/en/reading/${sourceWork.id}/`}
               class="inline-flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-950/35 hover:bg-amber-900/40 px-3 py-1.5 text-xs transition"
             >
               <span class="font-bold text-amber-300">Source ({sourceWork.reading_category}):</span>
@@ -490,6 +499,37 @@ const absaModels: string[] = Array.isArray(anime.absa_models) ? anime.absa_model
                 </a>
               );
             })}
+          </div>
+        </section>
+      )}
+      {readNextPicks.length > 0 && (
+        <section class="border-t border-slate-800 pt-5 space-y-3">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-amber-300">If you liked this anime — what to read next</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {readNextPicks.map((rd: any) => (
+              <a
+                href={`${basePrefix}/en/reading/${rd.id}/`}
+                class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/70 hover:border-amber-500/60 p-2.5 transition"
+              >
+                {rd.poster && (
+                  <img
+                    src={`${basePrefix}${rd.poster}`}
+                    alt={rd.en}
+                    width="44"
+                    height="62"
+                    loading="lazy"
+                    class="w-11 h-[62px] shrink-0 rounded-lg object-cover border border-slate-700 bg-slate-900"
+                  />
+                )}
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-bold text-slate-100 truncate">{rd.en}</div>
+                  <div class="flex items-center gap-1.5 text-[10px] font-mono mt-0.5">
+                    <span class="text-amber-300 uppercase">{rd.reading_category}</span>
+                    <span class="text-emerald-300 font-bold">CQI {Number(rd.cqi_rank ?? rd.cqi ?? 0).toFixed(2)}</span>
+                  </div>
+                </div>
+              </a>
+            ))}
           </div>
         </section>
       )}

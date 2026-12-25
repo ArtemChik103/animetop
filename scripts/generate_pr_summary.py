@@ -75,9 +75,12 @@ def build_summary() -> str:
     def _fmt_mover(m: Dict[str, Any], arrow: str) -> str:
         rd = m.get("rank_delta")
         sd = m.get("score_delta")
+        pr = m.get("prev_rank")
+        rk = m.get("rank")
         rd_s = f"{int(rd):+d}" if rd is not None else "n/a"
         sd_s = f"{float(sd):+.3f}" if sd is not None else "n/a"
-        return f"- {arrow} **{m.get('en') or m.get('title')}** (`{rd_s}` rank, `{sd_s}` CQI)"
+        span = f" `#{pr}→#{rk}`," if pr is not None and rk is not None else ""
+        return f"- {arrow} **{m.get('en') or m.get('title')}** ({span} `{rd_s}` rank, `{sd_s}` CQI)".replace("( `", "(`")
 
     if movers_up or movers_down:
         lines.append("")

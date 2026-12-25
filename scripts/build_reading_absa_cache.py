@@ -156,7 +156,11 @@ def main() -> None:
     targets = [
         rid for rid, revs in rev_cache.items()
         if rid in by_id and isinstance(revs, list) and revs
-        and (rid not in cache or (gem_key and "gemini" not in (cache[rid].get("models") or [])))
+        and (
+            rid not in cache
+            or (gem_key and "gemini" not in (cache[rid].get("models") or []))
+            or (q_keys and "qwen" not in (cache[rid].get("models") or []))
+        )
     ][: args.limit]
     print(f"Reading 2M ABSA: cached={len(cache)}, targeting={len(targets)} (qwen_keys={len(q_keys)}, gemini={bool(gem_key)})", flush=True)
 
@@ -180,7 +184,7 @@ def main() -> None:
                 print(f"  [WARN] Qwen batch {i // bs + 1}: {exc}", flush=True)
 
         g_res: Dict[str, Any] = {}
-        if gem_key:
+        if gem_key and any(rid not in cache or "gemini" not in (cache[rid].get("models") or []) for rid in batch):
             try:
                 g_res = _call_gemini_batch(gem_key, prompt)
             except Exception as exc:

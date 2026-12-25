@@ -2,6 +2,34 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.21.0] — 2026-12-25
+
+### Added & Changed
+- **47-Year Anime Archive (`1980–2026`, `63` Collections, `3 053` Unique Titles, `4 444` Slots):**
+  - Added 10 classic 1980s annual collections (`134/134` local posters, `132/134` exact Shikimori MAL scores, `+124` RU titles, `+107/124` Bangumi `type=2`, `+124` tags, `+158` staff, `+276` real AniList reviews across `83/128` titles, `79/79` blind Qwen + Gemini ABSA + EN): **`1989-year` (`20`, `#1 Mobile Suit Gundam 0080: War in the Pocket 8.794`)**, **`1988-year` (`21`, `#1 Legend of the Galactic Heroes 9.273`)**, **`1987-year` (`21`, `#1 Royal Space Force: The Wings of Honnêamise 8.463`)**, **`1986-year` (`16`, `#1 Maison Ikkoku 8.784`)**, **`1985-year` (`13`, `#1 Mobile Suit Zeta Gundam 8.679`)**, **`1984-year` (`9`, `#1 Macross: Do You Remember Love? 8.653`)**, **`1983-year` (`12`, `#1 Armored Trooper Votoms 8.443`)**, **`1982-year` (`11`, `#1 The Ideon: Be Invoked 8.330`)**, **`1981-year` (`6`, `#1 Taiyou no Kiba Dougram 8.410`)**, **`1980-year` (`5`, `#1 Tomorrow's Joe 2 9.257`)**.
+  - Backfilled **`Filmarks 1990–1994` (`+30` matched, `0` dupes)** and **`Filmarks 1980–1989` (`+47` matched, `3` TV-vs-Movie/OVA dupes removed by `dedup_filmarks_cache.py`)**: **`1 492 → 1 566/2 564 (+74 net, 0 duplicate URLs)`** (`votes_filmarks>0: 1 408` in `catalog.parquet`).
+  - Active coverage (`3 053×56` parquet, `0` unused posters out of `3 056`): **`obs_platforms={2: 297, 3: 1 039, 4: 1 008, 5: 709}`**, **`conf: high 811 / medium 1 319 / low 923`**, **`votes_bangumi>0: 2 646`**, **`votes_anidb>0: 1 079`**, **`RU: 2 974/3 053 (97.4%)`**, **`tags_top: 2 974/3 053 (97.4%)`**, `catalog_lite.json = 4 161.6 KB`, `search_index.json = 855.5 KB`.
+- **All-Time Scientific Records (`ICC(2,1) > 0.70`, `ABSA v2 ρ=+0.5322`, `West+Rev=0.5644`):**
+  - **Inter-model (`n=1 564`):** **`ρ = 0.7289`**, **`ICC(2,1) = 0.7024`** *(first time >0.70!)*, **`raw MAE = 0.6584`**, **`aligned MAE = 0.6373`**, **`bias = -0.399`** (`1 633` dual-model ensemble, `1 564` active dual, **`1 730` `why_loved`**, **`1 727` `why_loved_en` = 99.8%**).
+  - **ABSA v2 (`n=1 713`):** **`ρ(ABSA, rev_adj) = +0.5322`** vs `MAL +0.3116`.
+  - **3-Platform Holdout (`N=486`):** **`West+Rev = 0.5644`** vs `West 0.5043` (**`Δρ=+0.0601, P=1.000 ★`**), **`MAL+Rev = 0.5892`** vs `MAL 0.5432` (**`Δρ=+0.0460, P=1.000 ★`**); niche `<400K` (`N=254`): `West+Rev vs West +0.0519 (P=0.989 ★)`.
+  - **Signal Dilution (`N=2 756`):** `High (n=811): +0.0243 P=1.0 ★`, `3/3 East (n=709): +0.0102 P=0.9705 ★`, `150K–400K (n=358): +0.0384 P=0.9995 ★`.
+  - **2D EB-Shrink (`N=2 756`):** `vs Flat: +0.0051 (P=1.000 ★)`; **`EB vs Curator (N=3 053): Δρ=+0.0048 (P=1.0), Top-100 overlap=89/100, niche 53→48`**.
+  - **5-Yr Survival (`N=715`):** `rev_adj ρ = +0.5597` vs `MAL +0.5663`.
+  - **ABSA Pareto Weight Sweep (`scripts/run_absa_weight_sweep.py`, `n=1 564`):** wired `absa_affine_calibration_report.json` + 11-point `wG · Gemini + (1-wG) · Qwen` Pareto SVG curve into `/lab/` & `/en/lab/` (`LabInsightsPanels.svelte`). Kept **`w=0.50/0.50`** in production (`rev=0.5972`, `east=0.2863`, `mal_leak=0.1774`) rather than chasing `wG=0.3` which leaks more MAL reputation (`mal_leak=0.2217`).
+- **Reading Edition 100% Dual-Model Blind ABSA (`176 → 244/244`, `0` misses) & UI Integration:**
+  - Fetched remaining **`+129` AniList reviews (`68` titles, `465/465` keys cached)**; upgraded `build_reading_absa_cache.py` to retry both missing Qwen (`8`) and missing Gemini (`4` + `28` HTTP-400 batch edges individually) → **`244/244` FULL dual-model** (`manhua: 2 → 24`, `manhwa: 13 → 47`, `light_novel: 50 → 60`, `manga: 111 → 113`, `web_novel: 0`).
+  - Wired 5D ABSA mini-bars, `why_loved`, `"Has ABSA"` filter, and `reading_absa_gap_report.json` (`paired=107`: `pacing −0.537`, `animation/art −0.935`, `plot −1.007`, `characters −1.298`) into `ReadingCatalogView.svelte`, `SourceVsAnimeHub.svelte`, and `ReadingComparePanel.svelte` (`adapt_rho=0.5214, drop_rho=-0.3465`).
+- **Product, Extension `v2.1.0`, Refactoring & Reproducibility:**
+  - Added Reading Edition (`519` titles, `public/data/reading_search.json`, `69.2 KB`) to global **`Ctrl+K`** palette (`Layout.astro` amber `READ` badge).
+  - Added **`What to Read Next`** (`readNextPicks`, 3 genre-matched Reading picks) and fixed direct `/reading/${sourceWork.id}/` link on `/anime/[id].astro` & `/en/anime/[id].astro`.
+  - Shipped **Extension & Userscript `v2.1.0`** (`SCHEMA_VERSION=10`): 5D ABSA mini-bars + `why_loved` on Reading card + `"Source rated +X higher"` amber box on anime pages via `reading_lookup.json.by_anime` (`332.6 KB`).
+  - Extracted static tables into `scripts/collections_builder/specs_data.py` from `specs.py`, improved `generate_pr_summary.py` (`#prev→#rank`), re-executed `notebooks/reproduce_honest_cqi.ipynb` on `3 053`-row `catalog.parquet`, and verified `refresh-data.yml` `dry_run=true` on GitHub Actions (`51759568580`, `240 passed`, `ALL AUDIT CHECKS PASSED`).
+- **Honest Upstream & Data Limitations Documented:**
+  - **`api.jikan.moe`:** tested via GitHub Actions `ubuntu-latest` dry-run `51759568580`; returns `Errno 101: Network is unreachable` even from GH runners — polite circuit breaker stops cleanly at `[1/20]` without hanging; AniList GraphQL remains the primary review source.
+  - **`Unknown` studios (`10/3 053`):** genuinely uncredited/indie titles (`2150` *Moomin*, `5458` *Battle City Special*, `13629` *Pendulum*, `13767` *Junjou Romantica OVA*, `1859` *Grappler Baki 1994*, `3914` *1001 Nights*, `3745` *Crayon Shin-chan: Buri Buri*, `2210` *Other Worlds*, `2033` *Tamala 2010*, `1285` *MD Geist* — only US licensors listed on AniList); left unfabricated.
+  - **Reading residual gaps (`519` titles):** `manhua` (`no_ru=71, no_bgm=61, no_md=23`), `manhwa` (`no_ru=44, no_bgm=64, no_md=28`), `light_novel` (`no_ru=42, no_bgm=20, no_md=120` — MangaDex hosts comics only), `manga` (`no_ru=18, no_bgm=16, no_md=26`), `web_novel` (`no_bgm=14`, `0` AniList IDs/ABSA).
+
 ## [v1.20.0] — 2026-12-25
 
 ### Added & Changed

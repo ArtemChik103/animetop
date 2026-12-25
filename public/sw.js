@@ -1,4 +1,4 @@
-const CACHE_NAME = 'animetop-v1.20.0';
+const CACHE_NAME = 'animetop-v1.21.0';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

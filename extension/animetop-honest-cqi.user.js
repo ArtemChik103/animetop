@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.0.0
-// @description  Honest CQI v2.0 overlay: anime + Reading Edition (MAL, AniList, Shikimori & MangaDex), card-grid hover preview, + Backlog & + Reading List quick-add, 4 presets & 5D ABSA mini-charts.
+// @version      2.1.0
+// @description  Honest CQI v2.1 overlay: anime + Reading Edition (MAL, AniList, Shikimori & MangaDex) with 5D ABSA mini-bars, why_loved, source-beats-anime hints, + Backlog & + Reading List.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -509,7 +509,36 @@
     addBtn.textContent = activeLang === 'en' ? '+ Reading List' : '+ В список чтения';
     addBtn.style.cssText = 'padding:3px 7px;border-radius:7px;background:#1e293b;border:1px solid #f59e0b;color:#fde68a;font-weight:700;font-size:10px;text-decoration:none;';
     actions.append(link, addBtn);
-    wrap.append(top, score, meta, actions);
+    wrap.append(top, score, meta);
+    if (row.asp && typeof row.asp === 'object') {
+      const bars = document.createElement('div');
+      bars.style.cssText = 'display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:6px;';
+      for (const [k, lbl] of [['plot', 'P'], ['art', 'Art'], ['worldbuilding', 'W'], ['characters', 'Ch'], ['pacing', 'Pa']]) {
+        const col = document.createElement('div');
+        const tr = document.createElement('div');
+        tr.style.cssText = 'height:4px;border-radius:4px;background:#1e293b;overflow:hidden;';
+        const fv = row.asp[k];
+        if (fv != null) {
+          const fill = document.createElement('div');
+          fill.style.cssText = `height:100%;width:${Math.max(10, Math.min(100, ((Number(fv) - 4) / 6) * 100))}%;background:linear-gradient(90deg,#f59e0b,#34d399);`;
+          tr.appendChild(fill);
+        }
+        const cap = document.createElement('div');
+        cap.style.cssText = 'font-size:8px;color:#94a3b8;text-align:center;font-family:monospace;';
+        cap.textContent = fv != null ? `${lbl} ${Number(fv).toFixed(1)}` : lbl;
+        col.append(tr, cap);
+        bars.appendChild(col);
+      }
+      wrap.appendChild(bars);
+    }
+    const whyTxt = activeLang === 'en' ? (row.why_en || row.why || '') : (row.why || row.why_en || '');
+    if (whyTxt) {
+      const qEl = document.createElement('div');
+      qEl.style.cssText = 'margin-top:5px;font-size:10px;line-height:1.35;color:#cbd5e1;max-width:240px;';
+      qEl.textContent = String(whyTxt).slice(0, 125);
+      wrap.appendChild(qEl);
+    }
+    wrap.appendChild(actions);
     sh.appendChild(wrap);
     document.documentElement.appendChild(host);
   }

@@ -1,55 +1,55 @@
 {
-  "total_cache_entries": 1744,
-  "v2_matched_in_catalog": 1637,
-  "ref_mal_omitted_count": 1637,
+  "total_cache_entries": 1823,
+  "v2_matched_in_catalog": 1713,
+  "ref_mal_omitted_count": 1713,
   "correlations": {
-    "spearman_absa_vs_mal": 0.3111,
-    "spearman_absa_vs_cqi_rank": 0.4742,
-    "spearman_absa_vs_rev_adj": 0.5316
+    "spearman_absa_vs_mal": 0.3116,
+    "spearman_absa_vs_cqi_rank": 0.4753,
+    "spearman_absa_vs_rev_adj": 0.5322
   },
   "axis_stats": {
     "plot": {
-      "count": 1616,
+      "count": 1690,
       "null_pct": 1.3,
-      "mean": 7.751,
-      "std": 1.212,
+      "mean": 7.736,
+      "std": 1.24,
       "median": 8.0
     },
     "animation": {
-      "count": 1241,
-      "null_pct": 24.2,
-      "mean": 8.237,
-      "std": 0.933,
+      "count": 1288,
+      "null_pct": 24.8,
+      "mean": 8.236,
+      "std": 0.935,
       "median": 8.5
     },
     "sound": {
-      "count": 857,
-      "null_pct": 47.6,
+      "count": 877,
+      "null_pct": 48.8,
       "mean": 8.277,
-      "std": 0.813,
+      "std": 0.815,
       "median": 8.5
     },
     "characters": {
-      "count": 1512,
-      "null_pct": 7.6,
-      "mean": 8.122,
-      "std": 1.123,
+      "count": 1569,
+      "null_pct": 8.4,
+      "mean": 8.109,
+      "std": 1.141,
       "median": 8.5
     },
     "pacing": {
-      "count": 1313,
-      "null_pct": 19.8,
-      "mean": 7.422,
-      "std": 1.033,
+      "count": 1356,
+      "null_pct": 20.8,
+      "mean": 7.414,
+      "std": 1.051,
       "median": 7.5
     }
   },
   "era_drift": {
     "classic_pre2010": {
-      "n": 469,
-      "mean_absa": 7.597,
-      "mean_mal": 7.64,
-      "gap_absa_minus_mal": -0.043
+      "n": 545,
+      "mean_absa": 7.581,
+      "mean_mal": 7.577,
+      "gap_absa_minus_mal": 0.004
     },
     "decade_2010s": {
       "n": 599,

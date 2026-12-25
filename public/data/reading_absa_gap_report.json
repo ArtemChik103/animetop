@@ -1,7 +1,7 @@
 {
-  "reading_titles_with_absa": 176,
+  "reading_titles_with_absa": 244,
   "paired_source_vs_anime_absa": 107,
-  "global_cross_corpus_shift": -0.961,
+  "global_cross_corpus_shift": -0.97,
   "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift to compare which axes hold up best (e.g. pacing vs characters).",
   "axis_comparison": [
     {
@@ -9,38 +9,38 @@
       "source_axis": "plot",
       "anime_axis": "plot",
       "n_pairs": 106,
-      "mean_anime_minus_source": -0.997,
-      "relative_vs_corpus_shift": -0.036,
+      "mean_anime_minus_source": -1.007,
+      "relative_vs_corpus_shift": -0.037,
       "anime_wins": 7,
-      "source_wins": 97
+      "source_wins": 94
     },
     {
       "pair": "characters_vs_characters",
       "source_axis": "characters",
       "anime_axis": "characters",
       "n_pairs": 104,
-      "mean_anime_minus_source": -1.303,
-      "relative_vs_corpus_shift": -0.341,
+      "mean_anime_minus_source": -1.298,
+      "relative_vs_corpus_shift": -0.327,
       "anime_wins": 4,
-      "source_wins": 100
+      "source_wins": 99
     },
     {
       "pair": "pacing_vs_pacing",
       "source_axis": "pacing",
       "anime_axis": "pacing",
-      "n_pairs": 80,
-      "mean_anime_minus_source": -0.503,
-      "relative_vs_corpus_shift": 0.459,
+      "n_pairs": 83,
+      "mean_anime_minus_source": -0.537,
+      "relative_vs_corpus_shift": 0.433,
       "anime_wins": 19,
-      "source_wins": 56
+      "source_wins": 61
     },
     {
       "pair": "animation_vs_art",
       "source_axis": "art",
       "anime_axis": "animation",
-      "n_pairs": 55,
-      "mean_anime_minus_source": -0.914,
-      "relative_vs_corpus_shift": 0.047,
+      "n_pairs": 56,
+      "mean_anime_minus_source": -0.935,
+      "relative_vs_corpus_shift": 0.036,
       "anime_wins": 3,
       "source_wins": 50
     }
@@ -52,11 +52,11 @@
       "cat": "manga",
       "anime_mal_id": 38080,
       "deltas": {
-        "plot_vs_plot": -2.63,
+        "plot_vs_plot": -2.71,
         "characters_vs_characters": -3.12,
-        "pacing_vs_pacing": -2.42
+        "pacing_vs_pacing": -2.46
       },
-      "mean_delta": -2.723
+      "mean_delta": -2.763
     },
     {
       "id": 33031,
@@ -64,23 +64,10 @@
       "cat": "manga",
       "anime_mal_id": 5530,
       "deltas": {
-        "plot_vs_plot": -2.78,
-        "pacing_vs_pacing": -1.83
+        "plot_vs_plot": -2.88,
+        "pacing_vs_pacing": -1.88
       },
-      "mean_delta": -2.305
-    },
-    {
-      "id": 98263,
-      "en": "Witch Hat Atelier",
-      "cat": "manga",
-      "anime_mal_id": 51553,
-      "deltas": {
-        "plot_vs_plot": -2.35,
-        "characters_vs_characters": -2.57,
-        "pacing_vs_pacing": -2.64,
-        "animation_vs_art": -1.41
-      },
-      "mean_delta": -2.243
+      "mean_delta": -2.38
     },
     {
       "id": 87284,
@@ -88,10 +75,23 @@
       "cat": "light_novel",
       "anime_mal_id": 33502,
       "deltas": {
-        "plot_vs_plot": -2.22,
-        "characters_vs_characters": -2.22
+        "plot_vs_plot": -2.26,
+        "characters_vs_characters": -2.33
       },
-      "mean_delta": -2.22
+      "mean_delta": -2.295
+    },
+    {
+      "id": 98263,
+      "en": "Witch Hat Atelier",
+      "cat": "manga",
+      "anime_mal_id": 51553,
+      "deltas": {
+        "plot_vs_plot": -2.38,
+        "characters_vs_characters": -2.58,
+        "pacing_vs_pacing": -2.69,
+        "animation_vs_art": -1.32
+      },
+      "mean_delta": -2.243
     },
     {
       "id": 107279,
@@ -99,22 +99,24 @@
       "cat": "manga",
       "anime_mal_id": 49052,
       "deltas": {
-        "plot_vs_plot": -2.15,
-        "characters_vs_characters": -2.59,
+        "plot_vs_plot": -2.41,
+        "characters_vs_characters": -2.83,
         "pacing_vs_pacing": -1.45
       },
-      "mean_delta": -2.063
+      "mean_delta": -2.23
     },
     {
-      "id": 117853,
-      "en": "The Tunnel to Summer, the Exit of Goodbyes",
-      "cat": "light_novel",
-      "anime_mal_id": 50593,
+      "id": 31706,
+      "en": "JoJo's Bizarre Adventure: Part 7–Steel Ball Run",
+      "cat": "manga",
+      "anime_mal_id": 61469,
       "deltas": {
-        "plot_vs_plot": -2.2,
-        "characters_vs_characters": -1.82
+        "plot_vs_plot": -1.99,
+        "characters_vs_characters": -2.83,
+        "pacing_vs_pacing": -1.3,
+        "animation_vs_art": -2.26
       },
-      "mean_delta": -2.01
+      "mean_delta": -2.095
     }
   ],
   "biggest_anime_upgrades": [
@@ -124,11 +126,11 @@
       "cat": "light_novel",
       "anime_mal_id": 37095,
       "deltas": {
-        "plot_vs_plot": 3.68,
-        "characters_vs_characters": 3.73,
-        "pacing_vs_pacing": 3.78
+        "plot_vs_plot": 3.7,
+        "characters_vs_characters": 3.79,
+        "pacing_vs_pacing": 3.88
       },
-      "mean_delta": 3.73
+      "mean_delta": 3.79
     },
     {
       "id": 98544,
@@ -146,12 +148,12 @@
       "cat": "manhwa",
       "anime_mal_id": 40221,
       "deltas": {
-        "plot_vs_plot": -0.16,
-        "characters_vs_characters": -0.17,
-        "pacing_vs_pacing": 0.85,
-        "animation_vs_art": 2.76
+        "plot_vs_plot": -0.26,
+        "characters_vs_characters": -0.33,
+        "pacing_vs_pacing": 0.79,
+        "animation_vs_art": 2.57
       },
-      "mean_delta": 0.82
+      "mean_delta": 0.692
     },
     {
       "id": 74227,
@@ -159,11 +161,11 @@
       "cat": "light_novel",
       "anime_mal_id": 28025,
       "deltas": {
-        "plot_vs_plot": -0.02,
-        "characters_vs_characters": -0.46,
-        "pacing_vs_pacing": 2.23
+        "plot_vs_plot": 0.02,
+        "characters_vs_characters": -0.39,
+        "pacing_vs_pacing": 2.31
       },
-      "mean_delta": 0.583
+      "mean_delta": 0.647
     },
     {
       "id": 30042,
@@ -171,24 +173,24 @@
       "cat": "manga",
       "anime_mal_id": 6033,
       "deltas": {
-        "plot_vs_plot": 0.74,
+        "plot_vs_plot": 0.7,
         "characters_vs_characters": 1.41,
-        "pacing_vs_pacing": 0.62,
+        "pacing_vs_pacing": 0.69,
         "animation_vs_art": -0.45
       },
-      "mean_delta": 0.58
+      "mean_delta": 0.587
     },
     {
-      "id": 94970,
-      "en": "Classroom of the Elite",
+      "id": 44893,
+      "en": "Bakemonogatari: Monster Tale",
       "cat": "light_novel",
-      "anime_mal_id": 51096,
+      "anime_mal_id": 5081,
       "deltas": {
-        "plot_vs_plot": -0.3,
-        "characters_vs_characters": -0.21,
-        "pacing_vs_pacing": 0.91
+        "plot_vs_plot": 0.03,
+        "characters_vs_characters": -0.15,
+        "pacing_vs_pacing": 0.69
       },
-      "mean_delta": 0.133
+      "mean_delta": 0.19
     }
   ]
 }
