@@ -192,6 +192,12 @@
                 <span class="text-sky-300">● z_east</span>
                 <span class="text-amber-300">┄ balanced</span>
                 <span>MAL leak: 0→1 ({absaSweep.sweep[0].rho_mal_leakage}→{absaSweep.sweep[absaSweep.sweep.length - 1].rho_mal_leakage})</span>
+                {#if absaSweep.recommendation}
+                  <span class="rounded bg-indigo-950/70 border border-indigo-700/50 px-1.5 py-0.5 text-indigo-200">{absaSweep.recommendation}</span>
+                {/if}
+                {#if absaSweep.mal_leakage_delta_vs_w50 != null}
+                  <span class="text-rose-300">ΔMAL leak={absaSweep.mal_leakage_delta_vs_w50 >= 0 ? '+' : ''}{absaSweep.mal_leakage_delta_vs_w50}</span>
+                {/if}
               </div>
             </div>
           {/if}

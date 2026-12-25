@@ -199,7 +199,7 @@ def _load_raw_candidates_for_spec(spec: Dict[str, Any], cand_dir: str) -> List[D
     if cid in ("era-2010s", "era-2000s", "era-classic"):
         al_cache = load_json_fast(os.path.join(base_dir, "data", "anilist_metadata_cache.json"))
         all_time_raw = _load_raw_candidates_for_spec({"id": "all-time"}, cand_dir)
-        y_min, y_max = (2010, 2019) if cid == "era-2010s" else ((2000, 2009) if cid == "era-2000s" else (1970, 1999))
+        y_min, y_max = (2010, 2019) if cid == "era-2010s" else ((2000, 2009) if cid == "era-2000s" else (1960, 1999))
         filtered = []
         for it in all_time_raw:
             ae = al_cache.get(str(it.get("anilist_id") or it.get("id"))) or {}

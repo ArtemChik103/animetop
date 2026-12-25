@@ -2,6 +2,36 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.24.0] — 2026-12-25
+
+### Added & Changed
+- **67-Year Complete Anime Archive (`1960–2026`, `83` Collections, `3 310` Unique Titles, `4 702` Slots):**
+  - Opened **1960–1969** (`56` classic pioneer titles, `56/56` local posters: `1969` `#1 Puss 'n Boots`, `1968` `#1 Sabu & Ichi`, `1967` `#1 Speed Racer`, `1966` `#1 Mahoutsukai Sally`, `1965` `#1 Kimba the White Lion`, `1964` `#1 Uproar in Heaven`, `1963` `#1 Astro Boy`, `1962` `#1 Tales of the Street Corner`, `1961` `#1 Anju to Zushioumaru`, `1960` `#1 Alakazam the Great`).
+  - Deepened **`1970–1979` (`28 → 78`, `+50`)** and **`1980–1989` (`134 → 258`, `+124`)** via new `--min-pop` / `--use-start-date` / `--merge-existing` flags in `scripts/fetch_year_candidates.py` (all 4 missing classic posters downloaded locally).
+  - Updated `specs.py`, `specs_data.py`, `build_all_collections.py` (`era-classic: 1960–1999`), `build_era_evolution_report.py` (**`1960–2026`, `67` years, `14` 5y buckets**), `run_shrinkage_audit.py`, `verify_all_requirements.py`, `test_all_collections.py`, and `frontend.test.mjs`.
+  - Fixed `unknown_studio` for `501` (*Doraemon 1973* → `Nippon TV Douga`) and `33672` (*Doraemon Movie 37* → `Shin-Ei Animation`) from Shikimori API. *(Note: `73` newly imported 1960s–1980s entries still await `fix_unknown_studios.py` backfill; `2` classics lack `why_loved_en`.)*
+- **Historic Cross-Platform Coverage Surge (`5/5`: `720 → 860`, `AniDB +301`, `Filmarks +210` net, `Bangumi +115`):**
+  - **AniDB came back online!** Two polite waves (`delay=2.5s`, immediate stop on `500: banned` at Wave 2 `[111/250]`) added **`+301` permanent AniDB ratings** (`votes_anidb>0: 1 079 → 1 381` in `catalog.parquet`!).
+  - **Filmarks `2000–2004` (`+125`, `7` dupes dropped), `1995–1999` (`+19`), and `1960–1989` (`+83`, `10` dupes dropped)** → **`1 682 → 1 892/3 145` (`+210` net, `0` duplicate URLs)**, **`votes_filmarks>0: 1 501 → 1 675`!**
+  - **Bangumi `1960–1989`**: **`2 799 → 2 914/3 310` (`+115` new classic scores, `votes_bangumi>0: 2 680 → 2 795`)**; **`fix_rounded_mal_scores.py`**: **`+226`** exact 2-decimal MAL scores & RU titles across `1960–1989` (`RU: 3 227/3 310 = 97.5%`, `tags: 3 218/3 310 = 97.2%`, `staff_cache: 3 418`).
+  - **`obs_platforms={2: 346, 3: 843, 4: 1 261, 5: 860}`** (`4/5: 1 095 → 1 261`, **`5/5: 720 → 860`!**), **`conf: high 893 (+69) / medium 1 501 (+137) / low 916`**.
+- **All-Time Scientific & ABSA Records (`Reading 334/334 100% Dual-Model!`, `ICC=0.7080`, `ABSA v2 ρ=+0.5394`):**
+  - **Anime ABSA (`+52` classic reviews across `47` titles):** Qwen `1 895`, Gemini `1 875` (`58/58` zero errors!), ensemble `1 679`, EN `1 827` (`3` placeholder strings normalized to dict schema).
+  - **Inter-model (`n=1 611`):** **`ρ = 0.7340`**, **`ICC(2,1) = 0.7080`**, **`raw MAE = 0.6572`**, **`aligned MAE = 0.6385`**, **`bias = -0.387`**.
+  - **ABSA v2 (`n=1 781`):** **`ρ vs rev_adj = +0.5394`** vs `MAL +0.3241`.
+  - **Signal Dilution (`N=2 964`):** **`High (n=893) +0.0243 P=1.0 ★`**, **`3/3 East (n=860!) +0.0176 P=1.0 ★`** *(effect nearly doubled vs `+0.0097` in v1.23!)*, **`150K–400K +0.0360 P=1.0 ★`**.
+  - **EB Shrinkage (`N=2 964`):** `eb_2d_log_neff` `+0.0021` vs West / `+0.0041` vs Flat `P=1.000 ★`; `eb_3d_age_volume` `+0.0019` / `+0.0039` `P=1.000 ★`; `EB vs Curator (N=3 310): Δρ=+0.0038 P=0.9995, overlap 88/100`.
+  - **Leakage-guarded `wG` Weight Sweep (`n=1 611`):** upgraded `scripts/run_absa_weight_sweep.py` with paired balanced bootstrap & `mal_leakage_delta_vs_w50` → **`KEEP_BALANCED_50_50_LOW_LEAK`** (`Δbal=+0.0060 [0.0001, 0.0115]` comes with **`ΔMAL leak = +0.0374`**, `0.1928 → 0.2302`); surfaced in `LabInsightsPanels.svelte`.
+  - **Reading Edition (`632` titles):** closed all remaining `16/16` Gemini audits → **`334/334` = `100.0%` FULL blind dual-model (`0` single-model!)**, `drop_rho=-0.2974 (n=597)`, `adapt_rho=+0.4597 (n=241)`.
+- **Directors Adaptation Paradox, Winter 2027 Live Collector, `reading_lite.json`, DNA v2, Extension `v2.3.0` & Refactoring:**
+  - Extended `build_adaptation_paradox_report.py` + `AdaptationParadoxPanel.svelte` with **22 directors (`≥2` pairs)** (`Naokatsu Tsuda +0.144`, `Morio Asaka −0.003`, `Takahiro Oomori −0.020` vs `Masayuki Kojima −0.754`, `Mitsuru Hongou −0.721`, `Shinji Takamatsu −0.667`) + Studios/Directors toggle.
+  - Added read-only **`scripts/fetch_winter_2027_live.py`** (`--dry-run` verified: `40/40` AniList, `38/40` Shikimori) and wired into `.github/workflows/refresh-data.yml` (freezes `t0`/`v2_t0` untouched).
+  - Emitted **`public/data/reading_lite.json` (`502.6 KB` vs `955.2 KB`, `−47.4%`)** and switched `ReadingCatalogView.svelte`, `reading.astro`, and `en/reading.astro` to it.
+  - Added **Adaptation Paradox mini-verdict** (`↑ Anime +X` / `↓ Source +X · studio`) on `/anime/[id]/` & `/en/anime/[id]/`.
+  - Upgraded **`profileBackup.js` (`animetop_profile_v2` incl. `readingList`)**, **`AnimeDnaPanel.svelte`**, and `exportCard.js` (`v1.24` PNG `1200×630` with Reading DNA stats).
+  - Shipped **Extension & Userscript `v2.3.0`** (`SCHEMA_VERSION = 12`): **inline `R-CQI` chips** on manga/LN browse grids (`MAL`, `AniList`, `Shikimori`, `MangaDex`) + **`Copy MD Badge`** button on page cards.
+  - Extracted **`GlobalCatalogRadar.svelte`** (`−80` lines in `GlobalCatalogView.svelte`) and **`AppStatusBanners.svelte`** (`−41` lines in `App.svelte`); added `tests/frontend/v124_features.test.mjs` (`42/42` frontend tests green); re-executed `notebooks/reproduce_honest_cqi.ipynb` on `3 310`-row `catalog.parquet`.
+
 ## [v1.23.0] — 2026-12-25
 
 ### Added & Changed

@@ -1,11 +1,27 @@
 <script>
-  import { computeAnimeDna, exportUnifiedProfileJson, importUnifiedProfileJson } from '../utils/profileBackup.js';
+  import { onMount } from 'svelte';
+  import { computeAnimeDna, computeReadingDna, exportUnifiedProfileJson, importUnifiedProfileJson } from '../utils/profileBackup.js';
   import { downloadAnimeDnaCardPng } from '../utils/exportCard.js';
 
   let { pool = [], entries = {}, lang = 'ru', onProfileRestored = () => {} } = $props();
 
   let toast = $state('');
+  let readingEntries = $state(/** @type {Record<string, any>} */ ({}));
+  let animeToReading = $state(/** @type {Record<string, any>} */ ({}));
   let dna = $derived.by(() => computeAnimeDna(pool, entries));
+  let readingDna = $derived.by(() => computeReadingDna(readingEntries, animeToReading));
+
+  onMount(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem('animetop_reading_list') || '{"entries":{}}');
+      if (raw?.entries && typeof raw.entries === 'object') readingEntries = raw.entries;
+    } catch { /* ignore */ }
+    const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+    fetch(`${basePrefix}/data/anime_to_reading.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d) => { if (d && typeof d === 'object') animeToReading = d; })
+      .catch(() => {});
+  });
 
   function handleExportJson() {
     const payload = exportUnifiedProfileJson();
@@ -45,7 +61,7 @@
   }
 
   function handleDownloadPng() {
-    downloadAnimeDnaCardPng(dna, lang);
+    downloadAnimeDnaCardPng(dna, lang, readingDna);
     toast = lang === 'en' ? 'DNA PNG 1200×630 saved!' : 'DNA-карточка PNG 1200×630 скачана!';
     setTimeout(() => { toast = ''; }, 2400);
   }
@@ -117,4 +133,12 @@
       <div class="h-full bg-emerald-400" style={`width:${dna.eastPct}%`}></div>
     </div>
   </div>
+  {#if readingDna.trackedCount > 0}
+    <div class="flex flex-wrap items-center gap-3 pt-1 border-t border-slate-800/80 text-[11px] font-mono text-slate-300">
+      <span class="text-amber-300 font-sans font-bold">{lang === 'en' ? 'Reading DNA:' : 'Reading DNA:'}</span>
+      <span>{lang === 'en' ? 'Tracked' : 'В списке'}: <strong class="text-white">{readingDna.trackedCount}</strong></span>
+      {#if readingDna.topFormat}<span>{lang === 'en' ? 'Top format' : 'Формат'}: <strong class="text-cyan-300">{readingDna.topFormat}</strong></span>{/if}
+      {#if readingDna.avgAdaptDelta != null}<span>{lang === 'en' ? 'Mean Anime−Src' : 'Средняя Δ'}: <strong class="{readingDna.avgAdaptDelta >= 0 ? 'text-emerald-400' : 'text-rose-400'}">{readingDna.avgAdaptDelta >= 0 ? '+' : ''}{readingDna.avgAdaptDelta.toFixed(2)}</strong></span>{/if}
+    </div>
+  {/if}
 </section>

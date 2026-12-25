@@ -89,7 +89,7 @@ def build_main_collection_specs() -> List[Dict[str, Any]]:
         },
     ]
 
-    for yr in range(2026, 1969, -1):
+    for yr in range(2026, 1959, -1):
         specs.append({
             "id": f"{yr}-year",
             "file_name": f"year_{yr}.json",
@@ -137,11 +137,11 @@ def build_main_collection_specs() -> List[Dict[str, Any]]:
         {
             "id": "era-classic",
             "file_name": "era_1980_1999.json",
-            "label": "Классика 1970–1999",
+            "label": "Классика 1960–1999",
             "group": "classic_eras",
             "type": "era",
             "icon": "",
-            "year": "1970–1999",
+            "year": "1960–1999",
             "season": None,
             "status": "Classic Era",
             "status_badge": "Фундамент жанра",

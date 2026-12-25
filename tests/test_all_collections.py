@@ -56,26 +56,36 @@ COLLECTION_FILES = [
     ("1992-year", "year_1992.json", 17),
     ("1991-year", "year_1991.json", 21),
     ("1990-year", "year_1990.json", 15),
-    ("1989-year", "year_1989.json", 20),
-    ("1988-year", "year_1988.json", 21),
-    ("1987-year", "year_1987.json", 21),
-    ("1986-year", "year_1986.json", 16),
-    ("1985-year", "year_1985.json", 13),
-    ("1984-year", "year_1984.json", 9),
-    ("1983-year", "year_1983.json", 12),
-    ("1982-year", "year_1982.json", 11),
-    ("1981-year", "year_1981.json", 6),
-    ("1980-year", "year_1980.json", 5),
-    ("1979-year", "year_1979.json", 6),
-    ("1978-year", "year_1978.json", 6),
-    ("1977-year", "year_1977.json", 3),
-    ("1976-year", "year_1976.json", 2),
-    ("1975-year", "year_1975.json", 1),
-    ("1974-year", "year_1974.json", 3),
-    ("1973-year", "year_1973.json", 3),
-    ("1972-year", "year_1972.json", 2),
-    ("1971-year", "year_1971.json", 1),
+    ("1989-year", "year_1989.json", 40),
+    ("1988-year", "year_1988.json", 39),
+    ("1987-year", "year_1987.json", 36),
+    ("1986-year", "year_1986.json", 32),
+    ("1985-year", "year_1985.json", 27),
+    ("1984-year", "year_1984.json", 17),
+    ("1983-year", "year_1983.json", 21),
+    ("1982-year", "year_1982.json", 17),
+    ("1981-year", "year_1981.json", 19),
+    ("1980-year", "year_1980.json", 10),
+    ("1979-year", "year_1979.json", 14),
+    ("1978-year", "year_1978.json", 15),
+    ("1977-year", "year_1977.json", 7),
+    ("1976-year", "year_1976.json", 4),
+    ("1975-year", "year_1975.json", 13),
+    ("1974-year", "year_1974.json", 9),
+    ("1973-year", "year_1973.json", 6),
+    ("1972-year", "year_1972.json", 4),
+    ("1971-year", "year_1971.json", 5),
     ("1970-year", "year_1970.json", 1),
+    ("1969-year", "year_1969.json", 13),
+    ("1968-year", "year_1968.json", 11),
+    ("1967-year", "year_1967.json", 6),
+    ("1966-year", "year_1966.json", 6),
+    ("1965-year", "year_1965.json", 5),
+    ("1964-year", "year_1964.json", 5),
+    ("1963-year", "year_1963.json", 5),
+    ("1962-year", "year_1962.json", 3),
+    ("1961-year", "year_1961.json", 1),
+    ("1960-year", "year_1960.json", 1),
     ("era-2010s", "era_2010s.json", 130),
     ("era-2000s", "era_2000s.json", 50),
     ("era-classic", "era_1980_1999.json", 30),
@@ -91,12 +101,12 @@ COLLECTION_FILES = [
 
 
 def test_collections_manifest_exists_and_valid():
-    """Manifest must exist and contain exactly 73 collection entries (1970–2026 annuals, 3 classic eras & 8 themed shelves)."""
+    """Manifest must exist and contain exactly 83 collection entries (1960–2026 annuals, 3 classic eras & 8 themed shelves)."""
     assert os.path.exists(MANIFEST_PATH), "Manifest missing in public/data/"
     with open(MANIFEST_PATH, encoding="utf-8") as f:
         manifest = json.load(f)
 
-    assert len(manifest) == 73, f"Expected 73 collections, got {len(manifest)}"
+    assert len(manifest) == 83, f"Expected 83 collections, got {len(manifest)}"
     ids = [item["id"] for item in manifest]
     expected_ids = [c[0] for c in COLLECTION_FILES]
     for eid in expected_ids:

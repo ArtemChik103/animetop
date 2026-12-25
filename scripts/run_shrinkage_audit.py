@@ -259,7 +259,7 @@ def main() -> None:
     best_eb = max(east_blind, key=lambda t: t[2]["vs_west_avg"]["rho_cand"])
 
     # Also evaluate strict temporal split: train <=2022, test >=2023 (zero future leakage)
-    tr_temp = [r for r in rows if 1970 <= r["year"] <= 2022]
+    tr_temp = [r for r in rows if 1960 <= r["year"] <= 2022]
     te_temp = [r for r in rows if r["year"] >= 2023]
     temporal_eval = None
     if len(tr_temp) >= 100 and len(te_temp) >= 100:

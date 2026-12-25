@@ -148,7 +148,12 @@ def main() -> None:
         and str(x["id"]) not in bgm_cache
     ]
     # Also retry prior misses ONLY with native title for manhua/manhwa where keyword differs
-    retry_bgm = [
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--skip-retry", action="store_true", help="Skip Bangumi native-title retries for previously missed entries")
+    ap.add_argument("--skip-bangumi", action="store_true", help="Skip Bangumi book requests completely")
+    args = ap.parse_args()
+    retry_bgm = [] if (args.skip_retry or args.skip_bangumi) else [
         x for x in items
         if "bangumi" not in (x.get("platforms") or {})
         and not str(x["id"]).startswith("wn_")
@@ -156,8 +161,8 @@ def main() -> None:
         and bgm_cache[str(x["id"])].get("miss")
         and x.get("reading_category") in ("manhua", "manhwa", "light_novel")
         and x.get("native")
-    ][:120]
-    bgm_targets = need_bgm + retry_bgm
+    ][:120] if not args.skip_retry else []
+    bgm_targets = [] if args.skip_bangumi else (need_bgm + retry_bgm)
     print(f"Reading gap backfill: Bangumi type=1 for {len(bgm_targets)} titles (new={len(need_bgm)}, retry_native={len(retry_bgm)})...", flush=True)
     bgm_added = 0
     for idx, it in enumerate(bgm_targets, 1):

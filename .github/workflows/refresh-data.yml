@@ -83,10 +83,13 @@ jobs:
             echo "Skipping timeline rebuild: data/real_mal_reviews.parquet not present (preserving committed cache)."
           fi
 
-      - name: Auto-generate Winter 2027 candidates once season airs (or on manual dispatch)
+      - name: Auto-generate Winter 2027 candidates & live snapshot once season airs (or on manual dispatch)
         run: |
           if [ "${{ inputs.season_2027_winter }}" = "true" ] || [ "$(date -u +%Y%m%d)" -ge "20270115" ]; then
             python scripts/fetch_season_candidates.py --season WINTER --year 2027 --limit 120 || true
+            python scripts/fetch_winter_2027_live.py || true
+          else
+            python scripts/fetch_winter_2027_live.py --dry-run || true
           fi
 
       - name: Rebuild all Honest CQI collections & indices

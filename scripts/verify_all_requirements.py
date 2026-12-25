@@ -14,7 +14,7 @@ def run_deep_audit():
     # 1. Check all collections exist in both data/ and public/data/
     colls = sorted(glob.glob(os.path.join(COLL_DIR, "*.json")))
     print(f"Found {len(colls)} collections in {COLL_DIR}.")
-    assert len(colls) == 73, f"Expected 73 collections, got {len(colls)}"
+    assert len(colls) == 83, f"Expected 83 collections, got {len(colls)}"
 
     total_titles = 0
     missing_scores = []
@@ -57,44 +57,64 @@ def run_deep_audit():
         elif fname == "year_1990.json":
             expected_count = 15
         elif fname == "year_1989.json":
-            expected_count = 20
+            expected_count = 40
         elif fname == "year_1988.json":
-            expected_count = 21
+            expected_count = 39
         elif fname == "year_1987.json":
-            expected_count = 21
+            expected_count = 36
         elif fname == "year_1986.json":
-            expected_count = 16
+            expected_count = 32
         elif fname == "year_1985.json":
-            expected_count = 13
+            expected_count = 27
         elif fname == "year_1984.json":
-            expected_count = 9
+            expected_count = 17
         elif fname == "year_1983.json":
-            expected_count = 12
+            expected_count = 21
         elif fname == "year_1982.json":
-            expected_count = 11
+            expected_count = 17
         elif fname == "year_1981.json":
-            expected_count = 6
+            expected_count = 19
         elif fname == "year_1980.json":
-            expected_count = 5
+            expected_count = 10
         elif fname == "year_1979.json":
-            expected_count = 6
+            expected_count = 14
         elif fname == "year_1978.json":
-            expected_count = 6
+            expected_count = 15
         elif fname == "year_1977.json":
-            expected_count = 3
+            expected_count = 7
         elif fname == "year_1976.json":
-            expected_count = 2
+            expected_count = 4
         elif fname == "year_1975.json":
-            expected_count = 1
+            expected_count = 13
         elif fname == "year_1974.json":
-            expected_count = 3
+            expected_count = 9
         elif fname == "year_1973.json":
-            expected_count = 3
+            expected_count = 6
         elif fname == "year_1972.json":
-            expected_count = 2
+            expected_count = 4
         elif fname == "year_1971.json":
-            expected_count = 1
+            expected_count = 5
         elif fname == "year_1970.json":
+            expected_count = 1
+        elif fname == "year_1969.json":
+            expected_count = 13
+        elif fname == "year_1968.json":
+            expected_count = 11
+        elif fname == "year_1967.json":
+            expected_count = 6
+        elif fname == "year_1966.json":
+            expected_count = 6
+        elif fname == "year_1965.json":
+            expected_count = 5
+        elif fname == "year_1964.json":
+            expected_count = 5
+        elif fname == "year_1963.json":
+            expected_count = 5
+        elif fname == "year_1962.json":
+            expected_count = 3
+        elif fname == "year_1961.json":
+            expected_count = 1
+        elif fname == "year_1960.json":
             expected_count = 1
         elif fname == "year_2003.json":
             expected_count = 84

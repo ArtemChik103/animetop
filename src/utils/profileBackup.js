@@ -4,16 +4,21 @@
  */
 
 const WATCHLIST_KEY = 'animetop_watchlist';
+const READING_KEY = 'animetop_reading_list';
 const PRESET_KEY = 'animetop_custom_weights';
 const LANG_KEY = 'animetop_lang';
 
 export function exportUnifiedProfileJson() {
   if (typeof localStorage === 'undefined') return null;
   let watchlist = { entries: {}, updatedAt: null };
+  let readingList = { entries: {}, updatedAt: null };
   let customWeights = null;
   let lang = 'ru';
   try {
     watchlist = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || '{"entries":{},"updatedAt":null}');
+  } catch { /* ignore */ }
+  try {
+    readingList = JSON.parse(localStorage.getItem(READING_KEY) || '{"entries":{},"updatedAt":null}');
   } catch { /* ignore */ }
   try {
     const raw = localStorage.getItem(PRESET_KEY);
@@ -23,11 +28,12 @@ export function exportUnifiedProfileJson() {
     lang = localStorage.getItem(LANG_KEY) || 'ru';
   } catch { /* ignore */ }
   return {
-    schema: 'animetop_profile_v1',
+    schema: 'animetop_profile_v2',
     exportedAt: new Date().toISOString(),
     lang,
     customWeights,
     watchlist,
+    readingList,
   };
 }
 
@@ -43,13 +49,46 @@ export function importUnifiedProfileJson(data) {
     throw new Error('Missing watchlist.entries in JSON');
   }
   localStorage.setItem(WATCHLIST_KEY, JSON.stringify(wl));
+  if (data.readingList && typeof data.readingList === 'object' && typeof data.readingList.entries === 'object') {
+    localStorage.setItem(READING_KEY, JSON.stringify(data.readingList));
+  }
   if (data.customWeights && typeof data.customWeights === 'object') {
     localStorage.setItem(PRESET_KEY, JSON.stringify(data.customWeights));
   }
   if (data.lang === 'en' || data.lang === 'ru') {
     localStorage.setItem(LANG_KEY, data.lang);
   }
-  return Object.keys(wl.entries).length;
+  const rlCount = data.readingList?.entries ? Object.keys(data.readingList.entries).length : 0;
+  return Object.keys(wl.entries).length + rlCount;
+}
+
+/**
+ * Summarizes the user's Reading Edition list (formats & mean adaptation delta).
+ * @param {Record<string, any>} readingEntries
+ * @param {Record<string, any>} animeToReading
+ */
+export function computeReadingDna(readingEntries = {}, animeToReading = {}) {
+  const vals = Object.values(readingEntries || {}).filter((v) => v && typeof v === 'object');
+  /** @type {Map<string, number>} */
+  const fmtCounts = new Map();
+  let completed = 0;
+  for (const ev of vals) {
+    const cat = String(ev.category || 'manga');
+    fmtCounts.set(cat, (fmtCounts.get(cat) || 0) + 1);
+    if (ev.status === 'Completed' || ev.status === 'Reading') completed += 1;
+  }
+  const topFormat = Array.from(fmtCounts.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+  const deltas = Object.values(animeToReading || {})
+    .filter((v) => v && vals.some((ev) => String(ev.id || '') === String(v.id || '')))
+    .map((v) => Number(v.d || 0))
+    .filter((n) => Number.isFinite(n));
+  const avgAdaptDelta = deltas.length ? deltas.reduce((s, x) => s + x, 0) / deltas.length : null;
+  return {
+    trackedCount: vals.length,
+    activeCount: completed,
+    topFormat,
+    avgAdaptDelta,
+  };
 }
 
 /**

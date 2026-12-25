@@ -4,10 +4,10 @@ Last Updated: 2026-12-25
 
 ## Basic Listing
 - **Name:** AnimeTop — Honest CQI Overlay
-- **Short description:** Honest CQI v2.2 scores, Reading Edition (incl. MangaDex), Era Percentiles, Compare-with-Source links, 5D aspect profiles, eastern ratings, and + Reading List quick-add.
+- **Short description:** Honest CQI v2.3 scores, Reading Edition inline chips (incl. MangaDex), Era Percentiles, Compare-with-Source links, Copy MD Badge, 5D aspect profiles, eastern ratings, and + Reading List quick-add.
 - **Category:** Productivity / Fun
 - **Language:** English & Russian
-- **Version:** 2.2.0
+- **Version:** 2.3.0
 
 ## Detailed Description
 See honest cross-platform anime scores directly where you browse. This lightweight extension overlays **Honest CQI** ratings, delta vs MyAnimeList, global archive rank, **Hidden Gem** / **Donghua** badges, 5-axis aspect breakdowns, and Bangumi/AniDB/Filmarks scores on:
@@ -38,5 +38,5 @@ Features:
 
 ## Build Packages (Chrome + Firefox)
 Run `python scripts/package_extension.py` to generate:
-- `animetop-extension-v2.2.0.zip` (Chrome / Edge / Brave Web Store)
+- `animetop-extension-v2.3.0.zip` (Chrome / Edge / Brave Web Store)
 - `animetop-extension-firefox-v1.4.0.zip` (Firefox Add-ons / AMO, MV3 with `browser_specific_settings.gecko` and `background.scripts`)

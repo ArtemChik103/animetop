@@ -9369,9 +9369,9 @@
       "characters": 9.0,
       "pacing": null
     },
-    "why_loved": "Глубокий и завораживающий анализ персонажа Гриффита и его мотивов.",
-    "main_complaint": "Отзывы не содержат существенных критических замечаний.",
-    "why_loved_en": "Deep and captivating analysis of Griffith's character and motivations.",
+    "why_loved": "Глубокий анализ характера Гриффита из Берсерка вызывает восхищение.",
+    "main_complaint": "Рецензия содержит спойлеры к оригинальному произведению.",
+    "why_loved_en": "The deep character analysis of Griffith from Berserk is truly fascinating.",
     "aspects": {
       "plot": 9.0,
       "art": null,
@@ -9380,9 +9380,17 @@
       "pacing": null
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": null,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "30868": {
     "qwen": {
@@ -9392,20 +9400,28 @@
       "characters": null,
       "pacing": null
     },
-    "why_loved": "Удивительное воображение автора и мастерское сочетание контрастных элементов в сюжете.",
-    "main_complaint": "Отзывы не содержат существенных критических замечаний.",
-    "why_loved_en": "Amazing author imagination and masterful balance of contrasting elements in the plot.",
+    "why_loved": "Удивительный масштаб истории и невероятное воображение автора поражают воображение.",
+    "main_complaint": "Сюжет становится настолько сложным, что его трудно описать словами.",
+    "why_loved_en": "The amazing scale of the story and the author's incredible imagination are truly captivating.",
     "aspects": {
       "plot": 9.0,
       "art": null,
-      "worldbuilding": 9.0,
+      "worldbuilding": 8.5,
       "characters": null,
       "pacing": null
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": null,
+      "pacing": null
+    }
   },
   "101311": {
     "qwen": {
@@ -9911,20 +9927,28 @@
       "characters": null,
       "pacing": null
     },
-    "why_loved": "Отзыв содержит только вводную информацию без оценки аспектов.",
-    "main_complaint": "Отсутствуют конкретные отзывы пользователей для анализа.",
-    "why_loved_en": "The review contains only introductory information without aspect ratings.",
+    "why_loved": "Захватывающая детективная романтика с интригующей тайной радиоведущей Аполлон и очаровательными героинями.",
+    "main_complaint": "Некоторым читателям завязка сюжета кажется излишне похожей на другие известные произведения жанра.",
+    "why_loved_en": "An engaging mystery-romance premise centered around finding the radio personality Apollo, backed by charming heroines and great art.",
     "aspects": {
-      "plot": null,
-      "art": null,
-      "worldbuilding": null,
-      "characters": null,
-      "pacing": null
+      "plot": 7.5,
+      "art": 8.5,
+      "worldbuilding": 7.0,
+      "characters": 8.0,
+      "pacing": 7.5
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 7.5,
+      "art": 8.5,
+      "worldbuilding": 7.0,
+      "characters": 8.0,
+      "pacing": 7.5
+    }
   },
   "31014": {
     "qwen": {
@@ -9934,9 +9958,9 @@
       "characters": null,
       "pacing": null
     },
-    "why_loved": "Читатели называют историю невероятной и заслуживающей аплодисментов.",
-    "main_complaint": "Отзыв слишком краткий, чтобы выделить конкретные недостатки.",
-    "why_loved_en": "Readers describe the story as incredible and deserving of applause.",
+    "why_loved": "Невероятная и захватывающая история, которая полностью оправдывает все свои восторженные отзывы.",
+    "main_complaint": "Отсутствуют детальные разборы или явные жалобы в данном тексте.",
+    "why_loved_en": "An incredible and exciting experience that fully lives up to all its acclaimed praise.",
     "aspects": {
       "plot": 9.0,
       "art": null,
@@ -9945,9 +9969,17 @@
       "pacing": null
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "31075": {
     "qwen": {
@@ -9957,20 +9989,28 @@
       "characters": 9.0,
       "pacing": 8.5
     },
-    "why_loved": "Сложное и интригующее повествование с глубоким миростроением и множеством персонажей.",
-    "main_complaint": "Сюжет может показаться перегруженным или запутанным на начальном этапе.",
-    "why_loved_en": "Complex and intricate storytelling with deep worldbuilding and a large cast.",
+    "why_loved": "Сложное переплетение судеб более чем 30 персонажей и масштабный постапокалиптический мир создают поистине шедевральное повествование.",
+    "main_complaint": "Поначалу история может показаться перегруженной или разочаровывающей, если подходить к ней с завышенными ожиданиями.",
+    "why_loved_en": "An intricate web of over 30 characters and a vast post-apocalyptic world create a truly masterpiece storytelling experience.",
     "aspects": {
       "plot": 9.5,
-      "art": null,
+      "art": 8.0,
       "worldbuilding": 9.5,
-      "characters": 9.0,
+      "characters": 9.25,
       "pacing": 8.5
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 9.5,
+      "art": 8.0,
+      "worldbuilding": 9.5,
+      "characters": 9.5,
+      "pacing": 8.5
+    }
   },
   "30915": {
     "qwen": {
@@ -9980,20 +10020,28 @@
       "characters": 7.5,
       "pacing": null
     },
-    "why_loved": "Простая, но трогательная история о человеческих мечтах и доверии.",
-    "main_complaint": "Некоторые читатели считают главного героя чрезмерно идеализированным и притянутым.",
-    "why_loved_en": "A simple yet touching story about human dreams and trust.",
+    "why_loved": "Вдохновляющая история о преследовании своих мечт и построении взаимного доверия через спорт.",
+    "main_complaint": "Некоторые читатели находят главного героя претенциозным и идеализированным самовставлением.",
+    "why_loved_en": "An inspiring story about chasing your dreams and building mutual trust through sports as a vehicle.",
     "aspects": {
-      "plot": 8.0,
-      "art": null,
+      "plot": 7.75,
+      "art": 8.0,
       "worldbuilding": null,
-      "characters": 7.5,
-      "pacing": null
+      "characters": 7.75,
+      "pacing": 7.5
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 7.5,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": 7.5
+    }
   },
   "35651": {
     "qwen": {
@@ -10003,20 +10051,28 @@
       "characters": 7.5,
       "pacing": null
     },
-    "why_loved": "Стильный дельинквентный манга с глубоким социальным комментарием о разочарованной молодёжи.",
-    "main_complaint": "Персонажи, хотя и симпатичные, лишены настоящей глубины и уникальности.",
-    "why_loved_en": "A stylish delinquent manga offering substance through social commentary on frustrated youth.",
+    "why_loved": "Отличная манга о хулиганах, сочетающая крутой стиль с глубоким социальным подтекстом о молодежи.",
+    "main_complaint": "Персонажам немного не хватает глубины развития.",
+    "why_loved_en": "A cool delinquent manga providing great style and substance with social commentary on frustrated youth.",
     "aspects": {
-      "plot": 8.5,
-      "art": null,
+      "plot": 8.0,
+      "art": 8.0,
       "worldbuilding": 8.0,
-      "characters": 7.5,
+      "characters": 8.0,
       "pacing": null
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 7.5,
+      "art": 8.0,
+      "worldbuilding": 8.0,
+      "characters": 8.5,
+      "pacing": null
+    }
   },
   "34625": {
     "qwen": {
@@ -10026,20 +10082,28 @@
       "characters": 9.0,
       "pacing": 9.0
     },
-    "why_loved": "Трансцендентное и захватывающее произведение, мастерски передающее дух горного восхождения.",
-    "main_complaint": "Отзывы не содержат существенных критических замечаний к работе.",
-    "why_loved_en": "A transcendent and gripping work that masterfully captures the spirit of mountaineering.",
+    "why_loved": "Потрясающая, захватывающая и глубокая работа о страсти к альпинизму и человеческой судьбе.",
+    "main_complaint": "Явных жалоб в отзывах не обнаружено.",
+    "why_loved_en": "A thrilling, transcendent, and striking masterpiece that explores the essence of mountaineering through interwoven destinies.",
     "aspects": {
       "plot": 9.5,
       "art": 9.5,
       "worldbuilding": 9.0,
-      "characters": 9.0,
+      "characters": 9.25,
       "pacing": 9.0
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 9.5,
+      "art": 9.5,
+      "worldbuilding": 9.0,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "33574": {
     "qwen": {
@@ -10049,20 +10113,28 @@
       "characters": 6.5,
       "pacing": 5.0
     },
-    "why_loved": "Отзывы не выделяют явных достоинств, фокусируясь преимущественно на разочаровании.",
-    "main_complaint": "Дуга кажется растянутой, повторяет предыдущие сюжеты и не развивает главного героя.",
-    "why_loved_en": "Reviews do not highlight specific strengths, focusing primarily on disappointment.",
+    "why_loved": "Психологическое напряжение и фирменный стиль автора все еще привлекают преданных фанатов серии.",
+    "main_complaint": "Арка слишком затянута, а повторы информации и топтание на месте разочаровывают.",
+    "why_loved_en": "The psychological tension and signature style still appeal to dedicated fans of the series.",
     "aspects": {
       "plot": 6.0,
-      "art": null,
+      "art": 6.5,
       "worldbuilding": null,
-      "characters": 6.5,
-      "pacing": 5.0
+      "characters": 6.25,
+      "pacing": 4.5
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 6.0,
+      "art": 6.5,
+      "worldbuilding": null,
+      "characters": 6.0,
+      "pacing": 4.0
+    }
   },
   "108551": {
     "qwen": {
@@ -10072,20 +10144,28 @@
       "characters": 8.5,
       "pacing": null
     },
-    "why_loved": "Необычный детективный сюжет с уникальным и нестандартным подозреваемым.",
-    "main_complaint": "Отзывы не содержат существенных критических замечаний к работе.",
-    "why_loved_en": "An unusual mystery plot featuring a unique and non-standard suspect.",
+    "why_loved": "Необычный, харизматичный главный герой и свежий подход к детективному жанру через диалоги.",
+    "main_complaint": "На данный момент пользователи не выделили значительных недостатков.",
+    "why_loved_en": "The unusual, charismatic protagonist and fresh approach to the mystery genre through dialogue stand out.",
     "aspects": {
       "plot": 9.0,
-      "art": null,
-      "worldbuilding": null,
-      "characters": 8.5,
-      "pacing": null
+      "art": 8.0,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": 8.5
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 9.0,
+      "art": 8.0,
+      "worldbuilding": 8.0,
+      "characters": 9.5,
+      "pacing": 8.5
+    }
   },
   "31668": {
     "qwen": {
@@ -10095,20 +10175,28 @@
       "characters": 9.0,
       "pacing": null
     },
-    "why_loved": "Отличное исследование сложных этических дилемм и реалий японской системы здравоохранения.",
-    "main_complaint": "Отзывы не содержат существенных критических замечаний.",
-    "why_loved_en": "Excellent exploration of complex ethical dilemmas and the realities of the Japanese healthcare system.",
+    "why_loved": "Манга реалистично и смело поднимает сложные этические проблемы японской медицинской системы.",
+    "main_complaint": "Отсутствуют существенные жалобы в предоставленных рецензиях.",
+    "why_loved_en": "The manga realistically and boldly addresses complex ethical issues within the medical system.",
     "aspects": {
-      "plot": 9.5,
+      "plot": 9.25,
       "art": null,
-      "worldbuilding": 9.0,
+      "worldbuilding": 8.75,
       "characters": 9.0,
       "pacing": null
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "30443": {
     "qwen": {
@@ -10118,20 +10206,28 @@
       "characters": 9.5,
       "pacing": null
     },
-    "why_loved": "Глубокая эмоциональная связь и реалистичное изображение исцеления через отношения.",
-    "main_complaint": "Отзывы не содержат существенных критических замечаний.",
-    "why_loved_en": "Deep emotional connection and realistic portrayal of healing through relationships.",
+    "why_loved": "Глубокая и эмоциональная история о психологическом исцелении травм у главных героев.",
+    "main_complaint": "Отсутствуют существенные жалобы в предоставленных рецензиях.",
+    "why_loved_en": "A deep and emotional story about the psychological healing of trauma between the main characters.",
     "aspects": {
-      "plot": 9.5,
-      "art": null,
+      "plot": 9.25,
+      "art": 9.0,
       "worldbuilding": null,
       "characters": 9.5,
       "pacing": null
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 9.0,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "33731": {
     "qwen": {
@@ -10141,20 +10237,28 @@
       "characters": 9.5,
       "pacing": null
     },
-    "why_loved": "Живые, органичные персонажи и уникальная, красивая художественная подача.",
-    "main_complaint": "Некоторые читатели считают сюжет слишком медленным или требующим определенного настроения.",
-    "why_loved_en": "Vivid, organic characters and unique, beautiful artistic presentation.",
+    "why_loved": "Глубокая и реалистичная история о взрослении с невероятно живыми персонажами.",
+    "main_complaint": "Может не подойти тем, кто ищет динамичный сюжет.",
+    "why_loved_en": "A deeply realistic coming-of-age story with incredibly lifelike and relatable characters.",
     "aspects": {
       "plot": 8.5,
-      "art": 9.0,
+      "art": 8.75,
       "worldbuilding": null,
-      "characters": 9.5,
-      "pacing": null
+      "characters": 9.25,
+      "pacing": 8.0
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 8.5,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "129574": {
     "qwen": {
@@ -10164,20 +10268,28 @@
       "characters": 10.0,
       "pacing": null
     },
-    "why_loved": "Гениальная пародия, передающая глубокие эмоции жизни и смерти в минималистичной форме.",
-    "main_complaint": "Отзывы не содержат существенных критических замечаний.",
-    "why_loved_en": "A genius parody that conveys deep emotions of life and death in a minimalist form.",
+    "why_loved": "Гениальная, уморительная и трогательная пародия на тему жизни и смерти за рекордное время.",
+    "main_complaint": "Слишком короткое произведение, оставляющее мало пространства для полноценного сюжета.",
+    "why_loved_en": "A brilliant, hilarious, and surprisingly touching parody about life and death told in mere seconds.",
     "aspects": {
-      "plot": 10.0,
-      "art": 10.0,
+      "plot": 9.0,
+      "art": 9.0,
       "worldbuilding": null,
-      "characters": 10.0,
-      "pacing": null
+      "characters": 9.25,
+      "pacing": 9.0
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 8.0,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": 9.0
+    }
   },
   "33064": {
     "qwen": {
@@ -10187,20 +10299,28 @@
       "characters": 9.5,
       "pacing": null
     },
-    "why_loved": "Глубокая психологическая проработка главного героя и остросоциальная критика современного капиталистического общества.",
-    "main_complaint": "Отсутствие явных ответов на поднятые философские вопросы может расстроить читателей, ищущих однозначность.",
-    "why_loved_en": "Deep psychological character development and sharp social critique of modern capitalist society.",
+    "why_loved": "Глубокое исследование взросления и острая критика современного капиталистического общества через призму тяжелой судьбы главного героя.",
+    "main_complaint": "Некоторые аспекты сюжета могут быть сложными для восприятия из-за своей амбивалентности.",
+    "why_loved_en": "An insightful exploration of maturing and a sharp critique of modern capitalist society through a deeply compelling protagonist.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 8.75,
       "art": null,
       "worldbuilding": 8.5,
-      "characters": 9.5,
+      "characters": 9.25,
       "pacing": null
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "31408": {
     "qwen": {
@@ -10210,19 +10330,27 @@
       "characters": 9.5,
       "pacing": 6.0
     },
-    "why_loved": "Уникальная философская концепция персонажа Мон и мощная аллегория человеческой природы.",
-    "main_complaint": "Поздние тома страдают от чрезмерной многословности и самоповторов, что снижает динамику.",
-    "why_loved_en": "Unique philosophical concept of the character Mon and powerful allegory of human nature.",
+    "why_loved": "Мощная психологическая глубина и сложные запоминающиеся персонажи, исследующие парадоксы человеческой природы.",
+    "main_complaint": "Произведение может казаться излишне многословным, самоповторяющимся и перегруженным в поздних главах.",
+    "why_loved_en": "Powerful psychological depth and complex, unforgettable characters exploring the paradoxes of human nature.",
     "aspects": {
       "plot": 8.5,
       "art": null,
-      "worldbuilding": 9.0,
-      "characters": 9.5,
-      "pacing": 6.0
+      "worldbuilding": 8.5,
+      "characters": 9.25,
+      "pacing": 6.75
     },
     "models": [
+      "gemini",
       "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": 7.5
+    }
   }
 }

@@ -318,6 +318,23 @@
       sBox.style.cssText = 'display:block;margin-top:6px;padding:4px 8px;border-radius:8px;background:#451a03;border:1px solid #f59e0b;color:#fde68a;font-size:10px;font-weight:700;text-decoration:none;';
       card.appendChild(sBox);
     }
+    if (document.body.contains(host)) {
+      const mdBtn = document.createElement('button');
+      mdBtn.type = 'button';
+      mdBtn.textContent = activeLang === 'en' ? 'Copy MD Badge' : 'Копировать MD-бейдж';
+      mdBtn.style.cssText = 'margin-top:6px;padding:3px 8px;border-radius:7px;background:#0f172a;border:1px solid #475569;color:#cbd5e1;font-size:10px;font-weight:700;cursor:pointer;';
+      mdBtn.addEventListener('click', async () => {
+        const md = `[![Honest CQI](${SITE_BASE}/badge/${encodeURIComponent(malId)}.svg)](${SITE_BASE}/anime/${encodeURIComponent(malId)}/)`;
+        try {
+          await navigator.clipboard.writeText(md);
+          mdBtn.textContent = activeLang === 'en' ? 'Copied!' : 'Скопировано!';
+          setTimeout(() => { mdBtn.textContent = activeLang === 'en' ? 'Copy MD Badge' : 'Копировать MD-бейдж'; }, 1800);
+        } catch {
+          mdBtn.textContent = 'Copy unavailable';
+        }
+      });
+      card.appendChild(mdBtn);
+    }
   }
 
   function ensureTooltip() {
@@ -578,7 +595,21 @@
             const txt = (a.textContent || '').trim();
             if (txt.length < 2 || txt.length > 140) continue;
             const parsed = parseAnimeIdFromUrl(a.href);
-            if (!parsed || SUBROUTE_RE.test(parsed.path || '')) continue;
+            if (!parsed || SUBROUTE_RE.test(parsed.path || '')) {
+              const rParsed = parseReadingIdFromUrl(a.href);
+              const rRow = rParsed && !SUBROUTE_RE.test(rParsed.path || '')
+                ? (rParsed.source === 'anilist' ? cachedReadingLookup?.anilist?.[rParsed.id] : rParsed.source === 'mangadex' ? cachedReadingLookup?.mangadex?.[rParsed.id] : cachedReadingLookup?.mal?.[rParsed.id])
+                : null;
+              if (rRow && Number(rRow.cqi || 0) > 0) {
+                const rChip = document.createElement('span');
+                rChip.className = 'animetop-cqi-inline-chip animetop-rcqi-chip';
+                rChip.textContent = `R-CQI ${Number(rRow.cqi).toFixed(2)}`;
+                rChip.title = `AnimeTop Reading Edition (${rRow.cat || 'manga'}) • conf: ${rRow.conf || 'low'}`;
+                rChip.style.cssText = 'display:inline-block;margin-left:5px;padding:1px 5px;border-radius:5px;font-size:10px;font-weight:800;line-height:1.3;vertical-align:middle;font-variant-numeric:tabular-nums;background:rgba(245,158,11,0.18);color:#fbbf24;border:1px solid rgba(245,158,11,0.42);';
+                a.appendChild(rChip);
+              }
+              continue;
+            }
             const resolved = resolveEntry(parsed);
             if (!resolved || !passesChipFilters(resolved.entry)) continue;
             a.appendChild(makeChipElement(resolved, false));

@@ -165,14 +165,59 @@ def main() -> None:
                 sr["g"] = it["genres"][:3]
             r_search.append(sr)
         anime_map_out = os.path.join(BASE_DIR, "public", "data", "anime_to_reading.json")
+        lite_out = os.path.join(BASE_DIR, "public", "data", "reading_lite.json")
+        r_lite: List[Dict[str, Any]] = []
+        for it in r_items:
+            adapt = it.get("anime_adaptation") if isinstance(it.get("anime_adaptation"), dict) else None
+            lite_row: Dict[str, Any] = {
+                "id": it["id"],
+                "mal_id": it.get("mal_id"),
+                "anilist_id": it.get("anilist_id"),
+                "en": it.get("en"),
+                "romaji": it.get("romaji"),
+                "ru": it.get("ru") or "",
+                "reading_category": it.get("reading_category"),
+                "status": it.get("status"),
+                "confidence_tier": it.get("confidence_tier"),
+                "cqi_rank": it.get("cqi_rank"),
+                "cqi": it.get("cqi"),
+                "ref_score": it.get("ref_score"),
+                "east_z": it.get("east_z"),
+                "popularity": it.get("popularity"),
+                "poster": it.get("poster"),
+                "genres": (it.get("genres") or [])[:4],
+                "tags_top": (it.get("tags_top") or [])[:4],
+                "observed_platforms": it.get("observed_platforms") or [],
+                "platform_scores": it.get("platform_scores") or {},
+                "drop_rate": it.get("drop_rate"),
+                "adaptation_delta": it.get("adaptation_delta"),
+            }
+            if adapt:
+                lite_row["anime_adaptation"] = {
+                    "mal_id": adapt.get("mal_id"),
+                    "en": adapt.get("en"),
+                    "cqi_rank": adapt.get("cqi_rank"),
+                    "studio": adapt.get("studio"),
+                }
+            if it.get("aspects"):
+                lite_row["aspects"] = it["aspects"]
+            if it.get("why_loved"):
+                lite_row["why_loved"] = it["why_loved"]
+            if it.get("why_loved_en"):
+                lite_row["why_loved_en"] = it["why_loved_en"]
+            if it.get("absa_models"):
+                lite_row["absa_models"] = it["absa_models"]
+            r_lite.append(lite_row)
         with open(lookup_out, "w", encoding="utf-8") as lf:
             json.dump({"mal": by_mal, "anilist": by_al, "mangadex": by_mdex, "by_anime": by_anime}, lf, ensure_ascii=False, separators=(",", ":"))
         with open(anime_map_out, "w", encoding="utf-8") as af:
             json.dump(by_anime, af, ensure_ascii=False, separators=(",", ":"))
         with open(search_out, "w", encoding="utf-8") as sf:
             json.dump(r_search, sf, ensure_ascii=False, separators=(",", ":"))
+        with open(lite_out, "w", encoding="utf-8") as rlf:
+            json.dump(r_lite, rlf, ensure_ascii=False, separators=(",", ":"))
 
-    print(f"[OK] Generated {anime_count} anime + {reading_count} reading SVG badges in public/badge/ + reading_lookup.json + anime_to_reading.json")
+    print(f"[OK] Generated {anime_count} anime + {reading_count} reading SVG badges in public/badge/ + reading_lookup.json + anime_to_reading.json + reading_lite.json")
 
 
 if __name__ == "__main__":

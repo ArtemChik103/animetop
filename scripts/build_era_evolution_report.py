@@ -71,7 +71,7 @@ def main() -> None:
         if not yr:
             continue
         yi = int(yr)
-        if yi < 1970 or yi > 2026:
+        if yi < 1960 or yi > 2026:
             continue
         by_year[yi].append(r)
         by_5y[(yi // 5) * 5].append(r)

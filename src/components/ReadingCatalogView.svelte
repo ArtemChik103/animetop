@@ -37,7 +37,7 @@
     const total = Number(manifest?.total_titles || 0);
     if (items.length < total) {
       try {
-        const res = await fetch(`${basePrefix}/data/reading_catalog.json`);
+        const res = await fetch(`${basePrefix}/data/reading_lite.json`);
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) items = data;

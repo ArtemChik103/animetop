@@ -132,17 +132,42 @@ def main() -> None:
     base_50 = next(x for x in sweep if x["w_gemini"] == 0.5)
     best_rev = max(sweep, key=lambda x: x["rho_rev_adj"])
 
-    # Paired bootstrap on balanced metric vs w=0.5
+    # Paired bootstrap on BOTH rev_adj and balanced metric vs w=0.5 (leakage-guarded!)
     rng_b = random.Random(123)
     w_star = float(best_bal["w_gemini"])
     n_all = len(y_rev)
     boot_diffs_rev: List[float] = []
+    boot_diffs_bal: List[float] = []
+    east_indices = [i for i, m in enumerate(east_mask) if m]
+    n_e = len(east_indices)
+    pos_map = {orig_i: pos for pos, orig_i in enumerate(east_indices)}
     for _ in range(500):
         idx = [rng_b.randrange(n_all) for _ in range(n_all)]
         rb = _spearman([oof_scores[0.5][i] for i in idx], [y_rev[i] for i in idx])
         rc = _spearman([oof_scores[w_star][i] for i in idx], [y_rev[i] for i in idx])
         boot_diffs_rev.append(rc - rb)
+        idx_e = [east_indices[rng_b.randrange(n_e)] for _ in range(n_e)]
+        sc_e_50 = [oof_scores[0.5][i] for i in idx_e]
+        sc_e_ws = [oof_scores[w_star][i] for i in idx_e]
+        y_e_b = [y_east[pos_map[i]] for i in idx_e]
+        eb50 = _spearman(sc_e_50, y_e_b)
+        ebws = _spearman(sc_e_ws, y_e_b)
+        boot_diffs_bal.append(0.5 * (rc + ebws) - 0.5 * (rb + eb50))
     boot_diffs_rev.sort()
+    boot_diffs_bal.sort()
+
+    bal_gain = round(best_bal["balanced_mean_rho"] - base_50["balanced_mean_rho"], 4)
+    mal_leak_delta = round(best_bal["rho_mal_leakage"] - base_50["rho_mal_leakage"], 4)
+    bal_ci_lo = round(boot_diffs_bal[int(0.025 * len(boot_diffs_bal))], 4)
+    bal_ci_hi = round(boot_diffs_bal[int(0.975 * len(boot_diffs_bal))], 4)
+    bal_p = round(sum(1 for d in boot_diffs_bal if d > 0) / float(len(boot_diffs_bal)), 4)
+
+    if bal_gain > 0.005 and bal_ci_lo > 0 and mal_leak_delta <= 0.025:
+        rec = f"ADOPT_W_{int(round(w_star * 100))}"
+    elif bal_gain > 0.005 and mal_leak_delta > 0.025:
+        rec = "KEEP_BALANCED_50_50_LOW_LEAK"
+    else:
+        rec = "KEEP_BALANCED_50_50"
 
     report = {
         "n_paired": n_all,
@@ -151,18 +176,21 @@ def main() -> None:
         "baseline_w50": base_50,
         "best_balanced": best_bal,
         "best_rev_adj": best_rev,
+        "mal_leakage_delta_vs_w50": mal_leak_delta,
         "bootstrap_vs_w50_rev_adj": {
             "delta_rho": round(best_bal["rho_rev_adj"] - base_50["rho_rev_adj"], 4),
             "ci95_low": round(boot_diffs_rev[int(0.025 * len(boot_diffs_rev))], 4),
             "ci95_high": round(boot_diffs_rev[int(0.975 * len(boot_diffs_rev))], 4),
             "p_gt_zero": round(sum(1 for d in boot_diffs_rev if d > 0) / float(len(boot_diffs_rev)), 4),
         },
+        "bootstrap_vs_w50_balanced": {
+            "delta_bal": bal_gain,
+            "ci95_low": bal_ci_lo,
+            "ci95_high": bal_ci_hi,
+            "p_gt_zero": bal_p,
+        },
         "sweep": sweep,
-        "recommendation": (
-            f"ADOPT_W_{int(round(w_star * 100))}"
-            if best_bal["balanced_mean_rho"] > base_50["balanced_mean_rho"] + 0.005
-            else "KEEP_BALANCED_50_50"
-        ),
+        "recommendation": rec,
     }
     with open(OUT_PATH + ".tmp", "w", encoding="utf-8") as out_f:
         json.dump(report, out_f, ensure_ascii=False, indent=2)

@@ -34,16 +34,16 @@ test('Reading Edition pages use per-title OG cards and ?action=plan hook', () =>
   }
 });
 
-test('extension v2.2.0 supports MangaDex Reading Edition, ABSA bars, Era Percentile, and + Reading List', () => {
+test('extension v2.3.0 supports MangaDex Reading Edition, inline R-CQI chips, Copy MD Badge, and + Reading List', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension', 'manifest.json'), 'utf-8'));
   const contentJs = fs.readFileSync(path.join(ROOT, 'extension', 'content.js'), 'utf-8');
   const swJs = fs.readFileSync(path.join(ROOT, 'extension', 'service-worker.js'), 'utf-8');
-  assert.equal(manifest.version, '2.2.0');
+  assert.equal(manifest.version, '2.3.0');
   assert.ok(manifest.host_permissions.includes('https://mangadex.org/*'));
   assert.match(contentJs, /mangadex\.org/);
   assert.match(contentJs, /cachedReadingLookup\?\.mangadex/);
   assert.match(contentJs, /cachedReadingLookup\?\.by_anime/);
-  assert.match(swJs, /SCHEMA_VERSION\s*=\s*11/);
+  assert.match(swJs, /SCHEMA_VERSION\s*=\s*12/);
   assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'package_extension.py')));
 });
 

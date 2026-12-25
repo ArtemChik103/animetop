@@ -10,7 +10,7 @@ CANDIDATE_FILE_MAP: Dict[str, str] = {
     "2026-spring": "candidates_2026_spring.json",
     "2026-summer": "candidates_2026_summer.json",
     "2026-fall": "candidates_2026_fall.json",
-    **{f"{yr}-year": f"candidates_{yr}_year.json" for yr in range(2026, 1969, -1)},
+    **{f"{yr}-year": f"candidates_{yr}_year.json" for yr in range(2026, 1959, -1)},
 }
 
 ANNUAL_DESCRIPTIONS_RU: Dict[int, str] = {
@@ -71,6 +71,16 @@ ANNUAL_DESCRIPTIONS_RU: Dict[int, str] = {
     1972: "Итоговый рейтинг 1972 года: Мазингер Z, Человек-дьявол.",
     1971: "Итоговый рейтинг 1971 года: Люпен III.",
     1970: "Итоговый рейтинг 1970 года: Завтрашний Джо.",
+    1969: "Итоговый рейтинг 1969 года: Дороро, Тигровая маска, Садзаэ-сан, Атака №1.",
+    1968: "Итоговый рейтинг 1968 года: Хорус — принц солнца, Звезда гигантов, Гэгэгэ-но Китаро, Киборг 009.",
+    1967: "Итоговый рейтинг 1967 года: Спиди-гонщик (Mach GoGoGo), Принцесса-рыцарь.",
+    1966: "Итоговый рейтинг 1966 года: Ведьма Салли, Астробой (финал), Кимба.",
+    1965: "Итоговый рейтинг 1965 года: Император джунглей (Кимба), Космический рыцарь.",
+    1964: "Итоговый рейтинг 1964 года: Большой Икс, Сайбог 009 (манга-эра).",
+    1963: "Итоговый рейтинг 1963 года: Могучий Атом (Astro Boy), Железный человек №28 (Gigantor), Восьмой.",
+    1962: "Итоговый рейтинг 1962 года: Истоки японской ТВ-анимации и полнометражные сказки Toei.",
+    1961: "Итоговый рейтинг 1961 года: Мгновенная история и ранние фильмы Toei.",
+    1960: "Итоговый рейтинг 1960 года: Сайюки (Alakazam the Great) и классические короткометражки 1960-х.",
 }
 
 EN_MANIFEST_MAP: Dict[str, tuple[str, str, str]] = {
@@ -85,11 +95,11 @@ EN_MANIFEST_MAP: Dict[str, tuple[str, str, str]] = {
             "Year Summary",
             f"Annual Honest CQI ranking of {yr} anime releases with zero-drift cross-platform calibration.",
         )
-        for yr in range(2026, 1969, -1)
+        for yr in range(2026, 1959, -1)
     },
     "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-130 anime of the 2010s by Honest CQI (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
     "era-2000s": ("2000–2009 Era", "Cult 2000s", "Top-50 classics of the 2000s (Clannad: After Story, FMA: Brotherhood, Monster, NANA, Gintama, Gurren Lagann, Mushishi, Code Geass)."),
-    "era-classic": ("1970–1999 Classics", "Foundations", "Top-30 timeless classics before 2000 (LoGH, Ashita no Joe 2, Cowboy Bebop, GTO, Berserk, End of Evangelion, Utena)."),
+    "era-classic": ("1960–1999 Classics", "Foundations", "Top-30 timeless classics before 2000 (LoGH, Ashita no Joe 2, Cowboy Bebop, GTO, Berserk, End of Evangelion, Utena)."),
     "movies-top": ("Top-100 Movies", "Films & Specials", "100 highest-ranked anime films and specials across the verified archive with zero drift vs All-Time."),
     "niche-gems": ("Niche Gems (<200K)", "Hidden Classics", "Top-100 acclaimed niche titles (root audience < 200,000) surfaced by Honest CQI."),
     "donghua-top": ("Top-40 Donghua", "Chinese Animation", "Top-40 Chinese donghua calibrated across Bangumi and MAL with zero double niche bonus."),

@@ -297,9 +297,14 @@ const absaModels: string[] = Array.isArray(anime.absa_models) ? anime.absa_model
               <span class="text-white font-semibold">{sourceWork.en}</span>
               <span class="font-mono text-emerald-300">CQI {Number(sourceWork.cqi_rank ?? sourceWork.cqi ?? 0).toFixed(2)}</span>
               {sourceWork.adaptation_delta != null && (
-                <span class={`font-mono ${Number(sourceWork.adaptation_delta) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                  (anime {Number(sourceWork.adaptation_delta) >= 0 ? '+' : ''}{Number(sourceWork.adaptation_delta).toFixed(2)})
+                <span class={`font-mono font-bold ${Number(sourceWork.adaptation_delta) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  {Number(sourceWork.adaptation_delta) >= 0
+                    ? `↑ Anime +${Number(sourceWork.adaptation_delta).toFixed(2)}`
+                    : `↓ Source +${Math.abs(Number(sourceWork.adaptation_delta)).toFixed(2)}`}
                 </span>
+              )}
+              {anime.studio && anime.studio !== 'Unknown' && (
+                <span class="text-slate-400 font-mono">· {anime.studio}</span>
               )}
             </a>
           )}

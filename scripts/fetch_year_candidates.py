@@ -89,13 +89,56 @@ def _save_json(path: str, obj: Any, pretty: bool = False) -> None:
     os.replace(tmp, path)
 
 
-def _fetch_page(year: int, page: int, sort: List[str], per_page: int = 50) -> Dict[str, Any]:
-    payload = json.dumps(
-        {
-            "query": QUERY,
-            "variables": {"year": year, "page": page, "perPage": per_page, "sort": sort},
+QUERY_START_DATE = """
+query ($startGte: FuzzyDateInt, $startLt: FuzzyDateInt, $page: Int, $perPage: Int, $sort: [MediaSort]) {
+  Page(page: $page, perPage: $perPage) {
+    pageInfo { hasNextPage }
+    media(
+      startDate_greater: $startGte
+      startDate_lesser: $startLt
+      type: ANIME
+      sort: $sort
+      isAdult: false
+      format_in: [TV, TV_SHORT, MOVIE, OVA, ONA, SPECIAL]
+    ) {
+      id
+      idMal
+      format
+      status
+      episodes
+      season
+      seasonYear
+      startDate { year month day }
+      averageScore
+      meanScore
+      popularity
+      favourites
+      genres
+      countryOfOrigin
+      title { romaji english native }
+      coverImage { extraLarge large medium }
+      studios(isMain: true) { nodes { name } }
+      tags { name rank isMediaSpoiler isGeneralSpoiler }
+    }
+  }
+}
+"""
+
+
+def _fetch_page(year: int, page: int, sort: List[str], per_page: int = 50, use_start_date: bool = False) -> Dict[str, Any]:
+    if use_start_date:
+        q_str = QUERY_START_DATE
+        vars_obj: Dict[str, Any] = {
+            "startGte": year * 10000,
+            "startLt": (year + 1) * 10000,
+            "page": page,
+            "perPage": per_page,
+            "sort": sort,
         }
-    ).encode("utf-8")
+    else:
+        q_str = QUERY
+        vars_obj = {"year": year, "page": page, "perPage": per_page, "sort": sort}
+    payload = json.dumps({"query": q_str, "variables": vars_obj}).encode("utf-8")
     req = urllib.request.Request(
         GRAPHQL_URL,
         data=payload,
@@ -149,10 +192,23 @@ def _download_poster(url: str, dst: str) -> bool:
     return False
 
 
-def fetch_year(year: int, target: int = 200) -> int:
+def fetch_year(
+    year: int,
+    target: int = 200,
+    min_pop: int = 4000,
+    use_start_date: bool = False,
+    merge_existing: bool = False,
+) -> int:
     ru_cache = _load_json(RU_CACHE_PATH, {})
     al_meta = _load_json(AL_META_PATH, {})
     os.makedirs(POSTER_DIR, exist_ok=True)
+    out_path = os.path.join(CAND_DIR, f"candidates_{year}_year.json")
+    existing_by_mal: Dict[int, Dict[str, Any]] = {}
+    if merge_existing and os.path.exists(out_path):
+        for ex in _load_json(out_path, []):
+            mid_ex = ex.get("mal_id") or ex.get("id")
+            if mid_ex:
+                existing_by_mal[int(mid_ex)] = ex
 
     seen_al: set[int] = set()
     seen_mal: set[int] = set()
@@ -161,7 +217,7 @@ def fetch_year(year: int, target: int = 200) -> int:
     # Mix top popularity + top score so both beloved classics and niche gems enter the pool
     for sort_key, pages in ((["POPULARITY_DESC"], 3), (["SCORE_DESC"], 3)):
         for page in range(1, pages + 1):
-            resp = _fetch_page(year, page, sort_key, 50)
+            resp = _fetch_page(year, page, sort_key, 50, use_start_date=use_start_date)
             p_obj = ((resp.get("data") or {}).get("Page")) or {}
             for m in p_obj.get("media") or []:
                 aid = m.get("id")
@@ -175,7 +231,7 @@ def fetch_year(year: int, target: int = 200) -> int:
                     continue
                 avg = m.get("averageScore") or m.get("meanScore")
                 pop = int(m.get("popularity") or 0)
-                if not avg or pop < 4000:
+                if not avg or pop < min_pop:
                     continue
                 seen_al.add(int(aid))
                 seen_mal.add(int(mid))
@@ -286,10 +342,23 @@ def fetch_year(year: int, target: int = 200) -> int:
         if pdst and os.path.exists(pdst):
             cand["poster"] = f"/posters/{cand['mal_id']}.jpg"
 
-    out_path = os.path.join(CAND_DIR, f"candidates_{year}_year.json")
+    # Merge preserved existing records so exact Shikimori/MAL scores and members are never overwritten
+    if merge_existing and existing_by_mal:
+        merged_by_mal: Dict[int, Dict[str, Any]] = dict(existing_by_mal)
+        for cand in candidates:
+            mid_c = int(cand["mal_id"])
+            if mid_c not in merged_by_mal:
+                merged_by_mal[mid_c] = cand
+        candidates = sorted(
+            merged_by_mal.values(),
+            key=lambda x: (float(x.get("mal_score") or x.get("score") or 0), int(x.get("popularity") or x.get("members") or 0)),
+            reverse=True,
+        )[:target]
+
     _save_json(out_path, candidates, pretty=True)
     _save_json(AL_META_PATH, al_meta, pretty=False)
-    print(f"[OK] {year}: wrote {len(candidates)} candidates -> {out_path} (posters ready={posters_dl})")
+    added_n = len(candidates) - len(existing_by_mal) if merge_existing else len(candidates)
+    print(f"[OK] {year}: wrote {len(candidates)} candidates (new={max(0, added_n)}) -> {out_path} (posters ready={posters_dl})")
     return len(candidates)
 
 
@@ -299,9 +368,18 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--years", type=int, nargs="+", required=True)
     ap.add_argument("--target", type=int, default=200)
+    ap.add_argument("--min-pop", type=int, default=4000)
+    ap.add_argument("--use-start-date", action="store_true")
+    ap.add_argument("--merge-existing", action="store_true")
     args = ap.parse_args()
     for y in args.years:
-        fetch_year(y, target=args.target)
+        fetch_year(
+            y,
+            target=args.target,
+            min_pop=args.min_pop,
+            use_start_date=args.use_start_date,
+            merge_existing=args.merge_existing,
+        )
 
 
 if __name__ == "__main__":

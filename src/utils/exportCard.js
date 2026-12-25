@@ -702,7 +702,13 @@ export function downloadBacklogCardPng(backlogItems, lang = 'ru') {
  * @param {any} dna
  * @param {string} [lang]
  */
-export function downloadAnimeDnaCardPng(dna, lang = 'ru') {
+/**
+ * Renders a 1200x630 PNG card for My Anime (+ Reading) DNA.
+ * @param {any} dna
+ * @param {string} [lang]
+ * @param {any} [readingDna]
+ */
+export function downloadAnimeDnaCardPng(dna, lang = 'ru', readingDna = null) {
   if (!dna) return;
   const isEn = lang === 'en';
   const canvas = document.createElement('canvas');
@@ -730,7 +736,7 @@ export function downloadAnimeDnaCardPng(dna, lang = 'ru') {
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('v1.16 • 100% local', 1140, 58);
+  ctx.fillText('v1.24 • 100% local', 1140, 58);
   ctx.textAlign = 'left';
 
   ctx.fillStyle = '#ffffff';
@@ -788,7 +794,10 @@ export function downloadAnimeDnaCardPng(dna, lang = 'ru') {
   ctx.fillText(fitText(ctx, gLine, 1080), 60, 512);
   ctx.fillStyle = '#64748b';
   ctx.font = '15px monospace';
-  ctx.fillText(`Completed franchises: ${dna.completedFranchises || 0}  •  artemchik103.github.io/animetop/`, 60, 594);
+  const rPart = readingDna?.trackedCount
+    ? `  •  Reading: ${readingDna.trackedCount}${readingDna.topFormat ? ` (${readingDna.topFormat})` : ''}${readingDna.avgAdaptDelta != null ? ` Δ=${readingDna.avgAdaptDelta >= 0 ? '+' : ''}${readingDna.avgAdaptDelta.toFixed(2)}` : ''}`
+    : '';
+  ctx.fillText(`Completed franchises: ${dna.completedFranchises || 0}${rPart}  •  artemchik103.github.io/animetop/`, 60, 594);
 
   canvas.toBlob((blob) => {
     if (blob) triggerDownload(blob, 'animetop_anime_dna.png');
