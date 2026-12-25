@@ -8,6 +8,7 @@ Uses Pillow with clean font fallback for Windows and Linux CI.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -15,6 +16,15 @@ from PIL import Image, ImageDraw, ImageFont
 BASE_DIR = Path(__file__).resolve().parent.parent
 OUT_DIR = BASE_DIR / "docs" / "store"
 POSTERS_DIR = BASE_DIR / "public" / "posters"
+
+
+def _ext_version() -> str:
+    manifest = BASE_DIR / "extension" / "manifest.json"
+    try:
+        v = json.loads(manifest.read_text(encoding="utf-8")).get("version", "2.3.0")
+        return ".".join(str(v).split(".")[:2])
+    except Exception:
+        return "2.3"
 
 
 def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -76,8 +86,12 @@ def main() -> None:
     # 2) 440x280 small promo tile
     pt = _bg(440, 280)
     pd = ImageDraw.Draw(pt)
-    pd.rounded_rectangle([24, 24, 152, 48], radius=12, fill=(6, 78, 59))
-    pd.text((36, 29), "HONEST CQI v1.9", font=_font(12, bold=True), fill=(110, 231, 183))
+    badge_txt = f"HONEST CQI • EXT v{_ext_version()}"
+    f_badge = _font(11, bold=True)
+    bb = pd.textbbox((0, 0), badge_txt, font=f_badge)
+    bw = bb[2] - bb[0]
+    pd.rounded_rectangle([24, 24, 24 + bw + 24, 48], radius=12, fill=(6, 78, 59))
+    pd.text((36, 30), badge_txt, font=f_badge, fill=(110, 231, 183))
     pd.text((24, 68), "AnimeTop", font=_font(38, bold=True), fill=(255, 255, 255))
     pd.text((24, 118), "5-platform calibrated ratings", font=_font(16), fill=(203, 213, 225))
     pd.text((24, 142), "on MAL • AniList • Shikimori", font=_font(14), fill=(148, 163, 184))
@@ -97,8 +111,12 @@ def main() -> None:
     md.text((72, 234), "Right Inside Your Browser", font=_font(44, bold=True), fill=(129, 140, 248))
     md.text((72, 310), "MAL • AniList • Shikimori • Bangumi • AniDB • Filmarks", font=_font(24), fill=(203, 213, 225))
     md.text((72, 352), "Author-centered reviews • Blind 5D ABSA • Zero tracking • Open source", font=_font(20), fill=(148, 163, 184))
-    md.rounded_rectangle([72, 416, 404, 474], radius=14, fill=(16, 185, 129))
-    md.text((100, 431), "Chrome & Firefox MV3 Extension", font=_font(19, bold=True), fill=(6, 40, 30))
+    btn_txt = "Chrome & Firefox MV3 Extension"
+    f_btn = _font(19, bold=True)
+    btb = md.textbbox((0, 0), btn_txt, font=f_btn)
+    btn_w = max(360, (btb[2] - btb[0]) + 56)
+    md.rounded_rectangle([72, 416, 72 + btn_w, 474], radius=14, fill=(16, 185, 129))
+    md.text((72 + (btn_w - (btb[2] - btb[0])) // 2, 433), btn_txt, font=f_btn, fill=(6, 40, 30))
     for i, mid in enumerate(("820", "9253", "5114", "19")):
         _paste_poster(mq, mid, (890 + i * 110, 120 + (i % 2) * 34), (165, 236))
     mq.save(OUT_DIR / "marquee_1400x560.png")

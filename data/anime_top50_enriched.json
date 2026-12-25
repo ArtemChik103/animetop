@@ -1270,7 +1270,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 3.728,
+    "absa_disagreement": 3.737,
     "absa_is_llm": true,
     "why_loved": "Фанаты ценят сериал за масштабную историю, лояльность команды и эмоциональную глубину, несмотря на спорный визуальный стиль.",
     "main_complaint": "Критики считают сюжет слишком детским и плохо написанным, а анимацию устаревшей.",
@@ -1413,7 +1413,7 @@
       "plot": 6.41,
       "animation": 6.88,
       "sound": 7.19,
-      "characters": 6.5,
+      "characters": 7.05,
       "pacing": 6.88
     },
     "aspect_mentions": {
@@ -1430,7 +1430,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 6.772,
+    "aspect_score": 6.882,
     "bayesian_core": {
       "student_t_mean": 9.144,
       "student_t_scale": 1.438,
@@ -1611,7 +1611,7 @@
         "ret_adj": -0.0078,
         "passion_adj": 0.1218,
         "peak_adj": 0.1699,
-        "niche_adj": -0.0053,
+        "niche_adj": -0.0052,
         "curatorial_adj": 0.2382,
         "curatorial_compression": -0.0483,
         "b_seq": 0.0,
@@ -1634,7 +1634,7 @@
         "ret_adj": -0.0078,
         "passion_adj": 0.1486,
         "peak_adj": 0.2073,
-        "niche_adj": -0.006,
+        "niche_adj": -0.0059,
         "curatorial_adj": 0.2865,
         "curatorial_compression": -0.0634,
         "b_seq": 0.0,
@@ -1657,8 +1657,8 @@
         "ret_adj": -0.0078,
         "passion_adj": 0.1035,
         "peak_adj": 0.1444,
-        "niche_adj": -0.0045,
-        "curatorial_adj": 0.2011,
+        "niche_adj": -0.0044,
+        "curatorial_adj": 0.2012,
         "curatorial_compression": -0.0423,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -1689,14 +1689,14 @@
         "se_total": 0.0013
       }
     },
-    "niche_adj": -0.0053,
+    "niche_adj": -0.0052,
     "curatorial_adj": 0.2382,
     "curatorial_compression": -0.0483,
     "edt": {
       "expectation_e": 8.55,
       "perceived_p": 8.969,
       "disconfirmation_d": 0.419,
-      "disconfirmation_z": 0.652,
+      "disconfirmation_z": 0.651,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.969,
@@ -1784,9 +1784,9 @@
       ]
     },
     "topology": {
-      "x": -69.68,
-      "y": -32.18,
-      "z": -28.85,
+      "x": -71.44,
+      "y": -31.38,
+      "z": -29.28,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -1997,7 +1997,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.98,
+    "absa_disagreement": 0.974,
     "absa_is_llm": true,
     "why_loved": "Идеальный «комфортный» контент, который дарит тепло и радость благодаря милым персонажам и легкой атмосфере.",
     "main_complaint": "Слишком поверхностный сюжет и отсутствие серьезной драматургии.",
@@ -2058,10 +2058,10 @@
     "delta": 0.047,
     "cross_sigma": 1.852,
     "aspects": {
-      "plot": 7.33,
+      "plot": 7.32,
       "animation": 7.55,
       "sound": 6.88,
-      "characters": 8.12,
+      "characters": 8.02,
       "pacing": 7.51
     },
     "aspect_mentions": {
@@ -2078,7 +2078,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.478,
+    "aspect_score": 7.456,
     "bayesian_core": {
       "student_t_mean": 8.188,
       "student_t_scale": 0.918,
@@ -2259,9 +2259,9 @@
         "ret_adj": 0.0,
         "passion_adj": 0.1382,
         "peak_adj": 0.1782,
-        "niche_adj": 0.1053,
+        "niche_adj": 0.1054,
         "curatorial_adj": 0.2969,
-        "curatorial_compression": -0.1248,
+        "curatorial_compression": -0.1249,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -2282,9 +2282,9 @@
         "ret_adj": 0.0,
         "passion_adj": 0.1686,
         "peak_adj": 0.2174,
-        "niche_adj": 0.1204,
+        "niche_adj": 0.1205,
         "curatorial_adj": 0.3509,
-        "curatorial_compression": -0.1555,
+        "curatorial_compression": -0.1556,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -2305,7 +2305,7 @@
         "ret_adj": 0.0,
         "passion_adj": 0.1175,
         "peak_adj": 0.1515,
-        "niche_adj": 0.0903,
+        "niche_adj": 0.0904,
         "curatorial_adj": 0.2499,
         "curatorial_compression": -0.1094,
         "b_seq": 0.0,
@@ -2337,14 +2337,14 @@
         "se_total": 0.0192
       }
     },
-    "niche_adj": 0.1053,
+    "niche_adj": 0.1054,
     "curatorial_adj": 0.2969,
-    "curatorial_compression": -0.1248,
+    "curatorial_compression": -0.1249,
     "edt": {
       "expectation_e": 7.72,
       "perceived_p": 8.687,
       "disconfirmation_d": 0.967,
-      "disconfirmation_z": 2.093,
+      "disconfirmation_z": 2.092,
       "edt_regime": "POSITIVE_DISCONFIRMATION",
       "edt_delta": 0.2,
       "edt_score": 8.887,
@@ -2425,9 +2425,9 @@
       ]
     },
     "topology": {
-      "x": -63.72,
-      "y": 1.32,
-      "z": -2.75,
+      "x": -63.86,
+      "y": -1.49,
+      "z": -3.65,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -2921,10 +2921,10 @@
     "delta": 0.021,
     "cross_sigma": 1.384,
     "aspects": {
-      "plot": 7.7,
+      "plot": 7.69,
       "animation": 8.53,
       "sound": 8.15,
-      "characters": 8.12,
+      "characters": 8.02,
       "pacing": 7.15
     },
     "aspect_mentions": {
@@ -2941,7 +2941,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.93,
+    "aspect_score": 7.908,
     "bayesian_core": {
       "student_t_mean": 8.995,
       "student_t_scale": 0.5,
@@ -3120,9 +3120,9 @@
         "ret_adj": 0.0008,
         "passion_adj": 0.1531,
         "peak_adj": 0.0716,
-        "niche_adj": 0.1322,
+        "niche_adj": 0.1323,
         "curatorial_adj": 0.2729,
-        "curatorial_compression": -0.084,
+        "curatorial_compression": -0.0841,
         "b_seq": 0.0,
         "cooling_drift": 0.0322,
         "sigma_age": 0.1341,
@@ -3143,8 +3143,8 @@
         "ret_adj": 0.0008,
         "passion_adj": 0.1868,
         "peak_adj": 0.0874,
-        "niche_adj": 0.1511,
-        "curatorial_adj": 0.322,
+        "niche_adj": 0.1512,
+        "curatorial_adj": 0.3221,
         "curatorial_compression": -0.1032,
         "b_seq": 0.0,
         "cooling_drift": 0.0216,
@@ -3166,9 +3166,9 @@
         "ret_adj": 0.0008,
         "passion_adj": 0.1301,
         "peak_adj": 0.0609,
-        "niche_adj": 0.1133,
+        "niche_adj": 0.1134,
         "curatorial_adj": 0.2303,
-        "curatorial_compression": -0.074,
+        "curatorial_compression": -0.0741,
         "b_seq": 0.0,
         "cooling_drift": 0.0292,
         "sigma_age": 0.1341,
@@ -3198,14 +3198,14 @@
         "se_total": 0.1349
       }
     },
-    "niche_adj": 0.1322,
+    "niche_adj": 0.1323,
     "curatorial_adj": 0.2729,
-    "curatorial_compression": -0.084,
+    "curatorial_compression": -0.0841,
     "edt": {
       "expectation_e": 7.61,
       "perceived_p": 8.731,
       "disconfirmation_d": 1.121,
-      "disconfirmation_z": 2.498,
+      "disconfirmation_z": 2.497,
       "edt_regime": "POSITIVE_DISCONFIRMATION",
       "edt_delta": 0.2,
       "edt_score": 8.931,
@@ -3294,8 +3294,8 @@
     },
     "topology": {
       "x": -80.0,
-      "y": 10.08,
-      "z": -13.33,
+      "y": 8.12,
+      "z": -13.51,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -4004,7 +4004,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 1.796,
+    "absa_disagreement": 1.801,
     "absa_is_llm": true,
     "why_loved": "Сезон 4 хвалят за то, что он наконец-то оправдал ожидания фанатов, показав глубокую психологическую трансформацию Субару и сильные эмоциональные моменты.",
     "main_complaint": "Раздражающее поведение главного героя и клишированность женских персонажей остаются главными причинами негативных отзывов.",
@@ -4060,7 +4060,7 @@
       "plot": 6.85,
       "animation": 7.69,
       "sound": 7.55,
-      "characters": 6.92,
+      "characters": 7.39,
       "pacing": 6.99
     },
     "aspect_mentions": {
@@ -4077,7 +4077,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.2,
+    "aspect_score": 7.294,
     "bayesian_core": {
       "student_t_mean": 8.356,
       "student_t_scale": 1.176,
@@ -4259,8 +4259,8 @@
         "ret_adj": 0.0282,
         "passion_adj": 0.0784,
         "peak_adj": 0.0819,
-        "niche_adj": -0.0007,
-        "curatorial_adj": 0.1499,
+        "niche_adj": -0.0006,
+        "curatorial_adj": 0.15,
         "curatorial_compression": -0.0097,
         "b_seq": 0.102,
         "cooling_drift": 0.0306,
@@ -4282,8 +4282,8 @@
         "ret_adj": 0.0282,
         "passion_adj": 0.0956,
         "peak_adj": 0.0999,
-        "niche_adj": -0.0007,
-        "curatorial_adj": 0.182,
+        "niche_adj": -0.0006,
+        "curatorial_adj": 0.1821,
         "curatorial_compression": -0.0129,
         "b_seq": 0.061,
         "cooling_drift": 0.0193,
@@ -4305,7 +4305,7 @@
         "ret_adj": 0.0282,
         "passion_adj": 0.0666,
         "peak_adj": 0.0696,
-        "niche_adj": -0.0005,
+        "niche_adj": -0.0004,
         "curatorial_adj": 0.1272,
         "curatorial_compression": -0.0086,
         "b_seq": 0.061,
@@ -4337,14 +4337,14 @@
         "se_total": 0.1482
       }
     },
-    "niche_adj": -0.0007,
-    "curatorial_adj": 0.1499,
+    "niche_adj": -0.0006,
+    "curatorial_adj": 0.15,
     "curatorial_compression": -0.0097,
     "edt": {
       "expectation_e": 8.37,
       "perceived_p": 8.626,
       "disconfirmation_d": 0.256,
-      "disconfirmation_z": 0.224,
+      "disconfirmation_z": 0.222,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.626,
@@ -4439,9 +4439,9 @@
       ]
     },
     "topology": {
-      "x": -68.5,
-      "y": -14.19,
-      "z": -21.72,
+      "x": -70.15,
+      "y": -14.04,
+      "z": -21.22,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -5385,7 +5385,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.533,
+    "absa_disagreement": 0.535,
     "absa_is_llm": true,
     "why_loved": "Серия предлагает интеллектуальное удовольствие от сложных детективных загадок и разнообразных методов расследования, сочетая их с развлекательными элементами.",
     "main_complaint": "Слишком медленный темп и размытость основного сюжета из-за обилия независимых эпизодов.",
@@ -5519,10 +5519,10 @@
     "delta": 0.346,
     "cross_sigma": 1.522,
     "aspects": {
-      "plot": 7.88,
+      "plot": 7.87,
       "animation": 6.85,
       "sound": 7.46,
-      "characters": 7.19,
+      "characters": 7.55,
       "pacing": 6.73
     },
     "aspect_mentions": {
@@ -5539,7 +5539,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.222,
+    "aspect_score": 7.292,
     "bayesian_core": {
       "student_t_mean": 9.184,
       "student_t_scale": 1.003,
@@ -5721,8 +5721,8 @@
         "ret_adj": -0.1423,
         "passion_adj": 0.1321,
         "peak_adj": 0.1352,
-        "niche_adj": 0.0023,
-        "curatorial_adj": 0.2284,
+        "niche_adj": 0.0024,
+        "curatorial_adj": 0.2285,
         "curatorial_compression": -0.0412,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -5744,8 +5744,8 @@
         "ret_adj": -0.1423,
         "passion_adj": 0.1612,
         "peak_adj": 0.1649,
-        "niche_adj": 0.0027,
-        "curatorial_adj": 0.2748,
+        "niche_adj": 0.0028,
+        "curatorial_adj": 0.2749,
         "curatorial_compression": -0.054,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -5767,8 +5767,8 @@
         "ret_adj": -0.1423,
         "passion_adj": 0.1123,
         "peak_adj": 0.1149,
-        "niche_adj": 0.002,
-        "curatorial_adj": 0.193,
+        "niche_adj": 0.0021,
+        "curatorial_adj": 0.1931,
         "curatorial_compression": -0.0362,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -5799,14 +5799,14 @@
         "se_total": 0.0037
       }
     },
-    "niche_adj": 0.0023,
-    "curatorial_adj": 0.2284,
+    "niche_adj": 0.0024,
+    "curatorial_adj": 0.2285,
     "curatorial_compression": -0.0412,
     "edt": {
       "expectation_e": 8.19,
       "perceived_p": 8.526,
       "disconfirmation_d": 0.336,
-      "disconfirmation_z": 0.434,
+      "disconfirmation_z": 0.433,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.526,
@@ -5894,9 +5894,9 @@
       ]
     },
     "topology": {
-      "x": -68.58,
-      "y": -11.7,
-      "z": -19.92,
+      "x": -69.89,
+      "y": -12.2,
+      "z": -20.1,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -6517,7 +6517,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 1.228,
+    "absa_disagreement": 1.237,
     "absa_is_llm": true,
     "why_loved": "Сильный нарратив о самоисправлении и детально проработанный фэнтези-мир.",
     "main_complaint": "Восприятие женских персонажей как зависимых и критика темпа повествования.",
@@ -6567,10 +6567,10 @@
     "delta": -0.102,
     "cross_sigma": 1.417,
     "aspects": {
-      "plot": 6.73,
+      "plot": 6.72,
       "animation": 7.91,
       "sound": 7.19,
-      "characters": 6.32,
+      "characters": 6.77,
       "pacing": 7.19
     },
     "aspect_mentions": {
@@ -6587,7 +6587,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.068,
+    "aspect_score": 7.156,
     "bayesian_core": {
       "student_t_mean": 8.793,
       "student_t_scale": 0.776,
@@ -6769,8 +6769,8 @@
         "ret_adj": 0.0254,
         "passion_adj": 0.0248,
         "peak_adj": -0.0291,
-        "niche_adj": 0.0114,
-        "curatorial_adj": 0.0071,
+        "niche_adj": 0.0115,
+        "curatorial_adj": 0.0072,
         "curatorial_compression": -0.0,
         "b_seq": 0.06,
         "cooling_drift": 0.0261,
@@ -6792,8 +6792,8 @@
         "ret_adj": 0.0254,
         "passion_adj": 0.0303,
         "peak_adj": -0.0355,
-        "niche_adj": 0.0131,
-        "curatorial_adj": 0.0078,
+        "niche_adj": 0.0132,
+        "curatorial_adj": 0.0079,
         "curatorial_compression": -0.0,
         "b_seq": 0.036,
         "cooling_drift": 0.0171,
@@ -6815,8 +6815,8 @@
         "ret_adj": 0.0254,
         "passion_adj": 0.0211,
         "peak_adj": -0.0247,
-        "niche_adj": 0.0098,
-        "curatorial_adj": 0.0061,
+        "niche_adj": 0.0099,
+        "curatorial_adj": 0.0062,
         "curatorial_compression": -0.0,
         "b_seq": 0.036,
         "cooling_drift": 0.0235,
@@ -6847,14 +6847,14 @@
         "se_total": 0.1482
       }
     },
-    "niche_adj": 0.0114,
-    "curatorial_adj": 0.0071,
+    "niche_adj": 0.0115,
+    "curatorial_adj": 0.0072,
     "curatorial_compression": -0.0,
     "edt": {
       "expectation_e": 8.37,
       "perceived_p": 8.548,
       "disconfirmation_d": 0.178,
-      "disconfirmation_z": 0.018,
+      "disconfirmation_z": 0.017,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.548,
@@ -6949,9 +6949,9 @@
       ]
     },
     "topology": {
-      "x": -65.37,
-      "y": -16.06,
-      "z": -27.55,
+      "x": -66.65,
+      "y": -15.2,
+      "z": -26.89,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -7399,7 +7399,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.647,
+    "absa_disagreement": 0.641,
     "absa_is_llm": true,
     "why_loved": "Зрители любят сериал за глубокую проработку персонажей, wholesome отношения и развитие всех пар.",
     "main_complaint": "Избыток побочных сюжетов и персонажей, что замедляет темп и отвлекает от основной истории.",
@@ -7448,10 +7448,10 @@
     "delta": 0.028,
     "cross_sigma": 1.126,
     "aspects": {
-      "plot": 7.88,
+      "plot": 7.87,
       "animation": 7.19,
       "sound": 6.88,
-      "characters": 8.26,
+      "characters": 8.1,
       "pacing": 7.51
     },
     "aspect_mentions": {
@@ -7468,7 +7468,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.544,
+    "aspect_score": 7.51,
     "bayesian_core": {
       "student_t_mean": 8.987,
       "student_t_scale": 0.597,
@@ -7650,8 +7650,8 @@
         "ret_adj": 0.023,
         "passion_adj": 0.0385,
         "peak_adj": -0.1143,
-        "niche_adj": 0.0661,
-        "curatorial_adj": -0.0097,
+        "niche_adj": 0.0662,
+        "curatorial_adj": -0.0096,
         "curatorial_compression": 0.0,
         "b_seq": 0.026,
         "cooling_drift": 0.0285,
@@ -7673,8 +7673,8 @@
         "ret_adj": 0.023,
         "passion_adj": 0.047,
         "peak_adj": -0.1394,
-        "niche_adj": 0.0756,
-        "curatorial_adj": -0.0169,
+        "niche_adj": 0.0757,
+        "curatorial_adj": -0.0168,
         "curatorial_compression": 0.0,
         "b_seq": 0.016,
         "cooling_drift": 0.0192,
@@ -7682,12 +7682,12 @@
         "se_total": 0.1638
       },
       "reviews_first": {
-        "cqi": 8.672,
-        "cqi_rank": 8.615,
-        "delta": 0.172,
+        "cqi": 8.673,
+        "cqi_rank": 8.616,
+        "delta": 0.173,
         "ci_95": [
-          8.351,
-          8.993
+          8.352,
+          8.994
         ],
         "calibrated_base": 8.47,
         "west_share": 0.4,
@@ -7696,7 +7696,7 @@
         "ret_adj": 0.023,
         "passion_adj": 0.0327,
         "peak_adj": -0.0972,
-        "niche_adj": 0.0567,
+        "niche_adj": 0.0568,
         "curatorial_adj": -0.0077,
         "curatorial_compression": 0.0,
         "b_seq": 0.016,
@@ -7728,14 +7728,14 @@
         "se_total": 0.1638
       }
     },
-    "niche_adj": 0.0661,
-    "curatorial_adj": -0.0097,
+    "niche_adj": 0.0662,
+    "curatorial_adj": -0.0096,
     "curatorial_compression": 0.0,
     "edt": {
       "expectation_e": 8.2,
       "perceived_p": 8.528,
       "disconfirmation_d": 0.328,
-      "disconfirmation_z": 0.413,
+      "disconfirmation_z": 0.412,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.528,
@@ -7830,9 +7830,9 @@
       ]
     },
     "topology": {
-      "x": -69.01,
-      "y": 0.39,
-      "z": -24.13,
+      "x": -68.97,
+      "y": -1.69,
+      "z": -25.77,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -8344,7 +8344,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.102,
+    "absa_disagreement": 0.114,
     "absa_is_llm": true,
     "why_loved": "Сериал воспринимается как искреннее любовное письмо манге, которое глубоко трогает и вдохновляет.",
     "main_complaint": "Перебор с тропичностью и драматизмом в некоторых моментах.",
@@ -8394,7 +8394,7 @@
       "plot": 8.19,
       "animation": null,
       "sound": null,
-      "characters": 7.55,
+      "characters": 7.73,
       "pacing": 8.17
     },
     "aspect_mentions": {
@@ -8411,7 +8411,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.97,
+    "aspect_score": 8.03,
     "bayesian_core": {
       "student_t_mean": 8.754,
       "student_t_scale": 0.819,
@@ -8593,9 +8593,9 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0875,
         "peak_adj": 0.0131,
-        "niche_adj": 0.0476,
-        "curatorial_adj": 0.1404,
-        "curatorial_compression": -0.0078,
+        "niche_adj": 0.0477,
+        "curatorial_adj": 0.1405,
+        "curatorial_compression": -0.0079,
         "b_seq": 0.0,
         "cooling_drift": 0.0216,
         "sigma_age": 0.1482,
@@ -8616,8 +8616,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.1067,
         "peak_adj": 0.016,
-        "niche_adj": 0.0545,
-        "curatorial_adj": 0.1674,
+        "niche_adj": 0.0546,
+        "curatorial_adj": 0.1675,
         "curatorial_compression": -0.0098,
         "b_seq": 0.0,
         "cooling_drift": 0.0161,
@@ -8639,11 +8639,11 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0744,
         "peak_adj": 0.0111,
-        "niche_adj": 0.0409,
-        "curatorial_adj": 0.1194,
+        "niche_adj": 0.041,
+        "curatorial_adj": 0.1195,
         "curatorial_compression": -0.007,
         "b_seq": 0.0,
-        "cooling_drift": 0.0205,
+        "cooling_drift": 0.0206,
         "sigma_age": 0.1482,
         "se_total": 0.1488
       },
@@ -8671,14 +8671,14 @@
         "se_total": 0.1488
       }
     },
-    "niche_adj": 0.0476,
-    "curatorial_adj": 0.1404,
-    "curatorial_compression": -0.0078,
+    "niche_adj": 0.0477,
+    "curatorial_adj": 0.1405,
+    "curatorial_compression": -0.0079,
     "edt": {
       "expectation_e": 7.7,
       "perceived_p": 8.472,
       "disconfirmation_d": 0.772,
-      "disconfirmation_z": 1.58,
+      "disconfirmation_z": 1.579,
       "edt_regime": "POSITIVE_DISCONFIRMATION",
       "edt_delta": 0.193,
       "edt_score": 8.665,
@@ -8745,13 +8745,13 @@
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.008,
-          "running_total": 8.493,
+          "running_total": 8.494,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Поправка на возраст / остывание",
-          "impact": -0.021,
+          "impact": -0.022,
           "running_total": 8.472,
           "type": "negative",
           "description": "Эмпирическое остывание нового релиза (возраст 3.0 мес.)"
@@ -8766,9 +8766,9 @@
       ]
     },
     "topology": {
-      "x": -72.52,
-      "y": 12.54,
-      "z": -11.03,
+      "x": -73.3,
+      "y": 11.42,
+      "z": -9.84,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -9500,7 +9500,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 2.485,
+    "absa_disagreement": 2.489,
     "absa_is_llm": true,
     "why_loved": "Любится за визуальное великолепие, зрелищные бои и возвращение к корням франшизы с обновленным дизайном персонажей.",
     "main_complaint": "Сюжетная неубедительность и потеря логики, несмотря на сильное визуальное исполнение.",
@@ -9532,12 +9532,12 @@
         "count": 35
       }
     ],
-    "cqi": 8.414,
-    "cqi_rank": 8.348,
-    "cqi_lcb": 8.093,
+    "cqi": 8.415,
+    "cqi_rank": 8.349,
+    "cqi_lcb": 8.094,
     "ci_95": [
-      8.093,
-      8.735
+      8.094,
+      8.736
     ],
     "calibrated_base": 8.43,
     "rev_adj": -0.0874,
@@ -9546,13 +9546,13 @@
     "sigma_age": 0.1637,
     "se_total": 0.1638,
     "age_months": 2.0,
-    "delta": -0.346,
+    "delta": -0.345,
     "cross_sigma": 1.67,
     "aspects": {
       "plot": 6.47,
       "animation": 7.32,
       "sound": 7.28,
-      "characters": 6.78,
+      "characters": 7.3,
       "pacing": 7.33
     },
     "aspect_mentions": {
@@ -9569,7 +9569,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.036,
+    "aspect_score": 7.14,
     "bayesian_core": {
       "student_t_mean": 8.027,
       "student_t_scale": 1.442,
@@ -9609,8 +9609,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        8.093,
-        8.735
+        8.094,
+        8.736
       ]
     },
     "cultural": {
@@ -9737,12 +9737,12 @@
     "peak_adj": 0.1452,
     "preset_scores": {
       "curator": {
-        "cqi": 8.414,
-        "cqi_rank": 8.348,
-        "delta": -0.346,
+        "cqi": 8.415,
+        "cqi_rank": 8.349,
+        "delta": -0.345,
         "ci_95": [
-          8.093,
-          8.735
+          8.094,
+          8.736
         ],
         "calibrated_base": 8.43,
         "west_share": 0.35,
@@ -9751,9 +9751,9 @@
         "ret_adj": 0.0248,
         "passion_adj": 0.0735,
         "peak_adj": 0.1452,
-        "niche_adj": 0.001,
+        "niche_adj": 0.0011,
         "curatorial_adj": 0.196,
-        "curatorial_compression": -0.0237,
+        "curatorial_compression": -0.0238,
         "b_seq": 0.128,
         "cooling_drift": 0.0209,
         "sigma_age": 0.1637,
@@ -9774,8 +9774,8 @@
         "ret_adj": 0.0248,
         "passion_adj": 0.0897,
         "peak_adj": 0.1771,
-        "niche_adj": 0.0012,
-        "curatorial_adj": 0.2367,
+        "niche_adj": 0.0013,
+        "curatorial_adj": 0.2368,
         "curatorial_compression": -0.0313,
         "b_seq": 0.077,
         "cooling_drift": 0.0134,
@@ -9797,7 +9797,7 @@
         "ret_adj": 0.0248,
         "passion_adj": 0.0625,
         "peak_adj": 0.1234,
-        "niche_adj": 0.0009,
+        "niche_adj": 0.001,
         "curatorial_adj": 0.1659,
         "curatorial_compression": -0.0209,
         "b_seq": 0.077,
@@ -9829,17 +9829,17 @@
         "se_total": 0.1638
       }
     },
-    "niche_adj": 0.001,
+    "niche_adj": 0.0011,
     "curatorial_adj": 0.196,
-    "curatorial_compression": -0.0237,
+    "curatorial_compression": -0.0238,
     "edt": {
       "expectation_e": 8.25,
-      "perceived_p": 8.414,
-      "disconfirmation_d": 0.164,
-      "disconfirmation_z": -0.018,
+      "perceived_p": 8.415,
+      "disconfirmation_d": 0.165,
+      "disconfirmation_z": -0.017,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 8.414,
+      "edt_score": 8.415,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -9856,7 +9856,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 8.76,
-      "final_cqi": 8.414,
+      "final_cqi": 8.415,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -9916,24 +9916,24 @@
         },
         {
           "feature": "Поправка на возраст / остывание",
-          "impact": -0.02,
-          "running_total": 8.414,
+          "impact": -0.019,
+          "running_total": 8.415,
           "type": "negative",
           "description": "Эмпирическое остывание нового релиза (возраст 2.0 мес.)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.414,
-          "running_total": 8.414,
+          "impact": 8.415,
+          "running_total": 8.415,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.414 (Ранг-скор: 8.348)"
+          "description": "Честная точечная оценка качества: 8.415 (Ранг-скор: 8.349)"
         }
       ]
     },
     "topology": {
-      "x": -58.39,
-      "y": -14.4,
-      "z": -17.89,
+      "x": -60.23,
+      "y": -14.35,
+      "z": -17.21,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -10245,7 +10245,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.817,
+    "absa_disagreement": 0.819,
     "absa_is_llm": true,
     "why_loved": "Зрители ценят глубокую проработку характера Ван Лина и его многолетнюю борьбу за справедливость, которая раскрывается постепенно.",
     "main_complaint": "Слишком медленный темп развития событий и сложность восприятия сюжета без предварительного чтения источника.",
@@ -10303,10 +10303,10 @@
     "delta": -0.124,
     "cross_sigma": 2.055,
     "aspects": {
-      "plot": 7.7,
+      "plot": 7.69,
       "animation": 6.54,
       "sound": 6.64,
-      "characters": 7.42,
+      "characters": 7.67,
       "pacing": 6.34
     },
     "aspect_mentions": {
@@ -10323,7 +10323,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 6.928,
+    "aspect_score": 6.976,
     "bayesian_core": {
       "student_t_mean": 8.354,
       "student_t_scale": 0.706,
@@ -10502,8 +10502,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.1203,
         "peak_adj": 0.1374,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.2178,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.2179,
         "curatorial_compression": -0.0346,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -10525,7 +10525,7 @@
         "ret_adj": 0.0,
         "passion_adj": 0.1468,
         "peak_adj": 0.1676,
-        "niche_adj": -0.006,
+        "niche_adj": -0.0059,
         "curatorial_adj": 0.2628,
         "curatorial_compression": -0.0456,
         "b_seq": 0.0,
@@ -10548,7 +10548,7 @@
         "ret_adj": 0.0,
         "passion_adj": 0.1023,
         "peak_adj": 0.1168,
-        "niche_adj": -0.0045,
+        "niche_adj": -0.0044,
         "curatorial_adj": 0.1842,
         "curatorial_compression": -0.0304,
         "b_seq": 0.0,
@@ -10580,14 +10580,14 @@
         "se_total": 0.0338
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.2178,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.2179,
     "curatorial_compression": -0.0346,
     "edt": {
       "expectation_e": 7.53,
       "perceived_p": 8.356,
       "disconfirmation_d": 0.826,
-      "disconfirmation_z": 1.722,
+      "disconfirmation_z": 1.721,
       "edt_regime": "POSITIVE_DISCONFIRMATION",
       "edt_delta": 0.2,
       "edt_score": 8.556,
@@ -10668,9 +10668,9 @@
       ]
     },
     "topology": {
-      "x": -55.9,
-      "y": 1.62,
-      "z": 1.29,
+      "x": -56.96,
+      "y": -0.29,
+      "z": 1.73,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -11316,7 +11316,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.978,
+    "absa_disagreement": 0.987,
     "absa_is_llm": true,
     "why_loved": "За свежий, нешаблонный сюжет и отличную визуальную подачу, выходящую за рамки стандартных жанровых ожиданий.",
     "main_complaint": "Неприемлемое поведение и характер главных героинь, которые многие зрители считают раздражающими и исторически нереалистичными.",
@@ -11371,7 +11371,7 @@
       "plot": 6.62,
       "animation": 7.55,
       "sound": null,
-      "characters": 6.26,
+      "characters": 6.57,
       "pacing": null
     },
     "aspect_mentions": {
@@ -11388,7 +11388,7 @@
       "characters": "medium",
       "pacing": "insufficient"
     },
-    "aspect_score": 6.81,
+    "aspect_score": 6.913,
     "bayesian_core": {
       "student_t_mean": 8.471,
       "student_t_scale": 0.885,
@@ -11570,8 +11570,8 @@
         "ret_adj": 0.0004,
         "passion_adj": 0.079,
         "peak_adj": -0.0869,
-        "niche_adj": 0.0249,
-        "curatorial_adj": 0.017,
+        "niche_adj": 0.025,
+        "curatorial_adj": 0.0171,
         "curatorial_compression": -0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0166,
@@ -11579,12 +11579,12 @@
         "se_total": 0.1483
       },
       "critics": {
-        "cqi": 8.403,
-        "cqi_rank": 8.359,
-        "delta": 0.063,
+        "cqi": 8.404,
+        "cqi_rank": 8.36,
+        "delta": 0.064,
         "ci_95": [
-          8.112,
-          8.694
+          8.113,
+          8.695
         ],
         "calibrated_base": 8.36,
         "west_share": 0.25,
@@ -11593,8 +11593,8 @@
         "ret_adj": 0.0004,
         "passion_adj": 0.0964,
         "peak_adj": -0.106,
-        "niche_adj": 0.0285,
-        "curatorial_adj": 0.0188,
+        "niche_adj": 0.0286,
+        "curatorial_adj": 0.0189,
         "curatorial_compression": -0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0108,
@@ -11616,7 +11616,7 @@
         "ret_adj": 0.0004,
         "passion_adj": 0.0672,
         "peak_adj": -0.0739,
-        "niche_adj": 0.0214,
+        "niche_adj": 0.0215,
         "curatorial_adj": 0.0147,
         "curatorial_compression": -0.0,
         "b_seq": 0.0,
@@ -11648,14 +11648,14 @@
         "se_total": 0.1483
       }
     },
-    "niche_adj": 0.0249,
-    "curatorial_adj": 0.017,
+    "niche_adj": 0.025,
+    "curatorial_adj": 0.0171,
     "curatorial_compression": -0.0,
     "edt": {
       "expectation_e": 7.95,
       "perceived_p": 8.386,
       "disconfirmation_d": 0.436,
-      "disconfirmation_z": 0.697,
+      "disconfirmation_z": 0.696,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.386,
@@ -11736,9 +11736,9 @@
       ]
     },
     "topology": {
-      "x": -60.25,
-      "y": -6.07,
-      "z": -25.62,
+      "x": -61.04,
+      "y": -5.37,
+      "z": -24.45,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -12413,7 +12413,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.647,
+    "absa_disagreement": 0.641,
     "absa_is_llm": true,
     "why_loved": "За искреннюю, эмоционально насыщенную историю любви, которая заставляет зрителей сопереживать и плакать.",
     "main_complaint": "Сюжетная линия резко деградирует во второй половине, становясь искусственной и перегруженной лишними трагическими событиями.",
@@ -12463,7 +12463,7 @@
       "plot": 7.15,
       "animation": null,
       "sound": null,
-      "characters": 7.42,
+      "characters": 7.67,
       "pacing": 6.73
     },
     "aspect_mentions": {
@@ -12480,7 +12480,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.1,
+    "aspect_score": 7.183,
     "bayesian_core": {
       "student_t_mean": 8.345,
       "student_t_scale": 1.647,
@@ -12662,8 +12662,8 @@
         "ret_adj": 0.0024,
         "passion_adj": 0.104,
         "peak_adj": 0.0629,
-        "niche_adj": 0.0176,
-        "curatorial_adj": 0.1699,
+        "niche_adj": 0.0177,
+        "curatorial_adj": 0.17,
         "curatorial_compression": -0.0146,
         "b_seq": 0.0,
         "cooling_drift": 0.0155,
@@ -12671,12 +12671,12 @@
         "se_total": 0.1483
       },
       "critics": {
-        "cqi": 8.374,
-        "cqi_rank": 8.33,
-        "delta": -0.056,
+        "cqi": 8.375,
+        "cqi_rank": 8.331,
+        "delta": -0.055,
         "ci_95": [
-          8.083,
-          8.665
+          8.084,
+          8.666
         ],
         "calibrated_base": 8.1,
         "west_share": 0.25,
@@ -12685,8 +12685,8 @@
         "ret_adj": 0.0024,
         "passion_adj": 0.1269,
         "peak_adj": 0.0767,
-        "niche_adj": 0.0201,
-        "curatorial_adj": 0.2047,
+        "niche_adj": 0.0202,
+        "curatorial_adj": 0.2048,
         "curatorial_compression": -0.019,
         "b_seq": 0.0,
         "cooling_drift": 0.0098,
@@ -12708,8 +12708,8 @@
         "ret_adj": 0.0024,
         "passion_adj": 0.0884,
         "peak_adj": 0.0535,
-        "niche_adj": 0.0151,
-        "curatorial_adj": 0.144,
+        "niche_adj": 0.0152,
+        "curatorial_adj": 0.1441,
         "curatorial_compression": -0.0129,
         "b_seq": 0.0,
         "cooling_drift": 0.013,
@@ -12740,14 +12740,14 @@
         "se_total": 0.1483
       }
     },
-    "niche_adj": 0.0176,
-    "curatorial_adj": 0.1699,
+    "niche_adj": 0.0177,
+    "curatorial_adj": 0.17,
     "curatorial_compression": -0.0146,
     "edt": {
       "expectation_e": 7.98,
       "perceived_p": 8.367,
       "disconfirmation_d": 0.387,
-      "disconfirmation_z": 0.568,
+      "disconfirmation_z": 0.567,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.367,
@@ -12842,9 +12842,9 @@
       ]
     },
     "topology": {
-      "x": -69.4,
-      "y": -0.96,
-      "z": -17.36,
+      "x": -70.47,
+      "y": -1.68,
+      "z": -16.82,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -13254,7 +13254,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 1.296,
+    "absa_disagreement": 1.301,
     "absa_is_llm": true,
     "why_loved": "Зрители ценят верность духу оригинала, глубокую проработку персонажей и уникальный стиль подачи истории.",
     "main_complaint": "Разочарование в качестве анимации и обвинения в том, что адаптация «убивает» сложность оригинального сюжета.",
@@ -13304,7 +13304,7 @@
       "plot": 7.51,
       "animation": 6.99,
       "sound": 7.19,
-      "characters": 6.67,
+      "characters": 7.21,
       "pacing": 7.7
     },
     "aspect_mentions": {
@@ -13321,7 +13321,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.212,
+    "aspect_score": 7.32,
     "bayesian_core": {
       "student_t_mean": 7.63,
       "student_t_scale": 1.814,
@@ -13500,8 +13500,8 @@
         "ret_adj": 0.0379,
         "passion_adj": -0.0737,
         "peak_adj": 0.1088,
-        "niche_adj": 0.0078,
-        "curatorial_adj": 0.0427,
+        "niche_adj": 0.0079,
+        "curatorial_adj": 0.0428,
         "curatorial_compression": -0.0002,
         "b_seq": 0.14,
         "cooling_drift": 0.024,
@@ -13523,8 +13523,8 @@
         "ret_adj": 0.0379,
         "passion_adj": -0.0899,
         "peak_adj": 0.1327,
-        "niche_adj": 0.0089,
-        "curatorial_adj": 0.0514,
+        "niche_adj": 0.009,
+        "curatorial_adj": 0.0515,
         "curatorial_compression": -0.0003,
         "b_seq": 0.084,
         "cooling_drift": 0.0144,
@@ -13546,8 +13546,8 @@
         "ret_adj": 0.0379,
         "passion_adj": -0.0626,
         "peak_adj": 0.0925,
-        "niche_adj": 0.0067,
-        "curatorial_adj": 0.0363,
+        "niche_adj": 0.0068,
+        "curatorial_adj": 0.0364,
         "curatorial_compression": -0.0002,
         "b_seq": 0.084,
         "cooling_drift": 0.0094,
@@ -13578,14 +13578,14 @@
         "se_total": 0.2284
       }
     },
-    "niche_adj": 0.0078,
-    "curatorial_adj": 0.0427,
+    "niche_adj": 0.0079,
+    "curatorial_adj": 0.0428,
     "curatorial_compression": -0.0002,
     "edt": {
       "expectation_e": 8.3,
       "perceived_p": 8.395,
       "disconfirmation_d": 0.095,
-      "disconfirmation_z": -0.2,
+      "disconfirmation_z": -0.201,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.395,
@@ -13680,9 +13680,9 @@
       ]
     },
     "topology": {
-      "x": -59.87,
-      "y": -21.23,
-      "z": -3.42,
+      "x": -61.7,
+      "y": -21.79,
+      "z": -2.94,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -13801,7 +13801,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.564,
+    "absa_disagreement": 0.561,
     "absa_is_llm": true,
     "pros": [
       "Неожиданная глубина и мрачные подтексты в истории мести",
@@ -13865,7 +13865,7 @@
       "plot": 6.99,
       "animation": 6.85,
       "sound": 7.28,
-      "characters": 6.5,
+      "characters": 7.05,
       "pacing": 8.19
     },
     "aspect_mentions": {
@@ -13882,7 +13882,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.162,
+    "aspect_score": 7.272,
     "bayesian_core": {
       "student_t_mean": 9.86,
       "student_t_scale": 0.5,
@@ -14063,8 +14063,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0952,
         "peak_adj": 0.1052,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.178,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.1781,
         "curatorial_compression": -0.0171,
         "b_seq": 0.057,
         "cooling_drift": 0.0109,
@@ -14086,7 +14086,7 @@
         "ret_adj": 0.0,
         "passion_adj": 0.1161,
         "peak_adj": 0.1283,
-        "niche_adj": -0.006,
+        "niche_adj": -0.0059,
         "curatorial_adj": 0.2158,
         "curatorial_compression": -0.0227,
         "b_seq": 0.034,
@@ -14109,7 +14109,7 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0809,
         "peak_adj": 0.0894,
-        "niche_adj": -0.0045,
+        "niche_adj": -0.0044,
         "curatorial_adj": 0.1508,
         "curatorial_compression": -0.0151,
         "b_seq": 0.034,
@@ -14141,14 +14141,14 @@
         "se_total": 0.1265
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.178,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.1781,
     "curatorial_compression": -0.0171,
     "edt": {
       "expectation_e": 7.58,
       "perceived_p": 8.343,
       "disconfirmation_d": 0.763,
-      "disconfirmation_z": 1.557,
+      "disconfirmation_z": 1.555,
       "edt_regime": "POSITIVE_DISCONFIRMATION",
       "edt_delta": 0.191,
       "edt_score": 8.534,
@@ -14243,9 +14243,9 @@
       ]
     },
     "topology": {
-      "x": -60.06,
-      "y": 12.4,
-      "z": -19.62,
+      "x": -61.71,
+      "y": 13.02,
+      "z": -17.09,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -14690,7 +14690,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.646,
+    "absa_disagreement": 0.641,
     "absa_is_llm": true,
     "why_loved": "Лёгкий юмор, узнаваемость и способность развлекать как детей, так и взрослых",
     "main_complaint": "Простота сюжета и специфический визуальный стиль, который некоторые считают устаревшим или грубым",
@@ -14802,7 +14802,7 @@
       "plot": 6.48,
       "animation": 6.32,
       "sound": 6.38,
-      "characters": 7.42,
+      "characters": 7.67,
       "pacing": 7.19
     },
     "aspect_mentions": {
@@ -14819,7 +14819,7 @@
       "characters": "medium",
       "pacing": "medium"
     },
-    "aspect_score": 6.758,
+    "aspect_score": 6.808,
     "bayesian_core": {
       "student_t_mean": 8.289,
       "student_t_scale": 0.753,
@@ -15000,21 +15000,21 @@
         "ret_adj": -0.15,
         "passion_adj": 0.1246,
         "peak_adj": 0.1629,
-        "niche_adj": 0.0325,
-        "curatorial_adj": 0.2559,
-        "curatorial_compression": -0.0641,
+        "niche_adj": 0.0326,
+        "curatorial_adj": 0.256,
+        "curatorial_compression": -0.0642,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
         "se_total": 0.0084
       },
       "critics": {
-        "cqi": 8.348,
-        "cqi_rank": 8.345,
-        "delta": 0.518,
+        "cqi": 8.349,
+        "cqi_rank": 8.346,
+        "delta": 0.519,
         "ci_95": [
-          8.331,
-          8.365
+          8.332,
+          8.366
         ],
         "calibrated_base": 8.15,
         "west_share": 0.18,
@@ -15023,9 +15023,9 @@
         "ret_adj": -0.15,
         "passion_adj": 0.152,
         "peak_adj": 0.1987,
-        "niche_adj": 0.0372,
+        "niche_adj": 0.0373,
         "curatorial_adj": 0.3056,
-        "curatorial_compression": -0.0823,
+        "curatorial_compression": -0.0824,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -15046,7 +15046,7 @@
         "ret_adj": -0.15,
         "passion_adj": 0.1059,
         "peak_adj": 0.1385,
-        "niche_adj": 0.0279,
+        "niche_adj": 0.028,
         "curatorial_adj": 0.216,
         "curatorial_compression": -0.0563,
         "b_seq": 0.0,
@@ -15078,14 +15078,14 @@
         "se_total": 0.0084
       }
     },
-    "niche_adj": 0.0325,
-    "curatorial_adj": 0.2559,
-    "curatorial_compression": -0.0641,
+    "niche_adj": 0.0326,
+    "curatorial_adj": 0.256,
+    "curatorial_compression": -0.0642,
     "edt": {
       "expectation_e": 7.93,
       "perceived_p": 8.255,
       "disconfirmation_d": 0.325,
-      "disconfirmation_z": 0.405,
+      "disconfirmation_z": 0.404,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.255,
@@ -15173,9 +15173,9 @@
       ]
     },
     "topology": {
-      "x": -46.76,
-      "y": -10.91,
-      "z": -12.76,
+      "x": -47.99,
+      "y": -12.39,
+      "z": -13.41,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -15312,7 +15312,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.799,
+    "absa_disagreement": 0.795,
     "absa_is_llm": true,
     "why_loved": "Ностальгическое и уютное ремейк-шоу с улучшенной анимацией и музыкой, сохраняющее дух оригинала.",
     "main_complaint": "Медленный темп и необходимость привыкать к новым озвучивающим акторам.",
@@ -15370,10 +15370,10 @@
     "delta": 0.464,
     "cross_sigma": 1.741,
     "aspects": {
-      "plot": 7.7,
+      "plot": 7.69,
       "animation": 7.55,
       "sound": 7.46,
-      "characters": 7.6,
+      "characters": 7.76,
       "pacing": 7.51
     },
     "aspect_mentions": {
@@ -15390,7 +15390,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.564,
+    "aspect_score": 7.594,
     "bayesian_core": {
       "student_t_mean": 8.187,
       "student_t_scale": 0.5,
@@ -15546,7 +15546,7 @@
     "confidence_tier": "high",
     "taste_features": [
       0.0,
-      0.42,
+      0.43,
       0.5,
       -0.5
     ],
@@ -15572,7 +15572,7 @@
         "ret_adj": -0.15,
         "passion_adj": 0.1023,
         "peak_adj": 0.1651,
-        "niche_adj": 0.0197,
+        "niche_adj": 0.0198,
         "curatorial_adj": 0.2386,
         "curatorial_compression": -0.0486,
         "b_seq": 0.024,
@@ -15595,8 +15595,8 @@
         "ret_adj": -0.15,
         "passion_adj": 0.1248,
         "peak_adj": 0.2014,
-        "niche_adj": 0.0226,
-        "curatorial_adj": 0.2859,
+        "niche_adj": 0.0227,
+        "curatorial_adj": 0.286,
         "curatorial_compression": -0.0629,
         "b_seq": 0.014,
         "cooling_drift": 0.0,
@@ -15618,7 +15618,7 @@
         "ret_adj": -0.15,
         "passion_adj": 0.087,
         "peak_adj": 0.1403,
-        "niche_adj": 0.017,
+        "niche_adj": 0.0171,
         "curatorial_adj": 0.2016,
         "curatorial_compression": -0.0427,
         "b_seq": 0.014,
@@ -15650,14 +15650,14 @@
         "se_total": 0.017
       }
     },
-    "niche_adj": 0.0197,
+    "niche_adj": 0.0198,
     "curatorial_adj": 0.2386,
     "curatorial_compression": -0.0486,
     "edt": {
       "expectation_e": 7.86,
       "perceived_p": 8.254,
       "disconfirmation_d": 0.394,
-      "disconfirmation_z": 0.586,
+      "disconfirmation_z": 0.585,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.254,
@@ -15724,7 +15724,7 @@
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.049,
-          "running_total": 8.278,
+          "running_total": 8.279,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
@@ -15745,9 +15745,9 @@
       ]
     },
     "topology": {
-      "x": -57.34,
-      "y": 5.5,
-      "z": -3.1,
+      "x": -58.17,
+      "y": 3.59,
+      "z": -2.66,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -16011,7 +16011,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.978,
+    "absa_disagreement": 0.987,
     "absa_is_llm": true,
     "why_loved": "Глубокая и сложная история с уникальной механикой времени, которая удерживает внимание и требует полного погружения.",
     "main_complaint": "Поверхность новых персонажей и ощущение, что шоу утратило свою уникальность, превратившись в стандартный шунэн.",
@@ -16064,9 +16064,9 @@
     "cross_sigma": 1.33,
     "aspects": {
       "plot": 7.51,
-      "animation": 8.41,
+      "animation": 8.4,
       "sound": 8.08,
-      "characters": 6.39,
+      "characters": 6.9,
       "pacing": 7.19
     },
     "aspect_mentions": {
@@ -16083,7 +16083,7 @@
       "characters": "medium",
       "pacing": "medium"
     },
-    "aspect_score": 7.516,
+    "aspect_score": 7.616,
     "bayesian_core": {
       "student_t_mean": 6.764,
       "student_t_scale": 1.576,
@@ -16260,8 +16260,8 @@
         "ret_adj": 0.0124,
         "passion_adj": 0.0737,
         "peak_adj": 0.0225,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.089,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.0891,
         "curatorial_compression": -0.0019,
         "b_seq": 0.14,
         "cooling_drift": 0.0111,
@@ -16283,8 +16283,8 @@
         "ret_adj": 0.0124,
         "passion_adj": 0.0899,
         "peak_adj": 0.0274,
-        "niche_adj": -0.006,
-        "curatorial_adj": 0.1088,
+        "niche_adj": -0.0059,
+        "curatorial_adj": 0.1089,
         "curatorial_compression": -0.0025,
         "b_seq": 0.084,
         "cooling_drift": 0.0068,
@@ -16306,8 +16306,8 @@
         "ret_adj": 0.0124,
         "passion_adj": 0.0626,
         "peak_adj": 0.0191,
-        "niche_adj": -0.0045,
-        "curatorial_adj": 0.0756,
+        "niche_adj": -0.0044,
+        "curatorial_adj": 0.0757,
         "curatorial_compression": -0.0017,
         "b_seq": 0.084,
         "cooling_drift": 0.0,
@@ -16338,14 +16338,14 @@
         "se_total": 0.1642
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.089,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.0891,
     "curatorial_compression": -0.0019,
     "edt": {
       "expectation_e": 7.81,
       "perceived_p": 8.267,
       "disconfirmation_d": 0.457,
-      "disconfirmation_z": 0.752,
+      "disconfirmation_z": 0.751,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.267,
@@ -16440,9 +16440,9 @@
       ]
     },
     "topology": {
-      "x": -51.56,
-      "y": 0.01,
-      "z": -14.45,
+      "x": -53.16,
+      "y": 0.35,
+      "z": -12.24,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -17069,7 +17069,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 1.117,
+    "absa_disagreement": 1.123,
     "absa_is_llm": true,
     "why_loved": "Ценители спокойных, реалистичных романтических историй с глубоким развитием отношений между взрослыми персонажами.",
     "main_complaint": "Слишком медленный темп в начале и отсутствие традиционного сюжетного развития.",
@@ -17121,7 +17121,7 @@
       "plot": 6.85,
       "animation": null,
       "sound": null,
-      "characters": 6.67,
+      "characters": 7.21,
       "pacing": 7.33
     },
     "aspect_mentions": {
@@ -17138,7 +17138,7 @@
       "characters": "medium",
       "pacing": "medium"
     },
-    "aspect_score": 6.95,
+    "aspect_score": 7.13,
     "bayesian_core": {
       "student_t_mean": 8.051,
       "student_t_scale": 1.204,
@@ -17320,8 +17320,8 @@
         "ret_adj": 0.014,
         "passion_adj": 0.0866,
         "peak_adj": -0.0569,
-        "niche_adj": 0.0,
-        "curatorial_adj": 0.0297,
+        "niche_adj": 0.0001,
+        "curatorial_adj": 0.0298,
         "curatorial_compression": -0.0001,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -17343,8 +17343,8 @@
         "ret_adj": 0.014,
         "passion_adj": 0.1057,
         "peak_adj": -0.0694,
-        "niche_adj": 0.0001,
-        "curatorial_adj": 0.0362,
+        "niche_adj": 0.0002,
+        "curatorial_adj": 0.0363,
         "curatorial_compression": -0.0001,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -17366,7 +17366,7 @@
         "ret_adj": 0.014,
         "passion_adj": 0.0736,
         "peak_adj": -0.0484,
-        "niche_adj": 0.0001,
+        "niche_adj": 0.0002,
         "curatorial_adj": 0.0253,
         "curatorial_compression": -0.0001,
         "b_seq": 0.0,
@@ -17398,14 +17398,14 @@
         "se_total": 0.1482
       }
     },
-    "niche_adj": 0.0,
-    "curatorial_adj": 0.0297,
+    "niche_adj": 0.0001,
+    "curatorial_adj": 0.0298,
     "curatorial_compression": -0.0001,
     "edt": {
       "expectation_e": 8.14,
       "perceived_p": 8.079,
       "disconfirmation_d": -0.061,
-      "disconfirmation_z": -0.61,
+      "disconfirmation_z": -0.611,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.079,
@@ -17479,9 +17479,9 @@
       ]
     },
     "topology": {
-      "x": -58.71,
-      "y": -10.01,
-      "z": -25.69,
+      "x": -60.56,
+      "y": -9.41,
+      "z": -24.6,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -17775,8 +17775,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0587,
         "peak_adj": 0.0687,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.1176,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.1177,
         "curatorial_compression": -0.0045,
         "b_seq": 0.111,
         "cooling_drift": 0.0,
@@ -17798,8 +17798,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0716,
         "peak_adj": 0.0838,
-        "niche_adj": -0.006,
-        "curatorial_adj": 0.1434,
+        "niche_adj": -0.0059,
+        "curatorial_adj": 0.1435,
         "curatorial_compression": -0.006,
         "b_seq": 0.067,
         "cooling_drift": 0.0,
@@ -17821,9 +17821,9 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0499,
         "peak_adj": 0.0584,
-        "niche_adj": -0.0045,
-        "curatorial_adj": 0.0998,
-        "curatorial_compression": -0.0039,
+        "niche_adj": -0.0044,
+        "curatorial_adj": 0.0999,
+        "curatorial_compression": -0.004,
         "b_seq": 0.067,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -17853,14 +17853,14 @@
         "se_total": 0.0948
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.1176,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.1177,
     "curatorial_compression": -0.0045,
     "edt": {
       "expectation_e": 7.57,
       "perceived_p": 8.057,
       "disconfirmation_d": 0.487,
-      "disconfirmation_z": 0.831,
+      "disconfirmation_z": 0.83,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.057,
@@ -17941,9 +17941,9 @@
       ]
     },
     "topology": {
-      "x": -61.71,
-      "y": 21.43,
-      "z": 11.59,
+      "x": -62.13,
+      "y": 18.41,
+      "z": 12.64,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -18286,7 +18286,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.374,
+    "absa_disagreement": 0.378,
     "absa_is_llm": true,
     "pros": [
       "Остроумный четвертый стенд и абсурдный юмор",
@@ -18351,7 +18351,7 @@
       "plot": 6.85,
       "animation": null,
       "sound": null,
-      "characters": 6.58,
+      "characters": 7.13,
       "pacing": 7.55
     },
     "aspect_mentions": {
@@ -18368,7 +18368,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 6.993,
+    "aspect_score": 7.177,
     "bayesian_core": {
       "student_t_mean": 8.232,
       "student_t_scale": 1.001,
@@ -18550,8 +18550,8 @@
         "ret_adj": 0.0072,
         "passion_adj": 0.0214,
         "peak_adj": 0.0676,
-        "niche_adj": 0.012,
-        "curatorial_adj": 0.0984,
+        "niche_adj": 0.0121,
+        "curatorial_adj": 0.0985,
         "curatorial_compression": -0.0026,
         "b_seq": 0.075,
         "cooling_drift": 0.0,
@@ -18573,9 +18573,9 @@
         "ret_adj": 0.0072,
         "passion_adj": 0.0261,
         "peak_adj": 0.0825,
-        "niche_adj": 0.0138,
-        "curatorial_adj": 0.119,
-        "curatorial_compression": -0.0033,
+        "niche_adj": 0.0139,
+        "curatorial_adj": 0.1191,
+        "curatorial_compression": -0.0034,
         "b_seq": 0.045,
         "cooling_drift": 0.0013,
         "sigma_age": 0.1482,
@@ -18596,8 +18596,8 @@
         "ret_adj": 0.0072,
         "passion_adj": 0.0182,
         "peak_adj": 0.0575,
-        "niche_adj": 0.0104,
-        "curatorial_adj": 0.0837,
+        "niche_adj": 0.0105,
+        "curatorial_adj": 0.0838,
         "curatorial_compression": -0.0023,
         "b_seq": 0.045,
         "cooling_drift": 0.0017,
@@ -18628,14 +18628,14 @@
         "se_total": 0.1483
       }
     },
-    "niche_adj": 0.012,
-    "curatorial_adj": 0.0984,
+    "niche_adj": 0.0121,
+    "curatorial_adj": 0.0985,
     "curatorial_compression": -0.0026,
     "edt": {
       "expectation_e": 8.11,
       "perceived_p": 8.069,
       "disconfirmation_d": -0.041,
-      "disconfirmation_z": -0.557,
+      "disconfirmation_z": -0.559,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.069,
@@ -18730,9 +18730,9 @@
       ]
     },
     "topology": {
-      "x": -57.91,
-      "y": -4.89,
-      "z": -18.36,
+      "x": -59.73,
+      "y": -4.48,
+      "z": -16.74,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -18862,7 +18862,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.579,
+    "absa_disagreement": 0.574,
     "absa_is_llm": true,
     "why_loved": "Любим за свежий детективный поворот в классической махо-сёдзё, сильных персонажей и динамичный сюжет.",
     "main_complaint": "Отсутствие серьезных недостатков в отзывах; некоторые отмечают лишь общую тенденцию франшизы к упрощению.",
@@ -18912,10 +18912,10 @@
     "delta": 0.336,
     "cross_sigma": 1.675,
     "aspects": {
-      "plot": 7.88,
+      "plot": 7.87,
       "animation": 8.04,
       "sound": null,
-      "characters": 7.78,
+      "characters": 7.85,
       "pacing": 8.04
     },
     "aspect_mentions": {
@@ -18932,7 +18932,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.935,
+    "aspect_score": 7.95,
     "bayesian_core": {
       "student_t_mean": 8.203,
       "student_t_scale": 0.697,
@@ -19113,8 +19113,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0348,
         "peak_adj": 0.1362,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.1549,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.155,
         "curatorial_compression": -0.0108,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -19136,8 +19136,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0425,
         "peak_adj": 0.1662,
-        "niche_adj": -0.006,
-        "curatorial_adj": 0.1882,
+        "niche_adj": -0.0059,
+        "curatorial_adj": 0.1883,
         "curatorial_compression": -0.0144,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -19159,8 +19159,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0296,
         "peak_adj": 0.1158,
-        "niche_adj": -0.0045,
-        "curatorial_adj": 0.1313,
+        "niche_adj": -0.0044,
+        "curatorial_adj": 0.1314,
         "curatorial_compression": -0.0095,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -19191,14 +19191,14 @@
         "se_total": 0.0401
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.1549,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.155,
     "curatorial_compression": -0.0108,
     "edt": {
       "expectation_e": 7.52,
       "perceived_p": 8.016,
       "disconfirmation_d": 0.496,
-      "disconfirmation_z": 0.855,
+      "disconfirmation_z": 0.853,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.016,
@@ -19279,9 +19279,9 @@
       ]
     },
     "topology": {
-      "x": -59.1,
-      "y": 12.98,
-      "z": -0.09,
+      "x": -59.67,
+      "y": 10.71,
+      "z": 0.56,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -19585,8 +19585,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0162,
         "peak_adj": -0.0316,
-        "niche_adj": -0.0053,
-        "curatorial_adj": -0.0207,
+        "niche_adj": -0.0052,
+        "curatorial_adj": -0.0206,
         "curatorial_compression": 0.0,
         "b_seq": 0.034,
         "cooling_drift": 0.0,
@@ -19608,8 +19608,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0198,
         "peak_adj": -0.0386,
-        "niche_adj": -0.006,
-        "curatorial_adj": -0.0248,
+        "niche_adj": -0.0059,
+        "curatorial_adj": -0.0247,
         "curatorial_compression": 0.0,
         "b_seq": 0.02,
         "cooling_drift": 0.0,
@@ -19631,8 +19631,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0138,
         "peak_adj": -0.0269,
-        "niche_adj": -0.0045,
-        "curatorial_adj": -0.0176,
+        "niche_adj": -0.0044,
+        "curatorial_adj": -0.0175,
         "curatorial_compression": 0.0,
         "b_seq": 0.02,
         "cooling_drift": 0.0,
@@ -19663,14 +19663,14 @@
         "se_total": 0.0888
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": -0.0207,
+    "niche_adj": -0.0052,
+    "curatorial_adj": -0.0206,
     "curatorial_compression": 0.0,
     "edt": {
       "expectation_e": 7.57,
       "perceived_p": 8.035,
       "disconfirmation_d": 0.465,
-      "disconfirmation_z": 0.773,
+      "disconfirmation_z": 0.772,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.035,
@@ -19744,9 +19744,9 @@
       ]
     },
     "topology": {
-      "x": -62.38,
-      "y": 23.8,
-      "z": 7.84,
+      "x": -62.79,
+      "y": 21.0,
+      "z": 9.01,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -20404,7 +20404,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.83,
+    "absa_disagreement": 0.836,
     "absa_is_llm": true,
     "why_loved": "Считается недооцененной жемчужиной сезона с прекрасной анимацией и интересным историческим фэнтези-сеттингом.",
     "main_complaint": "Несбалансированное внимание к персонажам и поверхностное раскрытие концепции обмена телами.",
@@ -20456,7 +20456,7 @@
       "plot": 7.15,
       "animation": 8.19,
       "sound": 7.46,
-      "characters": 6.92,
+      "characters": 7.39,
       "pacing": 7.55
     },
     "aspect_mentions": {
@@ -20473,7 +20473,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.454,
+    "aspect_score": 7.548,
     "bayesian_core": {
       "student_t_mean": 7.815,
       "student_t_scale": 0.866,
@@ -20654,8 +20654,8 @@
         "ret_adj": 0.0196,
         "passion_adj": 0.0492,
         "peak_adj": -0.0869,
-        "niche_adj": 0.0043,
-        "curatorial_adj": -0.0333,
+        "niche_adj": 0.0044,
+        "curatorial_adj": -0.0332,
         "curatorial_compression": 0.0001,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -20677,8 +20677,8 @@
         "ret_adj": 0.0196,
         "passion_adj": 0.06,
         "peak_adj": -0.106,
-        "niche_adj": 0.005,
-        "curatorial_adj": -0.0409,
+        "niche_adj": 0.0051,
+        "curatorial_adj": -0.0408,
         "curatorial_compression": 0.0001,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -20700,8 +20700,8 @@
         "ret_adj": 0.0196,
         "passion_adj": 0.0418,
         "peak_adj": -0.0739,
-        "niche_adj": 0.0038,
-        "curatorial_adj": -0.0282,
+        "niche_adj": 0.0039,
+        "curatorial_adj": -0.0281,
         "curatorial_compression": 0.0001,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -20732,14 +20732,14 @@
         "se_total": 0.1482
       }
     },
-    "niche_adj": 0.0043,
-    "curatorial_adj": -0.0333,
+    "niche_adj": 0.0044,
+    "curatorial_adj": -0.0332,
     "curatorial_compression": 0.0001,
     "edt": {
       "expectation_e": 7.98,
       "perceived_p": 8.046,
       "disconfirmation_d": 0.066,
-      "disconfirmation_z": -0.276,
+      "disconfirmation_z": -0.277,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 8.046,
@@ -20820,9 +20820,9 @@
       ]
     },
     "topology": {
-      "x": -55.1,
-      "y": -3.33,
-      "z": -23.46,
+      "x": -56.82,
+      "y": -3.19,
+      "z": -22.34,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -21477,7 +21477,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.889,
+    "absa_disagreement": 0.885,
     "absa_is_llm": true,
     "pros": [
       "Удачное сочетание эстетики 90-х с современными стандартами анимации",
@@ -21545,7 +21545,7 @@
       "plot": 6.41,
       "animation": 7.87,
       "sound": null,
-      "characters": 6.39,
+      "characters": 6.9,
       "pacing": null
     },
     "aspect_mentions": {
@@ -21562,7 +21562,7 @@
       "characters": "medium",
       "pacing": "insufficient"
     },
-    "aspect_score": 6.89,
+    "aspect_score": 7.06,
     "bayesian_core": {
       "student_t_mean": 7.414,
       "student_t_scale": 1.099,
@@ -21744,8 +21744,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0868,
         "peak_adj": -0.052,
-        "niche_adj": 0.003,
-        "curatorial_adj": 0.0377,
+        "niche_adj": 0.0031,
+        "curatorial_adj": 0.0378,
         "curatorial_compression": -0.0001,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -21767,8 +21767,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.1059,
         "peak_adj": -0.0634,
-        "niche_adj": 0.0034,
-        "curatorial_adj": 0.0456,
+        "niche_adj": 0.0035,
+        "curatorial_adj": 0.0458,
         "curatorial_compression": -0.0002,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -21790,8 +21790,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0738,
         "peak_adj": -0.0442,
-        "niche_adj": 0.0026,
-        "curatorial_adj": 0.032,
+        "niche_adj": 0.0027,
+        "curatorial_adj": 0.0321,
         "curatorial_compression": -0.0001,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -21822,14 +21822,14 @@
         "se_total": 0.1484
       }
     },
-    "niche_adj": 0.003,
-    "curatorial_adj": 0.0377,
+    "niche_adj": 0.0031,
+    "curatorial_adj": 0.0378,
     "curatorial_compression": -0.0001,
     "edt": {
       "expectation_e": 7.95,
       "perceived_p": 7.996,
       "disconfirmation_d": 0.046,
-      "disconfirmation_z": -0.329,
+      "disconfirmation_z": -0.33,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.996,
@@ -21903,9 +21903,9 @@
       ]
     },
     "topology": {
-      "x": -46.54,
-      "y": -7.22,
-      "z": -20.63,
+      "x": -48.23,
+      "y": -6.74,
+      "z": -19.14,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -22206,8 +22206,8 @@
         "ret_adj": 0.0033,
         "passion_adj": 0.1349,
         "peak_adj": 0.1161,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.2135,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.2136,
         "curatorial_compression": -0.0322,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -22229,8 +22229,8 @@
         "ret_adj": 0.0033,
         "passion_adj": 0.1646,
         "peak_adj": 0.1416,
-        "niche_adj": -0.006,
-        "curatorial_adj": 0.2577,
+        "niche_adj": -0.0059,
+        "curatorial_adj": 0.2578,
         "curatorial_compression": -0.0425,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -22252,7 +22252,7 @@
         "ret_adj": 0.0033,
         "passion_adj": 0.1147,
         "peak_adj": 0.0987,
-        "niche_adj": -0.0045,
+        "niche_adj": -0.0044,
         "curatorial_adj": 0.1806,
         "curatorial_compression": -0.0283,
         "b_seq": 0.0,
@@ -22284,14 +22284,14 @@
         "se_total": 0.1534
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.2135,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.2136,
     "curatorial_compression": -0.0322,
     "edt": {
       "expectation_e": 7.39,
       "perceived_p": 7.977,
       "disconfirmation_d": 0.587,
-      "disconfirmation_z": 1.094,
+      "disconfirmation_z": 1.093,
       "edt_regime": "POSITIVE_DISCONFIRMATION",
       "edt_delta": 0.147,
       "edt_score": 8.124,
@@ -22372,9 +22372,9 @@
       ]
     },
     "topology": {
-      "x": -54.09,
-      "y": 18.48,
-      "z": 0.3,
+      "x": -54.56,
+      "y": 15.9,
+      "z": 1.01,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -22677,8 +22677,8 @@
         "ret_adj": -0.0087,
         "passion_adj": 0.0779,
         "peak_adj": 0.0585,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.1256,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.1257,
         "curatorial_compression": -0.0055,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -22700,8 +22700,8 @@
         "ret_adj": -0.0087,
         "passion_adj": 0.095,
         "peak_adj": 0.0714,
-        "niche_adj": -0.006,
-        "curatorial_adj": 0.153,
+        "niche_adj": -0.0059,
+        "curatorial_adj": 0.1531,
         "curatorial_compression": -0.0074,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -22723,7 +22723,7 @@
         "ret_adj": -0.0087,
         "passion_adj": 0.0662,
         "peak_adj": 0.0497,
-        "niche_adj": -0.0045,
+        "niche_adj": -0.0044,
         "curatorial_adj": 0.1066,
         "curatorial_compression": -0.0049,
         "b_seq": 0.0,
@@ -22755,14 +22755,14 @@
         "se_total": 0.1524
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.1256,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.1257,
     "curatorial_compression": -0.0055,
     "edt": {
       "expectation_e": 7.39,
       "perceived_p": 7.957,
       "disconfirmation_d": 0.567,
-      "disconfirmation_z": 1.041,
+      "disconfirmation_z": 1.04,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.957,
@@ -22836,9 +22836,9 @@
       ]
     },
     "topology": {
-      "x": -52.9,
-      "y": 31.0,
-      "z": -0.64,
+      "x": -53.33,
+      "y": 28.6,
+      "z": 0.95,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -23243,7 +23243,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.872,
+    "absa_disagreement": 0.863,
     "absa_is_llm": true,
     "why_loved": "Умное сочетание военной стратегии с политической драмой и психологической глубиной персонажей.",
     "main_complaint": "Историческая достоверность страдает из-за вымышленных деталей и неточностей в описании военных действий.",
@@ -23296,7 +23296,7 @@
       "plot": 7.22,
       "animation": null,
       "sound": null,
-      "characters": 7.07,
+      "characters": 7.48,
       "pacing": null
     },
     "aspect_mentions": {
@@ -23313,7 +23313,7 @@
       "characters": "high",
       "pacing": "insufficient"
     },
-    "aspect_score": 7.145,
+    "aspect_score": 7.35,
     "bayesian_core": {
       "student_t_mean": 7.648,
       "student_t_scale": 1.288,
@@ -23495,8 +23495,8 @@
         "ret_adj": 0.0116,
         "passion_adj": 0.0549,
         "peak_adj": -0.0681,
-        "niche_adj": 0.0011,
-        "curatorial_adj": -0.0121,
+        "niche_adj": 0.0012,
+        "curatorial_adj": -0.012,
         "curatorial_compression": 0.0,
         "b_seq": 0.068,
         "cooling_drift": 0.0,
@@ -23518,8 +23518,8 @@
         "ret_adj": 0.0116,
         "passion_adj": 0.067,
         "peak_adj": -0.0831,
-        "niche_adj": 0.0013,
-        "curatorial_adj": -0.0148,
+        "niche_adj": 0.0014,
+        "curatorial_adj": -0.0147,
         "curatorial_compression": 0.0,
         "b_seq": 0.041,
         "cooling_drift": 0.0,
@@ -23541,7 +23541,7 @@
         "ret_adj": 0.0116,
         "passion_adj": 0.0467,
         "peak_adj": -0.0579,
-        "niche_adj": 0.001,
+        "niche_adj": 0.0011,
         "curatorial_adj": -0.0102,
         "curatorial_compression": 0.0,
         "b_seq": 0.041,
@@ -23573,14 +23573,14 @@
         "se_total": 0.1482
       }
     },
-    "niche_adj": 0.0011,
-    "curatorial_adj": -0.0121,
+    "niche_adj": 0.0012,
+    "curatorial_adj": -0.012,
     "curatorial_compression": 0.0,
     "edt": {
       "expectation_e": 8.32,
       "perceived_p": 7.942,
       "disconfirmation_d": -0.378,
-      "disconfirmation_z": -1.444,
+      "disconfirmation_z": -1.445,
       "edt_regime": "NEGATIVE_DISCONFIRMATION",
       "edt_delta": -0.095,
       "edt_score": 7.847,
@@ -23661,9 +23661,9 @@
       ]
     },
     "topology": {
-      "x": -55.63,
-      "y": -8.98,
-      "z": -22.73,
+      "x": -57.23,
+      "y": -9.18,
+      "z": -22.28,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -23958,8 +23958,8 @@
         "ret_adj": -0.0864,
         "passion_adj": 0.0486,
         "peak_adj": 0.0786,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.1175,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.1176,
         "curatorial_compression": -0.0045,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -23981,8 +23981,8 @@
         "ret_adj": -0.0864,
         "passion_adj": 0.0593,
         "peak_adj": 0.0959,
-        "niche_adj": -0.006,
-        "curatorial_adj": 0.1432,
+        "niche_adj": -0.0059,
+        "curatorial_adj": 0.1433,
         "curatorial_compression": -0.006,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -24004,7 +24004,7 @@
         "ret_adj": -0.0864,
         "passion_adj": 0.0413,
         "peak_adj": 0.0668,
-        "niche_adj": -0.0045,
+        "niche_adj": -0.0044,
         "curatorial_adj": 0.0997,
         "curatorial_compression": -0.0039,
         "b_seq": 0.0,
@@ -24036,14 +24036,14 @@
         "se_total": 0.179
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.1175,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.1176,
     "curatorial_compression": -0.0045,
     "edt": {
       "expectation_e": 7.42,
       "perceived_p": 7.953,
       "disconfirmation_d": 0.533,
-      "disconfirmation_z": 0.952,
+      "disconfirmation_z": 0.951,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.953,
@@ -24124,9 +24124,9 @@
       ]
     },
     "topology": {
-      "x": -53.86,
-      "y": 18.93,
-      "z": -1.39,
+      "x": -54.33,
+      "y": 16.46,
+      "z": -0.63,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"
@@ -24636,7 +24636,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.528,
+    "absa_disagreement": 0.531,
     "absa_is_llm": true,
     "why_loved": "Эмоциональная глубина и превосходное визуальное исполнение, которое резонирует с давними фанатами франшизы.",
     "main_complaint": "Изменение характера конфликтов и мотиваций персонажей, а также менее связный сюжет по сравнению с оригиналом.",
@@ -24686,7 +24686,7 @@
       "plot": 6.54,
       "animation": 8.04,
       "sound": 7.28,
-      "characters": 6.39,
+      "characters": 6.9,
       "pacing": 6.36
     },
     "aspect_mentions": {
@@ -24703,7 +24703,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 6.922,
+    "aspect_score": 7.024,
     "bayesian_core": {
       "student_t_mean": 6.891,
       "student_t_scale": 1.65,
@@ -24884,8 +24884,8 @@
         "ret_adj": -0.0017,
         "passion_adj": 0.1426,
         "peak_adj": 0.135,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.23,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.2301,
         "curatorial_compression": -0.0423,
         "b_seq": 0.14,
         "cooling_drift": 0.0,
@@ -24907,9 +24907,9 @@
         "ret_adj": -0.0017,
         "passion_adj": 0.174,
         "peak_adj": 0.1647,
-        "niche_adj": -0.006,
-        "curatorial_adj": 0.277,
-        "curatorial_compression": -0.0556,
+        "niche_adj": -0.0059,
+        "curatorial_adj": 0.2771,
+        "curatorial_compression": -0.0557,
         "b_seq": 0.084,
         "cooling_drift": 0.0,
         "sigma_age": 0.1341,
@@ -24930,8 +24930,8 @@
         "ret_adj": -0.0017,
         "passion_adj": 0.1212,
         "peak_adj": 0.1148,
-        "niche_adj": -0.0045,
-        "curatorial_adj": 0.1943,
+        "niche_adj": -0.0044,
+        "curatorial_adj": 0.1944,
         "curatorial_compression": -0.0371,
         "b_seq": 0.084,
         "cooling_drift": 0.0,
@@ -24962,14 +24962,14 @@
         "se_total": 0.136
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.23,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.2301,
     "curatorial_compression": -0.0423,
     "edt": {
       "expectation_e": 7.94,
       "perceived_p": 7.893,
       "disconfirmation_d": -0.047,
-      "disconfirmation_z": -0.573,
+      "disconfirmation_z": -0.575,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.893,
@@ -25057,9 +25057,9 @@
       ]
     },
     "topology": {
-      "x": -43.29,
-      "y": -10.94,
-      "z": -12.42,
+      "x": -45.01,
+      "y": -10.91,
+      "z": -11.1,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -25338,7 +25338,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.213,
+    "absa_disagreement": 0.207,
     "absa_is_llm": true,
     "why_loved": "За сохранение фирменного хаотичного юмора и более глубокое развитие отношений в клубе дайвинга.",
     "main_complaint": "Слабее предыдущих сезонов из-за раздражающих новых персонажей и менее удачных комедийных арк.",
@@ -25392,7 +25392,7 @@
       "plot": 7.22,
       "animation": 7.55,
       "sound": null,
-      "characters": 7.24,
+      "characters": 7.58,
       "pacing": 7.33
     },
     "aspect_mentions": {
@@ -25409,7 +25409,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.335,
+    "aspect_score": 7.42,
     "bayesian_core": {
       "student_t_mean": 7.61,
       "student_t_scale": 0.6,
@@ -25591,8 +25591,8 @@
         "ret_adj": 0.021,
         "passion_adj": -0.0156,
         "peak_adj": -0.0618,
-        "niche_adj": 0.0011,
-        "curatorial_adj": -0.0752,
+        "niche_adj": 0.0012,
+        "curatorial_adj": -0.0751,
         "curatorial_compression": 0.0011,
         "b_seq": 0.128,
         "cooling_drift": 0.0,
@@ -25614,8 +25614,8 @@
         "ret_adj": 0.021,
         "passion_adj": -0.019,
         "peak_adj": -0.0754,
-        "niche_adj": 0.0013,
-        "curatorial_adj": -0.0917,
+        "niche_adj": 0.0014,
+        "curatorial_adj": -0.0916,
         "curatorial_compression": 0.0015,
         "b_seq": 0.077,
         "cooling_drift": 0.0,
@@ -25637,8 +25637,8 @@
         "ret_adj": 0.021,
         "passion_adj": -0.0133,
         "peak_adj": -0.0525,
-        "niche_adj": 0.001,
-        "curatorial_adj": -0.0638,
+        "niche_adj": 0.0011,
+        "curatorial_adj": -0.0637,
         "curatorial_compression": 0.001,
         "b_seq": 0.077,
         "cooling_drift": 0.0,
@@ -25669,14 +25669,14 @@
         "se_total": 0.1483
       }
     },
-    "niche_adj": 0.0011,
-    "curatorial_adj": -0.0752,
+    "niche_adj": 0.0012,
+    "curatorial_adj": -0.0751,
     "curatorial_compression": 0.0011,
     "edt": {
       "expectation_e": 8.17,
       "perceived_p": 7.89,
       "disconfirmation_d": -0.28,
-      "disconfirmation_z": -1.186,
+      "disconfirmation_z": -1.187,
       "edt_regime": "NEGATIVE_DISCONFIRMATION",
       "edt_delta": -0.07,
       "edt_score": 7.82,
@@ -25757,9 +25757,9 @@
       ]
     },
     "topology": {
-      "x": -54.18,
-      "y": -3.4,
-      "z": -21.74,
+      "x": -55.61,
+      "y": -3.89,
+      "z": -21.25,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -26359,7 +26359,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.546,
+    "absa_disagreement": 0.551,
     "absa_is_llm": true,
     "why_loved": "За красивую картинку и необычный, глубокий взгляд на природу силы и ответственности в фэнтези-сеттинге.",
     "main_complaint": "Сюжет быстро теряет динамику и становится скучным по мере добавления новых магических элементов.",
@@ -26411,7 +26411,7 @@
       "plot": 6.54,
       "animation": 7.69,
       "sound": null,
-      "characters": 6.67,
+      "characters": 7.21,
       "pacing": 6.62
     },
     "aspect_mentions": {
@@ -26428,7 +26428,7 @@
       "characters": "medium",
       "pacing": "medium"
     },
-    "aspect_score": 6.88,
+    "aspect_score": 7.015,
     "bayesian_core": {
       "student_t_mean": 7.789,
       "student_t_scale": 0.996,
@@ -26610,8 +26610,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0858,
         "peak_adj": 0.0405,
-        "niche_adj": -0.0017,
-        "curatorial_adj": 0.1199,
+        "niche_adj": -0.0016,
+        "curatorial_adj": 0.12,
         "curatorial_compression": -0.0048,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -26633,8 +26633,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.1047,
         "peak_adj": 0.0494,
-        "niche_adj": -0.0019,
-        "curatorial_adj": 0.1458,
+        "niche_adj": -0.0018,
+        "curatorial_adj": 0.1459,
         "curatorial_compression": -0.0063,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -26656,8 +26656,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0729,
         "peak_adj": 0.0344,
-        "niche_adj": -0.0014,
-        "curatorial_adj": 0.1017,
+        "niche_adj": -0.0013,
+        "curatorial_adj": 0.1018,
         "curatorial_compression": -0.0042,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -26688,14 +26688,14 @@
         "se_total": 0.1485
       }
     },
-    "niche_adj": -0.0017,
-    "curatorial_adj": 0.1199,
+    "niche_adj": -0.0016,
+    "curatorial_adj": 0.12,
     "curatorial_compression": -0.0048,
     "edt": {
       "expectation_e": 7.83,
       "perceived_p": 7.886,
       "disconfirmation_d": 0.056,
-      "disconfirmation_z": -0.302,
+      "disconfirmation_z": -0.304,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.886,
@@ -26769,9 +26769,9 @@
       ]
     },
     "topology": {
-      "x": -48.04,
-      "y": -2.94,
-      "z": -18.28,
+      "x": -49.94,
+      "y": -2.77,
+      "z": -16.74,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -27352,7 +27352,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 1.787,
+    "absa_disagreement": 1.793,
     "absa_is_llm": true,
     "pros": [
       "Глубокое и детально проработанное миростроение",
@@ -27416,7 +27416,7 @@
       "plot": 6.35,
       "animation": 7.91,
       "sound": null,
-      "characters": 6.26,
+      "characters": 6.57,
       "pacing": 6.31
     },
     "aspect_mentions": {
@@ -27433,7 +27433,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 6.707,
+    "aspect_score": 6.785,
     "bayesian_core": {
       "student_t_mean": 7.179,
       "student_t_scale": 0.997,
@@ -27615,8 +27615,8 @@
         "ret_adj": 0.0302,
         "passion_adj": 0.0589,
         "peak_adj": -0.0274,
-        "niche_adj": -0.0049,
-        "curatorial_adj": 0.0266,
+        "niche_adj": -0.0048,
+        "curatorial_adj": 0.0267,
         "curatorial_compression": -0.0,
         "b_seq": 0.079,
         "cooling_drift": 0.0,
@@ -27638,8 +27638,8 @@
         "ret_adj": 0.0302,
         "passion_adj": 0.0719,
         "peak_adj": -0.0334,
-        "niche_adj": -0.0055,
-        "curatorial_adj": 0.0328,
+        "niche_adj": -0.0054,
+        "curatorial_adj": 0.0329,
         "curatorial_compression": -0.0001,
         "b_seq": 0.047,
         "cooling_drift": 0.0,
@@ -27661,8 +27661,8 @@
         "ret_adj": 0.0302,
         "passion_adj": 0.0501,
         "peak_adj": -0.0233,
-        "niche_adj": -0.0041,
-        "curatorial_adj": 0.0226,
+        "niche_adj": -0.004,
+        "curatorial_adj": 0.0227,
         "curatorial_compression": -0.0,
         "b_seq": 0.047,
         "cooling_drift": 0.0,
@@ -27693,14 +27693,14 @@
         "se_total": 0.1482
       }
     },
-    "niche_adj": -0.0049,
-    "curatorial_adj": 0.0266,
+    "niche_adj": -0.0048,
+    "curatorial_adj": 0.0267,
     "curatorial_compression": -0.0,
     "edt": {
       "expectation_e": 8.31,
       "perceived_p": 7.871,
       "disconfirmation_d": -0.439,
-      "disconfirmation_z": -1.604,
+      "disconfirmation_z": -1.605,
       "edt_regime": "NEGATIVE_DISCONFIRMATION",
       "edt_delta": -0.11,
       "edt_score": 7.761,
@@ -27788,9 +27788,9 @@
       ]
     },
     "topology": {
-      "x": -47.29,
-      "y": -13.56,
-      "z": -25.65,
+      "x": -48.24,
+      "y": -13.08,
+      "z": -24.97,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -27877,7 +27877,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.146,
+    "absa_disagreement": 0.148,
     "absa_is_llm": true,
     "pros": [
       "Выдающийся саунд-дизайн и музыка, создающие атмосферу психологического хоррора",
@@ -27920,12 +27920,12 @@
         "count": 1
       }
     ],
-    "cqi": 7.906,
-    "cqi_rank": 7.808,
-    "cqi_lcb": 7.426,
+    "cqi": 7.907,
+    "cqi_rank": 7.809,
+    "cqi_lcb": 7.427,
     "ci_95": [
-      7.426,
-      8.386
+      7.427,
+      8.387
     ],
     "calibrated_base": 7.749,
     "rev_adj": 0.077,
@@ -27934,12 +27934,12 @@
     "sigma_age": 0.2283,
     "se_total": 0.2451,
     "age_months": 0.5,
-    "delta": 0.556,
+    "delta": 0.557,
     "rev_score": 10.0,
     "cross_sigma": 1.661,
     "approval": 84.5,
     "aspects": {
-      "plot": 8.44,
+      "plot": 8.43,
       "animation": 8.32,
       "sound": 8.46,
       "characters": null,
@@ -27959,7 +27959,7 @@
       "characters": "insufficient",
       "pacing": "medium"
     },
-    "aspect_score": 8.415,
+    "aspect_score": 8.412,
     "bayesian_core": {
       "student_t_mean": 10.0,
       "student_t_scale": 0.75,
@@ -27999,8 +27999,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.426,
-        8.386
+        7.427,
+        8.387
       ]
     },
     "cultural": {
@@ -28112,7 +28112,7 @@
     "confidence_tier": "low",
     "taste_features": [
       0.6,
-      -0.06,
+      -0.05,
       0.5,
       0.6
     ],
@@ -28124,12 +28124,12 @@
     "peak_adj": 0.1047,
     "preset_scores": {
       "curator": {
-        "cqi": 7.906,
-        "cqi_rank": 7.808,
-        "delta": 0.556,
+        "cqi": 7.907,
+        "cqi_rank": 7.809,
+        "delta": 0.557,
         "ci_95": [
-          7.426,
-          8.386
+          7.427,
+          8.387
         ],
         "calibrated_base": 7.749,
         "west_share": 0.26,
@@ -28138,8 +28138,8 @@
         "ret_adj": 0.0,
         "passion_adj": -0.0176,
         "peak_adj": 0.1047,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.0804,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.0805,
         "curatorial_compression": -0.0014,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -28147,12 +28147,12 @@
         "se_total": 0.2451
       },
       "critics": {
-        "cqi": 7.985,
-        "cqi_rank": 7.911,
-        "delta": 0.635,
+        "cqi": 7.986,
+        "cqi_rank": 7.912,
+        "delta": 0.636,
         "ci_95": [
-          7.505,
-          8.465
+          7.506,
+          8.466
         ],
         "calibrated_base": 7.77,
         "west_share": 0.18,
@@ -28161,8 +28161,8 @@
         "ret_adj": 0.0,
         "passion_adj": -0.0215,
         "peak_adj": 0.1277,
-        "niche_adj": -0.006,
-        "curatorial_adj": 0.0984,
+        "niche_adj": -0.0059,
+        "curatorial_adj": 0.0985,
         "curatorial_compression": -0.0019,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -28184,8 +28184,8 @@
         "ret_adj": 0.0,
         "passion_adj": -0.015,
         "peak_adj": 0.089,
-        "niche_adj": -0.0045,
-        "curatorial_adj": 0.0683,
+        "niche_adj": -0.0044,
+        "curatorial_adj": 0.0684,
         "curatorial_compression": -0.0012,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -28216,17 +28216,17 @@
         "se_total": 0.2451
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.0804,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.0805,
     "curatorial_compression": -0.0014,
     "edt": {
       "expectation_e": 7.39,
-      "perceived_p": 7.906,
-      "disconfirmation_d": 0.516,
-      "disconfirmation_z": 0.907,
+      "perceived_p": 7.907,
+      "disconfirmation_d": 0.517,
+      "disconfirmation_z": 0.909,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 7.906,
+      "edt_score": 7.907,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -28243,7 +28243,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 7.35,
-      "final_cqi": 7.906,
+      "final_cqi": 7.907,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -28282,24 +28282,24 @@
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
-          "impact": -0.007,
-          "running_total": 7.906,
+          "impact": -0.006,
+          "running_total": 7.907,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 2,030)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 7.906,
-          "running_total": 7.906,
+          "impact": 7.907,
+          "running_total": 7.907,
           "type": "total",
-          "description": "Честная точечная оценка качества: 7.906 (Ранг-скор: 7.808)"
+          "description": "Честная точечная оценка качества: 7.907 (Ранг-скор: 7.809)"
         }
       ]
     },
     "topology": {
-      "x": -73.72,
-      "y": 26.13,
-      "z": 0.85,
+      "x": -73.91,
+      "y": 23.86,
+      "z": 2.07,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -28392,7 +28392,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.481,
+    "absa_disagreement": 0.478,
     "absa_is_llm": true,
     "why_loved": "За высокое качество визуального производства, динамичные бои и мощное музыкальное сопровождение.",
     "main_complaint": "Отсутствуют значимые жалобы в доступных отзывах.",
@@ -28431,10 +28431,10 @@
     "delta": -0.196,
     "cross_sigma": 1.609,
     "aspects": {
-      "plot": 7.7,
+      "plot": 7.69,
       "animation": 8.04,
       "sound": 8.0,
-      "characters": 7.42,
+      "characters": 7.67,
       "pacing": 7.91
     },
     "aspect_mentions": {
@@ -28451,7 +28451,7 @@
       "characters": "low",
       "pacing": "low"
     },
-    "aspect_score": 7.814,
+    "aspect_score": 7.862,
     "bayesian_core": {
       "student_t_mean": 7.725,
       "student_t_scale": 0.75,
@@ -28630,8 +28630,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0793,
         "peak_adj": 0.1425,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.1937,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.1938,
         "curatorial_compression": -0.0228,
         "b_seq": 0.041,
         "cooling_drift": 0.0,
@@ -28653,7 +28653,7 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0967,
         "peak_adj": 0.1738,
-        "niche_adj": -0.006,
+        "niche_adj": -0.0059,
         "curatorial_adj": 0.2344,
         "curatorial_compression": -0.0302,
         "b_seq": 0.025,
@@ -28676,8 +28676,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0674,
         "peak_adj": 0.1211,
-        "niche_adj": -0.0045,
-        "curatorial_adj": 0.1639,
+        "niche_adj": -0.0044,
+        "curatorial_adj": 0.164,
         "curatorial_compression": -0.0201,
         "b_seq": 0.025,
         "cooling_drift": 0.0,
@@ -28708,14 +28708,14 @@
         "se_total": 0.15
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.1937,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.1938,
     "curatorial_compression": -0.0228,
     "edt": {
       "expectation_e": 7.57,
       "perceived_p": 7.854,
       "disconfirmation_d": 0.284,
-      "disconfirmation_z": 0.297,
+      "disconfirmation_z": 0.296,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.854,
@@ -28796,9 +28796,9 @@
       ]
     },
     "topology": {
-      "x": -53.34,
-      "y": 22.6,
-      "z": 0.89,
+      "x": -54.39,
+      "y": 20.99,
+      "z": 3.07,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -29231,7 +29231,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.648,
+    "absa_disagreement": 0.651,
     "absa_is_llm": true,
     "pros": [
       "Уникальная атмосфера и интересная концепция сверхъестественного мира",
@@ -29294,7 +29294,7 @@
       "plot": 6.47,
       "animation": 7.69,
       "sound": 7.28,
-      "characters": 6.39,
+      "characters": 6.9,
       "pacing": 7.19
     },
     "aspect_mentions": {
@@ -29311,7 +29311,7 @@
       "characters": "medium",
       "pacing": "medium"
     },
-    "aspect_score": 7.004,
+    "aspect_score": 7.106,
     "bayesian_core": {
       "student_t_mean": 7.743,
       "student_t_scale": 1.037,
@@ -29493,8 +29493,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0753,
         "peak_adj": -0.0797,
-        "niche_adj": -0.0001,
-        "curatorial_adj": -0.0045,
+        "niche_adj": 0.0,
+        "curatorial_adj": -0.0044,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -29502,12 +29502,12 @@
         "se_total": 0.1482
       },
       "critics": {
-        "cqi": 7.852,
-        "cqi_rank": 7.808,
-        "delta": 0.062,
+        "cqi": 7.853,
+        "cqi_rank": 7.809,
+        "delta": 0.063,
         "ci_95": [
-          7.561,
-          8.143
+          7.562,
+          8.144
         ],
         "calibrated_base": 7.9,
         "west_share": 0.22,
@@ -29516,8 +29516,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0919,
         "peak_adj": -0.0972,
-        "niche_adj": -0.0,
-        "curatorial_adj": -0.0054,
+        "niche_adj": 0.0001,
+        "curatorial_adj": -0.0053,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -29539,8 +29539,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.064,
         "peak_adj": -0.0677,
-        "niche_adj": -0.0,
-        "curatorial_adj": -0.0038,
+        "niche_adj": 0.0001,
+        "curatorial_adj": -0.0037,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -29571,14 +29571,14 @@
         "se_total": 0.1482
       }
     },
-    "niche_adj": -0.0001,
-    "curatorial_adj": -0.0045,
+    "niche_adj": 0.0,
+    "curatorial_adj": -0.0044,
     "curatorial_compression": 0.0,
     "edt": {
       "expectation_e": 8.12,
       "perceived_p": 7.849,
       "disconfirmation_d": -0.271,
-      "disconfirmation_z": -1.162,
+      "disconfirmation_z": -1.164,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.849,
@@ -29645,9 +29645,9 @@
       ]
     },
     "topology": {
-      "x": -45.76,
-      "y": -13.49,
-      "z": -27.51,
+      "x": -47.47,
+      "y": -12.82,
+      "z": -26.68,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
       "cluster_color": "#f97316"
@@ -30076,7 +30076,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.744,
+    "absa_disagreement": 0.749,
     "absa_is_llm": true,
     "pros": [
       "Харизматичные и любимые персонажи (Ирума, Кларин, Амери)",
@@ -30141,7 +30141,7 @@
       "plot": 6.99,
       "animation": 6.29,
       "sound": null,
-      "characters": 7.78,
+      "characters": 7.85,
       "pacing": 6.73
     },
     "aspect_mentions": {
@@ -30158,7 +30158,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 6.947,
+    "aspect_score": 6.965,
     "bayesian_core": {
       "student_t_mean": 7.35,
       "student_t_scale": 1.182,
@@ -30340,8 +30340,8 @@
         "ret_adj": 0.0093,
         "passion_adj": 0.0675,
         "peak_adj": 0.027,
-        "niche_adj": -0.0031,
-        "curatorial_adj": 0.0895,
+        "niche_adj": -0.003,
+        "curatorial_adj": 0.0896,
         "curatorial_compression": -0.0019,
         "b_seq": 0.098,
         "cooling_drift": 0.0,
@@ -30363,8 +30363,8 @@
         "ret_adj": 0.0093,
         "passion_adj": 0.0824,
         "peak_adj": 0.0329,
-        "niche_adj": -0.0035,
-        "curatorial_adj": 0.1092,
+        "niche_adj": -0.0034,
+        "curatorial_adj": 0.1093,
         "curatorial_compression": -0.0026,
         "b_seq": 0.059,
         "cooling_drift": 0.0,
@@ -30386,8 +30386,8 @@
         "ret_adj": 0.0093,
         "passion_adj": 0.0574,
         "peak_adj": 0.0229,
-        "niche_adj": -0.0026,
-        "curatorial_adj": 0.076,
+        "niche_adj": -0.0025,
+        "curatorial_adj": 0.0761,
         "curatorial_compression": -0.0017,
         "b_seq": 0.059,
         "cooling_drift": 0.0,
@@ -30418,14 +30418,14 @@
         "se_total": 0.1484
       }
     },
-    "niche_adj": -0.0031,
-    "curatorial_adj": 0.0895,
+    "niche_adj": -0.003,
+    "curatorial_adj": 0.0896,
     "curatorial_compression": -0.0019,
     "edt": {
       "expectation_e": 8.13,
       "perceived_p": 7.844,
       "disconfirmation_d": -0.286,
-      "disconfirmation_z": -1.202,
+      "disconfirmation_z": -1.203,
       "edt_regime": "NEGATIVE_DISCONFIRMATION",
       "edt_delta": -0.071,
       "edt_score": 7.773,
@@ -30513,9 +30513,9 @@
       ]
     },
     "topology": {
-      "x": -46.35,
-      "y": -3.79,
-      "z": -17.29,
+      "x": -47.14,
+      "y": -5.6,
+      "z": -18.1,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -30692,7 +30692,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.98,
+    "absa_disagreement": 0.974,
     "absa_is_llm": true,
     "why_loved": "Зрители ценят долгосрочное развитие персонажа и эпический масштаб истории о возмездии.",
     "main_complaint": "Сюжетные решения иногда выглядят искусственными и слишком удобными для главного героя.",
@@ -30755,7 +30755,7 @@
       "plot": 7.51,
       "animation": null,
       "sound": null,
-      "characters": 7.07,
+      "characters": 7.48,
       "pacing": 7.33
     },
     "aspect_mentions": {
@@ -30772,7 +30772,7 @@
       "characters": "medium",
       "pacing": "medium"
     },
-    "aspect_score": 7.303,
+    "aspect_score": 7.44,
     "bayesian_core": {
       "student_t_mean": 7.951,
       "student_t_scale": 1.168,
@@ -30951,8 +30951,8 @@
         "ret_adj": 0.0315,
         "passion_adj": 0.1358,
         "peak_adj": 0.1396,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.2287,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.2288,
         "curatorial_compression": -0.0414,
         "b_seq": 0.012,
         "cooling_drift": 0.0,
@@ -30974,7 +30974,7 @@
         "ret_adj": 0.0315,
         "passion_adj": 0.1657,
         "peak_adj": 0.1703,
-        "niche_adj": -0.006,
+        "niche_adj": -0.0059,
         "curatorial_adj": 0.2755,
         "curatorial_compression": -0.0545,
         "b_seq": 0.007,
@@ -30997,9 +30997,9 @@
         "ret_adj": 0.0315,
         "passion_adj": 0.1154,
         "peak_adj": 0.1187,
-        "niche_adj": -0.0045,
-        "curatorial_adj": 0.1932,
-        "curatorial_compression": -0.0363,
+        "niche_adj": -0.0044,
+        "curatorial_adj": 0.1933,
+        "curatorial_compression": -0.0364,
         "b_seq": 0.007,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -31029,14 +31029,14 @@
         "se_total": 0.0302
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.2287,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.2288,
     "curatorial_compression": -0.0414,
     "edt": {
       "expectation_e": 7.7,
       "perceived_p": 7.772,
       "disconfirmation_d": 0.072,
-      "disconfirmation_z": -0.26,
+      "disconfirmation_z": -0.262,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.772,
@@ -31103,7 +31103,7 @@
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.005,
-          "running_total": 7.825,
+          "running_total": 7.826,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 4,994)"
         },
@@ -31131,9 +31131,9 @@
       ]
     },
     "topology": {
-      "x": -59.22,
-      "y": 6.24,
-      "z": 4.21,
+      "x": -60.7,
+      "y": 5.04,
+      "z": 6.09,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -31435,7 +31435,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.528,
+    "absa_disagreement": 0.531,
     "absa_is_llm": true,
     "pros": [
       "Свежий подход к франшизе, понравившийся давним фанатам",
@@ -31512,10 +31512,10 @@
     "cross_sigma": 1.748,
     "approval": 73.6,
     "aspects": {
-      "plot": 6.73,
+      "plot": 6.72,
       "animation": 7.69,
       "sound": null,
-      "characters": 6.88,
+      "characters": 7.37,
       "pacing": 6.54
     },
     "aspect_mentions": {
@@ -31532,7 +31532,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 6.96,
+    "aspect_score": 7.08,
     "bayesian_core": {
       "student_t_mean": 7.857,
       "student_t_scale": 1.327,
@@ -31714,9 +31714,9 @@
         "ret_adj": -0.0307,
         "passion_adj": 0.0762,
         "peak_adj": 0.0443,
-        "niche_adj": -0.0006,
-        "curatorial_adj": 0.1157,
-        "curatorial_compression": -0.0042,
+        "niche_adj": -0.0005,
+        "curatorial_adj": 0.1158,
+        "curatorial_compression": -0.0043,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -31737,8 +31737,8 @@
         "ret_adj": -0.0307,
         "passion_adj": 0.093,
         "peak_adj": 0.054,
-        "niche_adj": -0.0006,
-        "curatorial_adj": 0.1407,
+        "niche_adj": -0.0005,
+        "curatorial_adj": 0.1408,
         "curatorial_compression": -0.0057,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -31760,9 +31760,9 @@
         "ret_adj": -0.0307,
         "passion_adj": 0.0648,
         "peak_adj": 0.0377,
-        "niche_adj": -0.0005,
+        "niche_adj": -0.0004,
         "curatorial_adj": 0.0982,
-        "curatorial_compression": -0.0037,
+        "curatorial_compression": -0.0038,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -31792,14 +31792,14 @@
         "se_total": 0.0165
       }
     },
-    "niche_adj": -0.0006,
-    "curatorial_adj": 0.1157,
-    "curatorial_compression": -0.0042,
+    "niche_adj": -0.0005,
+    "curatorial_adj": 0.1158,
+    "curatorial_compression": -0.0043,
     "edt": {
       "expectation_e": 7.74,
       "perceived_p": 7.758,
       "disconfirmation_d": 0.018,
-      "disconfirmation_z": -0.402,
+      "disconfirmation_z": -0.404,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.758,
@@ -31880,9 +31880,9 @@
       ]
     },
     "topology": {
-      "x": -46.72,
-      "y": -4.15,
-      "z": -7.27,
+      "x": -48.5,
+      "y": -4.85,
+      "z": -6.11,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -32325,7 +32325,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.249,
+    "absa_disagreement": 0.255,
     "absa_is_llm": true,
     "why_loved": "Ценится за уникальную историю, внимание к деталям и потенциал стать эталоном темного фэнтези 2020-х.",
     "main_complaint": "Второй сезон считается слабым продолжением, утратившим динамику и глубину первого сезона.",
@@ -32376,7 +32376,7 @@
       "plot": 7.15,
       "animation": null,
       "sound": null,
-      "characters": 6.64,
+      "characters": 7.19,
       "pacing": 6.99
     },
     "aspect_mentions": {
@@ -32393,7 +32393,7 @@
       "characters": "medium",
       "pacing": "medium"
     },
-    "aspect_score": 6.927,
+    "aspect_score": 7.11,
     "bayesian_core": {
       "student_t_mean": 8.232,
       "student_t_scale": 1.212,
@@ -32575,8 +32575,8 @@
         "ret_adj": 0.0183,
         "passion_adj": -0.0112,
         "peak_adj": -0.0805,
-        "niche_adj": 0.0048,
-        "curatorial_adj": -0.0852,
+        "niche_adj": 0.0049,
+        "curatorial_adj": -0.0851,
         "curatorial_compression": 0.0016,
         "b_seq": 0.023,
         "cooling_drift": 0.0,
@@ -32598,8 +32598,8 @@
         "ret_adj": 0.0183,
         "passion_adj": -0.0137,
         "peak_adj": -0.0982,
-        "niche_adj": 0.0055,
-        "curatorial_adj": -0.1042,
+        "niche_adj": 0.0056,
+        "curatorial_adj": -0.1041,
         "curatorial_compression": 0.0022,
         "b_seq": 0.014,
         "cooling_drift": 0.0,
@@ -32621,8 +32621,8 @@
         "ret_adj": 0.0183,
         "passion_adj": -0.0095,
         "peak_adj": -0.0684,
-        "niche_adj": 0.0041,
-        "curatorial_adj": -0.0724,
+        "niche_adj": 0.0042,
+        "curatorial_adj": -0.0723,
         "curatorial_compression": 0.0015,
         "b_seq": 0.014,
         "cooling_drift": 0.0,
@@ -32653,14 +32653,14 @@
         "se_total": 0.1483
       }
     },
-    "niche_adj": 0.0048,
-    "curatorial_adj": -0.0852,
+    "niche_adj": 0.0049,
+    "curatorial_adj": -0.0851,
     "curatorial_compression": 0.0016,
     "edt": {
       "expectation_e": 8.14,
       "perceived_p": 7.795,
       "disconfirmation_d": -0.345,
-      "disconfirmation_z": -1.357,
+      "disconfirmation_z": -1.358,
       "edt_regime": "NEGATIVE_DISCONFIRMATION",
       "edt_delta": -0.086,
       "edt_score": 7.709,
@@ -32741,9 +32741,9 @@
       ]
     },
     "topology": {
-      "x": -53.53,
-      "y": -2.74,
-      "z": -24.39,
+      "x": -55.4,
+      "y": -2.19,
+      "z": -22.88,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -33150,7 +33150,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 1.091,
+    "absa_disagreement": 1.095,
     "absa_is_llm": true,
     "why_loved": "Зрители ценят аниме за глубокую эмоциональность, уютную атмосферу и уникальную историю перерождения, которая заставляет плакать и чувствовать тепло.",
     "main_complaint": "Критики указывают на то, что 4-й сезон страдает от плохой адаптации и спешки, а также на слабую музыкальную составляющую (OP).",
@@ -33201,7 +33201,7 @@
     "delta": 0.056,
     "cross_sigma": 1.361,
     "aspects": {
-      "plot": 7.7,
+      "plot": 7.69,
       "animation": 7.32,
       "sound": 6.31,
       "characters": 7.91,
@@ -33221,7 +33221,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.142,
+    "aspect_score": 7.14,
     "bayesian_core": {
       "student_t_mean": 7.347,
       "student_t_scale": 1.403,
@@ -33400,8 +33400,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.04,
         "peak_adj": -0.0114,
-        "niche_adj": -0.0005,
-        "curatorial_adj": 0.0281,
+        "niche_adj": -0.0004,
+        "curatorial_adj": 0.0282,
         "curatorial_compression": -0.0001,
         "b_seq": 0.07,
         "cooling_drift": 0.0,
@@ -33423,8 +33423,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0488,
         "peak_adj": -0.0139,
-        "niche_adj": -0.0006,
-        "curatorial_adj": 0.0342,
+        "niche_adj": -0.0005,
+        "curatorial_adj": 0.0343,
         "curatorial_compression": -0.0001,
         "b_seq": 0.042,
         "cooling_drift": 0.0,
@@ -33446,8 +33446,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.034,
         "peak_adj": -0.0097,
-        "niche_adj": -0.0004,
-        "curatorial_adj": 0.0238,
+        "niche_adj": -0.0003,
+        "curatorial_adj": 0.0239,
         "curatorial_compression": -0.0001,
         "b_seq": 0.042,
         "cooling_drift": 0.0,
@@ -33478,14 +33478,14 @@
         "se_total": 0.1639
       }
     },
-    "niche_adj": -0.0005,
-    "curatorial_adj": 0.0281,
+    "niche_adj": -0.0004,
+    "curatorial_adj": 0.0282,
     "curatorial_compression": -0.0001,
     "edt": {
       "expectation_e": 8.12,
       "perceived_p": 7.776,
       "disconfirmation_d": -0.344,
-      "disconfirmation_z": -1.354,
+      "disconfirmation_z": -1.356,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.776,
@@ -33559,9 +33559,9 @@
       ]
     },
     "topology": {
-      "x": -44.24,
-      "y": -3.53,
-      "z": -13.53,
+      "x": -44.81,
+      "y": -5.86,
+      "z": -14.72,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -33691,7 +33691,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.728,
+    "absa_disagreement": 0.737,
     "absa_is_llm": true,
     "pros": [
       "Оригинальный и дерзкий юмор, который постоянно удивляет",
@@ -33757,7 +33757,7 @@
       "plot": 6.99,
       "animation": null,
       "sound": null,
-      "characters": 7.24,
+      "characters": 7.58,
       "pacing": null
     },
     "aspect_mentions": {
@@ -33774,7 +33774,7 @@
       "characters": "medium",
       "pacing": "insufficient"
     },
-    "aspect_score": 7.115,
+    "aspect_score": 7.285,
     "bayesian_core": {
       "student_t_mean": 7.532,
       "student_t_scale": 1.766,
@@ -33956,8 +33956,8 @@
         "ret_adj": -0.061,
         "passion_adj": 0.0945,
         "peak_adj": 0.004,
-        "niche_adj": -0.0046,
-        "curatorial_adj": 0.0918,
+        "niche_adj": -0.0045,
+        "curatorial_adj": 0.0919,
         "curatorial_compression": -0.0021,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -33979,8 +33979,8 @@
         "ret_adj": -0.061,
         "passion_adj": 0.1153,
         "peak_adj": 0.0049,
-        "niche_adj": -0.0052,
-        "curatorial_adj": 0.1122,
+        "niche_adj": -0.0051,
+        "curatorial_adj": 0.1123,
         "curatorial_compression": -0.0028,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -34002,7 +34002,7 @@
         "ret_adj": -0.061,
         "passion_adj": 0.0803,
         "peak_adj": 0.0034,
-        "niche_adj": -0.0039,
+        "niche_adj": -0.0038,
         "curatorial_adj": 0.078,
         "curatorial_compression": -0.0018,
         "b_seq": 0.0,
@@ -34034,14 +34034,14 @@
         "se_total": 0.1488
       }
     },
-    "niche_adj": -0.0046,
-    "curatorial_adj": 0.0918,
+    "niche_adj": -0.0045,
+    "curatorial_adj": 0.0919,
     "curatorial_compression": -0.0021,
     "edt": {
       "expectation_e": 8.04,
       "perceived_p": 7.769,
       "disconfirmation_d": -0.271,
-      "disconfirmation_z": -1.162,
+      "disconfirmation_z": -1.164,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.769,
@@ -34107,7 +34107,7 @@
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
-          "impact": -0.005,
+          "impact": -0.004,
           "running_total": 7.771,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 88,270)"
@@ -34129,9 +34129,9 @@
       ]
     },
     "topology": {
-      "x": -50.39,
-      "y": -12.97,
-      "z": -2.46,
+      "x": -51.85,
+      "y": -14.49,
+      "z": -2.45,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -34468,7 +34468,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.276,
+    "absa_disagreement": 0.272,
     "absa_is_llm": true,
     "why_loved": "Любится за харизму главного героя, увлекательные кулинарные дуэли и философский подтекст.",
     "main_complaint": "Часть аудитории считает, что аниме не достигает высот, ожидаемых от культовой манги.",
@@ -34520,7 +34520,7 @@
       "plot": 7.62,
       "animation": null,
       "sound": null,
-      "characters": 7.42,
+      "characters": 7.67,
       "pacing": 7.19
     },
     "aspect_mentions": {
@@ -34537,7 +34537,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.41,
+    "aspect_score": 7.493,
     "bayesian_core": {
       "student_t_mean": 7.963,
       "student_t_scale": 0.909,
@@ -34719,8 +34719,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0237,
         "peak_adj": -0.0475,
-        "niche_adj": -0.0019,
-        "curatorial_adj": -0.0256,
+        "niche_adj": -0.0018,
+        "curatorial_adj": -0.0255,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -34742,8 +34742,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0289,
         "peak_adj": -0.058,
-        "niche_adj": -0.0021,
-        "curatorial_adj": -0.0311,
+        "niche_adj": -0.002,
+        "curatorial_adj": -0.031,
         "curatorial_compression": 0.0001,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -34765,8 +34765,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0201,
         "peak_adj": -0.0404,
-        "niche_adj": -0.0016,
-        "curatorial_adj": -0.0218,
+        "niche_adj": -0.0015,
+        "curatorial_adj": -0.0217,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -34797,14 +34797,14 @@
         "se_total": 0.1488
       }
     },
-    "niche_adj": -0.0019,
-    "curatorial_adj": -0.0256,
+    "niche_adj": -0.0018,
+    "curatorial_adj": -0.0255,
     "curatorial_compression": 0.0,
     "edt": {
       "expectation_e": 7.69,
       "perceived_p": 7.749,
       "disconfirmation_d": 0.059,
-      "disconfirmation_z": -0.295,
+      "disconfirmation_z": -0.296,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.749,
@@ -34871,9 +34871,9 @@
       ]
     },
     "topology": {
-      "x": -52.06,
-      "y": 8.48,
-      "z": -11.09,
+      "x": -53.2,
+      "y": 7.25,
+      "z": -10.13,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -35279,7 +35279,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.853,
+    "absa_disagreement": 0.859,
     "absa_is_llm": true,
     "why_loved": "Ценится как культовая классика за аутентичное изображение киберспорта и сильную эмоциональную вовлеченность.",
     "main_complaint": "Слишком сильный акцент на гейминге в ущерб развитию романтической линии, что отталкивает часть аудитории.",
@@ -35323,10 +35323,10 @@
     "delta": 0.254,
     "cross_sigma": 1.362,
     "aspects": {
-      "plot": 7.33,
-      "animation": 7.83,
+      "plot": 7.32,
+      "animation": 7.82,
       "sound": null,
-      "characters": 6.92,
+      "characters": 7.39,
       "pacing": 7.51
     },
     "aspect_mentions": {
@@ -35343,7 +35343,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.397,
+    "aspect_score": 7.51,
     "bayesian_core": {
       "student_t_mean": 8.146,
       "student_t_scale": 0.618,
@@ -35525,8 +35525,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0487,
         "peak_adj": -0.0739,
-        "niche_adj": -0.0021,
-        "curatorial_adj": -0.0272,
+        "niche_adj": -0.002,
+        "curatorial_adj": -0.0271,
         "curatorial_compression": 0.0001,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -35548,8 +35548,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0594,
         "peak_adj": -0.0902,
-        "niche_adj": -0.0024,
-        "curatorial_adj": -0.0331,
+        "niche_adj": -0.0023,
+        "curatorial_adj": -0.033,
         "curatorial_compression": 0.0001,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -35571,8 +35571,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0414,
         "peak_adj": -0.0628,
-        "niche_adj": -0.0018,
-        "curatorial_adj": -0.0232,
+        "niche_adj": -0.0017,
+        "curatorial_adj": -0.0231,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -35603,14 +35603,14 @@
         "se_total": 0.1485
       }
     },
-    "niche_adj": -0.0021,
-    "curatorial_adj": -0.0272,
+    "niche_adj": -0.002,
+    "curatorial_adj": -0.0271,
     "curatorial_compression": 0.0001,
     "edt": {
       "expectation_e": 7.84,
       "perceived_p": 7.724,
       "disconfirmation_d": -0.116,
-      "disconfirmation_z": -0.755,
+      "disconfirmation_z": -0.756,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.724,
@@ -35669,7 +35669,7 @@
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
-          "impact": -0.001,
+          "impact": -0.002,
           "running_total": 7.724,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 31,778)"
@@ -35684,9 +35684,9 @@
       ]
     },
     "topology": {
-      "x": -51.38,
-      "y": 1.08,
-      "z": -16.0,
+      "x": -53.01,
+      "y": 0.79,
+      "z": -14.66,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -35986,8 +35986,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0241,
         "peak_adj": 0.0,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.0188,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.0189,
         "curatorial_compression": -0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -36009,8 +36009,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0294,
         "peak_adj": 0.0,
-        "niche_adj": -0.006,
-        "curatorial_adj": 0.0233,
+        "niche_adj": -0.0059,
+        "curatorial_adj": 0.0235,
         "curatorial_compression": -0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -36032,8 +36032,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0205,
         "peak_adj": 0.0,
-        "niche_adj": -0.0045,
-        "curatorial_adj": 0.0159,
+        "niche_adj": -0.0044,
+        "curatorial_adj": 0.016,
         "curatorial_compression": -0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -36064,14 +36064,14 @@
         "se_total": 0.1561
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.0188,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.0189,
     "curatorial_compression": -0.0,
     "edt": {
       "expectation_e": 7.39,
       "perceived_p": 7.719,
       "disconfirmation_d": 0.329,
-      "disconfirmation_z": 0.415,
+      "disconfirmation_z": 0.414,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.719,
@@ -36131,9 +36131,9 @@
       ]
     },
     "topology": {
-      "x": -36.06,
-      "y": 23.35,
-      "z": 15.94,
+      "x": -36.52,
+      "y": 20.13,
+      "z": 17.31,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -36573,7 +36573,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.522,
+    "absa_disagreement": 0.513,
     "absa_is_llm": true,
     "pros": [
       "Эмоционально сильная драма, вызывающая слезы",
@@ -36635,9 +36635,9 @@
     "approval": 84.1,
     "aspects": {
       "plot": 6.47,
-      "animation": 7.83,
+      "animation": 7.82,
       "sound": null,
-      "characters": 7.6,
+      "characters": 7.76,
       "pacing": null
     },
     "aspect_mentions": {
@@ -36654,7 +36654,7 @@
       "characters": "medium",
       "pacing": "insufficient"
     },
-    "aspect_score": 7.3,
+    "aspect_score": 7.35,
     "bayesian_core": {
       "student_t_mean": 7.608,
       "student_t_scale": 1.398,
@@ -36836,8 +36836,8 @@
         "ret_adj": -0.0111,
         "passion_adj": 0.1151,
         "peak_adj": 0.0162,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.1211,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.1212,
         "curatorial_compression": -0.0049,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -36845,12 +36845,12 @@
         "se_total": 0.1484
       },
       "critics": {
-        "cqi": 7.734,
-        "cqi_rank": 7.689,
-        "delta": 0.194,
+        "cqi": 7.735,
+        "cqi_rank": 7.69,
+        "delta": 0.195,
         "ci_95": [
-          7.443,
-          8.025
+          7.444,
+          8.026
         ],
         "calibrated_base": 7.594,
         "west_share": 0.23,
@@ -36859,8 +36859,8 @@
         "ret_adj": -0.0111,
         "passion_adj": 0.1404,
         "peak_adj": 0.0198,
-        "niche_adj": -0.006,
-        "curatorial_adj": 0.1476,
+        "niche_adj": -0.0059,
+        "curatorial_adj": 0.1477,
         "curatorial_compression": -0.0066,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -36882,7 +36882,7 @@
         "ret_adj": -0.0111,
         "passion_adj": 0.0978,
         "peak_adj": 0.0138,
-        "niche_adj": -0.0045,
+        "niche_adj": -0.0044,
         "curatorial_adj": 0.1028,
         "curatorial_compression": -0.0043,
         "b_seq": 0.0,
@@ -36914,14 +36914,14 @@
         "se_total": 0.1484
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.1211,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.1212,
     "curatorial_compression": -0.0049,
     "edt": {
       "expectation_e": 7.94,
       "perceived_p": 7.704,
       "disconfirmation_d": -0.236,
-      "disconfirmation_z": -1.07,
+      "disconfirmation_z": -1.072,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.704,
@@ -36988,7 +36988,7 @@
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.005,
-          "running_total": 7.708,
+          "running_total": 7.709,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 61,698)"
         },
@@ -37009,9 +37009,9 @@
       ]
     },
     "topology": {
-      "x": -47.56,
-      "y": -6.72,
-      "z": -13.26,
+      "x": -48.53,
+      "y": -8.38,
+      "z": -13.77,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -37402,7 +37402,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.397,
+    "absa_disagreement": 0.39,
     "absa_is_llm": true,
     "why_loved": "Скрытый жемчужинный проект, который удивляет глубиной сюжета и гармоничным смешением жанров.",
     "main_complaint": "Слишком быстрый темп и ощущение незавершенности или повторяемости в конце.",
@@ -37450,10 +37450,10 @@
     "delta": 0.083,
     "cross_sigma": 1.489,
     "aspects": {
-      "plot": 7.33,
+      "plot": 7.32,
       "animation": null,
       "sound": null,
-      "characters": 6.64,
+      "characters": 7.19,
       "pacing": 6.99
     },
     "aspect_mentions": {
@@ -37470,7 +37470,7 @@
       "characters": "medium",
       "pacing": "medium"
     },
-    "aspect_score": 6.987,
+    "aspect_score": 7.167,
     "bayesian_core": {
       "student_t_mean": 8.043,
       "student_t_scale": 1.092,
@@ -37652,8 +37652,8 @@
         "ret_adj": -0.0299,
         "passion_adj": 0.084,
         "peak_adj": -0.0351,
-        "niche_adj": -0.001,
-        "curatorial_adj": 0.0476,
+        "niche_adj": -0.0009,
+        "curatorial_adj": 0.0477,
         "curatorial_compression": -0.0003,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -37675,8 +37675,8 @@
         "ret_adj": -0.0299,
         "passion_adj": 0.1025,
         "peak_adj": -0.0428,
-        "niche_adj": -0.0011,
-        "curatorial_adj": 0.0582,
+        "niche_adj": -0.001,
+        "curatorial_adj": 0.0583,
         "curatorial_compression": -0.0004,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -37698,9 +37698,9 @@
         "ret_adj": -0.0299,
         "passion_adj": 0.0714,
         "peak_adj": -0.0298,
-        "niche_adj": -0.0008,
-        "curatorial_adj": 0.0405,
-        "curatorial_compression": -0.0002,
+        "niche_adj": -0.0007,
+        "curatorial_adj": 0.0406,
+        "curatorial_compression": -0.0003,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.1482,
@@ -37730,14 +37730,14 @@
         "se_total": 0.1488
       }
     },
-    "niche_adj": -0.001,
-    "curatorial_adj": 0.0476,
+    "niche_adj": -0.0009,
+    "curatorial_adj": 0.0477,
     "curatorial_compression": -0.0003,
     "edt": {
       "expectation_e": 7.75,
       "perceived_p": 7.673,
       "disconfirmation_d": -0.077,
-      "disconfirmation_z": -0.652,
+      "disconfirmation_z": -0.653,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.673,
@@ -37811,9 +37811,9 @@
       ]
     },
     "topology": {
-      "x": -48.57,
-      "y": 0.25,
-      "z": -12.9,
+      "x": -50.41,
+      "y": 0.18,
+      "z": -11.17,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -38110,8 +38110,8 @@
         "ret_adj": 0.0,
         "passion_adj": -0.0725,
         "peak_adj": 0.1765,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.0963,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.0964,
         "curatorial_compression": -0.0024,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -38133,8 +38133,8 @@
         "ret_adj": 0.0,
         "passion_adj": -0.0884,
         "peak_adj": 0.2153,
-        "niche_adj": -0.006,
-        "curatorial_adj": 0.1176,
+        "niche_adj": -0.0059,
+        "curatorial_adj": 0.1177,
         "curatorial_compression": -0.0032,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -38156,7 +38156,7 @@
         "ret_adj": 0.0,
         "passion_adj": -0.0616,
         "peak_adj": 0.15,
-        "niche_adj": -0.0045,
+        "niche_adj": -0.0044,
         "curatorial_adj": 0.0818,
         "curatorial_compression": -0.0021,
         "b_seq": 0.0,
@@ -38188,14 +38188,14 @@
         "se_total": 0.1248
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.0963,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.0964,
     "curatorial_compression": -0.0024,
     "edt": {
       "expectation_e": 7.39,
       "perceived_p": 7.656,
       "disconfirmation_d": 0.266,
-      "disconfirmation_z": 0.25,
+      "disconfirmation_z": 0.248,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.656,
@@ -38269,9 +38269,9 @@
       ]
     },
     "topology": {
-      "x": -40.01,
-      "y": 21.26,
-      "z": 11.17,
+      "x": -40.41,
+      "y": 18.33,
+      "z": 12.36,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -38707,7 +38707,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.282,
+    "absa_disagreement": 0.285,
     "absa_is_llm": true,
     "pros": [
       "Восхитительная анимация в стиле 90-х с использованием целлюлозной техники",
@@ -38773,7 +38773,7 @@
       "plot": 6.47,
       "animation": 8.43,
       "sound": 8.29,
-      "characters": 6.58,
+      "characters": 7.13,
       "pacing": null
     },
     "aspect_mentions": {
@@ -38790,7 +38790,7 @@
       "characters": "high",
       "pacing": "insufficient"
     },
-    "aspect_score": 7.442,
+    "aspect_score": 7.58,
     "bayesian_core": {
       "student_t_mean": 7.267,
       "student_t_scale": 1.299,
@@ -38972,8 +38972,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.1056,
         "peak_adj": -0.0329,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.0666,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.0667,
         "curatorial_compression": -0.0008,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -38995,8 +38995,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.1288,
         "peak_adj": -0.0401,
-        "niche_adj": -0.006,
-        "curatorial_adj": 0.0816,
+        "niche_adj": -0.0059,
+        "curatorial_adj": 0.0817,
         "curatorial_compression": -0.0011,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -39018,8 +39018,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0898,
         "peak_adj": -0.028,
-        "niche_adj": -0.0045,
-        "curatorial_adj": 0.0566,
+        "niche_adj": -0.0044,
+        "curatorial_adj": 0.0567,
         "curatorial_compression": -0.0007,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -39050,14 +39050,14 @@
         "se_total": 0.1485
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.0666,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.0667,
     "curatorial_compression": -0.0008,
     "edt": {
       "expectation_e": 7.7,
       "perceived_p": 7.648,
       "disconfirmation_d": -0.052,
-      "disconfirmation_z": -0.586,
+      "disconfirmation_z": -0.588,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.648,
@@ -39131,9 +39131,9 @@
       ]
     },
     "topology": {
-      "x": -45.81,
-      "y": -5.13,
-      "z": -14.47,
+      "x": -47.74,
+      "y": -5.04,
+      "z": -12.82,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -39365,7 +39365,7 @@
       "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
     ],
-    "absa_disagreement": 0.655,
+    "absa_disagreement": 0.651,
     "absa_is_llm": true,
     "why_loved": "За впечатляющую анимацию, харизматичных персонажей и оригинальную концепцию, сочетающую историю и экшен.",
     "main_complaint": "Сценарий второй части уступает первой по качеству, а комедийные вставки часто мешают развитию сюжета.",
@@ -39417,10 +39417,10 @@
     "delta": 0.075,
     "cross_sigma": 1.357,
     "aspects": {
-      "plot": 6.8,
+      "plot": 6.79,
       "animation": 7.87,
       "sound": 7.37,
-      "characters": 7.6,
+      "characters": 7.76,
       "pacing": 6.64
     },
     "aspect_mentions": {
@@ -39437,7 +39437,7 @@
       "characters": "high",
       "pacing": "high"
     },
-    "aspect_score": 7.256,
+    "aspect_score": 7.286,
     "bayesian_core": {
       "student_t_mean": 8.2,
       "student_t_scale": 0.822,
@@ -39619,8 +39619,8 @@
         "ret_adj": 0.0,
         "passion_adj": -0.0202,
         "peak_adj": -0.0624,
-        "niche_adj": 0.0035,
-        "curatorial_adj": -0.0778,
+        "niche_adj": 0.0036,
+        "curatorial_adj": -0.0777,
         "curatorial_compression": 0.0012,
         "b_seq": 0.076,
         "cooling_drift": 0.0,
@@ -39642,8 +39642,8 @@
         "ret_adj": 0.0,
         "passion_adj": -0.0246,
         "peak_adj": -0.0761,
-        "niche_adj": 0.004,
-        "curatorial_adj": -0.0951,
+        "niche_adj": 0.0041,
+        "curatorial_adj": -0.095,
         "curatorial_compression": 0.0017,
         "b_seq": 0.046,
         "cooling_drift": 0.0,
@@ -39665,7 +39665,7 @@
         "ret_adj": 0.0,
         "passion_adj": -0.0172,
         "peak_adj": -0.053,
-        "niche_adj": 0.003,
+        "niche_adj": 0.0031,
         "curatorial_adj": -0.0661,
         "curatorial_compression": 0.0011,
         "b_seq": 0.046,
@@ -39697,14 +39697,14 @@
         "se_total": 0.1647
       }
     },
-    "niche_adj": 0.0035,
-    "curatorial_adj": -0.0778,
+    "niche_adj": 0.0036,
+    "curatorial_adj": -0.0777,
     "curatorial_compression": 0.0012,
     "edt": {
       "expectation_e": 8.03,
       "perceived_p": 7.635,
       "disconfirmation_d": -0.395,
-      "disconfirmation_z": -1.488,
+      "disconfirmation_z": -1.49,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.635,
@@ -39785,9 +39785,9 @@
       ]
     },
     "topology": {
-      "x": -50.86,
-      "y": -0.53,
-      "z": -16.39,
+      "x": -51.78,
+      "y": -1.99,
+      "z": -16.59,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -40077,8 +40077,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0936,
         "peak_adj": 0.0,
-        "niche_adj": -0.0053,
-        "curatorial_adj": 0.0866,
+        "niche_adj": -0.0052,
+        "curatorial_adj": 0.0867,
         "curatorial_compression": -0.0017,
         "b_seq": 0.09,
         "cooling_drift": 0.0,
@@ -40100,8 +40100,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.1142,
         "peak_adj": 0.0,
-        "niche_adj": -0.006,
-        "curatorial_adj": 0.1058,
+        "niche_adj": -0.0059,
+        "curatorial_adj": 0.1059,
         "curatorial_compression": -0.0023,
         "b_seq": 0.054,
         "cooling_drift": 0.0,
@@ -40123,8 +40123,8 @@
         "ret_adj": 0.0,
         "passion_adj": 0.0796,
         "peak_adj": 0.0,
-        "niche_adj": -0.0045,
-        "curatorial_adj": 0.0735,
+        "niche_adj": -0.0044,
+        "curatorial_adj": 0.0736,
         "curatorial_compression": -0.0015,
         "b_seq": 0.054,
         "cooling_drift": 0.0,
@@ -40155,14 +40155,14 @@
         "se_total": 0.2033
       }
     },
-    "niche_adj": -0.0053,
-    "curatorial_adj": 0.0866,
+    "niche_adj": -0.0052,
+    "curatorial_adj": 0.0867,
     "curatorial_compression": -0.0017,
     "edt": {
       "expectation_e": 7.57,
       "perceived_p": 7.647,
       "disconfirmation_d": 0.077,
-      "disconfirmation_z": -0.247,
+      "disconfirmation_z": -0.248,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
       "edt_score": 7.647,
@@ -40229,9 +40229,9 @@
       ]
     },
     "topology": {
-      "x": -43.81,
-      "y": 23.26,
-      "z": -3.86,
+      "x": -44.19,
+      "y": 21.11,
+      "z": -2.65,
       "cluster_id": "hidden_gems",
       "cluster_name": "Нишевые самородки (Gems) 💎",
       "cluster_color": "#10b981"

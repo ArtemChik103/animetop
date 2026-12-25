@@ -2,6 +2,33 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.25.0] — 2026-12-26
+
+### Added & Changed
+- **Deepened `2000–2003` Era (`83` Collections `1960–2026`, `3 411` Unique Titles, `4 803` Slots):**
+  - Expanded **`2000–2003`** up to `100`/year via `fetch_year_candidates.py --min-pop 1500 --use-start-date --merge-existing` (`+101` titles: `2000-year: 54→88` `#1 Hajime no Ippo 7.564`, `2001-year: 66→100` `#1 Spirited Away 7.571`, `2002-year: 83→100` `#1 Princess Tutu 7.680`, `2003-year: 84→100` `#1 Kino's Journey 7.654`; `20` unused posters archived to `data/posters_archive/` → `3 414` active, `0` violations in `verify_all_requirements.py`).
+  - Backfilled **`fix_unknown_studios.py`** (`64/73` pre-existing classic unknowns patched, `73 → 9`; new `2000–2003` wave left `41` minor unknowns for a future sweep) and closed the last **`2`** empty `why_loved_en` entries (`2414`, `2286`) → **`1 850/1 850 = 100.0%` English summary coverage!**
+  - Updated `DECADES` in `src/pages/insights.astro` & `src/pages/en/insights.astro` from `1970–1989` to **`1960–1989`** so all `56` classic 1960s pioneer titles appear in the decade trajectory chart (and fixed RU metadata typo).
+- **Cross-Platform Coverage & New Scientific Records (`ρ = 0.7406`, `ICC = 0.7174`, `ABSA v2 ρ = +0.5446`):**
+  - **`fix_rounded_mal_scores.py` (`2000–2003`):** `+114` exact 2-decimal MAL scores & RU titles (`RU: 3 330/3 411 = 97.6%`, `tags: 3 308/3 411 = 97.0%`, `anilist_tags_cache: 3 939`, `anilist_staff_cache: 3 532`, `staff_search: 1 306`, `franchises_index: 231`).
+  - **Bangumi (`+60`):** `2 914 → 2 974/3 411` (`votes_bangumi>0: 2 795 → 2 847`); **Filmarks (`+62` matched, `11` dupes dropped, `0` duplicate URLs):** `1 892 → 1 943/3 246` (`votes_filmarks>0: 1 675 → 1 714`); **AniDB:** `1 381` active (polite single probe returned `500: banned` → aborted immediately with zero retries).
+  - **`obs_platforms={2: 381, 3: 886, 4: 1 284, 5: 860}`**, **`conf: high 895 / medium 1 533 / low 983`**, **`rating_timeline_cache: 9 038` (`5 596` with `≥2` years)**.
+  - **Blind 2M ABSA (`+80` AniList reviews across `57` titles; Qwen `1 952`, Gemini `1 932`, ensemble `1 719`, EN `1 875`, active dual `1 651`):**
+    - **Inter-model / Disagreement (`n=1 651`):** **`ρ = 0.7406`** *(first time >0.74!)*, **`ICC(2,1) = 0.7174`**, **`raw MAE = 0.6521`**, **`aligned MAE = 0.6369`**, **`bias = -0.376`**.
+    - **ABSA v2 (`n=1 828`):** **`ρ vs rev_adj = +0.5446`** vs `MAL +0.3345`.
+    - **Signal Dilution (`N=3 030`):** **`High (n=895) +0.0252 P=1.0 ★`**, **`3/3 East (n=860) +0.0189 P=1.0 ★`** *(climbed `0.0097 → 0.0176 → 0.0189`!)*, **`150K–400K (n=359) +0.0360 P=1.0 ★`**.
+    - **3-Platform Holdout (`N=486`):** **`West+Rev = 0.5659`** vs `West 0.5063` (**`Δρ=+0.0596, P=1.000 ★`**), **`MAL+Rev = 0.5923`** vs `MAL 0.5475` (**`Δρ=+0.0448, P=1.000 ★`**).
+    - **5-Year Survival (`N=707`):** **`rev_adj ρ = +0.5702`** vs `MAL +0.5605`; **EB Shrinkage (`N=3 030`):** `eb_2d_log_neff` **`+0.0020`** vs West / **`+0.0039`** vs Flat `P=1.000 ★` (`eb_3d_age_volume +0.0020 / +0.0038 P=0.999 ★`); **EB vs Curator (`N=3 411`):** `Δρ=+0.0036 (P=0.9995)`, Top-100 overlap `87/100`, niche `53→44`.
+    - **Pareto `wG` Sweep (`n=1 651`):** `KEEP_BALANCED_50_50_LOW_LEAK`; **Affine CV:** `KEEP_MEAN_SHIFT_EQUIVALENT`.
+- **Reading Era Evolution, 3-Click Roulette, Live Lab Sliders & Winter 2027 Scatter:**
+  - New **`scripts/build_reading_era_evolution.py`** → `public/data/reading_era_evolution_report.json` (`6` eras, `6` peaks: `Anime 2010–14 (8.01)`, `Manga 2010–14 (8.55)`, `Light Novel 2000s (8.48)`, `Manhwa 2015–19 (8.27)`, `Manhua 2010–14 (7.75)`, `Web Novel 2020–26 (8.29)`) + **`ReadingEraChart.svelte`** and **`ReadingRouletteWidget.svelte`** (`391` unadapted gems) on `/reading/` & `/en/reading/`.
+  - New **`LabInteractiveSliders.svelte`** (live `wG` & `EB k` sliders) in `LabInsightsPanels.svelte` and interactive **`t0` vs `v2_t0` Disagreement Scatter SVG** in `Winter2027Tracker.svelte`.
+  - Added Winter 2027 live snapshot block in `scripts/generate_pr_summary.py` and mocked `week2` collector test (`test_winter_2027_live_collector_mock`) in `tests/test_winter_2027_readiness.py` (frozen `t0`/`v2_t0` untouched).
+- **Static API v1 Mirrors, Store Assets & Refactoring:**
+  - Mirrored **`/api/v1/reading-lite.json`** and **`/api/v1/adaptation-paradox.json`** in `astro.config.mjs` (`index.json` + `openapi.json`) and added 3 quick-query presets + `yearMin=1960` in `ApiExplorer.svelte`.
+  - Updated `scripts/generate_store_assets.py` (dynamic extension badge `HONEST CQI • EXT v2.3` replacing hardcoded `v1.9`, widened & centered marquee button) and regenerated `docs/store/*.png`.
+  - Extracted **`GlobalCatalogWizard.svelte`** (`−76` lines in `GlobalCatalogView.svelte`, `'1970–2026'` → `'1960–2026'`), bumped `exportCard.js` / `sw.js` / `pyproject.toml` / `package.json` to `1.25.0`, added `tests/frontend/v125_features.test.mjs` (`44/44` frontend tests green), and re-executed `notebooks/reproduce_honest_cqi.ipynb` on `3 411`-row `catalog.parquet`.
+
 ## [v1.24.0] — 2026-12-25
 
 ### Added & Changed

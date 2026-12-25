@@ -1,6 +1,11 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import readingCatalog from '../../../../public/data/reading_catalog.json';
+import catalogIndex from '../../../../public/data/catalog_index.json';
+
+const ACTIVE_ANIME_IDS = ((globalThis as any).__animetopActiveIds ??= new Set(
+  (catalogIndex as any[]).map((x) => String(x.mal_id))
+)) as Set<string>;
 
 export async function getStaticPaths() {
   return (readingCatalog as any[]).map((item) => ({
@@ -13,6 +18,7 @@ const { item } = Astro.props as { item: any };
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 const posterSrc = item.poster ? `${basePrefix}${item.poster}` : '';
 const adapt = item.anime_adaptation;
+const adaptHasLocalPage = Boolean(adapt?.mal_id && ACTIVE_ANIME_IDS.has(String(adapt.mal_id)));
 const platEntries = Object.entries(item.platforms || {}).filter(([, v]: [string, any]) => v && Number(v.score) > 0);
 ---
 
@@ -102,7 +108,7 @@ const platEntries = Object.entries(item.platforms || {}).filter(([, v]: [string,
           </div>
         </div>
 
-        {adapt && (
+        {adapt && adaptHasLocalPage && (
           <a href={`${basePrefix}/en/anime/${adapt.mal_id}/`} class="block rounded-2xl border border-cyan-700/50 bg-cyan-950/30 hover:bg-cyan-950/50 p-4 transition">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -112,6 +118,22 @@ const platEntries = Object.entries(item.platforms || {}).filter(([, v]: [string,
               <div class="font-mono text-right">
                 <div class="text-lg font-black text-cyan-300">CQI {Number(adapt.cqi_rank).toFixed(2)}</div>
                 <div class="text-[11px] font-bold {Number(item.adaptation_delta ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+                  Anime − Source: {Number(item.adaptation_delta ?? 0) >= 0 ? '+' : ''}{Number(item.adaptation_delta ?? 0).toFixed(2)}
+                </div>
+              </div>
+            </div>
+          </a>
+        )}
+        {adapt && !adaptHasLocalPage && (
+          <a href={`https://myanimelist.net/anime/${adapt.mal_id}`} target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-700/70 bg-slate-900/60 hover:bg-slate-800/70 p-4 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Anime Adaptation (MAL)</div>
+                <div class="text-sm font-black text-white mt-0.5">{adapt.en} ({adapt.year || '—'})</div>
+              </div>
+              <div class="font-mono text-right">
+                <div class="text-lg font-black text-cyan-300">CQI {Number(adapt.cqi_rank).toFixed(2)}</div>
+                <div class="text-[11px] font-bold text-slate-300">
                   Anime − Source: {Number(item.adaptation_delta ?? 0) >= 0 ? '+' : ''}{Number(item.adaptation_delta ?? 0).toFixed(2)}
                 </div>
               </div>

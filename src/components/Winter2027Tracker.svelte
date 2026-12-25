@@ -144,11 +144,40 @@
     </div>
   </section>
 
-  <!-- Biggest t0 vs v2 Calibration Corrections -->
-  <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 space-y-3">
-    <h2 class="text-sm font-black text-amber-300 uppercase tracking-wider">
-      {isEn ? 'Biggest Calibrations: v2 (EB) minus naive t0' : 'Главные поправки калибровки: v2 (EB) − наивный t0'}
-    </h2>
+  <!-- Biggest t0 vs v2 Calibration Corrections & Disagreement Scatter -->
+  <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-sm font-black text-amber-300 uppercase tracking-wider">
+        {isEn ? 'Biggest Calibrations: v2 (EB) minus naive t0' : 'Главные поправки калибровки: v2 (EB) − наивный t0'}
+      </h2>
+      <span class="font-mono text-[10px] text-slate-400">
+        {isEn ? `${items.filter((x) => x.t0_expectation != null && x.v2_expectation != null).length} paired pre-season forecasts` : `${items.filter((x) => x.t0_expectation != null && x.v2_expectation != null).length} парных прогнозов до старта`}
+      </span>
+    </div>
+    {#if items.some((x) => x.t0_expectation != null && x.v2_expectation != null)}
+      {@const pairs = items.filter((x) => x.t0_expectation != null && x.v2_expectation != null)}
+      {@const lo = 7.4}
+      {@const hi = 8.7}
+      {@const px = (v) => 38 + ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * 460}
+      {@const py = (v) => 150 - ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * 128}
+      <div class="rounded-xl border border-slate-800 bg-slate-950/85 p-3 overflow-x-auto">
+        <svg viewBox="0 0 520 176" class="w-full max-w-[600px] h-auto" role="img" aria-label={isEn ? 'Winter 2027 t0 vs v2 EB forecast scatter plot' : 'График расхождений прогнозов Зима 2027 t0 и v2'}>
+          <line x1={px(lo)} y1={py(lo)} x2={px(hi)} y2={py(hi)} stroke="#475569" stroke-dasharray="4 3" stroke-width="1.2" />
+          {#each [7.6, 7.9, 8.2, 8.5] as tick (tick)}
+            <text x={px(tick)} y="166" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">{tick.toFixed(1)}</text>
+            <text x="32" y={py(tick) + 3} text-anchor="end" fill="#94a3b8" font-size="8.5" font-family="monospace">{tick.toFixed(1)}</text>
+          {/each}
+          {#each pairs as p (p.anilist_id)}
+            {@const d = Number(p.v2_expectation) - Number(p.t0_expectation)}
+            <circle cx={px(Number(p.t0_expectation))} cy={py(Number(p.v2_expectation))} r={Math.abs(d) >= 0.25 ? 4.8 : 3.2} fill={d < -0.15 ? '#fb7185' : (d > 0.1 ? '#34d399' : '#38bdf8')} fill-opacity="0.85" stroke="#0f172a" stroke-width="1">
+              <title>{p.en}: t0={Number(p.t0_expectation).toFixed(2)} → v2={Number(p.v2_expectation).toFixed(2)} ({d >= 0 ? '+' : ''}{d.toFixed(2)})</title>
+            </circle>
+          {/each}
+          <text x="268" y="175" text-anchor="middle" fill="#cbd5e1" font-size="8.5">Naive t0 Expectation</text>
+          <text x="11" y="88" text-anchor="middle" fill="#cbd5e1" font-size="8.5" transform="rotate(-90 11 88)">EB v2_t0</text>
+        </svg>
+      </div>
+    {/if}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
       {#each biggestShifts as s (s.anilist_id)}
         {@const d = Number(s.delta_v2_minus_t0 ?? 0)}

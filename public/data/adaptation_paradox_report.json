@@ -226,6 +226,35 @@
       ]
     },
     {
+      "studio": "Group TAC",
+      "n": 2,
+      "mean_delta": -0.086,
+      "anime_wins": 1,
+      "source_wins": 1,
+      "examples": [
+        {
+          "reading_id": 31013,
+          "mal_id": "1065",
+          "en": "Touch",
+          "ru": "Касание",
+          "cat": "manga",
+          "src_cqi": 8.478,
+          "anime_cqi": 8.638,
+          "delta": 0.16
+        },
+        {
+          "reading_id": 30320,
+          "mal_id": "74",
+          "en": "Gakuen Alice",
+          "ru": "Школа Элис",
+          "cat": "manga",
+          "src_cqi": 8.356,
+          "anime_cqi": 8.024,
+          "delta": -0.332
+        }
+      ]
+    },
+    {
       "studio": "Shaft",
       "n": 21,
       "mean_delta": -0.09,
@@ -300,45 +329,6 @@
           "src_cqi": 8.413,
           "anime_cqi": 8.321,
           "delta": -0.092
-        }
-      ]
-    },
-    {
-      "studio": "Brain's Base",
-      "n": 5,
-      "mean_delta": -0.15,
-      "anime_wins": 3,
-      "source_wins": 2,
-      "examples": [
-        {
-          "reading_id": 31342,
-          "mal_id": "2251",
-          "en": "Baccano!",
-          "ru": "Шумиха!",
-          "cat": "light_novel",
-          "src_cqi": 8.484,
-          "anime_cqi": 8.648,
-          "delta": 0.164
-        },
-        {
-          "reading_id": 31859,
-          "mal_id": "4081",
-          "en": "Natsume's Book of Friends",
-          "ru": "Тетрадь дружбы Нацумэ",
-          "cat": "manga",
-          "src_cqi": 8.534,
-          "anime_cqi": 8.616,
-          "delta": 0.082
-        },
-        {
-          "reading_id": 46816,
-          "mal_id": "6746",
-          "en": "Durarara!!",
-          "ru": "Дюрарара!!",
-          "cat": "light_novel",
-          "src_cqi": 8.43,
-          "anime_cqi": 8.436,
-          "delta": 0.006
         }
       ]
     }
@@ -559,45 +549,6 @@
       ]
     },
     {
-      "studio": "Group TAC",
-      "n": 3,
-      "mean_delta": -0.42,
-      "anime_wins": 1,
-      "source_wins": 2,
-      "examples": [
-        {
-          "reading_id": 31013,
-          "mal_id": "1065",
-          "en": "Touch",
-          "ru": "Касание",
-          "cat": "manga",
-          "src_cqi": 8.478,
-          "anime_cqi": 8.638,
-          "delta": 0.16
-        },
-        {
-          "reading_id": 30320,
-          "mal_id": "74",
-          "en": "Gakuen Alice",
-          "ru": "Школа Элис",
-          "cat": "manga",
-          "src_cqi": 8.356,
-          "anime_cqi": 8.024,
-          "delta": -0.332
-        },
-        {
-          "reading_id": 30149,
-          "mal_id": "1055",
-          "en": "BLAME!",
-          "ru": "Блейм!",
-          "cat": "manga",
-          "src_cqi": 8.445,
-          "anime_cqi": 7.356,
-          "delta": -1.089
-        }
-      ]
-    },
-    {
       "studio": "8-bit",
       "n": 2,
       "mean_delta": -0.401,
@@ -681,6 +632,45 @@
           "src_cqi": 8.177,
           "anime_cqi": 7.702,
           "delta": -0.475
+        }
+      ]
+    },
+    {
+      "studio": "Toei Animation",
+      "n": 8,
+      "mean_delta": -0.362,
+      "anime_wins": 1,
+      "source_wins": 7,
+      "examples": [
+        {
+          "reading_id": 30092,
+          "mal_id": "530",
+          "en": "Sailor Moon",
+          "ru": "Красавица-воин Сейлор Мун",
+          "cat": "manga",
+          "src_cqi": 8.283,
+          "anime_cqi": 8.459,
+          "delta": 0.176
+        },
+        {
+          "reading_id": 30031,
+          "mal_id": "2034",
+          "en": "Love★Com",
+          "ru": "Трогательный комплекс",
+          "cat": "manga",
+          "src_cqi": 8.379,
+          "anime_cqi": 8.225,
+          "delta": -0.154
+        },
+        {
+          "reading_id": 30869,
+          "mal_id": "250",
+          "en": "Zatch Bell!",
+          "ru": "Златовласый Гаш Белл",
+          "cat": "manga",
+          "src_cqi": 8.464,
+          "anime_cqi": 8.222,
+          "delta": -0.242
         }
       ]
     }

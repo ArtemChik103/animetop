@@ -40,7 +40,7 @@ function agg(rows: any[], label: string): Bucket {
 }
 
 const DECADES: Array<[string, number, number]> = [
-  ['1970–1989', 1970, 1989],
+  ['1960–1989', 1960, 1989],
   ['1990–1999', 1990, 1999],
   ['2000–2009', 2000, 2009],
   ['2010–2014', 2010, 2014],
@@ -93,7 +93,7 @@ const linePts = (rows: Bucket[], key: 'avgCqi' | 'avgMal', minY: number, maxY: n
 
 <Layout
   title="Genres & Eras Map — Honest CQI Macro Insights | AnimeTop"
-  description={`Compare average Honest CQI, Δ vs MAL, East−West gap, and episode lengths across decades (1970–2026), genres, and top studios across ${catalogIndex.length} anime titles.`}
+  description={`Compare average Honest CQI, Δ vs MAL, East−West gap, and episode lengths across decades (1960–2026), genres, and top studios across ${catalogIndex.length} anime titles.`}
   ogImage={`${basePrefix}/og/home.jpg`}
   lang="en"
   alternates={{ ru: `${basePrefix}/insights/`, en: `${basePrefix}/en/insights/` }}
@@ -114,7 +114,7 @@ const linePts = (rows: Bucket[], key: 'avgCqi' | 'avgMal', minY: number, maxY: n
       <span class="inline-flex items-center rounded-full bg-teal-500/15 border border-teal-500/30 px-3 py-1 text-xs font-bold text-teal-300 mb-3">Macro Analytics • {catalogIndex.length} unique titles</span>
       <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">Genres, Eras &amp; Studios Map</h1>
       <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl">
-        How average Honest CQI, Δ vs MAL, East−West taste gap, and series length evolve from 1970s classics to 2026 seasonal releases.
+        How average Honest CQI, Δ vs MAL, East−West taste gap, and series length evolve from 1960s classics to 2026 seasonal releases.
       </p>
       <div class="pt-3 flex flex-wrap gap-3">
         <ResearchExportBar client:load dataset={decadeRows} filename="animetop_insights_decades" label="Decades" lang="en" />
@@ -125,7 +125,7 @@ const linePts = (rows: Bucket[], key: 'avgCqi' | 'avgMal', minY: number, maxY: n
 
     <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-lg font-black text-white">Decade Trajectory: Honest CQI vs MAL (1970–2026)</h2>
+        <h2 class="text-lg font-black text-white">Decade Trajectory: Honest CQI vs MAL (1960–2026)</h2>
         <div class="flex gap-3 text-xs font-mono">
           <span class="text-emerald-300">● Honest CQI</span>
           <span class="text-slate-400">● MAL</span>

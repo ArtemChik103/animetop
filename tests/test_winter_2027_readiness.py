@@ -77,3 +77,37 @@ def test_winter_2027_week2_mock_head_to_head_scoring():
     assert -1.0 <= ev._kendall_tau([r["pred"] for r in p1], [r["actual"] for r in p1]) <= 1.0
     assert ev._top_k_hit_rate(p1, 10) is not None
     assert len(ev._calibration_bins(p2, 4)) == 4
+
+
+def test_winter_2027_live_collector_mock(monkeypatch, tmp_path):
+    """Verify fetch_winter_2027_live computes preview metrics with mocked APIs and leaves frozen files untouched."""
+    sys.path.insert(0, os.path.join(BASE_DIR, "scripts"))
+    import fetch_winter_2027_live as live  # noqa: E402
+
+    t0 = json.load(open(os.path.join(BASE_DIR, "data", "winter_2027_predictions_t0.json"), encoding="utf-8"))
+    monkeypatch.setattr(
+        live,
+        "_fetch_anilist",
+        lambda ids: {
+            int(it["anilist_id"]): {"id": int(it["anilist_id"]), "status": "RELEASING", "averageScore": max(60, 86 - i), "popularity": 10000}
+            for i, it in enumerate(t0["items"])
+            if it.get("anilist_id")
+        },
+    )
+    monkeypatch.setattr(
+        live,
+        "_fetch_shikimori",
+        lambda ids: {
+            int(it["mal_id"]): {"id": int(it["mal_id"]), "status": "ongoing", "score": round(max(6.0, 8.5 - i * 0.05), 2)}
+            for i, it in enumerate(t0["items"])
+            if it.get("mal_id")
+        },
+    )
+    out_fp = tmp_path / "mock_snap.json"
+    monkeypatch.setattr(sys, "argv", ["fetch_winter_2027_live.py", "--out", str(out_fp)])
+    live.main()
+    snap = json.load(open(out_fp, encoding="utf-8"))
+    assert snap["tracked_titles"] == t0["total_titles"]
+    assert snap["rated_titles"] >= 30
+    assert snap["preview_metrics"] is not None
+    assert -1.0 <= snap["preview_metrics"]["v2_spearman"] <= 1.0

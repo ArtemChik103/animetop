@@ -1,7 +1,7 @@
 {
   "reading_titles_with_absa": 334,
   "paired_source_vs_anime_absa": 147,
-  "global_cross_corpus_shift": -0.943,
+  "global_cross_corpus_shift": -0.894,
   "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift or mean_z_anime_minus_source (within-corpus z-scored) to isolate true axis-level adaptation differences.",
   "axis_comparison": [
     {
@@ -9,26 +9,26 @@
       "source_axis": "plot",
       "anime_axis": "plot",
       "n_pairs": 144,
-      "mean_anime_minus_source": -0.955,
-      "relative_vs_corpus_shift": -0.012,
-      "mean_z_anime_minus_source": 0.236,
-      "z_anime_wins": 89,
+      "mean_anime_minus_source": -0.959,
+      "relative_vs_corpus_shift": -0.065,
+      "mean_z_anime_minus_source": 0.243,
+      "z_anime_wins": 92,
       "z_source_wins": 50,
       "anime_wins": 10,
-      "source_wins": 129
+      "source_wins": 130
     },
     {
       "pair": "characters_vs_characters",
       "source_axis": "characters",
       "anime_axis": "characters",
       "n_pairs": 143,
-      "mean_anime_minus_source": -1.26,
-      "relative_vs_corpus_shift": -0.318,
-      "mean_z_anime_minus_source": 0.202,
-      "z_anime_wins": 85,
-      "z_source_wins": 47,
-      "anime_wins": 4,
-      "source_wins": 138
+      "mean_anime_minus_source": -1.093,
+      "relative_vs_corpus_shift": -0.2,
+      "mean_z_anime_minus_source": 0.191,
+      "z_anime_wins": 88,
+      "z_source_wins": 46,
+      "anime_wins": 5,
+      "source_wins": 135
     },
     {
       "pair": "pacing_vs_pacing",
@@ -36,10 +36,10 @@
       "anime_axis": "pacing",
       "n_pairs": 110,
       "mean_anime_minus_source": -0.476,
-      "relative_vs_corpus_shift": 0.467,
-      "mean_z_anime_minus_source": 0.028,
+      "relative_vs_corpus_shift": 0.418,
+      "mean_z_anime_minus_source": 0.035,
       "z_anime_wins": 56,
-      "z_source_wins": 50,
+      "z_source_wins": 46,
       "anime_wins": 26,
       "source_wins": 80
     },
@@ -49,8 +49,8 @@
       "anime_axis": "animation",
       "n_pairs": 79,
       "mean_anime_minus_source": -0.995,
-      "relative_vs_corpus_shift": -0.053,
-      "mean_z_anime_minus_source": 0.007,
+      "relative_vs_corpus_shift": -0.101,
+      "mean_z_anime_minus_source": 0.018,
       "z_anime_wins": 38,
       "z_source_wins": 32,
       "anime_wins": 3,
@@ -65,16 +65,16 @@
       "anime_mal_id": 38080,
       "deltas": {
         "plot_vs_plot": -2.71,
-        "characters_vs_characters": -3.12,
+        "characters_vs_characters": -2.62,
         "pacing_vs_pacing": -2.46
       },
       "z_deltas": {
-        "plot_vs_plot": -2.221,
-        "characters_vs_characters": -2.511,
-        "pacing_vs_pacing": -2.736
+        "plot_vs_plot": -2.197,
+        "characters_vs_characters": -2.687,
+        "pacing_vs_pacing": -2.726
       },
-      "mean_delta": -2.763,
-      "mean_z_delta": -2.489
+      "mean_delta": -2.597,
+      "mean_z_delta": -2.537
     },
     {
       "id": 33031,
@@ -86,11 +86,11 @@
         "pacing_vs_pacing": -1.88
       },
       "z_deltas": {
-        "plot_vs_plot": -2.364,
-        "pacing_vs_pacing": -2.092
+        "plot_vs_plot": -2.341,
+        "pacing_vs_pacing": -2.083
       },
       "mean_delta": -2.38,
-      "mean_z_delta": -2.228
+      "mean_z_delta": -2.212
     },
     {
       "id": 30658,
@@ -101,26 +101,10 @@
         "animation_vs_art": -2.36
       },
       "z_deltas": {
-        "animation_vs_art": -2.381
+        "animation_vs_art": -2.361
       },
       "mean_delta": -2.36,
-      "mean_z_delta": -2.381
-    },
-    {
-      "id": 87284,
-      "en": "WorldEnd: What Do You Do at the End of the World? Are You Busy? Will You Save Us?",
-      "cat": "light_novel",
-      "anime_mal_id": 33502,
-      "deltas": {
-        "plot_vs_plot": -2.26,
-        "characters_vs_characters": -2.33
-      },
-      "z_deltas": {
-        "plot_vs_plot": -1.506,
-        "characters_vs_characters": -1.499
-      },
-      "mean_delta": -2.295,
-      "mean_z_delta": -1.502
+      "mean_z_delta": -2.361
     },
     {
       "id": 98263,
@@ -129,18 +113,18 @@
       "anime_mal_id": 51553,
       "deltas": {
         "plot_vs_plot": -2.38,
-        "characters_vs_characters": -2.58,
+        "characters_vs_characters": -2.04,
         "pacing_vs_pacing": -2.69,
         "animation_vs_art": -1.32
       },
       "z_deltas": {
-        "plot_vs_plot": -1.823,
-        "characters_vs_characters": -1.754,
-        "pacing_vs_pacing": -3.13,
-        "animation_vs_art": -0.033
+        "plot_vs_plot": -1.8,
+        "characters_vs_characters": -1.56,
+        "pacing_vs_pacing": -3.119,
+        "animation_vs_art": -0.027
       },
-      "mean_delta": -2.243,
-      "mean_z_delta": -1.685
+      "mean_delta": -2.107,
+      "mean_z_delta": -1.627
     },
     {
       "id": 107279,
@@ -148,17 +132,33 @@
       "cat": "manga",
       "anime_mal_id": 49052,
       "deltas": {
-        "plot_vs_plot": -2.41,
-        "characters_vs_characters": -2.83,
+        "plot_vs_plot": -2.42,
+        "characters_vs_characters": -2.31,
         "pacing_vs_pacing": -1.45
       },
       "z_deltas": {
-        "plot_vs_plot": -1.871,
-        "characters_vs_characters": -2.187,
-        "pacing_vs_pacing": -1.007
+        "plot_vs_plot": -1.863,
+        "characters_vs_characters": -2.273,
+        "pacing_vs_pacing": -1.0
       },
-      "mean_delta": -2.23,
-      "mean_z_delta": -1.688
+      "mean_delta": -2.06,
+      "mean_z_delta": -1.712
+    },
+    {
+      "id": 87284,
+      "en": "WorldEnd: What Do You Do at the End of the World? Are You Busy? Will You Save Us?",
+      "cat": "light_novel",
+      "anime_mal_id": 33502,
+      "deltas": {
+        "plot_vs_plot": -2.26,
+        "characters_vs_characters": -1.79
+      },
+      "z_deltas": {
+        "plot_vs_plot": -1.487,
+        "characters_vs_characters": -1.305
+      },
+      "mean_delta": -2.025,
+      "mean_z_delta": -1.396
     }
   ],
   "biggest_anime_upgrades": [
@@ -168,17 +168,17 @@
       "cat": "light_novel",
       "anime_mal_id": 37095,
       "deltas": {
-        "plot_vs_plot": 3.7,
-        "characters_vs_characters": 3.78,
+        "plot_vs_plot": 3.69,
+        "characters_vs_characters": 3.85,
         "pacing_vs_pacing": 3.88
       },
       "z_deltas": {
-        "plot_vs_plot": 5.302,
-        "characters_vs_characters": 5.518,
-        "pacing_vs_pacing": 4.623
+        "plot_vs_plot": 5.3,
+        "characters_vs_characters": 5.481,
+        "pacing_vs_pacing": 4.629
       },
-      "mean_delta": 3.787,
-      "mean_z_delta": 5.148
+      "mean_delta": 3.807,
+      "mean_z_delta": 5.137
     },
     {
       "id": 98544,
@@ -186,13 +186,13 @@
       "cat": "manga",
       "anime_mal_id": 40911,
       "deltas": {
-        "characters_vs_characters": 1.88
+        "characters_vs_characters": 2.37
       },
       "z_deltas": {
-        "characters_vs_characters": 2.94
+        "characters_vs_characters": 3.193
       },
-      "mean_delta": 1.88,
-      "mean_z_delta": 2.94
+      "mean_delta": 2.37,
+      "mean_z_delta": 3.193
     },
     {
       "id": 85143,
@@ -201,18 +201,18 @@
       "anime_mal_id": 40221,
       "deltas": {
         "plot_vs_plot": -0.26,
-        "characters_vs_characters": -0.33,
+        "characters_vs_characters": 0.21,
         "pacing_vs_pacing": 0.79,
         "animation_vs_art": 2.57
       },
       "z_deltas": {
-        "plot_vs_plot": 0.658,
-        "characters_vs_characters": 0.539,
-        "pacing_vs_pacing": 0.556,
-        "animation_vs_art": 4.343
+        "plot_vs_plot": 0.678,
+        "characters_vs_characters": 0.733,
+        "pacing_vs_pacing": 0.566,
+        "animation_vs_art": 4.358
       },
-      "mean_delta": 0.692,
-      "mean_z_delta": 1.524
+      "mean_delta": 0.827,
+      "mean_z_delta": 1.584
     },
     {
       "id": 74227,
@@ -220,17 +220,17 @@
       "cat": "light_novel",
       "anime_mal_id": 28025,
       "deltas": {
-        "plot_vs_plot": 0.02,
-        "characters_vs_characters": -0.4,
+        "plot_vs_plot": 0.01,
+        "characters_vs_characters": -0.24,
         "pacing_vs_pacing": 2.31
       },
       "z_deltas": {
-        "plot_vs_plot": 1.355,
-        "characters_vs_characters": 1.13,
-        "pacing_vs_pacing": 2.984
+        "plot_vs_plot": 1.352,
+        "characters_vs_characters": 1.167,
+        "pacing_vs_pacing": 2.99
       },
-      "mean_delta": 0.643,
-      "mean_z_delta": 1.823
+      "mean_delta": 0.693,
+      "mean_z_delta": 1.836
     },
     {
       "id": 30042,
@@ -238,37 +238,37 @@
       "cat": "manga",
       "anime_mal_id": 6033,
       "deltas": {
-        "plot_vs_plot": 0.7,
+        "plot_vs_plot": 0.69,
         "characters_vs_characters": 1.41,
         "pacing_vs_pacing": 0.69,
         "animation_vs_art": -0.45
       },
       "z_deltas": {
-        "plot_vs_plot": 2.056,
-        "characters_vs_characters": 3.196,
-        "pacing_vs_pacing": 1.608,
-        "animation_vs_art": 0.589
+        "plot_vs_plot": 2.053,
+        "characters_vs_characters": 3.092,
+        "pacing_vs_pacing": 1.614,
+        "animation_vs_art": 0.602
       },
-      "mean_delta": 0.587,
-      "mean_z_delta": 1.862
+      "mean_delta": 0.585,
+      "mean_z_delta": 1.84
     },
     {
-      "id": 44893,
-      "en": "Bakemonogatari: Monster Tale",
+      "id": 94970,
+      "en": "Classroom of the Elite",
       "cat": "light_novel",
-      "anime_mal_id": 5081,
+      "anime_mal_id": 51096,
       "deltas": {
-        "plot_vs_plot": 0.03,
-        "characters_vs_characters": -0.15,
-        "pacing_vs_pacing": 0.69
+        "plot_vs_plot": -0.51,
+        "characters_vs_characters": 0.05,
+        "pacing_vs_pacing": 0.91
       },
       "z_deltas": {
-        "plot_vs_plot": 1.75,
-        "characters_vs_characters": 1.92,
-        "pacing_vs_pacing": 1.783
+        "plot_vs_plot": 0.407,
+        "characters_vs_characters": 0.716,
+        "pacing_vs_pacing": 1.642
       },
-      "mean_delta": 0.19,
-      "mean_z_delta": 1.818
+      "mean_delta": 0.15,
+      "mean_z_delta": 0.922
     }
   ]
 }

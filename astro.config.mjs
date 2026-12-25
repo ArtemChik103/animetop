@@ -310,6 +310,8 @@ function optimizeDistAssets() {
                   anime_detail: `${urlBase}/api/v1/anime/{mal_id}.json`,
                   openapi_spec: `${urlBase}/api/v1/openapi.json`,
                   summary: `${urlBase}/api/v1/summary.json`,
+                  reading_lite: `${urlBase}/api/v1/reading-lite.json`,
+                  adaptation_paradox: `${urlBase}/api/v1/adaptation-paradox.json`,
                   llms_txt: `${urlBase}/llms.txt`,
                   badge_svg: `${urlBase}/badge/{mal_id}.svg`,
                   embed_html: `${urlBase}/embed/{mal_id}/`,
@@ -326,12 +328,20 @@ function optimizeDistAssets() {
 
           // Emit OpenAPI 3.1.0 specification into dist/api/v1/openapi.json
           const rCatDist = path.join(distDir, 'data', 'reading_catalog.json');
+          const rLiteDist = path.join(distDir, 'data', 'reading_lite.json');
           const rManDist = path.join(distDir, 'data', 'reading_manifest.json');
+          const paradoxDist = path.join(distDir, 'data', 'adaptation_paradox_report.json');
           if (fs.existsSync(rCatDist)) {
             fs.copyFileSync(rCatDist, path.join(apiDir, 'reading.json'));
           }
+          if (fs.existsSync(rLiteDist)) {
+            fs.copyFileSync(rLiteDist, path.join(apiDir, 'reading-lite.json'));
+          }
           if (fs.existsSync(rManDist)) {
             fs.copyFileSync(rManDist, path.join(apiDir, 'reading-summary.json'));
+          }
+          if (fs.existsSync(paradoxDist)) {
+            fs.copyFileSync(paradoxDist, path.join(apiDir, 'adaptation-paradox.json'));
           }
 
           const pkgJson = readJsonSafe('package.json');
@@ -372,7 +382,9 @@ function optimizeDistAssets() {
               '/feed-gems.xml': { get: { summary: 'RSS 2.0 feed of Top-25 niche gems (<200K audience)', responses: { '200': { description: 'RSS XML' } } } },
               '/api/v1/summary.json': { get: { summary: 'Machine-readable Honest CQI validation & coverage summary', responses: { '200': { description: 'JSON summary' } } } },
               '/api/v1/reading.json': { get: { summary: 'Reading Edition Honest CQI catalog (manga, light novels, manhwa, manhua, web novels)', responses: { '200': { description: 'Array of ranked reading entries' } } } },
+              '/api/v1/reading-lite.json': { get: { summary: 'Compact Reading Edition wire dataset (~500 KB)', responses: { '200': { description: 'Array of compact reading entries' } } } },
               '/api/v1/reading-summary.json': { get: { summary: 'Reading Edition category & platform coverage manifest', responses: { '200': { description: 'JSON summary' } } } },
+              '/api/v1/adaptation-paradox.json': { get: { summary: 'Cross-media studio and director adaptation delta audit (Anime CQI - Source CQI)', responses: { '200': { description: 'JSON studio/director adaptation report' } } } },
               '/llms.txt': { get: { summary: 'Plain-text project brief for AI/research tools', responses: { '200': { description: 'text/plain summary' } } } },
             },
           };

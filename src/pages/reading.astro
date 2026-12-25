@@ -4,10 +4,13 @@ import ReadingCatalogView from '../components/ReadingCatalogView.svelte';
 import SourceVsAnimeHub from '../components/SourceVsAnimeHub.svelte';
 import ReadingComparePanel from '../components/ReadingComparePanel.svelte';
 import AdaptationParadoxPanel from '../components/AdaptationParadoxPanel.svelte';
+import ReadingEraChart from '../components/ReadingEraChart.svelte';
+import ReadingRouletteWidget from '../components/ReadingRouletteWidget.svelte';
 import readingLite from '../../public/data/reading_lite.json';
 import readingManifest from '../../public/data/reading_manifest.json';
 import readingAbsaGap from '../../public/data/reading_absa_gap_report.json';
 import adaptationParadox from '../../public/data/adaptation_paradox_report.json';
+import readingEraReport from '../../public/data/reading_era_evolution_report.json';
 
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 const initialItems = readingLite.slice(0, 60);
@@ -48,7 +51,11 @@ const initialItems = readingLite.slice(0, 60);
       </div>
     </div>
 
+    <ReadingRouletteWidget client:visible items={readingLite} lang="ru" {basePrefix} />
+
     <ReadingCatalogView client:load {initialItems} manifest={readingManifest} lang="ru" {basePrefix} />
+
+    <ReadingEraChart client:visible report={readingEraReport} lang="ru" />
 
     <SourceVsAnimeHub client:load items={readingLite} gapReport={readingAbsaGap} lang="ru" {basePrefix} />
 

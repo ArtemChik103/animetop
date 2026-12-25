@@ -1,0 +1,226 @@
+{
+  "categories": [
+    "anime",
+    "manga",
+    "light_novel",
+    "manhwa",
+    "manhua",
+    "web_novel"
+  ],
+  "counts": {
+    "anime": 3411,
+    "manga": 242,
+    "light_novel": 120,
+    "manhwa": 121,
+    "manhua": 95,
+    "web_novel": 49
+  },
+  "peaks": {
+    "anime": {
+      "era": "2010–14",
+      "mean_cqi": 8.01,
+      "n": 501
+    },
+    "manga": {
+      "era": "2010–14",
+      "mean_cqi": 8.547,
+      "n": 36
+    },
+    "light_novel": {
+      "era": "2000s",
+      "mean_cqi": 8.475,
+      "n": 22
+    },
+    "manhwa": {
+      "era": "2015–19",
+      "mean_cqi": 8.273,
+      "n": 27
+    },
+    "manhua": {
+      "era": "2010–14",
+      "mean_cqi": 7.751,
+      "n": 9
+    },
+    "web_novel": {
+      "era": "2020–26",
+      "mean_cqi": 8.29,
+      "n": 10
+    }
+  },
+  "eras": [
+    {
+      "era": "1960–89",
+      "series": {
+        "anime": {
+          "n": 392,
+          "mean_cqi": 7.456
+        },
+        "manga": {
+          "n": 21,
+          "mean_cqi": 8.52
+        },
+        "light_novel": {
+          "n": 0,
+          "mean_cqi": null
+        },
+        "manhwa": {
+          "n": 0,
+          "mean_cqi": null
+        },
+        "manhua": {
+          "n": 0,
+          "mean_cqi": null
+        },
+        "web_novel": {
+          "n": 0,
+          "mean_cqi": null
+        }
+      }
+    },
+    {
+      "era": "1990s",
+      "series": {
+        "anime": {
+          "n": 302,
+          "mean_cqi": 7.788
+        },
+        "manga": {
+          "n": 46,
+          "mean_cqi": 8.507
+        },
+        "light_novel": {
+          "n": 2,
+          "mean_cqi": 8.361
+        },
+        "manhwa": {
+          "n": 0,
+          "mean_cqi": null
+        },
+        "manhua": {
+          "n": 0,
+          "mean_cqi": null
+        },
+        "web_novel": {
+          "n": 0,
+          "mean_cqi": null
+        }
+      }
+    },
+    {
+      "era": "2000s",
+      "series": {
+        "anime": {
+          "n": 987,
+          "mean_cqi": 7.781
+        },
+        "manga": {
+          "n": 78,
+          "mean_cqi": 8.488
+        },
+        "light_novel": {
+          "n": 22,
+          "mean_cqi": 8.475
+        },
+        "manhwa": {
+          "n": 1,
+          "mean_cqi": 8.232
+        },
+        "manhua": {
+          "n": 1,
+          "mean_cqi": 8.016
+        },
+        "web_novel": {
+          "n": 11,
+          "mean_cqi": 8.248
+        }
+      }
+    },
+    {
+      "era": "2010–14",
+      "series": {
+        "anime": {
+          "n": 501,
+          "mean_cqi": 8.01
+        },
+        "manga": {
+          "n": 36,
+          "mean_cqi": 8.547
+        },
+        "light_novel": {
+          "n": 40,
+          "mean_cqi": 8.398
+        },
+        "manhwa": {
+          "n": 4,
+          "mean_cqi": 8.08
+        },
+        "manhua": {
+          "n": 9,
+          "mean_cqi": 7.751
+        },
+        "web_novel": {
+          "n": 10,
+          "mean_cqi": 8.225
+        }
+      }
+    },
+    {
+      "era": "2015–19",
+      "series": {
+        "anime": {
+          "n": 500,
+          "mean_cqi": 7.994
+        },
+        "manga": {
+          "n": 40,
+          "mean_cqi": 8.45
+        },
+        "light_novel": {
+          "n": 39,
+          "mean_cqi": 8.369
+        },
+        "manhwa": {
+          "n": 27,
+          "mean_cqi": 8.273
+        },
+        "manhua": {
+          "n": 34,
+          "mean_cqi": 7.73
+        },
+        "web_novel": {
+          "n": 18,
+          "mean_cqi": 8.234
+        }
+      }
+    },
+    {
+      "era": "2020–26",
+      "series": {
+        "anime": {
+          "n": 729,
+          "mean_cqi": 7.896
+        },
+        "manga": {
+          "n": 21,
+          "mean_cqi": 8.477
+        },
+        "light_novel": {
+          "n": 17,
+          "mean_cqi": 8.336
+        },
+        "manhwa": {
+          "n": 89,
+          "mean_cqi": 8.181
+        },
+        "manhua": {
+          "n": 51,
+          "mean_cqi": 7.719
+        },
+        "web_novel": {
+          "n": 10,
+          "mean_cqi": 8.29
+        }
+      }
+    }
+  ]
+}

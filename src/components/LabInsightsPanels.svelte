@@ -1,4 +1,6 @@
 <script>
+  import LabInteractiveSliders from './LabInteractiveSliders.svelte';
+
   let {
     shrinkage = null,
     absaDisagree = null,
@@ -104,6 +106,7 @@
           • {lang === 'en' ? 'Top-100 niche <400K' : 'Ниша <400K в Топ-100'}: flat={shrinkage.niche_preservation_top100.flat_niche_under_400k}, EB={shrinkage.niche_preservation_top100.shrunk_niche_under_400k}
         </div>
       {/if}
+      <LabInteractiveSliders {absaSweep} {shrinkage} {lang} />
     </div>
   {:else if activeTab === 'absa' && absaDisagree}
     <div class="space-y-4 text-xs">

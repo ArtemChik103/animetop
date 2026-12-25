@@ -117,13 +117,13 @@ def run_deep_audit():
         elif fname == "year_1960.json":
             expected_count = 1
         elif fname == "year_2003.json":
-            expected_count = 84
+            expected_count = 100
         elif fname == "year_2002.json":
-            expected_count = 83
+            expected_count = 100
         elif fname == "year_2001.json":
-            expected_count = 66
+            expected_count = 100
         elif fname == "year_2000.json":
-            expected_count = 54
+            expected_count = 88
         elif "era_2000s" in fname or fname.startswith("year_"):
             expected_count = 100 if fname.startswith("year_") else 50
         elif "era_1980_1999" in fname:

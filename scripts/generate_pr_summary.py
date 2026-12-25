@@ -90,6 +90,21 @@ def build_summary() -> str:
         for m in movers_down[:5]:
             lines.append(_fmt_mover(m, "▼"))
 
+    w27_snap = _load_json(os.path.join(BASE_DIR, "data", "winter_2027_live_snapshot.json"), {})
+    if isinstance(w27_snap, dict) and w27_snap.get("tracked_titles"):
+        lines.append("")
+        lines.append("#### Winter 2027 Live Tracking")
+        lines.append(
+            f"- Captured: `{w27_snap.get('captured_at')}` • Tracked: `{w27_snap.get('tracked_titles')}` • "
+            f"Rated: `{w27_snap.get('rated_titles', 0)}`"
+        )
+        pm = w27_snap.get("preview_metrics")
+        if isinstance(pm, dict):
+            lines.append(
+                f"- Live correlation preview: `t0 ρ={pm.get('t0_spearman')} (τ={pm.get('t0_kendall')})` vs "
+                f"`v2_t0 ρ={pm.get('v2_spearman')} (τ={pm.get('v2_kendall')})`"
+            )
+
     return "\n".join(lines) + "\n"
 
 
