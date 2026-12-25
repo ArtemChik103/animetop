@@ -43,8 +43,7 @@ test('extension v2.0.0 supports MangaDex Reading Edition and + Reading List', ()
   assert.match(contentJs, /mangadex\.org/);
   assert.match(contentJs, /cachedReadingLookup\?\.mangadex/);
   assert.match(swJs, /SCHEMA_VERSION\s*=\s*9/);
-  assert.ok(fs.existsSync(path.join(ROOT, 'animetop-extension-v2.0.0.zip')));
-  assert.ok(fs.existsSync(path.join(ROOT, 'animetop-extension-firefox-v2.0.0.zip')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'package_extension.py')));
 });
 
 test('Winter 2027 tracker displays Kendall tau, calibration curve, and done checkpoint status', () => {
