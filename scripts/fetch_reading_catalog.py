@@ -53,9 +53,9 @@ UA = "AnimeTop/1.17 (+https://github.com/ArtemChik103/animetop)"
 _CYR_RE = re.compile(r"[а-яА-ЯёЁ]")
 
 AL_QUERY = """
-query($page: Int, $perPage: Int, $country: CountryCode, $format: MediaFormat, $formatIn: [MediaFormat], $source: MediaSource) {
+query($page: Int, $perPage: Int, $country: CountryCode, $format: MediaFormat, $formatIn: [MediaFormat], $source: MediaSource, $startBefore: FuzzyDateInt) {
   Page(page: $page, perPage: $perPage) {
-    media(type: MANGA, countryOfOrigin: $country, format: $format, format_in: $formatIn, source: $source, sort: SCORE_DESC, popularity_greater: 1500) {
+    media(type: MANGA, countryOfOrigin: $country, format: $format, format_in: $formatIn, source: $source, startDate_lesser: $startBefore, sort: SCORE_DESC, popularity_greater: 1500) {
       id
       idMal
       title { english romaji native }
@@ -274,11 +274,12 @@ def main() -> None:
 
     if not args.skip_external and not args.skip_anilist or not raw_cache.get("anilist"):
         slices: List[tuple[str, Dict[str, Any], int]] = [
-            ("manga_jp", {"country": "JP", "formatIn": ["MANGA", "ONE_SHOT"]}, 130),
+            ("manga_jp", {"country": "JP", "formatIn": ["MANGA", "ONE_SHOT"]}, 180),
+            ("classic_manga_jp", {"country": "JP", "formatIn": ["MANGA", "ONE_SHOT"], "startBefore": 20060101}, 120),
             ("light_novel_jp", {"country": "JP", "format": "NOVEL"}, 120),
             ("manhwa_kr", {"country": "KR"}, 120),
             ("manhua_cn", {"country": "CN"}, 95),
-            ("web_novel", {"format": "NOVEL", "source": "WEB_NOVEL"}, 80),
+            ("web_novel", {"format": "NOVEL", "source": "WEB_NOVEL"}, 110),
         ]
         by_id: Dict[str, Dict[str, Any]] = dict(raw_cache.get("anilist") or {})
         for label, vars_d, tgt in slices:

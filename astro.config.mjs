@@ -166,6 +166,7 @@ function optimizeDistAssets() {
               rev: it.rev_adj != null ? Number(Number(it.rev_adj).toFixed(3)) : null,
               ct: it.confidence_tier || 'medium',
               mv: it.is_mv_or_short ? 1 : 0,
+              y: it.year || null,
               ps: presetsCompact,
             };
             compactCatalog.push({

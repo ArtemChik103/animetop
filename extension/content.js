@@ -289,6 +289,22 @@
         card.querySelector('.close')?.addEventListener('click', () => host.remove());
       }
     }
+    const detYear = Number(detailCache.get(malId)?.year || entry?.y || 0);
+    if (detYear >= 1970 && detYear <= 2026 && cachedLookup && document.body.contains(host)) {
+      const dec0 = Math.floor(detYear / 10) * 10;
+      const decScores = Object.values(cachedLookup)
+        .filter((e) => e && Number(e.y || 0) >= dec0 && Number(e.y || 0) <= dec0 + 9 && Number(e.cqi || 0) > 0)
+        .map((e) => Number(e.cqi));
+      const myScore = Number(entry?.cqi || 0);
+      if (decScores.length >= 10 && myScore > 0) {
+        const beat = decScores.filter((v) => v <= myScore).length;
+        const pct = Math.max(1, Math.min(99, Math.round((1 - beat / decScores.length) * 100)));
+        const eBadge = document.createElement('div');
+        eBadge.textContent = activeLang === 'en' ? `Top ${pct}% of ${dec0}s (n=${decScores.length})` : `Топ-${pct}% ${dec0}-х (n=${decScores.length})`;
+        eBadge.style.cssText = 'margin-top:6px;display:inline-block;padding:2px 7px;border-radius:999px;background:#1e1b4b;border:1px solid #6366f1;color:#c7d2fe;font-size:10px;font-weight:700;';
+        card.appendChild(eBadge);
+      }
+    }
     const srcInfo = cachedReadingLookup?.by_anime?.[String(malId)];
     if (srcInfo && document.body.contains(host)) {
       const sBox = document.createElement('a');
@@ -297,8 +313,8 @@
       sBox.rel = 'noopener noreferrer';
       const diffTxt = Number(srcInfo.d || 0) < 0 ? `${Math.abs(Number(srcInfo.d)).toFixed(2)} higher` : `CQI ${Number(srcInfo.cqi).toFixed(2)}`;
       sBox.textContent = activeLang === 'en'
-        ? `Source (${srcInfo.cat}): ${diffTxt} →`
-        : `Первоисточник (${srcInfo.cat}): ${Number(srcInfo.d || 0) < 0 ? `выше на +${Math.abs(Number(srcInfo.d)).toFixed(2)}` : `CQI ${Number(srcInfo.cqi).toFixed(2)}`} →`;
+        ? `→ Compare with Source (${srcInfo.cat}): ${diffTxt}`
+        : `→ Сравнить с первоисточником (${srcInfo.cat}): ${Number(srcInfo.d || 0) < 0 ? `выше на +${Math.abs(Number(srcInfo.d)).toFixed(2)}` : `CQI ${Number(srcInfo.cqi).toFixed(2)}`}`;
       sBox.style.cssText = 'display:block;margin-top:6px;padding:4px 8px;border-radius:8px;background:#451a03;border:1px solid #f59e0b;color:#fde68a;font-size:10px;font-weight:700;text-decoration:none;';
       card.appendChild(sBox);
     }

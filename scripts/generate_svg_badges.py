@@ -164,12 +164,15 @@ def main() -> None:
             if it.get("genres"):
                 sr["g"] = it["genres"][:3]
             r_search.append(sr)
+        anime_map_out = os.path.join(BASE_DIR, "public", "data", "anime_to_reading.json")
         with open(lookup_out, "w", encoding="utf-8") as lf:
             json.dump({"mal": by_mal, "anilist": by_al, "mangadex": by_mdex, "by_anime": by_anime}, lf, ensure_ascii=False, separators=(",", ":"))
+        with open(anime_map_out, "w", encoding="utf-8") as af:
+            json.dump(by_anime, af, ensure_ascii=False, separators=(",", ":"))
         with open(search_out, "w", encoding="utf-8") as sf:
             json.dump(r_search, sf, ensure_ascii=False, separators=(",", ":"))
 
-    print(f"[OK] Generated {anime_count} anime + {reading_count} reading SVG badges in public/badge/ + reading_lookup.json")
+    print(f"[OK] Generated {anime_count} anime + {reading_count} reading SVG badges in public/badge/ + reading_lookup.json + anime_to_reading.json")
 
 
 if __name__ == "__main__":

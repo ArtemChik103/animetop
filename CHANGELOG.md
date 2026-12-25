@@ -2,6 +2,26 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.23.0] — 2026-12-25
+
+### Added & Changed
+- **Reading Edition Expanded (`519 → 632` Titles, `+113` Classic Pre-2006 Manga & WNs):**
+  - Expanded `scripts/fetch_reading_catalog.py` with `classic_manga_jp` (`startDate_lesser: 20060101`), `manga_jp: 180`, and `web_novel: 110` → **`632` titles** (`manga: 242`, `light_novel: 120`, `manhwa: 121`, `manhua: 95`, `web_novel: 54`, `578` multi-platform, `425` Bangumi, `357` MangaDex, `450` Shikimori/RU, `577/578` local covers, **`241` linked anime adaptations**).
+  - Fetched **`+288` real AniList reviews** across `90` new titles (`578` keys cached) and grew blind **Reading ABSA `244 → 334`** (`318` dual-model + `16` honestly Qwen-only where Gemini returned HTTP `400`/SSL EOF; `334` `why_loved_en`).
+  - **Reading Validation & Gap Audits (`n=632`):** `drop_rho = -0.2974 (n=597)`, `adapt_rho = +0.4597 (n=241, mean Δ = -0.240)`; within-corpus z-scored deltas (`paired=147`, raw cross-corpus shift `-0.942`): **`plot z=+0.243 (89A/47S)`**, **`characters z=+0.199 (85A/49S)`**, **`animation/art z=+0.033 (39A/31S)`**, **`pacing z=+0.021 (56A/50S)`**.
+- **Filmarks Backfill (`1 501` Active Votes!) & Coverage Gains (`73` Collections, `3 080` Titles, `4 472` Slots):**
+  - Backfilled **Filmarks `2005–2009` (`+43` matched, `17` dupes dropped)** and **`2015–2019` (`+30` matched, `4` dupes dropped)** → **`1 630 → 1 682/2 761 (+52 net, 0 duplicate URLs)`** (`votes_filmarks>0: 1 458 → 1 501` in `catalog.parquet`, first time 1 500+!).
+  - **`obs_platforms={2: 286, 3: 979, 4: 1 095, 5: 720}`** (`4/5: 1 069 → 1 095`, `5/5: 720`), **`conf: high 824 / medium 1 364 / low 892`** (`low` dropped `911 → 892` below 900!), `Bangumi votes>0: 2 680`, `AniDB: 1 079`, `RU: 3 001 (97.4%)`, `tags: 3 000 (97.4%)`, `0` violations (`verify_all_requirements.py`).
+  - Re-ran full audit suite (`N=2 794`): **Inter-model (`n=1 571`): `ρ = 0.7306`, `raw MAE = 0.6579`, `aligned MAE = 0.6374`, `bias = -0.3975`**; **ABSA v2 (`n=1 736`): `ρ vs rev_adj = +0.5337`** vs `MAL +0.3153`; **EB vs Curator (`N=3 080`): `Δρ=+0.0045 (P=0.9995), overlap 89/100`**; **Signal Dilution (`N=2 794`): `High +0.0232 P=1.0 ★`, `3/3 East +0.0097 P=0.971 ★`, `150K–400K +0.0381 P=1.0 ★`**; re-executed `notebooks/reproduce_honest_cqi.ipynb`.
+- **Adaptation Paradox, 7-Method EB CI Chart, API Explorer & Winter 2027 Countdown:**
+  - New `scripts/build_adaptation_paradox_report.py` (`adaptation_paradox_report.json`, **`241` pairs, `32` studios with `≥2` pairs**: best adapters `ufotable +0.041`, `david production +0.024`, `Tokyo Movie Shinsha +0.014`; strongest sources `LIDENFILMS −0.593`, `Kinema Citrus −0.509`, `Ajiado −0.505`) + **`AdaptationParadoxPanel.svelte`** on `/reading/` & `/en/reading/`.
+  - Fixed `eb_3d_age_volume` omission in `scripts/run_shrinkage_audit.py` (**now all 7 methods reported**, `N=2 794`: `eb_2d_log_neff` `+0.0027` vs West / `+0.0047` vs Flat `P=1.000 ★`, `eb_3d_age_volume` `+0.0025` / `+0.0046` `P=1.000 ★`) + added **7-method 95% Bootstrap CI SVG chart** in `LabInsightsPanels.svelte`.
+  - New **`ApiExplorer.svelte`** on `/developers/` & `/en/developers/` (live in-browser query builder for Anime & Reading with copyable `cURL+jq` / `pandas` snippets) and live **`T−Xd` countdown (`2027-01-15`)** in `Winter2027Tracker.svelte`.
+- **Perf Slimming (`19.2 KB` vs `332.6 KB`), Extension `v2.2.0` & Refactoring:**
+  - Emitted slim **`public/data/anime_to_reading.json` (`19.2 KB`, ~20× smaller than `reading_lookup.json`)** in `scripts/generate_svg_badges.py` and switched `LeaderboardTable.svelte` to it for faster `/` & `/en/` loads.
+  - Shipped **Extension & Userscript `v2.2.0`** (`SCHEMA_VERSION = 11`, `lookup.json` now includes `y` year field, fixed `e.cqi` decade-percentile lookup in `extension/content.js` & mirrored **Era Percentile** + **`→ Compare with Source`** in `extension/animetop-honest-cqi.user.js`, bumped `CHROMEWEBSTORE.md` & tests).
+  - Extracted **`src/components/VersusSharedPanel.svelte`** from `src/components/VersusArena.svelte` (`−62` lines) and added `tests/frontend/v123_features.test.mjs` (`39/39` frontend tests green).
+
 ## [v1.22.0] — 2026-12-25
 
 ### Added & Changed

@@ -310,6 +310,7 @@ def main() -> None:
             {"id": "eb_members", "label": "EB Members: m/(m+m₀) (East-blind)", "east_blind": True, **cv_members},
             {"id": "eb_log_members", "label": "Log-Members EB (East-blind)", "east_blind": True, **cv_log_eb},
             {"id": "eb_2d_log_neff", "label": "2D EB: log(m) × n_eff/(n_eff+k) (East-blind)", "east_blind": True, **cv_2d_eb},
+            {"id": "eb_3d_age_volume", "label": "3D EB: log(m) × n_eff × age/(age+3) (East-blind)", "east_blind": True, **cv_3d_age},
             {"id": "global_scalar", "label": "Global Scalar α·rev_adj (East-blind)", "east_blind": True, **cv_scalar},
             {"id": "conf_power", "label": "Confidence Proxy c^γ (includes East count)", "east_blind": False, **cv_conf},
             {"id": "eb_members_east", "label": "EB Members × East Coverage (diagnostic bound)", "east_blind": False, **cv_mem_east},

@@ -7,6 +7,11 @@
   } = $props();
 
   const isEn = $derived(lang === 'en');
+  const daysToWinter = $derived.by(() => {
+    const target = Date.UTC(2027, 0, 15);
+    const now = Date.now();
+    return Math.ceil((target - now) / 86_400_000);
+  });
   let sortBy = $state('v2'); // 'v2' | 't0' | 'diff'
   let riskFilter = $state('all'); // 'all' | 'sequel_proven' | 'pedigree_verified' | 'low_data'
   let query = $state('');
@@ -51,8 +56,15 @@
   <!-- Freeze Integrity & Checkpoint Board -->
   <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
     <div class="rounded-2xl border border-indigo-500/40 bg-slate-900/90 p-5 space-y-2 lg:col-span-2">
-      <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">
-        {isEn ? 'Pre-Registered Experiment • Immutable t0' : 'Пререгистрированный эксперимент • Неизменяемый t0'}
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">
+          {isEn ? 'Pre-Registered Experiment • Immutable t0' : 'Пререгистрированный эксперимент • Неизменяемый t0'}
+        </div>
+        <span class="rounded-full border px-2.5 py-0.5 text-[10px] font-mono font-bold {daysToWinter > 0 ? 'border-amber-500/40 bg-amber-950/50 text-amber-200' : 'border-emerald-500/40 bg-emerald-950/50 text-emerald-200'}">
+          {daysToWinter > 0
+            ? (isEn ? `T−${daysToWinter}d to live eval (2027-01-15)` : `До старта замеров: ${daysToWinter} дн. (15.01.2027)`)
+            : (isEn ? 'Live Evaluation Active' : 'Боевой мониторинг активен')}
+        </span>
       </div>
       <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-200">
         <span>{isEn ? 't0 Frozen:' : 't0 заморожен:'} <strong class="text-white">{winterEval?.frozen_at || winterV2?.t0_frozen_at || '2026-12-22'}</strong></span>

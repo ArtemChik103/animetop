@@ -1,0 +1,720 @@
+{
+  "total_pairs": 241,
+  "studios_with_2plus_pairs": 32,
+  "best_adapters": [
+    {
+      "studio": "ufotable",
+      "n": 2,
+      "mean_delta": 0.041,
+      "anime_wins": 1,
+      "source_wins": 1,
+      "examples": [
+        {
+          "reading_id": 40429,
+          "mal_id": "14807",
+          "en": "Kara no Kyoukai: Mirai Fukuin - The Garden of Sinners/Recalled Out Summer",
+          "ru": "Граница пустоты: Благословение будущего",
+          "cat": "light_novel",
+          "src_cqi": 8.321,
+          "anime_cqi": 8.41,
+          "delta": 0.089
+        },
+        {
+          "reading_id": 33649,
+          "mal_id": "10087",
+          "en": "Fate/Zero",
+          "ru": "Судьба/Начало",
+          "cat": "light_novel",
+          "src_cqi": 8.46,
+          "anime_cqi": 8.454,
+          "delta": -0.006
+        }
+      ]
+    },
+    {
+      "studio": "david production",
+      "n": 3,
+      "mean_delta": 0.024,
+      "anime_wins": 1,
+      "source_wins": 2,
+      "examples": [
+        {
+          "reading_id": 33008,
+          "mal_id": "37991",
+          "en": "JoJo's Bizarre Adventure Part 5: Golden Wind",
+          "ru": "Невероятное приключение ДжоДжо — Часть 5: Золотой ветер",
+          "cat": "manga",
+          "src_cqi": 8.167,
+          "anime_cqi": 8.499,
+          "delta": 0.332
+        },
+        {
+          "reading_id": 33006,
+          "mal_id": "31933",
+          "en": "JoJo's Bizarre Adventure Part 4: Diamond is Unbreakable",
+          "ru": "Невероятное приключение ДжоДжо — Часть 4: Несокрушимый алмаз",
+          "cat": "manga",
+          "src_cqi": 8.526,
+          "anime_cqi": 8.481,
+          "delta": -0.045
+        },
+        {
+          "reading_id": 33009,
+          "mal_id": "48661",
+          "en": "JoJo's Bizarre Adventure Part 6: Stone Ocean",
+          "ru": "Невероятное приключение ДжоДжо — Часть 6: Каменный океан",
+          "cat": "manga",
+          "src_cqi": 8.355,
+          "anime_cqi": 8.14,
+          "delta": -0.215
+        }
+      ]
+    },
+    {
+      "studio": "Tokyo Movie Shinsha",
+      "n": 2,
+      "mean_delta": 0.014,
+      "anime_wins": 1,
+      "source_wins": 1,
+      "examples": [
+        {
+          "reading_id": 30660,
+          "mal_id": "338",
+          "en": "The Rose of Versailles",
+          "ru": "Роза Версаля",
+          "cat": "manga",
+          "src_cqi": 8.422,
+          "anime_cqi": 8.805,
+          "delta": 0.383
+        },
+        {
+          "reading_id": 30664,
+          "mal_id": "47",
+          "en": "Akira",
+          "ru": "Акира",
+          "cat": "manga",
+          "src_cqi": 8.665,
+          "anime_cqi": 8.309,
+          "delta": -0.356
+        }
+      ]
+    },
+    {
+      "studio": "Hal Film Maker",
+      "n": 2,
+      "mean_delta": -0.065,
+      "anime_wins": 0,
+      "source_wins": 2,
+      "examples": [
+        {
+          "reading_id": 30610,
+          "mal_id": "4722",
+          "en": "Skip Beat!",
+          "ru": "Не сдавайся!",
+          "cat": "manga",
+          "src_cqi": 8.301,
+          "anime_cqi": 8.285,
+          "delta": -0.016
+        },
+        {
+          "reading_id": 30081,
+          "mal_id": "4772",
+          "en": "Aria",
+          "ru": "Ария",
+          "cat": "manga",
+          "src_cqi": 8.784,
+          "anime_cqi": 8.671,
+          "delta": -0.113
+        }
+      ]
+    },
+    {
+      "studio": "Studio Pierrot",
+      "n": 9,
+      "mean_delta": -0.082,
+      "anime_wins": 5,
+      "source_wins": 4,
+      "examples": [
+        {
+          "reading_id": 30053,
+          "mal_id": "392",
+          "en": "Yu Yu Hakusho",
+          "ru": "Отчёт о буйстве духов",
+          "cat": "manga",
+          "src_cqi": 8.308,
+          "anime_cqi": 8.703,
+          "delta": 0.395
+        },
+        {
+          "reading_id": 33807,
+          "mal_id": "153",
+          "en": "The Twelve Kingdoms: Sea of Shadow",
+          "ru": "Двенадцать королевств",
+          "cat": "light_novel",
+          "src_cqi": 8.359,
+          "anime_cqi": 8.69,
+          "delta": 0.331
+        },
+        {
+          "reading_id": 30012,
+          "mal_id": "269",
+          "en": "Bleach",
+          "ru": "Блич",
+          "cat": "manga",
+          "src_cqi": 8.172,
+          "anime_cqi": 8.289,
+          "delta": 0.117
+        }
+      ]
+    },
+    {
+      "studio": "NUT",
+      "n": 2,
+      "mean_delta": -0.083,
+      "anime_wins": 1,
+      "source_wins": 1,
+      "examples": [
+        {
+          "reading_id": 86890,
+          "mal_id": "50183",
+          "en": "Blue Giant",
+          "ru": "Синий гигант",
+          "cat": "manga",
+          "src_cqi": 8.602,
+          "anime_cqi": 8.67,
+          "delta": 0.068
+        },
+        {
+          "reading_id": 94846,
+          "mal_id": "32615",
+          "en": "The Saga of Tanya the Evil",
+          "ru": "Военная хроника маленькой девочки",
+          "cat": "light_novel",
+          "src_cqi": 8.26,
+          "anime_cqi": 8.027,
+          "delta": -0.233
+        }
+      ]
+    },
+    {
+      "studio": "Studio Gallop",
+      "n": 2,
+      "mean_delta": -0.083,
+      "anime_wins": 1,
+      "source_wins": 1,
+      "examples": [
+        {
+          "reading_id": 30018,
+          "mal_id": "1486",
+          "en": "Kodocha: Sana's Stage",
+          "ru": "Детская игрушка",
+          "cat": "manga",
+          "src_cqi": 8.371,
+          "anime_cqi": 8.537,
+          "delta": 0.166
+        },
+        {
+          "reading_id": 30043,
+          "mal_id": "15",
+          "en": "Eyeshield 21",
+          "ru": "Айшилд  21",
+          "cat": "manga",
+          "src_cqi": 8.456,
+          "anime_cqi": 8.125,
+          "delta": -0.331
+        }
+      ]
+    },
+    {
+      "studio": "Shaft",
+      "n": 21,
+      "mean_delta": -0.09,
+      "anime_wins": 9,
+      "source_wins": 12,
+      "examples": [
+        {
+          "reading_id": 143724,
+          "mal_id": "17074",
+          "en": "Onimonogatari: Demon Tale",
+          "ru": "",
+          "cat": "light_novel",
+          "src_cqi": 8.354,
+          "anime_cqi": 8.682,
+          "delta": 0.328
+        },
+        {
+          "reading_id": 143747,
+          "mal_id": "35247",
+          "en": "Owarimonogatari: End Tale",
+          "ru": "",
+          "cat": "light_novel",
+          "src_cqi": 8.551,
+          "anime_cqi": 8.86,
+          "delta": 0.309
+        },
+        {
+          "reading_id": 143720,
+          "mal_id": "17074",
+          "en": "Kabukimonogatari: Dandy Tale",
+          "ru": "",
+          "cat": "light_novel",
+          "src_cqi": 8.403,
+          "anime_cqi": 8.682,
+          "delta": 0.279
+        }
+      ]
+    },
+    {
+      "studio": "Kyoto Animation",
+      "n": 6,
+      "mean_delta": -0.102,
+      "anime_wins": 1,
+      "source_wins": 5,
+      "examples": [
+        {
+          "reading_id": 65513,
+          "mal_id": "12189",
+          "en": "Hyouka",
+          "ru": "Цикл историй литературного клуба",
+          "cat": "light_novel",
+          "src_cqi": 8.487,
+          "anime_cqi": 8.671,
+          "delta": 0.184
+        },
+        {
+          "reading_id": 85135,
+          "mal_id": "28851",
+          "en": "A Silent Voice",
+          "ru": "Форма голоса",
+          "cat": "manga",
+          "src_cqi": 8.654,
+          "anime_cqi": 8.609,
+          "delta": -0.045
+        },
+        {
+          "reading_id": 33082,
+          "mal_id": "8857",
+          "en": "Nichijou",
+          "ru": "Мелочи жизни",
+          "cat": "manga",
+          "src_cqi": 8.413,
+          "anime_cqi": 8.321,
+          "delta": -0.092
+        }
+      ]
+    },
+    {
+      "studio": "Brain's Base",
+      "n": 5,
+      "mean_delta": -0.15,
+      "anime_wins": 3,
+      "source_wins": 2,
+      "examples": [
+        {
+          "reading_id": 31342,
+          "mal_id": "2251",
+          "en": "Baccano!",
+          "ru": "Шумиха!",
+          "cat": "light_novel",
+          "src_cqi": 8.484,
+          "anime_cqi": 8.648,
+          "delta": 0.164
+        },
+        {
+          "reading_id": 31859,
+          "mal_id": "4081",
+          "en": "Natsume's Book of Friends",
+          "ru": "Тетрадь дружбы Нацумэ",
+          "cat": "manga",
+          "src_cqi": 8.534,
+          "anime_cqi": 8.616,
+          "delta": 0.082
+        },
+        {
+          "reading_id": 46816,
+          "mal_id": "6746",
+          "en": "Durarara!!",
+          "ru": "Дюрарара!!",
+          "cat": "light_novel",
+          "src_cqi": 8.43,
+          "anime_cqi": 8.436,
+          "delta": 0.006
+        }
+      ]
+    }
+  ],
+  "source_stronger_studios": [
+    {
+      "studio": "LIDENFILMS",
+      "n": 2,
+      "mean_delta": -0.593,
+      "anime_wins": 0,
+      "source_wins": 2,
+      "examples": [
+        {
+          "reading_id": 110473,
+          "mal_id": "50796",
+          "en": "Insomniacs After School",
+          "ru": "Бессонница после школы",
+          "cat": "manga",
+          "src_cqi": 8.523,
+          "anime_cqi": 8.094,
+          "delta": -0.429
+        },
+        {
+          "reading_id": 30658,
+          "mal_id": "39806",
+          "en": "Blade of the Immortal",
+          "ru": "Клинок Бессмертного",
+          "cat": "manga",
+          "src_cqi": 8.575,
+          "anime_cqi": 7.819,
+          "delta": -0.756
+        }
+      ]
+    },
+    {
+      "studio": "Kinema Citrus",
+      "n": 2,
+      "mean_delta": -0.509,
+      "anime_wins": 0,
+      "source_wins": 2,
+      "examples": [
+        {
+          "reading_id": 47051,
+          "mal_id": "22789",
+          "en": "Barakamon",
+          "ru": "Баракамон",
+          "cat": "manga",
+          "src_cqi": 8.49,
+          "anime_cqi": 8.49,
+          "delta": 0.0
+        },
+        {
+          "reading_id": 86551,
+          "mal_id": "37514",
+          "en": "Made in Abyss",
+          "ru": "Созданный в Бездне",
+          "cat": "manga",
+          "src_cqi": 8.599,
+          "anime_cqi": 7.58,
+          "delta": -1.019
+        }
+      ]
+    },
+    {
+      "studio": "Ajiado",
+      "n": 4,
+      "mean_delta": -0.505,
+      "anime_wins": 0,
+      "source_wins": 4,
+      "examples": [
+        {
+          "reading_id": 30004,
+          "mal_id": "975",
+          "en": "Yokohama Kaidashi Kikou",
+          "ru": "Путевые заметки о поездке за покупками в Йокогаму",
+          "cat": "manga",
+          "src_cqi": 8.594,
+          "anime_cqi": 8.417,
+          "delta": -0.177
+        },
+        {
+          "reading_id": 111189,
+          "mal_id": "55866",
+          "en": "A Sign of Affection",
+          "ru": "Любовь с кончиков пальцев",
+          "cat": "manga",
+          "src_cqi": 8.293,
+          "anime_cqi": 7.894,
+          "delta": -0.399
+        },
+        {
+          "reading_id": 110800,
+          "mal_id": "40815",
+          "en": "Ascendance of a Bookworm: Part 2",
+          "ru": "",
+          "cat": "light_novel",
+          "src_cqi": 8.551,
+          "anime_cqi": 7.895,
+          "delta": -0.656
+        }
+      ]
+    },
+    {
+      "studio": "WIT STUDIO",
+      "n": 4,
+      "mean_delta": -0.489,
+      "anime_wins": 1,
+      "source_wins": 3,
+      "examples": [
+        {
+          "reading_id": 53390,
+          "mal_id": "16498",
+          "en": "Attack on Titan",
+          "ru": "Атака титанов",
+          "cat": "manga",
+          "src_cqi": 8.432,
+          "anime_cqi": 8.609,
+          "delta": 0.177
+        },
+        {
+          "reading_id": 86770,
+          "mal_id": "39495",
+          "en": "The Girl From the Other Side: Siúil, a Rún",
+          "ru": "Девочка из Чужеземья",
+          "cat": "manga",
+          "src_cqi": 8.249,
+          "anime_cqi": 7.64,
+          "delta": -0.609
+        },
+        {
+          "reading_id": 30642,
+          "mal_id": "37521",
+          "en": "Vinland Saga",
+          "ru": "Сага о Винланде",
+          "cat": "manga",
+          "src_cqi": 9.019,
+          "anime_cqi": 8.329,
+          "delta": -0.69
+        }
+      ]
+    },
+    {
+      "studio": "Lerche",
+      "n": 3,
+      "mean_delta": -0.489,
+      "anime_wins": 1,
+      "source_wins": 2,
+      "examples": [
+        {
+          "reading_id": 87347,
+          "mal_id": "39533",
+          "en": "Given",
+          "ru": "",
+          "cat": "manga",
+          "src_cqi": 8.427,
+          "anime_cqi": 8.588,
+          "delta": 0.161
+        },
+        {
+          "reading_id": 98842,
+          "mal_id": "39534",
+          "en": "Toilet-Bound Hanako-kun",
+          "ru": "Туалетный мальчик Ханако",
+          "cat": "manga",
+          "src_cqi": 8.403,
+          "anime_cqi": 7.692,
+          "delta": -0.711
+        },
+        {
+          "reading_id": 94970,
+          "mal_id": "51096",
+          "en": "Classroom of the Elite",
+          "ru": "Добро пожаловать в класс превосходства",
+          "cat": "light_novel",
+          "src_cqi": 8.424,
+          "anime_cqi": 7.508,
+          "delta": -0.916
+        }
+      ]
+    },
+    {
+      "studio": "J.C.STAFF",
+      "n": 7,
+      "mean_delta": -0.471,
+      "anime_wins": 2,
+      "source_wins": 5,
+      "examples": [
+        {
+          "reading_id": 30085,
+          "mal_id": "66",
+          "en": "Azumanga Daioh",
+          "ru": "Адзуманга Дайо",
+          "cat": "manga",
+          "src_cqi": 8.453,
+          "anime_cqi": 8.67,
+          "delta": 0.217
+        },
+        {
+          "reading_id": 30419,
+          "mal_id": "1698",
+          "en": "Nodame Cantabile",
+          "ru": "Нодамэ Кантабиле",
+          "cat": "manga",
+          "src_cqi": 8.385,
+          "anime_cqi": 8.602,
+          "delta": 0.217
+        },
+        {
+          "reading_id": 32921,
+          "mal_id": "7054",
+          "en": "Maid-sama!",
+          "ru": "Президент студсовета — горничная!",
+          "cat": "manga",
+          "src_cqi": 8.269,
+          "anime_cqi": 7.966,
+          "delta": -0.303
+        }
+      ]
+    },
+    {
+      "studio": "Group TAC",
+      "n": 3,
+      "mean_delta": -0.42,
+      "anime_wins": 1,
+      "source_wins": 2,
+      "examples": [
+        {
+          "reading_id": 31013,
+          "mal_id": "1065",
+          "en": "Touch",
+          "ru": "Касание",
+          "cat": "manga",
+          "src_cqi": 8.478,
+          "anime_cqi": 8.638,
+          "delta": 0.16
+        },
+        {
+          "reading_id": 30320,
+          "mal_id": "74",
+          "en": "Gakuen Alice",
+          "ru": "Школа Элис",
+          "cat": "manga",
+          "src_cqi": 8.356,
+          "anime_cqi": 8.024,
+          "delta": -0.332
+        },
+        {
+          "reading_id": 30149,
+          "mal_id": "1055",
+          "en": "BLAME!",
+          "ru": "Блейм!",
+          "cat": "manga",
+          "src_cqi": 8.445,
+          "anime_cqi": 7.356,
+          "delta": -1.089
+        }
+      ]
+    },
+    {
+      "studio": "8-bit",
+      "n": 2,
+      "mean_delta": -0.401,
+      "anime_wins": 0,
+      "source_wins": 2,
+      "examples": [
+        {
+          "reading_id": 86399,
+          "mal_id": "38793",
+          "en": "That Time I Got Reincarnated as a Slime",
+          "ru": "О моём перерождении в слизь",
+          "cat": "manga",
+          "src_cqi": 8.029,
+          "anime_cqi": 7.67,
+          "delta": -0.359
+        },
+        {
+          "reading_id": 86355,
+          "mal_id": "37430",
+          "en": "That Time I Got Reincarnated as a Slime",
+          "ru": "О моём перерождении в слизь",
+          "cat": "light_novel",
+          "src_cqi": 8.239,
+          "anime_cqi": 7.795,
+          "delta": -0.444
+        }
+      ]
+    },
+    {
+      "studio": "Tezuka Productions",
+      "n": 2,
+      "mean_delta": -0.377,
+      "anime_wins": 0,
+      "source_wins": 2,
+      "examples": [
+        {
+          "reading_id": 94490,
+          "mal_id": "55911",
+          "en": "The Fable",
+          "ru": "Басня",
+          "cat": "manga",
+          "src_cqi": 8.607,
+          "anime_cqi": 8.271,
+          "delta": -0.336
+        },
+        {
+          "reading_id": 31600,
+          "mal_id": "1521",
+          "en": "Black Jack",
+          "ru": "Чёрный Джек",
+          "cat": "manga",
+          "src_cqi": 8.428,
+          "anime_cqi": 8.01,
+          "delta": -0.418
+        }
+      ]
+    },
+    {
+      "studio": "P.A.WORKS",
+      "n": 2,
+      "mean_delta": -0.372,
+      "anime_wins": 0,
+      "source_wins": 2,
+      "examples": [
+        {
+          "reading_id": 109285,
+          "mal_id": "50416",
+          "en": "Skip and Loafer",
+          "ru": "Долой безделье!",
+          "cat": "manga",
+          "src_cqi": 8.581,
+          "anime_cqi": 8.312,
+          "delta": -0.269
+        },
+        {
+          "reading_id": "wn_29699",
+          "mal_id": "11111",
+          "en": "Another",
+          "ru": "Иная",
+          "cat": "web_novel",
+          "src_cqi": 8.177,
+          "anime_cqi": 7.702,
+          "delta": -0.475
+        }
+      ]
+    }
+  ],
+  "by_category": [
+    {
+      "category": "manga",
+      "n": 151,
+      "mean_delta": -0.226,
+      "anime_win_pct": 23.8
+    },
+    {
+      "category": "light_novel",
+      "n": 76,
+      "mean_delta": -0.274,
+      "anime_win_pct": 25.0
+    },
+    {
+      "category": "web_novel",
+      "n": 9,
+      "mean_delta": -0.13,
+      "anime_win_pct": 44.4
+    },
+    {
+      "category": "manhwa",
+      "n": 3,
+      "mean_delta": -0.525,
+      "anime_win_pct": 0.0
+    },
+    {
+      "category": "manhua",
+      "n": 2,
+      "mean_delta": -0.026,
+      "anime_win_pct": 50.0
+    }
+  ]
+}

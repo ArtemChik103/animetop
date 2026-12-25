@@ -7,10 +7,10 @@
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
   let sourceByAnime = $state(/** @type {Record<string, any>} */ ({}));
   onMount(() => {
-    fetch(`${basePrefix}/data/reading_lookup.json`)
+    fetch(`${basePrefix}/data/anime_to_reading.json`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (d && d.by_anime && typeof d.by_anime === 'object') sourceByAnime = d.by_anime;
+        if (d && typeof d === 'object') sourceByAnime = d;
       })
       .catch(() => {});
   });

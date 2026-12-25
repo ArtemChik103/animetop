@@ -59,7 +59,7 @@ test('v1.22.0 components, reports, and release-extension workflow exist', () => 
   ]) {
     assert.ok(fs.existsSync(path.join(ROOT, rel)), `Missing ${rel}`);
   }
-  assert.match(fs.readFileSync(path.join(ROOT, 'src', 'components', 'LeaderboardTable.svelte'), 'utf-8'), /reading_lookup\.json/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'src', 'components', 'LeaderboardTable.svelte'), 'utf-8'), /anime_to_reading\.json/);
   assert.match(fs.readFileSync(path.join(ROOT, 'src', 'components', 'ReadingComparePanel.svelte'), 'utf-8'), /exportReadingComparePng/);
   assert.match(fs.readFileSync(path.join(ROOT, 'src', 'components', 'SourceVsAnimeHub.svelte'), 'utf-8'), /mean_z_anime_minus_source/);
   assert.match(fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'refresh-data.yml'), 'utf-8'), /run_jikan/);

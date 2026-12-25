@@ -5,121 +5,121 @@
   "baseline_w50": {
     "w_gemini": 0.5,
     "w_qwen": 0.5,
-    "rho_rev_adj": 0.5974,
-    "rho_z_east": 0.2902,
-    "rho_mal_leakage": 0.1804,
-    "balanced_mean_rho": 0.4438
+    "rho_rev_adj": 0.5972,
+    "rho_z_east": 0.2919,
+    "rho_mal_leakage": 0.1814,
+    "balanced_mean_rho": 0.4446
   },
   "best_balanced": {
     "w_gemini": 0.3,
     "w_qwen": 0.7,
-    "rho_rev_adj": 0.5768,
-    "rho_z_east": 0.3239,
-    "rho_mal_leakage": 0.2187,
-    "balanced_mean_rho": 0.4504
+    "rho_rev_adj": 0.5764,
+    "rho_z_east": 0.3253,
+    "rho_mal_leakage": 0.2192,
+    "balanced_mean_rho": 0.4508
   },
   "best_rev_adj": {
     "w_gemini": 0.7,
     "w_qwen": 0.3,
     "rho_rev_adj": 0.6034,
-    "rho_z_east": 0.2544,
-    "rho_mal_leakage": 0.1456,
-    "balanced_mean_rho": 0.4289
+    "rho_z_east": 0.2557,
+    "rho_mal_leakage": 0.1463,
+    "balanced_mean_rho": 0.4295
   },
   "bootstrap_vs_w50_rev_adj": {
-    "delta_rho": -0.0206,
-    "ci95_low": -0.0289,
-    "ci95_high": -0.0136,
+    "delta_rho": -0.0208,
+    "ci95_low": -0.0288,
+    "ci95_high": -0.0124,
     "p_gt_zero": 0.0
   },
   "sweep": [
     {
       "w_gemini": 0.0,
       "w_qwen": 1.0,
-      "rho_rev_adj": 0.5121,
-      "rho_z_east": 0.3602,
+      "rho_rev_adj": 0.5119,
+      "rho_z_east": 0.3617,
       "rho_mal_leakage": 0.2704,
-      "balanced_mean_rho": 0.4362
+      "balanced_mean_rho": 0.4368
     },
     {
       "w_gemini": 0.1,
       "w_qwen": 0.9,
-      "rho_rev_adj": 0.5397,
-      "rho_z_east": 0.3493,
-      "rho_mal_leakage": 0.2531,
-      "balanced_mean_rho": 0.4445
+      "rho_rev_adj": 0.5396,
+      "rho_z_east": 0.3505,
+      "rho_mal_leakage": 0.2533,
+      "balanced_mean_rho": 0.445
     },
     {
       "w_gemini": 0.2,
       "w_qwen": 0.8,
-      "rho_rev_adj": 0.5607,
-      "rho_z_east": 0.3377,
-      "rho_mal_leakage": 0.236,
-      "balanced_mean_rho": 0.4492
+      "rho_rev_adj": 0.5606,
+      "rho_z_east": 0.3392,
+      "rho_mal_leakage": 0.2366,
+      "balanced_mean_rho": 0.4499
     },
     {
       "w_gemini": 0.3,
       "w_qwen": 0.7,
-      "rho_rev_adj": 0.5768,
-      "rho_z_east": 0.3239,
-      "rho_mal_leakage": 0.2187,
-      "balanced_mean_rho": 0.4504
+      "rho_rev_adj": 0.5764,
+      "rho_z_east": 0.3253,
+      "rho_mal_leakage": 0.2192,
+      "balanced_mean_rho": 0.4508
     },
     {
       "w_gemini": 0.4,
       "w_qwen": 0.6,
       "rho_rev_adj": 0.5891,
-      "rho_z_east": 0.3067,
-      "rho_mal_leakage": 0.1988,
-      "balanced_mean_rho": 0.4479
+      "rho_z_east": 0.3085,
+      "rho_mal_leakage": 0.1997,
+      "balanced_mean_rho": 0.4488
     },
     {
       "w_gemini": 0.5,
       "w_qwen": 0.5,
-      "rho_rev_adj": 0.5974,
-      "rho_z_east": 0.2902,
-      "rho_mal_leakage": 0.1804,
-      "balanced_mean_rho": 0.4438
+      "rho_rev_adj": 0.5972,
+      "rho_z_east": 0.2919,
+      "rho_mal_leakage": 0.1814,
+      "balanced_mean_rho": 0.4446
     },
     {
       "w_gemini": 0.6,
       "w_qwen": 0.4,
-      "rho_rev_adj": 0.6028,
-      "rho_z_east": 0.2727,
-      "rho_mal_leakage": 0.1634,
-      "balanced_mean_rho": 0.4377
+      "rho_rev_adj": 0.6025,
+      "rho_z_east": 0.2742,
+      "rho_mal_leakage": 0.1641,
+      "balanced_mean_rho": 0.4384
     },
     {
       "w_gemini": 0.7,
       "w_qwen": 0.3,
       "rho_rev_adj": 0.6034,
-      "rho_z_east": 0.2544,
-      "rho_mal_leakage": 0.1456,
-      "balanced_mean_rho": 0.4289
+      "rho_z_east": 0.2557,
+      "rho_mal_leakage": 0.1463,
+      "balanced_mean_rho": 0.4295
     },
     {
       "w_gemini": 0.8,
       "w_qwen": 0.2,
-      "rho_rev_adj": 0.6016,
-      "rho_z_east": 0.238,
-      "rho_mal_leakage": 0.1297,
-      "balanced_mean_rho": 0.4198
+      "rho_rev_adj": 0.6014,
+      "rho_z_east": 0.2395,
+      "rho_mal_leakage": 0.1307,
+      "balanced_mean_rho": 0.4204
     },
     {
       "w_gemini": 0.9,
       "w_qwen": 0.1,
-      "rho_rev_adj": 0.5976,
-      "rho_z_east": 0.2209,
-      "rho_mal_leakage": 0.1135,
-      "balanced_mean_rho": 0.4093
+      "rho_rev_adj": 0.5975,
+      "rho_z_east": 0.2221,
+      "rho_mal_leakage": 0.1145,
+      "balanced_mean_rho": 0.4098
     },
     {
       "w_gemini": 1.0,
       "w_qwen": 0.0,
-      "rho_rev_adj": 0.5922,
-      "rho_z_east": 0.2038,
-      "rho_mal_leakage": 0.0974,
-      "balanced_mean_rho": 0.398
+      "rho_rev_adj": 0.5918,
+      "rho_z_east": 0.2053,
+      "rho_mal_leakage": 0.0992,
+      "balanced_mean_rho": 0.3986
     }
   ],
   "recommendation": "ADOPT_W_30"

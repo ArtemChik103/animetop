@@ -1,60 +1,60 @@
 {
-  "reading_titles_with_absa": 244,
-  "paired_source_vs_anime_absa": 108,
-  "global_cross_corpus_shift": -0.97,
+  "reading_titles_with_absa": 334,
+  "paired_source_vs_anime_absa": 147,
+  "global_cross_corpus_shift": -0.942,
   "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift or mean_z_anime_minus_source (within-corpus z-scored) to isolate true axis-level adaptation differences.",
   "axis_comparison": [
     {
       "pair": "plot_vs_plot",
       "source_axis": "plot",
       "anime_axis": "plot",
-      "n_pairs": 107,
-      "mean_anime_minus_source": -1.008,
-      "relative_vs_corpus_shift": -0.039,
-      "mean_z_anime_minus_source": 0.177,
-      "z_anime_wins": 64,
-      "z_source_wins": 38,
-      "anime_wins": 7,
-      "source_wins": 95
+      "n_pairs": 144,
+      "mean_anime_minus_source": -0.955,
+      "relative_vs_corpus_shift": -0.013,
+      "mean_z_anime_minus_source": 0.243,
+      "z_anime_wins": 89,
+      "z_source_wins": 47,
+      "anime_wins": 10,
+      "source_wins": 129
     },
     {
       "pair": "characters_vs_characters",
       "source_axis": "characters",
       "anime_axis": "characters",
-      "n_pairs": 105,
-      "mean_anime_minus_source": -1.299,
-      "relative_vs_corpus_shift": -0.33,
-      "mean_z_anime_minus_source": 0.128,
-      "z_anime_wins": 60,
-      "z_source_wins": 41,
+      "n_pairs": 143,
+      "mean_anime_minus_source": -1.257,
+      "relative_vs_corpus_shift": -0.315,
+      "mean_z_anime_minus_source": 0.199,
+      "z_anime_wins": 85,
+      "z_source_wins": 49,
       "anime_wins": 4,
-      "source_wins": 100
+      "source_wins": 138
     },
     {
       "pair": "pacing_vs_pacing",
       "source_axis": "pacing",
       "anime_axis": "pacing",
-      "n_pairs": 84,
-      "mean_anime_minus_source": -0.531,
-      "relative_vs_corpus_shift": 0.439,
-      "mean_z_anime_minus_source": 0.008,
-      "z_anime_wins": 44,
-      "z_source_wins": 37,
-      "anime_wins": 19,
-      "source_wins": 61
+      "n_pairs": 110,
+      "mean_anime_minus_source": -0.476,
+      "relative_vs_corpus_shift": 0.466,
+      "mean_z_anime_minus_source": 0.021,
+      "z_anime_wins": 56,
+      "z_source_wins": 50,
+      "anime_wins": 26,
+      "source_wins": 80
     },
     {
       "pair": "animation_vs_art",
       "source_axis": "art",
       "anime_axis": "animation",
-      "n_pairs": 57,
-      "mean_anime_minus_source": -0.936,
-      "relative_vs_corpus_shift": 0.033,
-      "mean_z_anime_minus_source": 0.135,
-      "z_anime_wins": 31,
-      "z_source_wins": 21,
+      "n_pairs": 79,
+      "mean_anime_minus_source": -0.995,
+      "relative_vs_corpus_shift": -0.054,
+      "mean_z_anime_minus_source": 0.033,
+      "z_anime_wins": 39,
+      "z_source_wins": 31,
       "anime_wins": 3,
-      "source_wins": 51
+      "source_wins": 71
     }
   ],
   "biggest_source_wins": [
@@ -69,12 +69,12 @@
         "pacing_vs_pacing": -2.46
       },
       "z_deltas": {
-        "plot_vs_plot": -2.177,
-        "characters_vs_characters": -2.455,
-        "pacing_vs_pacing": -2.677
+        "plot_vs_plot": -2.222,
+        "characters_vs_characters": -2.523,
+        "pacing_vs_pacing": -2.748
       },
       "mean_delta": -2.763,
-      "mean_z_delta": -2.436
+      "mean_z_delta": -2.498
     },
     {
       "id": 33031,
@@ -86,11 +86,25 @@
         "pacing_vs_pacing": -1.88
       },
       "z_deltas": {
-        "plot_vs_plot": -2.302,
-        "pacing_vs_pacing": -2.054
+        "plot_vs_plot": -2.364,
+        "pacing_vs_pacing": -2.106
       },
       "mean_delta": -2.38,
-      "mean_z_delta": -2.178
+      "mean_z_delta": -2.235
+    },
+    {
+      "id": 30658,
+      "en": "Blade of the Immortal",
+      "cat": "manga",
+      "anime_mal_id": 39806,
+      "deltas": {
+        "animation_vs_art": -2.36
+      },
+      "z_deltas": {
+        "animation_vs_art": -2.39
+      },
+      "mean_delta": -2.36,
+      "mean_z_delta": -2.39
     },
     {
       "id": 87284,
@@ -102,11 +116,11 @@
         "characters_vs_characters": -2.33
       },
       "z_deltas": {
-        "plot_vs_plot": -1.457,
-        "characters_vs_characters": -1.484
+        "plot_vs_plot": -1.503,
+        "characters_vs_characters": -1.512
       },
       "mean_delta": -2.295,
-      "mean_z_delta": -1.47
+      "mean_z_delta": -1.507
     },
     {
       "id": 98263,
@@ -120,13 +134,13 @@
         "animation_vs_art": -1.32
       },
       "z_deltas": {
-        "plot_vs_plot": -1.796,
-        "characters_vs_characters": -1.718,
-        "pacing_vs_pacing": -3.073,
-        "animation_vs_art": 0.062
+        "plot_vs_plot": -1.825,
+        "characters_vs_characters": -1.766,
+        "pacing_vs_pacing": -3.144,
+        "animation_vs_art": 0.007
       },
       "mean_delta": -2.243,
-      "mean_z_delta": -1.631
+      "mean_z_delta": -1.682
     },
     {
       "id": 107279,
@@ -139,32 +153,12 @@
         "pacing_vs_pacing": -1.45
       },
       "z_deltas": {
-        "plot_vs_plot": -1.844,
-        "characters_vs_characters": -2.152,
-        "pacing_vs_pacing": -0.94
+        "plot_vs_plot": -1.873,
+        "characters_vs_characters": -2.2,
+        "pacing_vs_pacing": -1.01
       },
       "mean_delta": -2.23,
-      "mean_z_delta": -1.645
-    },
-    {
-      "id": 31706,
-      "en": "JoJo's Bizarre Adventure: Part 7–Steel Ball Run",
-      "cat": "manga",
-      "anime_mal_id": 61469,
-      "deltas": {
-        "plot_vs_plot": -1.99,
-        "characters_vs_characters": -2.83,
-        "pacing_vs_pacing": -1.3,
-        "animation_vs_art": -2.26
-      },
-      "z_deltas": {
-        "plot_vs_plot": -0.879,
-        "characters_vs_characters": -1.951,
-        "pacing_vs_pacing": -0.682,
-        "animation_vs_art": -2.027
-      },
-      "mean_delta": -2.095,
-      "mean_z_delta": -1.385
+      "mean_z_delta": -1.694
     }
   ],
   "biggest_anime_upgrades": [
@@ -179,12 +173,12 @@
         "pacing_vs_pacing": 3.88
       },
       "z_deltas": {
-        "plot_vs_plot": 4.993,
-        "characters_vs_characters": 5.127,
-        "pacing_vs_pacing": 4.483
+        "plot_vs_plot": 5.289,
+        "characters_vs_characters": 5.505,
+        "pacing_vs_pacing": 4.597
       },
       "mean_delta": 3.79,
-      "mean_z_delta": 4.868
+      "mean_z_delta": 5.13
     },
     {
       "id": 98544,
@@ -195,10 +189,10 @@
         "characters_vs_characters": 1.88
       },
       "z_deltas": {
-        "characters_vs_characters": 2.613
+        "characters_vs_characters": 2.91
       },
       "mean_delta": 1.88,
-      "mean_z_delta": 2.613
+      "mean_z_delta": 2.91
     },
     {
       "id": 85143,
@@ -212,13 +206,13 @@
         "animation_vs_art": 2.57
       },
       "z_deltas": {
-        "plot_vs_plot": 0.567,
-        "characters_vs_characters": 0.382,
-        "pacing_vs_pacing": 0.478,
-        "animation_vs_art": 4.164
+        "plot_vs_plot": 0.652,
+        "characters_vs_characters": 0.517,
+        "pacing_vs_pacing": 0.528,
+        "animation_vs_art": 4.38
       },
       "mean_delta": 0.692,
-      "mean_z_delta": 1.398
+      "mean_z_delta": 1.519
     },
     {
       "id": 74227,
@@ -231,12 +225,12 @@
         "pacing_vs_pacing": 2.31
       },
       "z_deltas": {
-        "plot_vs_plot": 1.308,
-        "characters_vs_characters": 1.082,
-        "pacing_vs_pacing": 2.906
+        "plot_vs_plot": 1.36,
+        "characters_vs_characters": 1.135,
+        "pacing_vs_pacing": 2.965
       },
       "mean_delta": 0.647,
-      "mean_z_delta": 1.765
+      "mean_z_delta": 1.82
     },
     {
       "id": 30042,
@@ -250,13 +244,13 @@
         "animation_vs_art": -0.45
       },
       "z_deltas": {
-        "plot_vs_plot": 1.955,
-        "characters_vs_characters": 3.003,
-        "pacing_vs_pacing": 1.618,
-        "animation_vs_art": 0.573
+        "plot_vs_plot": 2.056,
+        "characters_vs_characters": 3.178,
+        "pacing_vs_pacing": 1.602,
+        "animation_vs_art": 0.613
       },
       "mean_delta": 0.587,
-      "mean_z_delta": 1.787
+      "mean_z_delta": 1.862
     },
     {
       "id": 44893,
@@ -269,12 +263,12 @@
         "pacing_vs_pacing": 0.69
       },
       "z_deltas": {
-        "plot_vs_plot": 1.764,
-        "characters_vs_characters": 1.901,
-        "pacing_vs_pacing": 1.805
+        "plot_vs_plot": 1.766,
+        "characters_vs_characters": 1.914,
+        "pacing_vs_pacing": 1.78
       },
       "mean_delta": 0.19,
-      "mean_z_delta": 1.823
+      "mean_z_delta": 1.82
     }
   ]
 }

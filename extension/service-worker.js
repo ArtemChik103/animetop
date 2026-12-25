@@ -1,7 +1,7 @@
 const API_BASE = 'https://artemchik103.github.io/animetop/api/v1';
 const READING_LOOKUP_URL = 'https://artemchik103.github.io/animetop/data/reading_lookup.json';
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
-const SCHEMA_VERSION = 10;
+const SCHEMA_VERSION = 11;
 
 async function fetchAndCacheData(force = false) {
   const stored = await chrome.storage.local.get([

@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.1.0
-// @description  Honest CQI v2.1 overlay: anime + Reading Edition (MAL, AniList, Shikimori & MangaDex) with 5D ABSA mini-bars, why_loved, source-beats-anime hints, + Backlog & + Reading List.
+// @version      2.2.0
+// @description  Honest CQI v2.2 overlay: anime + Reading Edition (MAL, AniList, Shikimori & MangaDex) with Era Percentile badges, 5D ABSA mini-bars, why_loved, Compare-with-Source links, + Backlog & + Reading List.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -228,6 +228,35 @@
         card.innerHTML = buildCardHtml(malId, entry, false, detail);
         card.querySelector('.close')?.addEventListener('click', () => host.remove());
       }
+    }
+    const detYear = Number(detailCache.get(malId)?.year || entry?.y || 0);
+    if (detYear >= 1970 && detYear <= 2026 && cachedLookup && document.body.contains(host)) {
+      const dec0 = Math.floor(detYear / 10) * 10;
+      const decScores = Object.values(cachedLookup)
+        .filter((e) => e && Number(e.y || 0) >= dec0 && Number(e.y || 0) <= dec0 + 9 && Number(e.cqi || 0) > 0)
+        .map((e) => Number(e.cqi));
+      const myScore = Number(entry?.cqi || 0);
+      if (decScores.length >= 10 && myScore > 0) {
+        const beat = decScores.filter((v) => v <= myScore).length;
+        const pct = Math.max(1, Math.min(99, Math.round((1 - beat / decScores.length) * 100)));
+        const eBadge = document.createElement('div');
+        eBadge.textContent = activeLang === 'en' ? `Top ${pct}% of ${dec0}s (n=${decScores.length})` : `Топ-${pct}% ${dec0}-х (n=${decScores.length})`;
+        eBadge.style.cssText = 'margin-top:6px;display:inline-block;padding:2px 7px;border-radius:999px;background:#1e1b4b;border:1px solid #6366f1;color:#c7d2fe;font-size:10px;font-weight:700;';
+        card.appendChild(eBadge);
+      }
+    }
+    const srcInfo = cachedReadingLookup?.by_anime?.[String(malId)];
+    if (srcInfo && document.body.contains(host)) {
+      const sBox = document.createElement('a');
+      sBox.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}reading/${srcInfo.id}/`;
+      sBox.target = '_blank';
+      sBox.rel = 'noopener noreferrer';
+      const diffTxt = Number(srcInfo.d || 0) < 0 ? `${Math.abs(Number(srcInfo.d)).toFixed(2)} higher` : `CQI ${Number(srcInfo.cqi).toFixed(2)}`;
+      sBox.textContent = activeLang === 'en'
+        ? `→ Compare with Source (${srcInfo.cat}): ${diffTxt}`
+        : `→ Сравнить с первоисточником (${srcInfo.cat}): ${Number(srcInfo.d || 0) < 0 ? `выше на +${Math.abs(Number(srcInfo.d)).toFixed(2)}` : `CQI ${Number(srcInfo.cqi).toFixed(2)}`}`;
+      sBox.style.cssText = 'display:block;margin-top:6px;padding:4px 8px;border-radius:8px;background:#451a03;border:1px solid #f59e0b;color:#fde68a;font-size:10px;font-weight:700;text-decoration:none;';
+      card.appendChild(sBox);
     }
   }
 
@@ -544,9 +573,9 @@
   }
 
   async function loadData(force = false) {
-    const saved = GM_getValue('cqi_cache_v7', null);
+    const saved = GM_getValue('cqi_cache_v8', null);
     const now = Date.now();
-    if (!force && saved && now - saved.ts < CACHE_TTL_MS && saved.lookup && saved.eastLookup && saved.readingLookup?.mangadex) {
+    if (!force && saved && now - saved.ts < CACHE_TTL_MS && saved.lookup && saved.eastLookup && saved.readingLookup?.mangadex && saved.readingLookup?.by_anime) {
       cachedLookup = saved.lookup; cachedAlLookup = saved.alLookup || {}; cachedEastLookup = saved.eastLookup; cachedReadingLookup = saved.readingLookup;
       return true;
     }
@@ -554,10 +583,10 @@
       gmFetchJson(`${API_BASE}/lookup.json`),
       gmFetchJson(`${API_BASE}/anilist-lookup.json`).catch(() => ({})),
       gmFetchJson(`${API_BASE}/east-lookup.json`).catch(() => ({ bangumi: {}, anidb: {}, filmarks: {} })),
-      gmFetchJson(`${SITE_BASE}/data/reading_lookup.json`).catch(() => ({ mal: {}, anilist: {}, mangadex: {} })),
+      gmFetchJson(`${SITE_BASE}/data/reading_lookup.json`).catch(() => ({ mal: {}, anilist: {}, mangadex: {}, by_anime: {} })),
     ]);
     cachedLookup = lookup; cachedAlLookup = alLookup; cachedEastLookup = eastLookup; cachedReadingLookup = readingLookup;
-    GM_setValue('cqi_cache_v7', { ts: now, lookup, alLookup, eastLookup, readingLookup });
+    GM_setValue('cqi_cache_v8', { ts: now, lookup, alLookup, eastLookup, readingLookup });
     return true;
   }
 

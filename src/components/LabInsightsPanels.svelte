@@ -25,7 +25,7 @@
 <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <h2 class="text-base sm:text-lg font-black text-white">
-      {lang === 'en' ? 'v1.16 Research Audits & Health Matrix' : 'Аудиты v1.16 и матрица здоровья данных'}
+      {lang === 'en' ? 'Research Audits & Health Matrix' : 'Научные аудиты и матрица здоровья данных'}
     </h2>
     <div class="flex flex-wrap gap-1.5 text-xs">
       {#each [
@@ -74,6 +74,28 @@
           </tbody>
         </table>
       </div>
+      {#if (shrinkage.methods || []).length >= 2}
+        {@const ms = shrinkage.methods}
+        {@const sx = (v) => 170 + ((Math.max(-0.004, Math.min(0.008, v)) + 0.004) / 0.012) * 320}
+        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 overflow-x-auto">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+            {lang === 'en' ? 'Δρ vs Flat rev_adj (95% bootstrap CI)' : 'Δρ к плоскому rev_adj (95% bootstrap CI)'}
+          </div>
+          <svg viewBox="0 0 530 {ms.length * 24 + 24}" class="w-full max-w-[600px] h-auto" role="img" aria-label="Empirical Bayes shrinkage 95% bootstrap CI chart">
+            <line x1={sx(0)} x2={sx(0)} y1="4" y2={ms.length * 24 + 6} stroke="#64748b" stroke-dasharray="3 3" stroke-width="1" />
+            {#each ms as m, idx (m.id)}
+              {@const y = idx * 24 + 16}
+              {@const lo = Number(m.vs_flat_rev?.ci95_low ?? 0)}
+              {@const hi = Number(m.vs_flat_rev?.ci95_high ?? 0)}
+              {@const pt = Number(m.vs_flat_rev?.delta_rho ?? 0)}
+              <text x="164" y={y + 3} text-anchor="end" fill="#cbd5e1" font-size="9" font-family="monospace">{m.id}</text>
+              <line x1={sx(lo)} x2={sx(hi)} y1={y} y2={y} stroke={m.vs_flat_rev?.sig95 ? '#34d399' : '#64748b'} stroke-width="2" />
+              <circle cx={sx(pt)} cy={y} r="3.5" fill={m.id === shrinkage.best_east_blind_id ? '#22d3ee' : (m.vs_flat_rev?.sig95 ? '#34d399' : '#cbd5e1')} />
+              <text x="524" y={y + 3} text-anchor="end" fill={pt >= 0 ? '#6ee7b7' : '#fda4af'} font-size="9" font-family="monospace">{pt >= 0 ? '+' : ''}{pt.toFixed(4)}</text>
+            {/each}
+          </svg>
+        </div>
+      {/if}
       {#if shrinkage.temporal_split_2022_to_2023plus}
         {@const ts = shrinkage.temporal_split_2022_to_2023plus}
         <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3 font-mono text-[11px] text-slate-300">
