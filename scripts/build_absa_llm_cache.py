@@ -27,6 +27,7 @@ CACHE_PATH = os.path.join(BASE_DIR, "data", "absa_llm_cache.json")
 REV_PATH = os.path.join(BASE_DIR, "data", "full_aggregated_reviews.json")
 HIST_REV_PATH = os.path.join(BASE_DIR, "data", "historical_reviews_cache.json")
 AL_SUPP_REV_PATH = os.path.join(BASE_DIR, "data", "anilist_reviews_supplement.json")
+JIKAN_SUPP_REV_PATH = os.path.join(BASE_DIR, "data", "jikan_reviews_supplement.json")
 
 SYSTEM_PROMPT = (
     "You are an objective anime critic scoring aspects strictly from the provided real user reviews "
@@ -320,6 +321,13 @@ def main() -> None:
     if isinstance(al_by_mal, dict):
         for mid, revs in al_by_mal.items():
             if mid not in rev_map and isinstance(revs, list):
+                txts = select_balanced_reviews(revs, max_chars=650)
+                if txts:
+                    rev_map[mid] = txts
+    jikan_supp = _load_json(JIKAN_SUPP_REV_PATH, {})
+    if isinstance(jikan_supp, dict):
+        for mid, revs in jikan_supp.items():
+            if mid not in rev_map and isinstance(revs, list) and revs:
                 txts = select_balanced_reviews(revs, max_chars=650)
                 if txts:
                     rev_map[mid] = txts

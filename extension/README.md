@@ -4,7 +4,9 @@ Lightweight Manifest V3 browser extension that shows **Honest CQI**, `Δ vs MAL`
 
 - `https://myanimelist.net/anime/*`
 - `https://shikimori.one/animes/*` / `https://shikimori.me/animes/*`
-- `https://anilist.co/anime/*` (including SPA navigation)
+- `https://anilist.co/anime/*` & `/manga/*` (including SPA navigation)
+- `https://mangadex.org/title/*` (Reading Edition overlay + `+ Reading List` quick-add)
+- `https://bangumi.tv/subject/*`, `https://anidb.net/anime/*`, `https://filmarks.com/*`
 
 Data comes from the static, zero-tracking GitHub Pages API:
 `https://artemchik103.github.io/animetop/api/v1/lookup.json` (cached locally for 12 hours).

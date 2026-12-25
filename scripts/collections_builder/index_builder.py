@@ -149,6 +149,29 @@ def build_catalog_indices(
 
     catalog_lite = []
     for x in catalog_index:
+        raw_ps = x.get("preset_scores") or {}
+        lite_ps: Dict[str, Dict[str, Any]] = {}
+        for pk, pv in raw_ps.items():
+            if pk == "curator" or not isinstance(pv, dict):
+                continue
+            cr = pv.get("cqi_rank")
+            cqi_v = pv.get("cqi")
+            dl = pv.get("delta")
+            p_ent: Dict[str, Any] = {}
+            if cr is not None:
+                p_ent["cqi_rank"] = round(float(cr), 3)
+            if cqi_v is not None and (cr is None or abs(float(cqi_v) - float(cr)) > 1e-4):
+                p_ent["cqi"] = round(float(cqi_v), 3)
+            if dl is not None:
+                p_ent["delta"] = round(float(dl), 3)
+            if p_ent:
+                lite_ps[pk] = p_ent
+        raw_asp = x.get("aspects")
+        lite_asp = (
+            {k: round(float(v), 2) for k, v in raw_asp.items() if isinstance(v, (int, float))}
+            if isinstance(raw_asp, dict)
+            else raw_asp
+        )
         row_lite: Dict[str, Any] = {
             "id": x.get("id"),
             "mal_id": x.get("mal_id"),
@@ -171,9 +194,8 @@ def build_catalog_indices(
             "rev_adj": x.get("rev_adj"),
             "poster": x.get("poster") or "",
             "genre_z": x.get("genre_z"),
-            "aspects": x.get("aspects"),
+            "aspects": lite_asp,
             "collections": x.get("collections") or [x.get("collection_id")],
-            "preset_scores": x.get("preset_scores") or {},
             "east_z": (x.get("cultural") or {}).get("z_east"),
             "west_z": (x.get("cultural") or {}).get("z_west"),
             "cultural_lite": {
@@ -183,6 +205,8 @@ def build_catalog_indices(
                 "zs": (x.get("cultural") or {}).get("z_scores") or {},
             },
         }
+        if lite_ps:
+            row_lite["preset_scores"] = lite_ps
         # Omit falsy/empty optional keys cleanly (frontend reads `|| ''`, `|| []`, `Boolean(...)`)
         for bk in ("is_donghua", "is_hidden_gem", "is_mv_or_short"):
             if x.get(bk):
@@ -197,7 +221,7 @@ def build_catalog_indices(
             row_lite["tags_top"] = x["tags_top"][:6]
         if x.get("why_loved"):
             row_lite["why_loved"] = x["why_loved"]
-        if x.get("why_loved_en"):
+        if x.get("why_loved_en") and x.get("why_loved_en") != x.get("why_loved"):
             row_lite["why_loved_en"] = x["why_loved_en"]
         if x.get("similar_to"):
             row_lite["similar_to"] = x["similar_to"][:4]
@@ -220,23 +244,25 @@ def build_catalog_indices(
     search_index = []
     for x in catalog_index:
         sr: Dict[str, Any] = {
-            "id": x.get("id"),
-            "mal_id": x.get("mal_id"),
+            "id": x.get("mal_id") or x.get("id"),
             "en": x.get("en"),
-            "ru": x.get("ru") or "",
-            "year": x.get("year"),
-            "cqi_rank": x.get("cqi_rank"),
         }
+        if x.get("ru") and x.get("ru") != x.get("en"):
+            sr["ru"] = x["ru"]
+        if x.get("year"):
+            sr["y"] = x["year"]
+        if x.get("cqi_rank") is not None:
+            sr["c"] = round(float(x["cqi_rank"]), 2)
         if x.get("studio") and x.get("studio") != "Unknown":
-            sr["studio"] = x["studio"]
+            sr["s"] = x["studio"]
         if x.get("genres"):
-            sr["genres"] = x["genres"][:4]
+            sr["g"] = x["genres"][:4]
         if x.get("tropes"):
-            sr["tropes"] = x["tropes"][:4]
+            sr["t"] = x["tropes"][:4]
         if x.get("tags_top"):
-            sr["tags_top"] = x["tags_top"][:4]
+            sr["k"] = x["tags_top"][:4]
         if x.get("similar_to"):
-            sr["similar_to"] = x["similar_to"][:2]
+            sr["m"] = x["similar_to"][:2]
         search_index.append(sr)
     search_idx_path = os.path.join(base_dir, "public", "data", "search_index.json")
     dump_json_fast(search_idx_path, search_index, pretty=False)

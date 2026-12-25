@@ -1,0 +1,224 @@
+"""
+Blind 2-model ABSA pipeline for Reading Edition (manga, light novels, manhwa, manhua, web novels).
+Scores strictly from real AniList reviews in data/reading_reviews_anilist.json (ZERO ref score anchoring!):
+  - Axes: plot, art, worldbuilding, characters, pacing (1.0-10.0 or null)
+  - Russian summary: why_loved, main_complaint
+  - English summary: why_loved_en (from Gemini pass)
+
+Model A: Groq qwen/qwen3.8-27b (multi-key concurrent)
+Model B: Google gemini-3.5-flash-lite (blind independent scorer + EN summary)
+Saves: data/reading_absa_cache.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from typing import Any, Dict, Optional
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(BASE_DIR, "scripts"))
+from build_absa_llm_cache import _load_dotenv, _load_keys, select_balanced_reviews  # noqa: E402
+
+READING_PATH = os.path.join(BASE_DIR, "public", "data", "reading_catalog.json")
+REV_PATH = os.path.join(BASE_DIR, "data", "reading_reviews_anilist.json")
+CACHE_PATH = os.path.join(BASE_DIR, "data", "reading_absa_cache.json")
+AXES = ("plot", "art", "worldbuilding", "characters", "pacing")
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+
+SYSTEM_PROMPT = (
+    "You are an objective manga/novel critic scoring aspects strictly from real user reviews "
+    "on a 1.0 to 10.0 scale (7.0 = solid, 8.0 = good, 9.0 = outstanding; DO NOT use 1-5 scale). "
+    "Return null if reviews do NOT meaningfully discuss an axis. "
+    "Write concise Russian 'why_loved' and 'main_complaint' (1 short sentence each) AND English 'why_loved_en'. "
+    "Return ONLY valid JSON: "
+    '{"results":{"<id>":{"aspects":{"plot":float|null,"art":float|null,"worldbuilding":float|null,"characters":float|null,"pacing":float|null},'
+    '"why_loved":string,"main_complaint":string,"why_loved_en":string}}}'
+)
+
+
+def _clean_asp(raw: Any) -> Dict[str, Optional[float]]:
+    out: Dict[str, Optional[float]] = {}
+    d = raw if isinstance(raw, dict) else {}
+    for k in AXES:
+        v = d.get(k)
+        if v is None:
+            out[k] = None
+        else:
+            try:
+                out[k] = round(max(1.0, min(10.0, float(v))), 2)
+            except (TypeError, ValueError):
+                out[k] = None
+    return out
+
+
+def _call_openai_batch(url: str, model: str, api_key: str, prompt: str) -> Dict[str, Any]:
+    body = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": prompt},
+        ],
+        "temperature": 0.1,
+        "max_tokens": 1800,
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}", "User-Agent": "AnimeTop/1.20"},
+    )
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=55) as r:
+                txt = json.loads(r.read().decode("utf-8"))["choices"][0]["message"]["content"]
+            m = re.search(r"\{.*\}", txt, re.S)
+            parsed = json.loads(m.group(0) if m else txt)
+            return parsed.get("results") if isinstance(parsed.get("results"), dict) else {}
+        except urllib.error.HTTPError as he:
+            if he.code in (429, 500, 502, 503) and attempt < 2:
+                time.sleep(6.0 * (attempt + 1))
+                continue
+            raise
+        except Exception:
+            if attempt >= 2:
+                raise
+            time.sleep(3.0)
+    return {}
+
+
+def _call_gemini_batch(api_key: str, prompt: str) -> Dict[str, Any]:
+    body = {
+        "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1},
+    }
+    req = urllib.request.Request(
+        GEMINI_URL,
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+    )
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                txt = json.loads(r.read().decode("utf-8"))["candidates"][0]["content"]["parts"][0]["text"]
+            m = re.search(r"\{.*\}", txt, re.S)
+            parsed = json.loads(m.group(0) if m else txt)
+            return parsed.get("results") if isinstance(parsed.get("results"), dict) else {}
+        except urllib.error.HTTPError as he:
+            if he.code in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(4.0 * (attempt + 1))
+                continue
+            raise
+        except Exception:
+            if attempt >= 3:
+                raise
+            time.sleep(3.0)
+    return {}
+
+
+def _save(cache: Dict[str, Any]) -> None:
+    tmp = CACHE_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, CACHE_PATH)
+
+
+def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    _load_dotenv()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int, default=200)
+    ap.add_argument("--batch-size", type=int, default=4)
+    args = ap.parse_args()
+
+    if not os.path.exists(REV_PATH):
+        print(f"Missing {REV_PATH}; run fetch_reading_reviews_anilist.py first.")
+        return
+    rev_cache = json.load(open(REV_PATH, encoding="utf-8"))
+    items = json.load(open(READING_PATH, encoding="utf-8"))
+    by_id = {str(x["id"]): x for x in items}
+    cache: Dict[str, Any] = json.load(open(CACHE_PATH, encoding="utf-8")) if os.path.exists(CACHE_PATH) else {}
+
+    url, model, q_keys = _load_keys()
+    gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not q_keys and not gem_key:
+        print("No Groq or Gemini API key configured.", file=sys.stderr)
+        sys.exit(1)
+
+    targets = [
+        rid for rid, revs in rev_cache.items()
+        if rid in by_id and isinstance(revs, list) and revs
+        and (rid not in cache or (gem_key and "gemini" not in (cache[rid].get("models") or [])))
+    ][: args.limit]
+    print(f"Reading 2M ABSA: cached={len(cache)}, targeting={len(targets)} (qwen_keys={len(q_keys)}, gemini={bool(gem_key)})", flush=True)
+
+    bs = max(1, args.batch_size)
+    ok_q = 0
+    ok_g = 0
+    for i in range(0, len(targets), bs):
+        batch = targets[i : i + bs]
+        sections = []
+        for rid in batch:
+            it = by_id[rid]
+            revs_txt = "\n---\n".join(select_balanced_reviews(rev_cache[rid], max_chars=480)[:5])[:1900]
+            sections.append(f"=== ID: {rid} | Title: {it.get('en')} | Category: {it.get('reading_category')} | Genres: {', '.join(it.get('genres') or [])} ===\n{revs_txt}")
+        prompt = "\n\n".join(sections)
+
+        q_res: Dict[str, Any] = {}
+        if q_keys and any(rid not in cache or "qwen" not in (cache[rid].get("models") or []) for rid in batch):
+            try:
+                q_res = _call_openai_batch(url, model, q_keys[(i // bs) % len(q_keys)], prompt)
+            except Exception as exc:
+                print(f"  [WARN] Qwen batch {i // bs + 1}: {exc}", flush=True)
+
+        g_res: Dict[str, Any] = {}
+        if gem_key:
+            try:
+                g_res = _call_gemini_batch(gem_key, prompt)
+            except Exception as exc:
+                print(f"  [WARN] Gemini batch {i // bs + 1}: {exc}", flush=True)
+
+        for rid in batch:
+            ent = dict(cache.get(rid) or {})
+            models = set(ent.get("models") or [])
+            if rid in q_res and isinstance(q_res[rid], dict):
+                ent["qwen"] = _clean_asp(q_res[rid].get("aspects"))
+                ent["why_loved"] = ent.get("why_loved") or str(q_res[rid].get("why_loved") or "").strip()[:220]
+                ent["main_complaint"] = ent.get("main_complaint") or str(q_res[rid].get("main_complaint") or "").strip()[:220]
+                ent["why_loved_en"] = ent.get("why_loved_en") or str(q_res[rid].get("why_loved_en") or "").strip()[:220]
+                models.add("qwen")
+                ok_q += 1
+            if rid in g_res and isinstance(g_res[rid], dict):
+                ent["gemini"] = _clean_asp(g_res[rid].get("aspects"))
+                ent["why_loved"] = str(g_res[rid].get("why_loved") or ent.get("why_loved") or "").strip()[:220]
+                ent["main_complaint"] = str(g_res[rid].get("main_complaint") or ent.get("main_complaint") or "").strip()[:220]
+                ent["why_loved_en"] = str(g_res[rid].get("why_loved_en") or ent.get("why_loved_en") or "").strip()[:220]
+                models.add("gemini")
+                ok_g += 1
+            if models:
+                # Blend non-null axes across available models
+                asp_out: Dict[str, Optional[float]] = {}
+                for ax in AXES:
+                    vals = [float(ent[m][ax]) for m in ("qwen", "gemini") if m in ent and isinstance(ent[m], dict) and ent[m].get(ax) is not None]
+                    asp_out[ax] = round(sum(vals) / len(vals), 2) if vals else None
+                ent["aspects"] = asp_out
+                ent["models"] = sorted(models)
+                ent["ref_score_omitted"] = True
+                cache[rid] = ent
+        _save(cache)
+        print(f"  Batch {i // bs + 1}/{(len(targets) + bs - 1) // bs}: qwen+{len(q_res)} gem+{len(g_res)} (cached={len(cache)})", flush=True)
+        time.sleep(1.5)
+
+    print(f"[OK] Reading ABSA done: qwen={ok_q}, gemini={ok_g}, total_cached={len(cache)} -> {CACHE_PATH}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

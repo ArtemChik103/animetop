@@ -1,7 +1,7 @@
 const API_BASE = 'https://artemchik103.github.io/animetop/api/v1';
 const READING_LOOKUP_URL = 'https://artemchik103.github.io/animetop/data/reading_lookup.json';
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
-const SCHEMA_VERSION = 8;
+const SCHEMA_VERSION = 9;
 
 async function fetchAndCacheData(force = false) {
   const stored = await chrome.storage.local.get([
@@ -25,7 +25,7 @@ async function fetchAndCacheData(force = false) {
   const now = Date.now();
   const hasValidAl = stored.alLookup && Object.keys(stored.alLookup).length > 50;
   const hasValidEast = stored.eastLookup && stored.eastLookup.bangumi && Object.keys(stored.eastLookup.bangumi).length > 50;
-  const hasValidReading = stored.readingLookup && stored.readingLookup.mal && Object.keys(stored.readingLookup.mal).length > 20;
+  const hasValidReading = stored.readingLookup && stored.readingLookup.mal && Object.keys(stored.readingLookup.mal).length > 20 && stored.readingLookup.mangadex;
   if (
     !force &&
     stored.schemaVersion === SCHEMA_VERSION &&
@@ -63,7 +63,7 @@ async function fetchAndCacheData(force = false) {
   const lookup = await lookupRes.json();
   const alLookup = alRes.ok ? await alRes.json() : {};
   const eastLookup = eastRes.ok ? await eastRes.json() : { bangumi: {}, anidb: {}, filmarks: {} };
-  const readingLookup = readingRes.ok ? await readingRes.json() : { mal: {}, anilist: {} };
+  const readingLookup = readingRes.ok ? await readingRes.json() : { mal: {}, anilist: {}, mangadex: {} };
   await chrome.storage.local.set({
     cqiLookup: lookup,
     alLookup,

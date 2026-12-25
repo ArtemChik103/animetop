@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AnimeTop — Honest CQI Overlay",
-  "version": "1.9.0",
-  "description": "Honest CQI v1.9 overlay: anime + Reading Edition (manga/LN/manhwa/manhua/web novels) badges on MAL, AniList & Shikimori, card-grid hover preview, + Backlog sync, 4 presets & 5D ABSA mini-charts.",
+  "version": "2.0.0",
+  "description": "Honest CQI v2.0 overlay: anime + Reading Edition (MAL, AniList, Shikimori & MangaDex), card-grid hover preview, + Watchlist / Reading List quick-add, 4 presets & 5D ABSA mini-charts.",
   "browser_specific_settings": {
     "gecko": {
       "id": "animetop-honest-cqi@artemchik103.github.io",
@@ -39,7 +39,8 @@
     "https://bgm.tv/*",
     "https://chii.in/*",
     "https://anidb.net/*",
-    "https://filmarks.com/*"
+    "https://filmarks.com/*",
+    "https://mangadex.org/*"
   ],
   "background": {
     "service_worker": "service-worker.js"
@@ -58,7 +59,8 @@
         "https://bgm.tv/*",
         "https://chii.in/*",
         "https://anidb.net/*",
-        "https://filmarks.com/*"
+        "https://filmarks.com/*",
+        "https://mangadex.org/*"
       ],
       "js": [
         "content.js"

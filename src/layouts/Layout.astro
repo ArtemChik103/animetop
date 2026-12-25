@@ -182,17 +182,19 @@ import '../styles/global.css';
        const needle = likeMatch[1].trim();
        const anchor = cpData.find((it) => `${it.en || ''} ${it.ru || ''}`.toLowerCase().includes(needle));
        if (anchor) {
-         const sims = new Set((anchor.similar_to || []).map((s: string) => s.toLowerCase()));
-         const ag = new Set(anchor.genres || []);
-         const at = new Set(anchor.tropes || []);
+         const sims = new Set((anchor.m || anchor.similar_to || []).map((s: string) => s.toLowerCase()));
+         const ag = new Set(anchor.g || anchor.genres || []);
+         const at = new Set(anchor.t || anchor.tropes || []);
          const scored = cpData
            .filter((it) => String(it.mal_id || it.id) !== String(anchor.mal_id || anchor.id))
            .map((it) => {
+             const gList = it.g || it.genres || [];
+             const tList = it.t || it.tropes || [];
              let sc = 0;
              if (sims.has(String(it.en || '').toLowerCase())) sc += 5;
-             sc += (it.genres || []).filter((g: string) => ag.has(g)).length * 0.7;
-             sc += (it.tropes || []).filter((t: string) => at.has(t)).length * 0.8;
-             sc += Number(it.cqi_rank ?? 7) * 0.05;
+             sc += gList.filter((g: string) => ag.has(g)).length * 0.7;
+             sc += tList.filter((t: string) => at.has(t)).length * 0.8;
+             sc += Number(it.c ?? it.cqi_rank ?? 7) * 0.05;
              return { it, sc };
            })
            .sort((a, b) => b.sc - a.sc)
@@ -200,7 +202,8 @@ import '../styles/global.css';
          html += `<div class="px-3 py-1.5 text-[10px] font-mono text-emerald-300">Similar to: ${escHtml(anchor.en)}</div>`;
          for (const { it } of scored) {
            const mid = it.mal_id || it.id;
-           html += `<a href="${base}/anime/${mid}/" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-slate-800/80 transition"><div class="min-w-0"><div class="font-semibold text-white truncate">${escHtml(it.en)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml((it.genres || []).slice(0, 3).join(' • '))}</div></div><span class="font-mono font-bold text-emerald-400 shrink-0">CQI ${Number(it.cqi_rank ?? 0).toFixed(2)}</span></a>`;
+           const gList = it.g || it.genres || [];
+           html += `<a href="${base}/anime/${mid}/" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-slate-800/80 transition"><div class="min-w-0"><div class="font-semibold text-white truncate">${escHtml(it.en)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml(gList.slice(0, 3).join(' • '))}</div></div><span class="font-mono font-bold text-emerald-400 shrink-0">CQI ${Number(it.c ?? it.cqi_rank ?? 0).toFixed(2)}</span></a>`;
          }
          cpResults.innerHTML = html;
          return;
@@ -213,7 +216,7 @@ import '../styles/global.css';
      const hits = (cpData || [])
        .filter((it) => {
          if (!q) return true;
-         const blob = `${it.en || ''} ${it.ru || ''} ${it.studio || ''} ${it.mal_id || ''} ${(it.genres || []).join(' ')} ${(it.tropes || []).join(' ')} ${(it.tags_top || []).join(' ')}`.toLowerCase();
+         const blob = `${it.en || ''} ${it.ru || ''} ${it.s || it.studio || ''} ${it.mal_id || it.id || ''} ${(it.g || it.genres || []).join(' ')} ${(it.t || it.tropes || []).join(' ')} ${(it.k || it.tags_top || []).join(' ')}`.toLowerCase();
          return tokens.some((tok) => tok && blob.includes(tok));
        })
        .slice(0, q ? 10 : 6);
@@ -231,8 +234,10 @@ import '../styles/global.css';
      }
      for (const it of hits) {
        const mid = it.mal_id || it.id;
-       const cqi = Number(it.cqi_rank ?? it.cqi ?? 0).toFixed(2);
-       html += `<a href="${base}/anime/${mid}/" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-slate-800/80 transition"><div class="min-w-0"><div class="font-semibold text-white truncate">${escHtml(it.en)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml(it.ru || '')}${it.studio ? ` • ${escHtml(it.studio)}` : ''}${it.year ? ` (${it.year})` : ''}</div></div><span class="font-mono font-bold text-emerald-400 shrink-0">CQI ${cqi}</span></a>`;
+       const cqi = Number(it.c ?? it.cqi_rank ?? it.cqi ?? 0).toFixed(2);
+       const yr = it.y || it.year;
+       const st = it.s || it.studio;
+       html += `<a href="${base}/anime/${mid}/" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-slate-800/80 transition"><div class="min-w-0"><div class="font-semibold text-white truncate">${escHtml(it.en)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml(it.ru || '')}${st ? ` • ${escHtml(st)}` : ''}${yr ? ` (${yr})` : ''}</div></div><span class="font-mono font-bold text-emerald-400 shrink-0">CQI ${cqi}</span></a>`;
      }
      cpResults.innerHTML = html || '<div class="py-6 text-center text-slate-500">No matches found.</div>';
    }

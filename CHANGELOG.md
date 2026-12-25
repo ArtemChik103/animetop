@@ -2,6 +2,26 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.20.0] — 2026-12-25
+
+### Added & Changed
+- **37-Year Anime Archive (`1990–2026`, `53` Collections, `2 929` Unique Titles, `4 310` Slots):**
+  - Added early-90s annual collections (`114/114` local posters, `112/114` exact Shikimori MAL scores, `+109` RU titles, `+91/111` Bangumi, `+110` tags, `+144` staff, `+165` AniList reviews across `64/112` titles, `63/63` blind Qwen + Gemini ABSA + EN): **`1994-year` (`34`, `#1 Mobile Fighter G Gundam 8.345`)**, **`1993-year` (`27`, `#1 Slam Dunk 8.721`)**, **`1992-year` (`17`, `#1 Yu Yu Hakusho: Ghostfiles 8.695`)**, **`1991-year` (`21`, `#1 Dear Brother 8.519`)**, **`1990-year` (`15`, `#1 Moomin 8.342`)**.
+  - Backfilled **`Filmarks 2000–2004`**: `+99` matched, `4` duplicate URLs removed by `dedup_filmarks_cache.py` (**`1 492/2 355` valid unique**, `1 452` active, `0` dupes); **`fix_unknown_studios.py`** resolved **`126/132` (`Unknown`: `132 → 9`)**; **`Bangumi: 2 539` active (`2 659` cache)**; **`RU: 2 852/2 929 (97.4%)`**; **`tags_top: 2 852/2 929 (97.4%)`**; **`4/5` platforms `851 → 942`**; **`low` conf `911 → 900`**.
+- **Variance-Preserving ABSA Ensemble & Scientific Records:**
+  - `scripts/run_affine_absa_cv.py` (`n=1 507`) proved Gemini tracks review prose much more strongly (`ρ vs rev_adj = 0.5958`, `MAL` leakage `0.091`, `σ=1.316`) than Qwen (`0.5125`, `MAL` leakage `0.269`, `σ=1.169`), and `affine_ols` compression HURT external criterion validity (`0.6007 → 0.5814`). Switched `scripts/build_absa_ensemble.py` to **variance-preserving `mean_shift`** (`1 576` dual profiles, `1 507` active, `1 676` EN).
+  - **Records:** **`ABSA v2 (n=1 637): ρ vs rev_adj = +0.5316` (+0.0097!)** vs `MAL +0.3111`; **`Inter-model (n=1 507): ρ=0.7237, ICC(2,1)=0.6944, raw MAE=0.6666, aligned MAE=0.6426, bias=-0.409`**; **`5-Yr Survival (N=697): rev_adj ρ=+0.5624`**; **`Signal Dilution (N=2 643): High +0.0240 P=1.0 ★, 3/3 East +0.0105 P=0.9785 ★, 150K–400K +0.0385 P=1.0 ★`**; **`2D EB-Shrink vs Flat: +0.0054 P=1.000 ★`**; **`EB vs Curator (N=2 929): Δρ=+0.0052 P=1.0, overlap 88/100, niche 52→46`**.
+- **Reading Edition Blind 2M ABSA & Gap Backfill:**
+  - Fetched **`+815` real AniList manga/LN reviews** (`176/240` titles) via `scripts/fetch_reading_reviews_anilist.py`, ran blind **`scripts/build_reading_absa_cache.py`** (`176` profiles: `qwen=168`, `gemini=172`), and built **`scripts/run_reading_absa_gap_audit.py`** (`107` Source-vs-Anime pairs with cross-corpus positivity shift note: `pacing −0.503` vs `animation/art −0.914`, `plot −0.997`, `characters −1.303`).
+  - `scripts/backfill_reading_gaps.py`: **Bangumi `type=1`: `326 → 344 (+18)`**, **multi-platform: `463 → 466/519 (89.8%)`**.
+- **Payload Slimming, Poster Archive, CI & Product:**
+  - Slimmed `catalog_lite.json` (`4 102.4 → 3 992.7 KB` at `+110` titles) and shortened `search_index.json` keys (`933.4 → 822.1 KB`, backward-compatible reader in `Layout.astro`).
+  - Archived **`863` unreferenced candidate posters (`133.96 MB`)** from `public/posters/` → `data/posters_archive/` (Git LFS tracked in `.gitattributes`).
+  - Upgraded `refresh-data.yml`: added Filmarks new-URL discovery, `enrich_web_novels_deep.py`, `fetch_jikan_reviews_supplement.py --missing-only` *(also wired into `build_absa_llm_cache.py`, `audit_absa_inter_model.py`, `build_rating_timeline_cache.py`; note `api.jikan.moe` timed out TLS locally and runs on GitHub runners)*, and immutable Winter 2027 checkpoint snapshots.
+  - Upgraded `Winter2027Tracker.svelte` & `evaluate_winter_2027_predictions.py` with **Kendall τ**, **Top-K hit rate**, **4-bin calibration curve SVG**, and `done` checkpoint fix.
+  - Extended `scripts/generate_og_cards.py` with cached **Reading Edition OG cards** (`dist/og/reading/`), added **`/en/embed/[id].astro`**, and shipped **Extension & Userscript `v2.0.0`** with **`mangadex.org` (`266` UUIDs)** + **`+ Reading List` (`?action=plan`)** + Playwright E2E test.
+  - Refactored `src/components/AppModals.svelte` (from `App.svelte`) and `src/animetop/core/validation_stats.py` (from `validation.py`).
+
 ## [v1.19.0] — 2026-12-24
 
 ### Added & Changed

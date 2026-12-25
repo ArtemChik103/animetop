@@ -51,6 +51,59 @@ def _spearman(x: List[float], y: List[float]) -> float:
     return round(num / den, 4) if den > 1e-12 else 0.0
 
 
+def _kendall_tau(x: List[float], y: List[float]) -> float:
+    n = len(x)
+    if n < 3:
+        return 0.0
+    concordant = 0
+    discordant = 0
+    ties_x = 0
+    ties_y = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            dx = x[i] - x[j]
+            dy = y[i] - y[j]
+            if abs(dx) < 1e-9 and abs(dy) < 1e-9:
+                continue
+            if abs(dx) < 1e-9:
+                ties_x += 1
+            elif abs(dy) < 1e-9:
+                ties_y += 1
+            elif (dx > 0 and dy > 0) or (dx < 0 and dy < 0):
+                concordant += 1
+            else:
+                discordant += 1
+    denom = math.sqrt((concordant + discordant + ties_x) * (concordant + discordant + ties_y))
+    return round((concordant - discordant) / denom, 4) if denom > 1e-12 else 0.0
+
+
+def _top_k_hit_rate(pairs: List[Dict[str, Any]], k: int = 10) -> Optional[Dict[str, Any]]:
+    if len(pairs) < k:
+        return None
+    top_pred = {str(p["anilist_id"]) for p in sorted(pairs, key=lambda r: -float(r["pred"]))[:k]}
+    top_act = {str(p["anilist_id"]) for p in sorted(pairs, key=lambda r: -float(r["actual"]))[:k]}
+    hits = len(top_pred & top_act)
+    return {"k": k, "hits": hits, "rate": round(hits / float(k), 4)}
+
+
+def _calibration_bins(pairs: List[Dict[str, Any]], n_bins: int = 4) -> List[Dict[str, Any]]:
+    if len(pairs) < n_bins:
+        return []
+    ordered = sorted(pairs, key=lambda r: float(r["pred"]))
+    bins: List[Dict[str, Any]] = []
+    sz = len(ordered) / float(n_bins)
+    for b in range(n_bins):
+        lo = int(round(b * sz))
+        hi = int(round((b + 1) * sz)) if b < n_bins - 1 else len(ordered)
+        chunk = ordered[lo:hi]
+        if not chunk:
+            continue
+        mp = sum(float(c["pred"]) for c in chunk) / len(chunk)
+        ma = sum(float(c["actual"]) for c in chunk) / len(chunk)
+        bins.append({"bin": b + 1, "n": len(chunk), "mean_pred": round(mp, 3), "mean_actual": round(ma, 3), "bias": round(ma - mp, 3)})
+    return bins
+
+
 def _score_model(
     rows: List[Dict[str, Any]],
     score_key: str,
@@ -79,7 +132,18 @@ def _score_model(
     mae = round(sum(abs(p - a) for p, a in zip(preds, actuals, strict=True)) / n, 4)
     rmse = round(math.sqrt(sum((p - a) ** 2 for p, a in zip(preds, actuals, strict=True)) / n), 4)
     rho = _spearman(preds, actuals)
-    return {"matched_titles": n, "mae": mae, "rmse": rmse, "spearman_rho": rho}, pairs
+    tau = _kendall_tau(preds, actuals)
+    top10 = _top_k_hit_rate(pairs, k=min(10, max(5, n // 3)))
+    cal = _calibration_bins(pairs, n_bins=4)
+    return {
+        "matched_titles": n,
+        "mae": mae,
+        "rmse": rmse,
+        "spearman_rho": rho,
+        "kendall_tau": tau,
+        "top_k": top10,
+        "calibration_bins": cal,
+    }, pairs
 
 
 def _write_json(path: str, payload: Dict[str, Any]) -> None:
@@ -241,14 +305,23 @@ def main() -> None:
         "mae": mae,
         "rmse": rmse,
         "spearman_rho": rho,
+        "kendall_tau": t0_metrics.get("kendall_tau") if t0_metrics else None,
+        "top_k": t0_metrics.get("top_k") if t0_metrics else None,
         "v2_mae": v2_metrics["mae"] if v2_metrics else None,
         "v2_rmse": v2_metrics["rmse"] if v2_metrics else None,
         "v2_spearman_rho": v2_metrics["spearman_rho"] if v2_metrics else None,
+        "v2_kendall_tau": v2_metrics.get("kendall_tau") if v2_metrics else None,
+        "v2_top_k": v2_metrics.get("top_k") if v2_metrics else None,
     }
-    _write_json(os.path.join(ckpt_dir, f"{ckpt_id}.json"), ckpt_payload)
+    ckpt_file = os.path.join(ckpt_dir, f"{ckpt_id}.json")
+    # Preserve completed checkpoint snapshots immutably (unless --force) so week2 is never overwritten by week6.
+    if not os.path.exists(ckpt_file) or args.force:
+        _write_json(ckpt_file, ckpt_payload)
+    else:
+        print(f"Checkpoint snapshot {ckpt_id}.json already archived; preserving immutable snapshot.")
 
     checkpoints = []
-    for cid, lbl in (("week2", "Week 2"), ("week6", "Week 6"), ("final", "Season Finale")):
+    for cid, lbl in (("week2", "Week 2 (mid-Jan 2027)"), ("week6", "Week 6 (mid-Feb 2027)"), ("final", "Season Finale (Apr 2027)")):
         cp = os.path.join(ckpt_dir, f"{cid}.json")
         if os.path.exists(cp):
             cd = json.load(open(cp, encoding="utf-8"))
@@ -259,9 +332,13 @@ def main() -> None:
                 "mae": cd.get("mae"),
                 "rmse": cd.get("rmse"),
                 "spearman_rho": cd.get("spearman_rho"),
+                "kendall_tau": cd.get("kendall_tau"),
+                "top_k": cd.get("top_k"),
                 "v2_mae": cd.get("v2_mae"),
                 "v2_rmse": cd.get("v2_rmse"),
                 "v2_spearman_rho": cd.get("v2_spearman_rho"),
+                "v2_kendall_tau": cd.get("v2_kendall_tau"),
+                "v2_top_k": cd.get("v2_top_k"),
                 "date": cd.get("evaluated_at"),
             })
         else:

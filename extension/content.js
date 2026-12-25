@@ -17,7 +17,7 @@
   let cachedLookup = null;
   let cachedAlLookup = null;
   let cachedEastLookup = { bangumi: {}, anidb: {}, filmarks: {} };
-  let cachedReadingLookup = { mal: {}, anilist: {} };
+  let cachedReadingLookup = { mal: {}, anilist: {}, mangadex: {} };
   let activePreset = 'c';
   let activeLang = 'en';
   let hideLowConf = false;
@@ -40,6 +40,7 @@
     if (h.includes('bangumi.tv') || h.includes('bgm.tv') || h.includes('chii.in')) return 'bangumi';
     if (h.includes('anidb.net')) return 'anidb';
     if (h.includes('filmarks.com')) return 'filmarks';
+    if (h.includes('mangadex.org')) return 'mangadex';
     return null;
   }
 
@@ -662,6 +663,10 @@
         const m = path.match(/^\/(?:mangas|ranobe)\/[a-z]?(\d+)(?:[-/]|$)/i);
         return m ? { source: 'mal', id: m[1], path } : null;
       }
+      if (site === 'mangadex') {
+        const m = path.match(/^\/title\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:\/|$)/i);
+        return m ? { source: 'mangadex', id: m[1].toLowerCase(), path } : null;
+      }
       return null;
     } catch {
       return null;
@@ -695,7 +700,16 @@
     link.rel = 'noopener noreferrer';
     link.textContent = activeLang === 'en' ? 'Open Reading Profile →' : 'Открыть профиль Reading →';
     link.style.cssText = 'display:inline-block;margin-top:8px;color:#38bdf8;font-weight:700;font-size:11px;text-decoration:none;';
-    wrap.append(top, score, meta, link);
+    const btnRow = document.createElement('div');
+    btnRow.style.cssText = 'display:flex;gap:6px;margin-top:8px;align-items:center;';
+    const addBtn = document.createElement('a');
+    addBtn.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}reading/${row.id}/?action=plan`;
+    addBtn.target = '_blank';
+    addBtn.rel = 'noopener noreferrer';
+    addBtn.textContent = activeLang === 'en' ? '+ Reading List' : '+ В список чтения';
+    addBtn.style.cssText = 'padding:3px 8px;border-radius:7px;background:#1e293b;border:1px solid #f59e0b;color:#fde68a;font-weight:700;font-size:10px;text-decoration:none;';
+    btnRow.append(addBtn);
+    wrap.append(top, score, meta, link, btnRow);
     sh.appendChild(wrap);
     document.documentElement.appendChild(host);
   }
@@ -717,7 +731,13 @@
     } else {
       const rParsed = parseReadingIdFromUrl(url);
       const rRow = rParsed && !SUBROUTE_RE.test(rParsed.path || '')
-        ? (rParsed.source === 'anilist' ? cachedReadingLookup?.anilist?.[rParsed.id] : cachedReadingLookup?.mal?.[rParsed.id])
+        ? (
+            rParsed.source === 'anilist'
+              ? cachedReadingLookup?.anilist?.[rParsed.id]
+              : rParsed.source === 'mangadex'
+                ? cachedReadingLookup?.mangadex?.[rParsed.id]
+                : cachedReadingLookup?.mal?.[rParsed.id]
+          )
         : null;
       if (rRow) {
         renderReadingCard(rRow);

@@ -1,106 +1,106 @@
 {
-  "total_titles": 2819,
+  "total_titles": 2929,
   "eb_k": 16.0,
   "overall_holdout": {
-    "n": 2549,
-    "rho_curator": 0.5507,
-    "rho_eb": 0.556,
-    "delta_rho": 0.0053,
-    "ci95_low": 0.0025,
-    "ci95_high": 0.008,
+    "n": 2643,
+    "rho_curator": 0.5576,
+    "rho_eb": 0.5628,
+    "delta_rho": 0.0052,
+    "ci95_low": 0.0027,
+    "ci95_high": 0.0079,
     "p_gt_zero": 1.0,
     "sig95": true
   },
   "survival_5yr_le2021": {
-    "n": 2052,
-    "rho_curator": 0.6351,
-    "rho_eb": 0.6397,
+    "n": 2146,
+    "rho_curator": 0.6409,
+    "rho_eb": 0.6457,
     "delta_rho": 0.0047,
-    "ci95_low": 0.0021,
-    "ci95_high": 0.0075,
-    "p_gt_zero": 0.9995,
+    "ci95_low": 0.0023,
+    "ci95_high": 0.0072,
+    "p_gt_zero": 1.0,
     "sig95": true
   },
   "by_era": {
     "pre_2010": {
-      "n": 967,
-      "rho_curator": 0.7498,
-      "rho_eb": 0.7526,
-      "delta_rho": 0.0028,
-      "ci95_low": -0.0002,
-      "ci95_high": 0.0061,
-      "p_gt_zero": 0.9645,
-      "sig95": false
+      "n": 1061,
+      "rho_curator": 0.7477,
+      "rho_eb": 0.7514,
+      "delta_rho": 0.0037,
+      "ci95_low": 0.0009,
+      "ci95_high": 0.007,
+      "p_gt_zero": 0.9945,
+      "sig95": true
     },
     "era_2010s": {
       "n": 901,
-      "rho_curator": 0.6269,
-      "rho_eb": 0.6335,
-      "delta_rho": 0.0066,
-      "ci95_low": 0.0015,
-      "ci95_high": 0.0119,
-      "p_gt_zero": 0.995,
+      "rho_curator": 0.6257,
+      "rho_eb": 0.6322,
+      "delta_rho": 0.0065,
+      "ci95_low": 0.0013,
+      "ci95_high": 0.0122,
+      "p_gt_zero": 0.9925,
       "sig95": true
     },
     "era_2020_2024": {
       "n": 466,
-      "rho_curator": 0.5785,
-      "rho_eb": 0.5871,
-      "delta_rho": 0.0085,
-      "ci95_low": -0.0009,
-      "ci95_high": 0.0177,
-      "p_gt_zero": 0.9675,
+      "rho_curator": 0.5782,
+      "rho_eb": 0.5866,
+      "delta_rho": 0.0083,
+      "ci95_low": -0.0015,
+      "ci95_high": 0.0184,
+      "p_gt_zero": 0.9525,
       "sig95": false
     },
     "era_2025_2026": {
       "n": 215,
-      "rho_curator": 0.5546,
-      "rho_eb": 0.5738,
-      "delta_rho": 0.0191,
-      "ci95_low": 0.0021,
-      "ci95_high": 0.0371,
-      "p_gt_zero": 0.9855,
+      "rho_curator": 0.5539,
+      "rho_eb": 0.5735,
+      "delta_rho": 0.0196,
+      "ci95_low": 0.0018,
+      "ci95_high": 0.0386,
+      "p_gt_zero": 0.985,
       "sig95": true
     }
   },
   "by_confidence": {
     "high": {
-      "n": 803,
-      "rho_curator": 0.7273,
-      "rho_eb": 0.7281,
-      "delta_rho": 0.0009,
-      "ci95_low": -0.0052,
-      "ci95_high": 0.0072,
-      "p_gt_zero": 0.603,
+      "n": 807,
+      "rho_curator": 0.724,
+      "rho_eb": 0.7244,
+      "delta_rho": 0.0004,
+      "ci95_low": -0.0056,
+      "ci95_high": 0.0064,
+      "p_gt_zero": 0.5515,
       "sig95": false
     },
     "medium": {
-      "n": 1079,
-      "rho_curator": 0.446,
-      "rho_eb": 0.4543,
-      "delta_rho": 0.0083,
-      "ci95_low": 0.0023,
-      "ci95_high": 0.0142,
-      "p_gt_zero": 0.997,
+      "n": 1195,
+      "rho_curator": 0.4619,
+      "rho_eb": 0.4699,
+      "delta_rho": 0.0081,
+      "ci95_low": 0.0025,
+      "ci95_high": 0.0135,
+      "p_gt_zero": 0.998,
       "sig95": true
     },
     "low": {
-      "n": 667,
-      "rho_curator": 0.4678,
-      "rho_eb": 0.4677,
+      "n": 641,
+      "rho_curator": 0.4793,
+      "rho_eb": 0.4792,
       "delta_rho": -0.0001,
       "ci95_low": -0.0005,
       "ci95_high": 0.0001,
-      "p_gt_zero": 0.247,
+      "p_gt_zero": 0.2595,
       "sig95": false
     }
   },
   "top100_stability": {
-    "overlap_count": 89,
-    "jaccard": 0.8018,
-    "mean_abs_rank_shift": 13.39,
+    "overlap_count": 88,
+    "jaccard": 0.7857,
+    "mean_abs_rank_shift": 13.07,
     "niche_gems_lt200k_curator": 52,
-    "niche_gems_lt200k_eb": 47,
+    "niche_gems_lt200k_eb": 46,
     "promoted": [
       {
         "en": "Ghost in the Shell: Stand Alone Complex - Solid State Society",
@@ -111,7 +111,7 @@
       },
       {
         "en": "Kill la Kill",
-        "rank_cur": 102,
+        "rank_cur": 101,
         "rank_eb": 76,
         "shift": -0.0073,
         "w_eb": 0.956
@@ -125,30 +125,30 @@
       },
       {
         "en": "HAIKYU!!",
-        "rank_cur": 106,
-        "rank_eb": 81,
+        "rank_cur": 105,
+        "rank_eb": 82,
         "shift": -0.0119,
         "w_eb": 0.919
       },
       {
         "en": "Romeo's Blue Skies",
-        "rank_cur": 114,
+        "rank_cur": 113,
         "rank_eb": 85,
         "shift": 0.0,
         "w_eb": 0.038
       },
       {
         "en": "Ojamajo Doremi Dokkaan!",
-        "rank_cur": 118,
+        "rank_cur": 117,
         "rank_eb": 89,
         "shift": 0.0,
         "w_eb": 0.0
       },
       {
         "en": "Chainsaw Man – The Movie: Reze Arc",
-        "rank_cur": 116,
-        "rank_eb": 90,
-        "shift": -0.0075,
+        "rank_cur": 115,
+        "rank_eb": 91,
+        "shift": -0.0074,
         "w_eb": 0.556
       },
       {
@@ -161,58 +161,58 @@
     ],
     "displaced": [
       {
-        "en": "Haibane Renmei",
-        "rank_cur": 63,
-        "rank_eb": 107,
-        "shift": -0.098,
-        "w_eb": 0.559
+        "en": "Vampire Hunter D: Bloodlust",
+        "rank_cur": 69,
+        "rank_eb": 110,
+        "shift": -0.0968,
+        "w_eb": 0.287
       },
       {
         "en": "The Founder of Diabolism",
-        "rank_cur": 70,
-        "rank_eb": 144,
+        "rank_cur": 71,
+        "rank_eb": 146,
         "shift": -0.1456,
         "w_eb": 0.406
       },
       {
-        "en": "Vampire Hunter D: Bloodlust",
-        "rank_cur": 72,
-        "rank_eb": 114,
-        "shift": -0.0997,
-        "w_eb": 0.266
+        "en": "The Twelve Kingdoms",
+        "rank_cur": 74,
+        "rank_eb": 120,
+        "shift": -0.1,
+        "w_eb": 0.3
       },
       {
-        "en": "The Twelve Kingdoms",
-        "rank_cur": 76,
-        "rank_eb": 123,
-        "shift": -0.1008,
-        "w_eb": 0.294
+        "en": "Heartcatch Precure!",
+        "rank_cur": 75,
+        "rank_eb": 124,
+        "shift": -0.1082,
+        "w_eb": 0.038
       },
       {
         "en": "False Memory (2026)",
         "rank_cur": 78,
-        "rank_eb": 125,
+        "rank_eb": 123,
         "shift": -0.1042,
         "w_eb": 0.13
       },
       {
-        "en": "Heartcatch Precure!",
-        "rank_cur": 80,
-        "rank_eb": 131,
-        "shift": -0.1084,
-        "w_eb": 0.038
-      },
-      {
         "en": "Rainbow",
-        "rank_cur": 84,
-        "rank_eb": 113,
+        "rank_cur": 82,
+        "rank_eb": 112,
         "shift": -0.0845,
         "w_eb": 0.531
       },
       {
+        "en": "Blue Giant",
+        "rank_cur": 85,
+        "rank_eb": 138,
+        "shift": -0.122,
+        "w_eb": 0.144
+      },
+      {
         "en": "Umamusume: Pretty Derby - Beginning of a New Era",
-        "rank_cur": 89,
-        "rank_eb": 130,
+        "rank_cur": 88,
+        "rank_eb": 129,
         "shift": -0.1,
         "w_eb": 0.34
       }

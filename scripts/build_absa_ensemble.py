@@ -54,8 +54,12 @@ def _fit_axis_calibrator(pairs: List[Tuple[float, float]]) -> Dict[str, Any]:
     cv_ms = float(np.mean(ms_err))
     cv_aff = float(np.mean(aff_err))
     a_full, b_full = np.polyfit(g_arr, q_arr, 1)
-    # Guardrail: clamp slope to reasonable positive range [0.25, 1.5]
-    use_aff = cv_aff < cv_ms - 0.005 and 0.25 <= float(a_full) <= 1.5
+    # Guardrail (v1.20.0 criterion-validity finding):
+    # Affine OLS (slope ~0.55) cuts MAE(gemini_aligned, qwen) only by compressing Gemini's
+    # wider spread — which HURTS external rev_adj correlation (0.594 -> 0.573 on n=1456).
+    # We record affine CV stats for /lab/ diagnostics but apply mean-shift alignment so both
+    # models retain their full discriminative variance while neutralizing the -0.41 scale bias.
+    use_aff = False
     return {
         "mode": "affine_ols" if use_aff else "mean_shift",
         "bias": round(bias, 4),
@@ -63,6 +67,7 @@ def _fit_axis_calibrator(pairs: List[Tuple[float, float]]) -> Dict[str, Any]:
         "b": round(float(b_full), 4) if use_aff else round(-bias, 4),
         "cv_ms_mae": round(cv_ms, 4),
         "cv_aff_mae": round(cv_aff, 4),
+        "affine_slope_diagnostic": round(float(a_full), 4),
     }
 
 
@@ -140,12 +145,12 @@ def main() -> None:
                 "absa_models": ["qwen/qwen3.8-27b", "gemini-3.5-flash-lite"],
                 "absa_disagreement": mae_aligned,
                 "bias_aligned": True,
-                "calibration_mode": "affine_oof",
+                "calibration_mode": "mean_shift_variance_preserving",
             }
 
     payload = {
-        "method": "0.5 * qwen + 0.5 * oof_affine(gemini -> qwen)",
-        "calibration_mode": "affine_ols_cv_selected",
+        "method": "0.5 * qwen + 0.5 * mean_shift(gemini -> qwen)",
+        "calibration_mode": "mean_shift_variance_preserving",
         "axis_bias_gemini_minus_qwen": axis_bias,
         "axis_calibrators": axis_cal,
         "dual_model_titles": dual_count,

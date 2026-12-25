@@ -1,13 +1,13 @@
 # Chrome Web Store & Firefox Add-ons Listing — AnimeTop Honest CQI Overlay
 
-Last Updated: 2026-12-22
+Last Updated: 2026-12-25
 
 ## Basic Listing
 - **Name:** AnimeTop — Honest CQI Overlay
-- **Short description:** Honest CQI scores, 4 scoring presets, 5D aspect profiles, eastern ratings, and hover tooltips on MAL, Shikimori, AniList, Bangumi, AniDB & Filmarks.
+- **Short description:** Honest CQI v2.0 scores, Reading Edition (incl. MangaDex), 4 presets, 5D aspect profiles, eastern ratings, and + Reading List quick-add.
 - **Category:** Productivity / Fun
 - **Language:** English & Russian
-- **Version:** 1.4.0
+- **Version:** 2.0.0
 
 ## Detailed Description
 See honest cross-platform anime scores directly where you browse. This lightweight extension overlays **Honest CQI** ratings, delta vs MyAnimeList, global archive rank, **Hidden Gem** / **Donghua** badges, 5-axis aspect breakdowns, and Bangumi/AniDB/Filmarks scores on:
@@ -17,6 +17,7 @@ See honest cross-platform anime scores directly where you browse. This lightweig
 - Bangumi (`bangumi.tv`, `bgm.tv`, `chii.in`)
 - AniDB (`anidb.net`)
 - Filmarks (`filmarks.com`)
+- MangaDex (`mangadex.org` — Reading Edition)
 
 Features:
 - Instant inline `CQI` score chips next to titles in lists, search results, and top charts (skipping sub-routes like `/reviews`, `/characters`, `/staff`).
@@ -37,5 +38,5 @@ Features:
 
 ## Build Packages (Chrome + Firefox)
 Run `python scripts/package_extension.py` to generate:
-- `animetop-extension-v1.4.0.zip` (Chrome / Edge / Brave Web Store)
+- `animetop-extension-v2.0.0.zip` (Chrome / Edge / Brave Web Store)
 - `animetop-extension-firefox-v1.4.0.zip` (Firefox Add-ons / AMO, MV3 with `browser_specific_settings.gecko` and `background.scripts`)

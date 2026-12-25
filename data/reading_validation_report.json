@@ -9,41 +9,41 @@
       "multi_platform": 128,
       "with_ru": 112,
       "with_anime": 85,
-      "mean_cqi_rank": 8.6491,
-      "median_cqi_rank": 8.629
+      "mean_cqi_rank": 8.6421,
+      "median_cqi_rank": 8.624
     },
     "light_novel": {
       "count": 120,
-      "high": 63,
-      "medium": 49,
-      "low": 8,
-      "multi_platform": 112,
+      "high": 64,
+      "medium": 50,
+      "low": 6,
+      "multi_platform": 114,
       "with_ru": 78,
       "with_anime": 76,
-      "mean_cqi_rank": 8.3932,
+      "mean_cqi_rank": 8.3925,
       "median_cqi_rank": 8.375
     },
     "manhwa": {
       "count": 120,
-      "high": 75,
-      "medium": 23,
-      "low": 22,
-      "multi_platform": 98,
+      "high": 78,
+      "medium": 21,
+      "low": 21,
+      "multi_platform": 99,
       "with_ru": 76,
       "with_anime": 3,
-      "mean_cqi_rank": 8.2348,
-      "median_cqi_rank": 8.2035
+      "mean_cqi_rank": 8.2294,
+      "median_cqi_rank": 8.201
     },
     "manhua": {
       "count": 95,
-      "high": 33,
-      "medium": 52,
+      "high": 36,
+      "medium": 49,
       "low": 10,
       "multi_platform": 85,
       "with_ru": 24,
       "with_anime": 2,
-      "mean_cqi_rank": 7.7918,
-      "median_cqi_rank": 7.756
+      "mean_cqi_rank": 7.7929,
+      "median_cqi_rank": 7.76
     },
     "web_novel": {
       "count": 54,
@@ -53,7 +53,7 @@
       "multi_platform": 40,
       "with_ru": 54,
       "with_anime": 9,
-      "mean_cqi_rank": 8.3235,
+      "mean_cqi_rank": 8.3238,
       "median_cqi_rank": 8.321
     }
   },
@@ -70,8 +70,8 @@
     },
     {
       "pair": "anilist vs bangumi",
-      "n": 286,
-      "spearman_rho": 0.5328
+      "n": 304,
+      "spearman_rho": 0.5388
     },
     {
       "pair": "shikimori vs mangadex",
@@ -80,79 +80,79 @@
     },
     {
       "pair": "shikimori vs bangumi",
-      "n": 256,
-      "spearman_rho": 0.5327
+      "n": 268,
+      "spearman_rho": 0.5345
     },
     {
       "pair": "mangadex vs bangumi",
-      "n": 158,
-      "spearman_rho": 0.3378
+      "n": 169,
+      "spearman_rho": 0.3444
     }
   ],
   "east_vs_west": {
-    "n_paired": 326,
-    "mean_east_minus_west_z": 0.0072,
-    "median_east_minus_west_z": 0.0985,
+    "n_paired": 344,
+    "mean_east_minus_west_z": -0.0254,
+    "median_east_minus_west_z": 0.037,
     "largest_divergences": [
       {
         "id": "wn_168586",
         "en": "Suming Zhi Huan",
         "cat": "web_novel",
-        "east_minus_west_z": -3.181
+        "east_minus_west_z": -3.115
       },
       {
-        "id": 31325,
-        "en": "Phoenix",
-        "cat": "manga",
-        "east_minus_west_z": 2.58
+        "id": 86099,
+        "en": "Wind Breaker",
+        "cat": "manhwa",
+        "east_minus_west_z": -2.816
       },
       {
         "id": "wn_26474",
         "en": "Mawaru Penguindrum",
         "cat": "web_novel",
-        "east_minus_west_z": 2.551
+        "east_minus_west_z": 2.502
+      },
+      {
+        "id": 31325,
+        "en": "Phoenix",
+        "cat": "manga",
+        "east_minus_west_z": 2.359
+      },
+      {
+        "id": 187189,
+        "en": "On the Way to Meet Mom",
+        "cat": "manhwa",
+        "east_minus_west_z": -2.198
       },
       {
         "id": "wn_116479",
         "en": "Shinsekai yori",
         "cat": "web_novel",
-        "east_minus_west_z": 2.366
-      },
-      {
-        "id": 97298,
-        "en": "Violet Evergarden",
-        "cat": "light_novel",
-        "east_minus_west_z": -2.318
-      },
-      {
-        "id": 114998,
-        "en": "Bungo Stray Dogs Beast",
-        "cat": "manga",
-        "east_minus_west_z": -2.306
+        "east_minus_west_z": 2.183
       },
       {
         "id": 97662,
         "en": "The King's Avatar",
         "cat": "manhua",
-        "east_minus_west_z": 2.186
+        "east_minus_west_z": 2.149
       },
       {
-        "id": 85307,
-        "en": "Bungo Stray Dogs",
+        "id": 114998,
+        "en": "Bungo Stray Dogs Beast",
         "cat": "manga",
-        "east_minus_west_z": -2.141
+        "east_minus_west_z": -2.146
       },
       {
-        "id": 125291,
-        "en": "Lord of the Mysteries",
-        "cat": "manhua",
-        "east_minus_west_z": 2.095
+        "id": 97298,
+        "en": "Violet Evergarden",
+        "cat": "light_novel",
+        "east_minus_west_z": -2.146
       },
       {
         "id": 102796,
         "en": "Blades of the Guardians",
         "cat": "manhua",
-        "east_minus_west_z": 2.087
+        "east_minus_west_z": 2.062
       }
     ]
   },
@@ -164,39 +164,39 @@
   },
   "adaptation_gap": {
     "n_linked": 175,
-    "spearman_source_vs_anime": 0.5245,
-    "mean_anime_minus_source": -0.3047,
-    "median_anime_minus_source": -0.292,
-    "anime_better_count": 31,
-    "source_better_count": 144,
+    "spearman_source_vs_anime": 0.5214,
+    "mean_anime_minus_source": -0.3011,
+    "median_anime_minus_source": -0.291,
+    "anime_better_count": 32,
+    "source_better_count": 143,
     "by_category": {
       "manga": {
         "n": 85,
-        "mean_anime_minus_source": -0.3308,
-        "median_anime_minus_source": -0.309,
-        "anime_better_pct": 12.9
+        "mean_anime_minus_source": -0.3229,
+        "median_anime_minus_source": -0.298,
+        "anime_better_pct": 14.1
       },
       "light_novel": {
         "n": 76,
-        "mean_anime_minus_source": -0.2837,
-        "median_anime_minus_source": -0.272,
+        "mean_anime_minus_source": -0.2838,
+        "median_anime_minus_source": -0.2765,
         "anime_better_pct": 22.4
       },
       "manhwa": {
         "n": 3,
-        "mean_anime_minus_source": -0.5363,
-        "median_anime_minus_source": -0.59,
+        "mean_anime_minus_source": -0.547,
+        "median_anime_minus_source": -0.61,
         "anime_better_pct": 0.0
       },
       "manhua": {
         "n": 2,
-        "mean_anime_minus_source": -0.101,
-        "median_anime_minus_source": -0.101,
+        "mean_anime_minus_source": -0.102,
+        "median_anime_minus_source": -0.102,
         "anime_better_pct": 0.0
       },
       "web_novel": {
         "n": 9,
-        "mean_anime_minus_source": -0.203,
+        "mean_anime_minus_source": -0.2034,
         "median_anime_minus_source": -0.42,
         "anime_better_pct": 33.3
       }
@@ -209,9 +209,9 @@
         "cat": "web_novel",
         "anime_mal_id": "820",
         "anime_en": "Legend of the Galactic Heroes",
-        "source_cqi": 8.358,
+        "source_cqi": 8.357,
         "anime_cqi": 9.273,
-        "anime_minus_source": 0.915,
+        "anime_minus_source": 0.916,
         "status": "FINISHED",
         "confidence": "medium"
       },
@@ -229,28 +229,41 @@
         "confidence": "medium"
       },
       {
-        "id": 143747,
-        "en": "Owarimonogatari: End Tale",
-        "ru": "",
-        "cat": "light_novel",
-        "anime_mal_id": "35247",
-        "anime_en": "Owarimonogatari Second Season",
-        "source_cqi": 8.523,
-        "anime_cqi": 8.861,
-        "anime_minus_source": 0.338,
-        "status": "FINISHED",
-        "confidence": "medium"
-      },
-      {
         "id": 30025,
         "en": "Fullmetal Alchemist",
         "ru": "Стальной алхимик",
         "cat": "manga",
         "anime_mal_id": "5114",
         "anime_en": "Fullmetal Alchemist: Brotherhood",
-        "source_cqi": 8.807,
+        "source_cqi": 8.784,
         "anime_cqi": 9.133,
-        "anime_minus_source": 0.326,
+        "anime_minus_source": 0.349,
+        "status": "FINISHED",
+        "confidence": "high"
+      },
+      {
+        "id": 143747,
+        "en": "Owarimonogatari: End Tale",
+        "ru": "",
+        "cat": "light_novel",
+        "anime_mal_id": "35247",
+        "anime_en": "Owarimonogatari Second Season",
+        "source_cqi": 8.521,
+        "anime_cqi": 8.861,
+        "anime_minus_source": 0.34,
+        "status": "FINISHED",
+        "confidence": "medium"
+      },
+      {
+        "id": 30418,
+        "en": "Mushishi",
+        "ru": "Мастер муси",
+        "cat": "manga",
+        "anime_mal_id": "457",
+        "anime_en": "MUSHI-SHI",
+        "source_cqi": 8.607,
+        "anime_cqi": 8.932,
+        "anime_minus_source": 0.325,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -266,19 +279,6 @@
         "anime_minus_source": 0.32,
         "status": "FINISHED",
         "confidence": "medium"
-      },
-      {
-        "id": 30418,
-        "en": "Mushishi",
-        "ru": "Мастер муси",
-        "cat": "manga",
-        "anime_mal_id": "457",
-        "anime_en": "MUSHI-SHI",
-        "source_cqi": 8.626,
-        "anime_cqi": 8.932,
-        "anime_minus_source": 0.306,
-        "status": "FINISHED",
-        "confidence": "high"
       },
       {
         "id": 35249,
@@ -300,9 +300,9 @@
         "cat": "light_novel",
         "anime_mal_id": "17074",
         "anime_en": "Monogatari Series Second Season",
-        "source_cqi": 8.403,
+        "source_cqi": 8.401,
         "anime_cqi": 8.684,
-        "anime_minus_source": 0.281,
+        "anime_minus_source": 0.283,
         "status": "FINISHED",
         "confidence": "medium"
       }
@@ -315,9 +315,9 @@
         "cat": "light_novel",
         "anime_mal_id": "37451",
         "anime_en": "Boogiepop and Others",
-        "source_cqi": 8.388,
+        "source_cqi": 8.384,
         "anime_cqi": 7.152,
-        "anime_minus_source": -1.236,
+        "anime_minus_source": -1.232,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -328,9 +328,9 @@
         "cat": "light_novel",
         "anime_mal_id": "4654",
         "anime_en": "A Certain Magical Index",
-        "source_cqi": 8.428,
+        "source_cqi": 8.427,
         "anime_cqi": 7.285,
-        "anime_minus_source": -1.143,
+        "anime_minus_source": -1.142,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -341,9 +341,9 @@
         "cat": "manga",
         "anime_mal_id": "37514",
         "anime_en": "Made in Abyss: Journey's Dawn",
-        "source_cqi": 8.625,
+        "source_cqi": 8.608,
         "anime_cqi": 7.59,
-        "anime_minus_source": -1.035,
+        "anime_minus_source": -1.018,
         "status": "RELEASING",
         "confidence": "high"
       },
@@ -354,22 +354,9 @@
         "cat": "manga",
         "anime_mal_id": "2951",
         "anime_en": "Gintama: Jump Festa 2005 Special",
-        "source_cqi": 8.776,
+        "source_cqi": 8.761,
         "anime_cqi": 7.771,
-        "anime_minus_source": -1.005,
-        "status": "FINISHED",
-        "confidence": "high"
-      },
-      {
-        "id": 31706,
-        "en": "JoJo's Bizarre Adventure: Part 7–Steel Ball Run",
-        "ru": "Невероятное приключение ДжоДжо — Часть 7: Гонка «Стальной шар»",
-        "cat": "manga",
-        "anime_mal_id": "61469",
-        "anime_en": "Steel Ball Run: JoJo's Bizarre Adventure",
-        "source_cqi": 9.217,
-        "anime_cqi": 8.305,
-        "anime_minus_source": -0.912,
+        "anime_minus_source": -0.99,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -380,23 +367,23 @@
         "cat": "light_novel",
         "anime_mal_id": "51096",
         "anime_en": "Classroom of the Elite Season 2",
-        "source_cqi": 8.42,
+        "source_cqi": 8.43,
         "anime_cqi": 7.51,
-        "anime_minus_source": -0.91,
+        "anime_minus_source": -0.92,
         "status": "FINISHED",
         "confidence": "high"
       },
       {
-        "id": 46765,
-        "en": "Kingdom",
-        "ru": "Царство",
+        "id": 31706,
+        "en": "JoJo's Bizarre Adventure: Part 7–Steel Ball Run",
+        "ru": "Невероятное приключение ДжоДжо — Часть 7: Гонка «Стальной шар»",
         "cat": "manga",
-        "anime_mal_id": "12031",
-        "anime_en": "Kingdom",
-        "source_cqi": 8.715,
-        "anime_cqi": 7.837,
-        "anime_minus_source": -0.878,
-        "status": "RELEASING",
+        "anime_mal_id": "61469",
+        "anime_en": "Steel Ball Run: JoJo's Bizarre Adventure",
+        "source_cqi": 9.188,
+        "anime_cqi": 8.305,
+        "anime_minus_source": -0.883,
+        "status": "FINISHED",
         "confidence": "high"
       },
       {
@@ -411,6 +398,19 @@
         "anime_minus_source": -0.878,
         "status": "RELEASING",
         "confidence": "medium"
+      },
+      {
+        "id": 46765,
+        "en": "Kingdom",
+        "ru": "Царство",
+        "cat": "manga",
+        "anime_mal_id": "12031",
+        "anime_en": "Kingdom",
+        "source_cqi": 8.712,
+        "anime_cqi": 7.837,
+        "anime_minus_source": -0.875,
+        "status": "RELEASING",
+        "confidence": "high"
       }
     ]
   }

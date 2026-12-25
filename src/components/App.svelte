@@ -14,6 +14,7 @@
   import Navbar from './Navbar.svelte';
   import SmartToolbar from './SmartToolbar.svelte';
   import LeaderboardTable from './LeaderboardTable.svelte';
+  import AppModals from './AppModals.svelte';
 
   let { initialData = [], manifest = [], initialRankDiff = null, initialLang = 'ru' } = $props();
 
@@ -467,7 +468,7 @@
       ? globalCatalog.map((it, idx) => {
           const ps = basePreset !== 'curator' ? it.preset_scores?.[basePreset] : null;
           return ps
-            ? { ...it, cqi: ps.cqi, cqi_rank: ps.cqi_rank, delta: ps.delta, rank: it.global_rank || idx + 1 }
+            ? { ...it, cqi: ps.cqi ?? ps.cqi_rank, cqi_rank: ps.cqi_rank, delta: ps.delta, rank: it.global_rank || idx + 1 }
             : { ...it, rank: it.global_rank || idx + 1 };
         })
       : presetRankedList;
@@ -859,130 +860,34 @@
     {/if}
  </main>
 
-  <!-- 1v1 Compare Modal -->
-  {#if isCompareOpen}
-    {#await import('./CompareModal.svelte') then { default: CompareModal }}
-      <CompareModal
-        {animeList}
-        {globalCatalog}
-        {compareIds}
-        {lang}
-        onChangeCompare={(idx, newId) => {
-          const next = [...compareIds];
-          next[idx] = newId;
-          compareIds = next;
-        }}
-        onClose={() => isCompareOpen = false}
-        onShareCompare={handleShareLink}
-      />
-    {/await}
-  {/if}
-
-  <!-- Bookmarks Drawer -->
-  {#if isBookmarksOpen}
-    {#await import('./BookmarksDrawer.svelte') then { default: BookmarksDrawer }}
-      <BookmarksDrawer
-        isOpen={true}
-        {animeList}
-        {bookmarks}
-        onClose={() => isBookmarksOpen = false}
-        onSelectAnime={(item) => inspectedAnime = item}
-        onToggleBookmark={toggleBookmark}
-      />
-    {/await}
-  {/if}
-
-  <!-- Formula & Methodology Modal -->
-  {#if isFormulaOpen}
-    {#await import('./FormulaModal.svelte') then { default: FormulaModal }}
-      <FormulaModal
-        isOpen={true}
-        {lang}
-        onClose={() => isFormulaOpen = false}
-      />
-    {/await}
-  {/if}
-
-  <!-- Franchise DAG Viewer Modal -->
-  {#if isDagOpen}
-    {#await import('./FranchiseDagViewer.svelte') then { default: FranchiseDagViewer }}
-      <FranchiseDagViewer
-        animeList={filteredList}
-        selectedAnime={inspectedAnime}
-        onClose={() => isDagOpen = false}
-        onSelectAnime={(item) => {
-          inspectedAnime = item;
-        }}
-      />
-    {/await}
-  {/if}
-
-  <!-- 5D Radar Compatibility Modal -->
-  {#if isRadarOpen}
-    {#await import('./RadarCompatibilityOverlay.svelte') then { default: RadarCompatibilityOverlay }}
-      <RadarCompatibilityOverlay
-        anime={inspectedAnime || animeList[0]}
-        onClose={() => isRadarOpen = false}
-      />
-    {/await}
-  {/if}
-
-  <!-- Taste Discovery Bandit Quiz Modal -->
-  {#if isQuizOpen}
-    {#await import('./TasteBanditQuiz.svelte') then { default: TasteBanditQuiz }}
-      <TasteBanditQuiz
-        animeList={animeList}
-        onClose={() => isQuizOpen = false}
-        onApplyRanking={(reordered) => {
-          animeList = reordered;
-          isPersonalized = true;
-        }}
-      />
-    {/await}
-  {/if}
-
-  <!-- Binge vs Weekly Viewing Advisor Modal -->
-  {#if isBingeOpen}
-    {#await import('./BingeWeeklyAdvisorModal.svelte') then { default: BingeWeeklyAdvisorModal }}
-      <BingeWeeklyAdvisorModal
-        isOpen={true}
-        animeList={filteredList}
-        selectedAnime={inspectedAnime}
-        onClose={() => isBingeOpen = false}
-        onSelectAnime={(item) => inspectedAnime = item}
-      />
-    {/await}
-  {/if}
-
-  <!-- Local MAL XML Watchlist Drawer -->
-  {#if isWatchlistOpen}
-    {#await import('./WatchlistDrawer.svelte') then { default: WatchlistDrawer }}
-      <WatchlistDrawer
-        isOpen={true}
-        animeList={presetRankedList}
-        {globalCatalog}
-        {lang}
-        {watchlist}
-        bind:hideWatched
-        onUpdateWatchlist={handleUpdateWatchlist}
-        onSelectAnime={openAnimeDetail}
-        onClose={() => isWatchlistOpen = false}
-      />
-    {/await}
-  {/if}
-
-  <!-- Title Detail Modal (kept last so it layers cleanly above DAG/Binge/Compare) -->
-  {#if inspectedAnime}
-    {#await import('./AnimeModal.svelte') then { default: AnimeModal }}
-      <AnimeModal
-        anime={inspectedAnime}
-        {animeList}
-        {lang}
-        onSelectAnime={openAnimeDetail}
-        onClose={() => inspectedAnime = null}
-      />
-    {/await}
-  {/if}
+  <AppModals
+    {animeList}
+    {filteredList}
+    {presetRankedList}
+    {globalCatalog}
+    {bookmarks}
+    {lang}
+    {watchlist}
+    bind:hideWatched
+    bind:isCompareOpen
+    bind:compareIds
+    bind:isBookmarksOpen
+    bind:isFormulaOpen
+    bind:isDagOpen
+    bind:isRadarOpen
+    bind:isQuizOpen
+    bind:isBingeOpen
+    bind:isWatchlistOpen
+    bind:inspectedAnime
+    onToggleBookmark={toggleBookmark}
+    onShareCompare={handleShareLink}
+    onApplyRanking={(reordered) => {
+      animeList = reordered;
+      isPersonalized = true;
+    }}
+    onUpdateWatchlist={handleUpdateWatchlist}
+    onSelectAnime={openAnimeDetail}
+  />
 
  <!-- Footer -->
  <footer class="mt-16 border-t border-slate-800/80 bg-slate-950 py-8 text-center text-xs text-slate-500">

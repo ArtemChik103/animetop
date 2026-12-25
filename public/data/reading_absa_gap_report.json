@@ -1,0 +1,194 @@
+{
+  "reading_titles_with_absa": 176,
+  "paired_source_vs_anime_absa": 107,
+  "global_cross_corpus_shift": -0.961,
+  "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift to compare which axes hold up best (e.g. pacing vs characters).",
+  "axis_comparison": [
+    {
+      "pair": "plot_vs_plot",
+      "source_axis": "plot",
+      "anime_axis": "plot",
+      "n_pairs": 106,
+      "mean_anime_minus_source": -0.997,
+      "relative_vs_corpus_shift": -0.036,
+      "anime_wins": 7,
+      "source_wins": 97
+    },
+    {
+      "pair": "characters_vs_characters",
+      "source_axis": "characters",
+      "anime_axis": "characters",
+      "n_pairs": 104,
+      "mean_anime_minus_source": -1.303,
+      "relative_vs_corpus_shift": -0.341,
+      "anime_wins": 4,
+      "source_wins": 100
+    },
+    {
+      "pair": "pacing_vs_pacing",
+      "source_axis": "pacing",
+      "anime_axis": "pacing",
+      "n_pairs": 80,
+      "mean_anime_minus_source": -0.503,
+      "relative_vs_corpus_shift": 0.459,
+      "anime_wins": 19,
+      "source_wins": 56
+    },
+    {
+      "pair": "animation_vs_art",
+      "source_axis": "art",
+      "anime_axis": "animation",
+      "n_pairs": 55,
+      "mean_anime_minus_source": -0.914,
+      "relative_vs_corpus_shift": 0.047,
+      "anime_wins": 3,
+      "source_wins": 50
+    }
+  ],
+  "biggest_source_wins": [
+    {
+      "id": 75143,
+      "en": "Kono Oto Tomare!",
+      "cat": "manga",
+      "anime_mal_id": 38080,
+      "deltas": {
+        "plot_vs_plot": -2.63,
+        "characters_vs_characters": -3.12,
+        "pacing_vs_pacing": -2.42
+      },
+      "mean_delta": -2.723
+    },
+    {
+      "id": 33031,
+      "en": "Pandora Hearts",
+      "cat": "manga",
+      "anime_mal_id": 5530,
+      "deltas": {
+        "plot_vs_plot": -2.78,
+        "pacing_vs_pacing": -1.83
+      },
+      "mean_delta": -2.305
+    },
+    {
+      "id": 98263,
+      "en": "Witch Hat Atelier",
+      "cat": "manga",
+      "anime_mal_id": 51553,
+      "deltas": {
+        "plot_vs_plot": -2.35,
+        "characters_vs_characters": -2.57,
+        "pacing_vs_pacing": -2.64,
+        "animation_vs_art": -1.41
+      },
+      "mean_delta": -2.243
+    },
+    {
+      "id": 87284,
+      "en": "WorldEnd: What Do You Do at the End of the World? Are You Busy? Will You Save Us?",
+      "cat": "light_novel",
+      "anime_mal_id": 33502,
+      "deltas": {
+        "plot_vs_plot": -2.22,
+        "characters_vs_characters": -2.22
+      },
+      "mean_delta": -2.22
+    },
+    {
+      "id": 107279,
+      "en": "Aoashi",
+      "cat": "manga",
+      "anime_mal_id": 49052,
+      "deltas": {
+        "plot_vs_plot": -2.15,
+        "characters_vs_characters": -2.59,
+        "pacing_vs_pacing": -1.45
+      },
+      "mean_delta": -2.063
+    },
+    {
+      "id": 117853,
+      "en": "The Tunnel to Summer, the Exit of Goodbyes",
+      "cat": "light_novel",
+      "anime_mal_id": 50593,
+      "deltas": {
+        "plot_vs_plot": -2.2,
+        "characters_vs_characters": -1.82
+      },
+      "mean_delta": -2.01
+    }
+  ],
+  "biggest_anime_upgrades": [
+    {
+      "id": 97298,
+      "en": "Violet Evergarden",
+      "cat": "light_novel",
+      "anime_mal_id": 37095,
+      "deltas": {
+        "plot_vs_plot": 3.68,
+        "characters_vs_characters": 3.73,
+        "pacing_vs_pacing": 3.78
+      },
+      "mean_delta": 3.73
+    },
+    {
+      "id": 98544,
+      "en": "Moriarty the Patriot",
+      "cat": "manga",
+      "anime_mal_id": 40911,
+      "deltas": {
+        "characters_vs_characters": 1.88
+      },
+      "mean_delta": 1.88
+    },
+    {
+      "id": 85143,
+      "en": "Tower of God",
+      "cat": "manhwa",
+      "anime_mal_id": 40221,
+      "deltas": {
+        "plot_vs_plot": -0.16,
+        "characters_vs_characters": -0.17,
+        "pacing_vs_pacing": 0.85,
+        "animation_vs_art": 2.76
+      },
+      "mean_delta": 0.82
+    },
+    {
+      "id": 74227,
+      "en": "Tsukimonogatari: Possession Tale",
+      "cat": "light_novel",
+      "anime_mal_id": 28025,
+      "deltas": {
+        "plot_vs_plot": -0.02,
+        "characters_vs_characters": -0.46,
+        "pacing_vs_pacing": 2.23
+      },
+      "mean_delta": 0.583
+    },
+    {
+      "id": 30042,
+      "en": "Dragon Ball",
+      "cat": "manga",
+      "anime_mal_id": 6033,
+      "deltas": {
+        "plot_vs_plot": 0.74,
+        "characters_vs_characters": 1.41,
+        "pacing_vs_pacing": 0.62,
+        "animation_vs_art": -0.45
+      },
+      "mean_delta": 0.58
+    },
+    {
+      "id": 94970,
+      "en": "Classroom of the Elite",
+      "cat": "light_novel",
+      "anime_mal_id": 51096,
+      "deltas": {
+        "plot_vs_plot": -0.3,
+        "characters_vs_characters": -0.21,
+        "pacing_vs_pacing": 0.91
+      },
+      "mean_delta": 0.133
+    }
+  ]
+}

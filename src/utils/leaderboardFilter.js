@@ -48,7 +48,7 @@ export function computePresetRankedList(animeList, activePreset, customWeights, 
     let next = ps
       ? {
           ...item,
-          cqi: ps.cqi,
+          cqi: ps.cqi ?? ps.cqi_rank,
           cqi_rank: ps.cqi_rank,
           delta: ps.delta,
           ci_95: ps.ci_95 ?? item.ci_95,

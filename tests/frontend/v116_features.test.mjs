@@ -53,10 +53,11 @@ test('computeAnimeDna aggregates East/West balance, gems ratio, and completed fr
   assert.ok(dna.eastPct > 50, `Expected eastPct > 50, got ${dna.eastPct}`);
 });
 
-test('extension manifest and userscript version stay aligned (v1.9.0)', () => {
+test('extension manifest and userscript version stay aligned (v2.0.0)', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension', 'manifest.json'), 'utf-8'));
   const userJs = fs.readFileSync(path.join(ROOT, 'extension', 'animetop-honest-cqi.user.js'), 'utf-8');
-  assert.equal(manifest.version, '1.9.0');
-  assert.match(userJs, /@version\s+1\.9\.0/);
+  assert.equal(manifest.version, '2.0.0');
+  assert.match(userJs, /@version\s+2\.0\.0/);
   assert.match(userJs, /\+ Backlog/);
+  assert.match(userJs, /mangadex\.org/);
 });

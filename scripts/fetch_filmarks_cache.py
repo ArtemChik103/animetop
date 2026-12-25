@@ -243,6 +243,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0, help="Max new queries (0 = all missing)")
     parser.add_argument("--delay", type=float, default=DELAY_SECONDS)
+    parser.add_argument("--year-min", type=int, default=0, help="Optional inclusive min release year filter")
+    parser.add_argument("--year-max", type=int, default=0, help="Optional inclusive max release year filter")
     parser.add_argument("--backfill-votes", action="store_true", help="Fetch exact data-mark vote counts for cached URLs with votes=0")
     parser.add_argument("--retry-misses", action="store_true", help="Retry cached misses across /search/movies and /search/animes")
     args = parser.parse_args()
@@ -306,6 +308,14 @@ def main() -> None:
         pending.sort(key=lambda x: (0 if x.get("format") == "MOVIE" else 1))
     else:
         pending = [t for t in targets if str(t["mal_id"]) not in cache]
+    if args.year_min or args.year_max:
+        pending = [
+            t
+            for t in pending
+            if t.get("year")
+            and (not args.year_min or int(t["year"]) >= args.year_min)
+            and (not args.year_max or int(t["year"]) <= args.year_max)
+        ]
     if args.limit > 0:
         pending = pending[: args.limit]
     print(f"Filmarks cache: {len(cache)} cached, fetching {len(pending)} {'miss retries' if args.retry_misses else 'new entries'} (delay={delay:.1f}s)...")

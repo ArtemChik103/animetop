@@ -1,0 +1,91 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import '../../../styles/global.css';
+
+export function getStaticPaths() {
+  const catalogPath = path.resolve('public/data/catalog_index.json');
+  if (!fs.existsSync(catalogPath)) return [];
+  const items = JSON.parse(fs.readFileSync(catalogPath, 'utf-8'));
+  return items.map((anime: any) => ({
+    params: { id: String(anime.mal_id || anime.id) },
+    props: { anime },
+  }));
+}
+
+const { anime } = Astro.props;
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const mid = String(anime.mal_id || anime.id);
+const enTitle = String(anime.en || mid);
+const cqiRank = Number(anime.cqi_rank ?? anime.cqi ?? 0);
+const mal = Number(anime.mal_score ?? 0);
+const delta = Number(anime.delta ?? (cqiRank - mal));
+const poster = String(anime.poster || '');
+const resolvedPoster = poster && poster.startsWith('/posters/') && (!basePrefix || !poster.startsWith(`${basePrefix}/`))
+  ? `${basePrefix}${poster}`
+  : poster;
+const dims = [
+  ['Plot', anime.aspects?.plot],
+  ['Anim', anime.aspects?.animation],
+  ['Sound', anime.aspects?.sound],
+  ['Cast', anime.aspects?.characters],
+  ['Pace', anime.aspects?.pacing],
+];
+const fullUrl = `${(import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '')}${basePrefix}/en/anime/${mid}/`;
+---
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" type="image/svg+xml" href={`${basePrefix}/favicon.svg`} />
+    <title>{enTitle} — Honest CQI {cqiRank.toFixed(2)} Embed Widget</title>
+  </head>
+  <body class="bg-transparent text-slate-100 antialiased p-1.5">
+    <a
+      href={fullUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-3.5 rounded-2xl border border-slate-700/90 bg-[#0b1120] hover:border-indigo-500/70 p-3 shadow-xl transition no-underline max-w-[460px]"
+    >
+      {resolvedPoster && (
+        <img
+          src={resolvedPoster}
+          alt={enTitle}
+          width="60"
+          height="86"
+          class="w-[60px] h-[86px] rounded-xl object-cover border border-slate-700 shrink-0 bg-slate-950"
+          onerror="this.style.display='none'"
+        />
+      )}
+      <div class="flex-1 min-w-0 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[9px] font-mono font-bold uppercase tracking-wider text-indigo-400">AnimeTop EN • Honest CQI</span>
+          {anime.global_rank && <span class="text-[9px] font-mono text-amber-300">#{anime.global_rank}</span>}
+        </div>
+        <div class="text-sm font-black text-white truncate">{enTitle}</div>
+        <div class="flex items-baseline gap-2.5 font-mono">
+          <span class="text-xl font-black text-emerald-400">{cqiRank.toFixed(2)}</span>
+          <span class={`text-xs font-bold ${delta >= 0 ? 'text-emerald-300' : 'text-rose-400'}`}>
+            {delta >= 0 ? '+' : ''}{delta.toFixed(2)} vs MAL {mal.toFixed(2)}
+          </span>
+        </div>
+        <div class="grid grid-cols-5 gap-1 pt-0.5">
+          {dims.map(([lbl, v]) => {
+            const fv = typeof v === 'object' && v != null ? Number(v.score) : (v != null ? Number(v) : null);
+            const pct = fv != null ? Math.max(10, Math.min(100, ((fv - 4) / 6) * 100)) : 0;
+            return (
+              <div class="space-y-0.5">
+                <div class="h-1 rounded-full bg-slate-800 overflow-hidden">
+                  {fv != null && <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400" style={`width:${pct}%`} />}
+                </div>
+                <div class="text-[8px] font-mono text-slate-500 text-center">{lbl}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </a>
+  </body>
+</html>

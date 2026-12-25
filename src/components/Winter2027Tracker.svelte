@@ -67,10 +67,43 @@
       </div>
       {#if winterEval?.head_to_head}
         {@const h = winterEval.head_to_head}
-        <div class="mt-2 rounded-xl border border-emerald-500/35 bg-emerald-950/30 p-3 flex flex-wrap gap-4 font-mono text-[11px] text-slate-200">
-          <span>t0: ρ=<strong>{h.t0.spearman_rho}</strong> • RMSE=<strong>{h.t0.rmse}</strong> • MAE=<strong>{h.t0.mae}</strong></span>
-          <span>v2_t0: ρ=<strong class="text-emerald-300">{h.v2_t0.spearman_rho}</strong> • RMSE=<strong class="text-emerald-300">{h.v2_t0.rmse}</strong> • MAE=<strong class="text-emerald-300">{h.v2_t0.mae}</strong></span>
-          <span class="text-amber-300">{isEn ? 'Leader:' : 'Лидер:'} <strong>{h.leader}</strong></span>
+        <div class="mt-2 rounded-xl border border-emerald-500/35 bg-emerald-950/30 p-3.5 space-y-2 font-mono text-[11px] text-slate-200">
+          <div class="flex flex-wrap gap-x-5 gap-y-1.5">
+            <span>t0: ρ=<strong>{h.t0.spearman_rho}</strong> • τ=<strong>{h.t0.kendall_tau ?? '—'}</strong> • RMSE=<strong>{h.t0.rmse}</strong> • MAE=<strong>{h.t0.mae}</strong>{#if h.t0.top_k} • Top-{h.t0.top_k.k}=<strong>{h.t0.top_k.hits}/{h.t0.top_k.k}</strong>{/if}</span>
+            <span>v2_t0: ρ=<strong class="text-emerald-300">{h.v2_t0.spearman_rho}</strong> • τ=<strong class="text-emerald-300">{h.v2_t0.kendall_tau ?? '—'}</strong> • RMSE=<strong class="text-emerald-300">{h.v2_t0.rmse}</strong> • MAE=<strong class="text-emerald-300">{h.v2_t0.mae}</strong>{#if h.v2_t0.top_k} • Top-{h.v2_t0.top_k.k}=<strong class="text-emerald-300">{h.v2_t0.top_k.hits}/{h.v2_t0.top_k.k}</strong>{/if}</span>
+            <span class="text-amber-300">{isEn ? 'Leader:' : 'Лидер:'} <strong>{h.leader}</strong></span>
+          </div>
+          {#if (h.t0.calibration_bins?.length || 0) >= 2 && (h.v2_t0.calibration_bins?.length || 0) >= 2}
+            {@const minV = 6.5}
+            {@const maxV = 9.2}
+            {@const sx = (v) => 36 + ((Math.max(minV, Math.min(maxV, v)) - minV) / (maxV - minV)) * 224}
+            {@const sy = (v) => 128 - ((Math.max(minV, Math.min(maxV, v)) - minV) / (maxV - minV)) * 108}
+            <div class="pt-1 flex flex-wrap items-center gap-4">
+              <svg viewBox="0 0 280 148" class="w-full max-w-[300px] h-auto rounded-lg border border-slate-800 bg-slate-950/80" role="group" aria-label={isEn ? 'Winter 2027 forecast calibration curve' : 'Кривая калибровки прогнозов Зима 2027'}>
+                <line x1={sx(minV)} y1={sy(minV)} x2={sx(maxV)} y2={sy(maxV)} stroke="#475569" stroke-dasharray="4 3" stroke-width="1" />
+                <polyline fill="none" stroke="#f59e0b" stroke-width="2" points={h.t0.calibration_bins.map((b) => `${sx(b.mean_pred)},${sy(b.mean_actual)}`).join(' ')} />
+                <polyline fill="none" stroke="#34d399" stroke-width="2.2" points={h.v2_t0.calibration_bins.map((b) => `${sx(b.mean_pred)},${sy(b.mean_actual)}`).join(' ')} />
+                {#each h.t0.calibration_bins as b (b.bin)}
+                  <circle cx={sx(b.mean_pred)} cy={sy(b.mean_actual)} r="3" fill="#f59e0b" />
+                {/each}
+                {#each h.v2_t0.calibration_bins as b (b.bin)}
+                  <circle cx={sx(b.mean_pred)} cy={sy(b.mean_actual)} r="3.2" fill="#34d399" />
+                {/each}
+                <text x="148" y="143" text-anchor="middle" fill="#94a3b8" font-size="8">{isEn ? 'Mean Predicted' : 'Средний прогноз'}</text>
+                <text x="12" y="74" text-anchor="middle" fill="#94a3b8" font-size="8" transform="rotate(-90 12 74)">{isEn ? 'Actual CQI' : 'Факт CQI'}</text>
+              </svg>
+              <div class="text-[10px] text-slate-300 space-y-1">
+                <div class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400"></span> t0 ({isEn ? 'naive baseline' : 'базовый прогноз'})</div>
+                <div class="flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span> v2_t0 ({isEn ? 'Empirical Bayes' : 'Empirical Bayes'})</div>
+                <div class="flex items-center gap-1.5"><span class="inline-block w-3 border-t border-dashed border-slate-500"></span> {isEn ? 'Ideal calibration (y = x)' : 'Идеальная калибровка (y = x)'}</div>
+              </div>
+            </div>
+          {/if}
+        </div>
+      {:else}
+        <div class="mt-2 rounded-xl border border-slate-800 bg-slate-950/70 p-3 flex flex-wrap gap-3 font-mono text-[11px] text-slate-300">
+          <span class="text-indigo-300 font-bold">{isEn ? 'Live metrics armed:' : 'Метрики готовы:'}</span>
+          <span>Spearman ρ</span>•<span>Kendall τ</span>•<span>RMSE</span>•<span>MAE</span>•<span>Top-10 Hit Rate</span>•<span>{isEn ? '4-bin Calibration Curve' : 'Кривая калибровки (4 бина)'}</span>
         </div>
       {/if}
       <p class="text-xs text-slate-400">
@@ -87,10 +120,12 @@
         {isEn ? 'Evaluation Checkpoints' : 'Контрольные точки оценки'}
       </div>
       {#each winterEval?.checkpoints || [] as cp (cp.id)}
-        <div class="flex items-center justify-between text-xs border-b border-slate-800/70 pb-1.5 last:border-b-0 last:pb-0">
+        {@const done = cp.status === 'done' || cp.status === 'completed'}
+        {@const cpRho = cp.spearman_rho ?? cp.spearman}
+        <div class="flex items-center justify-between gap-2 text-xs border-b border-slate-800/70 pb-1.5 last:border-b-0 last:pb-0">
           <span class="text-slate-200">{cp.label}</span>
-          <span class="font-mono text-[10px] px-2 py-0.5 rounded border {cp.status === 'completed' ? 'border-emerald-500/40 bg-emerald-950/60 text-emerald-300' : 'border-slate-700 bg-slate-950 text-slate-400'}">
-            {cp.status === 'completed' && cp.spearman != null ? `ρ=${cp.spearman}` : cp.status}
+          <span class="font-mono text-[10px] px-2 py-0.5 rounded border {done ? 'border-emerald-500/40 bg-emerald-950/60 text-emerald-300' : 'border-slate-700 bg-slate-950 text-slate-400'}">
+            {done && cpRho != null ? `t0 ρ=${cpRho}${cp.v2_spearman_rho != null ? ` • v2=${cp.v2_spearman_rho}` : ''}` : cp.status}
           </span>
         </div>
       {/each}

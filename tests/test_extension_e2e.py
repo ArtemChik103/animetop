@@ -230,3 +230,46 @@ def test_extension_list_page_bulk_overlay_gems_low_and_1v1():
         page.get_by_role("button", name="Highlight GEMs").click()
         assert page.locator('tr[data-cqi-list-row="norm"]').evaluate("el => el.style.opacity") == "0.42"
         browser.close()
+
+
+def test_extension_mangadex_reading_overlay():
+    src = open(CONTENT_JS_PATH, encoding="utf-8").read()
+    mock_reading = {
+        "mal": {},
+        "anilist": {},
+        "mangadex": {
+            "801513ba-a712-498c-8f57-cae55b38cc92": {
+                "id": 30002,
+                "cqi": 9.35,
+                "cat": "manga",
+                "conf": "high",
+                "ref": 9.40,
+                "drop": 0.02,
+                "anime": 8.85,
+            }
+        },
+    }
+    stub = f"""
+    window.chrome = {{
+      runtime: {{
+        sendMessage: async (msg) => {{
+          if (msg.type === 'GET_CQI_DATA') {{
+            return {{ ok: true, enabled: true, preset: 'c', lookup: {{}}, alLookup: {{}}, eastLookup: {{ bangumi: {{}}, anidb: {{}}, filmarks: {{}} }}, readingLookup: {json.dumps(mock_reading)} }};
+          }}
+          return {{ ok: false }};
+        }}
+      }}
+    }};
+    """
+    html = '<!doctype html><html><body><h1>Berserk</h1></body></html>'
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome", headless=True)
+        page = browser.new_page()
+        page.route("https://mangadex.org/title/801513ba-a712-498c-8f57-cae55b38cc92/berserk", lambda r: r.fulfill(status=200, content_type="text/html", body=html))
+        page.goto("https://mangadex.org/title/801513ba-a712-498c-8f57-cae55b38cc92/berserk")
+        page.add_script_tag(content=stub)
+        page.add_script_tag(content=src)
+        page.get_by_text("9.35").wait_for(state="visible", timeout=5000)
+        assert page.get_by_text("Reading CQI", exact=False).is_visible()
+        assert page.get_by_text("+ Reading List", exact=True).is_visible()
+        browser.close()

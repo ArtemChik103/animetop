@@ -1,0 +1,55 @@
+/** Deterministic tests for v1.20.0 utilities, routes, and extension v2.0.0. */
+
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+
+test('v1.20.0 scripts, components, and EN embed route exist', () => {
+  const required = [
+    'src/pages/en/embed/[id].astro',
+    'src/components/AppModals.svelte',
+    'src/animetop/core/validation_stats.py',
+    'scripts/fix_unknown_studios.py',
+    'scripts/fetch_reading_reviews_anilist.py',
+    'scripts/build_reading_absa_cache.py',
+    'scripts/run_reading_absa_gap_audit.py',
+    'scripts/backfill_reading_gaps.py',
+    'scripts/run_affine_absa_cv.py',
+  ];
+  for (const rel of required) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), `Missing ${rel}`);
+  }
+});
+
+test('Reading Edition pages use per-title OG cards and ?action=plan hook', () => {
+  for (const rel of ['src/pages/reading/[id].astro', 'src/pages/en/reading/[id].astro']) {
+    const txt = fs.readFileSync(path.join(ROOT, rel), 'utf-8');
+    assert.match(txt, /\/og\/reading\/\$\{item\.id\}\.jpg/);
+    assert.match(txt, /get\('action'\)\s*===\s*'plan'/);
+    const occurrences = txt.split("get('action') === 'plan'").length - 1;
+    assert.equal(occurrences, 1, `${rel} must handle ?action=plan exactly once`);
+  }
+});
+
+test('extension v2.0.0 supports MangaDex Reading Edition and + Reading List', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension', 'manifest.json'), 'utf-8'));
+  const contentJs = fs.readFileSync(path.join(ROOT, 'extension', 'content.js'), 'utf-8');
+  const swJs = fs.readFileSync(path.join(ROOT, 'extension', 'service-worker.js'), 'utf-8');
+  assert.equal(manifest.version, '2.0.0');
+  assert.ok(manifest.host_permissions.includes('https://mangadex.org/*'));
+  assert.match(contentJs, /mangadex\.org/);
+  assert.match(contentJs, /cachedReadingLookup\?\.mangadex/);
+  assert.match(swJs, /SCHEMA_VERSION\s*=\s*9/);
+  assert.ok(fs.existsSync(path.join(ROOT, 'animetop-extension-v2.0.0.zip')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'animetop-extension-firefox-v2.0.0.zip')));
+});
+
+test('Winter 2027 tracker displays Kendall tau, calibration curve, and done checkpoint status', () => {
+  const txt = fs.readFileSync(path.join(ROOT, 'src', 'components', 'Winter2027Tracker.svelte'), 'utf-8');
+  assert.match(txt, /kendall_tau/);
+  assert.match(txt, /calibration_bins/);
+  assert.match(txt, /cp\.status === 'done'/);
+});

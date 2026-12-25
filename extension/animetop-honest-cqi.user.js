@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      1.9.0
-// @description  Honest CQI v1.9 overlay: anime + Reading Edition (manga/LN/manhwa/manhua/web novels) badges on MAL, AniList & Shikimori, card-grid hover preview, + Backlog sync, 4 presets & 5D ABSA mini-charts.
+// @version      2.0.0
+// @description  Honest CQI v2.0 overlay: anime + Reading Edition (MAL, AniList, Shikimori & MangaDex), card-grid hover preview, + Backlog & + Reading List quick-add, 4 presets & 5D ABSA mini-charts.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -16,6 +16,7 @@
 // @match        https://chii.in/*
 // @match        https://anidb.net/*
 // @match        https://filmarks.com/*
+// @match        https://mangadex.org/*
 // @grant        GM_xmlhttpRequest
 // @grant        GM_getValue
 // @grant        GM_setValue
@@ -46,6 +47,7 @@
   let cachedLookup = null;
   let cachedAlLookup = null;
   let cachedEastLookup = { bangumi: {}, anidb: {}, filmarks: {} };
+  let cachedReadingLookup = { mal: {}, anilist: {}, mangadex: {} };
   let activePreset = GM_getValue('cqi_preset', 'c') || 'c';
   let activeLang = GM_getValue('cqi_lang', 'en') === 'ru' ? 'ru' : 'en';
   let hideLowConf = Boolean(GM_getValue('cqi_hide_low', false));
@@ -78,6 +80,7 @@
 
   function detectSite(host) {
     const h = (host || '').toLowerCase();
+    if (h.includes('mangadex.org')) return 'mangadex';
     if (h.includes('myanimelist.net')) return 'mal';
     if (h.includes('shikimori.') || h === 'shiki.one' || h.endsWith('.shiki.one')) return 'shikimori';
     if (h.includes('anilist.co')) return 'anilist';
@@ -449,20 +452,83 @@
     table.parentNode.insertBefore(btn, table);
   }
 
+  function parseReadingIdFromUrl(urlStr) {
+    try {
+      const u = new URL(urlStr, location.origin);
+      const site = detectSite(u.hostname);
+      if (!site) return null;
+      const p = u.pathname;
+      if (site === 'mal' || site === 'anilist') {
+        const m = p.match(/^\/manga\/(\d+)(?:\/|$)/);
+        return m ? { source: site, id: m[1], path: p } : null;
+      }
+      if (site === 'shikimori') {
+        const m = p.match(/^\/(?:mangas|ranobe)\/[a-z]?(\d+)(?:[-/]|$)/i);
+        return m ? { source: 'mal', id: m[1], path: p } : null;
+      }
+      if (site === 'mangadex') {
+        const m = p.match(/^\/title\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:\/|$)/i);
+        return m ? { source: 'mangadex', id: m[1].toLowerCase(), path: p } : null;
+      }
+      return null;
+    } catch { return null; }
+  }
+
+  function renderReadingCard(row) {
+    removePageCard();
+    const host = document.createElement('div');
+    host.id = PAGE_HOST_ID;
+    host.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:2147483640;font-family:system-ui,-apple-system,sans-serif;';
+    const sh = host.attachShadow({ mode: 'open' });
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'background:#0f172a;color:#f8fafc;border:1px solid #f59e0b;border-radius:14px;padding:12px 14px;min-width:220px;box-shadow:0 12px 30px rgba(0,0,0,0.45);font-size:12px;';
+    const top = document.createElement('div');
+    top.style.cssText = 'font-weight:800;color:#fbbf24;text-transform:uppercase;font-size:10px;letter-spacing:0.06em;';
+    top.textContent = `Reading CQI • ${row.cat || 'manga'}`;
+    const score = document.createElement('div');
+    score.style.cssText = 'font-size:24px;font-weight:900;color:#34d399;margin-top:4px;font-family:monospace;';
+    score.textContent = Number(row.cqi || 0).toFixed(2);
+    const meta = document.createElement('div');
+    meta.style.cssText = 'color:#cbd5e1;font-size:11px;margin-top:3px;font-family:monospace;';
+    const parts = [`conf: ${row.conf || 'low'}`];
+    if (row.ref != null) parts.push(`ref: ${Number(row.ref).toFixed(2)}`);
+    if (row.drop != null) parts.push(`drop: ${(Number(row.drop) * 100).toFixed(1)}%`);
+    meta.textContent = parts.join(' • ');
+    const actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;gap:8px;align-items:center;margin-top:8px;';
+    const link = document.createElement('a');
+    link.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}reading/${row.id}/`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = activeLang === 'en' ? 'Profile →' : 'Профиль →';
+    link.style.cssText = 'color:#38bdf8;font-weight:700;font-size:11px;text-decoration:none;';
+    const addBtn = document.createElement('a');
+    addBtn.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}reading/${row.id}/?action=plan`;
+    addBtn.target = '_blank';
+    addBtn.rel = 'noopener noreferrer';
+    addBtn.textContent = activeLang === 'en' ? '+ Reading List' : '+ В список чтения';
+    addBtn.style.cssText = 'padding:3px 7px;border-radius:7px;background:#1e293b;border:1px solid #f59e0b;color:#fde68a;font-weight:700;font-size:10px;text-decoration:none;';
+    actions.append(link, addBtn);
+    wrap.append(top, score, meta, actions);
+    sh.appendChild(wrap);
+    document.documentElement.appendChild(host);
+  }
+
   async function loadData(force = false) {
-    const saved = GM_getValue('cqi_cache_v6', null);
+    const saved = GM_getValue('cqi_cache_v7', null);
     const now = Date.now();
-    if (!force && saved && now - saved.ts < CACHE_TTL_MS && saved.lookup && saved.eastLookup) {
-      cachedLookup = saved.lookup; cachedAlLookup = saved.alLookup || {}; cachedEastLookup = saved.eastLookup;
+    if (!force && saved && now - saved.ts < CACHE_TTL_MS && saved.lookup && saved.eastLookup && saved.readingLookup?.mangadex) {
+      cachedLookup = saved.lookup; cachedAlLookup = saved.alLookup || {}; cachedEastLookup = saved.eastLookup; cachedReadingLookup = saved.readingLookup;
       return true;
     }
-    const [lookup, alLookup, eastLookup] = await Promise.all([
+    const [lookup, alLookup, eastLookup, readingLookup] = await Promise.all([
       gmFetchJson(`${API_BASE}/lookup.json`),
       gmFetchJson(`${API_BASE}/anilist-lookup.json`).catch(() => ({})),
       gmFetchJson(`${API_BASE}/east-lookup.json`).catch(() => ({ bangumi: {}, anidb: {}, filmarks: {} })),
+      gmFetchJson(`${SITE_BASE}/data/reading_lookup.json`).catch(() => ({ mal: {}, anilist: {}, mangadex: {} })),
     ]);
-    cachedLookup = lookup; cachedAlLookup = alLookup; cachedEastLookup = eastLookup;
-    GM_setValue('cqi_cache_v6', { ts: now, lookup, alLookup, eastLookup });
+    cachedLookup = lookup; cachedAlLookup = alLookup; cachedEastLookup = eastLookup; cachedReadingLookup = readingLookup;
+    GM_setValue('cqi_cache_v7', { ts: now, lookup, alLookup, eastLookup, readingLookup });
     return true;
   }
 
@@ -474,8 +540,16 @@
     if (!cachedLookup) await loadData(false);
     const parsed = parseAnimeIdFromUrl(url);
     const resolved = parsed && !SUBROUTE_RE.test(parsed.path || '') ? resolveEntry(parsed) : null;
-    if (resolved) renderPageCard(resolved.malId, resolved.entry);
-    else removePageCard();
+    if (resolved) {
+      renderPageCard(resolved.malId, resolved.entry);
+    } else {
+      const rp = parseReadingIdFromUrl(url);
+      const rRow = rp && !SUBROUTE_RE.test(rp.path || '')
+        ? (rp.source === 'anilist' ? cachedReadingLookup?.anilist?.[rp.id] : rp.source === 'mangadex' ? cachedReadingLookup?.mangadex?.[rp.id] : cachedReadingLookup?.mal?.[rp.id])
+        : null;
+      if (rRow) renderReadingCard(rRow);
+      else removePageCard();
+    }
     maybeInjectMalTopSortButton();
     annotateVisibleLinks();
   }

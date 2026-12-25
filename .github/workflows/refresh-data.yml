@@ -44,10 +44,14 @@ jobs:
       - name: Refresh canonical Russian titles (Shikimori batch)
         run: python scripts/fetch_ru_titles_cache.py || true
 
-      - name: Polite Filmarks vote backfill (stops cleanly on 403/429)
+      - name: Polite Filmarks discovery & vote backfill (stops cleanly on 403/429)
         run: |
-          python scripts/fetch_filmarks_cache.py --backfill-votes --limit "${{ github.event.inputs.filmarks_limit || '40' }}" --delay 1.2 || true
+          python scripts/fetch_filmarks_cache.py --limit "${{ github.event.inputs.filmarks_limit || '25' }}" --delay 1.2 || true
+          python scripts/fetch_filmarks_cache.py --backfill-votes --limit "${{ github.event.inputs.filmarks_limit || '30' }}" --delay 1.2 || true
           python scripts/dedup_filmarks_cache.py || true
+
+      - name: Polite Jikan v4 missing-only MAL review backfill (bounded, stops on 403/429)
+        run: python scripts/fetch_jikan_reviews_supplement.py --missing-only --year-min 1995 --year-max 2014 --limit 20 --delay 1.3 || true
 
       - name: Polite AniDB small backfill (disabled while AniDB returns 500 banned; enable via manual flag)
         run: echo "Skipping live AniDB scrape (upstream previously returned 500 banned). Keeping committed cache."
@@ -55,8 +59,10 @@ jobs:
       - name: Polite Bangumi backfill (bounded per weekly run)
         run: python scripts/fetch_bangumi_cache.py --limit 30 || true
 
-      - name: Polite Reading Edition refresh (bounded Shikimori/MangaDex/Bangumi)
-        run: python scripts/fetch_reading_catalog.py --mangadex-limit 15 --bangumi-limit 15 || true
+      - name: Polite Reading Edition refresh & web novel deep enrichment
+        run: |
+          python scripts/fetch_reading_catalog.py --mangadex-limit 15 --bangumi-limit 15 || true
+          python scripts/enrich_web_novels_deep.py || true
 
       - name: Refresh Winter 2027 radar & evaluate frozen t0 vs v2_t0 if aired
         run: |

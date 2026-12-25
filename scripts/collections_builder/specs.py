@@ -42,6 +42,11 @@ CANDIDATE_FILE_MAP: Dict[str, str] = {
     "1997-year": "candidates_1997_year.json",
     "1996-year": "candidates_1996_year.json",
     "1995-year": "candidates_1995_year.json",
+    "1994-year": "candidates_1994_year.json",
+    "1993-year": "candidates_1993_year.json",
+    "1992-year": "candidates_1992_year.json",
+    "1991-year": "candidates_1991_year.json",
+    "1990-year": "candidates_1990_year.json",
 }
 
 ANNUAL_DESCRIPTIONS_RU: Dict[int, str] = {
@@ -77,6 +82,11 @@ ANNUAL_DESCRIPTIONS_RU: Dict[int, str] = {
     1997: "Итоговый рейтинг 1997 года: Конец Евангелиона, Принцесса Мононоке, Берсерк, Юная революционерка Утэна, Perfect Blue.",
     1996: "Итоговый рейтинг 1996 года: Бродяга Кэнсин, Видение Эскафлона, Слэм-данк, Конан, Синдром.",
     1995: "Итоговый рейтинг 1995 года: Евангелион нового поколения, Призрак в доспехах (1995), Шёпот сердца, Крылья Хоннеамиз, Золотой парень, Рубаки.",
+    1994: "Итоговый рейтинг 1994 года: Макросс Плюс, Мобильный боец Г-Гандам, Красавица-воин Сейлор Мун S, Помпоко: Война тануки.",
+    1993: "Итоговый рейтинг 1993 года: Слэм-данк, Полиция будущего: Восстание (Patlabor 2), Легенда о героях Галактики: Увертюра, Сегодня мы начинаем!.",
+    1992: "Итоговый рейтинг 1992 года: Отчёт о буйстве духов (Yu Yu Hakusho), Порко Россо, Син-тян, Сейлор Мун.",
+    1991: "Итоговый рейтинг 1991 года: Уважаемый брат, Ещё вчера, Городской охотник '91, Приключение Дая.",
+    1990: "Итоговый рейтинг 1990 года: Надя с загадочного моря, Патлабор: Фильм, Муми-тролли, Бардок — отец Гоку.",
 }
 
 EN_MANIFEST_MAP: Dict[str, tuple[str, str, str]] = {
@@ -117,6 +127,11 @@ EN_MANIFEST_MAP: Dict[str, tuple[str, str, str]] = {
     "1997-year": ("1997 Annual Top", "Year Summary", "Annual Honest CQI ranking of 1997: The End of Evangelion, Princess Mononoke, Berserk, Perfect Blue, and Revolutionary Girl Utena."),
     "1996-year": ("1996 Annual Top", "Year Summary", "Annual Honest CQI ranking of 1996: Rurouni Kenshin, The Vision of Escaflowne, Detective Conan, and Dragon Ball GT."),
     "1995-year": ("1995 Annual Top", "Year Summary", "Annual Honest CQI ranking of 1995: Neon Genesis Evangelion, Ghost in the Shell (1995), Whisper of the Heart, Golden Boy, and Slayers."),
+    "1994-year": ("1994 Annual Top", "Year Summary", "Annual Honest CQI ranking of 1994: Macross Plus, Mobile Fighter G Gundam, Sailor Moon S, and Pom Poko."),
+    "1993-year": ("1993 Annual Top", "Year Summary", "Annual Honest CQI ranking of 1993: Slam Dunk, Patlabor 2: The Movie, LoGH: Overture to a New War, and Kyou kara Ore wa!!."),
+    "1992-year": ("1992 Annual Top", "Year Summary", "Annual Honest CQI ranking of 1992: Yu Yu Hakusho, Porco Rosso, Crayon Shin-chan, and Sailor Moon."),
+    "1991-year": ("1991 Annual Top", "Year Summary", "Annual Honest CQI ranking of 1991: Dear Brother, Only Yesterday, City Hunter '91, and Dragon Quest: Dai."),
+    "1990-year": ("1990 Annual Top", "Year Summary", "Annual Honest CQI ranking of 1990: Nadia: The Secret of Blue Water, Moomin, Patlabor: The Movie, and Bardock."),
     "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-130 anime of the 2010s by Honest CQI (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
     "era-2000s": ("2000–2009 Era", "Cult 2000s", "Top-50 classics of the 2000s (Clannad: After Story, FMA: Brotherhood, Monster, NANA, Gintama, Gurren Lagann, Mushishi, Code Geass)."),
     "era-classic": ("1970–1999 Classics", "Foundations", "Top-30 timeless classics before 2000 (LoGH, Ashita no Joe 2, Cowboy Bebop, GTO, Berserk, End of Evangelion, Utena)."),
@@ -205,7 +220,7 @@ def build_main_collection_specs() -> List[Dict[str, Any]]:
         },
     ]
 
-    for yr in range(2026, 1994, -1):
+    for yr in range(2026, 1989, -1):
         specs.append({
             "id": f"{yr}-year",
             "file_name": f"year_{yr}.json",

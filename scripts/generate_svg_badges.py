@@ -94,12 +94,20 @@ def main() -> None:
                     f.write(svg)
                 reading_count += 1
 
-    # Also build a compact lookup JSON for browser extension v1.9.0 Reading Edition badges
+    # Also build a compact lookup JSON for browser extension v2.0.0 Reading Edition badges (MAL + AniList + MangaDex)
     lookup_out = os.path.join(BASE_DIR, "public", "data", "reading_lookup.json")
+    raw_cache_path = os.path.join(BASE_DIR, "data", "reading_raw_cache.json")
+    mdex_cache: Dict[str, Any] = {}
+    if os.path.exists(raw_cache_path):
+        try:
+            mdex_cache = (json.load(open(raw_cache_path, encoding="utf-8")).get("mangadex")) or {}
+        except Exception:
+            mdex_cache = {}
     if os.path.exists(READING_PATH):
         r_items = json.load(open(READING_PATH, encoding="utf-8"))
         by_mal: Dict[str, Any] = {}
         by_al: Dict[str, Any] = {}
+        by_mdex: Dict[str, Any] = {}
         for it in r_items:
             row = {
                 "id": it["id"],
@@ -113,9 +121,13 @@ def main() -> None:
             if it.get("mal_id"):
                 by_mal[str(it["mal_id"])] = row
             if it.get("anilist_id"):
-                by_al[str(it["anilist_id"])] = row
+                aid_s = str(it["anilist_id"])
+                by_al[aid_s] = row
+                md_ent = mdex_cache.get(aid_s)
+                if isinstance(md_ent, dict) and md_ent.get("mangadex_id"):
+                    by_mdex[str(md_ent["mangadex_id"]).lower()] = row
         with open(lookup_out, "w", encoding="utf-8") as lf:
-            json.dump({"mal": by_mal, "anilist": by_al}, lf, ensure_ascii=False, separators=(",", ":"))
+            json.dump({"mal": by_mal, "anilist": by_al, "mangadex": by_mdex}, lf, ensure_ascii=False, separators=(",", ":"))
 
     print(f"[OK] Generated {anime_count} anime + {reading_count} reading SVG badges in public/badge/ + reading_lookup.json")
 

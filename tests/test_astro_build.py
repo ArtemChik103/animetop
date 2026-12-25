@@ -134,7 +134,7 @@ def test_dist_posters_pruned_and_favicon_present():
     assert all(p.endswith(".webp") for p in actual_dist_posters), "Expected active dist/posters to be converted to .webp"
     # Active public posters remain available after archiving unused candidate JPGs (#13)
     assert len(public_posters) >= 500
-    assert len(actual_dist_posters) < 3000
+    assert len(actual_dist_posters) < 3500
 
 
 def test_static_seo_anime_pages_generated():
@@ -192,6 +192,9 @@ def test_static_seo_anime_pages_generated():
     assert "Honest CQI" in open(os.path.join(dist_dir, "llms.txt"), encoding="utf-8").read()
     assert os.path.isfile(os.path.join(base_dir, "src", "data", "liveFormulaStats.js"))
     assert os.path.isfile(os.path.join(dist_dir, "embed", "820", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "en", "embed", "820", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "og", "reading.jpg"))
+    assert os.path.isdir(os.path.join(dist_dir, "og", "reading"))
     assert os.path.isfile(os.path.join(dist_dir, "badge", "820.svg"))
     assert os.path.isfile(os.path.join(dist_dir, "feed.xml"))
     assert os.path.isfile(os.path.join(dist_dir, "feed-gems.xml"))
