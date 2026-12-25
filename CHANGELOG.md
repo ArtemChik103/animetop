@@ -2,6 +2,27 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.22.0] — 2026-12-25
+
+### Added & Changed
+- **57-Year Complete Anime Archive (`1970–2026`, `73` Collections, `3 080` Unique Titles, `4 472` Slots):**
+  - Added 10 classic 1970s annual collections (`28/28` local posters, `28/28` exact Shikimori MAL scores, `+26` RU, `+25/26` Bangumi `type=2`, `+20/26` Filmarks `0` dupes, `+26` tags, `+60` staff, `+53` real AniList reviews across `21/26` titles, `21/21` blind Qwen ABSA): **`1979-year` (`6`, `#1 Lady Oscar: The Rose of Versailles 8.805`)**, **`1978-year` (`6`, `#1 Treasure Island 8.594`)**, **`1977-year` (`3`, `#1 Lupin the 3rd Part 2 8.429`)**, **`1976-year` (`2`, `#1 3000 Leagues in Search of Mother 8.329`)**, **`1975-year` (`1`, `#1 UFO Robo Grendizer 7.755`)**, **`1974-year` (`3`, `#1 Heidi, Girl of the Alps 8.462`)**, **`1973-year` (`3`, `#1 Doraemon 8.020`)**, **`1972-year` (`2`, `#1 Mazinger Z 7.736`)**, **`1971-year` (`1`, `#1 Lupin the 3rd 8.373`)**, **`1970-year` (`1`, `#1 Tomorrow's Joe 8.853`)**.
+  - **Targeted Backfills:** **Filmarks `2010–2014` (`+69` matched, `25` dupes removed) + `1970–1979` (`+20` matched, `0` dupes) → `1 566 → 1 630/2 665 (+64 net, 0 dupes)`**; **Bangumi `2 766 → 2 799/3 080 (+33)`** (`votes_bangumi>0: 2 680`, `votes_filmarks>0: 1 458`, `votes_anidb>0: 1 079`); **`RU: 3 001/3 080 (97.4%)`**, **`tags_top: 3 000/3 080 (97.4%)`**, **`4/5` platforms `1 008 → 1 069`**, **`2`-platform `297 → 288`**, **`low` conf `923 → 911` even with `+27` new titles!**
+  - **All-Time Scientific Records:** **Inter-model (`n=1 571`): `ρ = 0.7306`, `ICC(2,1) = 0.7033`, `raw MAE = 0.6579`, `aligned MAE = 0.6374`, `bias = -0.398`** (`1 640` dual ensemble, `1 755` `why_loved`, `1 752` EN = `99.8%`, `25/25` translated via Groq fallback after Google returned `400: User location is not supported` on 15 new 1970s Gemini audit calls); **ABSA v2 (`n=1 737`): `ρ vs rev_adj = +0.5337`** vs `MAL +0.3152`; **5-Yr Survival (`N=715`): `rev_adj ρ = +0.5632`**; **Reading Validation (`n=519`): `adapt_rho = +0.5331` (`mean Δ = -0.285`)**, `drop_rho = -0.3465`; **Signal Dilution (`N=2 792`): `High +0.0238 P=1.0 ★`, `3/3 East +0.0101 P=0.9685 ★`, `150K–400K +0.0383 P=1.0 ★`**; **2D EB-Shrink (`N=2 792`): vs Flat `+0.0049 (P=1.000 ★)`**; **EB vs Curator (`N=3 080`): `Δρ=+0.0047 P=1.0, overlap 89/100`**.
+- **57-Year Evolution Chart, Z-Normalized `Source vs Anime`, Adaptive 3D EB:**
+  - New `scripts/build_era_evolution_report.py` (`era_evolution_report.json`, `27.4 KB`) + interactive `EraEvolutionChart.svelte` on `/insights/` & `/en/insights/` (5-year / per-year toggle across `MAL vs CQI`, `East−West z`, `Coverage %`, `Avg Eps`).
+  - Upgraded `scripts/run_reading_absa_gap_audit.py` + `SourceVsAnimeHub.svelte` with **within-corpus z-scored deltas** (`paired=108`, raw positivity shift `-0.97` vs unconfounded **`plot z=+0.178 (64A/38S)`**, **`animation/art z=+0.128 (31A/21S)`**, **`characters z=+0.123 (60A/41S)`**, **`pacing z=+0.009 (44A/37S)`**).
+  - Added 3D age+volume EB shrinkage candidate (`eb_3d_age_volume`) to `scripts/run_shrinkage_audit.py`.
+- **Payload Slimming (`catalog_lite.json` `−505 KB`!), UX & Refactoring:**
+  - Compact wire encoding (`ps/pv/ct/ft/cultural_lite.zs/packed tl`) in `scripts/collections_builder/index_builder.py` + backward-compatible `src/utils/catalogLite.js` wired into all 8 consumers: **`catalog_lite.json` dropped `4 161.6 → 3 656.7 KB`** even with `+27` new titles!
+  - Added **Source-material quick-link badge (`КНИГА`/`SRC`)** in `LeaderboardTable.svelte` (linking adapted anime straight to `/reading/[id]/` via `reading_lookup.json.by_anime`) and **PNG `1200×630` share export** in `ReadingComparePanel.svelte`. *(Username import for AniList/Shikimori in `AnimeDnaHub` and PNG export in `VersusArena` were already live.)*
+  - Extracted pure filter/sort engine `src/utils/globalCatalogFilter.js` from `GlobalCatalogView.svelte`.
+- **CI, Winter 2027 Readiness & Auto-Release Workflow:**
+  - Added mock `week2` paired head-to-head stress test (`test_winter_2027_week2_mock_head_to_head_scoring` in `tests/test_winter_2027_readiness.py`, verifying `expectation_index` & `v2_expectation`, Kendall τ, Top-K, 4-bin calibration without touching frozen files).
+  - Gated unreachable `api.jikan.moe` behind manual `run_jikan` flag in `.github/workflows/refresh-data.yml`.
+  - Fixed `PytestDeprecationWarning` (`asyncio_default_fixture_loop_scope = "function"` in `pyproject.toml`), removed `40` orphan `.pyc` files (including `narrative_tda`), added **`.github/workflows/release-extension.yml`** (auto-attaches Chrome/Firefox ZIPs + `.user.js` to GitHub Releases on every `v*` tag), and re-executed `notebooks/reproduce_honest_cqi.ipynb` on `3 080`-row `catalog.parquet`.
+  - Note: `task-1973` (`2000–2014` AniList reviews) yielded `+14` across `4/160` titles; Reading MangaDex had `0` pending unmatched entries; `backfill_reading_gaps.py` Bangumi `retry_native` yielded `+0/25` and was stopped politely.
+
 ## [v1.21.0] — 2026-12-25
 
 ### Added & Changed

@@ -169,13 +169,20 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[11px] font-mono">
         {#each gapReport.axis_comparison as ax (ax.pair)}
           {@const rel = Number(ax.relative_vs_corpus_shift ?? 0)}
+          {@const zVal = ax.mean_z_anime_minus_source != null ? Number(ax.mean_z_anime_minus_source) : null}
           <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-3 space-y-1.5">
             <div class="font-sans text-xs font-bold text-white capitalize">{ax.anime_axis} vs {ax.source_axis}</div>
             <div class="text-[10px] text-slate-400">n={ax.n_pairs} • raw {Number(ax.mean_anime_minus_source).toFixed(3)}</div>
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-1">
               <span class="{rel >= 0 ? 'text-emerald-400' : 'text-rose-400'} font-bold">{isEn ? 'Rel' : 'Отн.'}: {rel >= 0 ? '+' : ''}{rel.toFixed(3)}</span>
               <span class="text-[10px] text-slate-400">{ax.anime_wins}A / {ax.source_wins}S</span>
             </div>
+            {#if zVal != null}
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="{zVal >= 0 ? 'text-cyan-300' : 'text-amber-300'} font-bold">z Δ: {zVal >= 0 ? '+' : ''}{zVal.toFixed(3)}</span>
+                <span class="text-slate-400">{ax.z_anime_wins}A / {ax.z_source_wins}S</span>
+              </div>
+            {/if}
             <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden">
               <div class="h-full rounded-full {rel >= 0 ? 'bg-emerald-400' : 'bg-rose-400'}" style="width:{Math.max(12, Math.min(100, 50 + rel * 75))}%"></div>
             </div>

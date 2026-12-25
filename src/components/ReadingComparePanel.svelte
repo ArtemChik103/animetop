@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { loadReadingList } from '../utils/readingList.js';
+  import { fitText, loadPosterImage, triggerDownload } from '../utils/canvasHelpers.js';
 
   let { items = [], lang = 'ru', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
@@ -41,6 +42,67 @@
     a.download = 'animetop_reading_list.csv';
     a.click();
   }
+
+  async function exportReadingComparePng() {
+    if (!left || !right) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 630;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const grad = ctx.createLinearGradient(0, 0, 1200, 630);
+    grad.addColorStop(0, '#0f172a');
+    grad.addColorStop(1, '#1e1b4b');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1200, 630);
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText('ANIMETOP READING EDITION • 1v1 COMPARE', 56, 56);
+    const [imgL, imgR] = await Promise.all([loadPosterImage(left), loadPosterImage(right)]);
+    const cards = [
+      { it: left, img: imgL, x: 56 },
+      { it: right, img: imgR, x: 632 },
+    ];
+    for (const c of cards) {
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2;
+      ctx.fillRect(c.x, 96, 512, 460);
+      ctx.strokeRect(c.x, 96, 512, 460);
+      if (c.img) ctx.drawImage(c.img, c.x + 24, 124, 120, 174);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText(fitText(ctx, isEn ? c.it.en : (c.it.ru || c.it.en), 320), c.x + 166, 160);
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 48px monospace';
+      ctx.fillText(Number(c.it.cqi_rank ?? 0).toFixed(2), c.x + 166, 230);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '16px monospace';
+      ctx.fillText(`${c.it.reading_category} • Ref ${Number(c.it.ref_score ?? 0).toFixed(2)}`, c.x + 166, 266);
+      const axNames = ['plot', 'art', 'worldbuilding', 'characters', 'pacing'];
+      axNames.forEach((ax, i) => {
+        const y = 340 + i * 38;
+        const val = Number(c.it?.aspects?.[ax] ?? 0);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '14px monospace';
+        ctx.fillText(ax.toUpperCase(), c.x + 24, y);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(c.x + 166, y - 13, 250, 16);
+        if (val > 0) {
+          ctx.fillStyle = '#22d3ee';
+          ctx.fillRect(c.x + 166, y - 13, Math.max(8, Math.min(250, (val / 10) * 250)), 16);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(val.toFixed(1), c.x + 430, y);
+        }
+      });
+    }
+    ctx.fillStyle = '#64748b';
+    ctx.font = '15px monospace';
+    ctx.fillText('artemchik103.github.io/animetop/reading/', 56, 598);
+    canvas.toBlob((blob) => {
+      if (blob) triggerDownload(blob, `reading_compare_${left.id}_vs_${right.id}.png`);
+    }, 'image/png');
+  }
 </script>
 
 {#if left && right}
@@ -54,6 +116,9 @@
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <span class="font-mono text-[11px] text-slate-400">{isEn ? `Tracked: ${readingCount}` : `В списке: ${readingCount}`}</span>
+        <button type="button" onclick={exportReadingComparePng} class="rounded-xl border border-fuchsia-700/60 bg-fuchsia-950/40 hover:border-fuchsia-400 px-3 py-1.5 font-semibold text-fuchsia-200 cursor-pointer">
+          {isEn ? 'Share PNG' : 'PNG 1200×630'}
+        </button>
         <button type="button" onclick={exportReadingCsv} class="rounded-xl border border-slate-700 bg-slate-950 hover:border-emerald-400 px-3 py-1.5 font-semibold text-slate-200 cursor-pointer">
           {isEn ? 'Export List CSV' : 'Экспорт списка CSV'}
         </button>

@@ -1,9 +1,11 @@
 <script>
   import { onMount, untrack } from 'svelte';
-  import { filterMoodPool, isMvOrPromoShort } from '../utils/moodFilter.js';
-  import { loadCustomWeights, clearCustomWeights, hasCustomWeights, computeCustomPresetScore } from '../utils/customPreset.js';
+  import { filterMoodPool } from '../utils/moodFilter.js';
+  import { loadCustomWeights, clearCustomWeights, hasCustomWeights } from '../utils/customPreset.js';
+  import { filterAndSortGlobalCatalog } from '../utils/globalCatalogFilter.js';
   import { downloadChecklistCardPng } from '../utils/exportCard.js';
   import { loadLang, tr } from '../utils/i18n.js';
+  import { hydrateCatalogLite } from '../utils/catalogLite.js';
   import AnimeDnaPanel from './AnimeDnaPanel.svelte';
   import GemRouletteWidget from './GemRouletteWidget.svelte';
   import GlobalCatalogGrid from './GlobalCatalogGrid.svelte';
@@ -99,7 +101,7 @@
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (Array.isArray(data) && data.length > allItems.length) {
-            allItems = data;
+            allItems = hydrateCatalogLite(data);
           }
         })
         .catch(() => {});
@@ -386,58 +388,27 @@
     customWeights = null;
   }
 
-  let filtered = $derived.by(() => {
-    const q = query.trim().toLowerCase();
-    const applyCw = hasCustomWeights(customWeights);
-    const out = [];
-    for (const it of allItems) {
-      const mid = String(it.mal_id || it.id);
-      if (sharedPickIds && !sharedPickIds.has(mid)) continue;
-      if (watchedOnlyUnseen && watchedSet.has(mid)) continue;
-      if (hideMvShorts && isMvOrPromoShort(it)) continue;
-      const yr = Number(it.year || 0);
-      if (yr > 0 && (yr < yearMin || yr > yearMax)) continue;
-      if (selectedGenre !== 'all' && !(it.genres || []).includes(selectedGenre)) continue;
-      if (selectedStudio !== 'all' && String(it.studio || '') !== selectedStudio) continue;
-      if (confFilter === 'high' && String(it.confidence_tier || '') !== 'high') continue;
-      if (confFilter === 'no_low' && String(it.confidence_tier || '') === 'low') continue;
-      if (selectedOrigin === 'anime' && (it.is_donghua || it.country === 'CN')) continue;
-      if (selectedOrigin === 'donghua' && !(it.is_donghua || it.country === 'CN')) continue;
-      if (gemsOnly && !it.is_hidden_gem) continue;
-      if (standaloneOnly && it.is_sequel) continue;
-      if (selectedTags.length > 0) {
-        const itSet = new Set([...(it.tropes || []), ...(it.tags_top || [])]);
-        if (!selectedTags.every((t) => itSet.has(t))) continue;
-      }
-      if (q) {
-        const blob = `${it.en || ''} ${it.ru || ''} ${it.jp || ''} ${it.studio || ''} ${(it.genres || []).join(' ')} ${(it.tags_top || []).join(' ')}`.toLowerCase();
-        if (!blob.includes(q)) continue;
-      }
-      const ps = preset !== 'curator' ? it.preset_scores?.[preset] : null;
-      let _cqiRank = Number(ps?.cqi_rank ?? it.cqi_rank ?? it.cqi ?? 0);
-      let _delta = Number(ps?.delta ?? it.delta ?? 0);
-      if (applyCw && customWeights) {
-        const sc = computeCustomPresetScore(ps ? { ...it, ...ps } : it, customWeights, preset);
-        _cqiRank = sc.cqi_rank;
-        _delta = sc.delta;
-      }
-      out.push({
-        ...it,
-        _cqiRank,
-        _delta,
-      });
-    }
-
-    out.sort((a, b) => {
-      if (sortBy === 'mal') return Number(b.mal_score ?? 0) - Number(a.mal_score ?? 0);
-      if (sortBy === 'delta') return b._delta - a._delta;
-      if (sortBy === 'year') return Number(b.year ?? 0) - Number(a.year ?? 0);
-      if (sortBy === 'rev') return Number(b.rev_adj ?? -9) - Number(a.rev_adj ?? -9);
-      if (sortBy === 'genre_z') return Number(b.genre_z ?? -9) - Number(a.genre_z ?? -9);
-      return b._cqiRank - a._cqiRank;
-    });
-    return out;
-  });
+  let filtered = $derived.by(() =>
+    filterAndSortGlobalCatalog(allItems, {
+      query,
+      preset,
+      selectedGenre,
+      selectedStudio,
+      selectedOrigin,
+      confFilter,
+      yearMin,
+      yearMax,
+      gemsOnly,
+      standaloneOnly,
+      hideMvShorts,
+      selectedTags,
+      sortBy,
+      watchedOnlyUnseen,
+      watchedSet,
+      sharedPickIds,
+      customWeights,
+    })
+  );
 </script>
 
 <div class="space-y-5">

@@ -1,6 +1,7 @@
 <script>
   import { onMount, untrack } from 'svelte';
   import { loadLang } from '../utils/i18n.js';
+  import { hydrateCatalogLite } from '../utils/catalogLite.js';
 
   let { items = [], totalCount = 0, initialLang = null } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
@@ -97,7 +98,7 @@
         if (res.ok) {
           const full = await res.json();
           if (Array.isArray(full) && full.length > allItems.length) {
-            allItems = full;
+            allItems = hydrateCatalogLite(full);
           }
         }
       } catch { /* ignore */ }

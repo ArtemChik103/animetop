@@ -147,31 +147,47 @@ def build_catalog_indices(
     dump_json_fast(cat_pub_path, catalog_index, pretty=False)
     print(f"Global catalog index written: {len(catalog_index)} unique titles -> {cat_pub_path}")
 
+    _tier_short = {"high": "h", "medium": "m", "low": "l"}
+    _fmt_short = {"tv_series": "tv", "movie_special": "mv", "ova": "ov", "ona": "on", "special": "sp"}
+    _z_short = {"mal": "m", "anilist": "al", "bangumi": "b", "anidb": "a", "filmarks": "f"}
+    _pv_short = {"bangumi": "b", "anidb": "a", "filmarks": "f"}
+
     catalog_lite = []
     for x in catalog_index:
         raw_ps = x.get("preset_scores") or {}
-        lite_ps: Dict[str, Dict[str, Any]] = {}
+        lite_ps: Dict[str, List[Any]] = {}
         for pk, pv in raw_ps.items():
             if pk == "curator" or not isinstance(pv, dict):
                 continue
             cr = pv.get("cqi_rank")
             cqi_v = pv.get("cqi")
             dl = pv.get("delta")
-            p_ent: Dict[str, Any] = {}
-            if cr is not None:
-                p_ent["cqi_rank"] = round(float(cr), 3)
+            if cr is None and dl is None:
+                continue
+            arr: List[Any] = [
+                round(float(cr), 3) if cr is not None else None,
+                round(float(dl), 3) if dl is not None else None,
+            ]
             if cqi_v is not None and (cr is None or abs(float(cqi_v) - float(cr)) > 1e-4):
-                p_ent["cqi"] = round(float(cqi_v), 3)
-            if dl is not None:
-                p_ent["delta"] = round(float(dl), 3)
-            if p_ent:
-                lite_ps[pk] = p_ent
+                arr.append(round(float(cqi_v), 3))
+            lite_ps[pk] = arr
         raw_asp = x.get("aspects")
         lite_asp = (
             {k: round(float(v), 2) for k, v in raw_asp.items() if isinstance(v, (int, float))}
             if isinstance(raw_asp, dict)
             else raw_asp
         )
+        cult = x.get("cultural") or {}
+        clite: Dict[str, Any] = {}
+        for ck, sk in (("bangumi", "b"), ("anidb", "a"), ("filmarks", "f")):
+            cv = cult.get(ck)
+            if cv is not None:
+                clite[sk] = cv
+        zs_raw = cult.get("z_scores") or {}
+        if zs_raw:
+            clite["zs"] = {_z_short.get(k, k): round(float(v), 3) for k, v in zs_raw.items() if v is not None}
+        tier_v = str(x.get("confidence_tier") or "medium")
+        fmt_v = str(x.get("format_type") or "TV")
         row_lite: Dict[str, Any] = {
             "id": x.get("id"),
             "mal_id": x.get("mal_id"),
@@ -180,13 +196,12 @@ def build_catalog_indices(
             "ru": x.get("ru") or "",
             "year": x.get("year"),
             "studio": x.get("studio") or "",
-            "format_type": x.get("format_type") or "TV",
-            "episodes": x.get("episodes") or None,
+            "ft": _fmt_short.get(fmt_v, fmt_v),
             "genres": x.get("genres") or [],
             "primary_genre": x.get("primary_genre") or "",
             "country": x.get("country") or "JP",
             "confidence_score": x.get("confidence_score"),
-            "confidence_tier": x.get("confidence_tier") or "medium",
+            "ct": _tier_short.get(tier_v, tier_v),
             "cqi": x.get("cqi"),
             "cqi_rank": x.get("cqi_rank"),
             "mal_score": x.get("mal_score"),
@@ -196,17 +211,14 @@ def build_catalog_indices(
             "genre_z": x.get("genre_z"),
             "aspects": lite_asp,
             "collections": x.get("collections") or [x.get("collection_id")],
-            "east_z": (x.get("cultural") or {}).get("z_east"),
-            "west_z": (x.get("cultural") or {}).get("z_west"),
-            "cultural_lite": {
-                "b": (x.get("cultural") or {}).get("bangumi"),
-                "a": (x.get("cultural") or {}).get("anidb"),
-                "f": (x.get("cultural") or {}).get("filmarks"),
-                "zs": (x.get("cultural") or {}).get("z_scores") or {},
-            },
+            "east_z": cult.get("z_east"),
+            "west_z": cult.get("z_west"),
+            "cultural_lite": clite,
         }
+        if x.get("episodes"):
+            row_lite["episodes"] = x.get("episodes")
         if lite_ps:
-            row_lite["preset_scores"] = lite_ps
+            row_lite["ps"] = lite_ps
         # Omit falsy/empty optional keys cleanly (frontend reads `|| ''`, `|| []`, `Boolean(...)`)
         for bk in ("is_donghua", "is_hidden_gem", "is_mv_or_short"):
             if x.get(bk):
@@ -218,23 +230,28 @@ def build_catalog_indices(
         if x.get("tropes"):
             row_lite["tropes"] = x["tropes"]
         if x.get("tags_top"):
-            row_lite["tags_top"] = x["tags_top"][:6]
+            row_lite["tags_top"] = x["tags_top"][:5]
         if x.get("why_loved"):
             row_lite["why_loved"] = x["why_loved"]
         if x.get("why_loved_en") and x.get("why_loved_en") != x.get("why_loved"):
             row_lite["why_loved_en"] = x["why_loved_en"]
         if x.get("similar_to"):
-            row_lite["similar_to"] = x["similar_to"][:4]
-        pv_map = (x.get("cultural") or {}).get("platform_votes")
+            row_lite["similar_to"] = x["similar_to"][:3]
+        pv_map = cult.get("platform_votes")
         if pv_map:
-            row_lite["platform_votes"] = pv_map
+            row_lite["pv"] = {_pv_short.get(k, k): int(v) for k, v in pv_map.items() if v}
         if x.get("timeline_trend") is not None:
             row_lite["timeline_trend"] = x["timeline_trend"]
         rt = x.get("rating_timeline") or []
         if len(rt) >= 2:
             pts = [(int(pt["year"]), round(float(pt["mean"]), 2), int(pt.get("count") or 0)) for pt in rt if isinstance(pt, dict) and pt.get("year") and pt.get("mean") is not None]
             if len(pts) >= 2:
-                row_lite["tl"] = [[a, b] for a, b, _ in pts]
+                # Pack contiguous years as [startYear, [m0, m1, ...]] to drop repeated year ints
+                yrs = [a for a, _, _ in pts]
+                if yrs == list(range(yrs[0], yrs[0] + len(yrs))):
+                    row_lite["tl"] = [yrs[0], [b for _, b, _ in pts]]
+                else:
+                    row_lite["tl"] = [[a, b] for a, b, _ in pts]
                 row_lite["tl_c"] = [c for _, _, c in pts]
         catalog_lite.append(row_lite)
     cat_lite_path = os.path.join(base_dir, "public", "data", "catalog_lite.json")

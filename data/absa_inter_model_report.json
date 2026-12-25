@@ -2,38 +2,38 @@
   "model_a": "qwen/qwen3.8-27b (Groq, balanced_v2, ref_mal_omitted=true)",
   "model_b": "gemini-3.5-flash-lite (Google AI API, blind, ref_mal_omitted=true)",
   "seed": 42,
-  "sample_requested": 1734,
-  "sample_matched": 1564,
+  "sample_requested": 1759,
+  "sample_matched": 1571,
   "composite": {
-    "n": 1564,
-    "spearman_rho": 0.7289,
-    "pearson_r": 0.7423,
-    "icc_2_1": 0.7024,
+    "n": 1571,
+    "spearman_rho": 0.7306,
+    "pearson_r": 0.7431,
+    "icc_2_1": 0.7033,
     "mae": 0.658,
-    "bias_gemini_minus_qwen": -0.399,
-    "qwen_mean": 7.893,
-    "gemini_mean": 7.493
+    "bias_gemini_minus_qwen": -0.398,
+    "qwen_mean": 7.894,
+    "gemini_mean": 7.496
   },
   "axes": {
     "plot": {
-      "n": 1421,
-      "spearman_rho": 0.691,
-      "pearson_r": 0.7128,
-      "icc_2_1": 0.6753,
+      "n": 1425,
+      "spearman_rho": 0.6907,
+      "pearson_r": 0.7127,
+      "icc_2_1": 0.6751,
       "mae": 0.711,
       "bias_gemini_minus_qwen": -0.414,
-      "qwen_mean": 7.765,
-      "gemini_mean": 7.351
+      "qwen_mean": 7.768,
+      "gemini_mean": 7.353
     },
     "animation": {
-      "n": 608,
-      "spearman_rho": 0.6028,
-      "pearson_r": 0.6398,
-      "icc_2_1": 0.5989,
+      "n": 609,
+      "spearman_rho": 0.6048,
+      "pearson_r": 0.6473,
+      "icc_2_1": 0.6067,
       "mae": 0.687,
       "bias_gemini_minus_qwen": -0.379,
-      "qwen_mean": 8.457,
-      "gemini_mean": 8.078
+      "qwen_mean": 8.451,
+      "gemini_mean": 8.071
     },
     "sound": {
       "n": 290,
@@ -46,24 +46,24 @@
       "gemini_mean": 8.306
     },
     "characters": {
-      "n": 895,
-      "spearman_rho": 0.6734,
-      "pearson_r": 0.6838,
-      "icc_2_1": 0.5913,
+      "n": 898,
+      "spearman_rho": 0.6752,
+      "pearson_r": 0.6841,
+      "icc_2_1": 0.5914,
       "mae": 0.855,
       "bias_gemini_minus_qwen": -0.664,
-      "qwen_mean": 8.241,
-      "gemini_mean": 7.577
+      "qwen_mean": 8.24,
+      "gemini_mean": 7.575
     },
     "pacing": {
-      "n": 460,
-      "spearman_rho": 0.7532,
-      "pearson_r": 0.7529,
-      "icc_2_1": 0.7133,
-      "mae": 0.749,
-      "bias_gemini_minus_qwen": -0.419,
-      "qwen_mean": 7.076,
-      "gemini_mean": 6.657
+      "n": 465,
+      "spearman_rho": 0.7566,
+      "pearson_r": 0.7559,
+      "icc_2_1": 0.7166,
+      "mae": 0.747,
+      "bias_gemini_minus_qwen": -0.414,
+      "qwen_mean": 7.084,
+      "gemini_mean": 6.67
     }
   },
   "note": "Independent blind inter-rater reliability audit on identical balanced_v2 review prose without MAL score anchoring."

@@ -1,7 +1,19 @@
 <script>
+  import { onMount } from 'svelte';
   import { handleImageError } from '../utils/imageFallback.js';
   import { formatCulturalBadge, formatEdtBadge, formatReleaseType } from '../utils/formatters.js';
   import { tr } from '../utils/i18n.js';
+
+  const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+  let sourceByAnime = $state(/** @type {Record<string, any>} */ ({}));
+  onMount(() => {
+    fetch(`${basePrefix}/data/reading_lookup.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && d.by_anime && typeof d.by_anime === 'object') sourceByAnime = d.by_anime;
+      })
+      .catch(() => {});
+  });
 
   let {
     animeList = [],
@@ -203,6 +215,15 @@
                       {/if}
                       {#if item.is_hidden_gem}
                         <span class="rounded bg-emerald-500/20 px-1.5 py-0.2 text-[9px] font-bold text-emerald-400 border border-emerald-500/40">GEM</span>
+                      {/if}
+                      {#if sourceByAnime[String(item.mal_id || '')]}
+                        {@const srcHit = sourceByAnime[String(item.mal_id || '')]}
+                        <a
+                          href={`${basePrefix}${lang === 'en' ? '/en' : ''}/reading/${srcHit.id}/`}
+                          onclick={(e) => e.stopPropagation()}
+                          class="rounded bg-amber-500/15 hover:bg-amber-500/30 px-1.5 py-0.2 text-[9px] font-mono font-bold text-amber-300 border border-amber-500/40 transition"
+                          title={lang === 'en' ? `Source material: ${srcHit.en || ''} (Reading CQI ${Number(srcHit.cqi_rank ?? 0).toFixed(2)})` : `Первоисточник: ${srcHit.en || ''} (Reading CQI ${Number(srcHit.cqi_rank ?? 0).toFixed(2)})`}
+                        >{lang === 'en' ? 'SRC' : 'КНИГА'}</a>
                       {/if}
                       {#if item.is_review_bombed}
                         <span class="rounded bg-rose-500/20 px-1.5 py-0.2 text-[9px] font-bold text-rose-400 border border-rose-500/40" title={lang === 'en' ? 'High score polarization' : 'Аномальная поляризация оценок'}>WAR</span>

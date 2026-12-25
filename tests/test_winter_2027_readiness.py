@@ -47,3 +47,33 @@ def test_evaluate_winter_2027_script_runs_cleanly():
         timeout=30,
     )
     assert res.returncode == 0, f"evaluate_winter_2027_predictions failed: {res.stderr}"
+
+
+def test_winter_2027_week2_mock_head_to_head_scoring():
+    """Dry-run stress test of the paired t0 vs v2_t0 evaluator without touching frozen files."""
+    sys.path.insert(0, os.path.join(BASE_DIR, "scripts"))
+    import evaluate_winter_2027_predictions as ev  # noqa: E402
+
+    t0 = json.load(open(os.path.join(BASE_DIR, "data", "winter_2027_predictions_t0.json"), encoding="utf-8"))
+    v2 = json.load(open(os.path.join(BASE_DIR, "data", "winter_2027_predictions_v2_t0.json"), encoding="utf-8"))
+    act_by_mal: dict = {}
+    act_by_al: dict = {}
+    for idx, it in enumerate(t0["items"]):
+        row = {
+            "mal_id": it.get("mal_id"),
+            "anilist_id": it.get("anilist_id"),
+            "en": it.get("en"),
+            "cqi_rank": round(8.5 - idx * 0.03, 3),
+        }
+        if it.get("mal_id"):
+            act_by_mal[str(it["mal_id"])] = row
+        if it.get("anilist_id"):
+            act_by_al[str(it["anilist_id"])] = row
+
+    m1, p1 = ev._score_model(t0["items"], "expectation_index", act_by_mal, act_by_al)
+    m2, p2 = ev._score_model(v2["items"], "v2_expectation", act_by_mal, act_by_al)
+    assert m1 is not None and m2 is not None
+    assert m1["matched_titles"] >= 30 and m2["matched_titles"] >= 30
+    assert -1.0 <= ev._kendall_tau([r["pred"] for r in p1], [r["actual"] for r in p1]) <= 1.0
+    assert ev._top_k_hit_rate(p1, 10) is not None
+    assert len(ev._calibration_bins(p2, 4)) == 4

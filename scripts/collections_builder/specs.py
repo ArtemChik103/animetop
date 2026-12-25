@@ -89,7 +89,7 @@ def build_main_collection_specs() -> List[Dict[str, Any]]:
         },
     ]
 
-    for yr in range(2026, 1979, -1):
+    for yr in range(2026, 1969, -1):
         specs.append({
             "id": f"{yr}-year",
             "file_name": f"year_{yr}.json",

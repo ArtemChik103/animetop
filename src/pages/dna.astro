@@ -2,9 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import AnimeDnaHub from '../components/AnimeDnaHub.svelte';
 import catalogLite from '../../public/data/catalog_lite.json';
+import { hydrateCatalogLite } from '../utils/catalogLite.js';
 
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
-const initialItems = catalogLite.slice(0, 60);
+const initialItems = hydrateCatalogLite(catalogLite.slice(0, 60));
 ---
 
 <Layout

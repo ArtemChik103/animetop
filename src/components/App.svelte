@@ -11,6 +11,7 @@
     hasCustomWeights,
   } from '../utils/customPreset.js';
   import { tr, loadLang, saveLang } from '../utils/i18n.js';
+  import { hydrateCatalogLite } from '../utils/catalogLite.js';
   import Navbar from './Navbar.svelte';
   import SmartToolbar from './SmartToolbar.svelte';
   import LeaderboardTable from './LeaderboardTable.svelte';
@@ -66,7 +67,7 @@
       if (!res.ok) res = await fetch(`${basePrefix}/data/catalog_index.json`);
       if (res.ok) {
         const data = await res.json();
-        globalCatalog = Array.isArray(data) ? data : [];
+        globalCatalog = Array.isArray(data) ? hydrateCatalogLite(data) : [];
         globalCatalogLoaded = true;
       }
     } catch {

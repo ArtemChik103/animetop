@@ -19,6 +19,11 @@ on:
         required: false
         type: boolean
         default: false
+      run_jikan:
+        description: 'Try Jikan v4 missing-only MAL review backfill (currently unreachable from GH runners)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -50,7 +55,8 @@ jobs:
           python scripts/fetch_filmarks_cache.py --backfill-votes --limit "${{ github.event.inputs.filmarks_limit || '30' }}" --delay 1.2 || true
           python scripts/dedup_filmarks_cache.py || true
 
-      - name: Polite Jikan v4 missing-only MAL review backfill (bounded, stops on 403/429)
+      - name: Polite Jikan v4 missing-only MAL review backfill (manual flag; upstream unreachable on GH runners)
+        if: inputs.run_jikan == true
         run: python scripts/fetch_jikan_reviews_supplement.py --missing-only --year-min 1995 --year-max 2014 --limit 20 --delay 1.3 || true
 
       - name: Polite AniDB small backfill (disabled while AniDB returns 500 banned; enable via manual flag)

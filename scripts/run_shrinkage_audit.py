@@ -223,12 +223,24 @@ def main() -> None:
         r_fac = n_eff / (n_eff + k)
         return m_fac * r_fac
 
+    # Candidate 7: 3D age+volume EB shrinkage (damps brand-new 2024-2026 hype reviews where dilution report is negative)
+    def w_3d_age_volume(r: Dict[str, Any], k: float) -> float:
+        m = max(1000.0, float(r["members"]))
+        m_fac = max(0.0, min(1.0, (math.log10(m) - 4.0) / 1.6))
+        n_eff = float(r["n_revs"]) if r["n_revs"] > 0 else (12.0 if r["has_absa"] else 1.5)
+        r_fac = n_eff / (n_eff + k)
+        yr = int(r["year"] or 2020)
+        age = max(0.0, float(2026 - yr))
+        age_fac = 0.55 + 0.45 * (age / (age + 3.0))
+        return m_fac * r_fac * age_fac
+
     cv_scalar = _k_fold_cv(rows, w_scalar, [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2])
     cv_members = _k_fold_cv(rows, w_members, [25_000, 50_000, 100_000, 150_000, 250_000, 400_000, 600_000])
     cv_conf = _k_fold_cv(rows, w_conf_power, [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0])
     cv_mem_east = _k_fold_cv(rows, w_members_east, [0, 50_000, 100_000, 150_000, 250_000, 400_000])
     cv_log_eb = _k_fold_cv(rows, w_log_eb, [0.0, 0.5, 1.0, 1.5, 2.0, 3.0])
     cv_2d_eb = _k_fold_cv(rows, w_2d_eb_neff, [1.0, 3.0, 6.0, 10.0, 16.0, 24.0])
+    cv_3d_age = _k_fold_cv(rows, w_3d_age_volume, [1.0, 3.0, 6.0, 10.0, 16.0, 24.0])
 
     # Baseline West vs Flat across full pool
     w_all = np.array([r["west"] for r in rows], dtype=float)
@@ -241,6 +253,7 @@ def main() -> None:
         ("eb_members", "EB Members: m/(m+m₀)", cv_members, lambda r: r["west"] + w_members(r, cv_members["median_k"]) * r["rev"]),
         ("eb_log_members", "Log-Members EB", cv_log_eb, lambda r: r["west"] + w_log_eb(r, cv_log_eb["median_k"]) * r["rev"]),
         ("eb_2d_log_neff", "2D EB: log(m) × n_eff/(n_eff+k)", cv_2d_eb, lambda r: r["west"] + w_2d_eb_neff(r, cv_2d_eb["median_k"]) * r["rev"]),
+        ("eb_3d_age_volume", "3D EB: log(m) × n_eff × age/(age+3)", cv_3d_age, lambda r: r["west"] + w_3d_age_volume(r, cv_3d_age["median_k"]) * r["rev"]),
         ("global_scalar", "Global Scalar α·rev_adj", cv_scalar, lambda r: r["west"] + w_scalar(r, cv_scalar["median_k"]) * r["rev"]),
     ]
     best_eb = max(east_blind, key=lambda t: t[2]["vs_west_avg"]["rho_cand"])

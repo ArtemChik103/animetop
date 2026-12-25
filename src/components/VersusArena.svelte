@@ -5,6 +5,7 @@
   import { fetchAniListWatchlist, fetchShikimoriWatchlist } from '../utils/watchlist.js';
   import { computeSharedPicksFromLists, getAspectScore } from '../utils/sharedPicks.js';
   import { loadLang } from '../utils/i18n.js';
+  import { hydrateCatalogLite } from '../utils/catalogLite.js';
   import VersusStudioPanel from './VersusStudioPanel.svelte';
   import VersusQuizPanel from './VersusQuizPanel.svelte';
 
@@ -347,7 +348,7 @@
         if (res.ok) {
           const full = await res.json();
           if (Array.isArray(full) && full.length > allItems.length) {
-            allItems = full;
+            allItems = hydrateCatalogLite(full);
           }
         }
       } catch { /* ignore */ }

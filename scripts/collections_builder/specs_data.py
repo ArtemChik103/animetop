@@ -10,7 +10,7 @@ CANDIDATE_FILE_MAP: Dict[str, str] = {
     "2026-spring": "candidates_2026_spring.json",
     "2026-summer": "candidates_2026_summer.json",
     "2026-fall": "candidates_2026_fall.json",
-    **{f"{yr}-year": f"candidates_{yr}_year.json" for yr in range(2026, 1979, -1)},
+    **{f"{yr}-year": f"candidates_{yr}_year.json" for yr in range(2026, 1969, -1)},
 }
 
 ANNUAL_DESCRIPTIONS_RU: Dict[int, str] = {
@@ -61,6 +61,16 @@ ANNUAL_DESCRIPTIONS_RU: Dict[int, str] = {
     1982: "Итоговый рейтинг 1982 года: Гиперпространственная крепость Макросс, Космический рыцарь Теккаман, Голден Кобра.",
     1981: "Итоговый рейтинг 1981 года: Несносные пришельцы, Мобильный воин Гандам: Фильм, Доктор Сламп.",
     1980: "Итоговый рейтинг 1980 года: Завтрашний Джо 2, Дораэмон, Идеон.",
+    1979: "Итоговый рейтинг 1979 года: Роза Версаля, Замок Калиостро, Мобильный воин Гандам, Энн из Зелёных Крыш, Дораэмон, Галактический экспресс 999 (фильм).",
+    1978: "Итоговый рейтинг 1978 года: Конан — мальчик из будущего, Остров сокровищ, Галактический экспресс 999, Капитан Харлок, Тайна Мамо.",
+    1977: "Итоговый рейтинг 1977 года: Люпен III (Часть 2), Реми без семьи, Замбот 3.",
+    1976: "Итоговый рейтинг 1976 года: Кэнди-Кэнди, 3000 лиг в поисках матери.",
+    1975: "Итоговый рейтинг 1975 года: Грендайзер.",
+    1974: "Итоговый рейтинг 1974 года: Хайди — девочка Альп, Космический линкор Ямато, Геттер Робо.",
+    1973: "Итоговый рейтинг 1973 года: Дораэмон, Стремление к асу, Милашка Хани.",
+    1972: "Итоговый рейтинг 1972 года: Мазингер Z, Человек-дьявол.",
+    1971: "Итоговый рейтинг 1971 года: Люпен III.",
+    1970: "Итоговый рейтинг 1970 года: Завтрашний Джо.",
 }
 
 EN_MANIFEST_MAP: Dict[str, tuple[str, str, str]] = {
@@ -75,7 +85,7 @@ EN_MANIFEST_MAP: Dict[str, tuple[str, str, str]] = {
             "Year Summary",
             f"Annual Honest CQI ranking of {yr} anime releases with zero-drift cross-platform calibration.",
         )
-        for yr in range(2026, 1979, -1)
+        for yr in range(2026, 1969, -1)
     },
     "era-2010s": ("2010–2019 Era", "Golden Decade", "Top-130 anime of the 2010s by Honest CQI (Steins;Gate, Hunter x Hunter 2011, Tatami Galaxy, March Comes in Like a Lion S2, Ping Pong, Monogatari)."),
     "era-2000s": ("2000–2009 Era", "Cult 2000s", "Top-50 classics of the 2000s (Clannad: After Story, FMA: Brotherhood, Monster, NANA, Gintama, Gurren Lagann, Mushishi, Code Geass)."),

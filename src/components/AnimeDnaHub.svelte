@@ -2,6 +2,7 @@
   import { onMount, untrack } from 'svelte';
   import { loadWatchlist, saveWatchlist, fetchShikimoriWatchlist, fetchAniListWatchlist } from '../utils/watchlist.js';
   import { loadReadingList, saveReadingList } from '../utils/readingList.js';
+  import { hydrateCatalogLite } from '../utils/catalogLite.js';
   import AnimeDnaPanel from './AnimeDnaPanel.svelte';
   import GemRouletteWidget from './GemRouletteWidget.svelte';
   import ReadingDnaRecommender from './ReadingDnaRecommender.svelte';
@@ -40,7 +41,7 @@
         const res = await fetch(`${basePrefix}/data/catalog_lite.json`);
         if (res.ok) {
           const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) pool = data;
+          if (Array.isArray(data) && data.length > 0) pool = hydrateCatalogLite(data);
         }
       } catch {
         // ignore network error

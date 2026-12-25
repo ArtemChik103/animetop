@@ -1,0 +1,52 @@
+name: Release Browser Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing git tag to attach extension assets to (optional)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Package Chrome & Firefox MV3 extension ZIPs
+        run: |
+          python scripts/package_extension.py
+          ls -lh animetop-extension*.zip extension/animetop-honest-cqi.user.js
+
+      - name: Upload extension build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: animetop-extension
+          path: |
+            animetop-extension*.zip
+            extension/animetop-honest-cqi.user.js
+
+      - name: Attach extension packages to GitHub Release (on v* tag push)
+        if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REL_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$REL_TAG" >/dev/null 2>&1; then
+            gh release upload "$REL_TAG" animetop-extension*.zip extension/animetop-honest-cqi.user.js --clobber
+          else
+            gh release create "$REL_TAG" animetop-extension*.zip extension/animetop-honest-cqi.user.js \
+              --title "AnimeTop $REL_TAG" \
+              --generate-notes
+          fi

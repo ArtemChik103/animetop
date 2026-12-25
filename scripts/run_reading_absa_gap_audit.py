@@ -71,6 +71,21 @@ def main() -> None:
     biggest_upgrades: List[Dict[str, Any]] = []
     paired_rows = []
 
+    # Compute within-corpus z-scored scores across the entire reading & anime pools to isolate true adaptation loss
+    import math as _math
+    corpus_stats: Dict[str, Dict[str, tuple[float, float]]] = {"src": {}, "an": {}}
+    for rk, ak in axis_pairs:
+        sv = [v for it in reading if (v := _get_score(it.get("aspects") or {}, rk)) is not None]
+        av = [v for an in anime if (v := _get_score(an.get("aspects") or {}, ak)) is not None]
+        if len(sv) >= 5:
+            sm = sum(sv) / len(sv)
+            ss = _math.sqrt(sum((x - sm) ** 2 for x in sv) / len(sv)) or 1.0
+            corpus_stats["src"][rk] = (sm, ss)
+        if len(av) >= 5:
+            am = sum(av) / len(av)
+            as_ = _math.sqrt(sum((x - am) ** 2 for x in av) / len(av)) or 1.0
+            corpus_stats["an"][ak] = (am, as_)
+
     for it in reading:
         adapt = it.get("anime_adaptation")
         if not isinstance(adapt, dict) or not it.get("aspects"):
@@ -79,13 +94,19 @@ def main() -> None:
         if not an or not an.get("aspects"):
             continue
         deltas: Dict[str, float] = {}
+        z_deltas: Dict[str, float] = {}
         for rk, ak in axis_pairs:
-            rv = _get_score(it["aspects"], rk)
-            av = _get_score(an["aspects"], ak)
-            if rv is not None and av is not None:
-                deltas[f"{ak}_vs_{rk}"] = round(av - rv, 3)
+            rv_s = _get_score(it["aspects"], rk)
+            av_s = _get_score(an["aspects"], ak)
+            if rv_s is not None and av_s is not None:
+                k = f"{ak}_vs_{rk}"
+                deltas[k] = round(av_s - rv_s, 3)
+                if rk in corpus_stats["src"] and ak in corpus_stats["an"]:
+                    sm, ss = corpus_stats["src"][rk]
+                    am, as_ = corpus_stats["an"][ak]
+                    z_deltas[k] = round(((av_s - am) / as_) - ((rv_s - sm) / ss), 3)
         if deltas:
-            paired_rows.append({"id": it["id"], "en": it["en"], "cat": it["reading_category"], "anime_mal_id": an["mal_id"], "deltas": deltas})
+            paired_rows.append({"id": it["id"], "en": it["en"], "cat": it["reading_category"], "anime_mal_id": an["mal_id"], "deltas": deltas, "z_deltas": z_deltas})
 
     # Compute relative (mean-centered across all axes) delta to separate cross-corpus positivity shift from axis-level adaptation differences
     all_raw_deltas = [v for r in paired_rows for v in r["deltas"].values()]
@@ -93,11 +114,15 @@ def main() -> None:
     for rk, ak in axis_pairs:
         k = f"{ak}_vs_{rk}"
         vals = [r["deltas"][k] for r in paired_rows if k in r["deltas"]]
+        z_vals = [r["z_deltas"][k] for r in paired_rows if k in (r.get("z_deltas") or {})]
         if not vals:
             continue
         mean_raw = sum(vals) / len(vals)
+        mean_z = (sum(z_vals) / len(z_vals)) if z_vals else None
         anime_wins = sum(1 for v in vals if v > 0.05)
         source_wins = sum(1 for v in vals if v < -0.05)
+        z_anime_wins = sum(1 for v in z_vals if v > 0.1)
+        z_source_wins = sum(1 for v in z_vals if v < -0.1)
         axis_stats.append({
             "pair": k,
             "source_axis": rk,
@@ -105,13 +130,16 @@ def main() -> None:
             "n_pairs": len(vals),
             "mean_anime_minus_source": round(mean_raw, 3),
             "relative_vs_corpus_shift": round(mean_raw - global_shift, 3),
+            "mean_z_anime_minus_source": round(mean_z, 3) if mean_z is not None else None,
+            "z_anime_wins": z_anime_wins,
+            "z_source_wins": z_source_wins,
             "anime_wins": anime_wins,
             "source_wins": source_wins,
         })
 
     # Rank overall mean axis delta
     scored_rows = [
-        {**r, "mean_delta": round(sum(r["deltas"].values()) / len(r["deltas"]), 3)}
+        {**r, "mean_delta": round(sum(r["deltas"].values()) / len(r["deltas"]), 3), "mean_z_delta": round(sum(r["z_deltas"].values()) / len(r["z_deltas"]), 3) if r.get("z_deltas") else None}
         for r in paired_rows
     ]
     worst_losses = sorted(scored_rows, key=lambda x: x["mean_delta"])[:6]
@@ -121,7 +149,7 @@ def main() -> None:
         "reading_titles_with_absa": attached,
         "paired_source_vs_anime_absa": len(paired_rows),
         "global_cross_corpus_shift": round(global_shift, 3),
-        "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift to compare which axes hold up best (e.g. pacing vs characters).",
+        "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift or mean_z_anime_minus_source (within-corpus z-scored) to isolate true axis-level adaptation differences.",
         "axis_comparison": axis_stats,
         "biggest_source_wins": worst_losses,
         "biggest_anime_upgrades": biggest_upgrades,
