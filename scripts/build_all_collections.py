@@ -82,9 +82,15 @@ def deduplicate_and_validate_candidates(
             continue
 
         if title.lower().startswith("douluo dalu:"):
-            p_cand = os.path.join(base_dir, "public", "posters", f"{eid}.jpg")
-            a_cand = os.path.join(base_dir, "data", "posters_archive", f"{eid}.jpg")
-            p_file = p_cand if os.path.exists(p_cand) else (a_cand if os.path.exists(a_cand) else "")
+            p_file = ""
+            for cand_p in (
+                os.path.join(base_dir, "public", "posters", f"{eid}.webp"),
+                os.path.join(base_dir, "public", "posters", f"{eid}.jpg"),
+                os.path.join(base_dir, "data", "posters_archive", f"{eid}.jpg"),
+            ):
+                if os.path.exists(cand_p):
+                    p_file = cand_p
+                    break
             if p_file:
                 with open(p_file, "rb") as pf:
                     p_md5 = hashlib.md5(pf.read()).hexdigest()
@@ -160,14 +166,18 @@ def build_collection(
 
         title = it.get("en", "")
         eid = it.get("id")
-        local_rel = f"/posters/{eid}.jpg"
-        local_abs = os.path.join(base_dir, "public", "posters", f"{eid}.jpg")
-        if os.path.exists(local_abs) and os.path.getsize(local_abs) > 1500:
-            it["poster"] = local_rel
-            it["image"] = local_rel
+        resolved_local_rel = ""
+        for ext in ("webp", "jpg"):
+            local_abs = os.path.join(base_dir, "public", "posters", f"{eid}.{ext}")
+            if os.path.exists(local_abs) and os.path.getsize(local_abs) > 500:
+                resolved_local_rel = f"/posters/{eid}.{ext}"
+                break
+        if resolved_local_rel:
+            it["poster"] = resolved_local_rel
+            it["image"] = resolved_local_rel
         elif it.get("poster") and str(it.get("poster")).startswith("/posters/"):
             existing_local = os.path.join(base_dir, "public", str(it.get("poster")).lstrip("/"))
-            if os.path.exists(existing_local) and os.path.getsize(existing_local) > 1500:
+            if os.path.exists(existing_local) and os.path.getsize(existing_local) > 500:
                 it["image"] = it["poster"]
         elif posters_cache and title in posters_cache and posters_cache[title]:
             it["poster"] = posters_cache[title]

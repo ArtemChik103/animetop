@@ -175,16 +175,24 @@ def _format_members(n: int) -> str:
 
 
 def _download_poster(url: str, dst: str) -> bool:
-    if not url or os.path.exists(dst) and os.path.getsize(dst) > 1500:
+    if not url or (os.path.exists(dst) and os.path.getsize(dst) > 500):
         return os.path.exists(dst)
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "AnimeTop/1.15"})
+        req = urllib.request.Request(url, headers={"User-Agent": "AnimeTop/1.26"})
         with urllib.request.urlopen(req, timeout=18) as r:
             data = r.read()
         if len(data) > 1500:
             tmp = dst + ".tmp"
-            with open(tmp, "wb") as f:
-                f.write(data)
+            if dst.lower().endswith(".webp"):
+                import io
+
+                from PIL import Image
+
+                with Image.open(io.BytesIO(data)) as im:
+                    im.convert("RGB").save(tmp, "WEBP", quality=82, method=4)
+            else:
+                with open(tmp, "wb") as f:
+                    f.write(data)
             os.replace(tmp, dst)
             return True
     except Exception:
@@ -292,7 +300,7 @@ def fetch_year(
                 "studios": m.get("studios"),
                 "coverImage": m.get("coverImage"),
             }
-        poster_dst = os.path.join(POSTER_DIR, f"{mid}.jpg")
+        poster_dst = os.path.join(POSTER_DIR, f"{mid}.webp")
         poster_jobs.append((cover, poster_dst))
 
         candidates.append({
@@ -340,7 +348,7 @@ def fetch_year(
     for cand in candidates:
         pdst = cand.pop("_poster_dst", "")
         if pdst and os.path.exists(pdst):
-            cand["poster"] = f"/posters/{cand['mal_id']}.jpg"
+            cand["poster"] = f"/posters/{cand['mal_id']}.webp"
 
     # Merge preserved existing records so exact Shikimori/MAL scores and members are never overwritten
     if merge_existing and existing_by_mal:

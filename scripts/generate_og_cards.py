@@ -408,6 +408,7 @@ def main() -> None:
         cache_idx = {}
     force_all = "--force" in sys.argv
     only_missing = "--missing" in sys.argv
+    smoke_mode = os.environ.get("OG_SMOKE") == "1"
     new_idx: Dict[str, str] = {}
     todo_anime: List[tuple[Dict[str, Any], str, str]] = []
     reused = 0
@@ -415,6 +416,8 @@ def main() -> None:
     for it in catalog:
         mid = str(it.get("mal_id") or it.get("id") or "")
         if not mid:
+            continue
+        if smoke_mode and mid != "820":
             continue
         out = os.path.join(og_dir, f"{mid}.jpg")
         cached = os.path.join(cache_dir, f"{mid}.jpg")
@@ -466,9 +469,10 @@ def main() -> None:
     if todo_anime:
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
             generated = sum(pool.map(_render_anime_one, todo_anime))
-    with open(cache_index_path + ".tmp", "w", encoding="utf-8") as cf:
-        json.dump(new_idx, cf, separators=(",", ":"))
-    os.replace(cache_index_path + ".tmp", cache_index_path)
+    if not smoke_mode:
+        with open(cache_index_path + ".tmp", "w", encoding="utf-8") as cf:
+            json.dump(new_idx, cf, separators=(",", ":"))
+        os.replace(cache_index_path + ".tmp", cache_index_path)
 
     # Reading Edition OG cards (dist/og/reading.jpg + dist/og/reading/<id>.jpg)
     r_generated = 0
@@ -501,6 +505,8 @@ def main() -> None:
         r_new_idx: Dict[str, str] = {}
         todo_reading: List[tuple[Dict[str, Any], str, str, str]] = []
         for rit in reading_items:
+            if smoke_mode:
+                break
             rid = str(rit.get("id") or "")
             if not rid:
                 continue
@@ -545,9 +551,10 @@ def main() -> None:
         if todo_reading:
             with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
                 r_generated = sum(pool.map(_render_reading_one, todo_reading))
-        with open(r_idx_path + ".tmp", "w", encoding="utf-8") as cf:
-            json.dump(r_new_idx, cf, separators=(",", ":"))
-        os.replace(r_idx_path + ".tmp", r_idx_path)
+        if not smoke_mode:
+            with open(r_idx_path + ".tmp", "w", encoding="utf-8") as cf:
+                json.dump(r_new_idx, cf, separators=(",", ":"))
+            os.replace(r_idx_path + ".tmp", r_idx_path)
 
     print(
         f"Generated {generated} anime OG cards ({reused} cached) + "

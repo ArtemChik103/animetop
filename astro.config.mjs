@@ -11,8 +11,8 @@ const BASE_PREFIX = BASE ? `${BASE}` : '';
 const IS_ASTRO_BUILD = process.argv.includes('build');
 
 /**
- * Mirrors public/ into .astro/public_build/ excluding public/posters/ (583 MB raw JPGs in Git LFS)
- * so Astro build never copies and deletes 3,700+ raw JPEGs before writing dist/posters/*.webp.
+ * Mirrors public/ into .astro/public_build/ excluding public/posters/ (171.8 MB WebP posters in Git LFS)
+ * so Astro build never copies all poster files before optimize_dist_posters.py hardlinks active ones.
  * Dev server and `astro check` keep using public/ untouched.
  */
 function prepareFastPublicDir() {

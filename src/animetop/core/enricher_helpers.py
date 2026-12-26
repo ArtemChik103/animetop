@@ -665,6 +665,8 @@ def resolve_local_poster(new_it: Dict[str, Any]) -> None:
     item_id = new_it.get("id")
     existing_poster = new_it.get("poster") or ""
     if item_id and (not existing_poster or existing_poster.startswith("/posters/")):
-        poster_path = os.path.join(_BASE_DIR, "public", "posters", f"{item_id}.jpg")
-        if os.path.exists(poster_path) and os.path.getsize(poster_path) > 1000:
-            new_it["poster"] = f"/posters/{item_id}.jpg"
+        for ext in ("webp", "jpg"):
+            poster_path = os.path.join(_BASE_DIR, "public", "posters", f"{item_id}.{ext}")
+            if os.path.exists(poster_path) and os.path.getsize(poster_path) > 500:
+                new_it["poster"] = f"/posters/{item_id}.{ext}"
+                return

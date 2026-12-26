@@ -1,7 +1,7 @@
 {
   "name": "animetop",
-  "version": "1.26.3",
-  "description": "MyAnimeList Season Audit & Honest CQI v1.26.3 Ranking System (Tier-3 Speedup Pack: O(j-i) Kemeny-Young 10.8x faster builder, bitmask 5D similarity cache, hardlink media caches, ASTRO_MINIMAL & SKIP_OG flags, LPT/orjson audits, CI xdist & lighthouse)",
+  "version": "1.26.4",
+  "description": "MyAnimeList Season Audit & Honest CQI v1.26.4 Ranking System (WebP LFS migration -411 MB, zero-cache CI/E2E with OG_SMOKE, parallel e2e.yml)",
   "private": true,
   "type": "module",
   "scripts": {

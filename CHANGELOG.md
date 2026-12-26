@@ -2,6 +2,19 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.26.4] — 2026-12-26 (CI I/O & LFS Slim Pack)
+
+### Infrastructure & Asset Optimization
+- **Git LFS WebP Migration (`public/posters/`: `582.9 MB` JPG → `171.8 MB` WebP, `−411.1 MB` / `−70.5%`!):**
+  - Migrated all `3 707` active `public/posters/*.jpg` posters to committed `public/posters/*.webp` (reusing `.astro/webp_cache/`, `quality=82, method=4`), updated `.gitattributes` to track `public/posters/*.webp` in Git LFS (keeping `*.jpg` rule for historical commits), and rewrote `250/280` JSON files (`data/posters_cache.json`, `data/collections/`, `data/candidates/`, `public/data/`, `public/animetop_export.json`).
+  - Simplified `scripts/optimize_dist_posters.py` to hardlink committed `.webp` straight into `dist/posters/` (zero re-encoding, zero SHA-256 scan of 583 MB, retains `.jpg` fallback).
+  - Updated `src/animetop/core/enricher_helpers.py`, `scripts/build_all_collections.py`, `scripts/collections_builder/index_builder.py`, and `scripts/fetch_year_candidates.py` to prefer/save `.webp` directly (with `.jpg` fallback for legacy archive files).
+- **Zero-Cache CI/E2E & Parallel `e2e.yml`:**
+  - Added `OG_SMOKE=1` mode to `scripts/generate_og_cards.py` (generates only the 4 section banners + `820.jpg` in `<0.5s` for CI/E2E smoke checks; `pages.yml` still generates all `4 485` production OG cards).
+  - `.github/workflows/ci.yml`: removed `actions/cache` (`−417.6 MB` transfer/run) and enabled `OG_SMOKE: '1'`.
+  - `.github/workflows/pages.yml`: dropped `.astro/webp_cache` from `actions/cache` (`−173.3 MB`), keeping only `.astro/og_cache`.
+  - `.github/workflows/e2e.yml`: split sequential single job into **2 parallel jobs** (`subpath-qa` with `SKIP_OG: '1'` and `e2e-and-audits` with `OG_SMOKE: '1'`), removing all `actions/cache` transfer (`−417.6 MB`).
+
 ## [v1.26.3] — 2026-12-26 (Tier-3 Speedup Pack)
 
 ### Performance & Exactness

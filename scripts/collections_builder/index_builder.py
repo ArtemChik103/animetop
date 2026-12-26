@@ -135,11 +135,16 @@ def build_catalog_indices(
         poster_ref = str(row.get("poster") or "")
         if poster_ref.startswith("/posters/"):
             p_name = os.path.basename(poster_ref)
+            stem_p = os.path.splitext(p_name)[0]
             dst_p = os.path.join(pub_posters_dir, p_name)
+            dst_webp = os.path.join(pub_posters_dir, f"{stem_p}.webp")
             src_p = os.path.join(arc_posters_dir, p_name)
-            if not os.path.exists(dst_p) and os.path.exists(src_p):
-                shutil.copy2(src_p, dst_p)
-                restored_posters += 1
+            src_jpg = os.path.join(arc_posters_dir, f"{stem_p}.jpg")
+            if not os.path.exists(dst_p) and not os.path.exists(dst_webp):
+                arc_pick = src_p if os.path.exists(src_p) else (src_jpg if os.path.exists(src_jpg) else "")
+                if arc_pick:
+                    shutil.copy2(arc_pick, os.path.join(pub_posters_dir, os.path.basename(arc_pick)))
+                    restored_posters += 1
     if restored_posters:
         print(f"Restored {restored_posters} posters from data/posters_archive/ -> public/posters/")
 
