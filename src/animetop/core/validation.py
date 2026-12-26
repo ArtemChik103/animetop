@@ -335,22 +335,39 @@ def _bootstrap_spearman_delta(
     n_boot: int = 2000,
     seed: int = 42,
 ) -> Dict[str, Any]:
-    rng = random.Random(seed)
+    import numpy as np
+    from scipy.stats import rankdata as _scipy_rankdata
+
     n = len(targets)
+    pa = np.asarray(preds_a, dtype=float)
+    pb = np.asarray(preds_b, dtype=float)
+    tg = np.asarray(targets, dtype=float)
     obs_a = _spearman_corr(preds_a, targets)
     obs_b = _spearman_corr(preds_b, targets)
     obs_delta = round(obs_a - obs_b, 4)
-    diffs: List[float] = []
-    for _ in range(n_boot):
-        idxs = [rng.randrange(n) for _ in range(n)]
-        t_s = [targets[i] for i in idxs]
-        a_s = [preds_a[i] for i in idxs]
-        b_s = [preds_b[i] for i in idxs]
-        diffs.append(_spearman_corr(a_s, t_s) - _spearman_corr(b_s, t_s))
+    rng = np.random.default_rng(seed)
+    diffs = np.empty(n_boot, dtype=float)
+    for b in range(n_boot):
+        idx = rng.integers(0, n, size=n)
+        rt = _scipy_rankdata(tg[idx])
+        rt -= rt.mean()
+        nt = float(np.dot(rt, rt))
+        if nt <= 1e-12:
+            diffs[b] = 0.0
+            continue
+        ra = _scipy_rankdata(pa[idx])
+        ra -= ra.mean()
+        rb = _scipy_rankdata(pb[idx])
+        rb -= rb.mean()
+        da = float(np.sqrt(np.dot(ra, ra) * nt))
+        db = float(np.sqrt(np.dot(rb, rb) * nt))
+        rho_a = float(np.dot(ra, rt) / da) if da > 1e-12 else 0.0
+        rho_b = float(np.dot(rb, rt) / db) if db > 1e-12 else 0.0
+        diffs[b] = rho_a - rho_b
     diffs.sort()
-    lo = diffs[int(0.025 * n_boot)]
-    hi = diffs[int(0.975 * n_boot)]
-    p_pos = sum(1 for d in diffs if d > 0.0) / float(n_boot)
+    lo = float(diffs[int(0.025 * n_boot)])
+    hi = float(diffs[int(0.975 * n_boot)])
+    p_pos = float(np.mean(diffs > 0.0))
     return {
         "delta_rho": obs_delta,
         "ci95_low": round(lo, 4),

@@ -14,17 +14,47 @@ import os
 import re
 import sys
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from typing import Any, Dict, List, Optional
 
+import requests
 from bs4 import BeautifulSoup
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE_PATH = os.path.join(BASE_DIR, "data", "filmarks_cache.json")
 AL_CACHE_PATH = os.path.join(BASE_DIR, "data", "anilist_metadata_cache.json")
 DELAY_SECONDS = 1.0
+_HEADERS = {
+    "User-Agent": "AnimeTop/1.3 (+https://github.com/animetop)",
+    "Accept-Language": "ja,en-US;q=0.7,en;q=0.3",
+}
+_SESSION = requests.Session()
+_SESSION.headers.update(_HEADERS)
+_LAST_REQ_TS = 0.0
+
+
+def _polite_wait(delay: float) -> None:
+    """Enforces at least `delay` seconds between consecutive request starts (never double-sleeps)."""
+    global _LAST_REQ_TS
+    if _LAST_REQ_TS > 0.0:
+        rem = delay - (time.monotonic() - _LAST_REQ_TS)
+        if rem > 0.0:
+            time.sleep(rem)
+    _LAST_REQ_TS = time.monotonic()
+
+
+def _http_get_text(url: str, delay: float = DELAY_SECONDS, timeout: int = 12) -> tuple[str, str]:
+    _polite_wait(delay)
+    try:
+        resp = _SESSION.get(url, timeout=timeout)
+    except requests.RequestException as exc:
+        return f"ERR:{exc}", ""
+    if resp.status_code in (403, 429):
+        return f"BLOCKED_{resp.status_code}", ""
+    if resp.status_code >= 400:
+        return f"HTTP_{resp.status_code}", ""
+    resp.encoding = resp.encoding or "utf-8"
+    return "OK", resp.text
 
 
 def _load_json(path: str, default: Any) -> Any:
@@ -87,26 +117,13 @@ def _collect_targets() -> List[Dict[str, Any]]:
     return ordered
 
 
-def _fetch_detail_votes(detail_url: str) -> tuple[str, int]:
+def _fetch_detail_votes(detail_url: str, delay: float = DELAY_SECONDS) -> tuple[str, int]:
     """Extracts exact mark count from Filmarks anime or movie detail page data-mark JSON."""
     if not detail_url or ("filmarks.com/animes/" not in detail_url and "filmarks.com/movies/" not in detail_url):
         return "SKIP", 0
-    req = urllib.request.Request(
-        detail_url,
-        headers={
-            "User-Agent": "AnimeTop/1.3 (+https://github.com/animetop)",
-            "Accept-Language": "ja,en-US;q=0.7,en;q=0.3",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=15) as r:
-            body = r.read().decode("utf-8", errors="replace")
-    except urllib.error.HTTPError as he:
-        if he.code in (403, 429):
-            return f"BLOCKED_{he.code}", 0
-        return f"HTTP_{he.code}", 0
-    except Exception as exc:
-        return f"ERR:{exc}", 0
+    st, body = _http_get_text(detail_url, delay=delay, timeout=12)
+    if st != "OK":
+        return st, 0
     if "cf-challenge" in body.lower() or "captcha" in body.lower():
         return "BLOCKED_CAPTCHA", 0
     m = re.search(r'data-mark="([^"]+)"', body)
@@ -127,24 +144,12 @@ def _search_filmarks(
     target_en: str,
     target_year: Optional[int],
     section: str = "animes",
+    delay: float = DELAY_SECONDS,
 ) -> tuple[str, Optional[Dict[str, Any]]]:
     url = f"https://filmarks.com/search/{section}?q=" + urllib.parse.quote(query)
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "AnimeTop/1.3 (+https://github.com/animetop)",
-            "Accept-Language": "ja,en-US;q=0.7,en;q=0.3",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=15) as r:
-            html = r.read().decode("utf-8", errors="replace")
-    except urllib.error.HTTPError as he:
-        if he.code in (403, 429):
-            return f"BLOCKED_{he.code}", None
-        return f"HTTP_{he.code}", None
-    except Exception as exc:
-        return f"ERR:{exc}", None
+    st, html = _http_get_text(url, delay=delay, timeout=12)
+    if st != "OK":
+        return st, None
 
     if "cf-challenge" in html.lower() or "captcha" in html.lower():
         return "BLOCKED_CAPTCHA", None
@@ -320,58 +325,64 @@ def main() -> None:
         pending = pending[: args.limit]
     print(f"Filmarks cache: {len(cache)} cached, fetching {len(pending)} {'miss retries' if args.retry_misses else 'new entries'} (delay={delay:.1f}s)...")
 
+    known_urls = {
+        str(v.get("url") or "").rstrip("/")
+        for v in cache.values()
+        if isinstance(v, dict) and float(v.get("score") or 0) > 0 and v.get("url")
+    }
     ok_cnt = 0
     for idx, t in enumerate(pending, 1):
         q = t["jp"] or t["en"]
         if not q:
             continue
-        t0 = time.monotonic()
         is_movie = (t.get("format") == "MOVIE") or ("movie" in t["en"].lower() or "film" in t["en"].lower())
         sections = ["movies", "animes"] if is_movie else ["animes", "movies"]
-        st, entry = _search_filmarks(q, t["jp"], t["en"], t["year"], section=sections[0])
+        st, entry = _search_filmarks(q, t["jp"], t["en"], t["year"], section=sections[0], delay=delay)
         if st.startswith("BLOCKED_"):
             print(f"  [{idx}/{len(pending)}] {st} — aborting cleanly without bypass.")
             _save_cache(cache)
             sys.exit(2)
         if st == "OK" and not entry and args.retry_misses and len(sections) > 1:
-            time.sleep(delay)
-            st, entry = _search_filmarks(q, t["jp"], t["en"], t["year"], section=sections[1])
+            st, entry = _search_filmarks(q, t["jp"], t["en"], t["year"], section=sections[1], delay=delay)
             if st.startswith("BLOCKED_"):
                 print(f"  [{idx}/{len(pending)}] {st} — aborting cleanly without bypass.")
                 _save_cache(cache)
                 sys.exit(2)
         if st == "OK" and entry:
-            if int(entry.get("votes") or 0) == 0 and entry.get("url"):
-                time.sleep(delay)
-                st_v, det_votes = _fetch_detail_votes(str(entry["url"]))
+            e_url = str(entry.get("url") or "").rstrip("/")
+            if int(entry.get("votes") or 0) == 0 and e_url and e_url not in known_urls:
+                st_v, det_votes = _fetch_detail_votes(str(entry["url"]), delay=delay)
                 if st_v.startswith("BLOCKED_"):
                     print(f"  [{idx}/{len(pending)}] {st_v} — aborting cleanly without bypass.")
                     _save_cache(cache)
                     sys.exit(2)
                 if st_v == "OK" and det_votes > 0:
                     entry["votes"] = det_votes
+            if e_url:
+                known_urls.add(e_url)
             cache[str(t["mal_id"])] = entry
             ok_cnt += 1
             print(f"  [{idx}/{len(pending)}] {t['en'][:36]:36s} -> {entry['score']:.1f}/5 ({entry.get('votes', 0)} marks)")
         elif st == "OK":
             # Retry once with EN title if JP had no match
             if t["jp"] and t["en"] and t["jp"] != t["en"]:
-                time.sleep(delay)
-                st2, entry2 = _search_filmarks(t["en"], t["jp"], t["en"], t["year"], section=sections[0])
+                st2, entry2 = _search_filmarks(t["en"], t["jp"], t["en"], t["year"], section=sections[0], delay=delay)
                 if st2.startswith("BLOCKED_"):
                     print(f"  [{idx}/{len(pending)}] {st2} — aborting cleanly without bypass.")
                     _save_cache(cache)
                     sys.exit(2)
                 if st2 == "OK" and entry2:
-                    if int(entry2.get("votes") or 0) == 0 and entry2.get("url"):
-                        time.sleep(delay)
-                        st_v2, det_votes2 = _fetch_detail_votes(str(entry2["url"]))
+                    e2_url = str(entry2.get("url") or "").rstrip("/")
+                    if int(entry2.get("votes") or 0) == 0 and e2_url and e2_url not in known_urls:
+                        st_v2, det_votes2 = _fetch_detail_votes(str(entry2["url"]), delay=delay)
                         if st_v2.startswith("BLOCKED_"):
                             print(f"  [{idx}/{len(pending)}] {st_v2} — aborting cleanly without bypass.")
                             _save_cache(cache)
                             sys.exit(2)
                         if st_v2 == "OK" and det_votes2 > 0:
                             entry2["votes"] = det_votes2
+                    if e2_url:
+                        known_urls.add(e2_url)
                     cache[str(t["mal_id"])] = entry2
                     ok_cnt += 1
                     print(f"  [{idx}/{len(pending)}] {t['en'][:36]:36s} -> {entry2['score']:.1f}/5 ({entry2.get('votes', 0)} marks, EN)")
@@ -382,10 +393,6 @@ def main() -> None:
 
         if idx % 15 == 0 or idx == len(pending):
             _save_cache(cache)
-
-        elapsed = time.monotonic() - t0
-        if idx < len(pending) and elapsed < delay:
-            time.sleep(delay - elapsed)
 
     _save_cache(cache)
     valid = sum(1 for v in cache.values() if isinstance(v, dict) and float(v.get("score") or 0) > 0)

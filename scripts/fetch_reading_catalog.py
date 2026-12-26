@@ -258,6 +258,7 @@ def main() -> None:
     parser.add_argument("--bangumi-limit", type=int, default=100)
     parser.add_argument("--retry-bangumi-misses", action="store_true")
     parser.add_argument("--skip-anilist", action="store_true", help="Reuse cached AniList records, still refresh Shikimori/MangaDex/Bangumi")
+    parser.add_argument("--only-slice", default="", help="Fetch only a single AniList slice (e.g. classic_1990s_manga) and merge into cache")
     parser.add_argument("--skip-external", action="store_true", help="Reuse cached raw data and only re-score")
     args = parser.parse_args()
 
@@ -282,13 +283,22 @@ def main() -> None:
             ("manhua_cn", {"country": "CN"}, 120),
             ("web_novel", {"format": "NOVEL", "source": "WEB_NOVEL"}, 140),
         ]
+        only_sl = str(args.only_slice or "").strip()
+        if only_sl:
+            slices = [s for s in slices if s[0] == only_sl]
+            if not slices:
+                print(f"[WARN] Unknown --only-slice={only_sl}")
         by_id: Dict[str, Dict[str, Any]] = dict(raw_cache.get("anilist") or {})
         for label, vars_d, tgt in slices:
             for m in _fetch_anilist_slice(label, vars_d, tgt):
                 mid_al = str(m.get("id") or "")
                 if mid_al and mid_al not in by_id:
                     by_id[mid_al] = m
-        raw_cache["anilist"] = by_id
+            # Persist incrementally after each slice so a transient SSL timeout never discards work
+            raw_cache["anilist"] = by_id
+            with open(RAW_CACHE_PATH + ".tmp", "w", encoding="utf-8") as f:
+                json.dump(raw_cache, f, ensure_ascii=False)
+            os.replace(RAW_CACHE_PATH + ".tmp", RAW_CACHE_PATH)
 
     if not args.skip_external:
         by_id_cur = raw_cache.get("anilist") or {}

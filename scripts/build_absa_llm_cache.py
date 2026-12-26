@@ -191,17 +191,19 @@ def _call_one(url: str, model: str, api_key: str, user_prompt: str) -> Dict[str,
             return _sanitize_entry(parsed, model)
         except urllib.error.HTTPError as he:
             if he.code == 429:
-                wait_s = 6.0 + attempt * 6.0
+                wait_s = min(4.0 + attempt * 4.0, 20.0)
                 time.sleep(wait_s)
                 continue
             if he.code in (500, 502, 503, 504):
-                time.sleep(3.0 + attempt * 3.0)
+                if attempt >= 2:
+                    raise
+                time.sleep(2.0 + attempt * 2.0)
                 continue
             raise
         except Exception:
-            if attempt >= 4:
+            if attempt >= 2:
                 raise
-            time.sleep(2.5 + attempt * 2.5)
+            time.sleep(1.5 + attempt * 1.5)
     raise RuntimeError("Exceeded retry budget")
 
 
@@ -255,17 +257,19 @@ def _call_batch(
                     raise RuntimeError(
                         f"Daily RPD exhausted (rem={rem_req}, reset={hdrs.get('x-ratelimit-reset-requests')}, retry={retry_after}s)"
                     ) from he
-                wait_s = max(retry_after + 1.5, 10.0 + attempt * 8.0)
-                time.sleep(min(wait_s, 65.0))
+                wait_s = max(retry_after + 1.5, 6.0 + attempt * 5.0)
+                time.sleep(min(wait_s, 30.0))
                 continue
             if he.code in (500, 502, 503, 504):
-                time.sleep(4.0 + attempt * 4.0)
+                if attempt >= 2:
+                    raise
+                time.sleep(2.5 + attempt * 2.5)
                 continue
             raise
         except Exception:
-            if attempt >= 4:
+            if attempt >= 2:
                 raise
-            time.sleep(3.0 + attempt * 3.0)
+            time.sleep(2.0 + attempt * 2.0)
     raise RuntimeError("Exceeded batch retry budget")
 
 

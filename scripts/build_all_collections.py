@@ -338,9 +338,9 @@ def main() -> None:
         heavy_specs = [ws for ws in worker_specs if ws[0]["id"] == "all-time"]
         balanced_specs = [ws for ws in worker_specs if ws[0]["id"] != "all-time"]
         if balanced_specs:
-            # Cap pool size so Windows spawn workers don't exhaust RAM loading 63MB reviews JSON simultaneously
-            pool_n = min(len(balanced_specs), cpu_n, 4)
-            with concurrent.futures.ProcessPoolExecutor(max_workers=pool_n) as pool:
+            # ThreadPoolExecutor shares read-only caches in RAM (avoids Windows spawn duplicating 63MB JSON per worker)
+            pool_n = min(len(balanced_specs), cpu_n, 8)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=pool_n) as pool:
                 for res in pool.map(_process_single_collection_worker, balanced_specs):
                     results_by_id[res["id"]] = res
         for hw in heavy_specs:

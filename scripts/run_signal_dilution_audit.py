@@ -17,11 +17,11 @@ from __future__ import annotations
 
 import json
 import os
-import random
 import sys
 from typing import Any, Callable, Dict, List
 
 import numpy as np
+from scipy.stats import rankdata as _scipy_rankdata
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG_PATH = os.path.join(BASE_DIR, "public", "data", "catalog_index.json")
@@ -30,18 +30,7 @@ OUT_PUB = os.path.join(BASE_DIR, "public", "data", "signal_dilution_report.json"
 
 
 def _rankdata(arr: np.ndarray) -> np.ndarray:
-    order = np.argsort(arr, kind="mergesort")
-    ranks = np.empty(len(arr), dtype=float)
-    s = arr[order]
-    n = len(arr)
-    i = 0
-    while i < n:
-        j = i
-        while j + 1 < n and s[j + 1] == s[i]:
-            j += 1
-        ranks[order[i : j + 1]] = 0.5 * (i + j) + 1.0
-        i = j + 1
-    return ranks
+    return np.asarray(_scipy_rankdata(arr), dtype=float)
 
 
 def _spearman(x: np.ndarray, y: np.ndarray) -> float:
@@ -76,11 +65,23 @@ def _bootstrap_delta(
         }
     r_w = _spearman(west, east)
     r_wr = _spearman(west_rev, east)
-    rng = random.Random(seed)
+    rng = np.random.default_rng(seed)
     deltas = np.empty(n_boot, dtype=float)
     for b in range(n_boot):
-        idx = [rng.randrange(n) for _ in range(n)]
-        deltas[b] = _spearman(west_rev[idx], east[idx]) - _spearman(west[idx], east[idx])
+        idx = rng.integers(0, n, size=n)
+        rt = _scipy_rankdata(east[idx])
+        rt -= rt.mean()
+        nt = float(np.dot(rt, rt))
+        if nt <= 1e-12:
+            deltas[b] = 0.0
+            continue
+        rw = _scipy_rankdata(west[idx])
+        rw -= rw.mean()
+        rwr = _scipy_rankdata(west_rev[idx])
+        rwr -= rwr.mean()
+        dw = float(np.sqrt(np.dot(rw, rw) * nt))
+        dwr = float(np.sqrt(np.dot(rwr, rwr) * nt))
+        deltas[b] = (float(np.dot(rwr, rt) / dwr) if dwr > 1e-12 else 0.0) - (float(np.dot(rw, rt) / dw) if dw > 1e-12 else 0.0)
     deltas.sort()
     lo = float(deltas[int(0.025 * n_boot)])
     hi = float(deltas[int(0.975 * n_boot)])

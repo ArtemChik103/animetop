@@ -17,11 +17,11 @@ from __future__ import annotations
 import json
 import math
 import os
-import random
 import sys
 from typing import Any, Dict, List
 
 import numpy as np
+from scipy.stats import rankdata as _scipy_rankdata
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG_PATH = os.path.join(BASE_DIR, "public", "data", "catalog_index.json")
@@ -30,18 +30,7 @@ OUT_PUB = os.path.join(BASE_DIR, "public", "data", "eb_vs_curator_report.json")
 
 
 def _rankdata(arr: np.ndarray) -> np.ndarray:
-    order = np.argsort(arr, kind="mergesort")
-    ranks = np.empty(len(arr), dtype=float)
-    s = arr[order]
-    n = len(arr)
-    i = 0
-    while i < n:
-        j = i
-        while j + 1 < n and s[j + 1] == s[i]:
-            j += 1
-        ranks[order[i : j + 1]] = 0.5 * (i + j) + 1.0
-        i = j + 1
-    return ranks
+    return np.asarray(_scipy_rankdata(arr), dtype=float)
 
 
 def _spearman(x: np.ndarray, y: np.ndarray) -> float:
@@ -80,11 +69,23 @@ def _bootstrap_delta(base: np.ndarray, cand: np.ndarray, tgt: np.ndarray, n_boot
     n = len(tgt)
     rb = _spearman(base, tgt)
     rc = _spearman(cand, tgt)
-    rng = random.Random(42)
+    rng = np.random.default_rng(42)
     deltas = np.empty(n_boot, dtype=float)
     for b in range(n_boot):
-        idx = [rng.randrange(n) for _ in range(n)]
-        deltas[b] = _spearman(cand[idx], tgt[idx]) - _spearman(base[idx], tgt[idx])
+        idx = rng.integers(0, n, size=n)
+        rk_t = _scipy_rankdata(tgt[idx])
+        rk_t -= rk_t.mean()
+        nt = float(np.dot(rk_t, rk_t))
+        if nt <= 1e-12:
+            deltas[b] = 0.0
+            continue
+        rk_c = _scipy_rankdata(cand[idx])
+        rk_c -= rk_c.mean()
+        rk_b = _scipy_rankdata(base[idx])
+        rk_b -= rk_b.mean()
+        dc = float(np.sqrt(np.dot(rk_c, rk_c) * nt))
+        db = float(np.sqrt(np.dot(rk_b, rk_b) * nt))
+        deltas[b] = (float(np.dot(rk_c, rk_t) / dc) if dc > 1e-12 else 0.0) - (float(np.dot(rk_b, rk_t) / db) if db > 1e-12 else 0.0)
     deltas.sort()
     lo = float(deltas[int(0.025 * n_boot)])
     hi = float(deltas[int(0.975 * n_boot)])

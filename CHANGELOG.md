@@ -2,6 +2,22 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.26.1] — 2026-12-26 (Speedup Pack)
+
+### Performance (Zero Formula / Data / UI Changes)
+- **Parallel Audit DAG & Vectorized Bootstrap (`~14.2 min` serial → `46.3s`, `18.4×` faster!):**
+  - New **`scripts/run_all_audits.py`** running all 20 independent exports/audits/verifiers in a 3-stage `ThreadPoolExecutor` DAG (optional `--with-notebook`).
+  - Replaced pure-Python `while`-loop `_rankdata` & `random.randrange` bootstrap loops with C/Cython `scipy.stats.rankdata` + `np.random.default_rng` in `src/animetop/core/validation_stats.py`, `src/animetop/core/validation.py`, `scripts/run_shrinkage_audit.py` (`325.1s → 41.2s`, `7.9×`), `scripts/run_oot_ablation.py` (`221.8s → 34.8s`, `6.4×`), `scripts/run_signal_dilution_audit.py` (`175.3s → 32.4s`, `5.4×`), and `scripts/run_eb_vs_curator_audit.py` (`91.1s → 17.0s`, `5.4×`).
+- **Faster Astro Build (`5m33s → 4m32s`, `−57s`):**
+  - Replaced the 3,704-branch regex alternation `ids_pat` inside `astro.config.mjs` `optimizeDistAssets()` with a single-pass `set`-lookup regex while skipping `posters/`, `og/`, and `posters_reading/` directories (`17 954` pages, `330 740` links, `0` broken).
+- **Network Keep-Alive, GraphQL Batching & Fail-Fast Retries:**
+  - `scripts/fetch_filmarks_cache.py`: persistent `requests.Session()` keep-alive, `_polite_wait(delay)` (`delay - elapsed` between starts, eliminating double sleeps), `timeout=12`, and skips `_fetch_detail_votes` for URLs already held in `known_urls`.
+  - `scripts/fetch_missing_reviews_anilist.py`: persistent `requests.Session()` keep-alive and larger GraphQL alias batches (`4 → 10` titles/request).
+  - `scripts/fetch_reading_catalog.py`: added `--only-slice <name>` and incremental `reading_raw_cache.json` persistence after every slice.
+  - `scripts/build_all_collections.py`: switched `ProcessPoolExecutor(4)` → `ThreadPoolExecutor(min(8, cpu))` so read-only caches stay shared in RAM on Windows.
+  - `scripts/build_absa_llm_cache.py`: tightened retry budget (`attempt >= 2` on `5xx`/network, `429` cap `30s`) for fast fail-fast.
+- **Parallel Tests:** `pytest -n auto -q` cut test time `91.0s → 43.6s` (`2.1×` faster).
+
 ## [v1.26.0] — 2026-12-26
 
 ### Added & Changed

@@ -13,37 +13,41 @@ import json
 import os
 import sys
 import time
-import urllib.error
-import urllib.request
 from typing import Any, Dict, List
+
+import requests
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG_PATH = os.path.join(BASE_DIR, "public", "data", "catalog_index.json")
 SUPP_PATH = os.path.join(BASE_DIR, "data", "anilist_reviews_supplement.json")
 TIMELINE_PATH = os.path.join(BASE_DIR, "data", "rating_timeline_cache.json")
 AL_URL = "https://graphql.anilist.co"
+_SESSION = requests.Session()
+_SESSION.headers.update({
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "User-Agent": "AnimeTop/1.26 (+https://github.com/ArtemChik103/animetop)",
+})
+_LAST_REQ_TS = 0.0
 
 
-def _gql(query: str) -> Dict[str, Any]:
-    req = urllib.request.Request(
-        AL_URL,
-        data=json.dumps({"query": query}).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            "User-Agent": "AnimeTop/1.8 (+https://github.com/ArtemChik103/animetop)",
-        },
-    )
+def _gql(query: str, min_interval: float = 0.75) -> Dict[str, Any]:
+    global _LAST_REQ_TS
     for attempt in range(4):
+        if _LAST_REQ_TS > 0.0:
+            rem = min_interval - (time.monotonic() - _LAST_REQ_TS)
+            if rem > 0.0:
+                time.sleep(rem)
+        _LAST_REQ_TS = time.monotonic()
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
-                return json.loads(r.read().decode("utf-8"))
-        except urllib.error.HTTPError as he:
-            if he.code == 429:
-                wait_s = min(int(he.headers.get("Retry-After") or 20) + 2, 65)
+            r = _SESSION.post(AL_URL, json={"query": query}, timeout=25)
+            if r.status_code == 429:
+                wait_s = min(int(r.headers.get("Retry-After") or 20) + 2, 65)
                 time.sleep(wait_s)
                 continue
-            return {}
+            if r.status_code >= 400:
+                return {}
+            return r.json()
         except Exception:
             if attempt >= 3:
                 return {}
@@ -60,6 +64,7 @@ def main() -> None:
     ap.add_argument("--year-min", type=int, default=0)
     ap.add_argument("--year-max", type=int, default=9999)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--batch-size", type=int, default=10)
     args = ap.parse_args()
 
     catalog = json.load(open(CATALOG_PATH, encoding="utf-8"))
@@ -80,8 +85,9 @@ def main() -> None:
 
     added_titles = 0
     added_reviews = 0
-    for i in range(0, len(missing), 4):
-        chunk = missing[i : i + 4]
+    bs = max(1, min(15, int(args.batch_size)))
+    for i in range(0, len(missing), bs):
+        chunk = missing[i : i + bs]
         parts = []
         meta = []
         for idx, it in enumerate(chunk):
@@ -165,7 +171,6 @@ def main() -> None:
                         for yr, vs in sorted(yr_buckets.items())
                     ]
                 print(f"  + {title[:40]:40s} (mid={mid}): {len(out_revs)} AniList reviews")
-        time.sleep(0.8)
 
     supp["reviews_by_mal"] = revs_by_mal
     supp["author_means"] = author_means
