@@ -30,10 +30,12 @@ import re
 import sys
 import time
 from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Tuple
 
-import requests
 from bs4 import BeautifulSoup
+
+if TYPE_CHECKING:
+    import requests
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(BASE_DIR, "data", "jikan_reviews_supplement.json")
@@ -344,6 +346,8 @@ def fetch_title_reviews(
     collected: List[Dict[str, Any]] = []
     seen_keys: set[Tuple[str, str, str]] = set()
 
+    import requests as _requests
+
     for page in range(1, max(1, pages) + 1):
         if page > 1:
             _sleep_polite(delay, jitter)
@@ -353,7 +357,7 @@ def fetch_title_reviews(
         )
         try:
             resp = session.get(url, timeout=timeout)
-        except requests.RequestException as exc:
+        except _requests.RequestException as exc:
             print(f"  mal_id={mal_id} p={page} network error ({exc})", flush=True)
             return collected, "error"
 
@@ -427,7 +431,9 @@ def main() -> None:
         print("Nothing pending.", flush=True)
         return
 
-    session = requests.Session()
+    import requests as _requests
+
+    session = _requests.Session()
     session.headers.update(
         {
             "User-Agent": USER_AGENT,
