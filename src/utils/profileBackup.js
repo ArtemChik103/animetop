@@ -186,3 +186,106 @@ export function computeAnimeDna(pool, entries = {}) {
     hasEastSignal: ewN >= 3,
   };
 }
+
+/**
+ * Encodes a compact URL-safe DNA v2 share code (Anime + Reading IDs & summary, 100% local).
+ * @param {any} dna
+ * @param {any} readingDna
+ * @param {Array<string>} watchedIds
+ * @param {Array<string>} readingIds
+ */
+export function encodeDnaShareCode(dna, readingDna, watchedIds = [], readingIds = []) {
+  const payload = {
+    v: 2,
+    w: (watchedIds || []).slice(0, 120).map((x) => String(x)),
+    r: (readingIds || []).slice(0, 80).map((x) => String(x)),
+    ep: Number(dna?.eastPct ?? 50),
+    gp: Number(dna?.gemsPct ?? 0),
+    era: String(dna?.topEra || '—'),
+    st: String(dna?.topStudio || ''),
+    rf: String(readingDna?.topFormat || ''),
+    rad: readingDna?.avgAdaptDelta != null ? Number(readingDna.avgAdaptDelta.toFixed(2)) : null,
+  };
+  const jsonStr = JSON.stringify(payload);
+  const bytes = new TextEncoder().encode(jsonStr);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return `AT2:${btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`;
+}
+
+/** @param {string} raw */
+export function decodeDnaShareCode(raw) {
+  const cleaned = String(raw || '').trim();
+  if (!cleaned.startsWith('AT2:')) throw new Error('Expected AT2:... share code');
+  const b64 = cleaned.slice(4).replace(/-/g, '+').replace(/_/g, '/');
+  const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+  const bin = atob(padded);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const parsed = JSON.parse(new TextDecoder().decode(bytes));
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.w)) {
+    throw new Error('Malformed DNA v2 code');
+  }
+  return parsed;
+}
+
+/**
+ * Computes Anime + Reading DNA overlap, 3 shared gems, and East vs West disputes.
+ * @param {Array<any>} pool
+ * @param {Set<string>} myWatched
+ * @param {Set<string>} myReading
+ * @param {any} myDna
+ * @param {any} friend
+ */
+export function compareFriendDna(pool, myWatched, myReading, myDna, friend) {
+  const fWatched = new Set((friend?.w || []).map((/** @type {any} */ x) => String(x)));
+  const fReading = new Set((friend?.r || []).map((/** @type {any} */ x) => String(x)));
+  const sharedIds = [];
+  for (const id of myWatched) {
+    if (fWatched.has(String(id))) sharedIds.push(String(id));
+  }
+  const sharedRead = [];
+  for (const rid of myReading) {
+    if (fReading.has(String(rid))) sharedRead.push(String(rid));
+  }
+  const unionSize = new Set([...myWatched, ...fWatched]).size;
+  const overlapPct = unionSize > 0 ? Math.round((sharedIds.length / unionSize) * 100) : 0;
+  const byId = new Map((pool || []).map((x) => [String(x.mal_id ?? x.id), x]));
+  const sharedItems = sharedIds
+    .map((id) => byId.get(id))
+    .filter(Boolean);
+  const sharedGems = sharedItems
+    .filter((x) => x.is_hidden_gem || Number(x.delta ?? 0) >= 0.25)
+    .sort((a, b) => Number(b.cqi_rank ?? b.cqi ?? 0) - Number(a.cqi_rank ?? a.cqi ?? 0))
+    .slice(0, 3);
+  if (sharedGems.length < 3) {
+    for (const it of sharedItems.sort((a, b) => Number(b.cqi_rank ?? b.cqi ?? 0) - Number(a.cqi_rank ?? a.cqi ?? 0))) {
+      if (sharedGems.length >= 3) break;
+      if (!sharedGems.some((g) => (g.mal_id ?? g.id) === (it.mal_id ?? it.id))) sharedGems.push(it);
+    }
+  }
+  const eastDisputes = sharedItems
+    .filter((x) => (x.east_z ?? x.cultural?.z_east) != null && (x.west_z ?? x.cultural?.z_west) != null)
+    .map((x) => ({
+      en: x.en,
+      gap: Number(x.east_z ?? x.cultural?.z_east) - Number(x.west_z ?? x.cultural?.z_west),
+      cqi: Number(x.cqi_rank ?? x.cqi ?? 0),
+    }))
+    .sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap))
+    .slice(0, 3);
+  const eastDiff = Math.abs(Number(myDna?.eastPct ?? 50) - Number(friend?.ep ?? 50));
+  return {
+    sharedCount: sharedIds.length,
+    friendCount: fWatched.size,
+    overlapPct,
+    sharedReadingCount: sharedRead.length,
+    friendReadingCount: fReading.size,
+    sharedGems,
+    eastDisputes,
+    eastDiff,
+    friendEastPct: Number(friend?.ep ?? 50),
+    friendGemsPct: Number(friend?.gp ?? 0),
+    friendEra: String(friend?.era || '—'),
+    friendStudio: String(friend?.st || '—'),
+  };
+}

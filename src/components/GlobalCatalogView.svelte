@@ -5,7 +5,7 @@
   import { filterAndSortGlobalCatalog } from '../utils/globalCatalogFilter.js';
   import { downloadChecklistCardPng } from '../utils/exportCard.js';
   import { loadLang, tr } from '../utils/i18n.js';
-  import { hydrateCatalogLite } from '../utils/catalogLite.js';
+  import { hydrateCatalogLite, mergeCatalogText } from '../utils/catalogLite.js';
   import AnimeDnaPanel from './AnimeDnaPanel.svelte';
   import GemRouletteWidget from './GemRouletteWidget.svelte';
   import GlobalCatalogGrid from './GlobalCatalogGrid.svelte';
@@ -96,13 +96,24 @@
       // ignore
     }
 
-    // Async hydrate lean catalog_lite.json so SSR HTML stays tiny
+    // Async hydrate lean catalog_lite.json so SSR HTML stays tiny; defer heavy prose sidecar until idle
     if (allItems.length < (totalCount || 500)) {
       fetch(`${basePrefix}/data/catalog_lite.json`)
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (Array.isArray(data) && data.length > allItems.length) {
-            allItems = hydrateCatalogLite(data);
+            const hydrated = hydrateCatalogLite(data);
+            allItems = hydrated;
+            const loadText = () => {
+              fetch(`${basePrefix}/data/catalog_text.json`)
+                .then((trRes) => (trRes.ok ? trRes.json() : null))
+                .then((tm) => {
+                  if (tm) allItems = [...mergeCatalogText(hydrated, tm)];
+                })
+                .catch(() => {});
+            };
+            if (typeof requestIdleCallback === 'function') requestIdleCallback(loadText, { timeout: 2500 });
+            else setTimeout(loadText, 400);
           }
         })
         .catch(() => {});

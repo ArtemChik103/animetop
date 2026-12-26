@@ -2,7 +2,15 @@
   import { onMount, untrack } from 'svelte';
   import { loadWatchlist, saveWatchlist, fetchShikimoriWatchlist, fetchAniListWatchlist } from '../utils/watchlist.js';
   import { loadReadingList, saveReadingList } from '../utils/readingList.js';
-  import { hydrateCatalogLite } from '../utils/catalogLite.js';
+  import { hydrateCatalogLite, mergeCatalogText } from '../utils/catalogLite.js';
+  import {
+    computeAnimeDna,
+    computeReadingDna,
+    encodeDnaShareCode,
+    decodeDnaShareCode,
+    compareFriendDna,
+  } from '../utils/profileBackup.js';
+  import { downloadFriendCompareCardPng } from '../utils/exportCard.js';
   import AnimeDnaPanel from './AnimeDnaPanel.svelte';
   import GemRouletteWidget from './GemRouletteWidget.svelte';
   import ReadingDnaRecommender from './ReadingDnaRecommender.svelte';
@@ -14,12 +22,17 @@
   let watchlist = $state({ entries: {}, updatedAt: null });
   let readingList = $state({ entries: {}, updatedAt: null });
   let readingItems = $state([]);
+  let animeToReading = $state({});
   const rEntries = $derived(Object.entries(readingList?.entries || {}));
   let syncSource = $state('shikimori');
   let syncUsername = $state('');
   let syncBusy = $state(false);
   let syncMsg = $state('');
   let syncErr = $state('');
+  let friendCodeInput = $state('');
+  let friendToast = $state('');
+  let friendErr = $state('');
+  let friendCmp = $state(/** @type {any} */ (null));
 
   const watchedSet = $derived.by(() => {
     const out = new Set();
@@ -28,6 +41,36 @@
     }
     return out;
   });
+  const myDna = $derived.by(() => computeAnimeDna(pool, watchlist?.entries || {}));
+  const myReadingDna = $derived.by(() => computeReadingDna(readingList?.entries || {}, animeToReading));
+
+  function copyMyShareCode() {
+    try {
+      const code = encodeDnaShareCode(
+        myDna,
+        myReadingDna,
+        Array.from(watchedSet),
+        Object.keys(readingList?.entries || {})
+      );
+      navigator.clipboard?.writeText(code).catch(() => {});
+      friendToast = isEn ? 'AT2 share code copied!' : 'Код DNA v2 (AT2:...) скопирован!';
+      setTimeout(() => { friendToast = ''; }, 2600);
+    } catch (e) {
+      friendErr = e?.message || 'Encode error';
+    }
+  }
+
+  function runFriendCompare() {
+    friendErr = '';
+    try {
+      const decoded = decodeDnaShareCode(friendCodeInput);
+      const rIds = new Set(Object.keys(readingList?.entries || {}));
+      friendCmp = compareFriendDna(pool, watchedSet, rIds, myDna, decoded);
+    } catch (e) {
+      friendCmp = null;
+      friendErr = e?.message || (isEn ? 'Invalid AT2 share code' : 'Неверный код AT2:...');
+    }
+  }
 
   onMount(async () => {
     watchlist = loadWatchlist();
@@ -36,17 +79,38 @@
       .then((r) => (r.ok ? r.json() : []))
       .then((d) => { if (Array.isArray(d)) readingItems = d; })
       .catch(() => {});
+    fetch(`${basePrefix}/data/anime_to_reading.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d) => { if (d && typeof d === 'object') animeToReading = d; })
+      .catch(() => {});
     if (pool.length < (totalCount || 500)) {
       try {
         const res = await fetch(`${basePrefix}/data/catalog_lite.json`);
         if (res.ok) {
           const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) pool = hydrateCatalogLite(data);
+          if (Array.isArray(data) && data.length > 0) {
+            const hydrated = hydrateCatalogLite(data);
+            pool = hydrated;
+            fetch(`${basePrefix}/data/catalog_text.json`)
+              .then((trRes) => (trRes.ok ? trRes.json() : null))
+              .then((tm) => { if (tm) pool = [...mergeCatalogText(hydrated, tm)]; })
+              .catch(() => {});
+          }
         }
       } catch {
         // ignore network error
       }
     }
+    try {
+      const qs = new URLSearchParams(window.location.search || '');
+      const qsSrc = qs.get('sync');
+      const qsUser = qs.get('user');
+      if ((qsSrc === 'shikimori' || qsSrc === 'anilist') && qsUser) {
+        syncSource = qsSrc;
+        syncUsername = qsUser;
+        runSync();
+      }
+    } catch { /* ignore */ }
   });
 
   async function runSync() {
@@ -159,6 +223,70 @@
   </section>
 
   <ReadingDnaRecommender animePool={pool} watchlistEntries={watchlist?.entries || {}} {readingItems} {lang} {basePrefix} />
+
+  <!-- Compare with Friend 2.0 (Anime + Reading DNA PNG) -->
+  <section class="rounded-2xl border border-cyan-800/50 bg-slate-900/90 p-5 space-y-3" id="friend-dna-v2">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Compare with Friend 2.0</div>
+        <h2 class="text-sm font-black text-white">
+          {isEn ? 'Shareable Anime + Reading DNA Duel (1200×630 PNG)' : 'Сравнение DNA 2.0: Аниме + Чтение (PNG 1200×630)'}
+        </h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button type="button" onclick={copyMyShareCode} class="rounded-xl border border-fuchsia-500/60 bg-fuchsia-950/50 hover:bg-fuchsia-900/60 px-3 py-1.5 font-bold text-fuchsia-200 cursor-pointer">
+          {isEn ? 'Copy My AT2 Code' : 'Скопировать мой код AT2'}
+        </button>
+        {#if friendCmp}
+          <button type="button" onclick={() => downloadFriendCompareCardPng(myDna, friendCmp, lang)} class="rounded-xl border border-cyan-500/60 bg-cyan-950/50 hover:bg-cyan-900/60 px-3 py-1.5 font-bold text-cyan-200 cursor-pointer">
+            {isEn ? 'Save Duel PNG' : 'Скачать PNG'}
+          </button>
+        {/if}
+      </div>
+    </div>
+    <form class="flex flex-wrap gap-2" onsubmit={(e) => { e.preventDefault(); runFriendCompare(); }}>
+      <input
+        type="text"
+        bind:value={friendCodeInput}
+        placeholder={isEn ? 'Paste friend AT2:... code' : 'Вставьте код друга AT2:...'}
+        class="flex-1 min-w-[220px] rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-mono text-slate-200 placeholder-slate-500"
+      />
+      <button type="submit" class="rounded-xl bg-cyan-700 hover:bg-cyan-600 px-4 py-2 text-xs font-bold text-white cursor-pointer">
+        {isEn ? 'Compare' : 'Сравнить'}
+      </button>
+    </form>
+    {#if friendToast}<div class="text-xs font-mono text-emerald-300">{friendToast}</div>{/if}
+    {#if friendErr}<div class="text-xs font-mono text-rose-400">{friendErr}</div>{/if}
+    {#if friendCmp}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-1">
+        <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3 font-mono space-y-1">
+          <div class="text-cyan-300 font-bold">{friendCmp.overlapPct}% {isEn ? 'overlap' : 'совпадения'}</div>
+          <div class="text-slate-300">{isEn ? 'Anime' : 'Аниме'}: {friendCmp.sharedCount} · {isEn ? 'Reading' : 'Чтение'}: {friendCmp.sharedReadingCount}</div>
+          <div class="text-slate-400">E/W Δ: {friendCmp.eastDiff}% ({myDna.eastPct}% vs {friendCmp.friendEastPct}%)</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3 space-y-1">
+          <div class="text-[10px] font-bold uppercase text-emerald-300">{isEn ? '3 Shared Gems' : '3 общих гема'}</div>
+          {#if friendCmp.sharedGems.length === 0}
+            <div class="text-slate-400">—</div>
+          {:else}
+            {#each friendCmp.sharedGems as g}
+              <div class="text-slate-200 truncate">• {g.en} <span class="font-mono text-emerald-400">{Number(g.cqi_rank ?? g.cqi ?? 0).toFixed(2)}</span></div>
+            {/each}
+          {/if}
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3 space-y-1">
+          <div class="text-[10px] font-bold uppercase text-amber-300">{isEn ? 'East vs West Disputes' : 'Споры Восток vs Запад'}</div>
+          {#if friendCmp.eastDisputes.length === 0}
+            <div class="text-slate-400">—</div>
+          {:else}
+            {#each friendCmp.eastDisputes as d}
+              <div class="text-slate-200 truncate">• {d.en} <span class="font-mono text-amber-300">{d.gap >= 0 ? '+' : ''}{d.gap.toFixed(2)}</span></div>
+            {/each}
+          {/if}
+        </div>
+      </div>
+    {/if}
+  </section>
 
   <GemRouletteWidget items={pool} {watchedSet} {lang} {basePrefix} />
 </div>

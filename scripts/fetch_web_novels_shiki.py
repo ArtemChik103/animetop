@@ -53,24 +53,29 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8")
     os.makedirs(POSTERS_DIR, exist_ok=True)
 
-    rows_by_id: Dict[str, Dict[str, Any]] = {}
+    raw_cache: Dict[str, Any] = json.load(open(RAW_CACHE_PATH, encoding="utf-8")) if os.path.exists(RAW_CACHE_PATH) else {}
+    rows_by_id: Dict[str, Dict[str, Any]] = dict(raw_cache.get("shiki_web_novels") or {})
     for order in ("ranked", "popularity"):
-        url = f"https://shikimori.one/api/ranobe?kind=novel&order={order}&limit=50"
-        try:
-            rows = _get_json(url)
-            if isinstance(rows, list):
+        for page in (1, 2, 3):
+            url = f"https://shikimori.one/api/ranobe?kind=novel&order={order}&limit=50&page={page}"
+            try:
+                rows = _get_json(url)
+                if not isinstance(rows, list) or not rows:
+                    break
                 for r in rows:
                     rid = str(r.get("id") or "")
                     sc = float(r.get("score") or 0)
                     if rid.isdigit() and sc > 0 and rid not in rows_by_id:
                         rows_by_id[rid] = r
-            print(f"Shikimori /api/ranobe ({order}): total unique={len(rows_by_id)}")
-        except Exception as exc:
-            print(f"WARN {order}: {exc}")
-        time.sleep(0.9)
+                print(f"Shikimori /api/ranobe ({order} p{page}): total unique={len(rows_by_id)}")
+                if len(rows) < 50:
+                    break
+            except Exception as exc:
+                print(f"WARN {order} p{page}: {exc}")
+                break
+            time.sleep(0.9)
 
     # Save raw into reading_raw_cache.json
-    raw_cache: Dict[str, Any] = json.load(open(RAW_CACHE_PATH, encoding="utf-8")) if os.path.exists(RAW_CACHE_PATH) else {}
     raw_cache["shiki_web_novels"] = rows_by_id
     with open(RAW_CACHE_PATH + ".tmp", "w", encoding="utf-8") as f:
         json.dump(raw_cache, f, ensure_ascii=False)

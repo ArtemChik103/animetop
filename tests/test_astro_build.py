@@ -204,7 +204,9 @@ def test_static_seo_anime_pages_generated():
     assert os.path.isfile(os.path.join(dist_dir, "manifest.webmanifest"))
     assert os.path.isfile(os.path.join(dist_dir, "sw.js"))
     cat_lite = os.path.join(dist_dir, "data", "catalog_lite.json")
-    assert os.path.isfile(cat_lite) and os.path.getsize(cat_lite) < 4_600_000, "catalog_lite.json missing or bloated"
+    assert os.path.isfile(cat_lite) and os.path.getsize(cat_lite) < 3_850_000, "catalog_lite.json missing or bloated"
+    cat_text = os.path.join(dist_dir, "data", "catalog_text.json")
+    assert os.path.isfile(cat_text) and os.path.getsize(cat_text) < 2_500_000, "catalog_text.json missing or bloated"
     search_idx = os.path.join(dist_dir, "data", "search_index.json")
     assert os.path.isfile(search_idx) and os.path.getsize(search_idx) < 1_200_000, "search_index.json missing or bloated"
     assert os.path.isfile(os.path.join(dist_dir, "reading", "creators", "index.html"))

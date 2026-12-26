@@ -11,8 +11,12 @@ import sys
 from typing import Any, Dict, List
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(BASE_DIR, "scripts"))
+from collections_builder.specs import CANDIDATE_FILE_MAP  # noqa: E402
+
 MANIFEST_PATH = os.path.join(BASE_DIR, "public", "data", "collections_manifest.json")
 COLL_DIR = os.path.join(BASE_DIR, "public", "data", "collections")
+CAND_DIR = os.path.join(BASE_DIR, "data", "candidates")
 OUT_DATA = os.path.join(BASE_DIR, "data", "data_health_matrix.json")
 OUT_PUB = os.path.join(BASE_DIR, "public", "data", "data_health_matrix.json")
 
@@ -21,17 +25,68 @@ def _has_cyrillic(s: str) -> bool:
     return any("\u0400" <= ch <= "\u04ff" for ch in (s or ""))
 
 
+def _load_candidate_counts() -> Dict[str, int]:
+    counts: Dict[str, int] = {}
+    unique_mal: set[str] = set()
+    by_year: Dict[int, int] = {}
+    if not os.path.isdir(CAND_DIR):
+        return counts
+    canonical_set = set(CANDIDATE_FILE_MAP.values())
+    for fn in os.listdir(CAND_DIR):
+        if fn not in canonical_set:
+            continue
+        try:
+            arr = json.load(open(os.path.join(CAND_DIR, fn), encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(arr, list):
+            continue
+        for x in arr:
+            if isinstance(x, dict):
+                raw_id = x.get("id")
+                if x.get("mal_id") is None and str(raw_id or "").isdigit() and 20200000 <= int(raw_id) <= 20299999:
+                    continue
+                mid = str(x.get("mal_id") or x.get("id") or "")
+                if mid and mid not in unique_mal:
+                    unique_mal.add(mid)
+                    yr = x.get("release_year") or x.get("year")
+                    if str(yr or "").isdigit():
+                        yi = int(yr)
+                        by_year[yi] = by_year.get(yi, 0) + 1
+    for cid, fname in CANDIDATE_FILE_MAP.items():
+        fp = os.path.join(CAND_DIR, fname)
+        if os.path.exists(fp):
+            try:
+                counts[cid] = len(json.load(open(fp, encoding="utf-8")))
+            except Exception:
+                pass
+    counts["all-time"] = len(unique_mal)
+    counts["era-2010s"] = sum(v for y, v in by_year.items() if 2010 <= y <= 2019)
+    counts["era-2000s"] = sum(v for y, v in by_year.items() if 2000 <= y <= 2009)
+    counts["era-classic"] = sum(v for y, v in by_year.items() if 1960 <= y <= 1999)
+    return counts
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     manifest: List[Dict[str, Any]] = json.load(open(MANIFEST_PATH, encoding="utf-8"))
+    cand_counts = _load_candidate_counts()
     rows: List[Dict[str, Any]] = []
+    under_3x: List[Dict[str, Any]] = []
     for m in manifest:
         fp = os.path.join(COLL_DIR, m["file_name"])
         if not os.path.exists(fp):
             continue
         items: List[Dict[str, Any]] = json.load(open(fp, encoding="utf-8"))
         n = max(1, len(items))
+        cid = m["id"]
+        c_cnt = cand_counts.get(cid)
+        c_ratio = round(c_cnt / n, 2) if (c_cnt is not None and n > 0) else None
+        is_sparse_pre80 = cid.endswith("-year") and cid[:4].isdigit() and int(cid[:4]) < 1980
+        low_cand_warn = bool(c_ratio is not None and c_ratio < 3.0 and not is_sparse_pre80)
+        if low_cand_warn:
+            under_3x.append({"id": cid, "n": len(items), "cands": c_cnt, "ratio": c_ratio})
         obs5 = sum(1 for x in items if len(((x.get("cultural") or {}).get("observed_platforms")) or []) >= 5)
         bgm = sum(1 for x in items if int(((x.get("cultural") or {}).get("platform_votes") or {}).get("bangumi") or 0) > 0)
         adb = sum(1 for x in items if int(((x.get("cultural") or {}).get("platform_votes") or {}).get("anidb") or 0) > 0)
@@ -43,11 +98,14 @@ def main() -> None:
         hi = sum(1 for x in items if str(x.get("confidence_tier") or "") == "high")
         lo = sum(1 for x in items if str(x.get("confidence_tier") or "") == "low")
         rows.append({
-            "id": m["id"],
-            "label": m.get("label") or m["id"],
-            "label_en": m.get("label_en") or m.get("label") or m["id"],
+            "id": cid,
+            "label": m.get("label") or cid,
+            "label_en": m.get("label_en") or m.get("label") or cid,
             "group": m.get("group") or "",
             "n": len(items),
+            "cands": c_cnt,
+            "cand_ratio": c_ratio,
+            "low_cand_warn": low_cand_warn,
             "avg_cqi": round(float(m.get("avg_cqi") or 0.0), 3),
             "obs5_pct": round(100.0 * obs5 / n, 1),
             "bgm_pct": round(100.0 * bgm / n, 1),
@@ -61,7 +119,12 @@ def main() -> None:
             "low_count": lo,
         })
 
-    payload = {"collections_count": len(rows), "rows": rows}
+    payload = {
+        "collections_count": len(rows),
+        "under_3x_count": len(under_3x),
+        "under_3x_collections": under_3x,
+        "rows": rows,
+    }
     for out_p in (OUT_DATA, OUT_PUB):
         tmp = out_p + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:

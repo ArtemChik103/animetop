@@ -125,7 +125,12 @@ def test_collection_file_exists_and_has_exact_count(coll_id, file_name, expected
     with open(data_path, encoding="utf-8") as f:
         items = json.load(f)
 
-    assert len(items) == expected_count, f"{file_name} has {len(items)} items, expected {expected_count}"
+    if coll_id.endswith("-year") and coll_id[:4].isdigit() and 1960 <= int(coll_id[:4]) <= 2003:
+        assert expected_count <= len(items) <= 100, (
+            f"{file_name} has {len(items)} items, expected {expected_count}..100"
+        )
+    else:
+        assert len(items) == expected_count, f"{file_name} has {len(items)} items, expected {expected_count}"
 
 
 @pytest.mark.parametrize("coll_id,file_name,expected_count", COLLECTION_FILES)

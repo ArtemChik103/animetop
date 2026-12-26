@@ -23,7 +23,6 @@ for p in (src_dir, base_dir, scripts_dir):
 from animetop.core.classification import is_mv_or_promo_short
 from animetop.core.edt import apply_cohort_edt_quantiles
 from animetop.core.enricher import enrich_dataset, strip_heavy_frontend_fields
-from animetop.data_catalog.all_time_catalog import get_all_time_top100_raw
 from animetop.data_catalog.raw_historical_catalog import (
     get_fall_2026_ongoing_raw,
     get_spring_2026_raw,
@@ -188,16 +187,72 @@ def build_collection(
     return selected
 
 
+def _load_unified_candidate_pool(cand_dir: str) -> List[Dict[str, Any]]:
+    """
+    Merge all canonical candidate JSON files listed in CANDIDATE_FILE_MAP (prioritizing
+    candidates_all_time.json so canonical scores/IDs win) while skipping legacy stub files
+    (candidates_year_*.json) and synthetic 20200000..20299999 pseudo-IDs.
+    """
+    pool: List[Dict[str, Any]] = []
+    seen_mal: set[str] = set()
+    seen_al: set[str] = set()
+    seen_t: set[str] = set()
+    canonical_set = set(CANDIDATE_FILE_MAP.values())
+    all_files = sorted(
+        f
+        for f in os.listdir(cand_dir)
+        if f in canonical_set
+    )
+    if "candidates_all_time.json" in all_files:
+        all_files.remove("candidates_all_time.json")
+        all_files.insert(0, "candidates_all_time.json")
+    for fn in all_files:
+        fp = os.path.join(cand_dir, fn)
+        try:
+            rows = load_json_fast(fp)
+        except Exception:
+            continue
+        if not isinstance(rows, list):
+            continue
+        for it in rows:
+            if not isinstance(it, dict):
+                continue
+            raw_id = it.get("id")
+            if it.get("mal_id") is None and str(raw_id or "").isdigit():
+                iv = int(raw_id)
+                if 20200000 <= iv <= 20299999:
+                    continue
+            mid = str(it.get("mal_id") or "")
+            aid = str(it.get("anilist_id") or "")
+            tk = norm_title_key(str(it.get("en") or it.get("title") or ""))
+            if (mid and mid in seen_mal) or (aid and aid in seen_al) or (tk and tk in seen_t):
+                continue
+            if mid:
+                seen_mal.add(mid)
+            if aid:
+                seen_al.add(aid)
+            if tk:
+                seen_t.add(tk)
+            pool.append(it)
+    return pool
+
+
 def _load_raw_candidates_for_spec(spec: Dict[str, Any], cand_dir: str) -> List[Dict[str, Any]]:
     cid = spec["id"]
+    if cid == "all-time":
+        if os.environ.get("ANIMETOP_LEGACY_ALLTIME") == "1":
+            return load_json_fast(os.path.join(cand_dir, "candidates_all_time.json"))
+        unified = _load_unified_candidate_pool(cand_dir)
+        if len(unified) >= 600:
+            print(f"Loaded {len(unified)} unified candidates across all pools for all-time")
+            return unified
+        return load_json_fast(os.path.join(cand_dir, "candidates_all_time.json"))
     cand_name = CANDIDATE_FILE_MAP.get(cid)
     cand_path = os.path.join(cand_dir, cand_name) if cand_name else None
     if cand_path and os.path.exists(cand_path):
         raw = load_json_fast(cand_path)
         print(f"Loaded {len(raw)} candidates from {cand_name}")
         return raw
-    if cid == "all-time":
-        return get_all_time_top100_raw()
     if cid == "2026-winter":
         return get_winter_2026_raw()
     if cid == "2026-spring":

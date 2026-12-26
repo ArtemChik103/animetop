@@ -5,7 +5,7 @@
   import { fetchAniListWatchlist, fetchShikimoriWatchlist } from '../utils/watchlist.js';
   import { computeSharedPicksFromLists, getAspectScore } from '../utils/sharedPicks.js';
   import { loadLang } from '../utils/i18n.js';
-  import { hydrateCatalogLite } from '../utils/catalogLite.js';
+  import { hydrateCatalogLite, mergeCatalogText } from '../utils/catalogLite.js';
   import VersusStudioPanel from './VersusStudioPanel.svelte';
   import VersusSharedPanel from './VersusSharedPanel.svelte';
   import VersusQuizPanel from './VersusQuizPanel.svelte';
@@ -349,7 +349,12 @@
         if (res.ok) {
           const full = await res.json();
           if (Array.isArray(full) && full.length > allItems.length) {
-            allItems = hydrateCatalogLite(full);
+            const hydrated = hydrateCatalogLite(full);
+            allItems = hydrated;
+            fetch(`${basePrefix}/data/catalog_text.json`)
+              .then((trRes) => (trRes.ok ? trRes.json() : null))
+              .then((tm) => { if (tm) allItems = [...mergeCatalogText(hydrated, tm)]; })
+              .catch(() => {});
           }
         }
       } catch { /* ignore */ }

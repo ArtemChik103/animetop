@@ -158,6 +158,7 @@ def build_catalog_indices(
     _pv_short = {"bangumi": "b", "anidb": "a", "filmarks": "f"}
 
     catalog_lite = []
+    catalog_text: Dict[str, Dict[str, Any]] = {}
     for x in catalog_index:
         raw_ps = x.get("preset_scores") or {}
         lite_ps: Dict[str, List[Any]] = {}
@@ -236,10 +237,6 @@ def build_catalog_indices(
             row_lite["tropes"] = x["tropes"]
         if x.get("tags_top"):
             row_lite["tags_top"] = x["tags_top"][:5]
-        if x.get("why_loved"):
-            row_lite["why_loved"] = x["why_loved"]
-        if x.get("why_loved_en") and x.get("why_loved_en") != x.get("why_loved"):
-            row_lite["why_loved_en"] = x["why_loved_en"]
         if x.get("similar_to"):
             row_lite["similar_to"] = x["similar_to"][:3]
         pv_map = cult.get("platform_votes")
@@ -247,21 +244,31 @@ def build_catalog_indices(
             row_lite["pv"] = {_pv_short.get(k, k): int(v) for k, v in pv_map.items() if v}
         if x.get("timeline_trend") is not None:
             row_lite["timeline_trend"] = x["timeline_trend"]
+        # Split heavy prose & multi-year timelines into lazy public/data/catalog_text.json (v1.27.0)
+        text_ent: Dict[str, Any] = {}
+        if x.get("why_loved"):
+            text_ent["w"] = x["why_loved"]
+        if x.get("why_loved_en") and x.get("why_loved_en") != x.get("why_loved"):
+            text_ent["we"] = x["why_loved_en"]
         rt = x.get("rating_timeline") or []
         if len(rt) >= 2:
             pts = [(int(pt["year"]), round(float(pt["mean"]), 2), int(pt.get("count") or 0)) for pt in rt if isinstance(pt, dict) and pt.get("year") and pt.get("mean") is not None]
             if len(pts) >= 2:
-                # Pack contiguous years as [startYear, [m0, m1, ...]] to drop repeated year ints
                 yrs = [a for a, _, _ in pts]
                 if yrs == list(range(yrs[0], yrs[0] + len(yrs))):
-                    row_lite["tl"] = [yrs[0], [b for _, b, _ in pts]]
+                    text_ent["tl"] = [yrs[0], [b for _, b, _ in pts]]
                 else:
-                    row_lite["tl"] = [[a, b] for a, b, _ in pts]
-                row_lite["tl_c"] = [c for _, _, c in pts]
+                    text_ent["tl"] = [[a, b] for a, b, _ in pts]
+                text_ent["tl_c"] = [c for _, _, c in pts]
+        if text_ent:
+            catalog_text[str(x.get("mal_id") or x.get("id"))] = text_ent
         catalog_lite.append(row_lite)
     cat_lite_path = os.path.join(base_dir, "public", "data", "catalog_lite.json")
     dump_json_fast(cat_lite_path, catalog_lite, pretty=False)
     print(f"Lite catalog index written -> {cat_lite_path} ({os.path.getsize(cat_lite_path) / 1024:.1f} KB)")
+    cat_text_path = os.path.join(base_dir, "public", "data", "catalog_text.json")
+    dump_json_fast(cat_text_path, catalog_text, pretty=False)
+    print(f"Lazy catalog text sidecar written -> {cat_text_path} ({os.path.getsize(cat_text_path) / 1024:.1f} KB)")
 
     search_index = []
     for x in catalog_index:

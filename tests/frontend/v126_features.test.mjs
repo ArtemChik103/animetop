@@ -59,8 +59,8 @@ test('v1.26.0 fixes reading badge interpolation, wires Top Movers, dist slim, an
   const rCompare = fs.readFileSync(path.join(ROOT, 'src/components/ReadingComparePanel.svelte'), 'utf-8');
   assert.match(rCompare, /copyCompareLink/);
   const popup = fs.readFileSync(path.join(ROOT, 'extension/popup/popup.html'), 'utf-8');
-  assert.match(popup, /v2\.4/);
+  assert.match(popup, /v2\.5/);
   const userJs = fs.readFileSync(path.join(ROOT, 'extension/animetop-honest-cqi.user.js'), 'utf-8');
   assert.match(userJs, /cachedWinterLookup/);
-  assert.match(userJs, /@version\s+2\.4\.0/);
+  assert.match(userJs, /@version\s+2\.5\.0/);
 });

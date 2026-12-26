@@ -178,8 +178,8 @@ def _download_poster(url: str, dst: str) -> bool:
     if not url or (os.path.exists(dst) and os.path.getsize(dst) > 500):
         return os.path.exists(dst)
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "AnimeTop/1.26"})
-        with urllib.request.urlopen(req, timeout=18) as r:
+        req = urllib.request.Request(url, headers={"User-Agent": "AnimeTop/1.27"})
+        with urllib.request.urlopen(req, timeout=8) as r:
             data = r.read()
         if len(data) > 1500:
             tmp = dst + ".tmp"
@@ -206,14 +206,24 @@ def fetch_year(
     min_pop: int = 4000,
     use_start_date: bool = False,
     merge_existing: bool = False,
+    ru_cache: Dict[str, Any] | None = None,
+    al_meta: Dict[str, Any] | None = None,
+    flush_meta: bool = True,
+    skip_if_ge: int = 0,
 ) -> int:
-    ru_cache = _load_json(RU_CACHE_PATH, {})
-    al_meta = _load_json(AL_META_PATH, {})
+    if ru_cache is None:
+        ru_cache = _load_json(RU_CACHE_PATH, {})
+    if al_meta is None:
+        al_meta = _load_json(AL_META_PATH, {})
     os.makedirs(POSTER_DIR, exist_ok=True)
     out_path = os.path.join(CAND_DIR, f"candidates_{year}_year.json")
+    existing_list = _load_json(out_path, []) if os.path.exists(out_path) else []
+    if skip_if_ge > 0 and len(existing_list) >= skip_if_ge:
+        print(f"[SKIP] {year}: already has {len(existing_list)} >= {skip_if_ge} candidates", flush=True)
+        return len(existing_list)
     existing_by_mal: Dict[int, Dict[str, Any]] = {}
-    if merge_existing and os.path.exists(out_path):
-        for ex in _load_json(out_path, []):
+    if merge_existing and existing_list:
+        for ex in existing_list:
             mid_ex = ex.get("mal_id") or ex.get("id")
             if mid_ex:
                 existing_by_mal[int(mid_ex)] = ex
@@ -223,7 +233,8 @@ def fetch_year(
     media_rows: List[Dict[str, Any]] = []
 
     # Mix top popularity + top score so both beloved classics and niche gems enter the pool
-    for sort_key, pages in ((["POPULARITY_DESC"], 3), (["SCORE_DESC"], 3)):
+    pages_per_sort = max(2, min(5, (target + 49) // 50))
+    for sort_key, pages in ((["POPULARITY_DESC"], pages_per_sort), (["SCORE_DESC"], pages_per_sort)):
         for page in range(1, pages + 1):
             resp = _fetch_page(year, page, sort_key, 50, use_start_date=use_start_date)
             p_obj = ((resp.get("data") or {}).get("Page")) or {}
@@ -342,7 +353,7 @@ def fetch_year(
         })
 
     # Download missing CDN posters concurrently (CDN only, AniList GraphQL stays strictly sequential!)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:
         results = list(pool.map(lambda job: _download_poster(job[0], job[1]), poster_jobs))
     posters_dl = sum(1 for ok in results if ok)
     for cand in candidates:
@@ -364,9 +375,10 @@ def fetch_year(
         )[:target]
 
     _save_json(out_path, candidates, pretty=True)
-    _save_json(AL_META_PATH, al_meta, pretty=False)
+    if flush_meta:
+        _save_json(AL_META_PATH, al_meta, pretty=False)
     added_n = len(candidates) - len(existing_by_mal) if merge_existing else len(candidates)
-    print(f"[OK] {year}: wrote {len(candidates)} candidates (new={max(0, added_n)}) -> {out_path} (posters ready={posters_dl})")
+    print(f"[OK] {year}: wrote {len(candidates)} candidates (new={max(0, added_n)}) -> {out_path} (posters ready={posters_dl})", flush=True)
     return len(candidates)
 
 
@@ -379,14 +391,21 @@ def main() -> None:
     ap.add_argument("--min-pop", type=int, default=4000)
     ap.add_argument("--use-start-date", action="store_true")
     ap.add_argument("--merge-existing", action="store_true")
+    ap.add_argument("--skip-if-ge", type=int, default=0)
     args = ap.parse_args()
-    for y in args.years:
+    ru_cache = _load_json(RU_CACHE_PATH, {})
+    al_meta = _load_json(AL_META_PATH, {})
+    for idx, y in enumerate(args.years, 1):
         fetch_year(
             y,
             target=args.target,
             min_pop=args.min_pop,
             use_start_date=args.use_start_date,
             merge_existing=args.merge_existing,
+            ru_cache=ru_cache,
+            al_meta=al_meta,
+            flush_meta=(idx % 5 == 0 or idx == len(args.years)),
+            skip_if_ge=args.skip_if_ge,
         )
 
 

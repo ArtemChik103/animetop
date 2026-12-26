@@ -1,0 +1,137 @@
+{
+  "total_pairs": 331,
+  "by_category": [
+    {
+      "label": "web_novel",
+      "n": 12,
+      "mean_delta": 0.028,
+      "anime_win_pct": 41.7
+    },
+    {
+      "label": "light_novel",
+      "n": 106,
+      "mean_delta": -0.099,
+      "anime_win_pct": 35.8
+    },
+    {
+      "label": "manga",
+      "n": 207,
+      "mean_delta": -0.185,
+      "anime_win_pct": 37.7
+    }
+  ],
+  "by_era": [
+    {
+      "label": "2000–2009",
+      "n": 93,
+      "mean_delta": -0.057,
+      "anime_win_pct": 48.4
+    },
+    {
+      "label": "2020+",
+      "n": 19,
+      "mean_delta": -0.141,
+      "anime_win_pct": 21.1
+    },
+    {
+      "label": "2010–2019",
+      "n": 134,
+      "mean_delta": -0.146,
+      "anime_win_pct": 31.3
+    },
+    {
+      "label": "<2000",
+      "n": 85,
+      "mean_delta": -0.262,
+      "anime_win_pct": 37.6
+    }
+  ],
+  "by_format": [
+    {
+      "label": "TV / ONA",
+      "n": 290,
+      "mean_delta": -0.133,
+      "anime_win_pct": 37.6
+    },
+    {
+      "label": "Movie / Special",
+      "n": 40,
+      "mean_delta": -0.291,
+      "anime_win_pct": 32.5
+    }
+  ],
+  "by_genre": [
+    {
+      "label": "Music",
+      "n": 9,
+      "mean_delta": 0.073,
+      "anime_win_pct": 66.7
+    },
+    {
+      "label": "Psychological",
+      "n": 62,
+      "mean_delta": -0.031,
+      "anime_win_pct": 51.6
+    },
+    {
+      "label": "Slice of Life",
+      "n": 82,
+      "mean_delta": -0.076,
+      "anime_win_pct": 41.5
+    },
+    {
+      "label": "Comedy",
+      "n": 147,
+      "mean_delta": -0.093,
+      "anime_win_pct": 41.5
+    },
+    {
+      "label": "Supernatural",
+      "n": 98,
+      "mean_delta": -0.098,
+      "anime_win_pct": 39.8
+    },
+    {
+      "label": "Mystery",
+      "n": 66,
+      "mean_delta": -0.107,
+      "anime_win_pct": 39.4
+    },
+    {
+      "label": "Drama",
+      "n": 183,
+      "mean_delta": -0.121,
+      "anime_win_pct": 43.7
+    },
+    {
+      "label": "Romance",
+      "n": 122,
+      "mean_delta": -0.138,
+      "anime_win_pct": 36.1
+    },
+    {
+      "label": "Mecha",
+      "n": 10,
+      "mean_delta": -0.142,
+      "anime_win_pct": 30.0
+    },
+    {
+      "label": "Sports",
+      "n": 24,
+      "mean_delta": -0.145,
+      "anime_win_pct": 41.7
+    },
+    {
+      "label": "Adventure",
+      "n": 76,
+      "mean_delta": -0.194,
+      "anime_win_pct": 32.9
+    },
+    {
+      "label": "Sci-Fi",
+      "n": 42,
+      "mean_delta": -0.235,
+      "anime_win_pct": 26.2
+    }
+  ]
+}

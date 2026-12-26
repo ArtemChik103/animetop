@@ -2,6 +2,37 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.27.0] — 2026-12-26 (Unified Funnels, 1,019 Reading Edition, Science Lab & Ext v2.5.0)
+
+### Candidate Funnels & Catalog Scale (`3 704 → 3 832` Anime, `777 → 1 019` Reading)
+- **Unified `all-time` & `era-*` Candidate Pools (`scripts/build_all_collections.py`, `scripts/collections_builder/specs.py`):**
+  - Replaced the legacy `560`-item `all-time` slice with `_load_unified_candidate_pool()` merging canonical `CANDIDATE_FILE_MAP` pools (strictly excluding 7 obsolete `candidates_year_*.json` stub files and `20200000..20299999` pseudo-IDs → `0` synthetic IDs leaked).
+  - Vectorized `_build_dense_preference_matrix()` with NumPy float32 row strips in `src/animetop/core/kemeny_young.py` (with strict `cast(List[List[float]], ...)` typing for `mypy`).
+  - Expanded 47 yearly candidate pools (`1980–2026`, `scripts/fetch_year_candidates.py` optimized with in-memory caches, `--skip-if-ge`, 16 CDN threads): `2026: 320`, `2025: 314`, `2024: 317`, `2023–2011: 262–305`, `2010–2000: 88–227`, `1999–1980` down to `min_pop=1500`.
+  - Candidate ratios (`public/data/data_health_matrix.json`): `all-time` **`7 829` (`15.66×`)**, `era-2010s` **`2 778` (`21.37×`)**, `era-2000s` **`1 593` (`31.86×`)**, `era-classic` **`1 115` (`37.17×`)**; `under_3x_count` dropped **`68 → 42`**.
+  - **Honest Top-500 / Era Turnover vs `pre_v127_all_time_era.json`:** `all-time` (`261` entered / `261` exited: *Maison Ikkoku*, *HUNTER×HUNTER: Greed Island Final*, *Anne of Green Gables*, *Gundam 0080*, *Ojamajo Doremi Dokkaan!*), `era-2010s` (`53` entered: *Kill la Kill*, *Heartcatch Precure!*, *Hyouka*, *Yamato 2199*, *Penguindrum*), `era-2000s` (`22` entered: *Greed Island Final*, *FLCL*, *Haibane Renmei*, *Toradora!*), `era-classic` (`11` entered).
+- **Coverage & Archive Hygiene:**
+  - Anime (`3 832` unique titles, `5 222` positions, `83` collections): `0` missing/external local `.webp` posters, `unknown_studio: 55 → 10` (`+35` resolved via AniList/Shikimori), Bangumi **`3 165`** (`+85` net), Filmarks **`2 062`** (`+56` net, `2 182/3 867` unique cached, `0` duplicate URLs), AniDB **`1 301`** (untouched), RU Cyrillic **`3 740` (`97.6%`)**, `tags_top: 3 535`, `why_loved / why_loved_en`: **`1 932 / 1 932` (`100%`)**, dual-model ensemble: **`1 687`** (`1 771` cached, `ρ=0.7441`, `ICC=0.731`, `MAE=0.644`).
+  - Compressed `data/posters_archive/` (`2 784` JPG `239.3 MB` → WebP `100.4 MB`, `−138.9 MB` via Git LFS).
+  - Updated `scripts/verify_all_requirements.py` with historical range guard (`expected..100` for `1960–2003`) and pseudo-ID leak check on `all_time_top100.json`.
+
+### Reading Edition Expansion (`777 → 1 019` Titles)
+- Expanded across all 5 categories (`manga: 340`, `light_novel: 200`, `manhwa: 200`, `manhua: 200`, `web_novel: 79`; `1 019/1 019` local covers, `multi_platform: 913` / `89.6%`, `Bangumi: 576`, `MangaDex: 567`, `Shikimori: 707`, `RU: 708`, `linked_anime: 331`).
+- Expanded Reading blind 2-model ABSA (`390 → 445` attached, `175` paired source-vs-anime profiles), `reading_validation_report.json` (`drop_rho=-0.4155`, `adapt_rho=0.4828`, `n=331`), and `adaptation_paradox_report.json` (`331` pairs, `45` studios, `44` directors).
+- Mounted `ReadingAdaptationCohorts.svelte` (`reading_adaptation_cohorts.json`, `331` pairs) on `/reading/` & `/en/reading/`.
+
+### Science Lab, Winter 2027 Readiness & Spring 2027 Radar
+- Added `V127ScienceLab.svelte` (`eb_diff_explorer.json` on `3 832` titles + `review_bombing_stress.json` on `80` real cohorts) on `/lab/` & `/en/lab/`.
+- Added `CohortAgingPanel.svelte` (`cohort_aging_report.json`, `drifts n=142`) on `/insights/` & `/en/insights/`.
+- Added `scripts/fetch_spring_2027_radar.py` (`public/data/spring_2027_radar.json`, 40 titles) & `Spring2027RadarPanel.svelte` on `/winter-2027/` & `/en/winter-2027/`.
+- Added isolated `tmp_path` fixture rehearsal test `tests/test_winter_2027_rehearsal.py` (`BASE_DIR` patched so frozen `t0` / `v2_t0` & real checkpoints remain untouched).
+
+### Performance, Product & Extension `v2.5.0`
+- **Lazy `catalog_text.json` Split (`scripts/collections_builder/index_builder.py`, `src/utils/catalogLite.js`):** extracted `why_loved`, `why_loved_en`, `tl`, `tl_c` into `public/data/catalog_text.json` (`831.8 KB`), slimming `catalog_lite.json` from `~4.35 MB` → **`3.49 MB`** (even with `+128` new titles!) and loading prose asynchronously on `/catalog/`, `/dna/`, `/versus/`, and global search.
+- **Compare with Friend 2.0 PNG (`1200×630`):** added `encodeDnaShareCode`, `decodeDnaShareCode`, `compareFriendDna` (`src/utils/profileBackup.js`), `downloadFriendCompareCardPng` (`src/utils/exportCard.js`), and UI inside `AnimeDnaHub.svelte` (`?sync=...&user=...` auto-sync).
+- **Dynamic Version Label:** `src/pages/anime/[id].astro` & `en/anime/[id].astro` derive `Honest CQI vX.Y` from `package.json`.
+- **Browser Extension & Userscript `v2.5.0`:** added **RanobeDB** & **NovelUpdates** slug matching (`by_slug` in `reading_lookup.json`), `Sync → DNA` button on Shikimori/AniList watched lists, `SCHEMA_VERSION = 14`, rebuilt `animetop-extension-v2.5.0.zip` & `animetop-extension-firefox-v2.5.0.zip`.
+
 ## [v1.26.4] — 2026-12-26 (CI I/O & LFS Slim Pack)
 
 ### Infrastructure & Asset Optimization

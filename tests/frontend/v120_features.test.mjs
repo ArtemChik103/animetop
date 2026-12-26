@@ -34,17 +34,23 @@ test('Reading Edition pages use per-title OG cards and ?action=plan hook', () =>
   }
 });
 
-test('extension v2.4.0 supports MangaDex Reading Edition, inline R-CQI chips, Winter 2027, Copy MD Badge, and + Reading List', () => {
+test('extension v2.5.0 supports MangaDex, RanobeDB, NovelUpdates, DNA Sync, inline R-CQI chips, Winter 2027, Copy MD Badge, and + Reading List', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension', 'manifest.json'), 'utf-8'));
   const contentJs = fs.readFileSync(path.join(ROOT, 'extension', 'content.js'), 'utf-8');
   const swJs = fs.readFileSync(path.join(ROOT, 'extension', 'service-worker.js'), 'utf-8');
-  assert.equal(manifest.version, '2.4.0');
+  assert.equal(manifest.version, '2.5.0');
   assert.ok(manifest.host_permissions.includes('https://mangadex.org/*'));
+  assert.ok(manifest.host_permissions.includes('https://ranobedb.org/*'));
+  assert.ok(manifest.host_permissions.includes('https://www.novelupdates.com/*'));
   assert.match(contentJs, /mangadex\.org/);
+  assert.match(contentJs, /ranobedb\.org/);
+  assert.match(contentJs, /novelupdates\.com/);
   assert.match(contentJs, /cachedReadingLookup\?\.mangadex/);
+  assert.match(contentJs, /cachedReadingLookup\?\.by_slug/);
   assert.match(contentJs, /cachedReadingLookup\?\.by_anime/);
   assert.match(contentJs, /cachedWinterLookup/);
-  assert.match(swJs, /SCHEMA_VERSION\s*=\s*13/);
+  assert.match(contentJs, /\/dna\/\?sync=/);
+  assert.match(swJs, /SCHEMA_VERSION\s*=\s*14/);
   assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'package_extension.py')));
 });
 

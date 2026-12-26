@@ -803,3 +803,111 @@ export function downloadAnimeDnaCardPng(dna, lang = 'ru', readingDna = null) {
     if (blob) triggerDownload(blob, 'animetop_anime_dna.png');
   }, 'image/png');
 }
+
+/**
+ * Renders and downloads a 1200x630 "Compare with Friend 2.0" PNG card
+ * showing Anime + Reading DNA overlap, 3 shared gems, and East vs West disputes.
+ * @param {any} myDna
+ * @param {any} cmp
+ * @param {string} [lang]
+ */
+export function downloadFriendCompareCardPng(myDna, cmp, lang = 'ru') {
+  if (!myDna || !cmp) return;
+  const isEn = lang === 'en';
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const grad = ctx.createLinearGradient(0, 0, 1200, 630);
+  grad.addColorStop(0, '#09091c');
+  grad.addColorStop(1, '#102235');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1200, 630);
+
+  const bar = ctx.createLinearGradient(0, 0, 1200, 0);
+  bar.addColorStop(0, '#e879f9');
+  bar.addColorStop(0.5, '#22d3ee');
+  bar.addColorStop(1, '#34d399');
+  ctx.fillStyle = bar;
+  ctx.fillRect(0, 0, 1200, 8);
+
+  ctx.fillStyle = '#22d3ee';
+  ctx.font = 'bold 18px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(isEn ? 'DNA DUEL 2.0 • ANIME + READING OVERLAP' : 'СРАВНЕНИЕ DNA 2.0 • АНИМЕ + ЧТЕНИЕ', 60, 56);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '15px monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText('Honest CQI v1.27 • 100% local', 1140, 56);
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 46px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(isEn ? `${cmp.overlapPct}% Taste Overlap` : `${cmp.overlapPct}% совпадения вкуса`, 60, 124);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '19px monospace';
+  ctx.fillText(
+    isEn
+      ? `Shared anime: ${cmp.sharedCount}  •  Shared reading: ${cmp.sharedReadingCount}  •  East Δ: ${cmp.eastDiff} pts`
+      : `Общих аниме: ${cmp.sharedCount}  •  Общих книг: ${cmp.sharedReadingCount}  •  Разрыв E/W: ${cmp.eastDiff}%`,
+    60,
+    162
+  );
+
+  // Two side cards: You vs Friend
+  /** @param {number} x @param {string} title @param {number} ep @param {number} gp @param {string} era @param {string} studio @param {string} accent */
+  const drawProfile = (x, title, ep, gp, era, studio, accent) => {
+    ctx.fillStyle = 'rgba(15,23,42,0.86)';
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(x, 198, 520, 138, 16);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = accent;
+    ctx.font = 'bold 15px monospace';
+    ctx.fillText(title, x + 22, 232);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 26px monospace';
+    ctx.fillText(`East ${ep}% / West ${100 - ep}%`, x + 22, 274);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '16px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText(fitText(ctx, `Gems ${gp}% • ${era} • ${studio || '—'}`, 476), x + 22, 310);
+  };
+  drawProfile(60, isEn ? 'YOU' : 'ВЫ', myDna.eastPct || 50, myDna.gemsPct || 0, myDna.topEra || '—', myDna.topStudio || '—', '#e879f9');
+  drawProfile(620, isEn ? 'FRIEND' : 'ДРУГ', cmp.friendEastPct || 50, cmp.friendGemsPct || 0, cmp.friendEra || '—', cmp.friendStudio || '—', '#22d3ee');
+
+  // Bottom left: Shared gems
+  ctx.fillStyle = '#34d399';
+  ctx.font = 'bold 16px monospace';
+  ctx.fillText(isEn ? '3 SHARED GEMS' : '3 ОБЩИХ ГЕМА', 60, 392);
+  let gy = 428;
+  for (const g of (cmp.sharedGems || []).slice(0, 3)) {
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = 'bold 19px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText(fitText(ctx, `• ${g.en} (${Number(g.cqi_rank ?? g.cqi ?? 0).toFixed(2)})`, 520), 60, gy);
+    gy += 38;
+  }
+
+  // Bottom right: East vs West disputes
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = 'bold 16px monospace';
+  ctx.fillText(isEn ? 'EAST VS WEST DISPUTES' : 'СПОРЫ ВОСТОК VS ЗАПАД', 620, 392);
+  let dy = 428;
+  for (const d of (cmp.eastDisputes || []).slice(0, 3)) {
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = 'bold 19px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText(fitText(ctx, `• ${d.en} (E−W ${d.gap >= 0 ? '+' : ''}${d.gap.toFixed(2)})`, 520), 620, dy);
+    dy += 38;
+  }
+
+  ctx.fillStyle = '#64748b';
+  ctx.font = '14px monospace';
+  ctx.fillText('artemchik103.github.io/animetop/dna/', 60, 596);
+
+  canvas.toBlob((blob) => {
+    if (blob) triggerDownload(blob, 'animetop_friend_dna_v2.png');
+  }, 'image/png');
+}

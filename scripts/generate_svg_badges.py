@@ -109,8 +109,12 @@ def main() -> None:
         by_mal: Dict[str, Any] = {}
         by_al: Dict[str, Any] = {}
         by_mdex: Dict[str, Any] = {}
+        by_slug: Dict[str, Any] = {}
         by_anime: Dict[str, Any] = {}
         r_search: List[Dict[str, Any]] = []
+        import re as _re_slug
+        def _mk_slug(s: str) -> str:
+            return _re_slug.sub(r"[^a-z0-9]+", "-", str(s or "").lower()).strip("-")
         for it in r_items:
             asp_raw = it.get("aspects")
             asp_slim = (
@@ -136,6 +140,10 @@ def main() -> None:
                 row["why_en"] = str(it["why_loved_en"])[:140]
             if it.get("mal_id"):
                 by_mal[str(it["mal_id"])] = row
+            for tk in (it.get("en"), it.get("romaji")):
+                sl = _mk_slug(str(tk or ""))
+                if len(sl) >= 4 and sl not in by_slug:
+                    by_slug[sl] = row
             if it.get("anilist_id"):
                 aid_s = str(it["anilist_id"])
                 by_al[aid_s] = row
@@ -209,7 +217,7 @@ def main() -> None:
                 lite_row["absa_models"] = it["absa_models"]
             r_lite.append(lite_row)
         with open(lookup_out, "w", encoding="utf-8") as lf:
-            json.dump({"mal": by_mal, "anilist": by_al, "mangadex": by_mdex, "by_anime": by_anime}, lf, ensure_ascii=False, separators=(",", ":"))
+            json.dump({"mal": by_mal, "anilist": by_al, "mangadex": by_mdex, "by_slug": by_slug, "by_anime": by_anime}, lf, ensure_ascii=False, separators=(",", ":"))
         with open(anime_map_out, "w", encoding="utf-8") as af:
             json.dump(by_anime, af, ensure_ascii=False, separators=(",", ":"))
         with open(search_out, "w", encoding="utf-8") as sf:

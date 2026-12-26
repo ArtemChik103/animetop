@@ -42,6 +42,8 @@
     if (h.includes('anidb.net')) return 'anidb';
     if (h.includes('filmarks.com')) return 'filmarks';
     if (h.includes('mangadex.org')) return 'mangadex';
+    if (h.includes('ranobedb.org')) return 'ranobedb';
+    if (h.includes('novelupdates.com')) return 'novelupdates';
     return null;
   }
 
@@ -502,6 +504,23 @@
     link.rel = 'noopener noreferrer';
     link.textContent = 'Catalog ↗';
     link.style.cssText = 'padding:4px 8px;border-radius:7px;border:1px solid rgba(148,163,184,0.35);background:rgba(30,41,59,0.8);color:#cbd5e1;font-size:11px;font-weight:600;text-decoration:none;';
+    const site = detectSite(location.hostname);
+    if (site === 'anilist' || site === 'shikimori') {
+      const mUser = site === 'anilist'
+        ? (location.pathname || '').match(/^\/user\/([^/]+)\/animelist/i)
+        : (location.pathname || '').match(/^\/([^/]+)\/list\/anime/i);
+      if (mUser && mUser[1]) {
+        const dnaBtn = document.createElement('a');
+        dnaBtn.href = `${SITE_BASE}/dna/?sync=${site}&user=${encodeURIComponent(decodeURIComponent(mUser[1]))}`;
+        dnaBtn.target = '_blank';
+        dnaBtn.rel = 'noopener noreferrer';
+        dnaBtn.textContent = 'Sync → DNA';
+        dnaBtn.style.cssText = 'padding:4px 8px;border-radius:7px;border:1px solid rgba(232,121,249,0.5);background:rgba(112,26,117,0.45);color:#f5d0fe;font-size:11px;font-weight:700;text-decoration:none;';
+        bar.append(title, gemBtn, dnaBtn, link);
+        document.body.appendChild(bar);
+        return;
+      }
+    }
     bar.append(title, gemBtn, link);
     document.body.appendChild(bar);
   }
@@ -599,7 +618,7 @@
             if (!parsed || SUBROUTE_RE.test(parsed.path || '')) {
               const rParsed = parseReadingIdFromUrl(a.href);
               const rRow = rParsed && !SUBROUTE_RE.test(rParsed.path || '')
-                ? (rParsed.source === 'anilist' ? cachedReadingLookup?.anilist?.[rParsed.id] : rParsed.source === 'mangadex' ? cachedReadingLookup?.mangadex?.[rParsed.id] : cachedReadingLookup?.mal?.[rParsed.id])
+                ? (rParsed.source === 'anilist' ? cachedReadingLookup?.anilist?.[rParsed.id] : rParsed.source === 'mangadex' ? cachedReadingLookup?.mangadex?.[rParsed.id] : rParsed.source === 'slug' ? cachedReadingLookup?.by_slug?.[rParsed.id] : cachedReadingLookup?.mal?.[rParsed.id])
                 : null;
               if (rRow && Number(rRow.cqi || 0) > 0) {
                 const rChip = document.createElement('span');
@@ -728,6 +747,18 @@
       if (site === 'mangadex') {
         const m = path.match(/^\/title\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:\/|$)/i);
         return m ? { source: 'mangadex', id: m[1].toLowerCase(), path } : null;
+      }
+      if (site === 'novelupdates') {
+        const m = path.match(/^\/series\/([a-z0-9-]+)(?:\/|$)/i);
+        return m ? { source: 'slug', id: m[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), path } : null;
+      }
+      if (site === 'ranobedb') {
+        const m = path.match(/^\/(?:series|book)\/\d+/i);
+        if (m) {
+          const h1 = (typeof document !== 'undefined' && document.querySelector('h1')?.textContent) || '';
+          const sl = h1.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          return sl.length >= 4 ? { source: 'slug', id: sl, path } : null;
+        }
       }
       return null;
     } catch {
@@ -866,7 +897,9 @@
               ? cachedReadingLookup?.anilist?.[rParsed.id]
               : rParsed.source === 'mangadex'
                 ? cachedReadingLookup?.mangadex?.[rParsed.id]
-                : cachedReadingLookup?.mal?.[rParsed.id]
+                : rParsed.source === 'slug'
+                  ? cachedReadingLookup?.by_slug?.[rParsed.id]
+                  : cachedReadingLookup?.mal?.[rParsed.id]
           )
         : null;
       if (wRow) {

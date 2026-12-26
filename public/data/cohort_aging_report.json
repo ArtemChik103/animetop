@@ -1,0 +1,452 @@
+{
+  "cohorts": [
+    {
+      "cohort": "2010–2014",
+      "n_titles": 450,
+      "points": [
+        {
+          "age": 0,
+          "label": "+0y",
+          "mean_delta": 0.0,
+          "n": 386
+        },
+        {
+          "age": 1,
+          "label": "+1y",
+          "mean_delta": 0.066,
+          "n": 298
+        },
+        {
+          "age": 2,
+          "label": "+2y",
+          "mean_delta": -0.1013,
+          "n": 269
+        },
+        {
+          "age": 3,
+          "label": "+3y",
+          "mean_delta": -0.2003,
+          "n": 268
+        },
+        {
+          "age": 4,
+          "label": "+4y",
+          "mean_delta": -0.3188,
+          "n": 229
+        },
+        {
+          "age": 5,
+          "label": "5+",
+          "mean_delta": -0.3255,
+          "n": 785
+        }
+      ]
+    },
+    {
+      "cohort": "2015–2019",
+      "n_titles": 388,
+      "points": [
+        {
+          "age": 0,
+          "label": "+0y",
+          "mean_delta": 0.0,
+          "n": 364
+        },
+        {
+          "age": 1,
+          "label": "+1y",
+          "mean_delta": -0.1418,
+          "n": 266
+        },
+        {
+          "age": 2,
+          "label": "+2y",
+          "mean_delta": -0.0197,
+          "n": 173
+        },
+        {
+          "age": 3,
+          "label": "+3y",
+          "mean_delta": -0.0092,
+          "n": 117
+        },
+        {
+          "age": 4,
+          "label": "+4y",
+          "mean_delta": -0.0705,
+          "n": 65
+        },
+        {
+          "age": 5,
+          "label": "5+",
+          "mean_delta": 0.4313,
+          "n": 141
+        }
+      ]
+    },
+    {
+      "cohort": "2020–2022",
+      "n_titles": 138,
+      "points": [
+        {
+          "age": 0,
+          "label": "+0y",
+          "mean_delta": 0.0,
+          "n": 132
+        },
+        {
+          "age": 1,
+          "label": "+1y",
+          "mean_delta": -0.4377,
+          "n": 74
+        },
+        {
+          "age": 2,
+          "label": "+2y",
+          "mean_delta": -0.0632,
+          "n": 34
+        },
+        {
+          "age": 3,
+          "label": "+3y",
+          "mean_delta": 0.1745,
+          "n": 42
+        },
+        {
+          "age": 4,
+          "label": "+4y",
+          "mean_delta": 0.6373,
+          "n": 49
+        },
+        {
+          "age": 5,
+          "label": "5+",
+          "mean_delta": 0.392,
+          "n": 54
+        }
+      ]
+    },
+    {
+      "cohort": "2023–2024",
+      "n_titles": 98,
+      "points": [
+        {
+          "age": 0,
+          "label": "+0y",
+          "mean_delta": 0.0,
+          "n": 93
+        },
+        {
+          "age": 1,
+          "label": "+1y",
+          "mean_delta": -0.463,
+          "n": 70
+        },
+        {
+          "age": 2,
+          "label": "+2y",
+          "mean_delta": -0.5295,
+          "n": 42
+        },
+        {
+          "age": 3,
+          "label": "+3y",
+          "mean_delta": 0.3394,
+          "n": 18
+        }
+      ]
+    }
+  ],
+  "aged_like_wine": [
+    {
+      "mal_id": "43608",
+      "en": "Kaguya-sama: Love is War -Ultra Romantic-",
+      "ru": "Госпожа Кагуя 3: Ультра-романтика",
+      "year": 2022,
+      "start_year": 2022,
+      "end_year": 2026,
+      "start_mean": 5.67,
+      "end_mean": 9.0,
+      "drift": 3.33,
+      "cqi_rank": 8.44
+    },
+    {
+      "mal_id": "49387",
+      "en": "Vinland Saga Season 2",
+      "ru": "Сага о Винланде 2",
+      "year": 2023,
+      "start_year": 2023,
+      "end_year": 2026,
+      "start_mean": 5.2,
+      "end_mean": 8.4,
+      "drift": 3.2,
+      "cqi_rank": 8.58
+    },
+    {
+      "mal_id": "47778",
+      "en": "Demon Slayer: Kimetsu no Yaiba Entertainment District Arc",
+      "ru": "Клинок, рассекающий демонов: Квартал красных фонарей",
+      "year": 2021,
+      "start_year": 2021,
+      "end_year": 2026,
+      "start_mean": 5.0,
+      "end_mean": 8.0,
+      "drift": 3.0,
+      "cqi_rank": 7.99
+    },
+    {
+      "mal_id": "52034",
+      "en": "OSHI NO KO",
+      "ru": "Звёздное дитя",
+      "year": 2023,
+      "start_year": 2023,
+      "end_year": 2026,
+      "start_mean": 5.87,
+      "end_mean": 8.56,
+      "drift": 2.69,
+      "cqi_rank": 8.32
+    },
+    {
+      "mal_id": "42310",
+      "en": "Cyberpunk: Edgerunners",
+      "ru": "Киберпанк: Бегущие по краю",
+      "year": 2022,
+      "start_year": 2022,
+      "end_year": 2026,
+      "start_mean": 5.55,
+      "end_mean": 8.15,
+      "drift": 2.6,
+      "cqi_rank": 8.33
+    },
+    {
+      "mal_id": "31240",
+      "en": "Re:ZERO -Starting Life in Another World-",
+      "ru": "Re:Zero. Жизнь с нуля в альтернативном мире",
+      "year": 2016,
+      "start_year": 2016,
+      "end_year": 2026,
+      "start_mean": 7.41,
+      "end_mean": 10.0,
+      "drift": 2.59,
+      "cqi_rank": 8.26
+    },
+    {
+      "mal_id": "49926",
+      "en": "Demon Slayer: Kimetsu no Yaiba Mugen Train Arc",
+      "ru": "Клинок, рассекающий демонов: Бесконечный поезд",
+      "year": 2021,
+      "start_year": 2021,
+      "end_year": 2026,
+      "start_mean": 6.46,
+      "end_mean": 9.0,
+      "drift": 2.54,
+      "cqi_rank": 7.94
+    },
+    {
+      "mal_id": "51535",
+      "en": "Attack on Titan Final Season THE FINAL CHAPTERS Special 1",
+      "ru": "Атака титанов: Финал — Заключительная глава",
+      "year": 2023,
+      "start_year": 2023,
+      "end_year": 2026,
+      "start_mean": 6.0,
+      "end_mean": 8.5,
+      "drift": 2.5,
+      "cqi_rank": 8.33
+    },
+    {
+      "mal_id": "41389",
+      "en": "TONIKAWA: Over The Moon For You",
+      "ru": "Унеси меня на Луну",
+      "year": 2020,
+      "start_year": 2020,
+      "end_year": 2026,
+      "start_mean": 5.96,
+      "end_mean": 8.33,
+      "drift": 2.37,
+      "cqi_rank": 7.61
+    },
+    {
+      "mal_id": "51096",
+      "en": "Classroom of the Elite Season 2",
+      "ru": "Класс превосходства 2",
+      "year": 2022,
+      "start_year": 2022,
+      "end_year": 2026,
+      "start_mean": 5.55,
+      "end_mean": 7.88,
+      "drift": 2.33,
+      "cqi_rank": 7.5
+    },
+    {
+      "mal_id": "51019",
+      "en": "Demon Slayer: Kimetsu no Yaiba Swordsmith Village Arc",
+      "ru": "Клинок, рассекающий демонов: Деревня кузнецов",
+      "year": 2023,
+      "start_year": 2023,
+      "end_year": 2026,
+      "start_mean": 5.62,
+      "end_mean": 7.86,
+      "drift": 2.24,
+      "cqi_rank": 7.71
+    },
+    {
+      "mal_id": "3786",
+      "en": "Evangelion: 3.0+1.0 Thrice Upon a Time",
+      "ru": "Евангелион: 3.0+1.0",
+      "year": 2021,
+      "start_year": 2021,
+      "end_year": 2026,
+      "start_mean": 6.64,
+      "end_mean": 8.83,
+      "drift": 2.19,
+      "cqi_rank": 8.35
+    }
+  ],
+  "post_hype_fade": [
+    {
+      "mal_id": "32188",
+      "en": "Steins;Gate 0: 23β -Divide by Zero-",
+      "ru": "Врата Штейна: Найти недостающее звено — Деление на ноль",
+      "year": 2015,
+      "start_year": 2015,
+      "end_year": 2018,
+      "start_mean": 10.0,
+      "end_mean": 6.12,
+      "drift": -3.88,
+      "cqi_rank": 7.93
+    },
+    {
+      "mal_id": "47194",
+      "en": "Summer Time Rendering",
+      "ru": "Летнее время",
+      "year": 2022,
+      "start_year": 2022,
+      "end_year": 2025,
+      "start_mean": 8.69,
+      "end_mean": 5.33,
+      "drift": -3.36,
+      "cqi_rank": 8.33
+    },
+    {
+      "mal_id": "18179",
+      "en": "Yowamushi Pedal",
+      "ru": "Трусливый велосипедист",
+      "year": 2013,
+      "start_year": 2014,
+      "end_year": 2018,
+      "start_mean": 8.58,
+      "end_mean": 6.0,
+      "drift": -2.58,
+      "cqi_rank": 8.07
+    },
+    {
+      "mal_id": "41084",
+      "en": "Made in Abyss: The Golden City of the Scorching Sun",
+      "ru": "Созданный в Бездне: Золотой город",
+      "year": 2022,
+      "start_year": 2022,
+      "end_year": 2026,
+      "start_mean": 8.83,
+      "end_mean": 6.33,
+      "drift": -2.5,
+      "cqi_rank": 8.3
+    },
+    {
+      "mal_id": "42429",
+      "en": "Ascendance of a Bookworm Season 3",
+      "ru": "Власть книжного червя 3",
+      "year": 2022,
+      "start_year": 2022,
+      "end_year": 2026,
+      "start_mean": 7.05,
+      "end_mean": 4.67,
+      "drift": -2.38,
+      "cqi_rank": 7.68
+    },
+    {
+      "mal_id": "37987",
+      "en": "Violet Evergarden: the Movie",
+      "ru": "Вайолет Эвергарден: Фильм",
+      "year": 2020,
+      "start_year": 2020,
+      "end_year": 2026,
+      "start_mean": 9.25,
+      "end_mean": 6.89,
+      "drift": -2.36,
+      "cqi_rank": 8.3
+    },
+    {
+      "mal_id": "40221",
+      "en": "Tower of God",
+      "ru": "Башня Бога",
+      "year": 2020,
+      "start_year": 2020,
+      "end_year": 2026,
+      "start_mean": 7.9,
+      "end_mean": 5.6,
+      "drift": -2.3,
+      "cqi_rank": 7.38
+    },
+    {
+      "mal_id": "15039",
+      "en": "Anohana the Movie: The Flower We Saw That Day",
+      "ru": "Невиданный цветок. Фильм",
+      "year": 2013,
+      "start_year": 2014,
+      "end_year": 2018,
+      "start_mean": 8.18,
+      "end_mean": 6.0,
+      "drift": -2.18,
+      "cqi_rank": 7.9
+    },
+    {
+      "mal_id": "52991",
+      "en": "Frieren: Beyond Journey’s End",
+      "ru": "Провожающая в последний путь Фрирен",
+      "year": 2023,
+      "start_year": 2023,
+      "end_year": 2026,
+      "start_mean": 9.8,
+      "end_mean": 7.75,
+      "drift": -2.05,
+      "cqi_rank": 8.83
+    },
+    {
+      "mal_id": "40571",
+      "en": "Wandering Witch: The Journey of Elaina",
+      "ru": "Путешествие Элейны",
+      "year": 2020,
+      "start_year": 2020,
+      "end_year": 2026,
+      "start_mean": 7.8,
+      "end_mean": 5.9,
+      "drift": -1.9,
+      "cqi_rank": 7.58
+    },
+    {
+      "mal_id": "19815",
+      "en": "No Game, No Life",
+      "ru": "Нет игры — нет жизни",
+      "year": 2014,
+      "start_year": 2014,
+      "end_year": 2026,
+      "start_mean": 7.9,
+      "end_mean": 6.17,
+      "drift": -1.73,
+      "cqi_rank": 8.17
+    },
+    {
+      "mal_id": "54915",
+      "en": "The Quintessential Quintuplets Specials",
+      "ru": "Пять невест: Спецвыпуски",
+      "year": 2023,
+      "start_year": 2023,
+      "end_year": 2026,
+      "start_mean": 9.0,
+      "end_mean": 7.33,
+      "drift": -1.67,
+      "cqi_rank": 7.83
+    }
+  ]
+}

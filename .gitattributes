@@ -11,4 +11,5 @@ data/collections/*.json filter=lfs diff=lfs merge=lfs -text
 public/posters/*.jpg filter=lfs diff=lfs merge=lfs -text
 public/posters/*.webp filter=lfs diff=lfs merge=lfs -text
 data/posters_archive/*.jpg filter=lfs diff=lfs merge=lfs -text
+data/posters_archive/*.webp filter=lfs diff=lfs merge=lfs -text
 public/posters_reading/*.jpg filter=lfs diff=lfs merge=lfs -text

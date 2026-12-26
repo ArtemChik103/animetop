@@ -103,20 +103,27 @@ def _fetch_anilist_slice(label: str, variables: Dict[str, Any], target: int) -> 
     while len(collected) < target and page <= 4:
         vars_p = dict(variables, page=page, perPage=50)
         payload = json.dumps({"query": AL_QUERY, "variables": vars_p}).encode("utf-8")
-        try:
-            res = _http_json("https://graphql.anilist.co", data=payload, headers={"Content-Type": "application/json"}, timeout=25)
-        except Exception as exc:
-            print(f"  [WARN] AniList {label} p{page} failed: {exc}")
+        res = None
+        for attempt in range(4):
+            try:
+                res = _http_json("https://graphql.anilist.co", data=payload, headers={"Content-Type": "application/json"}, timeout=25)
+                break
+            except Exception as exc:
+                if attempt >= 3:
+                    print(f"  [WARN] AniList {label} p{page} failed: {exc}")
+                else:
+                    time.sleep(2.5 * (attempt + 1))
+        if not isinstance(res, dict):
             break
-        media = (((res.get("data") or {}).get("Page") or {}).get("media")) or []
+        media = (((res.get("data") or {}).get("Page")) or {}).get("media") or []
         if not media:
             break
         collected.extend(media)
-        print(f"  AniList {label} p{page}: +{len(media)} (total {len(collected)})")
+        print(f"  AniList {label} p{page}: +{len(media)} (total {len(collected)})", flush=True)
         if len(media) < 50:
             break
         page += 1
-        time.sleep(0.8)
+        time.sleep(0.9)
     return collected[:target]
 
 
@@ -276,12 +283,12 @@ def main() -> None:
     if not args.skip_external and not args.skip_anilist or not raw_cache.get("anilist"):
         slices: List[tuple[str, Dict[str, Any], int]] = [
             ("manga_jp", {"country": "JP", "formatIn": ["MANGA", "ONE_SHOT"]}, 220),
-            ("classic_manga_jp", {"country": "JP", "formatIn": ["MANGA", "ONE_SHOT"], "startBefore": 20060101}, 120),
+            ("classic_manga_jp", {"country": "JP", "formatIn": ["MANGA", "ONE_SHOT"], "startBefore": 20060101}, 200),
             ("classic_1990s_manga", {"country": "JP", "formatIn": ["MANGA", "ONE_SHOT"], "startBefore": 20000101}, 120),
-            ("light_novel_jp", {"country": "JP", "format": "NOVEL"}, 150),
-            ("manhwa_kr", {"country": "KR"}, 150),
-            ("manhua_cn", {"country": "CN"}, 120),
-            ("web_novel", {"format": "NOVEL", "source": "WEB_NOVEL"}, 140),
+            ("light_novel_jp", {"country": "JP", "format": "NOVEL"}, 200),
+            ("manhwa_kr", {"country": "KR"}, 200),
+            ("manhua_cn", {"country": "CN"}, 200),
+            ("web_novel", {"format": "NOVEL", "source": "WEB_NOVEL"}, 200),
         ]
         only_sl = str(args.only_slice or "").strip()
         if only_sl:

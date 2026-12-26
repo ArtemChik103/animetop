@@ -1,218 +1,218 @@
 {
-  "total_titles": 3704,
+  "total_titles": 3832,
   "eb_k": 16.0,
   "overall_holdout": {
-    "n": 3280,
-    "rho_curator": 0.6345,
-    "rho_eb": 0.6378,
-    "delta_rho": 0.0034,
-    "ci95_low": 0.0015,
-    "ci95_high": 0.0052,
-    "p_gt_zero": 1.0,
+    "n": 3370,
+    "rho_curator": 0.6457,
+    "rho_eb": 0.6492,
+    "delta_rho": 0.0035,
+    "ci95_low": 0.0017,
+    "ci95_high": 0.0053,
+    "p_gt_zero": 0.9995,
     "sig95": true
   },
   "survival_5yr_le2021": {
-    "n": 2781,
-    "rho_curator": 0.7041,
-    "rho_eb": 0.707,
-    "delta_rho": 0.0028,
-    "ci95_low": 0.0011,
+    "n": 2879,
+    "rho_curator": 0.7102,
+    "rho_eb": 0.7132,
+    "delta_rho": 0.0029,
+    "ci95_low": 0.0014,
     "ci95_high": 0.0047,
     "p_gt_zero": 1.0,
     "sig95": true
   },
   "by_era": {
     "pre_2010": {
-      "n": 1684,
-      "rho_curator": 0.7735,
-      "rho_eb": 0.7754,
+      "n": 1790,
+      "rho_curator": 0.7714,
+      "rho_eb": 0.7734,
       "delta_rho": 0.0019,
-      "ci95_low": -0.0001,
-      "ci95_high": 0.004,
-      "p_gt_zero": 0.967,
+      "ci95_low": -0.0,
+      "ci95_high": 0.0039,
+      "p_gt_zero": 0.9725,
       "sig95": false
     },
     "era_2010s": {
-      "n": 913,
-      "rho_curator": 0.6365,
-      "rho_eb": 0.6429,
-      "delta_rho": 0.0064,
-      "ci95_low": 0.0013,
-      "ci95_high": 0.0115,
-      "p_gt_zero": 0.9925,
+      "n": 907,
+      "rho_curator": 0.626,
+      "rho_eb": 0.6333,
+      "delta_rho": 0.0073,
+      "ci95_low": 0.0024,
+      "ci95_high": 0.0124,
+      "p_gt_zero": 0.9995,
       "sig95": true
     },
     "era_2020_2024": {
-      "n": 467,
-      "rho_curator": 0.5807,
-      "rho_eb": 0.5891,
-      "delta_rho": 0.0084,
-      "ci95_low": -0.0017,
-      "ci95_high": 0.0187,
-      "p_gt_zero": 0.948,
-      "sig95": false
+      "n": 458,
+      "rho_curator": 0.5963,
+      "rho_eb": 0.6066,
+      "delta_rho": 0.0103,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0195,
+      "p_gt_zero": 0.975,
+      "sig95": true
     },
     "era_2025_2026": {
-      "n": 216,
-      "rho_curator": 0.5472,
-      "rho_eb": 0.5663,
-      "delta_rho": 0.0191,
-      "ci95_low": 0.0014,
+      "n": 215,
+      "rho_curator": 0.5141,
+      "rho_eb": 0.5318,
+      "delta_rho": 0.0176,
+      "ci95_low": -0.0002,
       "ci95_high": 0.0372,
-      "p_gt_zero": 0.9815,
-      "sig95": true
+      "p_gt_zero": 0.972,
+      "sig95": false
     }
   },
   "by_confidence": {
     "high": {
-      "n": 908,
-      "rho_curator": 0.6809,
-      "rho_eb": 0.6775,
-      "delta_rho": -0.0035,
-      "ci95_low": -0.0098,
-      "ci95_high": 0.003,
-      "p_gt_zero": 0.1515,
+      "n": 904,
+      "rho_curator": 0.6775,
+      "rho_eb": 0.6738,
+      "delta_rho": -0.0038,
+      "ci95_low": -0.0103,
+      "ci95_high": 0.0028,
+      "p_gt_zero": 0.1245,
       "sig95": false
     },
     "medium": {
-      "n": 1624,
-      "rho_curator": 0.5881,
-      "rho_eb": 0.5933,
-      "delta_rho": 0.0051,
-      "ci95_low": 0.002,
-      "ci95_high": 0.0086,
-      "p_gt_zero": 0.9995,
+      "n": 1666,
+      "rho_curator": 0.5906,
+      "rho_eb": 0.5959,
+      "delta_rho": 0.0053,
+      "ci95_low": 0.0023,
+      "ci95_high": 0.0085,
+      "p_gt_zero": 0.999,
       "sig95": true
     },
     "low": {
-      "n": 748,
-      "rho_curator": 0.5671,
-      "rho_eb": 0.567,
+      "n": 800,
+      "rho_curator": 0.6362,
+      "rho_eb": 0.6361,
       "delta_rho": -0.0001,
-      "ci95_low": -0.0004,
-      "ci95_high": 0.0001,
-      "p_gt_zero": 0.259,
+      "ci95_low": -0.0003,
+      "ci95_high": 0.0,
+      "p_gt_zero": 0.195,
       "sig95": false
     }
   },
   "top100_stability": {
-    "overlap_count": 87,
-    "jaccard": 0.7699,
-    "mean_abs_rank_shift": 14.83,
+    "overlap_count": 86,
+    "jaccard": 0.7544,
+    "mean_abs_rank_shift": 14.54,
     "niche_gems_lt200k_curator": 53,
-    "niche_gems_lt200k_eb": 44,
+    "niche_gems_lt200k_eb": 43,
     "promoted": [
       {
+        "en": "Fullmetal Alchemist: Brotherhood OVA Collection",
+        "rank_cur": 102,
+        "rank_eb": 62,
+        "shift": 0.0263,
+        "w_eb": 0.082
+      },
+      {
         "en": "Legend of the Galactic Heroes: Overture to a New War",
-        "rank_cur": 105,
-        "rank_eb": 72,
-        "shift": 0.0112,
+        "rank_cur": 109,
+        "rank_eb": 76,
+        "shift": 0.0109,
         "w_eb": 0.016
       },
       {
         "en": "Chainsaw Man – The Movie: Reze Arc",
-        "rank_cur": 108,
+        "rank_cur": 111,
         "rank_eb": 82,
-        "shift": -0.0068,
+        "shift": -0.0075,
         "w_eb": 0.556
       },
       {
-        "en": "Romeo's Blue Skies",
-        "rank_cur": 116,
-        "rank_eb": 86,
-        "shift": -0.0047,
-        "w_eb": 0.04
-      },
-      {
         "en": "Black Clover Season 2",
-        "rank_cur": 167,
-        "rank_eb": 87,
+        "rank_cur": 157,
+        "rank_eb": 83,
         "shift": 0.0655,
         "w_eb": 0.448
       },
       {
-        "en": "Attack on Titan",
-        "rank_cur": 123,
-        "rank_eb": 90,
-        "shift": -0.0,
-        "w_eb": 0.978
-      },
-      {
-        "en": "86 EIGHTY-SIX Part 2",
-        "rank_cur": 120,
-        "rank_eb": 91,
-        "shift": -0.0099,
-        "w_eb": 0.532
-      },
-      {
         "en": "Hyouka",
-        "rank_cur": 117,
-        "rank_eb": 93,
+        "rank_cur": 114,
+        "rank_eb": 85,
         "shift": -0.0144,
         "w_eb": 0.918
       },
       {
+        "en": "Attack on Titan",
+        "rank_cur": 123,
+        "rank_eb": 87,
+        "shift": -0.0001,
+        "w_eb": 0.978
+      },
+      {
         "en": "Fate/Zero Season 2",
-        "rank_cur": 111,
-        "rank_eb": 94,
+        "rank_cur": 107,
+        "rank_eb": 88,
         "shift": -0.0226,
         "w_eb": 0.861
+      },
+      {
+        "en": "A Silent Voice",
+        "rank_cur": 121,
+        "rank_eb": 90,
+        "shift": -0.0052,
+        "w_eb": 0.962
       }
     ],
     "displaced": [
       {
-        "en": "Ojamajo Doremi Dokkaan!",
-        "rank_cur": 58,
-        "rank_eb": 128,
-        "shift": -0.1516,
-        "w_eb": 0.0
-      },
-      {
         "en": "Mobile Suit Gundam 0080: War in the Pocket",
         "rank_cur": 61,
-        "rank_eb": 123,
-        "shift": -0.1408,
+        "rank_eb": 121,
+        "shift": -0.142,
         "w_eb": 0.163
       },
       {
+        "en": "Ojamajo Doremi Dokkaan!",
+        "rank_cur": 65,
+        "rank_eb": 140,
+        "shift": -0.1531,
+        "w_eb": 0.0
+      },
+      {
         "en": "The Founder of Diabolism",
-        "rank_cur": 71,
-        "rank_eb": 145,
+        "rank_cur": 68,
+        "rank_eb": 138,
         "shift": -0.1456,
         "w_eb": 0.406
       },
       {
+        "en": "False Memory (2026)",
+        "rank_cur": 70,
+        "rank_eb": 108,
+        "shift": -0.1029,
+        "w_eb": 0.13
+      },
+      {
         "en": "Haibane Renmei",
-        "rank_cur": 76,
-        "rank_eb": 111,
+        "rank_cur": 75,
+        "rank_eb": 106,
         "shift": -0.097,
         "w_eb": 0.566
       },
       {
-        "en": "False Memory (2026)",
-        "rank_cur": 77,
-        "rank_eb": 118,
-        "shift": -0.1042,
-        "w_eb": 0.13
-      },
-      {
         "en": "Rainbow",
-        "rank_cur": 81,
-        "rank_eb": 109,
+        "rank_cur": 78,
+        "rank_eb": 104,
         "shift": -0.0845,
         "w_eb": 0.531
       },
       {
         "en": "Blue Giant",
-        "rank_cur": 84,
-        "rank_eb": 136,
+        "rank_cur": 80,
+        "rank_eb": 132,
         "shift": -0.122,
         "w_eb": 0.144
       },
       {
         "en": "Umamusume: Pretty Derby - Beginning of a New Era",
-        "rank_cur": 87,
-        "rank_eb": 121,
+        "rank_cur": 82,
+        "rank_eb": 117,
         "shift": -0.1,
         "w_eb": 0.34
       }

@@ -89,8 +89,13 @@ def _fetch_bangumi_book(kw: str) -> Optional[Dict[str, Any]]:
 
 
 def main() -> None:
+    import argparse
+
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--skip-bangumi", action="store_true")
+    args = ap.parse_args()
     raw_cache: Dict[str, Any] = json.load(open(RAW_CACHE_PATH, encoding="utf-8")) if os.path.exists(RAW_CACHE_PATH) else {}
     shiki_det: Dict[str, Any] = dict(raw_cache.get("shiki_ranobe_details") or {})
     bgm_cache: Dict[str, Any] = dict(raw_cache.get("bangumi") or {})
@@ -147,7 +152,7 @@ def main() -> None:
 
             # Bangumi lookup using authentic native title (or fallback EN/romaji)
             bk = str(it["id"])
-            if bk not in bgm_cache:
+            if not args.skip_bangumi and bk not in bgm_cache:
                 kw = native or str(it.get("en") or "")
                 res = _fetch_bangumi_book(kw)
                 bgm_cache[bk] = res or {"miss": True}

@@ -14,10 +14,13 @@ import healthMatrix from '../../data/data_health_matrix.json';
 import winterV2 from '../../data/winter_2027_predictions_v2.json';
 import readingValidation from '../../data/reading_validation_report.json';
 import ebVsCurator from '../../data/eb_vs_curator_report.json';
+import ebDiff from '../../public/data/eb_diff_explorer.json';
+import bombing from '../../public/data/review_bombing_stress.json';
 import catalogIndex from '../../public/data/catalog_index.json';
 import SignalDilutionLab from '../components/SignalDilutionLab.svelte';
 import LabInsightsPanels from '../components/LabInsightsPanels.svelte';
 import ReadingValidationLab from '../components/ReadingValidationLab.svelte';
+import V127ScienceLab from '../components/V127ScienceLab.svelte';
 import ResearchExportBar from '../components/ResearchExportBar.svelte';
 
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
@@ -106,6 +109,9 @@ const ciRows = [
 
     <!-- v1.18 EB-Shrink Promotion Stress-Test & Reading Edition Audit -->
     <ReadingValidationLab client:load {readingValidation} {ebVsCurator} lang="ru" {basePrefix} />
+
+    <!-- v1.27 EB vs Flat rev_adj Diff Explorer & Review Bombing Stress Test -->
+    <V127ScienceLab client:visible {ebDiff} {bombing} lang="ru" {basePrefix} />
 
     <!-- Pareto Curves -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">

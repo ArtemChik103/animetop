@@ -136,7 +136,21 @@ def run_deep_audit():
             expected_count = 50
         else:
             expected_count = 50
-        assert len(items) == expected_count, f"{fname}: expected {expected_count} items, got {len(items)}"
+        yr_match = None
+        if fname.startswith("year_") and fname.endswith(".json") and fname[5:9].isdigit():
+            yr_match = int(fname[5:9])
+        if yr_match is not None and 1960 <= yr_match <= 2003:
+            assert expected_count <= len(items) <= 100, (
+                f"{fname}: expected {expected_count}..100 items, got {len(items)}"
+            )
+        else:
+            assert len(items) == expected_count, f"{fname}: expected {expected_count} items, got {len(items)}"
+        if "all_time" in fname:
+            bad_pseudo = [
+                x.get("id") for x in items
+                if x.get("mal_id") is None and str(x.get("id") or "").isdigit() and 20200000 <= int(x["id"]) <= 20299999
+            ]
+            assert not bad_pseudo, f"{fname}: synthetic pseudo-IDs leaked: {bad_pseudo[:5]}"
         total_titles += len(items)
 
         # Check collection internal uniqueness

@@ -3,8 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Layout from '../../layouts/Layout.astro';
 import Winter2027Tracker from '../../components/Winter2027Tracker.svelte';
+import Spring2027RadarPanel from '../../components/Spring2027RadarPanel.svelte';
 import winterV2 from '../../../data/winter_2027_predictions_v2.json';
 import winterEval from '../../../data/winter_2027_eval_report.json';
+import springRadar from '../../../public/data/spring_2027_radar.json';
 
 const livePath = path.resolve('data/winter_2027_live_snapshot.json');
 const liveSnapshot = fs.existsSync(livePath) ? JSON.parse(fs.readFileSync(livePath, 'utf-8')) : null;
@@ -42,5 +44,7 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
     </div>
 
     <Winter2027Tracker client:load {winterV2} {winterEval} {liveSnapshot} lang="en" {basePrefix} />
+
+    <Spring2027RadarPanel client:visible radar={springRadar} lang="en" {basePrefix} />
   </main>
 </Layout>

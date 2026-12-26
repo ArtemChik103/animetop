@@ -27,6 +27,13 @@ export function getStaticPaths() {
   }));
 }
 
+const _gPkgEn = globalThis as any;
+if (!_gPkgEn.__animetopVerLabel) {
+  const pkgP = path.resolve('package.json');
+  const rawV = fs.existsSync(pkgP) ? String(JSON.parse(fs.readFileSync(pkgP, 'utf-8')).version || '1.27.0') : '1.27.0';
+  _gPkgEn.__animetopVerLabel = `v${rawV.split('.').slice(0, 2).join('.')}`;
+}
+const verLabel: string = _gPkgEn.__animetopVerLabel;
 const { anime } = Astro.props;
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 const siteOrigin = (import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '');
@@ -162,7 +169,7 @@ const absaModels: string[] = Array.isArray(anime.absa_models) ? anime.absa_model
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <a href={`${basePrefix}/anime/${mid}/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">RU</a>
-        <a href={`${basePrefix}/en/`} class="whitespace-nowrap text-xs font-mono text-indigo-400 hover:text-indigo-300">Honest CQI v1.21</a>
+        <a href={`${basePrefix}/en/`} class="whitespace-nowrap text-xs font-mono text-indigo-400 hover:text-indigo-300">Honest CQI {verLabel}</a>
       </div>
     </div>
 

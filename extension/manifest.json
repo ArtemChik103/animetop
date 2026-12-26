@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AnimeTop — Honest CQI Overlay",
-  "version": "2.4.0",
-  "description": "Honest CQI v2.4 overlay: anime + Reading Edition (MAL, AniList, Shikimori & MangaDex) with Winter 2027 t0/v2 forecasts, Era Percentile badges, Adaptation Δ chips, 5D ABSA mini-bars, Copy MD Badge & + Reading List.",
+  "version": "2.5.0",
+  "description": "Honest CQI v2.5 overlay: anime + Reading Edition (MAL, AniList, Shikimori, MangaDex, RanobeDB & NovelUpdates) with DNA sync, Winter 2027 t0/v2 forecasts, 5D ABSA mini-bars, Copy MD Badge & + Reading List.",
   "browser_specific_settings": {
     "gecko": {
       "id": "animetop-honest-cqi@artemchik103.github.io",
@@ -40,7 +40,10 @@
     "https://chii.in/*",
     "https://anidb.net/*",
     "https://filmarks.com/*",
-    "https://mangadex.org/*"
+    "https://mangadex.org/*",
+    "https://ranobedb.org/*",
+    "https://www.novelupdates.com/*",
+    "https://novelupdates.com/*"
   ],
   "background": {
     "service_worker": "service-worker.js"
@@ -60,7 +63,10 @@
         "https://chii.in/*",
         "https://anidb.net/*",
         "https://filmarks.com/*",
-        "https://mangadex.org/*"
+        "https://mangadex.org/*",
+        "https://ranobedb.org/*",
+        "https://www.novelupdates.com/*",
+        "https://novelupdates.com/*"
       ],
       "js": [
         "content.js"

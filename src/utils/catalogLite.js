@@ -72,3 +72,31 @@ export function hydrateCatalogLite(rows) {
   for (let i = 0; i < rows.length; i++) hydrateLiteRow(rows[i]);
   return rows;
 }
+
+/**
+ * Merges lazy public/data/catalog_text.json sidecar (v1.27.0) back into lite rows.
+ * Expands short keys: w -> why_loved, we -> why_loved_en, tl -> [[year, mean]], tl_c -> counts.
+ * @param {any[]} rows
+ * @param {Record<string, any> | null | undefined} textMap
+ */
+export function mergeCatalogText(rows, textMap) {
+  if (!Array.isArray(rows) || !textMap || typeof textMap !== 'object') return rows;
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r || typeof r !== 'object') continue;
+    const t = textMap[String(r.mal_id ?? r.id ?? '')];
+    if (!t || typeof t !== 'object') continue;
+    if (t.w && !r.why_loved) r.why_loved = t.w;
+    if (t.we && !r.why_loved_en) r.why_loved_en = t.we;
+    if (t.tl && !r.tl) {
+      if (Array.isArray(t.tl) && t.tl.length === 2 && typeof t.tl[0] === 'number' && Array.isArray(t.tl[1])) {
+        const sy = t.tl[0];
+        r.tl = t.tl[1].map((m, idx) => [sy + idx, m]);
+      } else {
+        r.tl = t.tl;
+      }
+    }
+    if (t.tl_c && !r.tl_c) r.tl_c = t.tl_c;
+  }
+  return rows;
+}

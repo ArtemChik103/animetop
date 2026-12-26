@@ -164,10 +164,22 @@ export function filterLeaderboardItems(opts) {
 
   if (!opts.onePerFranchise) return filtered;
   const seenFranchises = new Set();
+  const seenRootPrefixes = new Set();
+  /** @param {string} title */
+  const rootPrefix = (title) => {
+    const base = String(title || '')
+      .toLowerCase()
+      .split(/\s*[:\-–—(]|(?:\s+(?:the\s+movie|movie|season|part|ova|special|final)\b)/)[0]
+      .replace(/[^a-z0-9]/g, '');
+    return base.length >= 6 ? base : '';
+  };
   return filtered.filter((item) => {
     const fKey = item.sequel_info?.franchise_id || item.sequel_info?.root_title || String(item.id);
+    const pKey = rootPrefix(item.sequel_info?.root_title || item.en || '');
     if (seenFranchises.has(fKey)) return false;
+    if (pKey && seenRootPrefixes.has(pKey)) return false;
     seenFranchises.add(fKey);
+    if (pKey) seenRootPrefixes.add(pKey);
     return true;
   });
 }

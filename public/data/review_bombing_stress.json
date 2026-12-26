@@ -1,0 +1,105 @@
+{
+  "n_real_titles": 80,
+  "method": "Real MAL review cohorts (20-40 reviews each) injected with adversarial 1.0 (bombing) or 10.0 (astroturf) scores",
+  "nu": 4.0,
+  "bombing_1_0": [
+    {
+      "attack_pct": 0,
+      "mean_mae": 0.0,
+      "median_mae": 0.0,
+      "student_t_mae": 0.0,
+      "mean_max": 0.0,
+      "student_t_max": 0.0
+    },
+    {
+      "attack_pct": 5,
+      "mean_mae": 0.3206,
+      "median_mae": 0.2188,
+      "student_t_mae": 0.1881,
+      "mean_max": 0.4521,
+      "student_t_max": 0.397
+    },
+    {
+      "attack_pct": 10,
+      "mean_mae": 0.6183,
+      "median_mae": 0.3563,
+      "student_t_mae": 0.3971,
+      "mean_max": 0.8264,
+      "student_t_max": 0.784
+    },
+    {
+      "attack_pct": 15,
+      "mean_mae": 0.8361,
+      "median_mae": 0.4562,
+      "student_t_mae": 0.5728,
+      "mean_max": 1.1548,
+      "student_t_max": 0.984
+    },
+    {
+      "attack_pct": 20,
+      "mean_mae": 1.0918,
+      "median_mae": 0.575,
+      "student_t_mae": 0.8258,
+      "mean_max": 1.4083,
+      "student_t_max": 1.329
+    },
+    {
+      "attack_pct": 25,
+      "mean_mae": 1.3161,
+      "median_mae": 0.675,
+      "student_t_mae": 1.0827,
+      "mean_max": 1.69,
+      "student_t_max": 1.703
+    }
+  ],
+  "astroturf_10_0": [
+    {
+      "attack_pct": 0,
+      "mean_mae": 0.0,
+      "median_mae": 0.0,
+      "student_t_mae": 0.0,
+      "mean_max": 0.0,
+      "student_t_max": 0.0
+    },
+    {
+      "attack_pct": 5,
+      "mean_mae": 0.1239,
+      "median_mae": 0.1062,
+      "student_t_mae": 0.1378,
+      "mean_max": 0.2542,
+      "student_t_max": 0.266
+    },
+    {
+      "attack_pct": 10,
+      "mean_mae": 0.2362,
+      "median_mae": 0.3,
+      "student_t_mae": 0.2687,
+      "mean_max": 0.4396,
+      "student_t_max": 0.516
+    },
+    {
+      "attack_pct": 15,
+      "mean_mae": 0.3167,
+      "median_mae": 0.4625,
+      "student_t_mae": 0.3639,
+      "mean_max": 0.5824,
+      "student_t_max": 0.661
+    },
+    {
+      "attack_pct": 20,
+      "mean_mae": 0.4128,
+      "median_mae": 0.5938,
+      "student_t_mae": 0.4816,
+      "mean_max": 0.7143,
+      "student_t_max": 0.861
+    },
+    {
+      "attack_pct": 25,
+      "mean_mae": 0.4996,
+      "median_mae": 0.7375,
+      "student_t_mae": 0.5896,
+      "mean_max": 0.8766,
+      "student_t_max": 1.071
+    }
+  ]
+}

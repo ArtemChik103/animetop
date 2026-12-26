@@ -4,7 +4,7 @@ Aggregates rankings strictly from genuinely observed external platforms
 (MAL, AniList, plus Bangumi/Filmarks when actually observed — zero synthetic imputation).
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Tuple, Union, cast
 
 
 def build_pairwise_preference_matrix(
@@ -36,32 +36,37 @@ def build_pairwise_preference_matrix(
     return c_matrix
 
 
+import numpy as np
+
+
 def _build_dense_preference_matrix(
     candidate_keys: List[str],
     platform_scores: Dict[str, Dict[str, float]],
-) -> List[List[float]]:
+) -> np.ndarray:
+    """Vectorized symmetric pairwise preference matrix (exact half-point weights in float32)."""
     n = len(candidate_keys)
-    plat_dicts = list(platform_scores.values())
-    mat: List[List[float]] = [[0.0] * n for _ in range(n)]
-    per_plat_vals = [[pd.get(k) for k in candidate_keys] for pd in plat_dicts]
-
-    for vals in per_plat_vals:
-        for i in range(n):
-            sa = vals[i]
-            if sa is None:
-                continue
-            row = mat[i]
-            for j in range(i + 1, n):
-                sb = vals[j]
-                if sb is None:
-                    continue
-                if sa > sb:
-                    row[j] += 1.0
-                elif sb > sa:
-                    mat[j][i] += 1.0
-                elif abs(sa - sb) < 1e-4:
-                    row[j] += 0.5
-                    mat[j][i] += 0.5
+    mat = np.zeros((n, n), dtype=np.float32)
+    for pd in platform_scores.values():
+        arr = np.fromiter(
+            (np.nan if k not in pd else float(pd[k]) for k in candidate_keys),
+            dtype=np.float64,
+            count=n,
+        )
+        valid = ~np.isnan(arr)
+        if not valid.any():
+            continue
+        # Process in row strips so even N=6000+ keeps temporary memory tiny (<40 MB).
+        step = 1024
+        for r0 in range(0, n, step):
+            r1 = min(n, r0 + step)
+            a = arr[r0:r1, None]
+            b = arr[None, :]
+            both = valid[r0:r1, None] & valid[None, :]
+            gt = both & (a > b)
+            lt = both & (b > a)
+            eq = both & ~gt & ~lt & (np.abs(a - b) < 1e-4)
+            mat[r0:r1] += gt.astype(np.float32)
+            mat[r0:r1] += eq.astype(np.float32) * np.float32(0.5)
     return mat
 
 
@@ -150,32 +155,27 @@ def kemeny_young_aggregate(
 
     p_mat = _build_dense_preference_matrix(candidate_keys, p_scores)
     n = len(candidate_keys)
-    scores = [
-        sum(1 for j in range(n) if i != j and p_mat[i][j] > p_mat[j][i])
-        for i in range(n)
-    ]
-    order = sorted(range(n), key=lambda idx: scores[idx], reverse=True)
-    best_score = sum(
-        p_mat[order[i]][order[j]]
-        for i in range(n)
-        for j in range(i + 1, n)
-    )
+    copeland = np.sum(p_mat > p_mat.T, axis=1)
+    order = sorted(range(n), key=lambda idx: int(copeland[idx]), reverse=True)
+    ord_arr = np.asarray(order, dtype=np.intp)
+    best_score = float(np.triu(p_mat[np.ix_(ord_arr, ord_arr)], 1).sum())
+    mat_rows: List[List[float]] = cast(List[List[float]], p_mat.tolist())
 
     # Exact O(j - i) incremental swap delta (weights are exact integer multiples of 0.5 in IEEE-754 float).
     for _ in range(4):
         improved = False
         for i in range(n - 1):
             for j in range(i + 1, min(n, i + 5)):
-                a = order[i]
-                b = order[j]
-                row_a = p_mat[a]
-                row_b = p_mat[b]
-                delta = row_b[a] - row_a[b]
+                ai = order[i]
+                bi = order[j]
+                row_a = mat_rows[ai]
+                row_b = mat_rows[bi]
+                delta = row_b[ai] - row_a[bi]
                 for k in range(i + 1, j):
                     xk = order[k]
-                    delta += row_b[xk] + p_mat[xk][a] - row_a[xk] - p_mat[xk][b]
+                    delta += row_b[xk] + mat_rows[xk][ai] - row_a[xk] - mat_rows[xk][bi]
                 if delta > 0.0:
-                    order[i], order[j] = b, a
+                    order[i], order[j] = bi, ai
                     best_score += delta
                     improved = True
         if not improved:

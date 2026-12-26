@@ -10,7 +10,7 @@
     clearCustomWeights,
   } from '../utils/customPreset.js';
   import { tr, loadLang, saveLang } from '../utils/i18n.js';
-  import { hydrateCatalogLite } from '../utils/catalogLite.js';
+  import { hydrateCatalogLite, mergeCatalogText } from '../utils/catalogLite.js';
   import {
     buildAnimeSearchIndex,
     buildMalRankMap,
@@ -69,10 +69,17 @@
   async function ensureGlobalCatalog() {
     if (globalCatalogLoaded) return globalCatalog;
     try {
-      const res = await fetch(`${basePrefix}/data/catalog_lite.json`);
+      const [res, tRes] = await Promise.all([
+        fetch(`${basePrefix}/data/catalog_lite.json`),
+        fetch(`${basePrefix}/data/catalog_text.json`).catch(() => null),
+      ]);
       if (res.ok) {
         const data = await res.json();
-        globalCatalog = Array.isArray(data) ? hydrateCatalogLite(data) : [];
+        const hydrated = Array.isArray(data) ? hydrateCatalogLite(data) : [];
+        if (tRes && tRes.ok) {
+          try { mergeCatalogText(hydrated, await tRes.json()); } catch { /* ignore */ }
+        }
+        globalCatalog = hydrated;
         globalCatalogLoaded = true;
       }
     } catch {

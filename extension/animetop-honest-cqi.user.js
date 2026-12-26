@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.4.0
-// @description  Honest CQI v2.4 overlay: anime + Reading Edition inline chips (MAL, AniList, Shikimori & MangaDex) with Winter 2027 t0/v2 forecasts, Era Percentile badges, Copy MD Badge, 5D ABSA mini-bars, why_loved, Compare-with-Source links, + Backlog & + Reading List.
+// @version      2.5.0
+// @description  Honest CQI v2.5 overlay: anime + Reading Edition inline chips (MAL, AniList, Shikimori, MangaDex, RanobeDB & NovelUpdates) with DNA sync, Winter 2027 t0/v2 forecasts, Copy MD Badge, 5D ABSA mini-bars & + Reading List.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -17,6 +17,9 @@
 // @match        https://anidb.net/*
 // @match        https://filmarks.com/*
 // @match        https://mangadex.org/*
+// @match        https://ranobedb.org/*
+// @match        https://www.novelupdates.com/*
+// @match        https://novelupdates.com/*
 // @grant        GM_xmlhttpRequest
 // @grant        GM_getValue
 // @grant        GM_setValue
@@ -82,6 +85,8 @@
   function detectSite(host) {
     const h = (host || '').toLowerCase();
     if (h.includes('mangadex.org')) return 'mangadex';
+    if (h.includes('ranobedb.org')) return 'ranobedb';
+    if (h.includes('novelupdates.com')) return 'novelupdates';
     if (h.includes('myanimelist.net')) return 'mal';
     if (h.includes('shikimori.') || h === 'shiki.one' || h.endsWith('.shiki.one')) return 'shikimori';
     if (h.includes('anilist.co')) return 'anilist';
@@ -376,7 +381,7 @@
           if (!parsed || SUBROUTE_RE.test(parsed.path || '')) {
             const rParsed = parseReadingIdFromUrl(a.href);
             const rRow = rParsed && !SUBROUTE_RE.test(rParsed.path || '')
-              ? (rParsed.source === 'anilist' ? cachedReadingLookup?.anilist?.[rParsed.id] : rParsed.source === 'mangadex' ? cachedReadingLookup?.mangadex?.[rParsed.id] : cachedReadingLookup?.mal?.[rParsed.id])
+              ? (rParsed.source === 'anilist' ? cachedReadingLookup?.anilist?.[rParsed.id] : rParsed.source === 'mangadex' ? cachedReadingLookup?.mangadex?.[rParsed.id] : rParsed.source === 'slug' ? cachedReadingLookup?.by_slug?.[rParsed.id] : cachedReadingLookup?.mal?.[rParsed.id])
               : null;
             if (rRow && Number(rRow.cqi || 0) > 0) {
               const rChip = document.createElement('span');
@@ -475,6 +480,23 @@
     link.rel = 'noopener noreferrer';
     link.textContent = 'Catalog ↗';
     link.style.cssText = 'padding:4px 8px;border-radius:7px;border:1px solid rgba(148,163,184,0.35);background:rgba(30,41,59,0.8);color:#cbd5e1;font-size:11px;font-weight:600;text-decoration:none;';
+    const site = detectSite(location.hostname);
+    if (site === 'anilist' || site === 'shikimori') {
+      const mUser = site === 'anilist'
+        ? (location.pathname || '').match(/^\/user\/([^/]+)\/animelist/i)
+        : (location.pathname || '').match(/^\/([^/]+)\/list\/anime/i);
+      if (mUser && mUser[1]) {
+        const dnaBtn = document.createElement('a');
+        dnaBtn.href = `${SITE_BASE}/dna/?sync=${site}&user=${encodeURIComponent(decodeURIComponent(mUser[1]))}`;
+        dnaBtn.target = '_blank';
+        dnaBtn.rel = 'noopener noreferrer';
+        dnaBtn.textContent = 'Sync → DNA';
+        dnaBtn.style.cssText = 'padding:4px 8px;border-radius:7px;border:1px solid rgba(232,121,249,0.5);background:rgba(112,26,117,0.45);color:#f5d0fe;font-size:11px;font-weight:700;text-decoration:none;';
+        bar.append(title, gemBtn, dnaBtn, link);
+        document.body.appendChild(bar);
+        return;
+      }
+    }
     bar.append(title, gemBtn, link);
     document.body.appendChild(bar);
   }
@@ -530,6 +552,18 @@
       if (site === 'mangadex') {
         const m = p.match(/^\/title\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:\/|$)/i);
         return m ? { source: 'mangadex', id: m[1].toLowerCase(), path: p } : null;
+      }
+      if (site === 'novelupdates') {
+        const m = p.match(/^\/series\/([a-z0-9-]+)(?:\/|$)/i);
+        return m ? { source: 'slug', id: m[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), path: p } : null;
+      }
+      if (site === 'ranobedb') {
+        const m = p.match(/^\/(?:series|book)\/\d+/i);
+        if (m) {
+          const h1 = (typeof document !== 'undefined' && document.querySelector('h1')?.textContent) || '';
+          const sl = h1.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          return sl.length >= 4 ? { source: 'slug', id: sl, path: p } : null;
+        }
       }
       return null;
     } catch { return null; }
@@ -605,9 +639,9 @@
   }
 
   async function loadData(force = false) {
-    const saved = GM_getValue('cqi_cache_v9', null);
+    const saved = GM_getValue('cqi_cache_v10', null);
     const now = Date.now();
-    if (!force && saved && now - saved.ts < CACHE_TTL_MS && saved.lookup && saved.eastLookup && saved.readingLookup?.mangadex && saved.readingLookup?.by_anime && saved.winterLookup) {
+    if (!force && saved && now - saved.ts < CACHE_TTL_MS && saved.lookup && saved.eastLookup && saved.readingLookup?.mangadex && saved.readingLookup?.by_slug && saved.readingLookup?.by_anime && saved.winterLookup) {
       cachedLookup = saved.lookup; cachedAlLookup = saved.alLookup || {}; cachedEastLookup = saved.eastLookup; cachedReadingLookup = saved.readingLookup; cachedWinterLookup = saved.winterLookup;
       return true;
     }
@@ -615,11 +649,11 @@
       gmFetchJson(`${API_BASE}/lookup.json`),
       gmFetchJson(`${API_BASE}/anilist-lookup.json`).catch(() => ({})),
       gmFetchJson(`${API_BASE}/east-lookup.json`).catch(() => ({ bangumi: {}, anidb: {}, filmarks: {} })),
-      gmFetchJson(`${SITE_BASE}/data/reading_lookup.json`).catch(() => ({ mal: {}, anilist: {}, mangadex: {}, by_anime: {} })),
+      gmFetchJson(`${SITE_BASE}/data/reading_lookup.json`).catch(() => ({ mal: {}, anilist: {}, mangadex: {}, by_slug: {}, by_anime: {} })),
       gmFetchJson(`${API_BASE}/winter-2027-lookup.json`).catch(() => ({ mal: {}, anilist: {} })),
     ]);
     cachedLookup = lookup; cachedAlLookup = alLookup; cachedEastLookup = eastLookup; cachedReadingLookup = readingLookup; cachedWinterLookup = winterLookup;
-    GM_setValue('cqi_cache_v9', { ts: now, lookup, alLookup, eastLookup, readingLookup, winterLookup });
+    GM_setValue('cqi_cache_v10', { ts: now, lookup, alLookup, eastLookup, readingLookup, winterLookup });
     return true;
   }
 
@@ -672,7 +706,7 @@
         : null;
       const rp = parseReadingIdFromUrl(url);
       const rRow = rp && !SUBROUTE_RE.test(rp.path || '')
-        ? (rp.source === 'anilist' ? cachedReadingLookup?.anilist?.[rp.id] : rp.source === 'mangadex' ? cachedReadingLookup?.mangadex?.[rp.id] : cachedReadingLookup?.mal?.[rp.id])
+        ? (rp.source === 'anilist' ? cachedReadingLookup?.anilist?.[rp.id] : rp.source === 'mangadex' ? cachedReadingLookup?.mangadex?.[rp.id] : rp.source === 'slug' ? cachedReadingLookup?.by_slug?.[rp.id] : cachedReadingLookup?.mal?.[rp.id])
         : null;
       if (wRow) renderWinter2027Card(wRow);
       else if (rRow) renderReadingCard(rRow);
