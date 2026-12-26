@@ -20,7 +20,7 @@ on:
         type: boolean
         default: false
       run_jikan:
-        description: 'Try Jikan v4 missing-only MAL review backfill (currently unreachable from GH runners)'
+        description: 'Run polite direct-MAL missing-only review backfill (replaces discontinued public Jikan v4)'
         required: false
         type: boolean
         default: false
@@ -55,9 +55,9 @@ jobs:
           python scripts/fetch_filmarks_cache.py --backfill-votes --limit "${{ github.event.inputs.filmarks_limit || '30' }}" --delay 1.2 || true
           python scripts/dedup_filmarks_cache.py || true
 
-      - name: Polite Jikan v4 missing-only MAL review backfill (manual flag; upstream unreachable on GH runners)
+      - name: Polite direct-MAL missing-only review backfill (manual flag; public Jikan v4 discontinued Oct 2026)
         if: inputs.run_jikan == true
-        run: python scripts/fetch_jikan_reviews_supplement.py --missing-only --year-min 1995 --year-max 2014 --limit 20 --delay 1.3 || true
+        run: python scripts/fetch_mal_reviews_direct.py --mode missing --sort newest --limit 30 --delay 1.2 --jitter 0.35 || true
 
       - name: Polite AniDB small backfill (disabled while AniDB returns 500 banned; enable via manual flag)
         run: echo "Skipping live AniDB scrape (upstream previously returned 500 banned). Keeping committed cache."

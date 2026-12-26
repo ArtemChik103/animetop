@@ -59,7 +59,7 @@ def _clean_asp(raw: Any) -> Dict[str, Optional[float]]:
     return out
 
 
-def _call_openai_batch(url: str, model: str, api_key: str, prompt: str) -> Dict[str, Any]:
+def _call_openai_batch(url: str, model: str, api_key: str, prompt: str, batch_len: int = 5) -> Dict[str, Any]:
     body = {
         "model": model,
         "messages": [
@@ -67,7 +67,7 @@ def _call_openai_batch(url: str, model: str, api_key: str, prompt: str) -> Dict[
             {"role": "user", "content": prompt},
         ],
         "temperature": 0.1,
-        "max_tokens": 1800,
+        "max_tokens": min(980, 420 * max(1, batch_len)),
     }
     req = urllib.request.Request(
         url,
@@ -112,7 +112,14 @@ def _call_gemini_batch(api_key: str, prompt: str) -> Dict[str, Any]:
             parsed = json.loads(m.group(0) if m else txt)
             return parsed.get("results") if isinstance(parsed.get("results"), dict) else {}
         except urllib.error.HTTPError as he:
-            if he.code in (429, 500, 502, 503, 504) and attempt < 3:
+            if he.code == 429:
+                err_body = he.read().decode("utf-8", "ignore")[:260]
+                if "perday" in err_body.lower() or "requests per day" in err_body.lower():
+                    raise RuntimeError(f"Gemini daily quota exhausted (500 RPD free tier): {err_body}") from he
+                if attempt < 3:
+                    time.sleep(4.0 * (attempt + 1))
+                    continue
+            if he.code in (500, 502, 503, 504) and attempt < 3:
                 time.sleep(4.0 * (attempt + 1))
                 continue
             raise
@@ -136,7 +143,8 @@ def main() -> None:
     _load_dotenv()
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=200)
-    ap.add_argument("--batch-size", type=int, default=4)
+    ap.add_argument("--batch-size", type=int, default=3, help="Qwen/Groq titles per request (max safe under OTPM=1000)")
+    ap.add_argument("--gemini-batch-size", type=int, default=12, help="Gemini titles per request (safe for 500 RPD free tier & JSON output)")
     args = ap.parse_args()
 
     if not os.path.exists(REV_PATH):
@@ -162,64 +170,90 @@ def main() -> None:
             or (q_keys and "qwen" not in (cache[rid].get("models") or []))
         )
     ][: args.limit]
-    print(f"Reading 2M ABSA: cached={len(cache)}, targeting={len(targets)} (qwen_keys={len(q_keys)}, gemini={bool(gem_key)})", flush=True)
+    q_bs = max(1, args.batch_size)
+    g_bs = max(1, args.gemini_batch_size)
+    print(
+        f"Reading 2M ABSA: cached={len(cache)}, targeting={len(targets)} "
+        f"(qwen_keys={len(q_keys)} bs={q_bs}, gemini={bool(gem_key)} bs={g_bs})",
+        flush=True,
+    )
 
-    bs = max(1, args.batch_size)
+    def _build_section(rid: str, per_rev_chars: int, per_title_chars: int) -> str:
+        it = by_id[rid]
+        revs_txt = "\n---\n".join(select_balanced_reviews(rev_cache[rid], max_chars=per_rev_chars)[:5])[:per_title_chars]
+        return f"=== ID: {rid} | Title: {it.get('en')} | Category: {it.get('reading_category')} | Genres: {', '.join(it.get('genres') or [])} ===\n{revs_txt}"
+
+    def _blend_and_store(rid: str, q_item: Any = None, g_item: Any = None) -> None:
+        ent = dict(cache.get(rid) or {})
+        models = set(ent.get("models") or [])
+        if isinstance(q_item, dict):
+            ent["qwen"] = _clean_asp(q_item.get("aspects"))
+            ent["why_loved"] = ent.get("why_loved") or str(q_item.get("why_loved") or "").strip()[:220]
+            ent["main_complaint"] = ent.get("main_complaint") or str(q_item.get("main_complaint") or "").strip()[:220]
+            ent["why_loved_en"] = ent.get("why_loved_en") or str(q_item.get("why_loved_en") or "").strip()[:220]
+            models.add("qwen")
+        if isinstance(g_item, dict):
+            ent["gemini"] = _clean_asp(g_item.get("aspects"))
+            ent["why_loved"] = str(g_item.get("why_loved") or ent.get("why_loved") or "").strip()[:220]
+            ent["main_complaint"] = str(g_item.get("main_complaint") or ent.get("main_complaint") or "").strip()[:220]
+            ent["why_loved_en"] = str(g_item.get("why_loved_en") or ent.get("why_loved_en") or "").strip()[:220]
+            models.add("gemini")
+        if models:
+            asp_out: Dict[str, Optional[float]] = {}
+            for ax in AXES:
+                vals = [float(ent[m][ax]) for m in ("qwen", "gemini") if m in ent and isinstance(ent[m], dict) and ent[m].get(ax) is not None]
+                asp_out[ax] = round(sum(vals) / len(vals), 2) if vals else None
+            ent["aspects"] = asp_out
+            ent["models"] = sorted(models)
+            ent["ref_score_omitted"] = True
+            cache[rid] = ent
+
     ok_q = 0
     ok_g = 0
-    for i in range(0, len(targets), bs):
-        batch = targets[i : i + bs]
-        sections = []
-        for rid in batch:
-            it = by_id[rid]
-            revs_txt = "\n---\n".join(select_balanced_reviews(rev_cache[rid], max_chars=480)[:5])[:1900]
-            sections.append(f"=== ID: {rid} | Title: {it.get('en')} | Category: {it.get('reading_category')} | Genres: {', '.join(it.get('genres') or [])} ===\n{revs_txt}")
-        prompt = "\n\n".join(sections)
-
-        q_res: Dict[str, Any] = {}
-        if q_keys and any(rid not in cache or "qwen" not in (cache[rid].get("models") or []) for rid in batch):
+    if q_keys:
+        q_pending = [rid for rid in targets if rid not in cache or "qwen" not in (cache[rid].get("models") or [])]
+        for i in range(0, len(q_pending), q_bs):
+            batch = q_pending[i : i + q_bs]
+            per_rev = 430
+            per_title = 1650
+            prompt = "\n\n".join(_build_section(rid, per_rev, per_title) for rid in batch)
+            t0 = time.monotonic()
+            q_res: Dict[str, Any] = {}
             try:
-                q_res = _call_openai_batch(url, model, q_keys[(i // bs) % len(q_keys)], prompt)
+                q_res = _call_openai_batch(url, model, q_keys[(i // q_bs) % len(q_keys)], prompt, batch_len=len(batch))
             except Exception as exc:
-                print(f"  [WARN] Qwen batch {i // bs + 1}: {exc}", flush=True)
+                print(f"  [WARN] Qwen batch {i // q_bs + 1}: {exc}", flush=True)
+            for rid in batch:
+                if rid in q_res and isinstance(q_res[rid], dict):
+                    _blend_and_store(rid, q_item=q_res[rid])
+                    ok_q += 1
+            _save(cache)
+            print(f"  [Qwen] Batch {i // q_bs + 1}/{(len(q_pending) + q_bs - 1) // q_bs}: +{len(q_res)}/{len(batch)} (cached={len(cache)})", flush=True)
+            min_sp = (61.0 if len(batch) >= 3 else 34.0) / max(1, len(q_keys))
+            elapsed = time.monotonic() - t0
+            if i + q_bs < len(q_pending) and elapsed < min_sp:
+                time.sleep(min_sp - elapsed)
 
-        g_res: Dict[str, Any] = {}
-        if gem_key and any(rid not in cache or "gemini" not in (cache[rid].get("models") or []) for rid in batch):
+    if gem_key:
+        g_pending = [rid for rid in targets if rid not in cache or "gemini" not in (cache[rid].get("models") or [])]
+        for i in range(0, len(g_pending), g_bs):
+            batch = g_pending[i : i + g_bs]
+            prompt = "\n\n".join(_build_section(rid, 480, 1900) for rid in batch)
+            g_res: Dict[str, Any] = {}
             try:
                 g_res = _call_gemini_batch(gem_key, prompt)
             except Exception as exc:
-                print(f"  [WARN] Gemini batch {i // bs + 1}: {exc}", flush=True)
-
-        for rid in batch:
-            ent = dict(cache.get(rid) or {})
-            models = set(ent.get("models") or [])
-            if rid in q_res and isinstance(q_res[rid], dict):
-                ent["qwen"] = _clean_asp(q_res[rid].get("aspects"))
-                ent["why_loved"] = ent.get("why_loved") or str(q_res[rid].get("why_loved") or "").strip()[:220]
-                ent["main_complaint"] = ent.get("main_complaint") or str(q_res[rid].get("main_complaint") or "").strip()[:220]
-                ent["why_loved_en"] = ent.get("why_loved_en") or str(q_res[rid].get("why_loved_en") or "").strip()[:220]
-                models.add("qwen")
-                ok_q += 1
-            if rid in g_res and isinstance(g_res[rid], dict):
-                ent["gemini"] = _clean_asp(g_res[rid].get("aspects"))
-                ent["why_loved"] = str(g_res[rid].get("why_loved") or ent.get("why_loved") or "").strip()[:220]
-                ent["main_complaint"] = str(g_res[rid].get("main_complaint") or ent.get("main_complaint") or "").strip()[:220]
-                ent["why_loved_en"] = str(g_res[rid].get("why_loved_en") or ent.get("why_loved_en") or "").strip()[:220]
-                models.add("gemini")
-                ok_g += 1
-            if models:
-                # Blend non-null axes across available models
-                asp_out: Dict[str, Optional[float]] = {}
-                for ax in AXES:
-                    vals = [float(ent[m][ax]) for m in ("qwen", "gemini") if m in ent and isinstance(ent[m], dict) and ent[m].get(ax) is not None]
-                    asp_out[ax] = round(sum(vals) / len(vals), 2) if vals else None
-                ent["aspects"] = asp_out
-                ent["models"] = sorted(models)
-                ent["ref_score_omitted"] = True
-                cache[rid] = ent
-        _save(cache)
-        print(f"  Batch {i // bs + 1}/{(len(targets) + bs - 1) // bs}: qwen+{len(q_res)} gem+{len(g_res)} (cached={len(cache)})", flush=True)
-        time.sleep(1.5)
+                print(f"  [WARN] Gemini batch {i // g_bs + 1}: {exc}", flush=True)
+                if "daily quota exhausted" in str(exc).lower():
+                    break
+            for rid in batch:
+                if rid in g_res and isinstance(g_res[rid], dict):
+                    _blend_and_store(rid, g_item=g_res[rid])
+                    ok_g += 1
+            _save(cache)
+            print(f"  [Gemini] Batch {i // g_bs + 1}/{(len(g_pending) + g_bs - 1) // g_bs}: +{len(g_res)}/{len(batch)} (cached={len(cache)})", flush=True)
+            if i + g_bs < len(g_pending):
+                time.sleep(1.0)
 
     print(f"[OK] Reading ABSA done: qwen={ok_q}, gemini={ok_g}, total_cached={len(cache)} -> {CACHE_PATH}", flush=True)
 

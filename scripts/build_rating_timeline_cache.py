@@ -19,6 +19,7 @@ PARQUET_PATH = os.path.join(BASE_DIR, "data", "real_mal_reviews.parquet")
 AGG_PATH = os.path.join(BASE_DIR, "data", "full_aggregated_reviews.json")
 SUPP_PATH = os.path.join(BASE_DIR, "data", "anilist_reviews_supplement.json")
 JIKAN_SUPP_PATH = os.path.join(BASE_DIR, "data", "jikan_reviews_supplement.json")
+MAL_NEWEST_PATH = os.path.join(BASE_DIR, "data", "mal_reviews_newest_cache.json")
 OUT_PATH = os.path.join(BASE_DIR, "data", "rating_timeline_cache.json")
 
 
@@ -94,6 +95,9 @@ def main() -> None:
             if not mid_s.isdigit():
                 continue
             for r in revs or []:
+                # Exclude MAL sort=suggested (engagement/controversy biased) from rating timelines
+                if r.get("source") == "mal_direct" and r.get("sort") != "newest":
+                    continue
                 sc = r.get("score") if r.get("score") is not None else r.get("rating")
                 dt_s = str(r.get("date") or "")[:4]
                 if sc is None or not dt_s.isdigit():
@@ -111,32 +115,56 @@ def main() -> None:
                     seen_sigs[mid_s].add(sig)
                 buckets[mid_s][yr].append(fv)
 
-    # 4. Merge real dated Jikan v4 MAL supplement reviews (deduplicated by prefix)
-    if os.path.exists(JIKAN_SUPP_PATH):
-        with open(JIKAN_SUPP_PATH, encoding="utf-8") as jf:
-            j_supp = json.load(jf)
-        if isinstance(j_supp, dict):
-            for mid, revs in j_supp.items():
-                mid_s = str(mid)
-                if not mid_s.isdigit():
+    # 4. Merge unbiased direct-MAL / Jikan supplement reviews (deduplicated by prefix)
+    def _load_opt(path: str) -> Any:
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        if os.path.exists(path + ".gz"):
+            import gzip
+
+            with gzip.open(path + ".gz", "rt", encoding="utf-8") as gf:
+                return json.load(gf)
+        return None
+
+    j_supp = _load_opt(JIKAN_SUPP_PATH)
+    m_newest = _load_opt(MAL_NEWEST_PATH)
+    quant_mal: Dict[str, List[Dict[str, Any]]] = {}
+    if isinstance(j_supp, dict):
+        for mid, revs in j_supp.items():
+            if not isinstance(revs, list):
+                continue
+            if 0 < len(revs) < 20:
+                quant_mal[str(mid)] = revs
+            else:
+                kept = [r for r in revs if not (r.get("source") == "mal_direct" and r.get("sort") != "newest")]
+                if kept:
+                    quant_mal[str(mid)] = kept
+    if isinstance(m_newest, dict):
+        for mid, revs in m_newest.items():
+            if isinstance(revs, list) and revs:
+                quant_mal[str(mid)] = revs
+    for mid, revs in quant_mal.items():
+        mid_s = str(mid)
+        if not mid_s.isdigit():
+            continue
+        for r in revs or []:
+            sc = r.get("score") if r.get("score") is not None else r.get("rating")
+            dt_s = str(r.get("date") or "")[:4]
+            if sc is None or not dt_s.isdigit():
+                continue
+            yr = int(dt_s)
+            if not (2004 <= yr <= 2027):
+                continue
+            fv = float(sc)
+            if not (1.0 <= fv <= 10.0):
+                continue
+            sig = str(r.get("text") or "")[:50].lower().strip()
+            if sig:
+                if sig in seen_sigs[mid_s]:
                     continue
-                for r in revs or []:
-                    sc = r.get("score") if r.get("score") is not None else r.get("rating")
-                    dt_s = str(r.get("date") or "")[:4]
-                    if sc is None or not dt_s.isdigit():
-                        continue
-                    yr = int(dt_s)
-                    if not (2004 <= yr <= 2027):
-                        continue
-                    fv = float(sc)
-                    if not (1.0 <= fv <= 10.0):
-                        continue
-                    sig = str(r.get("text") or "")[:50].lower().strip()
-                    if sig:
-                        if sig in seen_sigs[mid_s]:
-                            continue
-                        seen_sigs[mid_s].add(sig)
-                    buckets[mid_s][yr].append(fv)
+                seen_sigs[mid_s].add(sig)
+            buckets[mid_s][yr].append(fv)
 
     out: Dict[str, List[Dict[str, Any]]] = {}
     for mid, yr_map in buckets.items():

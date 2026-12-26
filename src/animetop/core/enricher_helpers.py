@@ -212,15 +212,83 @@ def load_rating_timeline_cache() -> Dict[str, List[Dict[str, Any]]]:
 
 
 @lru_cache(maxsize=1)
-def _load_jikan_supplement_cached() -> List[Dict[str, Any]]:
+def _load_jikan_supplement_map_cached() -> Dict[str, List[Dict[str, Any]]]:
     data = _load_first_existing_json(os.path.join("data", "jikan_reviews_supplement.json"))
+    if data is None:
+        data = _load_first_existing_json(os.path.join("data", "jikan_reviews_supplement.json.gz"))
     if isinstance(data, dict):
-        return [
-            {"mal_id": int(k), "reviews": v}
+        return {
+            str(k): v
             for k, v in data.items()
             if str(k).isdigit() and isinstance(v, list)
-        ]
-    return data if isinstance(data, list) else []
+        }
+    if isinstance(data, list):
+        return {
+            str(ent["mal_id"]): ent["reviews"]
+            for ent in data
+            if isinstance(ent, dict) and str(ent.get("mal_id") or "").isdigit() and isinstance(ent.get("reviews"), list)
+        }
+    return {}
+
+
+@lru_cache(maxsize=1)
+def _load_jikan_supplement_cached() -> List[Dict[str, Any]]:
+    return [
+        {"mal_id": int(k), "reviews": v}
+        for k, v in _load_jikan_supplement_map_cached().items()
+    ]
+
+
+@lru_cache(maxsize=1)
+def _load_mal_newest_map_cached() -> Dict[str, List[Dict[str, Any]]]:
+    data = _load_first_existing_json(os.path.join("data", "mal_reviews_newest_cache.json"))
+    if data is None:
+        data = _load_first_existing_json(os.path.join("data", "mal_reviews_newest_cache.json.gz"))
+    if isinstance(data, dict):
+        return {
+            str(k): v
+            for k, v in data.items()
+            if str(k).isdigit() and isinstance(v, list)
+        }
+    return {}
+
+
+def is_quantitative_review_sample(review: Dict[str, Any], *, complete_population: bool = False) -> bool:
+    """
+    Returns True if a review comes from a sampling mode suitable for numeric rev_adj scoring.
+
+    MAL's page-1 `sort=suggested` feed intentionally surfaces polarizing / high-engagement
+    contrarian reviews on popular anime (e.g., FLCL -2.34, Toradora! -2.23, Frieren -2.84 vs
+    mal_score), which is ideal for balanced qualitative ABSA prose but severely biases numeric
+    mean scores and 5-year survival audits. A `mal_direct` sample is valid for numeric scoring
+    when either (a) it came from chronological `sort=newest`, or (b) the title has <20 total
+    MAL reviews (`complete_population=True`), so page 1 contains every review on MAL.
+    """
+    if review.get("source") == "mal_direct" and review.get("sort") != "newest" and not complete_population:
+        return False
+    return True
+
+
+def is_review_funny_dominated(review: Dict[str, Any]) -> bool:
+    """
+    Detect reaction-bait / meme-dominated reviews strictly from exogenous reaction counts
+    (never inspecting the review score). Uses a >=10 reaction floor to avoid penalizing tiny samples.
+    """
+    if bool(review.get("is_funny_dominated")):
+        return True
+    rx = review.get("reactions")
+    if not isinstance(rx, dict):
+        return False
+    meme = max(0, int(rx.get("funny") or 0)) + max(0, int(rx.get("confusing") or 0))
+    substantive = (
+        max(0, int(rx.get("nice") or 0))
+        + max(0, int(rx.get("love_it") or 0))
+        + max(0, int(rx.get("informative") or 0))
+        + max(0, int(rx.get("well_written") or 0))
+        + max(0, int(rx.get("creative") or 0))
+    )
+    total = meme + substantive
+    return total >= 10 and meme > substantive
 
 
 @lru_cache(maxsize=1)
@@ -236,8 +304,18 @@ def _load_reviewer_baselines_cached() -> Dict[str, Any]:
     (real author histories across 8,700+ reviewers, 5,100+ with >=2 reviews).
     """
     rev_data = _load_aggregated_reviews_raw_cached()
-    jikan_sup = _load_jikan_supplement_cached()
-    combined_sources = list(rev_data) + list(jikan_sup)
+    jikan_sup_map = _load_jikan_supplement_map_cached()
+    mal_newest_map = _load_mal_newest_map_cached()
+    quant_sup_entries: List[Dict[str, Any]] = []
+    for mid_s, revs in jikan_sup_map.items():
+        if mid_s in mal_newest_map:
+            quant_sup_entries.append({"mal_id": int(mid_s), "reviews": mal_newest_map[mid_s], "_complete_pop": False})
+        elif 0 < len(revs) < 20:
+            quant_sup_entries.append({"mal_id": int(mid_s), "reviews": revs, "_complete_pop": True})
+    for mid_s, revs in mal_newest_map.items():
+        if mid_s not in jikan_sup_map:
+            quant_sup_entries.append({"mal_id": int(mid_s), "reviews": revs, "_complete_pop": False})
+    combined_sources = list(rev_data) + quant_sup_entries
     if not combined_sources:
         return {"global_mean": 7.50, "user_means": {}, "user_counts": {}, "source_summary": "none"}
     user_sums: Dict[str, float] = {}
@@ -245,7 +323,10 @@ def _load_reviewer_baselines_cached() -> Dict[str, Any]:
     tot_sum = 0.0
     tot_cnt = 0
     for ent in combined_sources:
+        is_complete = bool(ent.get("_complete_pop", False))
         for rev in (ent.get("reviews") or []):
+            if not isinstance(rev, dict) or not is_quantitative_review_sample(rev, complete_population=is_complete):
+                continue
             u = rev.get("username") or rev.get("user") or rev.get("author")
             sc = rev.get("score") if rev.get("score") is not None else rev.get("rating")
             if sc is None:
@@ -286,7 +367,7 @@ def _load_reviewer_baselines_cached() -> Dict[str, Any]:
             user_counts_out[str(uk)] = int(al_user_counts.get(uk) or 10)
             al_merged += 1
     src_parts = ["full_aggregated_reviews"]
-    if jikan_sup:
+    if quant_sup_entries:
         src_parts.append("jikan_supplement")
     if al_merged > 0:
         src_parts.append(f"anilist_authors({al_merged})")
@@ -581,6 +662,17 @@ def attach_combined_reviews_detailed(
     mal_id = new_it.get("mal_id") or new_it.get("id")
     rev_entry = _pick_nonempty_review_entry(reviews_map, new_it, mal_id, en_title)
     hist_entry = hist_reviews_map.get(str(mal_id)) if mal_id else None
+    jikan_sup_map = _load_jikan_supplement_map_cached()
+    mal_newest_map = _load_mal_newest_map_cached()
+    mid_key = str(mal_id) if mal_id else ""
+    mal_sup_complete = False
+    if mid_key and mid_key in mal_newest_map:
+        mal_sup_revs: Optional[List[Dict[str, Any]]] = mal_newest_map[mid_key]
+    elif mid_key and mid_key in jikan_sup_map:
+        mal_sup_revs = jikan_sup_map[mid_key]
+        mal_sup_complete = 0 < len(mal_sup_revs) < 20
+    else:
+        mal_sup_revs = None
     al_sup = _load_anilist_reviews_supplement_cached()
     al_sup_revs = (al_sup.get("reviews_by_mal") or {}).get(str(mal_id)) if mal_id else None
 
@@ -603,10 +695,13 @@ def attach_combined_reviews_detailed(
         ("item", new_it.get("reviews") or []),
         ("agg", (rev_entry.get("reviews") or []) if isinstance(rev_entry, dict) else []),
         ("hist", (hist_entry.get("reviews") or []) if isinstance(hist_entry, dict) else []),
+        ("mal_supp", mal_sup_revs if isinstance(mal_sup_revs, list) else []),
         ("anilist", al_sup_revs if isinstance(al_sup_revs, list) else []),
     ):
         for r in src_list:
             if not isinstance(r, dict):
+                continue
+            if src_tag == "mal_supp" and not is_quantitative_review_sample(r, complete_population=mal_sup_complete):
                 continue
             txt = str(r.get("text") or "")
             sig = txt[:60].lower().strip()
@@ -617,6 +712,8 @@ def attach_combined_reviews_detailed(
                 continue
             if sig:
                 seen_snippets.add(sig)
+            if not r.get("is_funny_dominated") and is_review_funny_dominated(r):
+                r = {**r, "is_funny_dominated": True}
             combined.append(r)
             combined_scores.append(sc)
             if src_tag == "hist":

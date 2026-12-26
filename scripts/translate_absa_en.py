@@ -68,7 +68,14 @@ def _translate_batch(api_key: str, rows: List[Dict[str, str]]) -> Dict[str, Dict
                     }
             return out
         except urllib.error.HTTPError as he:
-            if he.code in (429, 500, 502, 503, 504) and attempt < 4:
+            if he.code == 429:
+                err_body = he.read().decode("utf-8", "ignore")[:260]
+                if "perday" in err_body.lower() or "requests per day" in err_body.lower():
+                    raise RuntimeError(f"Gemini daily quota exhausted (500 RPD free tier): {err_body}") from he
+                if attempt < 4:
+                    time.sleep(4.0 * (attempt + 1))
+                    continue
+            if he.code in (500, 502, 503, 504) and attempt < 4:
                 time.sleep(3.0 * (attempt + 1))
                 continue
             raise
@@ -94,7 +101,7 @@ def _translate_batch_groq(api_key: str, model: str, rows: List[Dict[str, str]]) 
     body = {
         "model": model,
         "temperature": 0.1,
-        "max_tokens": min(2800, 140 * len(rows) + 200),
+        "max_tokens": min(960, 110 * len(rows) + 120),
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
@@ -141,7 +148,7 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8")
     _load_dotenv()
     parser = argparse.ArgumentParser()
-    parser.add_argument("--batch-size", type=int, default=25)
+    parser.add_argument("--batch-size", type=int, default=0, help="0 = provider safe max (50 for Gemini, 8 for Groq OTPM=1000)")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--provider", choices=["gemini", "groq"], default="gemini")
     args = parser.parse_args()
@@ -176,11 +183,11 @@ def main() -> None:
 
     if args.limit > 0:
         pending = pending[: args.limit]
-    print(f"Translating ABSA summaries to EN ({args.provider}): already={len(en_cache)}, pending={len(pending)}")
+    bs = max(1, args.batch_size) if args.batch_size > 0 else (8 if args.provider == "groq" else 50)
+    print(f"Translating ABSA summaries to EN ({args.provider}, batch_size={bs}): already={len(en_cache)}, pending={len(pending)}")
     if not pending:
         return
 
-    bs = max(1, args.batch_size)
     exhausted_groq = False
     for i in range(0, len(pending), bs):
         batch = pending[i : i + bs]
@@ -200,14 +207,22 @@ def main() -> None:
             if exhausted_groq:
                 break
         else:
-            res = _translate_batch(api_key, batch)
+            try:
+                res = _translate_batch(api_key, batch)
+            except RuntimeError as exc:
+                if "daily quota exhausted" in str(exc).lower():
+                    print(f"  {exc}; stopping cleanly at total EN={len(en_cache)}", flush=True)
+                    break
+                raise
         for r in batch:
             mid = r["id"]
             if mid in res:
                 en_cache[mid] = res[mid]
-        EN_CACHE_PATH.write_text(json.dumps(en_cache, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp_en = EN_CACHE_PATH.with_suffix(".json.tmp")
+        tmp_en.write_text(json.dumps(en_cache, ensure_ascii=False, indent=2), encoding="utf-8")
+        os.replace(tmp_en, EN_CACHE_PATH)
         print(f"  Batch {i // bs + 1}/{(len(pending) + bs - 1) // bs}: +{len(res)}/{len(batch)} (total EN={len(en_cache)})", flush=True)
-        time.sleep(4.5 if args.provider == "groq" else 0.4)
+        time.sleep((61.0 / max(1, len(groq_keys))) if args.provider == "groq" else 1.0)
 
     print(f"DONE! Total EN translations in {EN_CACHE_PATH.name}: {len(en_cache)}")
 

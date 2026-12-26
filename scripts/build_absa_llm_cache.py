@@ -108,6 +108,21 @@ def select_balanced_reviews(reviews: List[Dict[str, Any]], max_chars: int = 650)
             return 7.0
 
     def _helpful(r: Dict[str, Any]) -> int:
+        if r.get("is_funny_dominated"):
+            return 0
+        rx = r.get("reactions")
+        if isinstance(rx, dict):
+            meme = max(0, int(rx.get("funny") or 0)) + max(0, int(rx.get("confusing") or 0))
+            substantive = (
+                max(0, int(rx.get("nice") or 0))
+                + max(0, int(rx.get("love_it") or 0))
+                + max(0, int(rx.get("informative") or 0))
+                + max(0, int(rx.get("well_written") or 0))
+                + max(0, int(rx.get("creative") or 0))
+            )
+            if (meme + substantive) >= 10 and meme > substantive:
+                return 0
+            return substantive
         v = r.get("helpful_count") if r.get("helpful_count") is not None else r.get("upvotes")
         try:
             return int(v or 0)
@@ -207,6 +222,25 @@ def _call_one(url: str, model: str, api_key: str, user_prompt: str) -> Dict[str,
     raise RuntimeError("Exceeded retry budget")
 
 
+def _parse_reset_seconds(raw: Optional[str]) -> float:
+    """Parse Groq rate-limit reset strings like '15.907s', '172ms', '1m2.5s'."""
+    if not raw:
+        return 0.0
+    s = raw.strip().lower()
+    total = 0.0
+    for val, unit in re.findall(r"(\d+(?:\.\d+)?)(ms|s|m|h)", s):
+        fv = float(val)
+        if unit == "ms":
+            total += fv / 1000.0
+        elif unit == "s":
+            total += fv
+        elif unit == "m":
+            total += fv * 60.0
+        elif unit == "h":
+            total += fv * 3600.0
+    return total
+
+
 def _call_batch(
     url: str,
     model: str,
@@ -230,6 +264,7 @@ def _call_batch(
         "Authorization": f"Bearer {api_key}",
         "User-Agent": "animetop/1.3",
     }
+    last_err = ""
     for attempt in range(5):
         req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers=headers)
         try:
@@ -252,25 +287,39 @@ def _call_batch(
             hdrs = {k.lower(): v for k, v in he.headers.items()}
             if he.code == 429:
                 retry_after = float(hdrs.get("retry-after") or 0)
+                reset_tok = _parse_reset_seconds(hdrs.get("x-ratelimit-reset-tokens"))
                 rem_req = hdrs.get("x-ratelimit-remaining-requests")
+                rem_tok = hdrs.get("x-ratelimit-remaining-tokens")
+                err_body = he.read().decode("utf-8", "ignore")[:320]
+                last_err = f"HTTP 429 rem_req={rem_req} rem_tok={rem_tok} retry={retry_after:.1f}s reset_tok={reset_tok:.1f}s | {err_body[:140]}"
                 if rem_req == "0" or retry_after > 180:
                     raise RuntimeError(
                         f"Daily RPD exhausted (rem={rem_req}, reset={hdrs.get('x-ratelimit-reset-requests')}, retry={retry_after}s)"
                     ) from he
-                wait_s = max(retry_after + 1.5, 6.0 + attempt * 5.0)
-                time.sleep(min(wait_s, 30.0))
+                is_hard_otpm = (
+                    "exceed the enforced limit" in err_body.lower()
+                    or ("please try again in" not in err_body.lower() and hdrs.get("x-should-retry", "").lower() == "false")
+                )
+                if is_hard_otpm:
+                    raise RuntimeError(f"Non-retryable Groq limit: {err_body}") from he
+                m_try = re.search(r"try again in\s+([0-9.]+(?:ms|s|m))", err_body, re.I)
+                body_wait = _parse_reset_seconds(m_try.group(1)) if m_try else 0.0
+                wait_s = max(retry_after, reset_tok, body_wait, 8.0 + attempt * 6.0) + 1.5
+                time.sleep(min(wait_s, 65.0))
                 continue
+            last_err = f"HTTP {he.code}"
             if he.code in (500, 502, 503, 504):
                 if attempt >= 2:
                     raise
                 time.sleep(2.5 + attempt * 2.5)
                 continue
             raise
-        except Exception:
+        except Exception as exc:
+            last_err = f"{type(exc).__name__}: {exc}"
             if attempt >= 2:
                 raise
             time.sleep(2.0 + attempt * 2.0)
-    raise RuntimeError("Exceeded batch retry budget")
+    raise RuntimeError(f"Exceeded batch retry budget ({last_err})")
 
 
 def _load_json(path: str, default: Any) -> Any:
@@ -297,7 +346,7 @@ def main() -> None:
     _load_dotenv()
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0)
-    parser.add_argument("--batch-size", type=int, default=3)
+    parser.add_argument("--batch-size", type=int, default=3, help="Max safe for Groq qwen/qwen3.8-27b OTPM=1000 (~262 output tok/title)")
     parser.add_argument("--no-ref-mal", action="store_true", help="Omit reference MAL score from prompt to prevent anchoring")
     parser.add_argument("--reanalyze-top", type=int, default=0, help="Force re-analyze top N cached titles with balanced sampling")
     parser.add_argument("--dry-run", action="store_true")
@@ -320,18 +369,18 @@ def main() -> None:
             txts = select_balanced_reviews(ent.get("reviews") or [], max_chars=650)
             if txts:
                 rev_map[mid] = txts
+    jikan_supp = _load_json(JIKAN_SUPP_REV_PATH, {})
+    if isinstance(jikan_supp, dict):
+        for mid, revs in jikan_supp.items():
+            if mid not in rev_map and isinstance(revs, list) and revs:
+                txts = select_balanced_reviews(revs, max_chars=650)
+                if txts:
+                    rev_map[mid] = txts
     al_supp = _load_json(AL_SUPP_REV_PATH, {})
     al_by_mal = al_supp.get("reviews_by_mal") if isinstance(al_supp, dict) else {}
     if isinstance(al_by_mal, dict):
         for mid, revs in al_by_mal.items():
             if mid not in rev_map and isinstance(revs, list):
-                txts = select_balanced_reviews(revs, max_chars=650)
-                if txts:
-                    rev_map[mid] = txts
-    jikan_supp = _load_json(JIKAN_SUPP_REV_PATH, {})
-    if isinstance(jikan_supp, dict):
-        for mid, revs in jikan_supp.items():
-            if mid not in rev_map and isinstance(revs, list) and revs:
                 txts = select_balanced_reviews(revs, max_chars=650)
                 if txts:
                     rev_map[mid] = txts
@@ -374,10 +423,12 @@ def main() -> None:
     exhausted_keys = 0
 
     def _build_batch_prompt(batch: List[Dict[str, Any]]) -> str:
-        per_title_char_limit = 1650 if len(batch) >= 3 else 2600
+        n_b = len(batch)
+        per_title_char_limit = 1150 if n_b >= 5 else 1650 if n_b >= 3 else 2600
+        per_rev_char_limit = 300 if n_b >= 5 else 430
         sections = []
         for t in batch:
-            revs_clean = [txt[:430] for txt in rev_map[t["mal_id"]][:6]]
+            revs_clean = [txt[:per_rev_char_limit] for txt in rev_map[t["mal_id"]][:6]]
             revs_block = "\n---\n".join(revs_clean)[:per_title_char_limit]
             ref_part = f" | Ref MAL: {t['mal_score']}" if t["mal_score"] is not None else ""
             sections.append(
@@ -395,6 +446,8 @@ def main() -> None:
             t0 = time.monotonic()
             expected_ids = [t["mal_id"] for t in batch]
             try:
+                rem_info = ""
+                post_hdrs: Dict[str, str] = {}
                 if len(batch) == 1:
                     t = batch[0]
                     revs_block = "\n---\n".join(rev_map[t["mal_id"]])[:3800]
@@ -404,18 +457,17 @@ def main() -> None:
                         f"Reviews:\n---\n{revs_block}"
                     )
                     res_map = {t["mal_id"]: _call_one(url, model, api_key, prompt)}
-                    rem_info = ""
                 else:
                     prompt = _build_batch_prompt(batch)
-                    res_map, hdrs = _call_batch(
+                    res_map, post_hdrs = _call_batch(
                         url,
                         model,
                         api_key,
                         prompt,
                         expected_ids,
-                        max_tokens=min(1800, 380 * len(batch)),
+                        max_tokens=980 if len(batch) >= 3 else min(980, 420 * len(batch)),
                     )
-                    rem_info = f" | rem={hdrs.get('x-ratelimit-remaining-requests', '?')}"
+                    rem_info = f" | rem={post_hdrs.get('x-ratelimit-remaining-requests', '?')} tok={post_hdrs.get('x-ratelimit-remaining-tokens', '?')}"
                 with _save_lock:
                     for mid, res in res_map.items():
                         res["sampling"] = "balanced_v2"
@@ -442,11 +494,18 @@ def main() -> None:
                     if "Daily RPD exhausted" in msg:
                         exhausted_keys += 1
                         return
-            # Space requests per key (~20s for batch>=3, ~6.5s for single) to respect 8K TPM cleanly
-            min_spacing = 20.0 if len(batch) >= 3 else 13.0 if len(batch) == 2 else 6.5
+            # Header-driven TPM/OTPM pacing (Groq enforces 8K TPM and 1K OTPM per key)
+            needed_tok = 3200 if len(batch) >= 3 else 2000
+            rem_tok_s = post_hdrs.get("x-ratelimit-remaining-tokens")
+            reset_tok_s = _parse_reset_seconds(post_hdrs.get("x-ratelimit-reset-tokens"))
+            # Groq enforces 1K OTPM sliding 60s window; 61s spacing guarantees Used=0 per batch=3 request
+            min_spacing = 61.0 if len(batch) >= 3 else 34.0 if len(batch) == 2 else 18.0
             elapsed = time.monotonic() - t0
-            if elapsed < min_spacing:
-                time.sleep(min_spacing - elapsed)
+            wait_needed = max(0.0, min_spacing - elapsed)
+            if rem_tok_s is not None and rem_tok_s.isdigit() and int(rem_tok_s) < needed_tok and reset_tok_s > 0:
+                wait_needed = max(wait_needed, min(65.0, reset_tok_s + 1.5))
+            if wait_needed > 0:
+                time.sleep(wait_needed)
 
     # Shard batches evenly across all keys
     buckets: List[List[List[Dict[str, Any]]]] = [[] for _ in range(len(keys))]

@@ -106,7 +106,14 @@ def _call_gemini_batch(api_key: str, prompt: str) -> Dict[str, Dict[str, Optiona
                 out[str(mid)] = clean
             return out
         except urllib.error.HTTPError as he:
-            if he.code in (429, 500, 502, 503, 504) and attempt < 4:
+            if he.code == 429:
+                err_body = he.read().decode("utf-8", "ignore")[:260]
+                if "perday" in err_body.lower() or "requests per day" in err_body.lower():
+                    raise RuntimeError(f"Gemini daily quota exhausted (500 RPD free tier): {err_body}") from he
+                if attempt < 4:
+                    time.sleep(4.0 * (attempt + 1))
+                    continue
+            if he.code in (500, 502, 503, 504) and attempt < 4:
                 time.sleep(3.0 * (attempt + 1))
                 continue
             if he.code == 400:
@@ -196,7 +203,7 @@ def main() -> None:
     _load_dotenv()
     parser = argparse.ArgumentParser()
     parser.add_argument("--sample", type=int, default=100)
-    parser.add_argument("--batch-size", type=int, default=5)
+    parser.add_argument("--batch-size", type=int, default=15, help="Titles per request (max safe for Gemini 500 RPD free tier)")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
@@ -220,12 +227,6 @@ def main() -> None:
             txts = select_balanced_reviews(ent.get("reviews") or [], max_chars=520)
             if txts:
                 rev_map[mid] = txts
-    al_supp = _load_json(AL_SUPP_PATH, {})
-    for mid, revs in (al_supp.get("reviews_by_mal") or {}).items():
-        if mid not in rev_map and isinstance(revs, list):
-            txts = select_balanced_reviews(revs, max_chars=520)
-            if txts:
-                rev_map[mid] = txts
     jikan_supp = _load_json(JIKAN_SUPP_PATH, {})
     if isinstance(jikan_supp, dict):
         for mid, revs in jikan_supp.items():
@@ -233,6 +234,12 @@ def main() -> None:
                 txts = select_balanced_reviews(revs, max_chars=520)
                 if txts:
                     rev_map[mid] = txts
+    al_supp = _load_json(AL_SUPP_PATH, {})
+    for mid, revs in (al_supp.get("reviews_by_mal") or {}).items():
+        if mid not in rev_map and isinstance(revs, list):
+            txts = select_balanced_reviews(revs, max_chars=520)
+            if txts:
+                rev_map[mid] = txts
 
     eligible = sorted(
         mid
@@ -248,7 +255,10 @@ def main() -> None:
 
     gem_cache: Dict[str, Dict[str, Optional[float]]] = _load_json(GEMINI_CACHE_PATH, {})
     pending = [mid for mid in sample_ids if mid not in gem_cache]
-    print(f"Inter-model ABSA audit: eligible={len(eligible)}, sample={len(sample_ids)}, cached={len(sample_ids)-len(pending)}, pending={len(pending)}")
+    print(
+        f"Inter-model ABSA audit: eligible={len(eligible)}, sample={len(sample_ids)}, "
+        f"cached={len(sample_ids)-len(pending)}, pending={len(pending)}, batch_size={max(1, args.batch_size)}"
+    )
 
     bs = max(1, args.batch_size)
     for i in range(0, len(pending), bs):
@@ -277,9 +287,11 @@ def main() -> None:
         for mid in batch:
             if mid in res:
                 gem_cache[mid] = res[mid]
-        GEMINI_CACHE_PATH.write_text(json.dumps(gem_cache, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp_gem = GEMINI_CACHE_PATH.with_suffix(".json.tmp")
+        tmp_gem.write_text(json.dumps(gem_cache, ensure_ascii=False, indent=2), encoding="utf-8")
+        os.replace(tmp_gem, GEMINI_CACHE_PATH)
         print(f"  Batch {i // bs + 1}/{(len(pending) + bs - 1) // bs}: got {len(res)}/{len(batch)} (total cached={len(gem_cache)})", flush=True)
-        time.sleep(0.5)
+        time.sleep(1.0 if bs >= 12 else 0.5)
 
     # Compute agreement stats
     axis_pairs: Dict[str, List[Tuple[float, float]]] = {k: [] for k in AXES}
