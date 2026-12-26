@@ -1,17 +1,23 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Layout from '../../layouts/Layout.astro';
 import ApiExplorer from '../../components/ApiExplorer.svelte';
-import catalogIndex from '../../../public/data/catalog_index.json';
+
+const catalogLitePath = path.resolve('public/data/catalog_lite.json');
+const catalogIndex: any[] = fs.existsSync(catalogLitePath) ? JSON.parse(fs.readFileSync(catalogLitePath, 'utf-8')) : [];
 
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 const siteOrigin = (import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '');
 const publicBase = basePrefix || (siteOrigin.includes('github.io') ? '/animetop' : '');
 const urlBase = `${siteOrigin}${publicBase}`;
-const options = catalogIndex.slice(0, 580).map((it: any) => ({
-  id: String(it.mal_id || it.id),
-  en: String(it.en || it.mal_id || it.id),
-  cqi: Number(it.cqi_rank ?? it.cqi ?? 0).toFixed(2),
-}));
+const options = catalogIndex
+  .filter((it: any) => Number(it.global_rank || 999999) <= 500 || String(it.mal_id || it.id) === '820')
+  .map((it: any) => ({
+    id: String(it.mal_id || it.id),
+    en: String(it.en || it.mal_id || it.id),
+    cqi: Number(it.cqi_rank ?? it.cqi ?? 0).toFixed(2),
+  }));
 const endpoints = [
   { method: 'GET', path: '/api/v1/index.json', desc: 'API metadata and endpoint index' },
   { method: 'GET', path: '/api/v1/openapi.json', desc: 'OpenAPI 3.1 machine-readable specification' },
@@ -24,7 +30,7 @@ const endpoints = [
   { method: 'GET', path: '/api/v1/east-lookup.json', desc: 'Bangumi / AniDB / Filmarks ID -> MAL ID lookup' },
   { method: 'GET', path: '/api/v1/anime/{mal_id}.json', desc: 'Full per-title profile (5D ABSA, East scores, timeline)' },
   { method: 'GET', path: '/badge/{mal_id}.svg', desc: 'Shields-style SVG rating badge' },
-  { method: 'GET', path: '/embed/{mal_id}/', desc: 'Responsive dark embed widget for iframe' },
+  { method: 'GET', path: '/embed/{mal_id}/', desc: 'Responsive dark embed widget for iframe (Top-500 All-Time)' },
   { method: 'GET', path: '/feed.xml', desc: 'RSS 2.0 feed of weekly movers & seasonal audits' },
   { method: 'GET', path: '/feed-gems.xml', desc: 'RSS 2.0 feed of Top-25 niche gems (<200K)' },
 ];

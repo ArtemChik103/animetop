@@ -2,6 +2,24 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.26.2] — 2026-12-26 (Tier-2 Speedup Pack)
+
+### Performance (Zero Formula / Ranking / Data Changes)
+- **Fast Astro Build (`5m33s` v1.26.0 / `4m36s` v1.26.1 → `1m04s` warm cache, `5.2×` faster!):**
+  - `astro.config.mjs`: added `prepareFastPublicDir()` (`.astro/public_build/`, hardlinking everything in `public/` except raw Git LFS `public/posters/` `582.9 MB`) during `astro build` only (`pnpm run dev` and `astro check` keep `public/` untouched). `Collecting build info` dropped **`2m25s → 247ms` (`587×` faster!)**.
+  - Extracted **`scripts/optimize_dist_posters.py`** (avoids Windows `ENAMETOOLONG` and keeps Python lintable): generates `dist/posters/*.webp` directly from `public/posters/*.jpg` + `.astro/webp_cache/` via `ThreadPoolExecutor(8)`, zero raw JPG copying/deletion.
+  - Added `toWebp` mode to `resolvePosterUrl()` in `src/utils/imageFallback.js` and wired it into `Layout.astro`, `anime/[id].astro`, `en/anime/[id].astro`, `embed/[id].astro`, and `en/embed/[id].astro` so SSR pages emit `.webp` natively — cutting post-build rewriting from **`14 915` files → `99/143` targeted data/api/hub files (`104×` fewer files walked!)**.
+  - Unified `src/pages/anime/[id].astro` with `en/anime/[id].astro` (reads `public/data/catalog_index.json` once instead of parsing all `83` collection JSONs / `47.2 MB`), replaced static ES imports of `anilist_staff_cache.json` and `absa_en_cache.json` with `globalThis`-cached `fs.readFileSync`, and switched `developers.astro` / `en/developers.astro` / `reading/[id].astro` / `en/reading/[id].astro` to `catalog_lite.json`.
+- **Slim Static Embeds (`17 954 → 10 292` pages, `−7 662` micro-pages):**
+  - Kept flagship static iframes for **Top-500 All-Time anime** (`embed/[id].astro`, `en/embed/[id].astro`, incl. `820`) and **Top-150 Reading** (`reading/embed/[id].astro`, `en/reading/embed/[id].astro`, incl. `31706`), while SVG badges remain generated for all `3 704` anime + `777` reading titles. Updated `developers.astro`, `en/developers.astro`, and `anime/[id].astro` / `en/anime/[id].astro` so non-Top-500 pages show only the SVG badge snippet (zero dead iframe URLs).
+- **Compressed & Parallel OG Cards (`dist/og`: `353.8 MB → 241.0 MB`, `−32%`!):**
+  - `scripts/generate_og_cards.py`: switched `1200×630` card JPEGs to `quality=58, optimize=True, progressive=True` (banners `q=72` progressive), bumped cache key with `"q": 58`, and parallelized cold rendering with `ThreadPoolExecutor(8)` + thread-local FreeType font cache.
+- **Incremental Collection Builds & Honest Threading Benchmark:**
+  - Added `--ids <id1,id2,...>` incremental mode to `scripts/build_all_collections.py` (**`20.4s`** for single-collection rebuild vs `~398s` full — **`19.5×` faster!**).
+  - Full benchmark proved `ThreadPoolExecutor(8)` suffered CPython GIL contention on CPU-bound `enrich_dataset()` (`470.2s` vs `397.6s` sequential), so full builds reverted to clean sequential (`0.0000` ranking drift across all 83 collections).
+- **Faster Vectorized Audits (`run_all_audits.py`: `46.3s → 29.3s`, `~29×` faster than `~850s` serial!):**
+  - Chunked `scipy.stats.rankdata(..., axis=1)` + `ThreadPoolExecutor` across CV/slices in `scripts/run_shrinkage_audit.py` (`41.2s → 22.6s`), `scripts/run_signal_dilution_audit.py` (`32.4s → 13.2s`), `src/animetop/core/validation.py` (`run_oot_ablation.py` `34.8s → 24.5s`), `scripts/run_eb_vs_curator_audit.py` (`17.0s → 12.9s`), `scripts/run_affine_absa_cv.py` (`21.5s → 9.2s`), and `scripts/run_absa_weight_sweep.py` (`14.6s → 8.1s`). Verified exact matches on `shrinkage`, `signal_dilution`, `oot_ablation`, and `eb_vs_curator` (and benign `0.0001` tie-tolerance diff in the two ABSA CV bootstrap CIs).
+
 ## [v1.26.1] — 2026-12-26 (Speedup Pack)
 
 ### Performance (Zero Formula / Data / UI Changes)

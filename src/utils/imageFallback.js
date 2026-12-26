@@ -71,19 +71,24 @@ export function getPosterPlaceholder(title = 'Anime', genre = 'Default', studio 
 /**
  * Idempotently resolves a local poster path under any deployment basePrefix.
  * Prevents double prefixing like `/animetop/animetop/posters/...`.
+ * When `toWebp` is true, rewrites local `/posters/*.jpg` paths to `.webp` for production builds.
  * @param {string | undefined | null} raw
  * @param {string} [basePrefix='']
+ * @param {boolean} [toWebp=false]
  * @returns {string}
  */
-export function resolvePosterUrl(raw, basePrefix = '') {
+export function resolvePosterUrl(raw, basePrefix = '', toWebp = false) {
   const s = String(raw || '').trim();
   if (!s) return '';
   if (/^https?:\/\//i.test(s) || s.startsWith('data:')) return s;
   const cleanBase = String(basePrefix || '').replace(/\/+$/, '');
-  if (!cleanBase) return s;
-  if (s.startsWith(`${cleanBase}/`)) return s;
-  if (s.startsWith('/posters/')) return `${cleanBase}${s}`;
-  return s;
+  const isLocalPoster =
+    s.startsWith('/posters/') || (Boolean(cleanBase) && s.startsWith(`${cleanBase}/posters/`));
+  const normalized = toWebp && isLocalPoster ? s.replace(/\.jpg$/i, '.webp') : s;
+  if (!cleanBase) return normalized;
+  if (normalized.startsWith(`${cleanBase}/`)) return normalized;
+  if (normalized.startsWith('/posters/')) return `${cleanBase}${normalized}`;
+  return normalized;
 }
 
 /**

@@ -3,10 +3,12 @@ import readingCatalog from '../../../../../public/data/reading_catalog.json';
 import '../../../../styles/global.css';
 
 export function getStaticPaths() {
-  return (readingCatalog as any[]).map((item) => ({
-    params: { id: String(item.id) },
-    props: { item },
-  }));
+  return (readingCatalog as any[])
+    .filter((item) => Number(item.global_rank || 999999) <= 150 || String(item.id) === '31706')
+    .map((item) => ({
+      params: { id: String(item.id) },
+      props: { item },
+    }));
 }
 
 const { item } = Astro.props as { item: any };

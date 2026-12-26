@@ -13,6 +13,7 @@ Writes data/shrinkage_audit_report.json and public/data/shrinkage_audit_report.j
 
 from __future__ import annotations
 
+import concurrent.futures
 import json
 import math
 import os
@@ -44,6 +45,15 @@ def _spearman(x: np.ndarray, y: np.ndarray) -> float:
     return float((rx * ry).sum() / den) if den > 1e-12 else 0.0
 
 
+def _spearman_preranked(x: np.ndarray, ry_centered: np.ndarray, ny: float) -> float:
+    if len(x) < 6 or ny <= 1e-12:
+        return 0.0
+    rx = _rankdata(x)
+    rx -= rx.mean()
+    den = float(np.sqrt(float(np.dot(rx, rx)) * ny))
+    return float(np.dot(rx, ry_centered) / den) if den > 1e-12 else 0.0
+
+
 def _bootstrap_pair(
     base: np.ndarray,
     cand: np.ndarray,
@@ -56,21 +66,22 @@ def _bootstrap_pair(
     r_cand = _spearman(cand, target)
     rng = np.random.default_rng(seed)
     deltas = np.empty(n_boot, dtype=float)
-    for b in range(n_boot):
-        idx = rng.integers(0, n, size=n)
-        rt = _scipy_rankdata(target[idx])
-        rt -= rt.mean()
-        nt = float(np.dot(rt, rt))
-        if nt <= 1e-12:
-            deltas[b] = 0.0
-            continue
-        rc = _scipy_rankdata(cand[idx])
-        rc -= rc.mean()
-        rb = _scipy_rankdata(base[idx])
-        rb -= rb.mean()
-        dc = float(np.sqrt(np.dot(rc, rc) * nt))
-        db = float(np.sqrt(np.dot(rb, rb) * nt))
-        deltas[b] = (float(np.dot(rc, rt) / dc) if dc > 1e-12 else 0.0) - (float(np.dot(rb, rt) / db) if db > 1e-12 else 0.0)
+    chunk = 250
+    for start in range(0, n_boot, chunk):
+        end = min(n_boot, start + chunk)
+        idx = rng.integers(0, n, size=(end - start, n))
+        rt = _scipy_rankdata(target[idx], axis=1)
+        rt -= rt.mean(axis=1, keepdims=True)
+        nt = np.sum(rt * rt, axis=1)
+        rc = _scipy_rankdata(cand[idx], axis=1)
+        rc -= rc.mean(axis=1, keepdims=True)
+        rb = _scipy_rankdata(base[idx], axis=1)
+        rb -= rb.mean(axis=1, keepdims=True)
+        dc = np.sqrt(np.sum(rc * rc, axis=1) * nt)
+        db = np.sqrt(np.sum(rb * rb, axis=1) * nt)
+        rho_c = np.where((nt > 1e-12) & (dc > 1e-12), np.sum(rc * rt, axis=1) / np.where(dc > 1e-12, dc, 1.0), 0.0)
+        rho_b = np.where((nt > 1e-12) & (db > 1e-12), np.sum(rb * rt, axis=1) / np.where(db > 1e-12, db, 1.0), 0.0)
+        deltas[start:end] = np.where(nt > 1e-12, rho_c - rho_b, 0.0)
     deltas.sort()
     lo = float(deltas[int(0.025 * n_boot)])
     hi = float(deltas[int(0.975 * n_boot)])
@@ -107,11 +118,14 @@ def _k_fold_cv(
         val_idx = set(folds[fi])
         train_rows = [rows[i] for i in range(len(rows)) if i not in val_idx]
         tr_east = np.array([r["east"] for r in train_rows], dtype=float)
+        tr_ry = _rankdata(tr_east)
+        tr_ry -= tr_ry.mean()
+        tr_ny = float(np.dot(tr_ry, tr_ry))
         best_k = k_grid[0]
         best_r = -9.0
         for kv in k_grid:
             tr_pred = np.array([r["west"] + weight_fn(r, kv) * r["rev"] for r in train_rows], dtype=float)
-            rv = _spearman(tr_pred, tr_east)
+            rv = _spearman_preranked(tr_pred, tr_ry, tr_ny)
             if rv > best_r:
                 best_r = rv
                 best_k = kv
@@ -236,13 +250,27 @@ def main() -> None:
         age_fac = 0.55 + 0.45 * (age / (age + 3.0))
         return m_fac * r_fac * age_fac
 
-    cv_scalar = _k_fold_cv(rows, w_scalar, [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2])
-    cv_members = _k_fold_cv(rows, w_members, [25_000, 50_000, 100_000, 150_000, 250_000, 400_000, 600_000])
-    cv_conf = _k_fold_cv(rows, w_conf_power, [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0])
-    cv_mem_east = _k_fold_cv(rows, w_members_east, [0, 50_000, 100_000, 150_000, 250_000, 400_000])
-    cv_log_eb = _k_fold_cv(rows, w_log_eb, [0.0, 0.5, 1.0, 1.5, 2.0, 3.0])
-    cv_2d_eb = _k_fold_cv(rows, w_2d_eb_neff, [1.0, 3.0, 6.0, 10.0, 16.0, 24.0])
-    cv_3d_age = _k_fold_cv(rows, w_3d_age_volume, [1.0, 3.0, 6.0, 10.0, 16.0, 24.0])
+    cv_tasks: Dict[str, tuple[Callable[[Dict[str, Any], float], float], List[float]]] = {
+        "scalar": (w_scalar, [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2]),
+        "members": (w_members, [25_000, 50_000, 100_000, 150_000, 250_000, 400_000, 600_000]),
+        "conf": (w_conf_power, [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0]),
+        "mem_east": (w_members_east, [0, 50_000, 100_000, 150_000, 250_000, 400_000]),
+        "log_eb": (w_log_eb, [0.0, 0.5, 1.0, 1.5, 2.0, 3.0]),
+        "2d_eb": (w_2d_eb_neff, [1.0, 3.0, 6.0, 10.0, 16.0, 24.0]),
+        "3d_age": (w_3d_age_volume, [1.0, 3.0, 6.0, 10.0, 16.0, 24.0]),
+    }
+    cv_results: Dict[str, Dict[str, Any]] = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(len(cv_tasks), os.cpu_count() or 4)) as pool:
+        futs = {k: pool.submit(_k_fold_cv, rows, fn, grid) for k, (fn, grid) in cv_tasks.items()}
+        for k, fut in futs.items():
+            cv_results[k] = fut.result()
+    cv_scalar = cv_results["scalar"]
+    cv_members = cv_results["members"]
+    cv_conf = cv_results["conf"]
+    cv_mem_east = cv_results["mem_east"]
+    cv_log_eb = cv_results["log_eb"]
+    cv_2d_eb = cv_results["2d_eb"]
+    cv_3d_age = cv_results["3d_age"]
 
     # Baseline West vs Flat across full pool
     w_all = np.array([r["west"] for r in rows], dtype=float)

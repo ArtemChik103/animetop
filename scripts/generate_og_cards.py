@@ -5,9 +5,11 @@ Uses Pillow with graceful font fallback for both Linux CI and Windows.
 
 from __future__ import annotations
 
+import concurrent.futures
 import json
 import os
 import sys
+import threading
 from typing import Any, Dict, List, Optional
 
 from PIL import Image, ImageDraw, ImageFont
@@ -187,7 +189,7 @@ def _draw_poster_card(
         else:
             draw.text((bx0 + bar_w + 14, y0 - 2), "—", font=f_sm, fill=(100, 116, 139))
 
-    img.save(out_path, "JPEG", quality=82, optimize=True)
+    img.save(out_path, "JPEG", quality=58, optimize=True, progressive=True)
 
 
 def _draw_reading_card(
@@ -279,7 +281,7 @@ def _draw_reading_card(
         )
     elif item.get("drop_rate") is not None:
         draw.text((rx, 502), f"Drop Rate: {float(item['drop_rate']) * 100:.1f}%", font=f_sm, fill=(203, 213, 225))
-    img.save(out_path, "JPEG", quality=82, optimize=True)
+    img.save(out_path, "JPEG", quality=58, optimize=True, progressive=True)
 
 
 def _draw_banner_card(title: str, subtitle: str, badge: str, stats: List[tuple[str, str]], out_path: str) -> None:
@@ -306,7 +308,7 @@ def _draw_banner_card(title: str, subtitle: str, badge: str, stats: List[tuple[s
         draw.text((x0 + 22, by + 24), lbl, font=f_lbl, fill=(148, 163, 184))
         draw.text((x0 + 22, by + 56), val, font=f_big, fill=(165, 180, 252))
 
-    img.save(out_path, "JPEG", quality=85, optimize=True)
+    img.save(out_path, "JPEG", quality=72, optimize=True, progressive=True)
 
 
 def main() -> None:
@@ -372,14 +374,23 @@ def main() -> None:
         os.path.join(og_dir, "franchises.jpg"),
     )
 
-    f_badge = _load_font(16, bold=True)
-    f_title = _load_font(38, bold=True)
-    f_sub = _load_font(22, bold=False)
-    f_big = _load_font(36, bold=True)
-    f_lbl = _load_font(13, bold=True)
-    f_sm = _load_font(16, bold=False)
+    tl = threading.local()
 
-    # Incremental SHA-256 cached OG card generation for fast rebuilds
+    def _get_fonts() -> tuple[Any, Any, Any, Any, Any, Any]:
+        cached_f = getattr(tl, "fonts", None)
+        if cached_f is None:
+            cached_f = (
+                _load_font(16, bold=True),
+                _load_font(38, bold=True),
+                _load_font(22, bold=False),
+                _load_font(36, bold=True),
+                _load_font(13, bold=True),
+                _load_font(16, bold=False),
+            )
+            tl.fonts = cached_f
+        return cached_f
+
+    # Incremental SHA-256 cached OG card generation (parallelized for cold rebuilds)
     cache_index_path = os.path.join(cache_dir, "index.json")
     try:
         cache_idx: Dict[str, str] = json.load(open(cache_index_path, encoding="utf-8")) if os.path.exists(cache_index_path) else {}
@@ -387,9 +398,9 @@ def main() -> None:
         cache_idx = {}
     force_all = "--force" in sys.argv
     only_missing = "--missing" in sys.argv
-    generated = 0
-    reused = 0
     new_idx: Dict[str, str] = {}
+    todo_anime: List[tuple[Dict[str, Any], str, str]] = []
+    reused = 0
 
     for it in catalog:
         mid = str(it.get("mal_id") or it.get("id") or "")
@@ -408,6 +419,7 @@ def main() -> None:
                 p_sig = f"{st.st_size}:{int(st.st_mtime)}"
         payload_sig = {
             "v": pkg_ver,
+            "q": 58,
             "en": it.get("en"),
             "ru": it.get("ru"),
             "st": it.get("studio"),
@@ -428,11 +440,22 @@ def main() -> None:
             shutil.copy2(cached, out)
             reused += 1
             continue
-        it_copy = dict(it)
+        todo_anime.append((it, out, cached))
+
+    def _render_anime_one(task: tuple[Dict[str, Any], str, str]) -> int:
+        it_row, out_p, cached_p = task
+        f_b, f_t, f_s, f_bg, f_l, f_sm_ = _get_fonts()
+        it_copy = dict(it_row)
         it_copy["_pkg_ver"] = pkg_ver
-        _draw_poster_card(it_copy, out, f_badge, f_title, f_sub, f_big, f_lbl, f_sm)
-        shutil.copy2(out, cached)
-        generated += 1
+        _draw_poster_card(it_copy, out_p, f_b, f_t, f_s, f_bg, f_l, f_sm_)
+        shutil.copy2(out_p, cached_p)
+        return 1
+
+    workers = min(8, os.cpu_count() or 4)
+    generated = 0
+    if todo_anime:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            generated = sum(pool.map(_render_anime_one, todo_anime))
     with open(cache_index_path + ".tmp", "w", encoding="utf-8") as cf:
         json.dump(new_idx, cf, separators=(",", ":"))
     os.replace(cache_index_path + ".tmp", cache_index_path)
@@ -466,6 +489,7 @@ def main() -> None:
         except Exception:
             r_cache_idx = {}
         r_new_idx: Dict[str, str] = {}
+        todo_reading: List[tuple[Dict[str, Any], str, str, str]] = []
         for rit in reading_items:
             rid = str(rit.get("id") or "")
             if not rid:
@@ -482,6 +506,7 @@ def main() -> None:
                 rp_sig = f"{st.st_size}:{int(st.st_mtime)}"
             r_payload = {
                 "v": pkg_ver,
+                "q": 58,
                 "en": rit.get("en"),
                 "ru": rit.get("ru"),
                 "cat": rit.get("reading_category"),
@@ -498,9 +523,18 @@ def main() -> None:
                 shutil.copy2(r_cached, r_out)
                 r_reused += 1
                 continue
-            _draw_reading_card(rit, r_out, rp_file, pkg_ver, f_badge, f_title, f_sub, f_big, f_lbl, f_sm)
-            shutil.copy2(r_out, r_cached)
-            r_generated += 1
+            todo_reading.append((rit, r_out, r_cached, rp_file))
+
+        def _render_reading_one(task: tuple[Dict[str, Any], str, str, str]) -> int:
+            r_row, ro, rc, rpf = task
+            f_b, f_t, f_s, f_bg, f_l, f_sm_ = _get_fonts()
+            _draw_reading_card(r_row, ro, rpf, pkg_ver, f_b, f_t, f_s, f_bg, f_l, f_sm_)
+            shutil.copy2(ro, rc)
+            return 1
+
+        if todo_reading:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                r_generated = sum(pool.map(_render_reading_one, todo_reading))
         with open(r_idx_path + ".tmp", "w", encoding="utf-8") as cf:
             json.dump(r_new_idx, cf, separators=(",", ":"))
         os.replace(r_idx_path + ".tmp", r_idx_path)

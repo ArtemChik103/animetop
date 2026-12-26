@@ -1,11 +1,16 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Layout from '../../../layouts/Layout.astro';
 import readingCatalog from '../../../../public/data/reading_catalog.json';
-import catalogIndex from '../../../../public/data/catalog_index.json';
 
-const ACTIVE_ANIME_IDS = ((globalThis as any).__animetopActiveIds ??= new Set(
-  (catalogIndex as any[]).map((x) => String(x.mal_id))
-)) as Set<string>;
+const _gREn = globalThis as any;
+if (!_gREn.__animetopActiveIds) {
+  const lp = path.resolve('public/data/catalog_lite.json');
+  const arr = fs.existsSync(lp) ? JSON.parse(fs.readFileSync(lp, 'utf-8')) : [];
+  _gREn.__animetopActiveIds = new Set((arr as any[]).map((x) => String(x.mal_id || x.id)));
+}
+const ACTIVE_ANIME_IDS = _gREn.__animetopActiveIds as Set<string>;
 
 export async function getStaticPaths() {
   return (readingCatalog as any[]).map((item) => ({

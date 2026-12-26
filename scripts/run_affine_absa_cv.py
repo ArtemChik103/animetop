@@ -13,6 +13,9 @@ import random
 import sys
 from typing import Any, Dict, List, Tuple
 
+import numpy as np
+from scipy.stats import rankdata as _scipy_rankdata
+
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG_PATH = os.path.join(BASE_DIR, "public", "data", "catalog_index.json")
 QWEN_PATH = os.path.join(BASE_DIR, "data", "absa_llm_cache.json")
@@ -65,20 +68,37 @@ def _fit_affine(src: List[float], dst: List[float]) -> Tuple[float, float]:
 def _pair_bootstrap_diff(base_x: List[float], cand_x: List[float], y: List[float], n_boot: int = 1000, seed: int = 42) -> Dict[str, Any]:
     rng = random.Random(seed)
     n = len(y)
-    diffs = []
-    for _ in range(n_boot):
-        idx = [rng.randrange(n) for _ in range(n)]
-        rb = _spearman([base_x[i] for i in idx], [y[i] for i in idx])
-        rc = _spearman([cand_x[i] for i in idx], [y[i] for i in idx])
-        diffs.append(rc - rb)
-    diffs.sort()
-    p_gt = sum(1 for d in diffs if d > 0) / float(n_boot)
+    bx = np.asarray(base_x, dtype=float)
+    cx = np.asarray(cand_x, dtype=float)
+    ya = np.asarray(y, dtype=float)
+    idx_all = np.fromiter((rng.randrange(n) for _ in range(n_boot * n)), dtype=np.intp, count=n_boot * n).reshape(n_boot, n)
+    diffs_arr = np.empty(n_boot, dtype=float)
+    chunk = 250
+    for start in range(0, n_boot, chunk):
+        end = min(n_boot, start + chunk)
+        idx = idx_all[start:end]
+        ry = _scipy_rankdata(ya[idx], axis=1)
+        ry -= ry.mean(axis=1, keepdims=True)
+        ny = np.sum(ry * ry, axis=1)
+        rb = _scipy_rankdata(bx[idx], axis=1)
+        rb -= rb.mean(axis=1, keepdims=True)
+        rc = _scipy_rankdata(cx[idx], axis=1)
+        rc -= rc.mean(axis=1, keepdims=True)
+        db = np.sqrt(np.sum(rb * rb, axis=1) * ny)
+        dc = np.sqrt(np.sum(rc * rc, axis=1) * ny)
+        rho_c = np.where((ny > 1e-12) & (dc > 1e-12), np.sum(rc * ry, axis=1) / np.where(dc > 1e-12, dc, 1.0), 0.0)
+        rho_b = np.where((ny > 1e-12) & (db > 1e-12), np.sum(rb * ry, axis=1) / np.where(db > 1e-12, db, 1.0), 0.0)
+        diffs_arr[start:end] = np.where(ny > 1e-12, rho_c - rho_b, 0.0)
+    diffs_arr.sort()
+    p_gt = float(np.mean(diffs_arr > 0.0))
+    lo = float(diffs_arr[int(0.025 * n_boot)])
+    hi = float(diffs_arr[int(0.975 * n_boot)])
     return {
         "delta_rho": round(_spearman(cand_x, y) - _spearman(base_x, y), 4),
-        "ci95_low": round(diffs[int(0.025 * n_boot)], 4),
-        "ci95_high": round(diffs[int(0.975 * n_boot)], 4),
+        "ci95_low": round(lo, 4),
+        "ci95_high": round(hi, 4),
         "p_gt_zero": round(p_gt, 4),
-        "sig95": diffs[int(0.025 * n_boot)] > 0,
+        "sig95": lo > 0,
     }
 
 

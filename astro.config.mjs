@@ -8,10 +8,45 @@ import tailwindcss from '@tailwindcss/vite';
 
 const BASE = (process.env.ASTRO_BASE || '/').replace(/\/+$/, '');
 const BASE_PREFIX = BASE ? `${BASE}` : '';
+const IS_ASTRO_BUILD = process.argv.includes('build');
 
 /**
- * Prunes unreferenced candidate posters in dist/posters/, strips duplicate dist JSON,
- * and converts active dist posters to WebP while rewriting dist references.
+ * Mirrors public/ into .astro/public_build/ excluding public/posters/ (583 MB raw JPGs in Git LFS)
+ * so Astro build never copies and deletes 3,700+ raw JPEGs before writing dist/posters/*.webp.
+ * Dev server and `astro check` keep using public/ untouched.
+ */
+function prepareFastPublicDir() {
+  const srcRoot = path.resolve('public');
+  const dstRoot = path.resolve('.astro', 'public_build');
+  fs.rmSync(dstRoot, { recursive: true, force: true });
+  fs.mkdirSync(dstRoot, { recursive: true });
+  const copyTree = (srcDir, dstDir, isRoot) => {
+    for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+      if (isRoot && entry.name === 'posters') continue;
+      const s = path.join(srcDir, entry.name);
+      const d = path.join(dstDir, entry.name);
+      if (entry.isDirectory()) {
+        fs.mkdirSync(d, { recursive: true });
+        copyTree(s, d, false);
+      } else {
+        try {
+          fs.linkSync(s, d);
+        } catch {
+          fs.copyFileSync(s, d);
+        }
+      }
+    }
+  };
+  copyTree(srcRoot, dstRoot, true);
+  return dstRoot;
+}
+
+const BUILD_PUBLIC_DIR = IS_ASTRO_BUILD ? prepareFastPublicDir() : 'public';
+
+/**
+ * Builds active dist/posters/*.webp directly from public/posters/*.jpg + .astro/webp_cache/,
+ * strips duplicate dist JSON, and rewrites only data/api/hub references (HTML /anime & /embed
+ * templates emit .webp natively at SSR time via resolvePosterUrl).
  */
 function optimizeDistAssets() {
   return {
@@ -20,8 +55,9 @@ function optimizeDistAssets() {
       'astro:build:done': ({ dir }) => {
         const distDir = fileURLToPath(dir);
         const publicCollDir = path.resolve('public/data/collections');
+        const srcPostersDir = path.resolve('public/posters');
         const distPostersDir = path.join(distDir, 'posters');
-        if (!fs.existsSync(publicCollDir) || !fs.existsSync(distPostersDir)) return;
+        if (!fs.existsSync(publicCollDir) || !fs.existsSync(srcPostersDir)) return;
 
         const usedFiles = new Set();
         for (const fname of fs.readdirSync(publicCollDir)) {
@@ -35,8 +71,10 @@ function optimizeDistAssets() {
           }
         }
 
+        fs.mkdirSync(distPostersDir, { recursive: true });
         for (const fname of fs.readdirSync(distPostersDir)) {
-          if (!usedFiles.has(fname)) {
+          const stemJpg = fname.replace(/\.webp$/i, '.jpg');
+          if (!usedFiles.has(fname) && !usedFiles.has(stemJpg)) {
             fs.rmSync(path.join(distPostersDir, fname), { force: true });
           }
         }
@@ -46,89 +84,58 @@ function optimizeDistAssets() {
           fs.rmSync(dupDistJson, { force: true });
         }
 
-        // Convert active dist JPEG posters to compact WebP via Pillow (SHA-256 cached in .astro/webp_cache/) and update dist refs.
-        // Idempotent regex strips any existing BASE_PREFIX occurrences so /animetop/posters/*.jpg never becomes /animetop/animetop/posters/*.webp.
+        // Convert active source JPEG posters straight to dist/posters/*.webp via Pillow + ThreadPoolExecutor + SHA-256 cache.
+        // SSR routes (/anime, /en/anime, /embed, /en/embed, Layout preload) emit .webp natively, so only data/api/hub files are rewritten.
         const posterPrefix = `${BASE_PREFIX}/posters/`;
         const webpCacheDir = path.resolve('.astro/webp_cache');
+        const usedJsonPath = path.resolve('.astro/used_posters.json');
+        fs.mkdirSync(path.dirname(usedJsonPath), { recursive: true });
+        fs.writeFileSync(usedJsonPath, JSON.stringify(Array.from(usedFiles)), 'utf-8');
         let webpConverted = false;
         try {
-          const pyScript = [
-            'import glob, hashlib, json, os, re, shutil',
-            'from PIL import Image',
-            `dist_dir = ${JSON.stringify(distDir)}`,
-            `pdir = ${JSON.stringify(distPostersDir)}`,
-            `cdir = ${JSON.stringify(webpCacheDir)}`,
-            `base_pref = ${JSON.stringify(BASE_PREFIX)}`,
-            `prefix = ${JSON.stringify(posterPrefix)}`,
-            'os.makedirs(cdir, exist_ok=True)',
-            'converted = set()',
-            'reused = 0',
-            'for p in glob.glob(os.path.join(pdir, "*.jpg")):',
-            '    stem = os.path.splitext(os.path.basename(p))[0]',
-            '    out = os.path.splitext(p)[0] + ".webp"',
-            '    try:',
-            '        h = hashlib.sha256(open(p, "rb").read()).hexdigest()[:16]',
-            '        cached = os.path.join(cdir, f"{stem}_{h}.webp")',
-            '        if os.path.exists(cached):',
-            '            shutil.copy2(cached, out)',
-            '            reused += 1',
-            '        else:',
-            '            with Image.open(p) as im:',
-            '                im.convert("RGB").save(out, "WEBP", quality=82, method=4)',
-            '            shutil.copy2(out, cached)',
-            '        os.remove(p)',
-            '        converted.add(stem)',
-            '    except Exception as exc:',
-            '        print(f"WARN: WebP conversion failed for {p}: {exc}")',
-            'if converted:',
-            '    pref_pat = f"(?:{re.escape(base_pref)})*" if base_pref else ""',
-            '    rx = re.compile(pref_pat + r"/posters/([^/\\\"\\\'\\s<>)]+)\\.jpg")',
-            '    def _repl(m):',
-            '        stem = m.group(1)',
-            '        return (prefix + stem + ".webp") if stem in converted else m.group(0)',
-            '    skip_dirs = {"posters", "og", "posters_reading"}',
-            '    targets = []',
-            '    for root, dirs, files in os.walk(dist_dir):',
-            '        dirs[:] = [d for d in dirs if d not in skip_dirs]',
-            '        for fn in files:',
-            '            if fn.endswith((".html", ".json", ".js", ".xml")):',
-            '                targets.append(os.path.join(root, fn))',
-            '    rewritten = 0',
-            '    for fpath in targets:',
-            '        try:',
-            '            txt = open(fpath, "r", encoding="utf-8").read()',
-            '            if "/posters/" not in txt:',
-            '                continue',
-            '            new_txt = rx.sub(_repl, txt)',
-            '            if new_txt != txt:',
-            '                open(fpath, "w", encoding="utf-8").write(new_txt)',
-            '                rewritten += 1',
-            '        except Exception:',
-            '            pass',
-            '    print(f"[optimizeDistAssets] Prepared {len(converted)} WebP posters ({reused} cached); rewrote {rewritten} dist files.")',
-          ].join('\n');
-          execFileSync('python', ['-c', pyScript], { stdio: 'inherit' });
+          execFileSync(
+            'python',
+            [
+              path.resolve('scripts/optimize_dist_posters.py'),
+              distDir,
+              srcPostersDir,
+              webpCacheDir,
+              BASE_PREFIX,
+              usedJsonPath,
+            ],
+            { stdio: 'inherit' }
+          );
           webpConverted = true;
         } catch (err) {
-          console.warn('[optimizeDistAssets] Pillow unavailable; keeping pruned .jpg posters:', err?.message || err);
+          console.warn('[optimizeDistAssets] Pillow unavailable; copying active .jpg posters:', err?.message || err);
+        } finally {
+          fs.rmSync(usedJsonPath, { force: true });
         }
-        if (!webpConverted && BASE_PREFIX) {
-          const escBase = BASE_PREFIX.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          const rx = new RegExp(`(?:${escBase})*/posters/([^"'\\s<>)]+\\.jpg)`, 'g');
-          const walk = (dirPath) => {
-            for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
-              const full = path.join(dirPath, entry.name);
-              if (entry.isDirectory()) {
-                walk(full);
-              } else if (/\.(html|json|js|xml)$/.test(entry.name)) {
-                const txt = fs.readFileSync(full, 'utf-8');
-                if (!txt.includes('/posters/')) continue;
-                const next = txt.replace(rx, `${posterPrefix}$1`);
-                if (next !== txt) fs.writeFileSync(full, next, 'utf-8');
-              }
+        if (!webpConverted) {
+          for (const fname of usedFiles) {
+            const src = path.join(srcPostersDir, fname);
+            if (fs.existsSync(src)) {
+              fs.copyFileSync(src, path.join(distPostersDir, fname));
             }
-          };
-          walk(distDir);
+          }
+          if (BASE_PREFIX) {
+            const escBase = BASE_PREFIX.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const rx = new RegExp(`(?:${escBase})*/posters/([^"'\\s<>)]+\\.jpg)`, 'g');
+            const walk = (dirPath) => {
+              for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+                const full = path.join(dirPath, entry.name);
+                if (entry.isDirectory()) {
+                  walk(full);
+                } else if (/\.(html|json|js|xml)$/.test(entry.name)) {
+                  const txt = fs.readFileSync(full, 'utf-8');
+                  if (!txt.includes('/posters/')) continue;
+                  const next = txt.replace(rx, `${posterPrefix}$1`);
+                  if (next !== txt) fs.writeFileSync(full, next, 'utf-8');
+                }
+              }
+            };
+            walk(distDir);
+          }
         }
 
         // Emit Static JSON API v1 directly into dist/api/v1/ (zero git bloat!)
@@ -537,6 +544,7 @@ function optimizeDistAssets() {
 // https://astro.build/config
 export default defineConfig({
   base: process.env.ASTRO_BASE || '/',
+  publicDir: BUILD_PUBLIC_DIR,
   integrations: [svelte(), optimizeDistAssets()],
   output: 'static',
   server: {

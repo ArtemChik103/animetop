@@ -2,15 +2,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import '../../../styles/global.css';
+import { resolvePosterUrl } from '../../../utils/imageFallback.js';
 
 export function getStaticPaths() {
   const catalogPath = path.resolve('public/data/catalog_index.json');
   if (!fs.existsSync(catalogPath)) return [];
   const items = JSON.parse(fs.readFileSync(catalogPath, 'utf-8'));
-  return items.map((anime: any) => ({
-    params: { id: String(anime.mal_id || anime.id) },
-    props: { anime },
-  }));
+  return items
+    .filter((anime: any) => Number(anime.global_rank || 999999) <= 500 || String(anime.mal_id || anime.id) === '820')
+    .map((anime: any) => ({
+      params: { id: String(anime.mal_id || anime.id) },
+      props: { anime },
+    }));
 }
 
 const { anime } = Astro.props;
@@ -21,9 +24,7 @@ const cqiRank = Number(anime.cqi_rank ?? anime.cqi ?? 0);
 const mal = Number(anime.mal_score ?? 0);
 const delta = Number(anime.delta ?? (cqiRank - mal));
 const poster = String(anime.poster || '');
-const resolvedPoster = poster && poster.startsWith('/posters/') && (!basePrefix || !poster.startsWith(`${basePrefix}/`))
-  ? `${basePrefix}${poster}`
-  : poster;
+const resolvedPoster = resolvePosterUrl(poster, basePrefix, import.meta.env.PROD);
 const dims = [
   ['Plot', anime.aspects?.plot],
   ['Anim', anime.aspects?.animation],

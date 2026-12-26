@@ -20,6 +20,9 @@ import random
 import sys
 from typing import Any, Dict, List
 
+import numpy as np
+from scipy.stats import rankdata as _scipy_rankdata
+
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG_PATH = os.path.join(BASE_DIR, "public", "data", "catalog_index.json")
 QWEN_PATH = os.path.join(BASE_DIR, "data", "absa_llm_cache.json")
@@ -136,25 +139,42 @@ def main() -> None:
     rng_b = random.Random(123)
     w_star = float(best_bal["w_gemini"])
     n_all = len(y_rev)
-    boot_diffs_rev: List[float] = []
-    boot_diffs_bal: List[float] = []
+    n_boot = 500
     east_indices = [i for i, m in enumerate(east_mask) if m]
     n_e = len(east_indices)
     pos_map = {orig_i: pos for pos, orig_i in enumerate(east_indices)}
-    for _ in range(500):
-        idx = [rng_b.randrange(n_all) for _ in range(n_all)]
-        rb = _spearman([oof_scores[0.5][i] for i in idx], [y_rev[i] for i in idx])
-        rc = _spearman([oof_scores[w_star][i] for i in idx], [y_rev[i] for i in idx])
-        boot_diffs_rev.append(rc - rb)
-        idx_e = [east_indices[rng_b.randrange(n_e)] for _ in range(n_e)]
-        sc_e_50 = [oof_scores[0.5][i] for i in idx_e]
-        sc_e_ws = [oof_scores[w_star][i] for i in idx_e]
-        y_e_b = [y_east[pos_map[i]] for i in idx_e]
-        eb50 = _spearman(sc_e_50, y_e_b)
-        ebws = _spearman(sc_e_ws, y_e_b)
-        boot_diffs_bal.append(0.5 * (rc + ebws) - 0.5 * (rb + eb50))
-    boot_diffs_rev.sort()
-    boot_diffs_bal.sort()
+    idx_all_mat = np.empty((n_boot, n_all), dtype=np.intp)
+    idx_e_mat = np.empty((n_boot, n_e), dtype=np.intp)
+    for b in range(n_boot):
+        idx_all_mat[b] = [rng_b.randrange(n_all) for _ in range(n_all)]
+        idx_e_mat[b] = [east_indices[rng_b.randrange(n_e)] for _ in range(n_e)]
+
+    def _batch_spearman(x_arr: np.ndarray, y_arr: np.ndarray, idx_mat: np.ndarray) -> np.ndarray:
+        out_r = np.empty(idx_mat.shape[0], dtype=float)
+        chunk = 250
+        for s in range(0, idx_mat.shape[0], chunk):
+            e = min(idx_mat.shape[0], s + chunk)
+            sl = idx_mat[s:e]
+            rx = _scipy_rankdata(x_arr[sl], axis=1)
+            rx -= rx.mean(axis=1, keepdims=True)
+            ry = _scipy_rankdata(y_arr[sl], axis=1)
+            ry -= ry.mean(axis=1, keepdims=True)
+            den = np.sqrt(np.sum(rx * rx, axis=1) * np.sum(ry * ry, axis=1))
+            out_r[s:e] = np.where(den > 1e-12, np.sum(rx * ry, axis=1) / np.where(den > 1e-12, den, 1.0), 0.0)
+        return out_r
+
+    sc50_arr = np.asarray(oof_scores[0.5], dtype=float)
+    scws_arr = np.asarray(oof_scores[w_star], dtype=float)
+    yr_arr = np.asarray(y_rev, dtype=float)
+    ye_full = np.zeros(n_all, dtype=float)
+    for oi, pos in pos_map.items():
+        ye_full[oi] = y_east[pos]
+    rb_all = _batch_spearman(sc50_arr, yr_arr, idx_all_mat)
+    rc_all = _batch_spearman(scws_arr, yr_arr, idx_all_mat)
+    eb50_all = _batch_spearman(sc50_arr, ye_full, idx_e_mat)
+    ebws_all = _batch_spearman(scws_arr, ye_full, idx_e_mat)
+    boot_diffs_rev = np.sort(rc_all - rb_all)
+    boot_diffs_bal = np.sort(0.5 * (rc_all + ebws_all) - 0.5 * (rb_all + eb50_all))
 
     bal_gain = round(best_bal["balanced_mean_rho"] - base_50["balanced_mean_rho"], 4)
     mal_leak_delta = round(best_bal["rho_mal_leakage"] - base_50["rho_mal_leakage"], 4)

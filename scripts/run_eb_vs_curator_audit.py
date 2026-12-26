@@ -14,6 +14,7 @@ Writes data/eb_vs_curator_report.json and public/data/eb_vs_curator_report.json.
 
 from __future__ import annotations
 
+import concurrent.futures
 import json
 import math
 import os
@@ -71,21 +72,22 @@ def _bootstrap_delta(base: np.ndarray, cand: np.ndarray, tgt: np.ndarray, n_boot
     rc = _spearman(cand, tgt)
     rng = np.random.default_rng(42)
     deltas = np.empty(n_boot, dtype=float)
-    for b in range(n_boot):
-        idx = rng.integers(0, n, size=n)
-        rk_t = _scipy_rankdata(tgt[idx])
-        rk_t -= rk_t.mean()
-        nt = float(np.dot(rk_t, rk_t))
-        if nt <= 1e-12:
-            deltas[b] = 0.0
-            continue
-        rk_c = _scipy_rankdata(cand[idx])
-        rk_c -= rk_c.mean()
-        rk_b = _scipy_rankdata(base[idx])
-        rk_b -= rk_b.mean()
-        dc = float(np.sqrt(np.dot(rk_c, rk_c) * nt))
-        db = float(np.sqrt(np.dot(rk_b, rk_b) * nt))
-        deltas[b] = (float(np.dot(rk_c, rk_t) / dc) if dc > 1e-12 else 0.0) - (float(np.dot(rk_b, rk_t) / db) if db > 1e-12 else 0.0)
+    chunk = 250
+    for start in range(0, n_boot, chunk):
+        end = min(n_boot, start + chunk)
+        idx = rng.integers(0, n, size=(end - start, n))
+        rk_t = _scipy_rankdata(tgt[idx], axis=1)
+        rk_t -= rk_t.mean(axis=1, keepdims=True)
+        nt = np.sum(rk_t * rk_t, axis=1)
+        rk_c = _scipy_rankdata(cand[idx], axis=1)
+        rk_c -= rk_c.mean(axis=1, keepdims=True)
+        rk_b = _scipy_rankdata(base[idx], axis=1)
+        rk_b -= rk_b.mean(axis=1, keepdims=True)
+        dc = np.sqrt(np.sum(rk_c * rk_c, axis=1) * nt)
+        db = np.sqrt(np.sum(rk_b * rk_b, axis=1) * nt)
+        rho_c = np.where((nt > 1e-12) & (dc > 1e-12), np.sum(rk_c * rk_t, axis=1) / np.where(dc > 1e-12, dc, 1.0), 0.0)
+        rho_b = np.where((nt > 1e-12) & (db > 1e-12), np.sum(rk_b * rk_t, axis=1) / np.where(db > 1e-12, db, 1.0), 0.0)
+        deltas[start:end] = np.where(nt > 1e-12, rho_c - rho_b, 0.0)
     deltas.sort()
     lo = float(deltas[int(0.025 * n_boot)])
     hi = float(deltas[int(0.975 * n_boot)])
@@ -189,15 +191,24 @@ def main() -> None:
             n_boot=2000,
         )
 
-    overall = _eval_slice(scored)
-    survival_5y = _eval_slice([r for r in scored if 0 < r["year"] <= 2021])
-    eras = {
-        "pre_2010": _eval_slice([r for r in scored if 0 < r["year"] < 2010]),
-        "era_2010s": _eval_slice([r for r in scored if 2010 <= r["year"] <= 2019]),
-        "era_2020_2024": _eval_slice([r for r in scored if 2020 <= r["year"] <= 2024]),
-        "era_2025_2026": _eval_slice([r for r in scored if r["year"] >= 2025]),
+    slice_inputs: Dict[str, List[Dict[str, Any]]] = {
+        "overall": scored,
+        "survival_5y": [r for r in scored if 0 < r["year"] <= 2021],
+        "pre_2010": [r for r in scored if 0 < r["year"] < 2010],
+        "era_2010s": [r for r in scored if 2010 <= r["year"] <= 2019],
+        "era_2020_2024": [r for r in scored if 2020 <= r["year"] <= 2024],
+        "era_2025_2026": [r for r in scored if r["year"] >= 2025],
+        "high": [r for r in scored if r["conf"] == "high"],
+        "medium": [r for r in scored if r["conf"] == "medium"],
+        "low": [r for r in scored if r["conf"] == "low"],
     }
-    by_conf = {c: _eval_slice([r for r in scored if r["conf"] == c]) for c in ("high", "medium", "low")}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(len(slice_inputs), os.cpu_count() or 4)) as pool:
+        futs = {k: pool.submit(_eval_slice, v) for k, v in slice_inputs.items()}
+        sr = {k: f.result() for k, f in futs.items()}
+    overall = sr["overall"]
+    survival_5y = sr["survival_5y"]
+    eras = {k: sr[k] for k in ("pre_2010", "era_2010s", "era_2020_2024", "era_2025_2026")}
+    by_conf = {c: sr[c] for c in ("high", "medium", "low")}
 
     # Honest promotion verdict
     promotes = bool(

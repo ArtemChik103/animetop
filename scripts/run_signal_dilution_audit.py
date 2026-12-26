@@ -15,6 +15,7 @@ Writes data/signal_dilution_report.json and public/data/signal_dilution_report.j
 
 from __future__ import annotations
 
+import concurrent.futures
 import json
 import os
 import sys
@@ -67,21 +68,22 @@ def _bootstrap_delta(
     r_wr = _spearman(west_rev, east)
     rng = np.random.default_rng(seed)
     deltas = np.empty(n_boot, dtype=float)
-    for b in range(n_boot):
-        idx = rng.integers(0, n, size=n)
-        rt = _scipy_rankdata(east[idx])
-        rt -= rt.mean()
-        nt = float(np.dot(rt, rt))
-        if nt <= 1e-12:
-            deltas[b] = 0.0
-            continue
-        rw = _scipy_rankdata(west[idx])
-        rw -= rw.mean()
-        rwr = _scipy_rankdata(west_rev[idx])
-        rwr -= rwr.mean()
-        dw = float(np.sqrt(np.dot(rw, rw) * nt))
-        dwr = float(np.sqrt(np.dot(rwr, rwr) * nt))
-        deltas[b] = (float(np.dot(rwr, rt) / dwr) if dwr > 1e-12 else 0.0) - (float(np.dot(rw, rt) / dw) if dw > 1e-12 else 0.0)
+    chunk = 250
+    for start in range(0, n_boot, chunk):
+        end = min(n_boot, start + chunk)
+        idx = rng.integers(0, n, size=(end - start, n))
+        rt = _scipy_rankdata(east[idx], axis=1)
+        rt -= rt.mean(axis=1, keepdims=True)
+        nt = np.sum(rt * rt, axis=1)
+        rw = _scipy_rankdata(west[idx], axis=1)
+        rw -= rw.mean(axis=1, keepdims=True)
+        rwr = _scipy_rankdata(west_rev[idx], axis=1)
+        rwr -= rwr.mean(axis=1, keepdims=True)
+        dw = np.sqrt(np.sum(rw * rw, axis=1) * nt)
+        dwr = np.sqrt(np.sum(rwr * rwr, axis=1) * nt)
+        rho_wr = np.where((nt > 1e-12) & (dwr > 1e-12), np.sum(rwr * rt, axis=1) / np.where(dwr > 1e-12, dwr, 1.0), 0.0)
+        rho_w = np.where((nt > 1e-12) & (dw > 1e-12), np.sum(rw * rt, axis=1) / np.where(dw > 1e-12, dw, 1.0), 0.0)
+        deltas[start:end] = np.where(nt > 1e-12, rho_wr - rho_w, 0.0)
     deltas.sort()
     lo = float(deltas[int(0.025 * n_boot)])
     hi = float(deltas[int(0.975 * n_boot)])
@@ -147,44 +149,47 @@ def main() -> None:
         res["label"] = label
         return res
 
+    slice_specs: List[tuple[str, str, Callable[[Dict[str, Any]], bool], int]] = [
+        ("overall", "All holdout titles", lambda r: True, 42),
+        ("by_confidence", "High", lambda r: r["conf"] == "high", 101),
+        ("by_confidence", "Medium", lambda r: r["conf"] == "medium", 102),
+        ("by_confidence", "Low", lambda r: r["conf"] == "low", 103),
+        ("by_east_platforms", "3/3 East (BGM+ADB+FM)", lambda r: r["east_n"] == 3, 201),
+        ("by_east_platforms", "2/3 East", lambda r: r["east_n"] == 2, 202),
+        ("by_east_platforms", "1/3 East", lambda r: r["east_n"] == 1, 203),
+        ("by_era", "<2010", lambda r: 0 < r["year"] < 2010, 301),
+        ("by_era", "2010–2016", lambda r: 2010 <= r["year"] <= 2016, 302),
+        ("by_era", "2017–2020", lambda r: 2017 <= r["year"] <= 2020, 303),
+        ("by_era", "2021–2023", lambda r: 2021 <= r["year"] <= 2023, 304),
+        ("by_era", "2024–2026", lambda r: r["year"] >= 2024, 305),
+        ("by_members", "<150K", lambda r: r["members"] < 150_000, 401),
+        ("by_members", "150K–400K", lambda r: 150_000 <= r["members"] < 400_000, 402),
+        ("by_members", "400K–1M", lambda r: 400_000 <= r["members"] < 1_000_000, 403),
+        ("by_members", ">1M", lambda r: r["members"] >= 1_000_000, 404),
+        ("by_east_votes", "<2 000 votes", lambda r: r["east_votes"] < 2000, 501),
+        ("by_east_votes", "2K–10K votes", lambda r: 2000 <= r["east_votes"] < 10_000, 502),
+        ("by_east_votes", "10K–40K votes", lambda r: 10_000 <= r["east_votes"] < 40_000, 503),
+        ("by_east_votes", ">40K votes", lambda r: r["east_votes"] >= 40_000, 504),
+        ("by_review_signal", "Has non-zero rev_adj", lambda r: r["has_rev"], 601),
+        ("by_review_signal", "Zero/thin rev_adj", lambda r: not r["has_rev"], 602),
+        ("by_review_signal", "Has LLM ABSA", lambda r: r["has_absa"], 603),
+    ]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 4)) as pool:
+        results = list(pool.map(lambda sp: (sp[0], _slice_stats(sp[1], sp[2], sp[3])), slice_specs))
+    grouped: Dict[str, List[Dict[str, Any]]] = {}
+    for gname, item in results:
+        grouped.setdefault(gname, []).append(item)
+
     report: Dict[str, Any] = {
         "total_holdout_n": len(records),
         "method": "Exact match to validation.py: Spearman(0.5*(MAL+AL) + rev_adj, mean_z(East)) vs Spearman(0.5*(MAL+AL), mean_z(East)), 2000x paired bootstrap",
-        "overall": _slice_stats("All holdout titles", lambda r: True, 42),
-        "by_confidence": [
-            _slice_stats("High", lambda r: r["conf"] == "high", 101),
-            _slice_stats("Medium", lambda r: r["conf"] == "medium", 102),
-            _slice_stats("Low", lambda r: r["conf"] == "low", 103),
-        ],
-        "by_east_platforms": [
-            _slice_stats("3/3 East (BGM+ADB+FM)", lambda r: r["east_n"] == 3, 201),
-            _slice_stats("2/3 East", lambda r: r["east_n"] == 2, 202),
-            _slice_stats("1/3 East", lambda r: r["east_n"] == 1, 203),
-        ],
-        "by_era": [
-            _slice_stats("<2010", lambda r: 0 < r["year"] < 2010, 301),
-            _slice_stats("2010–2016", lambda r: 2010 <= r["year"] <= 2016, 302),
-            _slice_stats("2017–2020", lambda r: 2017 <= r["year"] <= 2020, 303),
-            _slice_stats("2021–2023", lambda r: 2021 <= r["year"] <= 2023, 304),
-            _slice_stats("2024–2026", lambda r: r["year"] >= 2024, 305),
-        ],
-        "by_members": [
-            _slice_stats("<150K", lambda r: r["members"] < 150_000, 401),
-            _slice_stats("150K–400K", lambda r: 150_000 <= r["members"] < 400_000, 402),
-            _slice_stats("400K–1M", lambda r: 400_000 <= r["members"] < 1_000_000, 403),
-            _slice_stats(">1M", lambda r: r["members"] >= 1_000_000, 404),
-        ],
-        "by_east_votes": [
-            _slice_stats("<2 000 votes", lambda r: r["east_votes"] < 2000, 501),
-            _slice_stats("2K–10K votes", lambda r: 2000 <= r["east_votes"] < 10_000, 502),
-            _slice_stats("10K–40K votes", lambda r: 10_000 <= r["east_votes"] < 40_000, 503),
-            _slice_stats(">40K votes", lambda r: r["east_votes"] >= 40_000, 504),
-        ],
-        "by_review_signal": [
-            _slice_stats("Has non-zero rev_adj", lambda r: r["has_rev"], 601),
-            _slice_stats("Zero/thin rev_adj", lambda r: not r["has_rev"], 602),
-            _slice_stats("Has LLM ABSA", lambda r: r["has_absa"], 603),
-        ],
+        "overall": grouped["overall"][0],
+        "by_confidence": grouped["by_confidence"],
+        "by_east_platforms": grouped["by_east_platforms"],
+        "by_era": grouped["by_era"],
+        "by_members": grouped["by_members"],
+        "by_east_votes": grouped["by_east_votes"],
+        "by_review_signal": grouped["by_review_signal"],
     }
 
     for path in (OUT_DATA, OUT_PUB):

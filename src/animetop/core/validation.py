@@ -6,6 +6,7 @@ against stabilized 2026 cross-platform consensus (0.5 * MAL + 0.5 * AniList),
 and measures the exact RMSE, MAE, and Spearman rho impact of each active module.
 """
 
+import concurrent.futures
 import glob
 import gzip
 import json
@@ -347,23 +348,22 @@ def _bootstrap_spearman_delta(
     obs_delta = round(obs_a - obs_b, 4)
     rng = np.random.default_rng(seed)
     diffs = np.empty(n_boot, dtype=float)
-    for b in range(n_boot):
-        idx = rng.integers(0, n, size=n)
-        rt = _scipy_rankdata(tg[idx])
-        rt -= rt.mean()
-        nt = float(np.dot(rt, rt))
-        if nt <= 1e-12:
-            diffs[b] = 0.0
-            continue
-        ra = _scipy_rankdata(pa[idx])
-        ra -= ra.mean()
-        rb = _scipy_rankdata(pb[idx])
-        rb -= rb.mean()
-        da = float(np.sqrt(np.dot(ra, ra) * nt))
-        db = float(np.sqrt(np.dot(rb, rb) * nt))
-        rho_a = float(np.dot(ra, rt) / da) if da > 1e-12 else 0.0
-        rho_b = float(np.dot(rb, rt) / db) if db > 1e-12 else 0.0
-        diffs[b] = rho_a - rho_b
+    chunk = 250
+    for start in range(0, n_boot, chunk):
+        end = min(n_boot, start + chunk)
+        idx = rng.integers(0, n, size=(end - start, n))
+        rt = _scipy_rankdata(tg[idx], axis=1)
+        rt -= rt.mean(axis=1, keepdims=True)
+        nt = np.sum(rt * rt, axis=1)
+        ra = _scipy_rankdata(pa[idx], axis=1)
+        ra -= ra.mean(axis=1, keepdims=True)
+        rb = _scipy_rankdata(pb[idx], axis=1)
+        rb -= rb.mean(axis=1, keepdims=True)
+        da = np.sqrt(np.sum(ra * ra, axis=1) * nt)
+        db = np.sqrt(np.sum(rb * rb, axis=1) * nt)
+        rho_a = np.where((nt > 1e-12) & (da > 1e-12), np.sum(ra * rt, axis=1) / np.where(da > 1e-12, da, 1.0), 0.0)
+        rho_b = np.where((nt > 1e-12) & (db > 1e-12), np.sum(rb * rt, axis=1) / np.where(db > 1e-12, db, 1.0), 0.0)
+        diffs[start:end] = np.where(nt > 1e-12, rho_a - rho_b, 0.0)
     diffs.sort()
     lo = float(diffs[int(0.025 * n_boot)])
     hi = float(diffs[int(0.975 * n_boot)])
@@ -433,6 +433,17 @@ def run_connoisseur_holdout_benchmark() -> Dict[str, Any]:
         west_passion = [r["west"] + r["passion"] for r in sub]
         west_peak = [r["west"] + r["peak"] for r in sub]
         west_cur = [r["west"] + r["passion"] + r["peak"] for r in sub]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            f_wr_m = pool.submit(_bootstrap_spearman_delta, west_rev, mal, east, 2000, 42)
+            f_wr_w = pool.submit(_bootstrap_spearman_delta, west_rev, west, east, 2000, 42)
+            f_mr_m = pool.submit(_bootstrap_spearman_delta, mal_rev, mal, east, 2000, 42)
+            f_we_m = pool.submit(_bootstrap_spearman_delta, west_cur, mal, east, 2000, 42)
+            boot_map = {
+                "west_plus_rev_vs_mal": f_wr_m.result(),
+                "west_plus_rev_vs_west_avg": f_wr_w.result(),
+                "mal_plus_rev_vs_mal": f_mr_m.result(),
+                "west_plus_editorial_vs_mal": f_we_m.result(),
+            }
         return {
             "sample_size": len(sub),
             "spearman_mal": _spearman_corr(mal, east),
@@ -445,12 +456,7 @@ def run_connoisseur_holdout_benchmark() -> Dict[str, Any]:
             "spearman_west_plus_editorial": _spearman_corr(west_cur, east),
             "ndcg20_mal": _ndcg_at_k(mal, east, k=20),
             "ndcg20_west_plus_editorial": _ndcg_at_k(west_cur, east, k=20),
-            "bootstrap_2000": {
-                "west_plus_rev_vs_mal": _bootstrap_spearman_delta(west_rev, mal, east, n_boot=2000, seed=42),
-                "west_plus_rev_vs_west_avg": _bootstrap_spearman_delta(west_rev, west, east, n_boot=2000, seed=42),
-                "mal_plus_rev_vs_mal": _bootstrap_spearman_delta(mal_rev, mal, east, n_boot=2000, seed=42),
-                "west_plus_editorial_vs_mal": _bootstrap_spearman_delta(west_cur, mal, east, n_boot=2000, seed=42),
-            },
+            "bootstrap_2000": boot_map,
         }
 
     all_slice = _eval_slice(rows)
@@ -692,6 +698,17 @@ def run_full_catalog_holdout_benchmark() -> Dict[str, Any]:
         west_rev = [r["west"] + r["rev"] for r in sub]
         mal_rev = [r["mal"] + r["rev"] for r in sub]
         west_ed = [r["west"] + r["passion"] + r["peak"] for r in sub]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            f_wr_m = pool.submit(_bootstrap_spearman_delta, west_rev, mal, east, 2000, 42)
+            f_wr_w = pool.submit(_bootstrap_spearman_delta, west_rev, west, east, 2000, 42)
+            f_mr_m = pool.submit(_bootstrap_spearman_delta, mal_rev, mal, east, 2000, 42)
+            f_we_m = pool.submit(_bootstrap_spearman_delta, west_ed, mal, east, 2000, 42)
+            boot_map = {
+                "west_plus_rev_vs_mal": f_wr_m.result(),
+                "west_plus_rev_vs_west_avg": f_wr_w.result(),
+                "mal_plus_rev_vs_mal": f_mr_m.result(),
+                "west_plus_editorial_vs_mal": f_we_m.result(),
+            }
         return {
             "sample_size": len(sub),
             "spearman_mal": _spearman_corr(mal, east),
@@ -699,12 +716,7 @@ def run_full_catalog_holdout_benchmark() -> Dict[str, Any]:
             "spearman_west_plus_rev": _spearman_corr(west_rev, east),
             "spearman_mal_plus_rev": _spearman_corr(mal_rev, east),
             "spearman_west_plus_editorial": _spearman_corr(west_ed, east),
-            "bootstrap_2000": {
-                "west_plus_rev_vs_mal": _bootstrap_spearman_delta(west_rev, mal, east, n_boot=2000, seed=42),
-                "west_plus_rev_vs_west_avg": _bootstrap_spearman_delta(west_rev, west, east, n_boot=2000, seed=42),
-                "mal_plus_rev_vs_mal": _bootstrap_spearman_delta(mal_rev, mal, east, n_boot=2000, seed=42),
-                "west_plus_editorial_vs_mal": _bootstrap_spearman_delta(west_ed, mal, east, n_boot=2000, seed=42),
-            },
+            "bootstrap_2000": boot_map,
         }
 
     all_res = _eval(rows)

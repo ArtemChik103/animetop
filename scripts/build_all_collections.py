@@ -6,7 +6,7 @@ Modularized under scripts/collections_builder/.
 
 from __future__ import annotations
 
-import concurrent.futures
+import argparse
 import hashlib
 import os
 import sys
@@ -313,7 +313,46 @@ def _propagate_eastern_votes(
     return enriched_pool_by_id
 
 
-def main() -> None:
+def _summary_from_existing(spec: Dict[str, Any], data_coll_dir: str) -> Optional[Dict[str, Any]]:
+    cid = spec["id"]
+    fname = spec["file_name"]
+    cpath = os.path.join(data_coll_dir, fname)
+    if not os.path.exists(cpath):
+        return None
+    enriched = load_json_fast(cpath)
+    if not isinstance(enriched, list):
+        return None
+    avg_cqi = round(sum(x.get("cqi", 0) for x in enriched) / len(enriched), 3) if enriched else 0.0
+    top_title = enriched[0].get("en", "Unknown") if enriched else ""
+    return {
+        "id": cid,
+        "file_name": fname,
+        "url": f"/data/collections/{fname}",
+        "label": spec["label"],
+        "group": spec["group"],
+        "type": spec["type"],
+        "icon": spec["icon"],
+        "year": spec["year"],
+        "season": spec["season"],
+        "status": spec["status"],
+        "status_badge": spec["status_badge"],
+        "description": spec["description"],
+        "items_count": len(enriched),
+        "avg_cqi": avg_cqi,
+        "top_title": top_title,
+    }
+
+
+def main(argv: Optional[List[str]] = None) -> None:
+    parser = argparse.ArgumentParser(description="Build AnimeTop collections through the Honest CQI pipeline.")
+    parser.add_argument(
+        "--ids",
+        default="",
+        help="Optional comma-separated collection IDs for incremental rebuild (reuses untouched collection JSONs).",
+    )
+    args = parser.parse_args(argv)
+    target_ids = {s.strip() for s in args.ids.split(",") if s.strip()} if args.ids else set()
+
     data_coll_dir = os.path.join(base_dir, "data", "collections")
     public_coll_dir = os.path.join(base_dir, "public", "data", "collections")
     ensure_dirs([data_coll_dir, public_coll_dir])
@@ -326,30 +365,38 @@ def main() -> None:
 
     cand_dir = os.path.join(base_dir, "data", "candidates")
     t_start = time.perf_counter()
-    cpu_n = max(1, (os.cpu_count() or 4))
     worker_specs = [
         (spec, posters_cache, cand_dir, data_coll_dir, public_coll_dir, 1)
         for spec in collections_specs
     ]
 
-    max_workers = min(len(worker_specs), cpu_n)
     results_by_id: Dict[str, Dict[str, Any]] = {}
-    if max_workers > 1 and os.environ.get("ANIMETOP_BUILD_SEQUENTIAL") != "1":
-        heavy_specs = [ws for ws in worker_specs if ws[0]["id"] == "all-time"]
-        balanced_specs = [ws for ws in worker_specs if ws[0]["id"] != "all-time"]
-        if balanced_specs:
-            # ThreadPoolExecutor shares read-only caches in RAM (avoids Windows spawn duplicating 63MB JSON per worker)
-            pool_n = min(len(balanced_specs), cpu_n, 8)
-            with concurrent.futures.ThreadPoolExecutor(max_workers=pool_n) as pool:
-                for res in pool.map(_process_single_collection_worker, balanced_specs):
-                    results_by_id[res["id"]] = res
-        for hw in heavy_specs:
-            hw_parallel = (hw[0], hw[1], hw[2], hw[3], hw[4], min(8, cpu_n))
-            res = _process_single_collection_worker(hw_parallel)
-            results_by_id[res["id"]] = res
-        manifest = [results_by_id[ws[0]["id"]] for ws in worker_specs]
-    else:
-        manifest = [_process_single_collection_worker(ws) for ws in worker_specs]
+    reused_count = 0
+    active_specs: List[tuple[Any, ...]] = []
+    for ws in worker_specs:
+        cid = ws[0]["id"]
+        if target_ids and cid not in target_ids:
+            existing_sum = _summary_from_existing(ws[0], data_coll_dir)
+            pub_ok = os.path.exists(os.path.join(public_coll_dir, ws[0]["file_name"]))
+            if existing_sum is not None and pub_ok:
+                results_by_id[cid] = existing_sum
+                reused_count += 1
+                continue
+        active_specs.append(ws)
+
+    if target_ids:
+        unknown = sorted(target_ids - {ws[0]["id"] for ws in worker_specs})
+        if unknown:
+            print(f"[WARN] Unknown --ids ignored: {', '.join(unknown)}")
+        print(f"Incremental rebuild: {len(active_specs)} collection(s) to build, {reused_count} reused.")
+
+    # CPU-bound enrich_dataset hits GIL contention under ThreadPoolExecutor (470s vs 398s sequential);
+    # keep full builds sequential and use --ids <col1,col2> for 20s incremental rebuilds.
+    max_workers = 1
+    for ws in active_specs:
+        res = _process_single_collection_worker(ws)
+        results_by_id[res["id"]] = res
+    manifest = [results_by_id[ws[0]["id"]] for ws in worker_specs]
 
     enriched_pool_by_id = _propagate_eastern_votes(worker_specs, data_coll_dir, public_coll_dir)
 

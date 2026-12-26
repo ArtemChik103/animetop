@@ -3,8 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Layout from '../../../layouts/Layout.astro';
 import AnimeShareButton from '../../../components/AnimeShareButton.svelte';
-import staffCache from '../../../../data/anilist_staff_cache.json';
-import enAbsaCache from '../../../../data/absa_en_cache.json';
+import { resolvePosterUrl } from '../../../utils/imageFallback.js';
 
 function slugifyCreator(name: string): string {
   return String(name || '')
@@ -144,19 +143,26 @@ const cqi = Number(anime.cqi ?? cqiRank);
 const mal = Number(anime.mal_score ?? 0);
 const delta = Number(anime.delta ?? (cqiRank - mal));
 const poster = String(anime.poster || '');
-const resolvedPoster = poster
-  ? (poster.startsWith('/posters/') && (!basePrefix || !poster.startsWith(`${basePrefix}/`)) ? `${basePrefix}${poster}` : poster)
-  : '';
+const resolvedPoster = resolvePosterUrl(poster, basePrefix, import.meta.env.PROD);
 const absolutePoster = resolvedPoster
   ? (resolvedPoster.startsWith('http') ? resolvedPoster : `${siteOrigin}${resolvedPoster}`)
   : undefined;
-const enAbsa = (enAbsaCache as Record<string, { why_loved_en?: string; main_complaint_en?: string }>)[mid] || {};
+if (!_globalAnyEn.__enAbsaCache) {
+  const ep = path.resolve('data/absa_en_cache.json');
+  _globalAnyEn.__enAbsaCache = fs.existsSync(ep) ? JSON.parse(fs.readFileSync(ep, 'utf-8')) : {};
+}
+if (!_globalAnyEn.__staffCache) {
+  const sp = path.resolve('data/anilist_staff_cache.json');
+  _globalAnyEn.__staffCache = fs.existsSync(sp) ? JSON.parse(fs.readFileSync(sp, 'utf-8')) : {};
+}
+const enAbsa = (_globalAnyEn.__enAbsaCache as Record<string, { why_loved_en?: string; main_complaint_en?: string }>)[mid] || {};
 const whyEn = String(anime.why_loved_en || enAbsa.why_loved_en || '').trim();
 const compEn = String(anime.main_complaint_en || enAbsa.main_complaint_en || '').trim();
-const staffMap = staffCache as Record<string, { directors?: string[]; composers?: string[]; writers?: string[] }>;
+const staffMap = _globalAnyEn.__staffCache as Record<string, { directors?: string[]; composers?: string[]; writers?: string[] }>;
 const staffInfo = staffMap[mid] || staffMap[String(anime.id || '')] || {};
 const franchiseKey = String(anime.sequel_info?.franchise_id || anime.sequel_info?.root_title || '').trim().toLowerCase();
 const comparePartner = similarTitles[0] ? String(similarTitles[0].mal_id || similarTitles[0].id || '') : '';
+const hasStaticEmbed = Number(anime.global_rank || 999999) <= 500 || mid === '820';
 const embedUrl = `${siteOrigin}${basePrefix}/embed/${mid}/`;
 const badgeUrl = `${siteOrigin}${basePrefix}/badge/${mid}.svg`;
 const svgFallbackDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='224' viewBox='0 0 160 224'><rect width='160' height='224' fill='%230f172a'/><text x='80' y='112' fill='%23818cf8' font-family='sans-serif' font-size='22' font-weight='700' text-anchor='middle'>AT</text><text x='80' y='138' fill='%2364748b' font-family='monospace' font-size='9' text-anchor='middle'>NO POSTER</text></svg>`)}`;
@@ -451,12 +457,14 @@ const absaModels: string[] = Array.isArray(anime.absa_models) ? anime.absa_model
 
       <!-- Embed widget & README badge -->
       <section class="border-t border-slate-800 pt-5 space-y-2.5">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">Embed Card / SVG Badge</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px] font-mono">
-          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5 overflow-x-auto">
-            <div class="text-slate-400 font-sans text-[10px] uppercase font-bold">HTML Embed (iframe)</div>
-            <code class="block text-indigo-300 whitespace-nowrap">{`<iframe src="${embedUrl}" width="460" height="128" style="border:0;border-radius:16px" loading="lazy"></iframe>`}</code>
-          </div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">{hasStaticEmbed ? 'Embed Card / SVG Badge' : 'README SVG Badge'}</h2>
+        <div class={`grid grid-cols-1 ${hasStaticEmbed ? 'md:grid-cols-2' : ''} gap-3 text-[11px] font-mono`}>
+          {hasStaticEmbed && (
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5 overflow-x-auto">
+              <div class="text-slate-400 font-sans text-[10px] uppercase font-bold">HTML Embed (iframe)</div>
+              <code class="block text-indigo-300 whitespace-nowrap">{`<iframe src="${embedUrl}" width="460" height="128" style="border:0;border-radius:16px" loading="lazy"></iframe>`}</code>
+            </div>
+          )}
           <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5 overflow-x-auto">
             <div class="flex items-center justify-between gap-2">
               <span class="text-slate-400 font-sans text-[10px] uppercase font-bold">Markdown SVG Badge</span>
@@ -474,9 +482,7 @@ const absaModels: string[] = Array.isArray(anime.absa_models) ? anime.absa_model
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
             {similarTitles.map((sim: any) => {
               const sPoster = String(sim.poster || '');
-              const sResPoster = sPoster && sPoster.startsWith('/posters/') && (!basePrefix || !sPoster.startsWith(`${basePrefix}/`))
-                ? `${basePrefix}${sPoster}`
-                : sPoster;
+              const sResPoster = resolvePosterUrl(sPoster, basePrefix, import.meta.env.PROD);
               return (
                 <a
                   href={`${basePrefix}/en/anime/${sim.mal_id || sim.id}/`}
