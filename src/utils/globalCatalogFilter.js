@@ -76,6 +76,10 @@ export function filterAndSortGlobalCatalog(allItems, opts = {}) {
       if (!blob.includes(q)) continue;
     }
     const ps = preset !== 'curator' ? it.preset_scores?.[preset] : null;
+    if (!ps && !(applyCw && customWeights)) {
+      out.push(it);
+      continue;
+    }
     let _cqiRank = Number(ps?.cqi_rank ?? it.cqi_rank ?? it.cqi ?? 0);
     let _delta = Number(ps?.delta ?? it.delta ?? 0);
     if (applyCw && customWeights) {
@@ -90,13 +94,18 @@ export function filterAndSortGlobalCatalog(allItems, opts = {}) {
     });
   }
 
+  /** @param {any} x */
+  const cqiOf = (x) => Number(x._cqiRank ?? x.cqi_rank ?? x.cqi ?? 0);
+  /** @param {any} x */
+  const deltaOf = (x) => Number(x._delta ?? x.delta ?? 0);
+
   out.sort((a, b) => {
     if (sortBy === 'mal') return Number(b.mal_score ?? 0) - Number(a.mal_score ?? 0);
-    if (sortBy === 'delta') return b._delta - a._delta;
+    if (sortBy === 'delta') return deltaOf(b) - deltaOf(a);
     if (sortBy === 'year') return Number(b.year ?? 0) - Number(a.year ?? 0);
     if (sortBy === 'rev') return Number(b.rev_adj ?? -9) - Number(a.rev_adj ?? -9);
     if (sortBy === 'genre_z') return Number(b.genre_z ?? -9) - Number(a.genre_z ?? -9);
-    return b._cqiRank - a._cqiRank;
+    return cqiOf(b) - cqiOf(a);
   });
   return out;
 }

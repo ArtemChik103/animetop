@@ -37,7 +37,7 @@
         <div>
           <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
             <span class="text-slate-400">#{idx + 1} • {it.year || '—'}</span>
-            <span class="font-bold text-indigo-300">CQI {it._cqiRank.toFixed(2)}</span>
+            <span class="font-bold text-indigo-300">CQI {Number(it._cqiRank ?? it.cqi_rank ?? it.cqi ?? 0).toFixed(2)}</span>
           </div>
           <h2 class="font-bold text-sm text-white group-hover:text-indigo-300 truncate mt-0.5">{it.en}</h2>
           {#if it.ru && it.ru !== it.en}
@@ -49,8 +49,8 @@
         </div>
         <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[10px] font-mono">
           <span class="text-slate-400">MAL {Number(it.mal_score ?? 0).toFixed(2)}</span>
-          <span class={it._delta >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
-            {it._delta >= 0 ? '+' : ''}{it._delta.toFixed(2)}
+          <span class={Number(it._delta ?? it.delta ?? 0) >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
+            {Number(it._delta ?? it.delta ?? 0) >= 0 ? '+' : ''}{Number(it._delta ?? it.delta ?? 0).toFixed(2)}
           </span>
           {#if it.is_hidden_gem}
             <span class="rounded bg-emerald-500/20 text-emerald-300 px-1 py-0.2 border border-emerald-500/30">GEM</span>

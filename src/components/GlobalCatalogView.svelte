@@ -19,9 +19,27 @@
   let showRadar = $state(false);
   let pickToast = $state('');
   let watchedSet = $state(new Set());
+  let wlEntries = $state(/** @type {Record<string, any>} */ ({}));
+  let fullCatalogPromise = null;
   let watchedOnlyUnseen = $state(false);
   let hideMvShorts = $state(false);
   let customWeights = $state(/** @type {{ wRev: number, wCur: number, wSeq: number } | null} */ (null));
+
+  function ensureFullCatalog() {
+    if (fullCatalogPromise || allItems.length >= (totalCount || 500)) return;
+    fullCatalogPromise = Promise.all([
+      fetch(`${basePrefix}/data/catalog_lite.json`).then((r) => (r.ok ? r.json() : null)),
+      fetch(`${basePrefix}/data/catalog_text.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ])
+      .then(([data, tm]) => {
+        if (Array.isArray(data) && data.length > allItems.length) {
+          const hydrated = hydrateCatalogLite(data);
+          if (tm) mergeCatalogText(hydrated, tm);
+          allItems = hydrated;
+        }
+      })
+      .catch(() => { fullCatalogPromise = null; });
+  }
 
   onMount(() => {
     if (initialLang !== 'en') {
@@ -33,10 +51,11 @@
     window.addEventListener('animetop-lang-change', onLang);
     customWeights = loadCustomWeights();
 
-    // Load localStorage checklist
+    // Load localStorage checklist once
     try {
       const wl = JSON.parse(localStorage.getItem('animetop_watchlist') || '{}');
       const entries = wl?.entries || {};
+      wlEntries = entries;
       const next = new Set();
       for (const [k, v] of Object.entries(entries)) {
         if (v && v.status !== 'Plan to Watch') next.add(String(k));
@@ -96,29 +115,32 @@
       // ignore
     }
 
-    // Async hydrate lean catalog_lite.json so SSR HTML stays tiny; defer heavy prose sidecar until idle
-    if (allItems.length < (totalCount || 500)) {
-      fetch(`${basePrefix}/data/catalog_lite.json`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((data) => {
-          if (Array.isArray(data) && data.length > allItems.length) {
-            const hydrated = hydrateCatalogLite(data);
-            allItems = hydrated;
-            const loadText = () => {
-              fetch(`${basePrefix}/data/catalog_text.json`)
-                .then((trRes) => (trRes.ok ? trRes.json() : null))
-                .then((tm) => {
-                  if (tm) allItems = [...mergeCatalogText(hydrated, tm)];
-                })
-                .catch(() => {});
-            };
-            if (typeof requestIdleCallback === 'function') requestIdleCallback(loadText, { timeout: 2500 });
-            else setTimeout(loadText, 400);
-          }
-        })
-        .catch(() => {});
+    // Progressive hydration: load full catalog_lite + catalog_text ONCE on URL filter or first user intent
+    const hasUrlFilter =
+      selectedGenre !== 'all' ||
+      selectedStudio !== 'all' ||
+      Boolean(query) ||
+      confFilter !== 'all' ||
+      yearMin !== 1970 ||
+      yearMax !== 2026 ||
+      Boolean(sharedPickIds) ||
+      hasCustomWeights(customWeights);
+    const onIntent = () => ensureFullCatalog();
+    if (hasUrlFilter) {
+      ensureFullCatalog();
+    } else if (allItems.length < (totalCount || 500)) {
+      window.addEventListener('pointerdown', onIntent, { once: true, passive: true });
+      window.addEventListener('keydown', onIntent, { once: true, passive: true });
+      window.addEventListener('focusin', onIntent, { once: true, passive: true });
+      window.addEventListener('scroll', onIntent, { once: true, passive: true });
     }
-    return () => window.removeEventListener('animetop-lang-change', onLang);
+    return () => {
+      window.removeEventListener('animetop-lang-change', onLang);
+      window.removeEventListener('pointerdown', onIntent);
+      window.removeEventListener('keydown', onIntent);
+      window.removeEventListener('focusin', onIntent);
+      window.removeEventListener('scroll', onIntent);
+    };
   });
 
   let sharedPickIds = $state(/** @type {Set<string> | null} */ (null));
@@ -444,20 +466,13 @@
   <!-- My Anime DNA & Unified Backup -->
   <AnimeDnaPanel
     pool={allItems}
-    entries={(() => {
-      const m = {};
-      for (const id of watchedSet) m[id] = { status: 'Completed', score: 0 };
-      try {
-        const wl = JSON.parse(localStorage.getItem('animetop_watchlist') || '{}');
-        return wl?.entries || m;
-      } catch {
-        return m;
-      }
-    })()}
+    entries={wlEntries}
     {lang}
     onProfileRestored={(parsed) => {
+      const entries = parsed?.watchlist?.entries || {};
+      wlEntries = entries;
       const next = new Set();
-      for (const [k, v] of Object.entries(parsed?.watchlist?.entries || {})) {
+      for (const [k, v] of Object.entries(entries)) {
         if (v && v.status !== 'Plan to Watch') next.add(String(k));
       }
       watchedSet = next;
@@ -638,7 +653,7 @@
     {/if}
 
     <div class="text-[11px] font-mono text-slate-400">
-      {lang === 'en' ? 'Found:' : 'Найдено:'} <strong class="text-indigo-300">{filtered.length}</strong> {lang === 'en' ? `of ${allItems.length} unique titles` : `из ${allItems.length} уникальных тайтлов`}
+      {lang === 'en' ? 'Found:' : 'Найдено:'} <strong class="text-indigo-300">{allItems.length >= (totalCount || 0) ? filtered.length : (totalCount || filtered.length)}</strong> {lang === 'en' ? `of ${totalCount || allItems.length} unique titles` : `из ${totalCount || allItems.length} уникальных тайтлов`}
     </div>
   </div>
 
