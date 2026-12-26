@@ -18,6 +18,7 @@
   let cachedAlLookup = null;
   let cachedEastLookup = { bangumi: {}, anidb: {}, filmarks: {} };
   let cachedReadingLookup = { mal: {}, anilist: {}, mangadex: {} };
+  let cachedWinterLookup = { mal: {}, anilist: {} };
   let activePreset = 'c';
   let activeLang = 'en';
   let hideLowConf = false;
@@ -694,6 +695,7 @@
       cachedAlLookup = resp.alLookup || {};
       cachedEastLookup = resp.eastLookup || { bangumi: {}, anidb: {}, filmarks: {} };
       cachedReadingLookup = resp.readingLookup || { mal: {}, anilist: {} };
+      cachedWinterLookup = resp.winterLookup || { mal: {}, anilist: {} };
       activePreset = resp.preset || 'c';
       activeLang = resp.lang === 'ru' ? 'ru' : 'en';
       hideLowConf = Boolean(resp.hideLowConf);
@@ -804,6 +806,39 @@
     document.documentElement.appendChild(host);
   }
 
+  function renderWinter2027Card(wRow) {
+    removePageCard();
+    const host = document.createElement('div');
+    host.id = PAGE_HOST_ID;
+    host.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:2147483646;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;';
+    const sh = host.attachShadow({ mode: 'open' });
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'background:#090d16;border:1px solid #6366f1;border-radius:14px;padding:12px 14px;color:#f1f5f9;box-shadow:0 12px 30px rgba(0,0,0,.55);max-width:255px;font-size:12px;';
+    const hdr = document.createElement('div');
+    hdr.style.cssText = 'font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#a5b4fc;';
+    hdr.textContent = activeLang === 'en' ? 'Winter 2027 Forecast' : 'Прогноз Зима 2027';
+    const title = document.createElement('div');
+    title.style.cssText = 'font-weight:800;margin-top:3px;color:#fff;';
+    title.textContent = String(wRow.en || 'Winter 2027 Title');
+    const score = document.createElement('div');
+    score.style.cssText = 'margin-top:6px;font-family:monospace;font-size:13px;font-weight:800;color:#6ee7b7;';
+    const t0Txt = wRow.t0 != null ? Number(wRow.t0).toFixed(2) : '—';
+    const v2Txt = wRow.v2 != null ? Number(wRow.v2).toFixed(2) : '—';
+    score.textContent = `t0 ${t0Txt} → v2 ${v2Txt}`;
+    const meta = document.createElement('div');
+    meta.style.cssText = 'margin-top:3px;font-size:10px;color:#94a3b8;font-family:monospace;';
+    meta.textContent = `${wRow.studio || 'Unknown'} • ${wRow.risk || 'tracked'}`;
+    const lnk = document.createElement('a');
+    lnk.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}winter-2027/`;
+    lnk.target = '_blank';
+    lnk.rel = 'noopener noreferrer';
+    lnk.textContent = activeLang === 'en' ? 'Open Forecast vs Reality →' : 'Открыть трекер Зимы 2027 →';
+    lnk.style.cssText = 'display:inline-block;margin-top:7px;font-size:10px;font-weight:700;color:#38bdf8;text-decoration:none;';
+    wrap.append(hdr, title, score, meta, lnk);
+    sh.appendChild(wrap);
+    document.documentElement.appendChild(host);
+  }
+
   async function inspectCurrentPage(force = false) {
     const url = location.href;
     if (!force && url === lastUrl) return;
@@ -819,6 +854,11 @@
       await new Promise((resolve) => requestAnimationFrame(resolve));
       renderPageCard(resolved.malId, resolved.entry);
     } else {
+      const wRow = parsed && !SUBROUTE_RE.test(parsed.path || '')
+        ? (parsed.source === 'anilist'
+            ? cachedWinterLookup?.anilist?.[parsed.id]
+            : (parsed.source === 'mal' || parsed.source === 'shikimori' ? cachedWinterLookup?.mal?.[parsed.id] : null))
+        : null;
       const rParsed = parseReadingIdFromUrl(url);
       const rRow = rParsed && !SUBROUTE_RE.test(rParsed.path || '')
         ? (
@@ -829,7 +869,9 @@
                 : cachedReadingLookup?.mal?.[rParsed.id]
           )
         : null;
-      if (rRow) {
+      if (wRow) {
+        renderWinter2027Card(wRow);
+      } else if (rRow) {
         renderReadingCard(rRow);
       } else {
         removePageCard();

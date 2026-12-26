@@ -61,7 +61,7 @@ const platEntries = Object.entries(item.platforms || {}).filter(([, v]: [string,
             <span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-amber-300 font-bold uppercase">{item.reading_category}</span>
             <span class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-slate-300">#{item.global_rank}</span>
             <span class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-slate-300">{item.country} • {item.status}</span>
-            <span class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 {item.confidence_tier === 'high' ? 'text-emerald-300' : item.confidence_tier === 'medium' ? 'text-cyan-300' : 'text-amber-300'}">conf: {item.confidence_tier}</span>
+            <span class={`rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 ${item.confidence_tier === 'high' ? 'text-emerald-300' : item.confidence_tier === 'medium' ? 'text-cyan-300' : 'text-amber-300'}`}>conf: {item.confidence_tier}</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-black text-white">{item.ru || item.en}</h1>
           {item.ru && item.ru !== item.en && <p class="text-sm text-slate-400">{item.en}</p>}
@@ -77,7 +77,7 @@ const platEntries = Object.entries(item.platforms || {}).filter(([, v]: [string,
           <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
             <div class="text-[10px] text-slate-400">Ref Score</div>
             <div class="text-2xl font-black text-white">{Number(item.ref_score || 0).toFixed(2)}</div>
-            <div class="text-[9px] {Number(item.delta_vs_ref || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">Δ {Number(item.delta_vs_ref || 0) >= 0 ? '+' : ''}{Number(item.delta_vs_ref || 0).toFixed(2)}</div>
+            <div class={`text-[9px] ${Number(item.delta_vs_ref || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>Δ {Number(item.delta_vs_ref || 0) >= 0 ? '+' : ''}{Number(item.delta_vs_ref || 0).toFixed(2)}</div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
             <div class="text-[10px] text-slate-400">Drop Rate</div>
@@ -117,7 +117,7 @@ const platEntries = Object.entries(item.platforms || {}).filter(([, v]: [string,
               </div>
               <div class="font-mono text-right">
                 <div class="text-lg font-black text-cyan-300">CQI {Number(adapt.cqi_rank).toFixed(2)}</div>
-                <div class="text-[11px] font-bold {Number(item.adaptation_delta ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+                <div class={`text-[11px] font-bold ${Number(item.adaptation_delta ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                   Аниме − Книга: {Number(item.adaptation_delta ?? 0) >= 0 ? '+' : ''}{Number(item.adaptation_delta ?? 0).toFixed(2)}
                 </div>
               </div>

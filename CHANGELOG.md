@@ -2,6 +2,37 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.26.0] — 2026-12-26
+
+### Added & Changed
+- **Deepened `1990–1999` Classic Era (`83` Collections `1960–2026`, `3 704` Unique Anime, `5 095` Slots!):**
+  - Expanded **`1990–1999`** up to `70`/year (`+293` unique anime, crossing **`5 000+` total slots!**): `1999: 43→70`, `1998: 42→70`, `1997: 31→64`, `1996: 36→70`, `1995: 37→70`, `1994: 34→62`, `1993: 27→52`, `1992: 17→46`, `1991: 21→48`, `1990: 15→43` (`12/12` missing posters fetched locally, `0` violations in `verify_all_requirements.py`).
+  - Backfilled **`fix_rounded_mal_scores.py`** (`1990–1999`: **`+286`** exact 2-decimal MAL scores & RU), **`fix_unknown_studios.py`** (`34/41` + `69/78` resolved → only **`9`** `Unknown` studios left across `3 704` anime = **`99.8%` studio coverage!**), `anilist_tags_cache: 4 236 (+297)`, `anilist_staff_cache: 3 829 (+331, directors=2 974, composers=2 377)`.
+  - Excluded build-time-only **`catalog_index.json` (`10.14 MB`!)** from deployed `dist/data/` in `astro.config.mjs` (and removed dead fallback in `App.svelte`/`GlobalCatalogView.svelte`), guarded by `test_astro_build.py`.
+- **Cross-Platform Surges (`Bangumi 3 080+`, `Filmarks 2 099` cache!) & All-Time ABSA Records (`ICC = 0.7316`, `ABSA v2 ρ = +0.5558`):**
+  - **Bangumi (`+238`):** `2 974 → 3 212/3 703` (`votes_bangumi>0: 2 847 → 3 080`, first time `3 000+`!).
+  - **Filmarks (`+156` net, `0` duplicate URLs):** `1 943 → 2 099/3 619` (`78` dupes auto-dropped, `votes_filmarks>0: 1 714 → 1 847`); **AniDB:** `1 381` active (single polite probe returned `500: banned`, stopped immediately).
+  - **`obs_platforms={2: 424, 3: 1 031, 4: 1 378, 5: 871}`**, **`conf: high 908 / medium 1 650 / low 1 146`**, **`RU: 3 614/3 704 (97.6%)`**, **`tags: 3 577/3 704 (96.6%)`**, **`why_loved / why_loved_en: 1 940/1 940 (100.0%)`**.
+  - **Blind 2M ABSA (`+116` AniList reviews across `92` classic 1990s titles; Qwen `2 044`, Gemini `2 024`, ensemble `1 764`, EN `1 965`, active dual `1 697`):** confirmed ALL `1 955` eligible anime are audited by both models (`191` honest Gemini-all-null in the `219` Qwen-only cohort).
+    - **Inter-model (`n=1 696`):** **`ρ = 0.7454`**, **`r = 0.7625`**, **`ICC(2,1) = 0.7316`**, **`MAE = 0.649`**, **`aligned MAE = 0.6366`**, **`bias = -0.367`**.
+    - **ABSA v2:** **`ρ vs rev_adj = +0.5558`** vs `MAL +0.3588` *(new all-time high!)*.
+    - **5-Year Survival (`N=696`):** **`rev_adj ρ = +0.5740`** vs `MAL +0.5548`.
+    - **3-Platform Holdout (`N=486`):** **`West+Rev vs West Δρ=+0.0592 (P=1.000 ★)`**, **`MAL+Rev vs MAL Δρ=+0.0444 (P=1.000 ★)`**.
+    - **Signal Dilution (`N=3 280`):** **`High (n=908) +0.0232 P=1.0 ★`**, **`3/3 East (n=871) +0.0178 P=0.9995 ★`**, **`150K–400K (n=359) +0.0356 P=1.0 ★`**.
+    - **EB Shrinkage (`N=3 280`):** `eb_2d_log_neff +0.0016` vs West / `+0.0035` vs Flat (`P=1.000 ★`); **EB vs Curator (`N=3 704`):** `Δρ=+0.0034 (P=1.0)`, overlap `87/100`; **Affine CV:** `KEEP_MEAN_SHIFT_EQUIVALENT`; **Pareto `wG`:** `KEEP_BALANCED_50_50_LOW_LEAK`.
+- **Reading Edition Major Leap (`632 → 777` Titles, `390` ABSA, `251` Creators, `100%` Local Covers!):**
+  - Expanded `scripts/fetch_reading_catalog.py` (`classic_1990s_manga` + widened slices) → **`777` titles** (`manga: 305`, `light_novel: 150`, `manhwa: 150`, `manhua: 120`, `web_novel: 52`; **`multi_platform: 716 (92.1%)`**, **`linked_anime: 290 (+49)`**, **`Bangumi: 499 (+74)`**, **`MangaDex: 449 (+92)`**, **`Shikimori/RU: 554 (+104)`**). Closed both missing covers (`33285` *Holyland*, `30057` *Hana-Kimi*) → **`777/777 = 100.0%` local covers!**
+  - Fetched **`+129` real AniList reviews** across `56` titles (`725` keys) and grew blind **Reading ABSA `334 → 390` (`387/390 = 99.2%` dual-model**, `3` deterministic Gemini HTTP `400`s kept Qwen-only; `390/390` EN; `paired=163`). **`drop_rho = -0.3160 (n=742)`**, **`adapt_rho = +0.5257 (n=290, +0.0660 jump!, mean Δ = -0.209)`**.
+  - Fixed literal `class="... {expr}"` Tailwind badge interpolation bug in `reading/[id].astro` & `en/reading/[id].astro` (`class={`...`}`).
+  - New **Reading Authors & Artists Hub** (`/reading/creators/` & `/en/reading/creators/`, `fetch_reading_authors_anilist.py` + `ReadingCreatorsHub.svelte`, **`725/777` titled, `251` creators, `166` with `≥2` works**), **`/reading/embed/[id]/` & `/en/reading/embed/[id]/`**, and **`?a=&b=` permalink sharing** in `ReadingComparePanel.svelte`.
+- **2026 Retro, EB Adaptation Paradox + Regression-to-Mean, Winter 2027 `Top Movers`, Extension `v2.4.0` & Refactoring:**
+  - New **`build_2026_retro_report.py`** (`100` titles, `avg CQI=7.921 vs MAL=8.084`, refreshed `50/50` Fall 2026 entries) + **`Retro2026Panel.svelte`** on `/insights/#2026-retro` & `/en/insights/#2026-retro`.
+  - Upgraded **`build_adaptation_paradox_report.py`** + **`AdaptationParadoxPanel.svelte`** with **Empirical Bayes shrinkage (`k=3.0 → μ=-0.209`, `290` pairs, `37` studios, `32` directors)**: top EB studios `Shaft (−0.021, n=21)`, `Studio Pierrot (−0.021, n=11)`, `david production (−0.042, n=4)`; top directors `Akiyuki Shinbou (−0.021, n=21)`, `Kenji Kodama (−0.029, n=2)`, `Morio Asaka (−0.061, n=3)`; **Regression-to-the-Mean check** (`ρ=+0.0706`; `≥8.50: −0.256`, `8.00–8.49: −0.192`, `<8.00: −0.331`).
+  - Added **`Top Movers vs t0`** live block in `Winter2027Tracker.svelte` (auto-activates from `data/winter_2027_live_snapshot.json`; frozen `t0`/`v2_t0` untouched).
+  - Mirrored **`/api/v1/retro-2026.json`**, **`/api/v1/reading-creators.json`**, and **`/api/v1/winter-2027-lookup.json`** in `astro.config.mjs`.
+  - Shipped **Extension & Userscript `v2.4.0`** (`SCHEMA_VERSION = 13`): **Winter 2027 `t0 → v2` forecast badge** on tracked MAL/AniList/Shikimori shows, updated `popup.html` (fixed stale `v1.8` → `v2.4` + Reading/Winter 2027/Roulette/Retro links), updated `CHROMEWEBSTORE.md`, regenerated `docs/store/*.png` (`EXT v2.4`).
+  - Extracted **`src/utils/appRankHelpers.js`** from `App.svelte`, added `tests/frontend/v126_features.test.mjs` (**`47/47`** frontend tests green), and re-executed `notebooks/reproduce_honest_cqi.ipynb` on `3 704`-row `catalog.parquet`.
+
 ## [v1.25.0] — 2026-12-26
 
 ### Added & Changed

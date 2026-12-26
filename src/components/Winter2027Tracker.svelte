@@ -2,6 +2,7 @@
   let {
     winterV2 = null,
     winterEval = null,
+    liveSnapshot = null,
     lang = 'ru',
     basePrefix = '',
   } = $props();
@@ -42,6 +43,29 @@
       .sort((a, b) => Math.abs(Number(b.delta_v2_minus_t0 ?? 0)) - Math.abs(Number(a.delta_v2_minus_t0 ?? 0)))
       .slice(0, 6)
   );
+
+  const liveMovers = $derived.by(() => {
+    const snapRows = Array.isArray(liveSnapshot?.items) ? liveSnapshot.items : [];
+    const byAl = new Map(items.map((x) => [String(x.anilist_id), x]));
+    return snapRows
+      .filter((r) => r.live_avg != null && (r.t0_expectation != null || byAl.get(String(r.anilist_id))?.t0_expectation != null))
+      .map((r) => {
+        const base = byAl.get(String(r.anilist_id)) || {};
+        const t0Val = Number(r.t0_expectation ?? base.t0_expectation ?? 0);
+        const liveVal = Number(r.live_avg);
+        return {
+          anilist_id: r.anilist_id,
+          en: r.en || base.en || String(r.anilist_id),
+          studio: base.studio || r.studio || 'Unknown',
+          t0: t0Val,
+          v2: r.v2_expectation ?? base.v2_expectation ?? null,
+          live: liveVal,
+          delta: liveVal - t0Val,
+        };
+      })
+      .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))
+      .slice(0, 8);
+  });
 
   /** @param {string} r */
   function riskClass(r) {
@@ -142,6 +166,38 @@
         </div>
       {/each}
     </div>
+  </section>
+
+  <!-- Live Top Movers vs t0 (activates automatically when winter_2027_live_snapshot.json has scores) -->
+  <section id="winter-top-movers" class="rounded-2xl border border-cyan-500/35 bg-slate-900/85 p-5 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-sm font-black text-cyan-300 uppercase tracking-wider">
+        {isEn ? 'Top Movers: Live Consensus vs Frozen t0' : 'Главные сдвиги: Live-оценка vs замороженный t0'}
+      </h2>
+      <span class="font-mono text-[10px] text-slate-400">
+        {liveSnapshot?.fetched_at ? `${isEn ? 'Snapshot' : 'Срез'}: ${liveSnapshot.fetched_at}` : (isEn ? 'Armed for 2027-01-15 premiere' : 'Готов к премьере 15.01.2027')}
+      </span>
+    </div>
+    {#if liveMovers.length > 0}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+        {#each liveMovers as m (m.anilist_id)}
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1">
+            <div class="flex items-center justify-between font-mono text-[11px]">
+              <span class="text-slate-400">t0 {m.t0.toFixed(2)} → <strong class="text-white">{m.live.toFixed(2)}</strong></span>
+              <span class="font-bold {m.delta >= 0 ? 'text-emerald-300' : 'text-rose-400'}">{m.delta >= 0 ? '+' : ''}{m.delta.toFixed(2)}</span>
+            </div>
+            <div class="font-bold text-white line-clamp-1">{m.en}</div>
+            <div class="text-[10px] text-slate-400">{m.studio}</div>
+          </div>
+        {/each}
+      </div>
+    {:else}
+      <p class="text-xs text-slate-400">
+        {isEn
+          ? 'No live Winter 2027 broadcast scores exist yet. Once refresh-data.yml captures winter_2027_live_snapshot.json after 2027-01-15, the largest surprises and misses vs frozen t0 appear here automatically.'
+          : 'Оценки эфира Зимы 2027 ещё не начались. Как только refresh-data.yml соберёт winter_2027_live_snapshot.json после 15.01.2027, здесь автоматически появятся главные сюрпризы и провалы относительно t0.'}
+      </p>
+    {/if}
   </section>
 
   <!-- Biggest t0 vs v2 Calibration Corrections & Disagreement Scatter -->

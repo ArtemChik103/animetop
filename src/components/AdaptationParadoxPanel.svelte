@@ -15,6 +15,7 @@
       : (report?.best_adapters || []);
   });
   const hasDirectors = $derived((report?.best_directors?.length || 0) > 0);
+  const rtm = $derived(report?.regression_to_mean || null);
 </script>
 
 {#if report && (report.best_adapters?.length || 0) > 0}
@@ -22,7 +23,7 @@
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">
-          {isEn ? 'Cross-Media Studio & Director Audit' : 'Аудит студий и режиссёров по экранизациям'}
+          {isEn ? 'Cross-Media Studio & Director Audit (EB-Shrunk)' : 'Аудит студий и режиссёров по экранизациям (EB-сжатие)'}
         </div>
         <h2 class="text-lg sm:text-xl font-black text-white mt-0.5">
           {isEn
@@ -31,8 +32,8 @@
         </h2>
         <p class="text-xs text-slate-400 mt-1">
           {isEn
-            ? 'Mean Δ (Anime CQI − Source CQI) across studios and directors with ≥2 adapted works in Reading Edition.'
-            : 'Средняя Δ (Anime CQI − Source CQI) для студий и режиссёров с ≥2 экранизациями в Reading Edition.'}
+            ? `Empirical Bayes shrunk Δ (k=${report.eb_prior_k ?? 3} toward μ=${report.global_mean_delta ?? -0.24}) across studios and directors with ≥2 adapted works.`
+            : `Δ с Empirical Bayes сжатием (k=${report.eb_prior_k ?? 3} к глобальному μ=${report.global_mean_delta ?? -0.24}) для студий и режиссёров с ≥2 экранизациями.`}
         </p>
       </div>
       <div class="flex flex-wrap gap-1.5 text-xs">
@@ -56,26 +57,56 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
       {#each rows.slice(0, 10) as st (st.studio || st.director)}
         {@const label = st.studio || st.director}
+        {@const ebVal = Number(st.eb_delta ?? st.mean_delta ?? 0)}
         {@const href = st.studio
           ? `${basePrefix}${isEn ? '/en' : ''}/catalog/?studio=${encodeURIComponent(st.studio)}`
           : `${basePrefix}${isEn ? '/en' : ''}/creators/?q=${encodeURIComponent(st.director)}`}
         <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <a {href} class="font-bold text-white hover:text-cyan-300 truncate">{label}</a>
-            <span class="font-mono font-bold shrink-0 {st.mean_delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
-              {st.mean_delta >= 0 ? '+' : ''}{Number(st.mean_delta).toFixed(3)}
-            </span>
+            <div class="flex items-baseline gap-2 font-mono shrink-0">
+              <span class="text-[10px] text-slate-400">raw {st.mean_delta >= 0 ? '+' : ''}{Number(st.mean_delta).toFixed(2)}</span>
+              <span class="font-bold {ebVal >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+                EB {ebVal >= 0 ? '+' : ''}{ebVal.toFixed(3)}
+              </span>
+            </div>
           </div>
           <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
             <span>n={st.n} • {st.anime_wins}A / {st.source_wins}S</span>
             <span>{st.examples?.[0] ? `${st.examples[0].en} (${st.examples[0].delta >= 0 ? '+' : ''}${Number(st.examples[0].delta).toFixed(2)})` : ''}</span>
           </div>
           <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden">
-            <div class="h-full rounded-full {st.mean_delta >= 0 ? 'bg-emerald-400' : 'bg-rose-400'}" style="width:{Math.max(8, Math.min(100, 50 + st.mean_delta * 45))}%"></div>
+            <div class="h-full rounded-full {ebVal >= 0 ? 'bg-emerald-400' : 'bg-rose-400'}" style="width:{Math.max(8, Math.min(100, 50 + ebVal * 65))}%"></div>
           </div>
         </div>
       {/each}
     </div>
+
+    {#if rtm && (rtm.tiers?.length || 0) > 0}
+      <div class="rounded-2xl border border-indigo-800/40 bg-indigo-950/20 p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-indigo-200">
+            {isEn ? 'Regression-to-the-Mean Check (Source CQI Tier vs Δ)' : 'Тест регрессии к среднему (уровень оригинала vs Δ)'}
+          </span>
+          {#if rtm.spearman_src_vs_delta != null}
+            <span class="font-mono text-[11px] text-cyan-300">
+              Spearman ρ(Source CQI, Δ) = <strong>{rtm.spearman_src_vs_delta}</strong>
+            </span>
+          {/if}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-[11px]">
+          {#each rtm.tiers as t (t.id)}
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1">
+              <div class="text-slate-300 font-bold">{t.label} <span class="text-slate-400 font-normal">(n={t.n})</span></div>
+              <div class="text-sm font-black {Number(t.mean_delta ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+                Δ {Number(t.mean_delta ?? 0) >= 0 ? '+' : ''}{Number(t.mean_delta ?? 0).toFixed(3)}
+              </div>
+              <div class="text-[10px] text-slate-400">Src {Number(t.mean_src_cqi ?? 0).toFixed(2)} → Anime {Number(t.mean_anime_cqi ?? 0).toFixed(2)} • {t.anime_win_pct}% A</div>
+            </div>
+          {/each}
+        </div>
+      </div>
+    {/if}
 
     {#if report.by_category?.length}
       <div class="flex flex-wrap gap-2 pt-1 font-mono text-[11px]">

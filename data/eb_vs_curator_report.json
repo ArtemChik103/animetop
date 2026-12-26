@@ -1,104 +1,104 @@
 {
-  "total_titles": 3411,
+  "total_titles": 3704,
   "eb_k": 16.0,
   "overall_holdout": {
-    "n": 3030,
-    "rho_curator": 0.6144,
-    "rho_eb": 0.6179,
-    "delta_rho": 0.0036,
-    "ci95_low": 0.0014,
-    "ci95_high": 0.0058,
-    "p_gt_zero": 0.9995,
+    "n": 3280,
+    "rho_curator": 0.6345,
+    "rho_eb": 0.6378,
+    "delta_rho": 0.0034,
+    "ci95_low": 0.0015,
+    "ci95_high": 0.0053,
+    "p_gt_zero": 1.0,
     "sig95": true
   },
   "survival_5yr_le2021": {
-    "n": 2532,
-    "rho_curator": 0.6893,
-    "rho_eb": 0.6925,
-    "delta_rho": 0.0032,
-    "ci95_low": 0.0012,
-    "ci95_high": 0.0052,
-    "p_gt_zero": 0.998,
+    "n": 2781,
+    "rho_curator": 0.7041,
+    "rho_eb": 0.707,
+    "delta_rho": 0.0028,
+    "ci95_low": 0.001,
+    "ci95_high": 0.0046,
+    "p_gt_zero": 1.0,
     "sig95": true
   },
   "by_era": {
     "pre_2010": {
-      "n": 1435,
-      "rho_curator": 0.7671,
-      "rho_eb": 0.7694,
-      "delta_rho": 0.0023,
+      "n": 1684,
+      "rho_curator": 0.7735,
+      "rho_eb": 0.7754,
+      "delta_rho": 0.0019,
       "ci95_low": -0.0002,
-      "ci95_high": 0.0047,
-      "p_gt_zero": 0.9665,
+      "ci95_high": 0.004,
+      "p_gt_zero": 0.96,
       "sig95": false
     },
     "era_2010s": {
       "n": 913,
-      "rho_curator": 0.6367,
-      "rho_eb": 0.643,
+      "rho_curator": 0.6365,
+      "rho_eb": 0.6429,
       "delta_rho": 0.0064,
-      "ci95_low": 0.0015,
-      "ci95_high": 0.0116,
-      "p_gt_zero": 0.9925,
+      "ci95_low": 0.0013,
+      "ci95_high": 0.0115,
+      "p_gt_zero": 0.993,
       "sig95": true
     },
     "era_2020_2024": {
-      "n": 466,
-      "rho_curator": 0.5715,
-      "rho_eb": 0.5795,
-      "delta_rho": 0.0081,
-      "ci95_low": -0.0011,
-      "ci95_high": 0.0178,
-      "p_gt_zero": 0.9515,
+      "n": 467,
+      "rho_curator": 0.5807,
+      "rho_eb": 0.5891,
+      "delta_rho": 0.0084,
+      "ci95_low": -0.0012,
+      "ci95_high": 0.0184,
+      "p_gt_zero": 0.96,
       "sig95": false
     },
     "era_2025_2026": {
       "n": 216,
-      "rho_curator": 0.5455,
-      "rho_eb": 0.5641,
-      "delta_rho": 0.0186,
-      "ci95_low": 0.0007,
-      "ci95_high": 0.0365,
-      "p_gt_zero": 0.978,
+      "rho_curator": 0.5472,
+      "rho_eb": 0.5663,
+      "delta_rho": 0.0191,
+      "ci95_low": 0.0012,
+      "ci95_high": 0.0383,
+      "p_gt_zero": 0.9825,
       "sig95": true
     }
   },
   "by_confidence": {
     "high": {
-      "n": 895,
-      "rho_curator": 0.6796,
-      "rho_eb": 0.6753,
-      "delta_rho": -0.0043,
-      "ci95_low": -0.011,
-      "ci95_high": 0.0023,
-      "p_gt_zero": 0.105,
+      "n": 908,
+      "rho_curator": 0.6809,
+      "rho_eb": 0.6775,
+      "delta_rho": -0.0035,
+      "ci95_low": -0.0102,
+      "ci95_high": 0.0028,
+      "p_gt_zero": 0.1405,
       "sig95": false
     },
     "medium": {
-      "n": 1508,
-      "rho_curator": 0.5709,
-      "rho_eb": 0.577,
-      "delta_rho": 0.0061,
-      "ci95_low": 0.0024,
-      "ci95_high": 0.0098,
-      "p_gt_zero": 1.0,
+      "n": 1624,
+      "rho_curator": 0.5881,
+      "rho_eb": 0.5933,
+      "delta_rho": 0.0051,
+      "ci95_low": 0.0017,
+      "ci95_high": 0.0085,
+      "p_gt_zero": 0.9985,
       "sig95": true
     },
     "low": {
-      "n": 627,
-      "rho_curator": 0.4873,
-      "rho_eb": 0.4872,
+      "n": 748,
+      "rho_curator": 0.5671,
+      "rho_eb": 0.567,
       "delta_rho": -0.0001,
-      "ci95_low": -0.0006,
+      "ci95_low": -0.0004,
       "ci95_high": 0.0001,
-      "p_gt_zero": 0.2365,
+      "p_gt_zero": 0.268,
       "sig95": false
     }
   },
   "top100_stability": {
     "overlap_count": 87,
     "jaccard": 0.7699,
-    "mean_abs_rank_shift": 14.72,
+    "mean_abs_rank_shift": 14.83,
     "niche_gems_lt200k_curator": 53,
     "niche_gems_lt200k_eb": 44,
     "promoted": [
@@ -111,52 +111,52 @@
       },
       {
         "en": "Chainsaw Man – The Movie: Reze Arc",
-        "rank_cur": 110,
+        "rank_cur": 108,
         "rank_eb": 82,
-        "shift": -0.007,
+        "shift": -0.0068,
         "w_eb": 0.556
       },
       {
         "en": "Romeo's Blue Skies",
-        "rank_cur": 120,
-        "rank_eb": 83,
-        "shift": 0.0,
-        "w_eb": 0.038
+        "rank_cur": 116,
+        "rank_eb": 86,
+        "shift": -0.0047,
+        "w_eb": 0.04
       },
       {
         "en": "Black Clover Season 2",
-        "rank_cur": 166,
-        "rank_eb": 86,
+        "rank_cur": 167,
+        "rank_eb": 87,
         "shift": 0.0655,
         "w_eb": 0.448
       },
       {
-        "en": "86 EIGHTY-SIX Part 2",
-        "rank_cur": 119,
+        "en": "Attack on Titan",
+        "rank_cur": 123,
         "rank_eb": 90,
-        "shift": -0.01,
+        "shift": -0.0,
+        "w_eb": 0.978
+      },
+      {
+        "en": "86 EIGHTY-SIX Part 2",
+        "rank_cur": 120,
+        "rank_eb": 91,
+        "shift": -0.0099,
         "w_eb": 0.532
       },
       {
         "en": "Hyouka",
-        "rank_cur": 116,
-        "rank_eb": 92,
+        "rank_cur": 117,
+        "rank_eb": 93,
         "shift": -0.0144,
         "w_eb": 0.918
       },
       {
         "en": "Fate/Zero Season 2",
         "rank_cur": 111,
-        "rank_eb": 93,
+        "rank_eb": 94,
         "shift": -0.0226,
         "w_eb": 0.861
-      },
-      {
-        "en": "Princess Mononoke",
-        "rank_cur": 108,
-        "rank_eb": 94,
-        "shift": -0.0244,
-        "w_eb": 0.809
       }
     ],
     "displaced": [
@@ -169,22 +169,22 @@
       },
       {
         "en": "Mobile Suit Gundam 0080: War in the Pocket",
-        "rank_cur": 60,
-        "rank_eb": 122,
-        "shift": -0.1409,
+        "rank_cur": 61,
+        "rank_eb": 123,
+        "shift": -0.1408,
         "w_eb": 0.163
       },
       {
         "en": "The Founder of Diabolism",
         "rank_cur": 71,
-        "rank_eb": 143,
+        "rank_eb": 145,
         "shift": -0.1456,
         "w_eb": 0.406
       },
       {
         "en": "Haibane Renmei",
-        "rank_cur": 75,
-        "rank_eb": 110,
+        "rank_cur": 76,
+        "rank_eb": 111,
         "shift": -0.097,
         "w_eb": 0.566
       },
@@ -204,7 +204,7 @@
       },
       {
         "en": "Blue Giant",
-        "rank_cur": 82,
+        "rank_cur": 84,
         "rank_eb": 136,
         "shift": -0.122,
         "w_eb": 0.144
@@ -212,7 +212,7 @@
       {
         "en": "Umamusume: Pretty Derby - Beginning of a New Era",
         "rank_cur": 87,
-        "rank_eb": 120,
+        "rank_eb": 121,
         "shift": -0.1,
         "w_eb": 0.34
       }

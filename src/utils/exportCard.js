@@ -736,7 +736,7 @@ export function downloadAnimeDnaCardPng(dna, lang = 'ru', readingDna = null) {
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('v1.25 • 100% local', 1140, 58);
+  ctx.fillText('v1.26 • 100% local', 1140, 58);
   ctx.textAlign = 'left';
 
   ctx.fillStyle = '#ffffff';

@@ -311,7 +311,10 @@ function optimizeDistAssets() {
                   openapi_spec: `${urlBase}/api/v1/openapi.json`,
                   summary: `${urlBase}/api/v1/summary.json`,
                   reading_lite: `${urlBase}/api/v1/reading-lite.json`,
+                  reading_creators: `${urlBase}/api/v1/reading-creators.json`,
                   adaptation_paradox: `${urlBase}/api/v1/adaptation-paradox.json`,
+                  retro_2026: `${urlBase}/api/v1/retro-2026.json`,
+                  winter_2027_lookup: `${urlBase}/api/v1/winter-2027-lookup.json`,
                   llms_txt: `${urlBase}/llms.txt`,
                   badge_svg: `${urlBase}/badge/{mal_id}.svg`,
                   embed_html: `${urlBase}/embed/{mal_id}/`,
@@ -330,7 +333,9 @@ function optimizeDistAssets() {
           const rCatDist = path.join(distDir, 'data', 'reading_catalog.json');
           const rLiteDist = path.join(distDir, 'data', 'reading_lite.json');
           const rManDist = path.join(distDir, 'data', 'reading_manifest.json');
+          const rCreatorsDist = path.join(distDir, 'data', 'reading_creators_report.json');
           const paradoxDist = path.join(distDir, 'data', 'adaptation_paradox_report.json');
+          const retro2026Dist = path.join(distDir, 'data', 'retro_2026_report.json');
           if (fs.existsSync(rCatDist)) {
             fs.copyFileSync(rCatDist, path.join(apiDir, 'reading.json'));
           }
@@ -340,9 +345,29 @@ function optimizeDistAssets() {
           if (fs.existsSync(rManDist)) {
             fs.copyFileSync(rManDist, path.join(apiDir, 'reading-summary.json'));
           }
+          if (fs.existsSync(rCreatorsDist)) {
+            fs.copyFileSync(rCreatorsDist, path.join(apiDir, 'reading-creators.json'));
+          }
           if (fs.existsSync(paradoxDist)) {
             fs.copyFileSync(paradoxDist, path.join(apiDir, 'adaptation-paradox.json'));
           }
+          if (fs.existsSync(retro2026Dist)) {
+            fs.copyFileSync(retro2026Dist, path.join(apiDir, 'retro-2026.json'));
+          }
+          const w27V2 = readJsonSafe('data/winter_2027_predictions_v2.json');
+          const w27Lookup = { mal: {}, anilist: {} };
+          for (const wi of w27V2.items || []) {
+            const row = {
+              t0: wi.t0_expectation ?? null,
+              v2: wi.v2_expectation ?? null,
+              risk: String(wi.risk_v2 || ''),
+              studio: String(wi.studio || 'Unknown'),
+              en: String(wi.en || ''),
+            };
+            if (wi.mal_id) w27Lookup.mal[String(wi.mal_id)] = row;
+            if (wi.anilist_id) w27Lookup.anilist[String(wi.anilist_id)] = row;
+          }
+          fs.writeFileSync(path.join(apiDir, 'winter-2027-lookup.json'), JSON.stringify(w27Lookup), 'utf-8');
 
           const pkgJson = readJsonSafe('package.json');
           const pkgVersion = String(pkgJson.version || '1.14.0');
@@ -384,7 +409,10 @@ function optimizeDistAssets() {
               '/api/v1/reading.json': { get: { summary: 'Reading Edition Honest CQI catalog (manga, light novels, manhwa, manhua, web novels)', responses: { '200': { description: 'Array of ranked reading entries' } } } },
               '/api/v1/reading-lite.json': { get: { summary: 'Compact Reading Edition wire dataset (~500 KB)', responses: { '200': { description: 'Array of compact reading entries' } } } },
               '/api/v1/reading-summary.json': { get: { summary: 'Reading Edition category & platform coverage manifest', responses: { '200': { description: 'JSON summary' } } } },
-              '/api/v1/adaptation-paradox.json': { get: { summary: 'Cross-media studio and director adaptation delta audit (Anime CQI - Source CQI)', responses: { '200': { description: 'JSON studio/director adaptation report' } } } },
+              '/api/v1/reading-creators.json': { get: { summary: 'Reading Edition authors & artists index with Adaptation Delta', responses: { '200': { description: 'JSON creators report' } } } },
+              '/api/v1/adaptation-paradox.json': { get: { summary: 'Cross-media studio and director adaptation delta audit (Anime CQI - Source CQI, EB-shrunk + regression-to-mean)', responses: { '200': { description: 'JSON studio/director adaptation report' } } } },
+              '/api/v1/retro-2026.json': { get: { summary: '2026 Year in Review: seasonal Hype vs Honest CQI retrospective', responses: { '200': { description: 'JSON 2026 retrospective' } } } },
+              '/api/v1/winter-2027-lookup.json': { get: { summary: 'Compact Winter 2027 pre-season forecast lookup (t0 & v2 EB) keyed by MAL/AniList ID', responses: { '200': { description: 'JSON lookup map' } } } },
               '/llms.txt': { get: { summary: 'Plain-text project brief for AI/research tools', responses: { '200': { description: 'text/plain summary' } } } },
             },
           };
@@ -429,6 +457,13 @@ function optimizeDistAssets() {
           );
         }
 
+        // Remove build-time-only full catalog_index.json (~9.4 MB) from deployed dist/data/
+        const distCatIdx = path.join(distDir, 'data', 'catalog_index.json');
+        if (fs.existsSync(distCatIdx)) {
+          fs.unlinkSync(distCatIdx);
+          console.log('[optimizeDistAssets] Excluded build-time catalog_index.json from dist/data/.');
+        }
+
         // Generate 1200x630 OpenGraph JPEG cards into dist/og/ (graceful skip if Pillow unavailable)
         try {
           execFileSync('python', [path.resolve('scripts/generate_og_cards.py')], { stdio: 'inherit' });
@@ -444,6 +479,8 @@ function optimizeDistAssets() {
           `${urlBase}/en/catalog/`,
           `${urlBase}/reading/`,
           `${urlBase}/en/reading/`,
+          `${urlBase}/reading/creators/`,
+          `${urlBase}/en/reading/creators/`,
           `${urlBase}/dna/`,
           `${urlBase}/en/dna/`,
           `${urlBase}/winter-2027/`,

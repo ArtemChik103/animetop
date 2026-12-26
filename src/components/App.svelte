@@ -11,6 +11,12 @@
   } from '../utils/customPreset.js';
   import { tr, loadLang, saveLang } from '../utils/i18n.js';
   import { hydrateCatalogLite } from '../utils/catalogLite.js';
+  import {
+    buildAnimeSearchIndex,
+    buildMalRankMap,
+    buildHofRankMap,
+    filterSeasonalLongRunning,
+  } from '../utils/appRankHelpers.js';
   import Navbar from './Navbar.svelte';
   import SmartToolbar from './SmartToolbar.svelte';
   import LeaderboardTable from './LeaderboardTable.svelte';
@@ -63,8 +69,7 @@
   async function ensureGlobalCatalog() {
     if (globalCatalogLoaded) return globalCatalog;
     try {
-      let res = await fetch(`${basePrefix}/data/catalog_lite.json`);
-      if (!res.ok) res = await fetch(`${basePrefix}/data/catalog_index.json`);
+      const res = await fetch(`${basePrefix}/data/catalog_lite.json`);
       if (res.ok) {
         const data = await res.json();
         globalCatalog = Array.isArray(data) ? hydrateCatalogLite(data) : [];
@@ -416,16 +421,7 @@
   });
 
   // Precompute lowercase search blobs once per collection instead of per keystroke
-  let searchIndex = $derived.by(() => {
-    const map = new Map();
-    for (const item of animeList) {
-      map.set(
-        item.id,
-        `${item.en || ''} ${item.ru || ''} ${item.jp || ''} ${item.studio || ''} ${(item.genres || []).join(' ')}`.toLowerCase()
-      );
-    }
-    return map;
-  });
+  let searchIndex = $derived.by(() => buildAnimeSearchIndex(animeList));
 
   // Apply selected scoring preset (incl. experimental EB-Shrink) + optional custom What-If slider weights
   let presetRankedList = $derived.by(() =>
@@ -433,32 +429,18 @@
   );
 
   // Reference rank maps for ▲/▼ rank-shift badges vs MAL and Hall of Fame
-  let malRankMap = $derived.by(() => {
-    const sorted = [...animeList].sort((a, b) => (b.mal_score ?? 0) - (a.mal_score ?? 0) || (a.rank ?? 999) - (b.rank ?? 999));
-    return new Map(sorted.map((it, idx) => [it.id, idx + 1]));
-  });
+  let malRankMap = $derived.by(() => buildMalRankMap(animeList));
 
-  let hofRankMap = $derived.by(() => {
-    const sorted = [...animeList].sort((a, b) => {
-      const ra = a.preset_scores?.hall_of_fame?.cqi_rank ?? a.cqi_rank ?? 0;
-      const rb = b.preset_scores?.hall_of_fame?.cqi_rank ?? b.cqi_rank ?? 0;
-      return rb - ra;
-    });
-    return new Map(sorted.map((it, idx) => [it.id, idx + 1]));
-  });
+  let hofRankMap = $derived.by(() => buildHofRankMap(animeList));
 
   let activeAvgCqi = $derived.by(() => {
     if (!presetRankedList.length) return activeManifestItem.avg_cqi ? activeManifestItem.avg_cqi.toFixed(2) : '8.00';
     return (presetRankedList.reduce((acc, a) => acc + (a.cqi || 0), 0) / presetRankedList.length).toFixed(2);
   });
 
-  let seasonalLongRunningList = $derived.by(() => {
-    if (activeManifestItem.group !== 'season_2026' || !newOnly) return [];
-    return presetRankedList.filter((item) =>
-      item.format_type === 'long_running' ||
-      (item.airing_status === 'currently_airing' && Number(item.age_months ?? 0) >= 12)
-    );
-  });
+  let seasonalLongRunningList = $derived.by(() =>
+    filterSeasonalLongRunning(presetRankedList, activeManifestItem.group === 'season_2026', newOnly)
+  );
 
   // Filtered dataset (supports global search across all collections with full filter parity)
   let filteredList = $derived.by(() => {

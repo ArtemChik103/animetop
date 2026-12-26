@@ -9,6 +9,7 @@
   let leftId = $state('');
   let rightId = $state('');
   let readingCount = $state(0);
+  let linkCopied = $state(false);
 
   const sorted = $derived([...(items || [])].sort((a, b) => Number(b.cqi_rank ?? 0) - Number(a.cqi_rank ?? 0)));
   const left = $derived(sorted.find((x) => String(x.id) === String(leftId)) || sorted[0] || null);
@@ -17,9 +18,30 @@
   onMount(() => {
     const rl = loadReadingList();
     readingCount = Object.keys(rl.entries || {}).length;
-    if (sorted[0]) leftId = String(sorted[0].id);
-    if (sorted[1]) rightId = String(sorted[1].id);
+    const params = new URLSearchParams(window.location.search);
+    const pa = params.get('a');
+    const pb = params.get('b');
+    if (pa && sorted.some((x) => String(x.id) === pa)) leftId = pa;
+    else if (sorted[0]) leftId = String(sorted[0].id);
+    if (pb && sorted.some((x) => String(x.id) === pb)) rightId = pb;
+    else if (sorted[1]) rightId = String(sorted[1].id);
   });
+
+  async function copyCompareLink() {
+    if (!left || !right) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('a', String(left.id));
+    url.searchParams.set('b', String(right.id));
+    url.hash = 'reading-compare';
+    window.history.replaceState({}, '', url.toString());
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      linkCopied = true;
+      setTimeout(() => (linkCopied = false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  }
 
   function exportReadingCsv() {
     const rl = loadReadingList();
@@ -116,6 +138,9 @@
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <span class="font-mono text-[11px] text-slate-400">{isEn ? `Tracked: ${readingCount}` : `В списке: ${readingCount}`}</span>
+        <button type="button" onclick={copyCompareLink} class="rounded-xl border border-cyan-700/60 bg-cyan-950/40 hover:border-cyan-400 px-3 py-1.5 font-semibold text-cyan-200 cursor-pointer">
+          {linkCopied ? (isEn ? 'Link Copied ✓' : 'Скопировано ✓') : (isEn ? 'Copy Link' : 'Ссылка 1v1')}
+        </button>
         <button type="button" onclick={exportReadingComparePng} class="rounded-xl border border-fuchsia-700/60 bg-fuchsia-950/40 hover:border-fuchsia-400 px-3 py-1.5 font-semibold text-fuchsia-200 cursor-pointer">
           {isEn ? 'Share PNG' : 'PNG 1200×630'}
         </button>

@@ -1,60 +1,60 @@
 {
-  "reading_titles_with_absa": 334,
-  "paired_source_vs_anime_absa": 147,
-  "global_cross_corpus_shift": -0.894,
+  "reading_titles_with_absa": 390,
+  "paired_source_vs_anime_absa": 163,
+  "global_cross_corpus_shift": -0.869,
   "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift or mean_z_anime_minus_source (within-corpus z-scored) to isolate true axis-level adaptation differences.",
   "axis_comparison": [
     {
       "pair": "plot_vs_plot",
       "source_axis": "plot",
       "anime_axis": "plot",
-      "n_pairs": 144,
-      "mean_anime_minus_source": -0.959,
-      "relative_vs_corpus_shift": -0.065,
-      "mean_z_anime_minus_source": 0.243,
-      "z_anime_wins": 92,
-      "z_source_wins": 50,
-      "anime_wins": 10,
-      "source_wins": 130
+      "n_pairs": 160,
+      "mean_anime_minus_source": -0.925,
+      "relative_vs_corpus_shift": -0.056,
+      "mean_z_anime_minus_source": 0.229,
+      "z_anime_wins": 96,
+      "z_source_wins": 58,
+      "anime_wins": 14,
+      "source_wins": 142
     },
     {
       "pair": "characters_vs_characters",
       "source_axis": "characters",
       "anime_axis": "characters",
-      "n_pairs": 143,
-      "mean_anime_minus_source": -1.093,
-      "relative_vs_corpus_shift": -0.2,
-      "mean_z_anime_minus_source": 0.191,
-      "z_anime_wins": 88,
-      "z_source_wins": 46,
-      "anime_wins": 5,
-      "source_wins": 135
+      "n_pairs": 157,
+      "mean_anime_minus_source": -1.047,
+      "relative_vs_corpus_shift": -0.178,
+      "mean_z_anime_minus_source": 0.186,
+      "z_anime_wins": 86,
+      "z_source_wins": 54,
+      "anime_wins": 8,
+      "source_wins": 146
     },
     {
       "pair": "pacing_vs_pacing",
       "source_axis": "pacing",
       "anime_axis": "pacing",
-      "n_pairs": 110,
-      "mean_anime_minus_source": -0.476,
-      "relative_vs_corpus_shift": 0.418,
-      "mean_z_anime_minus_source": 0.035,
-      "z_anime_wins": 56,
-      "z_source_wins": 46,
-      "anime_wins": 26,
-      "source_wins": 80
+      "n_pairs": 119,
+      "mean_anime_minus_source": -0.468,
+      "relative_vs_corpus_shift": 0.401,
+      "mean_z_anime_minus_source": -0.015,
+      "z_anime_wins": 55,
+      "z_source_wins": 54,
+      "anime_wins": 30,
+      "source_wins": 85
     },
     {
       "pair": "animation_vs_art",
       "source_axis": "art",
       "anime_axis": "animation",
-      "n_pairs": 79,
-      "mean_anime_minus_source": -0.995,
-      "relative_vs_corpus_shift": -0.101,
-      "mean_z_anime_minus_source": 0.018,
-      "z_anime_wins": 38,
-      "z_source_wins": 32,
+      "n_pairs": 84,
+      "mean_anime_minus_source": -0.998,
+      "relative_vs_corpus_shift": -0.129,
+      "mean_z_anime_minus_source": -0.005,
+      "z_anime_wins": 40,
+      "z_source_wins": 35,
       "anime_wins": 3,
-      "source_wins": 71
+      "source_wins": 75
     }
   ],
   "biggest_source_wins": [
@@ -69,12 +69,12 @@
         "pacing_vs_pacing": -2.46
       },
       "z_deltas": {
-        "plot_vs_plot": -2.197,
-        "characters_vs_characters": -2.687,
-        "pacing_vs_pacing": -2.726
+        "plot_vs_plot": -2.208,
+        "characters_vs_characters": -2.671,
+        "pacing_vs_pacing": -2.747
       },
       "mean_delta": -2.597,
-      "mean_z_delta": -2.537
+      "mean_z_delta": -2.542
     },
     {
       "id": 33031,
@@ -86,11 +86,11 @@
         "pacing_vs_pacing": -1.88
       },
       "z_deltas": {
-        "plot_vs_plot": -2.341,
-        "pacing_vs_pacing": -2.083
+        "plot_vs_plot": -2.352,
+        "pacing_vs_pacing": -2.107
       },
       "mean_delta": -2.38,
-      "mean_z_delta": -2.212
+      "mean_z_delta": -2.229
     },
     {
       "id": 30658,
@@ -101,10 +101,10 @@
         "animation_vs_art": -2.36
       },
       "z_deltas": {
-        "animation_vs_art": -2.361
+        "animation_vs_art": -2.365
       },
       "mean_delta": -2.36,
-      "mean_z_delta": -2.361
+      "mean_z_delta": -2.365
     },
     {
       "id": 98263,
@@ -118,13 +118,13 @@
         "animation_vs_art": -1.32
       },
       "z_deltas": {
-        "plot_vs_plot": -1.8,
-        "characters_vs_characters": -1.56,
-        "pacing_vs_pacing": -3.119,
-        "animation_vs_art": -0.027
+        "plot_vs_plot": -1.815,
+        "characters_vs_characters": -1.566,
+        "pacing_vs_pacing": -3.139,
+        "animation_vs_art": -0.088
       },
       "mean_delta": -2.107,
-      "mean_z_delta": -1.627
+      "mean_z_delta": -1.652
     },
     {
       "id": 107279,
@@ -137,12 +137,12 @@
         "pacing_vs_pacing": -1.45
       },
       "z_deltas": {
-        "plot_vs_plot": -1.863,
-        "characters_vs_characters": -2.273,
-        "pacing_vs_pacing": -1.0
+        "plot_vs_plot": -1.877,
+        "characters_vs_characters": -2.267,
+        "pacing_vs_pacing": -1.03
       },
       "mean_delta": -2.06,
-      "mean_z_delta": -1.712
+      "mean_z_delta": -1.725
     },
     {
       "id": 87284,
@@ -154,11 +154,11 @@
         "characters_vs_characters": -1.79
       },
       "z_deltas": {
-        "plot_vs_plot": -1.487,
-        "characters_vs_characters": -1.305
+        "plot_vs_plot": -1.506,
+        "characters_vs_characters": -1.318
       },
       "mean_delta": -2.025,
-      "mean_z_delta": -1.396
+      "mean_z_delta": -1.412
     }
   ],
   "biggest_anime_upgrades": [
@@ -170,15 +170,15 @@
       "deltas": {
         "plot_vs_plot": 3.69,
         "characters_vs_characters": 3.85,
-        "pacing_vs_pacing": 3.88
+        "pacing_vs_pacing": 3.87
       },
       "z_deltas": {
-        "plot_vs_plot": 5.3,
-        "characters_vs_characters": 5.481,
-        "pacing_vs_pacing": 4.629
+        "plot_vs_plot": 5.225,
+        "characters_vs_characters": 5.31,
+        "pacing_vs_pacing": 4.556
       },
-      "mean_delta": 3.807,
-      "mean_z_delta": 5.137
+      "mean_delta": 3.803,
+      "mean_z_delta": 5.03
     },
     {
       "id": 98544,
@@ -189,10 +189,46 @@
         "characters_vs_characters": 2.37
       },
       "z_deltas": {
-        "characters_vs_characters": 3.193
+        "characters_vs_characters": 3.071
       },
       "mean_delta": 2.37,
-      "mean_z_delta": 3.193
+      "mean_z_delta": 3.071
+    },
+    {
+      "id": 30017,
+      "en": "Kare Kano: His and Her Circumstances",
+      "cat": "manga",
+      "anime_mal_id": 145,
+      "deltas": {
+        "plot_vs_plot": 0.69,
+        "characters_vs_characters": 1.73
+      },
+      "z_deltas": {
+        "plot_vs_plot": 1.76,
+        "characters_vs_characters": 3.012
+      },
+      "mean_delta": 1.21,
+      "mean_z_delta": 2.386
+    },
+    {
+      "id": 30011,
+      "en": "Naruto",
+      "cat": "manga",
+      "anime_mal_id": 20,
+      "deltas": {
+        "plot_vs_plot": 0.68,
+        "characters_vs_characters": 2.17,
+        "pacing_vs_pacing": 1.38,
+        "animation_vs_art": -0.81
+      },
+      "z_deltas": {
+        "plot_vs_plot": 1.623,
+        "characters_vs_characters": 3.353,
+        "pacing_vs_pacing": 1.36,
+        "animation_vs_art": -0.042
+      },
+      "mean_delta": 0.855,
+      "mean_z_delta": 1.574
     },
     {
       "id": 85143,
@@ -206,13 +242,13 @@
         "animation_vs_art": 2.57
       },
       "z_deltas": {
-        "plot_vs_plot": 0.678,
-        "characters_vs_characters": 0.733,
-        "pacing_vs_pacing": 0.566,
-        "animation_vs_art": 4.358
+        "plot_vs_plot": 0.642,
+        "characters_vs_characters": 0.669,
+        "pacing_vs_pacing": 0.53,
+        "animation_vs_art": 4.483
       },
       "mean_delta": 0.827,
-      "mean_z_delta": 1.584
+      "mean_z_delta": 1.581
     },
     {
       "id": 74227,
@@ -222,53 +258,15 @@
       "deltas": {
         "plot_vs_plot": 0.01,
         "characters_vs_characters": -0.24,
-        "pacing_vs_pacing": 2.31
+        "pacing_vs_pacing": 2.3
       },
       "z_deltas": {
-        "plot_vs_plot": 1.352,
-        "characters_vs_characters": 1.167,
-        "pacing_vs_pacing": 2.99
+        "plot_vs_plot": 1.307,
+        "characters_vs_characters": 1.103,
+        "pacing_vs_pacing": 2.924
       },
-      "mean_delta": 0.693,
-      "mean_z_delta": 1.836
-    },
-    {
-      "id": 30042,
-      "en": "Dragon Ball",
-      "cat": "manga",
-      "anime_mal_id": 6033,
-      "deltas": {
-        "plot_vs_plot": 0.69,
-        "characters_vs_characters": 1.41,
-        "pacing_vs_pacing": 0.69,
-        "animation_vs_art": -0.45
-      },
-      "z_deltas": {
-        "plot_vs_plot": 2.053,
-        "characters_vs_characters": 3.092,
-        "pacing_vs_pacing": 1.614,
-        "animation_vs_art": 0.602
-      },
-      "mean_delta": 0.585,
-      "mean_z_delta": 1.84
-    },
-    {
-      "id": 94970,
-      "en": "Classroom of the Elite",
-      "cat": "light_novel",
-      "anime_mal_id": 51096,
-      "deltas": {
-        "plot_vs_plot": -0.51,
-        "characters_vs_characters": 0.05,
-        "pacing_vs_pacing": 0.91
-      },
-      "z_deltas": {
-        "plot_vs_plot": 0.407,
-        "characters_vs_characters": 0.716,
-        "pacing_vs_pacing": 1.642
-      },
-      "mean_delta": 0.15,
-      "mean_z_delta": 0.922
+      "mean_delta": 0.69,
+      "mean_z_delta": 1.778
     }
   ]
 }

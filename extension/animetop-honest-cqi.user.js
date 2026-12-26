@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.3.0
-// @description  Honest CQI v2.3 overlay: anime + Reading Edition inline chips (MAL, AniList, Shikimori & MangaDex) with Era Percentile badges, Copy MD Badge, 5D ABSA mini-bars, why_loved, Compare-with-Source links, + Backlog & + Reading List.
+// @version      2.4.0
+// @description  Honest CQI v2.4 overlay: anime + Reading Edition inline chips (MAL, AniList, Shikimori & MangaDex) with Winter 2027 t0/v2 forecasts, Era Percentile badges, Copy MD Badge, 5D ABSA mini-bars, why_loved, Compare-with-Source links, + Backlog & + Reading List.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -48,6 +48,7 @@
   let cachedAlLookup = null;
   let cachedEastLookup = { bangumi: {}, anidb: {}, filmarks: {} };
   let cachedReadingLookup = { mal: {}, anilist: {}, mangadex: {} };
+  let cachedWinterLookup = { mal: {}, anilist: {} };
   let activePreset = GM_getValue('cqi_preset', 'c') || 'c';
   let activeLang = GM_getValue('cqi_lang', 'en') === 'ru' ? 'ru' : 'en';
   let hideLowConf = Boolean(GM_getValue('cqi_hide_low', false));
@@ -604,21 +605,53 @@
   }
 
   async function loadData(force = false) {
-    const saved = GM_getValue('cqi_cache_v8', null);
+    const saved = GM_getValue('cqi_cache_v9', null);
     const now = Date.now();
-    if (!force && saved && now - saved.ts < CACHE_TTL_MS && saved.lookup && saved.eastLookup && saved.readingLookup?.mangadex && saved.readingLookup?.by_anime) {
-      cachedLookup = saved.lookup; cachedAlLookup = saved.alLookup || {}; cachedEastLookup = saved.eastLookup; cachedReadingLookup = saved.readingLookup;
+    if (!force && saved && now - saved.ts < CACHE_TTL_MS && saved.lookup && saved.eastLookup && saved.readingLookup?.mangadex && saved.readingLookup?.by_anime && saved.winterLookup) {
+      cachedLookup = saved.lookup; cachedAlLookup = saved.alLookup || {}; cachedEastLookup = saved.eastLookup; cachedReadingLookup = saved.readingLookup; cachedWinterLookup = saved.winterLookup;
       return true;
     }
-    const [lookup, alLookup, eastLookup, readingLookup] = await Promise.all([
+    const [lookup, alLookup, eastLookup, readingLookup, winterLookup] = await Promise.all([
       gmFetchJson(`${API_BASE}/lookup.json`),
       gmFetchJson(`${API_BASE}/anilist-lookup.json`).catch(() => ({})),
       gmFetchJson(`${API_BASE}/east-lookup.json`).catch(() => ({ bangumi: {}, anidb: {}, filmarks: {} })),
       gmFetchJson(`${SITE_BASE}/data/reading_lookup.json`).catch(() => ({ mal: {}, anilist: {}, mangadex: {}, by_anime: {} })),
+      gmFetchJson(`${API_BASE}/winter-2027-lookup.json`).catch(() => ({ mal: {}, anilist: {} })),
     ]);
-    cachedLookup = lookup; cachedAlLookup = alLookup; cachedEastLookup = eastLookup; cachedReadingLookup = readingLookup;
-    GM_setValue('cqi_cache_v8', { ts: now, lookup, alLookup, eastLookup, readingLookup });
+    cachedLookup = lookup; cachedAlLookup = alLookup; cachedEastLookup = eastLookup; cachedReadingLookup = readingLookup; cachedWinterLookup = winterLookup;
+    GM_setValue('cqi_cache_v9', { ts: now, lookup, alLookup, eastLookup, readingLookup, winterLookup });
     return true;
+  }
+
+  function renderWinter2027Card(wRow) {
+    removePageCard();
+    const host = document.createElement('div');
+    host.id = PAGE_HOST_ID;
+    host.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:2147483646;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;';
+    const sh = host.attachShadow({ mode: 'open' });
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'background:#090d16;border:1px solid #6366f1;border-radius:14px;padding:12px 14px;color:#f1f5f9;box-shadow:0 12px 30px rgba(0,0,0,.55);max-width:255px;font-size:12px;';
+    const hdr = document.createElement('div');
+    hdr.style.cssText = 'font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#a5b4fc;';
+    hdr.textContent = activeLang === 'en' ? 'Winter 2027 Forecast' : 'Прогноз Зима 2027';
+    const title = document.createElement('div');
+    title.style.cssText = 'font-weight:800;margin-top:3px;color:#fff;';
+    title.textContent = String(wRow.en || 'Winter 2027 Title');
+    const score = document.createElement('div');
+    score.style.cssText = 'margin-top:6px;font-family:monospace;font-size:13px;font-weight:800;color:#6ee7b7;';
+    score.textContent = `t0 ${wRow.t0 != null ? Number(wRow.t0).toFixed(2) : '—'} → v2 ${wRow.v2 != null ? Number(wRow.v2).toFixed(2) : '—'}`;
+    const meta = document.createElement('div');
+    meta.style.cssText = 'margin-top:3px;font-size:10px;color:#94a3b8;font-family:monospace;';
+    meta.textContent = `${wRow.studio || 'Unknown'} • ${wRow.risk || 'tracked'}`;
+    const lnk = document.createElement('a');
+    lnk.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}winter-2027/`;
+    lnk.target = '_blank';
+    lnk.rel = 'noopener noreferrer';
+    lnk.textContent = activeLang === 'en' ? 'Open Forecast vs Reality →' : 'Открыть трекер Зимы 2027 →';
+    lnk.style.cssText = 'display:inline-block;margin-top:7px;font-size:10px;font-weight:700;color:#38bdf8;text-decoration:none;';
+    wrap.append(hdr, title, score, meta, lnk);
+    sh.appendChild(wrap);
+    document.documentElement.appendChild(host);
   }
 
   async function inspectCurrentPage(force = false) {
@@ -632,11 +665,17 @@
     if (resolved) {
       renderPageCard(resolved.malId, resolved.entry);
     } else {
+      const wRow = parsed && !SUBROUTE_RE.test(parsed.path || '')
+        ? (parsed.source === 'anilist'
+            ? cachedWinterLookup?.anilist?.[parsed.id]
+            : (parsed.source === 'mal' || parsed.source === 'shikimori' ? cachedWinterLookup?.mal?.[parsed.id] : null))
+        : null;
       const rp = parseReadingIdFromUrl(url);
       const rRow = rp && !SUBROUTE_RE.test(rp.path || '')
         ? (rp.source === 'anilist' ? cachedReadingLookup?.anilist?.[rp.id] : rp.source === 'mangadex' ? cachedReadingLookup?.mangadex?.[rp.id] : cachedReadingLookup?.mal?.[rp.id])
         : null;
-      if (rRow) renderReadingCard(rRow);
+      if (wRow) renderWinter2027Card(wRow);
+      else if (rRow) renderReadingCard(rRow);
       else removePageCard();
     }
     maybeInjectMalTopSortButton();

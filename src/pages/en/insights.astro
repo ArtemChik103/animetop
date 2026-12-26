@@ -3,7 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import catalogIndex from '../../../public/data/catalog_index.json';
 import ResearchExportBar from '../../components/ResearchExportBar.svelte';
 import EraEvolutionChart from '../../components/EraEvolutionChart.svelte';
+import Retro2026Panel from '../../components/Retro2026Panel.svelte';
 import eraReport from '../../../public/data/era_evolution_report.json';
+import retro2026 from '../../../public/data/retro_2026_report.json';
 
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 
@@ -122,6 +124,8 @@ const linePts = (rows: Bucket[], key: 'avgCqi' | 'avgMal', minY: number, maxY: n
         <ResearchExportBar client:load dataset={studioAll} filename="animetop_insights_studios" label="Studios" lang="en" />
       </div>
     </div>
+
+    <Retro2026Panel client:visible report={retro2026} lang="en" {basePrefix} />
 
     <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">

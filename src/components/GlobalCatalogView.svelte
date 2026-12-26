@@ -96,10 +96,9 @@
       // ignore
     }
 
-    // Async hydrate lean catalog_lite.json (fallback catalog_index.json) so SSR HTML stays tiny
+    // Async hydrate lean catalog_lite.json so SSR HTML stays tiny
     if (allItems.length < (totalCount || 500)) {
       fetch(`${basePrefix}/data/catalog_lite.json`)
-        .then((r) => (r.ok ? r : fetch(`${basePrefix}/data/catalog_index.json`)))
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (Array.isArray(data) && data.length > allItems.length) {

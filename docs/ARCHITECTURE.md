@@ -1,6 +1,6 @@
 # AnimeTop — System Architecture
 
-AnimeTop is a static, zero-backend analytical platform that computes the **Honest CQI (Composite Quality Index)** across 83 curated anime collections (3,411 unique anime and donghua titles, 1960–2026) plus the Reading Edition (632 manga, light novel, manhwa, manhua, and web novel titles), and ships a fast Astro + Svelte 5 web app, static JSON API v1, SVG badges, embeddable iframes, and Chrome/Firefox browser extensions.
+AnimeTop is a static, zero-backend analytical platform that computes the **Honest CQI (Composite Quality Index)** across 83 curated anime collections (3,704 unique anime and donghua titles, 1960–2026, 5,095 slots) plus the Reading Edition (777 manga, light novel, manhwa, manhua, and web novel titles, 251 creators), and ships a fast Astro + Svelte 5 web app, static JSON API v1, SVG badges, embeddable iframes, and Chrome/Firefox browser extensions.
 
 ## High-Level Data Pipeline
 

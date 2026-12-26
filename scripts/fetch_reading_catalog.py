@@ -274,12 +274,13 @@ def main() -> None:
 
     if not args.skip_external and not args.skip_anilist or not raw_cache.get("anilist"):
         slices: List[tuple[str, Dict[str, Any], int]] = [
-            ("manga_jp", {"country": "JP", "formatIn": ["MANGA", "ONE_SHOT"]}, 180),
+            ("manga_jp", {"country": "JP", "formatIn": ["MANGA", "ONE_SHOT"]}, 220),
             ("classic_manga_jp", {"country": "JP", "formatIn": ["MANGA", "ONE_SHOT"], "startBefore": 20060101}, 120),
-            ("light_novel_jp", {"country": "JP", "format": "NOVEL"}, 120),
-            ("manhwa_kr", {"country": "KR"}, 120),
-            ("manhua_cn", {"country": "CN"}, 95),
-            ("web_novel", {"format": "NOVEL", "source": "WEB_NOVEL"}, 110),
+            ("classic_1990s_manga", {"country": "JP", "formatIn": ["MANGA", "ONE_SHOT"], "startBefore": 20000101}, 120),
+            ("light_novel_jp", {"country": "JP", "format": "NOVEL"}, 150),
+            ("manhwa_kr", {"country": "KR"}, 150),
+            ("manhua_cn", {"country": "CN"}, 120),
+            ("web_novel", {"format": "NOVEL", "source": "WEB_NOVEL"}, 140),
         ]
         by_id: Dict[str, Dict[str, Any]] = dict(raw_cache.get("anilist") or {})
         for label, vars_d, tgt in slices:

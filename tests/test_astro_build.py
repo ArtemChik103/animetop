@@ -134,7 +134,7 @@ def test_dist_posters_pruned_and_favicon_present():
     assert all(p.endswith(".webp") for p in actual_dist_posters), "Expected active dist/posters to be converted to .webp"
     # Active public posters remain available after archiving unused candidate JPGs (#13)
     assert len(public_posters) >= 500
-    assert len(actual_dist_posters) < 3500
+    assert len(actual_dist_posters) < 4000
 
 
 def test_static_seo_anime_pages_generated():
@@ -204,9 +204,15 @@ def test_static_seo_anime_pages_generated():
     assert os.path.isfile(os.path.join(dist_dir, "manifest.webmanifest"))
     assert os.path.isfile(os.path.join(dist_dir, "sw.js"))
     cat_lite = os.path.join(dist_dir, "data", "catalog_lite.json")
-    assert os.path.isfile(cat_lite) and os.path.getsize(cat_lite) < 4_500_000, "catalog_lite.json missing or bloated"
+    assert os.path.isfile(cat_lite) and os.path.getsize(cat_lite) < 4_600_000, "catalog_lite.json missing or bloated"
     search_idx = os.path.join(dist_dir, "data", "search_index.json")
-    assert os.path.isfile(search_idx) and os.path.getsize(search_idx) < 1_000_000, "search_index.json missing or bloated"
+    assert os.path.isfile(search_idx) and os.path.getsize(search_idx) < 1_200_000, "search_index.json missing or bloated"
+    assert os.path.isfile(os.path.join(dist_dir, "reading", "creators", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "en", "reading", "creators", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "reading", "embed", "31706", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "retro-2026.json"))
+    assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "reading-creators.json"))
+    assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "winter-2027-lookup.json"))
     for new_route in ("reading", "dna", "winter-2027"):
         assert os.path.isfile(os.path.join(dist_dir, new_route, "index.html")), f"Missing /{new_route}/"
         en_r = os.path.join(dist_dir, "en", new_route, "index.html")
@@ -233,9 +239,11 @@ def test_static_seo_anime_pages_generated():
     # Verify pure themed shelves & zero MV/promo leaks
     iya_top = json.load(open(os.path.join(dist_dir, "data", "collections", "iyashikei_top.json"), encoding="utf-8"))
     assert all("Sports" not in (x.get("genres") or []) and "Action" not in (x.get("genres") or []) for x in iya_top[:10])
-    cat_idx = json.load(open(os.path.join(dist_dir, "data", "catalog_index.json"), encoding="utf-8"))
-    assert all("confidence_tier" in x and "confidence_score" in x for x in cat_idx[:20])
-    assert all(str(x.get("mal_id")) not in {"55016", "42984", "60988", "10204080", "58477"} for x in cat_idx)
+    # Ensure build-time-only 9+ MB catalog_index.json is stripped from deployed dist/data/
+    assert not os.path.exists(os.path.join(dist_dir, "data", "catalog_index.json")), "catalog_index.json should not be deployed in dist/data/"
+    cat_lite = json.load(open(os.path.join(dist_dir, "data", "catalog_lite.json"), encoding="utf-8"))
+    assert all("ct" in x and "confidence_score" in x for x in cat_lite[:20])
+    assert all(str(x.get("mal_id") or x.get("id")) not in {"55016", "42984", "60988", "10204080", "58477"} for x in cat_lite)
     home_html = open(os.path.join(dist_dir, "index.html"), encoding="utf-8").read()
     assert 'rel="canonical"' in home_html and 'property="og:url"' in home_html and 'hreflang="en"' in home_html
     sm = open(os.path.join(dist_dir, "sitemap.xml"), encoding="utf-8").read()

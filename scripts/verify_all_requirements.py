@@ -37,25 +37,25 @@ def run_deep_audit():
         elif "movies_top50" in fname or "niche_gems_top50" in fname:
             expected_count = 100
         elif fname == "year_1999.json":
-            expected_count = 43
+            expected_count = 70
         elif fname == "year_1998.json":
-            expected_count = 42
+            expected_count = 70
         elif fname == "year_1997.json":
-            expected_count = 31
+            expected_count = 64
         elif fname == "year_1996.json":
-            expected_count = 36
+            expected_count = 70
         elif fname == "year_1995.json":
-            expected_count = 37
+            expected_count = 70
         elif fname == "year_1994.json":
-            expected_count = 34
+            expected_count = 62
         elif fname == "year_1993.json":
-            expected_count = 27
+            expected_count = 52
         elif fname == "year_1992.json":
-            expected_count = 17
+            expected_count = 46
         elif fname == "year_1991.json":
-            expected_count = 21
+            expected_count = 48
         elif fname == "year_1990.json":
-            expected_count = 15
+            expected_count = 43
         elif fname == "year_1989.json":
             expected_count = 40
         elif fname == "year_1988.json":
