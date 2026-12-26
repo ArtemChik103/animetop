@@ -61,7 +61,7 @@ jobs:
         run: pnpm run astro:build
 
       - name: Python unit & dist integrity tests
-        run: pytest -q -m "not e2e" --ignore=tests/test_browser_e2e.py --ignore=tests/test_extension_e2e.py
+        run: pytest -n auto -q -m "not e2e" --ignore=tests/test_browser_e2e.py --ignore=tests/test_extension_e2e.py
 
       - name: Upload built site artifact
         uses: actions/upload-artifact@v7

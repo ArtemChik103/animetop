@@ -117,6 +117,8 @@ def _k_fold_cv(
     for fi in range(n_folds):
         val_idx = set(folds[fi])
         train_rows = [rows[i] for i in range(len(rows)) if i not in val_idx]
+        tr_west = np.array([r["west"] for r in train_rows], dtype=float)
+        tr_rev = np.array([r["rev"] for r in train_rows], dtype=float)
         tr_east = np.array([r["east"] for r in train_rows], dtype=float)
         tr_ry = _rankdata(tr_east)
         tr_ry -= tr_ry.mean()
@@ -124,8 +126,8 @@ def _k_fold_cv(
         best_k = k_grid[0]
         best_r = -9.0
         for kv in k_grid:
-            tr_pred = np.array([r["west"] + weight_fn(r, kv) * r["rev"] for r in train_rows], dtype=float)
-            rv = _spearman_preranked(tr_pred, tr_ry, tr_ny)
+            w_arr = np.fromiter((weight_fn(r, kv) for r in train_rows), dtype=float, count=len(train_rows))
+            rv = _spearman_preranked(tr_west + w_arr * tr_rev, tr_ry, tr_ny)
             if rv > best_r:
                 best_r = rv
                 best_k = kv
@@ -133,11 +135,17 @@ def _k_fold_cv(
         for i in folds[fi]:
             oof_pred[i] = rows[i]["west"] + weight_fn(rows[i], best_k) * rows[i]["rev"]
 
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pair_pool:
+        fw = pair_pool.submit(_bootstrap_pair, oof_west, oof_pred, oof_east, 2000, seed + 7)
+        ff = pair_pool.submit(_bootstrap_pair, oof_flat, oof_pred, oof_east, 2000, seed + 19)
+        vs_west = fw.result()
+        vs_flat = ff.result()
+
     return {
         "chosen_ks": chosen_ks,
         "median_k": float(np.median(chosen_ks)),
-        "vs_west_avg": _bootstrap_pair(oof_west, oof_pred, oof_east, n_boot=2000, seed=seed + 7),
-        "vs_flat_rev": _bootstrap_pair(oof_flat, oof_pred, oof_east, n_boot=2000, seed=seed + 19),
+        "vs_west_avg": vs_west,
+        "vs_flat_rev": vs_flat,
     }
 
 

@@ -475,11 +475,15 @@ function optimizeDistAssets() {
           console.log('[optimizeDistAssets] Excluded build-time catalog_index.json from dist/data/.');
         }
 
-        // Generate 1200x630 OpenGraph JPEG cards into dist/og/ (graceful skip if Pillow unavailable)
-        try {
-          execFileSync('python', [path.resolve('scripts/generate_og_cards.py')], { stdio: 'inherit' });
-        } catch (err) {
-          console.warn('[optimizeDistAssets] OG card generation skipped:', err?.message || err);
+        // Generate 1200x630 OpenGraph JPEG cards into dist/og/ (skippable via SKIP_OG=1 for intermediate subpath QA builds)
+        if (process.env.SKIP_OG === '1') {
+          console.log('[optimizeDistAssets] SKIP_OG=1 set; skipping OG card generation.');
+        } else {
+          try {
+            execFileSync('python', [path.resolve('scripts/generate_og_cards.py')], { stdio: 'inherit' });
+          } catch (err) {
+            console.warn('[optimizeDistAssets] OG card generation skipped:', err?.message || err);
+          }
         }
 
         // Generate sitemap.xml for all hubs and static /anime/[id]/ pages

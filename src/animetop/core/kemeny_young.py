@@ -12,24 +12,57 @@ def build_pairwise_preference_matrix(
     platform_scores: Dict[str, Dict[str, float]],
 ) -> Dict[Tuple[str, str], float]:
     c_matrix: Dict[Tuple[str, str], float] = {}
-    platforms = list(platform_scores.keys())
+    plat_dicts = list(platform_scores.values())
 
     for a in candidate_keys:
+        a_scores = [pd.get(a) for pd in plat_dicts]
         for b in candidate_keys:
             if a == b:
                 continue
             wins = 0.0
-            for p in platforms:
-                sc_a = platform_scores[p].get(a)
-                sc_b = platform_scores[p].get(b)
-                if sc_a is None or sc_b is None:
+            for sc_a, pd in zip(a_scores, plat_dicts, strict=True):
+                if sc_a is None:
+                    continue
+                sc_b = pd.get(b)
+                if sc_b is None:
                     continue
                 if sc_a > sc_b:
                     wins += 1.0
+                elif sc_b > sc_a:
+                    continue
                 elif abs(sc_a - sc_b) < 1e-4:
                     wins += 0.5
             c_matrix[(a, b)] = wins
     return c_matrix
+
+
+def _build_dense_preference_matrix(
+    candidate_keys: List[str],
+    platform_scores: Dict[str, Dict[str, float]],
+) -> List[List[float]]:
+    n = len(candidate_keys)
+    plat_dicts = list(platform_scores.values())
+    mat: List[List[float]] = [[0.0] * n for _ in range(n)]
+    per_plat_vals = [[pd.get(k) for k in candidate_keys] for pd in plat_dicts]
+
+    for vals in per_plat_vals:
+        for i in range(n):
+            sa = vals[i]
+            if sa is None:
+                continue
+            row = mat[i]
+            for j in range(i + 1, n):
+                sb = vals[j]
+                if sb is None:
+                    continue
+                if sa > sb:
+                    row[j] += 1.0
+                elif sb > sa:
+                    mat[j][i] += 1.0
+                elif abs(sa - sb) < 1e-4:
+                    row[j] += 0.5
+                    mat[j][i] += 0.5
+    return mat
 
 
 def compute_kemeny_score(
@@ -115,29 +148,40 @@ def kemeny_young_aggregate(
         candidate_keys = [str(c) for c in candidates_or_items]
         p_scores = platform_scores or {"default": {c: 7.5 for c in candidate_keys}}
 
-    pair_matrix = build_pairwise_preference_matrix(candidate_keys, p_scores)
-    scores = {
-        a: sum(1 for b in candidate_keys if a != b and pair_matrix.get((a, b), 0.0) > pair_matrix.get((b, a), 0.0))
-        for a in candidate_keys
-    }
-    best_order = sorted(candidate_keys, key=lambda k: scores[k], reverse=True)
-    best_score = compute_kemeny_score(best_order, pair_matrix)
-    n = len(best_order)
+    p_mat = _build_dense_preference_matrix(candidate_keys, p_scores)
+    n = len(candidate_keys)
+    scores = [
+        sum(1 for j in range(n) if i != j and p_mat[i][j] > p_mat[j][i])
+        for i in range(n)
+    ]
+    order = sorted(range(n), key=lambda idx: scores[idx], reverse=True)
+    best_score = sum(
+        p_mat[order[i]][order[j]]
+        for i in range(n)
+        for j in range(i + 1, n)
+    )
 
+    # Exact O(j - i) incremental swap delta (weights are exact integer multiples of 0.5 in IEEE-754 float).
     for _ in range(4):
         improved = False
         for i in range(n - 1):
             for j in range(i + 1, min(n, i + 5)):
-                cand = list(best_order)
-                cand[i], cand[j] = cand[j], cand[i]
-                sc = compute_kemeny_score(cand, pair_matrix)
-                if sc > best_score:
-                    best_score = sc
-                    best_order = cand
+                a = order[i]
+                b = order[j]
+                row_a = p_mat[a]
+                row_b = p_mat[b]
+                delta = row_b[a] - row_a[b]
+                for k in range(i + 1, j):
+                    xk = order[k]
+                    delta += row_b[xk] + p_mat[xk][a] - row_a[xk] - p_mat[xk][b]
+                if delta > 0.0:
+                    order[i], order[j] = b, a
+                    best_score += delta
                     improved = True
         if not improved:
             break
 
+    best_order = [candidate_keys[idx] for idx in order]
     kendall_w = compute_kendall_w(candidate_keys, p_scores)
     kemeny_ranks = {k: rank for rank, k in enumerate(best_order, 1)}
     return {

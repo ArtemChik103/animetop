@@ -2,6 +2,23 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.26.3] — 2026-12-26 (Tier-3 Speedup Pack)
+
+### Performance & Exactness
+- **Kemeny-Young `O(j-i)` Incremental Swaps (`build_all_collections.py`: `397.6s → 36.98s`, `10.75×` faster!):**
+  - `src/animetop/core/kemeny_young.py`: profiled `enrich_dataset()` with `cProfile` (`90.0%` / `27.99s` of `31.19s` on `2026-summer` spent in `62.5M` `dict.get()` calls inside `compute_kemeny_score()`!). Replaced full `O(N²)` rescoring on each bounded swap (`j < i + 5`) with a dense 2D matrix and exact `O(j-i) ≤ 4` incremental delta (exact IEEE-754 half-point arithmetic, verified `inc == dense_exact` across `2026-summer`, `all-time`, `2014`, `2017`, `2025`).
+  - Also fixed a rare asymmetric tie-epsilon quirk (`>` vs `abs < 1e-4`) in both `_build_dense_preference_matrix` and `build_pairwise_preference_matrix` (`0.0000` `cqi_rank`/`rank` drift across all 83 collections; only 4 collections shifted `kemeny_rank` by 1–3 slots).
+- **Faster Astro SSR (`10 292` routes: `41.55s → 26.51s`, `1.57×` faster!) & Dev Flags:**
+  - New `src/utils/animeSimilar.ts`: bitmask `Uint32Array` genre Jaccard + flat 5D scalar cosine + inline Top-6 selection + shared `globalThis` RU/EN memo (eliminates redundant scans/sorts across `7 408` `/anime/` & `/en/anime/` pages).
+  - Hardlinks (`os.link` with `shutil.copy2` fallback) in `scripts/optimize_dist_posters.py` and `scripts/generate_og_cards.py` for instant warm-cache materialization.
+  - Added optional `ASTRO_MINIMAL=1` (Top-200 anime + Top-100 Reading; `1 930` pages, `5.19s` route gen / `13.30s` Vite+routes) and `SKIP_OG=1` flags for fast local UI iteration and intermediate CI subpath checks.
+- **Faster CI Workflows & Audits:**
+  - `.github/workflows/e2e.yml`: set `SKIP_OG: '1'` on the throwaway `/animetop/` subpath check build and replaced 4× `npx --yes lighthouse` calls with one `npm install -g lighthouse --no-audit --no-fund`.
+  - `.github/workflows/ci.yml`: switched non-E2E `pytest` to `pytest -n auto -q`.
+  - `scripts/run_all_audits.py`: Longest-Processing-Time-First (LPT) ordering in Stage 1 (`28.9s` total uncontended).
+  - `src/animetop/core/validation.py`: `orjson` fast loader for `full_aggregated_reviews.json` + chunked vectorized `scipy.stats.rankdata(..., axis=1)` in `_paired_bootstrap_ci`.
+  - `scripts/run_shrinkage_audit.py`: hoisted NumPy arrays outside CV `k_grid` loops and parallelized the pair of bootstrap calls per fold.
+
 ## [v1.26.2] — 2026-12-26 (Tier-2 Speedup Pack)
 
 ### Performance (Zero Formula / Ranking / Data Changes)

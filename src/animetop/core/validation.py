@@ -42,18 +42,23 @@ def build_oot_cohort(
     hist_path = os.path.join(_BASE_DIR, "data", "historical_reviews_cache.json")
     cand_dir = os.path.join(_BASE_DIR, "data", "candidates")
 
-    with open(al_path, encoding="utf-8") as f:
-        al_cache = json.load(f)
+    def _load_json_fast(fpath: str) -> Any:
+        try:
+            import orjson
+
+            with open(fpath, "rb") as bf:
+                return orjson.loads(bf.read())
+        except Exception:
+            with open(fpath, encoding="utf-8") as tf:
+                return json.load(tf)
+
+    al_cache = _load_json_fast(al_path)
     if os.path.exists(agg_path):
-        with open(agg_path, encoding="utf-8") as f:
-            agg_list = json.load(f)
+        agg_list = _load_json_fast(agg_path)
     else:
         with gzip.open(agg_gz_path, "rt", encoding="utf-8") as gf:
             agg_list = json.load(gf)
-    hist_cache = {}
-    if os.path.exists(hist_path):
-        with open(hist_path, encoding="utf-8") as f:
-            hist_cache = json.load(f)
+    hist_cache = _load_json_fast(hist_path) if os.path.exists(hist_path) else {}
 
     agg_by_mal = {e["mal_id"]: e.get("reviews", []) for e in agg_list if e.get("mal_id")}
     seen_cands: Dict[int, Dict[str, Any]] = {}
@@ -176,26 +181,48 @@ def _paired_bootstrap_ci(
     seed: int = 42,
 ) -> Dict[str, List[float]]:
     """1000-iteration paired bootstrap 95% CIs for delta RMSE and delta Spearman (a - b)."""
+    import numpy as np
+    from scipy.stats import rankdata as _scipy_rankdata
+
     n = len(targets)
     if n < 5:
         return {"delta_rmse_ci95": [0.0, 0.0], "delta_spearman_ci95": [0.0, 0.0]}
     rng = random.Random(seed)
-    d_rmse: List[float] = []
-    d_rho: List[float] = []
-    for _ in range(n_boot):
-        idxs = [rng.randrange(n) for _ in range(n)]
-        pa = [preds_a[i] for i in idxs]
-        pb = [preds_b[i] for i in idxs]
-        tb = [targets[i] for i in idxs]
-        d_rmse.append(_rmse(pa, tb) - _rmse(pb, tb))
-        d_rho.append(_spearman_corr(pa, tb) - _spearman_corr(pb, tb))
+    pa = np.asarray(preds_a, dtype=float)
+    pb = np.asarray(preds_b, dtype=float)
+    tg = np.asarray(targets, dtype=float)
+    idx_all = np.fromiter((rng.randrange(n) for _ in range(n_boot * n)), dtype=np.intp, count=n_boot * n).reshape(n_boot, n)
+    d_rmse = np.empty(n_boot, dtype=float)
+    d_rho = np.empty(n_boot, dtype=float)
+    chunk = 250
+    for start in range(0, n_boot, chunk):
+        end = min(n_boot, start + chunk)
+        idx = idx_all[start:end]
+        pa_s = pa[idx]
+        pb_s = pb[idx]
+        tg_s = tg[idx]
+        rmse_a = np.sqrt(np.mean((pa_s - tg_s) ** 2, axis=1))
+        rmse_b = np.sqrt(np.mean((pb_s - tg_s) ** 2, axis=1))
+        d_rmse[start:end] = rmse_a - rmse_b
+        rt = _scipy_rankdata(tg_s, axis=1)
+        rt -= rt.mean(axis=1, keepdims=True)
+        nt = np.sum(rt * rt, axis=1)
+        ra = _scipy_rankdata(pa_s, axis=1)
+        ra -= ra.mean(axis=1, keepdims=True)
+        rb = _scipy_rankdata(pb_s, axis=1)
+        rb -= rb.mean(axis=1, keepdims=True)
+        da = np.sqrt(np.sum(ra * ra, axis=1) * nt)
+        db = np.sqrt(np.sum(rb * rb, axis=1) * nt)
+        rho_a = np.where((nt > 1e-12) & (da > 1e-12), np.sum(ra * rt, axis=1) / np.where(da > 1e-12, da, 1.0), 0.0)
+        rho_b = np.where((nt > 1e-12) & (db > 1e-12), np.sum(rb * rt, axis=1) / np.where(db > 1e-12, db, 1.0), 0.0)
+        d_rho[start:end] = np.where(nt > 1e-12, rho_a - rho_b, 0.0)
     d_rmse.sort()
     d_rho.sort()
     lo = int(0.025 * n_boot)
     hi = int(0.975 * n_boot)
     return {
-        "delta_rmse_ci95": [round(d_rmse[lo], 4), round(d_rmse[hi], 4)],
-        "delta_spearman_ci95": [round(d_rho[lo], 4), round(d_rho[hi], 4)],
+        "delta_rmse_ci95": [round(float(d_rmse[lo]), 4), round(float(d_rmse[hi]), 4)],
+        "delta_spearman_ci95": [round(float(d_rho[lo]), 4), round(float(d_rho[hi]), 4)],
     }
 
 

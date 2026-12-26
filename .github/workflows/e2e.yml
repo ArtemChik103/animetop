@@ -51,6 +51,7 @@ jobs:
       - name: Build static dashboard with GitHub Pages subpath (/animetop/)
         env:
           ASTRO_BASE: /animetop/
+          SKIP_OG: '1'
         run: pnpm run astro:build
 
       - name: Verify zero double base prefixes and zero dead .jpg poster refs
@@ -89,13 +90,14 @@ jobs:
 
       - name: Lighthouse Desktop & Mobile 4-category audit (gzip)
         run: |
+          npm install -g lighthouse --no-audit --no-fund
           python scripts/serve_dist_gzip.py --dir dist --port 4321 &
           SRV_PID=$!
           sleep 2
-          npx --yes lighthouse http://127.0.0.1:4321/ --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh_desk.json --quiet || true
-          npx --yes lighthouse http://127.0.0.1:4321/ --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh_mob.json --quiet || true
-          npx --yes lighthouse http://127.0.0.1:4321/catalog/ --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh_cat.json --quiet || true
-          npx --yes lighthouse http://127.0.0.1:4321/anime/820/ --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh_anime.json --quiet || true
+          lighthouse http://127.0.0.1:4321/ --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh_desk.json --quiet || true
+          lighthouse http://127.0.0.1:4321/ --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh_mob.json --quiet || true
+          lighthouse http://127.0.0.1:4321/catalog/ --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh_cat.json --quiet || true
+          lighthouse http://127.0.0.1:4321/anime/820/ --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh_anime.json --quiet || true
           kill $SRV_PID || true
           python -c "
           import json, os, sys

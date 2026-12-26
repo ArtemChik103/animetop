@@ -30,13 +30,21 @@ def main() -> None:
     os.makedirs(os.path.join(dist_dir, "posters"), exist_ok=True)
     dist_posters_dir = os.path.join(dist_dir, "posters")
 
+    def _link_or_copy(src_p: str, dst_p: str) -> None:
+        if os.path.exists(dst_p):
+            os.remove(dst_p)
+        try:
+            os.link(src_p, dst_p)
+        except OSError:
+            shutil.copy2(src_p, dst_p)
+
     def _prep_one(fname: str) -> tuple[str | None, int]:
         src = os.path.join(src_dir, fname)
         if not os.path.exists(src):
             return (None, 0)
         stem, ext = os.path.splitext(fname)
         if ext.lower() != ".jpg":
-            shutil.copy2(src, os.path.join(dist_posters_dir, fname))
+            _link_or_copy(src, os.path.join(dist_posters_dir, fname))
             return (None, 1)
         out = os.path.join(dist_posters_dir, stem + ".webp")
         try:
@@ -44,11 +52,11 @@ def main() -> None:
             h = hashlib.sha256(data).hexdigest()[:16]
             cached = os.path.join(cache_dir, f"{stem}_{h}.webp")
             if os.path.exists(cached):
-                shutil.copy2(cached, out)
+                _link_or_copy(cached, out)
                 return (stem, 1)
             with Image.open(src) as im:
                 im.convert("RGB").save(out, "WEBP", quality=82, method=4)
-            shutil.copy2(out, cached)
+            _link_or_copy(out, cached)
             return (stem, 0)
         except Exception as exc:
             print(f"WARN: WebP conversion failed for {src}: {exc}")

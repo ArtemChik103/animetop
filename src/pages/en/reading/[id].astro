@@ -13,7 +13,10 @@ if (!_gREn.__animetopActiveIds) {
 const ACTIVE_ANIME_IDS = _gREn.__animetopActiveIds as Set<string>;
 
 export async function getStaticPaths() {
-  return (readingCatalog as any[]).map((item) => ({
+  const list = process.env.ASTRO_MINIMAL === '1'
+    ? (readingCatalog as any[]).filter((item) => Number(item.global_rank || 999999) <= 100 || String(item.id) === '31706')
+    : (readingCatalog as any[]);
+  return list.map((item) => ({
     params: { id: String(item.id) },
     props: { item },
   }));

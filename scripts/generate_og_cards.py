@@ -311,9 +311,19 @@ def _draw_banner_card(title: str, subtitle: str, badge: str, stats: List[tuple[s
     img.save(out_path, "JPEG", quality=72, optimize=True, progressive=True)
 
 
+def _link_or_copy(src_p: str, dst_p: str) -> None:
+    import shutil
+
+    if os.path.exists(dst_p):
+        os.remove(dst_p)
+    try:
+        os.link(src_p, dst_p)
+    except OSError:
+        shutil.copy2(src_p, dst_p)
+
+
 def main() -> None:
     import hashlib
-    import shutil
 
     if not os.path.isdir(DIST_DIR):
         print("dist/ not found, skipping OG card generation.")
@@ -437,7 +447,7 @@ def main() -> None:
         sig = hashlib.sha256(json.dumps(payload_sig, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:20]
         new_idx[mid] = sig
         if not force_all and cache_idx.get(mid) == sig and os.path.exists(cached):
-            shutil.copy2(cached, out)
+            _link_or_copy(cached, out)
             reused += 1
             continue
         todo_anime.append((it, out, cached))
@@ -448,7 +458,7 @@ def main() -> None:
         it_copy = dict(it_row)
         it_copy["_pkg_ver"] = pkg_ver
         _draw_poster_card(it_copy, out_p, f_b, f_t, f_s, f_bg, f_l, f_sm_)
-        shutil.copy2(out_p, cached_p)
+        _link_or_copy(out_p, cached_p)
         return 1
 
     workers = min(8, os.cpu_count() or 4)
@@ -520,7 +530,7 @@ def main() -> None:
             rsig = hashlib.sha256(json.dumps(r_payload, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:20]
             r_new_idx[rid] = rsig
             if not force_all and r_cache_idx.get(rid) == rsig and os.path.exists(r_cached):
-                shutil.copy2(r_cached, r_out)
+                _link_or_copy(r_cached, r_out)
                 r_reused += 1
                 continue
             todo_reading.append((rit, r_out, r_cached, rp_file))
@@ -529,7 +539,7 @@ def main() -> None:
             r_row, ro, rc, rpf = task
             f_b, f_t, f_s, f_bg, f_l, f_sm_ = _get_fonts()
             _draw_reading_card(r_row, ro, rpf, pkg_ver, f_b, f_t, f_s, f_bg, f_l, f_sm_)
-            shutil.copy2(ro, rc)
+            _link_or_copy(ro, rc)
             return 1
 
         if todo_reading:

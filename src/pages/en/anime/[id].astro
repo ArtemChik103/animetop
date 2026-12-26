@@ -4,6 +4,7 @@ import path from 'node:path';
 import Layout from '../../../layouts/Layout.astro';
 import AnimeShareButton from '../../../components/AnimeShareButton.svelte';
 import { resolvePosterUrl } from '../../../utils/imageFallback.js';
+import { getSimilarTitles } from '../../../utils/animeSimilar.js';
 
 function slugifyCreator(name: string): string {
   return String(name || '')
@@ -17,7 +18,10 @@ export function getStaticPaths() {
   if (!fs.existsSync(catPath)) return [];
   const items = JSON.parse(fs.readFileSync(catPath, 'utf-8'));
   if (!Array.isArray(items)) return [];
-  return items.map((anime: any) => ({
+  const filtered = process.env.ASTRO_MINIMAL === '1'
+    ? items.filter((anime: any) => Number(anime.global_rank || 999999) <= 200 || String(anime.mal_id || anime.id) === '820')
+    : items;
+  return filtered.map((anime: any) => ({
     params: { id: String(anime.mal_id || anime.id) },
     props: { anime },
   }));
@@ -61,81 +65,8 @@ const readNextPicks: Array<any> = (_globalAnyEn.__readingAllItems as Array<any> 
   .slice(0, 3)
   .map((x) => x.r);
 
-// Build-time 5D cosine + genre + LLM similar_to internal links (cached ONCE per build process)
-const catalogPath = path.resolve('public/data/catalog_index.json');
-let similarTitles: Array<any> = [];
-if (!_globalAnyEn.__animeSimCache && fs.existsSync(catalogPath)) {
-  try {
-    const allItems = JSON.parse(fs.readFileSync(catalogPath, 'utf-8'));
-    const dims = ['plot', 'animation', 'sound', 'characters', 'pacing'];
-    const vecOf = (it: any) => {
-      const asp = it?.aspects;
-      if (!asp) return null;
-      const vals = dims.map((k) => asp[k]);
-      const valid = vals.filter((v: any) => v != null && Number.isFinite(Number(v)));
-      if (valid.length < 3) return null;
-      const avg = valid.reduce((a: number, b: number) => a + Number(b), 0) / valid.length;
-      return vals.map((v: any) => (v != null && Number.isFinite(Number(v)) ? Number(v) : avg));
-    };
-    const entries = [];
-    for (const c of allItems) {
-      const cid = String(c.mal_id || c.id || '');
-      if (!cid) continue;
-      const cVec = vecOf(c);
-      let cCent: number[] | null = null;
-      let cNorm = 0;
-      if (cVec) {
-        const cMean = cVec.reduce((a: number, b: number) => a + b, 0) / 5;
-        cCent = cVec.map((v: number) => v - cMean);
-        cNorm = Math.sqrt(cCent.reduce((a: number, b: number) => a + b * b, 0));
-      }
-      entries.push({
-        cid,
-        item: c,
-        cent: cCent,
-        norm: cNorm,
-        genres: new Set<string>(c.genres || []),
-        enLower: String(c.en || '').toLowerCase(),
-        cqiBoost: (Number(c.cqi_rank ?? c.cqi ?? 7.5) - 7.5) * 0.08,
-      });
-    }
-    const byCid = new Map(entries.map((e) => [e.cid, e]));
-    _globalAnyEn.__animeSimCache = { entries, byCid };
-  } catch {
-    _globalAnyEn.__animeSimCache = { entries: [], byCid: new Map() };
-  }
-}
-if (_globalAnyEn.__animeSimCache?.entries?.length) {
-  const { entries, byCid } = _globalAnyEn.__animeSimCache;
-  const selfEnt = byCid.get(mid);
-  const tCent = selfEnt?.cent || null;
-  const tNorm = selfEnt?.norm || 0;
-  const tGenres: Set<string> = selfEnt?.genres || new Set<string>(anime.genres || []);
-  const tHints = new Set<string>((anime.similar_to || []).map((s: string) => String(s).toLowerCase()));
-  const scored: Array<any> = [];
-  for (const e of entries) {
-    if (e.cid === mid) continue;
-    let cos = 0;
-    if (tCent && tNorm > 1e-4 && e.cent && e.norm > 1e-4) {
-      cos = (e.cent[0] * tCent[0] + e.cent[1] * tCent[1] + e.cent[2] * tCent[2] + e.cent[3] * tCent[3] + e.cent[4] * tCent[4]) / (e.norm * tNorm);
-    }
-    let overlap = 0;
-    for (const g of e.genres) if (tGenres.has(g)) overlap++;
-    const union = tGenres.size + e.genres.size - overlap || 1;
-    const jaccard = overlap / union;
-    const llmHit = tHints.has(e.enLower) ? 0.45 : 0;
-    const total = 0.5 * Math.max(0, cos) + 0.4 * jaccard + llmHit + e.cqiBoost;
-    if (total > 0.25) {
-      scored.push({
-        ...e.item,
-        _matchPct: Math.max(55, Math.min(98, Math.round(52 + total * 45))),
-        _sim: total,
-      });
-    }
-  }
-  scored.sort((a, b) => b._sim - a._sim);
-  similarTitles = scored.slice(0, 6);
-}
+// Build-time 5D cosine + genre bitmask + LLM similar_to internal links (cached ONCE per build process across RU & EN)
+const similarTitles: Array<any> = getSimilarTitles(mid, anime);
 
 const enTitle = String(anime.en || mid);
 const cqiRank = Number(anime.cqi_rank ?? anime.cqi ?? 0);

@@ -23,22 +23,23 @@ from typing import List, Tuple
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS_DIR = os.path.join(BASE_DIR, "scripts")
 
+# Longest-Processing-Time-First (LPT) ordering minimizes tail stragglers across the worker pool.
 STAGE_1: List[List[str]] = [
-    ["build_staff_search.py"],
-    ["export_dataset_tables.py"],
-    ["build_era_evolution_report.py"],
-    ["build_2026_retro_report.py"],
     ["run_oot_ablation.py"],
-    ["audit_absa_v2.py"],
-    ["run_signal_dilution_audit.py"],
     ["run_shrinkage_audit.py"],
-    ["run_absa_disagreement_audit.py"],
+    ["run_signal_dilution_audit.py"],
+    ["run_eb_vs_curator_audit.py"],
     ["run_affine_absa_cv.py"],
     ["run_absa_weight_sweep.py"],
-    ["run_eb_vs_curator_audit.py"],
-    ["run_reading_validation_audit.py"],
     ["build_data_health_matrix.py"],
+    ["export_dataset_tables.py"],
+    ["run_reading_validation_audit.py"],
+    ["run_absa_disagreement_audit.py"],
+    ["audit_absa_v2.py"],
+    ["build_era_evolution_report.py"],
+    ["build_staff_search.py"],
     ["evaluate_winter_2027_predictions.py", "--checkpoint", "auto"],
+    ["build_2026_retro_report.py"],
 ]
 STAGE_2: List[List[str]] = [["run_reading_absa_gap_audit.py"]]
 STAGE_3: List[List[str]] = [
