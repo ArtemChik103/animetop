@@ -26,6 +26,8 @@ test('v1.33.0 unifies RU/EN Methodology and Lab templates with anchors and Disag
   const lp = fs.readFileSync(path.join(ROOT, 'src/components/LabPage.astro'), 'utf-8');
   assert.match(lp, /DisagreementExplorer/);
   assert.match(lp, /reading_reaction_weights_report\.json/);
+  assert.match(lp, /id="rank-trajectory"/);
+  assert.match(lp, /Rank Trajectory/);
 
   const modal = fs.readFileSync(path.join(ROOT, 'src/components/AnimeModal.svelte'), 'utf-8');
   assert.match(modal, /\/methodology\/#eb-survival/);
