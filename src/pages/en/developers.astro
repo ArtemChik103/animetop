@@ -34,8 +34,8 @@ const endpoints = [
   { method: 'GET', path: '/api/v1/reading.json', desc: 'Reading Edition full catalog (1,019 titles w/ MAL reactions)' },
   { method: 'GET', path: '/api/v1/reading-lite.json', desc: 'Compact Reading Edition wire dataset' },
   { method: 'GET', path: '/data/reading_lookup.json', desc: 'Deduplicated v2 Reading ID lookup (476 KB, includes rx)' },
-  { method: 'GET', path: '/data/reading_absa_calibration_report.json', desc: '5-fold CV Reading ABSA calibration audit (Qwen vs Gemini)' },
-  { method: 'GET', path: '/data/mal_sort_bias_report.json', desc: 'MAL sort=suggested vs sort=newest bias audit (n=892)' },
+  { method: 'GET', path: '/api/v1/reading-absa-calibration.json', desc: '5-fold CV Reading ABSA calibration audit (Qwen vs Gemini)' },
+  { method: 'GET', path: '/api/v1/mal-sort-bias.json', desc: 'MAL sort=suggested vs sort=newest bias audit (n=892)' },
   { method: 'GET', path: '/feed.xml', desc: 'RSS 2.0 feed of weekly movers & seasonal audits' },
   { method: 'GET', path: '/feed-gems.xml', desc: 'RSS 2.0 feed of Top-25 niche gems (<200K)' },
 ];

@@ -155,12 +155,13 @@
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/franchises/`} class="block rounded-xl px-3 py-2 text-purple-200 hover:bg-slate-800 font-semibold">{tr(lang, 'franchises')}</a>
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/creators/`} class="block rounded-xl px-3 py-2 text-amber-200 hover:bg-slate-800 font-semibold">{tr(lang, 'creators')}</a>
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/lab/`} class="block rounded-xl px-3 py-2 text-emerald-200 hover:bg-slate-800 font-semibold">{tr(lang, 'lab')}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/methodology/`} class="block rounded-xl px-3 py-2 text-amber-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Why Not Raw MAL?' : 'Почему не MAL?'}</a>
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/versus/`} class="block rounded-xl px-3 py-2 text-rose-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? '1v1 Arena & Quiz' : '1v1 Арена и Квиз'}</a>
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/tierlist/`} class="block rounded-xl px-3 py-2 text-amber-100 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Tier-List Maker' : 'Тир-лист (PNG)'}</a>
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/explore/`} class="block rounded-xl px-3 py-2 text-indigo-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? '5D Similarity Graph' : 'Граф 5D-сходства'}</a>
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/insights/`} class="block rounded-xl px-3 py-2 text-teal-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Genres & Eras Map' : 'Карта жанров и эпох'}</a>
        <div class="my-1 border-t border-slate-800"></div>
-       <a href={`${basePrefix}/developers/`} class="block rounded-xl px-3 py-2 text-cyan-300 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'API & Embeds' : 'API и виджеты'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/developers/`} class="block rounded-xl px-3 py-2 text-cyan-300 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'API & Embeds' : 'API и виджеты'}</a>
        <a href={`${basePrefix}/privacy/`} class="block rounded-xl px-3 py-2 text-slate-400 hover:bg-slate-800">{lang === 'en' ? 'Privacy Policy' : 'Приватность'}</a>
      </div>
    {/if}

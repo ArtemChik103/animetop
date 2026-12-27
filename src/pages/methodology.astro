@@ -10,10 +10,20 @@ import readingAffine from '../../public/data/reading_absa_calibration_report.jso
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 const surv = oot.five_year_survival_validation || {};
 const funnel = oot.structural_validation || {};
-const bomb25 = (bombing.bombing_1_0 || []).find((x: any) => Number(x.attack_pct) === 25) || {};
+const bombRows = bombing.bombing_1_0 || [];
+const bomb25 = bombRows.find((x: any) => Number(x.attack_pct) === 25) || {};
 const rxSchemes = reactionWeights.schemes || [];
 const rxOverall = rxSchemes.find((s: any) => s.id === 'overall_helpful') || {};
 const rxBest = rxSchemes.find((s: any) => s.id === 'analysis_2x_no_meme') || {};
+
+const spotlightRows = (malSortBias.spotlight_examples || []).slice(0, 6);
+const sbX = (val: number) => 195 + Math.max(0, Math.min(5, val - 5)) * 82;
+const sbH = 54 + spotlightRows.length * 36;
+
+const bX = (pct: number) => 64 + (pct / 25) * 536;
+const bY = (mae: number) => 176 - (Math.min(1.5, Math.max(0, mae)) / 1.5) * 140;
+const bombPoly = (key: string) =>
+  bombRows.map((r: any) => `${bX(Number(r.attack_pct)).toFixed(1)},${bY(Number(r[key] || 0)).toFixed(1)}`).join(' ');
 ---
 
 <Layout
@@ -51,8 +61,49 @@ const rxBest = rxSchemes.find((s: any) => s.id === 'analysis_2x_no_meme') || {};
       <p class="text-sm text-slate-300 leading-relaxed">
         Мы сравнили первую страницу <code>sort=suggested</code> с хронологической <code>sort=newest</code> на <strong>{malSortBias.n_paired_capped_titles}</strong> парных тайтлах с ≥20 рецензиями. Хронологическая выборка снижает разброс отклонений от балла MAL на <strong class="text-emerald-300">{Math.abs(malSortBias.std_reduction_pct)}%</strong> (|d|&gt;1: с {malSortBias.suggested.gt_1_count} до {malSortBias.newest.gt_1_count}).
       </p>
+      <div class="rounded-xl border border-slate-800/90 bg-slate-950/75 p-3 overflow-x-auto">
+        <svg
+          viewBox={`0 0 640 ${sbH}`}
+          class="w-full min-w-[460px] h-auto"
+          role="img"
+          aria-label="Сравнение средних оценок sort=suggested, sort=newest и балла MAL на 4 показательных тайтлах"
+        >
+          {[5, 6, 7, 8, 9, 10].map((tick) => (
+            <g>
+              <line x1={sbX(tick)} y1="22" x2={sbX(tick)} y2={sbH - 22} stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3" />
+              <text x={sbX(tick)} y="15" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="ui-monospace,monospace">{tick.toFixed(0)}</text>
+            </g>
+          ))}
+          {spotlightRows.map((ex: any, idx: number) => {
+            const cy = 44 + idx * 36;
+            const xSug = sbX(Number(ex.suggested_mean));
+            const xNew = sbX(Number(ex.newest_mean));
+            const xMal = sbX(Number(ex.mal_score));
+            const shortTitle = String(ex.en).length > 26 ? `${String(ex.en).slice(0, 25)}…` : String(ex.en);
+            return (
+              <g>
+                <text x="184" y={cy + 4} text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="600">{shortTitle}</text>
+                <line x1={xSug} y1={cy} x2={xNew} y2={cy} stroke="#475569" stroke-width="3" stroke-linecap="round" />
+                <line x1={xNew} y1={cy} x2={xMal} y2={cy} stroke="#334155" stroke-width="1.5" stroke-dasharray="2 2" />
+                <circle cx={xSug} cy={cy} r="5.5" fill="#fb7185" stroke="#0f172a" stroke-width="1.5" />
+                <circle cx={xNew} cy={cy} r="5.5" fill="#34d399" stroke="#0f172a" stroke-width="1.5" />
+                <polygon points={`${xMal},${cy - 6} ${xMal + 5.5},${cy} ${xMal},${cy + 6} ${xMal - 5.5},${cy}`} fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2" />
+                <text x={Math.max(xNew, xSug) + 9} y={cy - 9} fill="#6ee7b7" font-size="9.5" font-family="ui-monospace,monospace">+{Number(ex.gap_newest_minus_suggested || 0).toFixed(2)}</text>
+              </g>
+            );
+          })}
+          <g transform={`translate(195, ${sbH - 9})`} font-size="10" fill="#cbd5e1" font-family="ui-monospace,monospace">
+            <circle cx="0" cy="-3" r="4" fill="#fb7185" />
+            <text x="8" y="0">sort=suggested</text>
+            <circle cx="122" cy="-3" r="4" fill="#34d399" />
+            <text x="130" y="0">sort=newest</text>
+            <polygon points="232,-7 236,-3 232,1 228,-3" fill="#cbd5e1" />
+            <text x="242" y="0">MAL score</text>
+          </g>
+        </svg>
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs pt-1">
-        {(malSortBias.spotlight_examples || []).map((ex: any) => (
+        {spotlightRows.map((ex: any) => (
           <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 flex items-center justify-between gap-2">
             <span class="font-sans font-semibold text-slate-100 truncate">{ex.en}</span>
             <span class="shrink-0 text-[11px]">
@@ -72,10 +123,50 @@ const rxBest = rxSchemes.find((s: any) => s.id === 'analysis_2x_no_meme') || {};
       <div class="text-xs font-mono text-rose-300 font-bold">02 • Review bombing и хайп-накрутки</div>
       <h2 class="text-xl font-black text-white">Обычное среднее ломается от 15–25% вбросов 1/10 или 10/10</h2>
       <p class="text-sm text-slate-300 leading-relaxed">
-        В стресс-тесте на <strong>{bombing.n_real_titles}</strong> реальных когортах MAL при вбросе 25% оценок <code>1.0</code> ошибка обычного среднего вырастает до <strong class="text-rose-400">{Number(bomb25.mean_mae || 0).toFixed(2)}</strong>, а Student-t IRLS (ν=4) удерживает её на <strong class="text-emerald-400">{Number(bomb25.student_t_mae || 0).toFixed(2)}</strong>.
+        В стресс-тесте на <strong>{bombing.n_real_titles}</strong> реальных когортах MAL при вбросе 25% оценок <code>1.0</code> ошибка обычного среднего вырастает до <strong class="text-rose-400">{Number(bomb25.mean_mae || 0).toFixed(2)}</strong>, Student-t IRLS (ν=4) удерживает её на <strong class="text-emerald-400">{Number(bomb25.student_t_mae || 0).toFixed(2)}</strong> (и лидирует при 5% атак: <code>0.19</code>), а медиана — на <strong class="text-sky-300">{Number(bomb25.median_mae || 0).toFixed(2)}</strong>.
       </p>
+      <div class="rounded-xl border border-slate-800/90 bg-slate-950/75 p-3 overflow-x-auto">
+        <svg
+          viewBox="0 0 640 220"
+          class="w-full min-w-[460px] h-auto"
+          role="img"
+          aria-label="Кривые ошибки MAE для обычного среднего, Student-t IRLS и медианы при атаке оценками 1.0 от 0% до 25%"
+        >
+          {[0, 0.5, 1.0, 1.5].map((tick) => (
+            <g>
+              <line x1="64" y1={bY(tick)} x2="600" y2={bY(tick)} stroke="#1e293b" stroke-width="1" stroke-dasharray={tick === 0 ? undefined : '3 3'} />
+              <text x="54" y={bY(tick) + 4} text-anchor="end" fill="#94a3b8" font-size="10" font-family="ui-monospace,monospace">{tick.toFixed(1)}</text>
+            </g>
+          ))}
+          {bombRows.map((r: any) => (
+            <text x={bX(Number(r.attack_pct))} y="193" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="ui-monospace,monospace">{r.attack_pct}%</text>
+          ))}
+          <text x="16" y="106" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="ui-monospace,monospace" transform="rotate(-90 16 106)">MAE (баллы)</text>
+          <polyline points={bombPoly('mean_mae')} fill="none" stroke="#fb7185" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+          <polyline points={bombPoly('student_t_mae')} fill="none" stroke="#34d399" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+          <polyline points={bombPoly('median_mae')} fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round" />
+          {bombRows.map((r: any) => {
+            const cx = bX(Number(r.attack_pct));
+            return (
+              <g>
+                <circle cx={cx} cy={bY(Number(r.mean_mae || 0))} r="3.5" fill="#fb7185" />
+                <circle cx={cx} cy={bY(Number(r.student_t_mae || 0))} r="3.5" fill="#34d399" />
+                <circle cx={cx} cy={bY(Number(r.median_mae || 0))} r="3" fill="#38bdf8" />
+              </g>
+            );
+          })}
+          <g transform="translate(150, 211)" font-size="10" fill="#cbd5e1" font-family="ui-monospace,monospace">
+            <line x1="0" y1="-3" x2="18" y2="-3" stroke="#fb7185" stroke-width="2.5" />
+            <text x="24" y="0">Raw Mean</text>
+            <line x1="110" y1="-3" x2="128" y2="-3" stroke="#34d399" stroke-width="2.5" />
+            <text x="134" y="0">Student-t IRLS (ν=4)</text>
+            <line x1="292" y1="-3" x2="310" y2="-3" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3" />
+            <text x="316" y="0">Median</text>
+          </g>
+        </svg>
+      </div>
       <p class="text-xs text-slate-400">
-        <strong>Защита Honest CQI:</strong> тяжёлые хвосты распределения Стьюдента + взвешенная медиана Мулена с экзогенными весами (не зависящими от выставленного балла).
+        <strong>Защита Honest CQI:</strong> тяжёлые хвосты распределения Стьюдента (меньшая дисперсия на слабом шуме) + взвешенная медиана Мулена (устойчивость к массовым вбросам) с экзогенными весами, не зависящими от выставленного балла.
       </p>
     </section>
 

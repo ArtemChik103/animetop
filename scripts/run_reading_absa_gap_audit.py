@@ -136,12 +136,21 @@ def main() -> None:
 
     attached = 0
     rx_attached = 0
+    dis_attached = 0
+    _axes_r = ("plot", "art", "worldbuilding", "characters", "pacing")
     for it in reading:
         rid_s = str(it["id"])
         ent = r_absa.get(rid_s)
         if isinstance(ent, dict) and ent.get("aspects"):
             it["aspects"] = ent["aspects"]
             it["absa_models"] = ent.get("models") or []
+            qm = ent.get("qwen")
+            gm = ent.get("gemini")
+            if isinstance(qm, dict) and isinstance(gm, dict):
+                diffs = [abs(float(gm[a]) - float(qm[a])) for a in _axes_r if qm.get(a) is not None and gm.get(a) is not None]
+                if diffs:
+                    it["absa_disagreement"] = round(sum(diffs) / len(diffs), 3)
+                    dis_attached += 1
             if ent.get("why_loved"):
                 it["why_loved"] = ent["why_loved"]
             if ent.get("why_loved_en"):
@@ -256,7 +265,7 @@ def main() -> None:
     with open(OUT_REPORT + ".tmp", "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     os.replace(OUT_REPORT + ".tmp", OUT_REPORT)
-    print(f"[OK] Attached Reading ABSA to {attached} titles (MAL reactions={rx_attached}); paired={len(paired_rows)} -> {OUT_REPORT}", flush=True)
+    print(f"[OK] Attached Reading ABSA to {attached} titles (MAE={dis_attached}, MAL reactions={rx_attached}); paired={len(paired_rows)} -> {OUT_REPORT}", flush=True)
     if inter_model:
         print(f"  Reading Qwen vs Gemini: n_titles={inter_model['n_paired_titles']}, rho={inter_model['spearman_rho']}, MAE={inter_model['raw_mae']}, bias={inter_model['bias_gemini_minus_qwen']:+.3f}", flush=True)
     for st in axis_stats:

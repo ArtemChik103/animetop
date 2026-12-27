@@ -3,14 +3,14 @@
   "categories": {
     "manga": {
       "count": 340,
-      "high": 306,
-      "medium": 33,
-      "low": 1,
-      "multi_platform": 339,
-      "with_ru": 311,
+      "high": 309,
+      "medium": 31,
+      "low": 0,
+      "multi_platform": 340,
+      "with_ru": 312,
       "with_anime": 207,
-      "mean_cqi_rank": 8.333,
-      "median_cqi_rank": 8.294
+      "mean_cqi_rank": 8.3344,
+      "median_cqi_rank": 8.295
     },
     "light_novel": {
       "count": 200,
@@ -25,25 +25,25 @@
     },
     "manhwa": {
       "count": 200,
-      "high": 129,
-      "medium": 40,
-      "low": 31,
-      "multi_platform": 169,
-      "with_ru": 131,
+      "high": 130,
+      "medium": 43,
+      "low": 27,
+      "multi_platform": 173,
+      "with_ru": 132,
       "with_anime": 4,
-      "mean_cqi_rank": 8.0647,
-      "median_cqi_rank": 8.0545
+      "mean_cqi_rank": 8.0649,
+      "median_cqi_rank": 8.055
     },
     "manhua": {
       "count": 200,
-      "high": 55,
-      "medium": 109,
-      "low": 36,
-      "multi_platform": 164,
-      "with_ru": 67,
+      "high": 59,
+      "medium": 115,
+      "low": 26,
+      "multi_platform": 174,
+      "with_ru": 68,
       "with_anime": 2,
-      "mean_cqi_rank": 7.3507,
-      "median_cqi_rank": 7.307
+      "mean_cqi_rank": 7.3614,
+      "median_cqi_rank": 7.3215
     },
     "web_novel": {
       "count": 79,
@@ -65,8 +65,8 @@
     },
     {
       "pair": "anilist vs mangadex",
-      "n": 567,
-      "spearman_rho": 0.7339
+      "n": 590,
+      "spearman_rho": 0.7324
     },
     {
       "pair": "anilist vs bangumi",
@@ -85,13 +85,13 @@
     },
     {
       "pair": "mangadex vs bangumi",
-      "n": 322,
-      "spearman_rho": 0.1116
+      "n": 330,
+      "spearman_rho": 0.1149
     }
   ],
   "east_vs_west": {
     "n_paired": 623,
-    "mean_east_minus_west_z": -0.2032,
+    "mean_east_minus_west_z": -0.2092,
     "median_east_minus_west_z": -0.194,
     "largest_divergences": [
       {
@@ -104,13 +104,13 @@
         "id": 129574,
         "en": "1-nichi Go ni Shinu Gorilla",
         "cat": "manga",
-        "east_minus_west_z": -3.679
+        "east_minus_west_z": -3.681
       },
       {
         "id": 86099,
         "en": "Wind Breaker",
         "cat": "manhwa",
-        "east_minus_west_z": -3.589
+        "east_minus_west_z": -3.591
       },
       {
         "id": "wn_136319",
@@ -140,7 +140,7 @@
         "id": 31032,
         "en": "Doraemon",
         "cat": "manga",
-        "east_minus_west_z": 2.845
+        "east_minus_west_z": 2.83
       },
       {
         "id": 154060,
@@ -152,7 +152,7 @@
         "id": 187189,
         "en": "On the Way to Meet Mom",
         "cat": "manhwa",
-        "east_minus_west_z": -2.763
+        "east_minus_west_z": -2.761
       }
     ]
   },
@@ -165,16 +165,16 @@
   "adaptation_gap": {
     "n_linked": 331,
     "spearman_source_vs_anime": 0.4878,
-    "mean_anime_minus_source": -0.1718,
+    "mean_anime_minus_source": -0.1723,
     "median_anime_minus_source": -0.156,
-    "anime_better_count": 113,
-    "source_better_count": 218,
+    "anime_better_count": 112,
+    "source_better_count": 219,
     "by_category": {
       "manga": {
         "n": 207,
-        "mean_anime_minus_source": -0.2055,
+        "mean_anime_minus_source": -0.2063,
         "median_anime_minus_source": -0.14,
-        "anime_better_pct": 33.8
+        "anime_better_pct": 33.3
       },
       "light_novel": {
         "n": 106,
@@ -184,14 +184,14 @@
       },
       "manhwa": {
         "n": 4,
-        "mean_anime_minus_source": -0.4415,
-        "median_anime_minus_source": -0.462,
+        "mean_anime_minus_source": -0.4423,
+        "median_anime_minus_source": -0.463,
         "anime_better_pct": 0.0
       },
       "manhua": {
         "n": 2,
-        "mean_anime_minus_source": 0.158,
-        "median_anime_minus_source": 0.158,
+        "mean_anime_minus_source": 0.1575,
+        "median_anime_minus_source": 0.1575,
         "anime_better_pct": 100.0
       },
       "web_novel": {
@@ -274,9 +274,9 @@
         "cat": "manga",
         "anime_mal_id": "338",
         "anime_en": "Lady Oscar: The Rose of Versailles",
-        "source_cqi": 8.322,
+        "source_cqi": 8.324,
         "anime_cqi": 8.865,
-        "anime_minus_source": 0.543,
+        "anime_minus_source": 0.541,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -341,9 +341,9 @@
         "cat": "manga",
         "anime_mal_id": "2006",
         "anime_en": "Yu☆Gi☆Oh! (Movie)",
-        "source_cqi": 8.112,
+        "source_cqi": 8.114,
         "anime_cqi": 6.86,
-        "anime_minus_source": -1.252,
+        "anime_minus_source": -1.254,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -354,9 +354,9 @@
         "cat": "manga",
         "anime_mal_id": "12067",
         "anime_en": "Samurai X Special",
-        "source_cqi": 8.29,
+        "source_cqi": 8.293,
         "anime_cqi": 7.062,
-        "anime_minus_source": -1.228,
+        "anime_minus_source": -1.231,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -393,9 +393,9 @@
         "cat": "manga",
         "anime_mal_id": "3421",
         "anime_en": "Kodomo no Omocha (OVA)",
-        "source_cqi": 8.277,
+        "source_cqi": 8.278,
         "anime_cqi": 7.275,
-        "anime_minus_source": -1.002,
+        "anime_minus_source": -1.003,
         "status": "FINISHED",
         "confidence": "high"
       },

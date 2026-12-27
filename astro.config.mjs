@@ -325,6 +325,8 @@ function optimizeDistAssets() {
                   reading_creators: `${urlBase}/api/v1/reading-creators.json`,
                   adaptation_paradox: `${urlBase}/api/v1/adaptation-paradox.json`,
                   retro_2026: `${urlBase}/api/v1/retro-2026.json`,
+                  mal_sort_bias: `${urlBase}/api/v1/mal-sort-bias.json`,
+                  reading_absa_calibration: `${urlBase}/api/v1/reading-absa-calibration.json`,
                   winter_2027_lookup: `${urlBase}/api/v1/winter-2027-lookup.json`,
                   llms_txt: `${urlBase}/llms.txt`,
                   badge_svg: `${urlBase}/badge/{mal_id}.svg`,
@@ -347,6 +349,14 @@ function optimizeDistAssets() {
           const rCreatorsDist = path.join(distDir, 'data', 'reading_creators_report.json');
           const paradoxDist = path.join(distDir, 'data', 'adaptation_paradox_report.json');
           const retro2026Dist = path.join(distDir, 'data', 'retro_2026_report.json');
+          const malBiasDist = path.join(distDir, 'data', 'mal_sort_bias_report.json');
+          const rCalDist = path.join(distDir, 'data', 'reading_absa_calibration_report.json');
+          if (fs.existsSync(malBiasDist)) {
+            fs.copyFileSync(malBiasDist, path.join(apiDir, 'mal-sort-bias.json'));
+          }
+          if (fs.existsSync(rCalDist)) {
+            fs.copyFileSync(rCalDist, path.join(apiDir, 'reading-absa-calibration.json'));
+          }
           if (fs.existsSync(rCatDist)) {
             fs.copyFileSync(rCatDist, path.join(apiDir, 'reading.json'));
           }
@@ -423,6 +433,8 @@ function optimizeDistAssets() {
               '/api/v1/reading-creators.json': { get: { summary: 'Reading Edition authors & artists index with Adaptation Delta', responses: { '200': { description: 'JSON creators report' } } } },
               '/api/v1/adaptation-paradox.json': { get: { summary: 'Cross-media studio and director adaptation delta audit (Anime CQI - Source CQI, EB-shrunk + regression-to-mean)', responses: { '200': { description: 'JSON studio/director adaptation report' } } } },
               '/api/v1/retro-2026.json': { get: { summary: '2026 Year in Review: seasonal Hype vs Honest CQI retrospective', responses: { '200': { description: 'JSON 2026 retrospective' } } } },
+              '/api/v1/mal-sort-bias.json': { get: { summary: 'MAL page-1 sort=suggested vs chronological sort=newest bias audit', responses: { '200': { description: 'JSON bias audit report' } } } },
+              '/api/v1/reading-absa-calibration.json': { get: { summary: '5-fold CV calibration audit of Reading Edition blind 2-model ABSA (Qwen vs Gemini)', responses: { '200': { description: 'JSON Reading ABSA calibration report' } } } },
               '/api/v1/winter-2027-lookup.json': { get: { summary: 'Compact Winter 2027 pre-season forecast lookup (t0 & v2 EB) keyed by MAL/AniList ID', responses: { '200': { description: 'JSON lookup map' } } } },
               '/llms.txt': { get: { summary: 'Plain-text project brief for AI/research tools', responses: { '200': { description: 'text/plain summary' } } } },
             },
