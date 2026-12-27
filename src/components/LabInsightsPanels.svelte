@@ -11,6 +11,7 @@
     healthMatrix = null,
     winterV2 = null,
     winterEval = null,
+    kSweep = [],
     lang = 'ru',
     basePrefix = '',
   } = $props();
@@ -122,7 +123,7 @@
           • {lang === 'en' ? 'Top-100 niche <400K' : 'Ниша <400K в Топ-100'}: flat={shrinkage.niche_preservation_top100.flat_niche_under_400k}, EB={shrinkage.niche_preservation_top100.shrunk_niche_under_400k}
         </div>
       {/if}
-      <LabInteractiveSliders {absaSweep} {shrinkage} {lang} />
+      <LabInteractiveSliders {absaSweep} {shrinkage} {kSweep} {lang} />
       {#if reactionWeights?.schemes?.length}
         <div class="rounded-xl border border-amber-800/40 bg-slate-950/75 p-3.5 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -325,6 +326,45 @@
           {/each}
         </tbody>
       </table>
+      {#if (healthMatrix.reading_rows || []).length > 0}
+        <div class="pt-4 mt-4 border-t border-slate-800 space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+            {lang === 'en' ? 'Reading Edition Coverage Matrix (5 Formats)' : 'Матрица покрытия Reading Edition (5 форматов)'}
+          </div>
+          <table class="w-full text-left border-collapse font-mono text-[11px]">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 font-sans">
+                <th class="py-1.5 pr-3">{lang === 'en' ? 'Category' : 'Формат'}</th>
+                <th class="py-1.5 px-1.5 text-center">n</th>
+                <th class="py-1.5 px-1.5 text-center">2+</th>
+                <th class="py-1.5 px-1.5 text-center">BGM</th>
+                <th class="py-1.5 px-1.5 text-center">MDX</th>
+                <th class="py-1.5 px-1.5 text-center">SHK</th>
+                <th class="py-1.5 px-1.5 text-center">2M</th>
+                <th class="py-1.5 px-1.5 text-center">RX</th>
+                <th class="py-1.5 px-1.5 text-center">RU</th>
+                <th class="py-1.5 px-1.5 text-center">Low</th>
+              </tr>
+            </thead>
+            <tbody>
+              {#each healthMatrix.reading_rows || [] as rr (rr.id)}
+                <tr class="border-b border-slate-800/50">
+                  <td class="py-1 pr-3 font-sans text-slate-200 whitespace-nowrap">{lang === 'en' ? rr.label_en : rr.label}</td>
+                  <td class="py-1 px-1.5 text-center text-slate-400">{rr.n}</td>
+                  <td class="py-1 px-1.5 text-center {heatClass(rr.multi_pct)}">{rr.multi_pct}%</td>
+                  <td class="py-1 px-1.5 text-center {heatClass(rr.bgm_pct)}">{rr.bgm_pct}%</td>
+                  <td class="py-1 px-1.5 text-center {heatClass(rr.mdex_pct)}">{rr.mdex_pct}%</td>
+                  <td class="py-1 px-1.5 text-center {heatClass(rr.shiki_pct)}">{rr.shiki_pct}%</td>
+                  <td class="py-1 px-1.5 text-center {heatClass(rr.absa_2m_pct)}">{rr.absa_2m_pct}%</td>
+                  <td class="py-1 px-1.5 text-center {heatClass(rr.rx_pct)}">{rr.rx_pct}%</td>
+                  <td class="py-1 px-1.5 text-center {heatClass(rr.ru_pct)}">{rr.ru_pct}%</td>
+                  <td class="py-1 px-1.5 text-center {rr.low_count >= 25 ? 'text-rose-400 font-bold' : 'text-slate-400'}">{rr.low_count}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      {/if}
     </div>
   {:else if activeTab === 'forecast' && winterV2}
     <div class="space-y-3 text-xs">

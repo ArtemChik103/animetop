@@ -1,0 +1,89 @@
+{
+  "n_paired_titles": 437,
+  "n_axis_pairs": 1298,
+  "overall_spearman": 0.7974,
+  "overall_bias_gemini_minus_qwen": -0.0749,
+  "oof_mae": {
+    "raw": 0.3895,
+    "mean_shift": 0.4016,
+    "affine": 0.4057,
+    "gain_affine_vs_raw": -0.0161
+  },
+  "oof_rmse": {
+    "raw": 0.5647,
+    "affine": 0.5515
+  },
+  "per_axis": {
+    "plot": {
+      "n": 410,
+      "spearman_rho": 0.8131,
+      "raw_mae": 0.4027,
+      "mean_shift_mae": 0.4123,
+      "affine_mae": 0.4107,
+      "mean_slope": 1.08,
+      "bias_gemini_minus_qwen": -0.19
+    },
+    "art": {
+      "n": 141,
+      "spearman_rho": 0.6265,
+      "raw_mae": 0.4348,
+      "mean_shift_mae": 0.4615,
+      "affine_mae": 0.4453,
+      "mean_slope": 0.826,
+      "bias_gemini_minus_qwen": -0.151
+    },
+    "worldbuilding": {
+      "n": 184,
+      "spearman_rho": 0.7078,
+      "raw_mae": 0.3625,
+      "mean_shift_mae": 0.3796,
+      "affine_mae": 0.3915,
+      "mean_slope": 0.92,
+      "bias_gemini_minus_qwen": 0.033
+    },
+    "characters": {
+      "n": 382,
+      "spearman_rho": 0.7764,
+      "raw_mae": 0.3547,
+      "mean_shift_mae": 0.361,
+      "affine_mae": 0.3749,
+      "mean_slope": 1.081,
+      "bias_gemini_minus_qwen": -0.004
+    },
+    "pacing": {
+      "n": 181,
+      "spearman_rho": 0.8232,
+      "raw_mae": 0.4254,
+      "mean_shift_mae": 0.4386,
+      "affine_mae": 0.4427,
+      "mean_slope": 0.904,
+      "bias_gemini_minus_qwen": -0.014
+    }
+  },
+  "by_category": {
+    "light_novel": {
+      "n_axis_pairs": 224,
+      "raw_mae": 0.3795,
+      "mean_shift_mae": 0.3866,
+      "affine_mae": 0.3945
+    },
+    "manga": {
+      "n_axis_pairs": 818,
+      "raw_mae": 0.3822,
+      "mean_shift_mae": 0.3891,
+      "affine_mae": 0.3928
+    },
+    "manhua": {
+      "n_axis_pairs": 76,
+      "raw_mae": 0.5434,
+      "mean_shift_mae": 0.5714,
+      "affine_mae": 0.5814
+    },
+    "manhwa": {
+      "n_axis_pairs": 180,
+      "raw_mae": 0.3706,
+      "mean_shift_mae": 0.4049,
+      "affine_mae": 0.4038
+    }
+  }
+}

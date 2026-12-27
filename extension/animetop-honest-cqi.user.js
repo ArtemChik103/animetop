@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.7.0
-// @description  Honest CQI v2.7 overlay: anime + Reading Edition inline chips (MAL, AniList, Shikimori, MangaDex, RanobeDB & NovelUpdates) with EB w_rev, MAL reactions & anti-meme pills, Winter 2027 t0/v2 forecasts, 5D ABSA mini-bars & Copy MD Badge.
+// @version      2.8.0
+// @description  Honest CQI v2.8 overlay: deduplicated Reading lookup v2 + MAL RX & anti-meme pills on both Anime & Reading cards, EB w_rev, Winter 2027 t0/v2 forecasts, 5D ABSA mini-bars & Copy MD Badge.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -393,9 +393,7 @@
           const parsed = parseAnimeIdFromUrl(a.href);
           if (!parsed || SUBROUTE_RE.test(parsed.path || '')) {
             const rParsed = parseReadingIdFromUrl(a.href);
-            const rRow = rParsed && !SUBROUTE_RE.test(rParsed.path || '')
-              ? (rParsed.source === 'anilist' ? cachedReadingLookup?.anilist?.[rParsed.id] : rParsed.source === 'mangadex' ? cachedReadingLookup?.mangadex?.[rParsed.id] : rParsed.source === 'slug' ? cachedReadingLookup?.by_slug?.[rParsed.id] : cachedReadingLookup?.mal?.[rParsed.id])
-              : null;
+            const rRow = resolveReadingRow(rParsed);
             if (rRow && Number(rRow.cqi || 0) > 0) {
               const rChip = document.createElement('span');
               rChip.className = 'animetop-cqi-inline-chip animetop-rcqi-chip';
@@ -582,6 +580,21 @@
     } catch { return null; }
   }
 
+  function resolveReadingRow(rParsed) {
+    if (!rParsed || SUBROUTE_RE.test(rParsed.path || '')) return null;
+    const raw = rParsed.source === 'anilist'
+      ? cachedReadingLookup?.anilist?.[rParsed.id]
+      : rParsed.source === 'mangadex'
+        ? cachedReadingLookup?.mangadex?.[rParsed.id]
+        : rParsed.source === 'slug'
+          ? cachedReadingLookup?.by_slug?.[rParsed.id]
+          : cachedReadingLookup?.mal?.[rParsed.id];
+    if (typeof raw === 'number' && Array.isArray(cachedReadingLookup?.items)) {
+      return cachedReadingLookup.items[raw] || null;
+    }
+    return raw && typeof raw === 'object' ? raw : null;
+  }
+
   function renderReadingCard(row) {
     removePageCard();
     const host = document.createElement('div');
@@ -618,6 +631,16 @@
     addBtn.style.cssText = 'padding:3px 7px;border-radius:7px;background:#1e293b;border:1px solid #f59e0b;color:#fde68a;font-weight:700;font-size:10px;text-decoration:none;';
     actions.append(link, addBtn);
     wrap.append(top, score, meta);
+    if (row.rx && Number(row.rx.o || 0) > 0) {
+      const ov = Number(row.rx.o);
+      const ovTxt = ov >= 1000 ? `${(ov / 1000).toFixed(1)}k` : String(ov);
+      const mf = Number(row.rx.m || 0);
+      const rxEl = document.createElement('div');
+      rxEl.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:2px 6px;border-radius:6px;font-size:9px;font-weight:800;font-family:monospace;background:' + (mf > 0 ? 'rgba(245,158,11,0.18);color:#fcd34d;border:1px solid rgba(245,158,11,0.4);' : 'rgba(99,102,241,0.18);color:#c7d2fe;border:1px solid rgba(99,102,241,0.4);');
+      rxEl.textContent = `RX ${ovTxt}${row.rx.t ? ` · ${row.rx.t}` : ''}${mf > 0 ? ` · -${mf}m` : ''}`;
+      rxEl.title = `MAL reactions (${row.rx.n || 0} revs)${mf > 0 ? `; anti-meme damped: ${mf}` : ''}`;
+      wrap.appendChild(rxEl);
+    }
     if (row.asp && typeof row.asp === 'object') {
       const bars = document.createElement('div');
       bars.style.cssText = 'display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:6px;';
@@ -718,9 +741,7 @@
             : (parsed.source === 'mal' || parsed.source === 'shikimori' ? cachedWinterLookup?.mal?.[parsed.id] : null))
         : null;
       const rp = parseReadingIdFromUrl(url);
-      const rRow = rp && !SUBROUTE_RE.test(rp.path || '')
-        ? (rp.source === 'anilist' ? cachedReadingLookup?.anilist?.[rp.id] : rp.source === 'mangadex' ? cachedReadingLookup?.mangadex?.[rp.id] : rp.source === 'slug' ? cachedReadingLookup?.by_slug?.[rp.id] : cachedReadingLookup?.mal?.[rp.id])
-        : null;
+      const rRow = resolveReadingRow(rp);
       if (wRow) renderWinter2027Card(wRow);
       else if (rRow) renderReadingCard(rRow);
       else removePageCard();

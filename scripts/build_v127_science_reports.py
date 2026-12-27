@@ -91,12 +91,64 @@ def build_eb_diff_explorer(catalog: List[Dict[str, Any]], k: float = 3.0) -> Non
     ]
     top100_changed.sort(key=lambda x: (-abs(x["rank_delta"]), -abs(x["shift"])))
 
+    # Precompute live k sweep across East holdout & 5-Year Survival slices for interactive /lab/ slider
+    k_sweep: List[Dict[str, Any]] = []
+    tl_path = os.path.join(BASE_DIR, "data", "rating_timeline_cache.json")
+    tl_cache = json.load(open(tl_path, encoding="utf-8")) if os.path.exists(tl_path) else {}
+    from scipy.stats import spearmanr as _spr
+
+    hold_rows = []
+    surv_rows = []
+    for it in catalog:
+        c = it.get("cultural") or {}
+        zs = c.get("z_scores") or {}
+        ev = [float(zs[p]) for p in ("bangumi", "anidb", "filmarks") if zs.get(p) is not None]
+        mem = max(1000.0, float((it.get("sequel_info") or {}).get("members_root") or it.get("members") or 0.0))
+        r_raw = float(it["rev_adj_raw"]) if it.get("rev_adj_raw") is not None else float(it.get("rev_adj") or 0.0)
+        b_mem = max(0.0, min(1.0, (math.log10(mem) - 4.0) / 1.6))
+        if ev and c.get("mal") is not None and c.get("anilist") is not None:
+            hold_rows.append((0.5 * float(c["mal"]) + 0.5 * float(c["anilist"]), sum(ev) / len(ev), r_raw, b_mem, len(ev), mem))
+        mid = str(it.get("mal_id") or it.get("id") or "")
+        s = tl_cache.get(mid) or []
+        if len(s) >= 2 and (s[-1]["year"] - s[0]["year"]) >= 5 and sum(int(p.get("count") or 0) for p in s) >= 10:
+            y0, y1 = int(s[0]["year"]), int(s[-1]["year"])
+            ep = [p for p in s if int(p["year"]) <= y0 + 1]
+            lp = [p for p in s if int(p["year"]) >= y1 - 1]
+            ec, lc = sum(int(p["count"]) for p in ep), sum(int(p["count"]) for p in lp)
+            if ec >= 2 and lc >= 2:
+                lm = sum(float(p["mean"]) * int(p["count"]) for p in lp) / lc
+                surv_rows.append((float(it.get("mal_score") or 0.0), lm, r_raw, b_mem, mem))
+
+    if hold_rows and surv_rows:
+        for kv in (0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0):
+            hw = [r[0] for r in hold_rows]
+            he = [r[1] for r in hold_rows]
+            hwr = [r[0] + (1.0 if kv == 0.0 else math.pow(r[3], kv)) * r[2] for r in hold_rows]
+            rho_all = float(_spr(hwr, he).statistic) - float(_spr(hw, he).statistic)
+            sub_e3 = [(r[0], r[1], r[0] + (1.0 if kv == 0.0 else math.pow(r[3], kv)) * r[2]) for r in hold_rows if r[4] == 3]
+            rho_e3 = float(_spr([x[2] for x in sub_e3], [x[1] for x in sub_e3]).statistic) - float(_spr([x[0] for x in sub_e3], [x[1] for x in sub_e3]).statistic)
+            sub_lt = [(r[0], r[1], r[0] + (1.0 if kv == 0.0 else math.pow(r[3], kv)) * r[2]) for r in hold_rows if r[5] < 150_000]
+            rho_lt = float(_spr([x[2] for x in sub_lt], [x[1] for x in sub_lt]).statistic) - float(_spr([x[0] for x in sub_lt], [x[1] for x in sub_lt]).statistic)
+            s_ws = [1.0 if kv == 0.0 else math.pow(r[3], kv) for r in surv_rows]
+            s_mr = [r[0] + w * r[2] for r, w in zip(surv_rows, s_ws, strict=True)]
+            s_150 = [(w * r[2], r[1]) for r, w in zip(surv_rows, s_ws, strict=True) if r[4] >= 150_000]
+            k_sweep.append({
+                "k": kv,
+                "east_delta_all": round(rho_all, 4),
+                "east_delta_e3": round(rho_e3, 4),
+                "east_delta_lt150k": round(rho_lt, 4),
+                "surv_mal_plus_rev": round(float(_spr(s_mr, [r[1] for r in surv_rows]).statistic), 4),
+                "surv_ge150k": round(float(_spr([x[0] for x in s_150], [x[1] for x in s_150]).statistic), 4) if len(s_150) >= 20 else None,
+                "zero_clamped_pct": round(100.0 * sum(1 for w in s_ws if w < 0.01) / len(s_ws), 1),
+            })
+
     _write_json("eb_diff_explorer.json", {
         "model": "eb_log_members",
         "eb_k": k,
         "total_titles": len(rows),
         "zero_clamped_count": sum(1 for r in rows if r["w_eb"] < 0.01),
         "mean_abs_shift": round(sum(abs(r["shift"]) for r in rows) / max(1, len(rows)), 4),
+        "k_sweep": k_sweep,
         "promoted": promoted,
         "demoted": demoted,
         "top100_movers": top100_changed[:25],

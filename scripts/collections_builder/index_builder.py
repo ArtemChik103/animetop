@@ -182,7 +182,7 @@ def build_catalog_indices(
             lite_ps[pk] = arr
         raw_asp = x.get("aspects")
         lite_asp = (
-            {k: round(float(v), 2) for k, v in raw_asp.items() if isinstance(v, (int, float))}
+            {k: round(float(v), 1) for k, v in raw_asp.items() if isinstance(v, (int, float))}
             if isinstance(raw_asp, dict)
             else raw_asp
         )
@@ -197,17 +197,18 @@ def build_catalog_indices(
             clite["zs"] = {_z_short.get(k, k): round(float(v), 3) for k, v in zs_raw.items() if v is not None}
         tier_v = str(x.get("confidence_tier") or "medium")
         fmt_v = str(x.get("format_type") or "TV")
+        genres_list = x.get("genres") or []
+        pg_val = x.get("primary_genre") or ""
+        ru_val = x.get("ru") or ""
         row_lite: Dict[str, Any] = {
             "id": x.get("id"),
             "mal_id": x.get("mal_id"),
             "global_rank": x.get("global_rank"),
             "en": x.get("en"),
-            "ru": x.get("ru") or "",
             "year": x.get("year"),
             "studio": x.get("studio") or "",
             "ft": _fmt_short.get(fmt_v, fmt_v),
-            "genres": x.get("genres") or [],
-            "primary_genre": x.get("primary_genre") or "",
+            "genres": genres_list,
             "country": x.get("country") or "JP",
             "confidence_score": x.get("confidence_score"),
             "ct": _tier_short.get(tier_v, tier_v),
@@ -224,6 +225,10 @@ def build_catalog_indices(
             "west_z": cult.get("z_west"),
             "cultural_lite": clite,
         }
+        if ru_val and ru_val != x.get("en"):
+            row_lite["ru"] = ru_val
+        if pg_val and (not genres_list or pg_val != genres_list[0]):
+            row_lite["primary_genre"] = pg_val
         if x.get("episodes"):
             row_lite["episodes"] = x.get("episodes")
         if lite_ps:
@@ -239,20 +244,20 @@ def build_catalog_indices(
         if x.get("tropes"):
             row_lite["tropes"] = x["tropes"]
         if x.get("tags_top"):
-            row_lite["tags_top"] = x["tags_top"][:5]
-        if x.get("similar_to"):
-            row_lite["similar_to"] = x["similar_to"][:3]
+            row_lite["tags_top"] = x["tags_top"][:4]
         pv_map = cult.get("platform_votes")
         if pv_map:
             row_lite["pv"] = {_pv_short.get(k, k): int(v) for k, v in pv_map.items() if v}
         if x.get("timeline_trend") is not None:
             row_lite["timeline_trend"] = x["timeline_trend"]
-        # Split heavy prose & multi-year timelines into lazy public/data/catalog_text.json (v1.27.0)
+        # Split heavy prose, similar_to hints & multi-year timelines into lazy public/data/catalog_text.json
         text_ent: Dict[str, Any] = {}
         if x.get("why_loved"):
             text_ent["w"] = x["why_loved"]
         if x.get("why_loved_en") and x.get("why_loved_en") != x.get("why_loved"):
             text_ent["we"] = x["why_loved_en"]
+        if x.get("similar_to"):
+            text_ent["m"] = x["similar_to"][:3]
         rt = x.get("rating_timeline") or []
         if len(rt) >= 2:
             pts = [(int(pt["year"]), round(float(pt["mean"]), 2), int(pt.get("count") or 0)) for pt in rt if isinstance(pt, dict) and pt.get("year") and pt.get("mean") is not None]

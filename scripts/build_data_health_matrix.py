@@ -119,11 +119,43 @@ def main() -> None:
             "low_count": lo,
         })
 
+    reading_rows: List[Dict[str, Any]] = []
+    reading_path = os.path.join(BASE_DIR, "public", "data", "reading_catalog.json")
+    if os.path.exists(reading_path):
+        r_items: List[Dict[str, Any]] = json.load(open(reading_path, encoding="utf-8"))
+        for cat_id, lbl_ru, lbl_en in (
+            ("manga", "Манга (JP)", "Manga (JP)"),
+            ("light_novel", "Ранобэ (JP)", "Light Novels (JP)"),
+            ("manhwa", "Манхва (KR)", "Manhwa (KR)"),
+            ("manhua", "Маньхуа (CN)", "Manhua (CN)"),
+            ("web_novel", "Web Novel", "Web Novels"),
+        ):
+            sub = [x for x in r_items if x.get("reading_category") == cat_id]
+            if not sub:
+                continue
+            rn = len(sub)
+            reading_rows.append({
+                "id": cat_id,
+                "label": lbl_ru,
+                "label_en": lbl_en,
+                "n": rn,
+                "multi_pct": round(100.0 * sum(1 for x in sub if len(x.get("observed_platforms") or []) >= 2) / rn, 1),
+                "bgm_pct": round(100.0 * sum(1 for x in sub if "bangumi" in (x.get("observed_platforms") or [])) / rn, 1),
+                "mdex_pct": round(100.0 * sum(1 for x in sub if "mangadex" in (x.get("observed_platforms") or [])) / rn, 1),
+                "shiki_pct": round(100.0 * sum(1 for x in sub if "shikimori" in (x.get("observed_platforms") or [])) / rn, 1),
+                "absa_any_pct": round(100.0 * sum(1 for x in sub if x.get("aspects")) / rn, 1),
+                "absa_2m_pct": round(100.0 * sum(1 for x in sub if len(x.get("absa_models") or []) >= 2) / rn, 1),
+                "rx_pct": round(100.0 * sum(1 for x in sub if x.get("mal_reactions")) / rn, 1),
+                "ru_pct": round(100.0 * sum(1 for x in sub if _has_cyrillic(str(x.get("ru") or ""))) / rn, 1),
+                "low_count": sum(1 for x in sub if str(x.get("confidence_tier") or "") == "low"),
+            })
+
     payload = {
         "collections_count": len(rows),
         "under_3x_count": len(under_3x),
         "under_3x_collections": under_3x,
         "rows": rows,
+        "reading_rows": reading_rows,
     }
     for out_p in (OUT_DATA, OUT_PUB):
         tmp = out_p + ".tmp"

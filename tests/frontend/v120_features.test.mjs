@@ -34,11 +34,12 @@ test('Reading Edition pages use per-title OG cards and ?action=plan hook', () =>
   }
 });
 
-test('extension v2.7.0 supports MangaDex, RanobeDB, NovelUpdates, DNA Sync, inline R-CQI chips, Winter 2027, Copy MD Badge, EB w_rev, MAL reactions, and + Reading List', () => {
+test('extension v2.8.0 supports MangaDex, RanobeDB, NovelUpdates, DNA Sync, inline R-CQI chips, Winter 2027, Copy MD Badge, EB w_rev, MAL reactions, Reading RX, and + Reading List', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension', 'manifest.json'), 'utf-8'));
   const contentJs = fs.readFileSync(path.join(ROOT, 'extension', 'content.js'), 'utf-8');
   const swJs = fs.readFileSync(path.join(ROOT, 'extension', 'service-worker.js'), 'utf-8');
-  assert.equal(manifest.version, '2.7.0');
+  assert.equal(manifest.version, '2.8.0');
+  assert.match(contentJs, /resolveReadingRow/);
   assert.match(contentJs, /rev_shrink_w/);
   assert.match(contentJs, /mal_reactions/);
   assert.ok(manifest.host_permissions.includes('https://mangadex.org/*'));

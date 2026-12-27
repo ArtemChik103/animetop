@@ -1,0 +1,143 @@
+{
+  "n_paired_capped_titles": 892,
+  "suggested": {
+    "mean_bias_vs_mal": -0.1531,
+    "std_vs_mal": 0.7801,
+    "rmse_vs_mal": 0.795,
+    "gt_1_count": 172,
+    "gt_1_pct": 19.3
+  },
+  "newest": {
+    "mean_bias_vs_mal": -0.2692,
+    "std_vs_mal": 0.6452,
+    "rmse_vs_mal": 0.6991,
+    "gt_1_count": 133,
+    "gt_1_pct": 14.9
+  },
+  "std_reduction_pct": -17.3,
+  "rmse_reduction_pct": -12.1,
+  "spotlight_examples": [
+    {
+      "mal_id": "52991",
+      "en": "Frieren: Beyond Journey’s End",
+      "mal_score": 9.24,
+      "suggested_mean": 6.4,
+      "newest_mean": 7.45,
+      "diff_suggested": -2.84,
+      "diff_newest": -1.79,
+      "gap_newest_minus_suggested": 1.05
+    },
+    {
+      "mal_id": "227",
+      "en": "FLCL",
+      "mal_score": 8.04,
+      "suggested_mean": 5.7,
+      "newest_mean": 7.85,
+      "diff_suggested": -2.34,
+      "diff_newest": -0.19,
+      "gap_newest_minus_suggested": 2.15
+    },
+    {
+      "mal_id": "4224",
+      "en": "Toradora!",
+      "mal_score": 8.03,
+      "suggested_mean": 5.8,
+      "newest_mean": 7.25,
+      "diff_suggested": -2.23,
+      "diff_newest": -0.78,
+      "gap_newest_minus_suggested": 1.45
+    },
+    {
+      "mal_id": "1943",
+      "en": "Paprika",
+      "mal_score": 8.05,
+      "suggested_mean": 6.75,
+      "newest_mean": 7.55,
+      "diff_suggested": -1.3,
+      "diff_newest": -0.5,
+      "gap_newest_minus_suggested": 0.8
+    }
+  ],
+  "largest_bias_corrections": [
+    {
+      "mal_id": "227",
+      "en": "FLCL",
+      "mal_score": 8.04,
+      "suggested_mean": 5.7,
+      "newest_mean": 7.85,
+      "diff_suggested": -2.34,
+      "diff_newest": -0.19,
+      "gap_newest_minus_suggested": 2.15
+    },
+    {
+      "mal_id": "6547",
+      "en": "Angel Beats!",
+      "mal_score": 8.05,
+      "suggested_mean": 6.1,
+      "newest_mean": 8.05,
+      "diff_suggested": -1.95,
+      "diff_newest": 0.0,
+      "gap_newest_minus_suggested": 1.95
+    },
+    {
+      "mal_id": "4898",
+      "en": "Black Butler",
+      "mal_score": 7.65,
+      "suggested_mean": 5.85,
+      "newest_mean": 7.7,
+      "diff_suggested": -1.8,
+      "diff_newest": 0.05,
+      "gap_newest_minus_suggested": 1.85
+    },
+    {
+      "mal_id": "22319",
+      "en": "Tokyo Ghoul",
+      "mal_score": 7.79,
+      "suggested_mean": 5.7,
+      "newest_mean": 8.2,
+      "diff_suggested": -2.09,
+      "diff_newest": 0.41,
+      "gap_newest_minus_suggested": 2.5
+    },
+    {
+      "mal_id": "35120",
+      "en": "Devilman Crybaby",
+      "mal_score": 7.6,
+      "suggested_mean": 5.25,
+      "newest_mean": 6.9,
+      "diff_suggested": -2.35,
+      "diff_newest": -0.7,
+      "gap_newest_minus_suggested": 1.65
+    },
+    {
+      "mal_id": "35860",
+      "en": "Teasing Master Takagi-san",
+      "mal_score": 7.4,
+      "suggested_mean": 5.65,
+      "newest_mean": 7.2,
+      "diff_suggested": -1.75,
+      "diff_newest": -0.2,
+      "gap_newest_minus_suggested": 1.55
+    },
+    {
+      "mal_id": "22199",
+      "en": "Akame ga Kill!",
+      "mal_score": 7.49,
+      "suggested_mean": 4.85,
+      "newest_mean": 6.4,
+      "diff_suggested": -2.64,
+      "diff_newest": -1.09,
+      "gap_newest_minus_suggested": 1.55
+    },
+    {
+      "mal_id": "36456",
+      "en": "My Hero Academia Season 3",
+      "mal_score": 7.9,
+      "suggested_mean": 5.5,
+      "newest_mean": 7.05,
+      "diff_suggested": -2.4,
+      "diff_newest": -0.85,
+      "gap_newest_minus_suggested": 1.55
+    }
+  ]
+}

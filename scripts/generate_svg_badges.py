@@ -106,6 +106,7 @@ def main() -> None:
             mdex_cache = {}
     if os.path.exists(READING_PATH):
         r_items = json.load(open(READING_PATH, encoding="utf-8"))
+        lookup_items: List[Dict[str, Any]] = []
         by_mal: Dict[str, Any] = {}
         by_al: Dict[str, Any] = {}
         by_mdex: Dict[str, Any] = {}
@@ -138,18 +139,30 @@ def main() -> None:
                 row["why"] = str(it["why_loved"])[:140]
             if it.get("why_loved_en"):
                 row["why_en"] = str(it["why_loved_en"])[:140]
+            mr = it.get("mal_reactions")
+            if isinstance(mr, dict) and int(mr.get("overall") or 0) > 0:
+                bks = mr.get("buckets") or {}
+                top_b = max(bks.items(), key=lambda kv: int(kv[1] or 0))[0] if bks else ""
+                row["rx"] = {
+                    "o": int(mr["overall"]),
+                    "n": int(mr.get("reviews_with_rx") or 0),
+                    "m": int(mr.get("meme_filtered") or 0),
+                    "t": top_b,
+                }
+            idx_pos = len(lookup_items)
+            lookup_items.append(row)
             if it.get("mal_id"):
-                by_mal[str(it["mal_id"])] = row
+                by_mal[str(it["mal_id"])] = idx_pos
             for tk in (it.get("en"), it.get("romaji")):
                 sl = _mk_slug(str(tk or ""))
                 if len(sl) >= 4 and sl not in by_slug:
-                    by_slug[sl] = row
+                    by_slug[sl] = idx_pos
             if it.get("anilist_id"):
                 aid_s = str(it["anilist_id"])
-                by_al[aid_s] = row
+                by_al[aid_s] = idx_pos
                 md_ent = mdex_cache.get(aid_s)
                 if isinstance(md_ent, dict) and md_ent.get("mangadex_id"):
-                    by_mdex[str(md_ent["mangadex_id"]).lower()] = row
+                    by_mdex[str(md_ent["mangadex_id"]).lower()] = idx_pos
             if adapt and adapt.get("mal_id"):
                 amid = str(adapt["mal_id"])
                 r_cqi = float(it.get("cqi_rank") or it.get("cqi") or 0)
@@ -217,7 +230,7 @@ def main() -> None:
                 lite_row["absa_models"] = it["absa_models"]
             r_lite.append(lite_row)
         with open(lookup_out, "w", encoding="utf-8") as lf:
-            json.dump({"mal": by_mal, "anilist": by_al, "mangadex": by_mdex, "by_slug": by_slug, "by_anime": by_anime}, lf, ensure_ascii=False, separators=(",", ":"))
+            json.dump({"v": 2, "items": lookup_items, "mal": by_mal, "anilist": by_al, "mangadex": by_mdex, "by_slug": by_slug, "by_anime": by_anime}, lf, ensure_ascii=False, separators=(",", ":"))
         with open(anime_map_out, "w", encoding="utf-8") as af:
             json.dump(by_anime, af, ensure_ascii=False, separators=(",", ":"))
         with open(search_out, "w", encoding="utf-8") as sf:

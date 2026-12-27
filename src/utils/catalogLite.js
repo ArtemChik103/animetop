@@ -43,6 +43,12 @@ export function hydrateLiteRow(row) {
   if (row.ft && !row.format_type) {
     row.format_type = FMT_MAP[row.ft] || row.ft;
   }
+  if (!row.primary_genre && Array.isArray(row.genres) && row.genres.length > 0) {
+    row.primary_genre = row.genres[0];
+  }
+  if (!row.ru && row.en) {
+    row.ru = row.en;
+  }
   if (row.pv && !row.platform_votes) {
     /** @type {Record<string, number>} */
     const pv = {};
@@ -88,6 +94,7 @@ export function mergeCatalogText(rows, textMap) {
     if (!t || typeof t !== 'object') continue;
     if (t.w && !r.why_loved) r.why_loved = t.w;
     if (t.we && !r.why_loved_en) r.why_loved_en = t.we;
+    if (t.m && !r.similar_to) r.similar_to = t.m;
     if (t.tl && !r.tl) {
       if (Array.isArray(t.tl) && t.tl.length === 2 && typeof t.tl[0] === 'number' && Array.isArray(t.tl[1])) {
         const sy = t.tl[0];

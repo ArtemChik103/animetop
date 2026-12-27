@@ -1,6 +1,7 @@
 <script>
   import RatingTimelineChart from '../RatingTimelineChart.svelte';
-  let { anime } = $props();
+  let { anime, lang = 'ru' } = $props();
+  const isEn = $derived(lang === 'en');
 
   const LABELS = { mal: 'MAL', anilist: 'AniList', bangumi: 'Bangumi', anidb: 'AniDB', filmarks: 'Filmarks' };
   const observedList = $derived((anime.cultural?.observed_platforms || []).map((k) => LABELS[k] || k));
@@ -15,26 +16,28 @@
 <div class="space-y-6">
   <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-5">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-base font-bold text-white">Кросс-платформенный консенсус (Observed-Only)</h3>
+      <h3 class="text-base font-bold text-white">{isEn ? 'Cross-Platform Consensus (Observed-Only)' : 'Кросс-платформенный консенсус (Observed-Only)'}</h3>
       {#if observedList.length > 0}
         <span class="rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-mono font-semibold px-2 py-0.5 border border-emerald-500/30">
-          Наблюдаемо: {observedList.join(', ')}{missingList.length ? ` • Нет данных: ${missingList.join(', ')}` : ''}
+          {isEn ? 'Observed' : 'Наблюдаемо'}: {observedList.join(', ')}{missingList.length ? ` • ${isEn ? 'Missing' : 'Нет данных'}: ${missingList.join(', ')}` : ''}
         </span>
       {/if}
     </div>
     <p class="text-xs text-slate-400 mb-3">
-      Недостающие внешние платформы никогда не додумываются формулой из рейтинга MAL. При наличии обеих групп применяется кураторский баланс <strong>Запад / Знатоки</strong> (по умолчанию 35% / 65% с ростом до 75% при более высокой оценке знатоков; в «Зале славы» — симметрично 50/50).
+      {isEn
+        ? 'Missing external platforms are never imputed from MAL. When both groups are observed, Curator blends West / Connoisseurs (35% / 65%, up to 75% when connoisseurs rate higher; Hall of Fame uses symmetric 50/50).'
+        : 'Недостающие внешние платформы никогда не додумываются формулой из рейтинга MAL. При наличии обеих групп применяется кураторский баланс Запад / Знатоки (по умолчанию 35% / 65% с ростом до 75% при более высокой оценке знатоков; в «Зале славы» — симметрично 50/50).'}
     </p>
     {#if anime.cultural?.z_west != null || anime.cultural?.z_east != null}
       <div class="mb-4 flex flex-wrap gap-2 text-[11px] font-mono">
         {#if anime.cultural?.z_west != null}
           <span class="rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 px-2 py-0.5">
-            Запад ({Math.round((anime.cultural.west_share ?? 1) * 100)}%): Z = {anime.cultural.z_west >= 0 ? '+' : ''}{anime.cultural.z_west.toFixed(2)}
+            {isEn ? 'West' : 'Запад'} ({Math.round((anime.cultural.west_share ?? 1) * 100)}%): Z = {anime.cultural.z_west >= 0 ? '+' : ''}{anime.cultural.z_west.toFixed(2)}
           </span>
         {/if}
         {#if anime.cultural?.z_east != null}
           <span class="rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 px-2 py-0.5">
-            Восток / Знатоки ({Math.round((anime.cultural.east_share ?? 0) * 100)}%): Z = {anime.cultural.z_east >= 0 ? '+' : ''}{anime.cultural.z_east.toFixed(2)}
+            {isEn ? 'East / Connoisseurs' : 'Восток / Знатоки'} ({Math.round((anime.cultural.east_share ?? 0) * 100)}%): Z = {anime.cultural.z_east >= 0 ? '+' : ''}{anime.cultural.z_east.toFixed(2)}
           </span>
         {/if}
         {#if anime.passion_ratio != null}
@@ -57,7 +60,7 @@
 
     <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
       <div class="rounded-lg bg-slate-900 p-3 border border-slate-800">
-        <div class="text-[10px] text-slate-400 font-bold uppercase">MAL (Запад)</div>
+        <div class="text-[10px] text-slate-400 font-bold uppercase">{isEn ? 'MAL (West)' : 'MAL (Запад)'}</div>
         <div class="text-lg font-black text-slate-200 mt-1">{anime.cultural?.mal ? Number(anime.cultural.mal).toFixed(2) : anime.mal_score?.toFixed(2)}</div>
       </div>
       <div class="rounded-lg bg-slate-900 p-3 border border-slate-800">
@@ -65,7 +68,7 @@
         {#if anime.cultural?.anilist}
           <div class="text-lg font-black text-slate-200 mt-1">{Number(anime.cultural.anilist).toFixed(2)}</div>
         {:else}
-          <div class="text-xs font-mono text-slate-500 mt-2">Нет данных</div>
+          <div class="text-xs font-mono text-slate-500 mt-2">{isEn ? 'No data' : 'Нет данных'}</div>
         {/if}
       </div>
       <div class="rounded-lg bg-slate-900 p-3 border border-slate-800">
@@ -73,7 +76,7 @@
         {#if anime.cultural?.bangumi}
           <div class="text-lg font-black text-slate-200 mt-1">{Number(anime.cultural.bangumi).toFixed(2)}</div>
         {:else}
-          <div class="text-xs font-mono text-slate-500 mt-2">Нет данных</div>
+          <div class="text-xs font-mono text-slate-500 mt-2">{isEn ? 'No data' : 'Нет данных'}</div>
         {/if}
       </div>
       <div class="rounded-lg bg-slate-900 p-3 border border-slate-800">
@@ -81,7 +84,7 @@
         {#if anime.cultural?.anidb}
           <div class="text-lg font-black text-amber-200 mt-1">{Number(anime.cultural.anidb).toFixed(2)}</div>
         {:else}
-          <div class="text-xs font-mono text-slate-500 mt-2">Нет данных</div>
+          <div class="text-xs font-mono text-slate-500 mt-2">{isEn ? 'No data' : 'Нет данных'}</div>
         {/if}
       </div>
       <div class="rounded-lg bg-slate-900 p-3 border border-slate-800">
@@ -89,7 +92,7 @@
         {#if anime.cultural?.filmarks}
           <div class="text-lg font-black text-cyan-200 mt-1">{Number(anime.cultural.filmarks).toFixed(2)} / 5</div>
         {:else}
-          <div class="text-xs font-mono text-slate-500 mt-2">Нет данных</div>
+          <div class="text-xs font-mono text-slate-500 mt-2">{isEn ? 'No data' : 'Нет данных'}</div>
         {/if}
       </div>
     </div>

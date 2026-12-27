@@ -1999,5 +1999,82 @@
       "high_pct": 82.0,
       "low_count": 0
     }
+  ],
+  "reading_rows": [
+    {
+      "id": "manga",
+      "label": "Манга (JP)",
+      "label_en": "Manga (JP)",
+      "n": 340,
+      "multi_pct": 99.1,
+      "bgm_pct": 79.7,
+      "mdex_pct": 78.2,
+      "shiki_pct": 90.3,
+      "absa_any_pct": 98.5,
+      "absa_2m_pct": 83.5,
+      "rx_pct": 97.6,
+      "ru_pct": 91.5,
+      "low_count": 3
+    },
+    {
+      "id": "light_novel",
+      "label": "Ранобэ (JP)",
+      "label_en": "Light Novels (JP)",
+      "n": 200,
+      "multi_pct": 96.0,
+      "bgm_pct": 79.5,
+      "mdex_pct": 0.0,
+      "shiki_pct": 77.0,
+      "absa_any_pct": 77.5,
+      "absa_2m_pct": 49.5,
+      "rx_pct": 69.5,
+      "ru_pct": 77.0,
+      "low_count": 8
+    },
+    {
+      "id": "manhwa",
+      "label": "Манхва (KR)",
+      "label_en": "Manhwa (KR)",
+      "n": 200,
+      "multi_pct": 84.5,
+      "bgm_pct": 38.0,
+      "mdex_pct": 79.0,
+      "shiki_pct": 64.0,
+      "absa_any_pct": 86.0,
+      "absa_2m_pct": 36.5,
+      "rx_pct": 83.0,
+      "ru_pct": 65.5,
+      "low_count": 31
+    },
+    {
+      "id": "manhua",
+      "label": "Маньхуа (CN)",
+      "label_en": "Manhua (CN)",
+      "n": 200,
+      "multi_pct": 81.5,
+      "bgm_pct": 26.0,
+      "mdex_pct": 71.5,
+      "shiki_pct": 19.5,
+      "absa_any_pct": 27.0,
+      "absa_2m_pct": 15.5,
+      "rx_pct": 20.0,
+      "ru_pct": 33.5,
+      "low_count": 37
+    },
+    {
+      "id": "web_novel",
+      "label": "Web Novel",
+      "label_en": "Web Novels",
+      "n": 79,
+      "multi_pct": 65.8,
+      "bgm_pct": 65.8,
+      "mdex_pct": 0.0,
+      "shiki_pct": 100.0,
+      "absa_any_pct": 57.0,
+      "absa_2m_pct": 0.0,
+      "rx_pct": 50.6,
+      "ru_pct": 100.0,
+      "low_count": 29
+    }
   ]
 }

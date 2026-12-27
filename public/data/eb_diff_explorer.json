@@ -4,6 +4,89 @@
   "total_titles": 3833,
   "zero_clamped_count": 2116,
   "mean_abs_shift": 0.0626,
+  "k_sweep": [
+    {
+      "k": 0.0,
+      "east_delta_all": -0.0105,
+      "east_delta_e3": 0.0204,
+      "east_delta_lt150k": -0.0158,
+      "surv_mal_plus_rev": 0.5857,
+      "surv_ge150k": 0.6262,
+      "zero_clamped_pct": 0.0
+    },
+    {
+      "k": 0.5,
+      "east_delta_all": -0.0026,
+      "east_delta_e3": 0.0167,
+      "east_delta_lt150k": -0.0045,
+      "surv_mal_plus_rev": 0.5641,
+      "surv_ge150k": 0.6242,
+      "zero_clamped_pct": 12.7
+    },
+    {
+      "k": 1.0,
+      "east_delta_all": -0.0011,
+      "east_delta_e3": 0.015,
+      "east_delta_lt150k": -0.0024,
+      "surv_mal_plus_rev": 0.5555,
+      "surv_ge150k": 0.6257,
+      "zero_clamped_pct": 13.2
+    },
+    {
+      "k": 1.5,
+      "east_delta_all": -0.0003,
+      "east_delta_e3": 0.0141,
+      "east_delta_lt150k": -0.0014,
+      "surv_mal_plus_rev": 0.5502,
+      "surv_ge150k": 0.6248,
+      "zero_clamped_pct": 15.4
+    },
+    {
+      "k": 2.0,
+      "east_delta_all": 0.0002,
+      "east_delta_e3": 0.0139,
+      "east_delta_lt150k": -0.0008,
+      "surv_mal_plus_rev": 0.5463,
+      "surv_ge150k": 0.6235,
+      "zero_clamped_pct": 18.6
+    },
+    {
+      "k": 2.5,
+      "east_delta_all": 0.0004,
+      "east_delta_e3": 0.0132,
+      "east_delta_lt150k": -0.0005,
+      "surv_mal_plus_rev": 0.5439,
+      "surv_ge150k": 0.6199,
+      "zero_clamped_pct": 22.7
+    },
+    {
+      "k": 3.0,
+      "east_delta_all": 0.0005,
+      "east_delta_e3": 0.0127,
+      "east_delta_lt150k": -0.0003,
+      "surv_mal_plus_rev": 0.542,
+      "surv_ge150k": 0.6172,
+      "zero_clamped_pct": 27.5
+    },
+    {
+      "k": 3.5,
+      "east_delta_all": 0.0005,
+      "east_delta_e3": 0.012,
+      "east_delta_lt150k": -0.0002,
+      "surv_mal_plus_rev": 0.5405,
+      "surv_ge150k": 0.6149,
+      "zero_clamped_pct": 32.0
+    },
+    {
+      "k": 4.0,
+      "east_delta_all": 0.0006,
+      "east_delta_e3": 0.0116,
+      "east_delta_lt150k": -0.0002,
+      "surv_mal_plus_rev": 0.5393,
+      "surv_ge150k": 0.6138,
+      "zero_clamped_pct": 35.8
+    }
+  ],
   "promoted": [
     {
       "mal_id": "190",

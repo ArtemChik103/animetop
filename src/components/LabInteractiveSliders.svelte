@@ -1,5 +1,5 @@
 <script>
-  let { absaSweep = null, shrinkage = null, lang = 'ru' } = $props();
+  let { absaSweep = null, shrinkage = null, kSweep = [], lang = 'ru' } = $props();
   const isEn = $derived(lang === 'en');
 
   let wIdx = $state(5); // 0..10 -> wG = 0.0..1.0 (default 0.50)
@@ -17,6 +17,11 @@
     return Math.pow(b, k) * 100;
   }
   const activeK = $derived(ebMode === 'flat' ? 0 : ebK);
+  const activeKRow = $derived(
+    Array.isArray(kSweep) && kSweep.length
+      ? kSweep.reduce((best, r) => (Math.abs(Number(r.k) - activeK) < Math.abs(Number(best.k) - activeK) ? r : best), kSweep[0])
+      : null
+  );
   const w50k = $derived(logMemW(50000, activeK));
   const w150k = $derived(logMemW(150000, activeK));
   const w250k = $derived(logMemW(250000, activeK));
@@ -99,7 +104,26 @@
           <span class="col-span-2 text-right text-slate-200">{w400k.toFixed(0)}%</span>
         </div>
       </div>
-      {#if bestEb}
+      {#if activeKRow}
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-[9.5px] text-center pt-1">
+          <div class="rounded bg-slate-900 border border-slate-800 p-1.5">
+            <div class="text-slate-400">East Δρ</div>
+            <div class="{Number(activeKRow.east_delta_all) >= 0 ? 'text-emerald-300' : 'text-rose-400'} font-bold">{Number(activeKRow.east_delta_all) >= 0 ? '+' : ''}{Number(activeKRow.east_delta_all).toFixed(4)}</div>
+          </div>
+          <div class="rounded bg-slate-900 border border-slate-800 p-1.5">
+            <div class="text-slate-400">3/3 East</div>
+            <div class="text-cyan-300 font-bold">{Number(activeKRow.east_delta_e3) >= 0 ? '+' : ''}{Number(activeKRow.east_delta_e3).toFixed(4)}</div>
+          </div>
+          <div class="rounded bg-slate-900 border border-slate-800 p-1.5">
+            <div class="text-slate-400">Surv mal+rev</div>
+            <div class="text-indigo-300 font-bold">{Number(activeKRow.surv_mal_plus_rev).toFixed(4)}</div>
+          </div>
+          <div class="rounded bg-slate-900 border border-slate-800 p-1.5">
+            <div class="text-slate-400">w&lt;1%</div>
+            <div class="text-amber-300 font-bold">{Number(activeKRow.zero_clamped_pct).toFixed(1)}%</div>
+          </div>
+        </div>
+      {:else if bestEb}
         <div class="text-[10px] font-mono text-slate-400 pt-0.5">
           {ebMode === 'eb'
             ? `EB vs Flat: Δρ=${bestEb.vs_flat_rev.delta_rho >= 0 ? '+' : ''}${bestEb.vs_flat_rev.delta_rho.toFixed(4)} (P=${bestEb.vs_flat_rev.p_gt_zero.toFixed(3)})`

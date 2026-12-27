@@ -1,7 +1,8 @@
 <script>
   import { cleanBadgeText } from '../../utils/formatters.js';
 
-  let { anime, animeList = [], onSelectAnime = null } = $props();
+  let { anime, animeList = [], lang = 'ru', onSelectAnime = null } = $props();
+  const isEn = $derived(lang === 'en');
   const conformalBounds = $derived(anime.conformal_prediction?.conformal_interval_95 || anime.ci_95 || null);
   const franchiseSiblings = $derived.by(() => {
     const fKey = anime.sequel_info?.franchise_id || anime.sequel_info?.root_title;
@@ -26,26 +27,26 @@
       <div class="flex items-center justify-between gap-2">
         <span class="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
           <span class="rounded bg-indigo-500/20 px-2 py-0.5 text-[10px] border border-indigo-500/40 font-mono">Franchise Funnel</span>
-          <span>Воронка сиквела</span>
+          <span>{isEn ? 'Sequel Funnel' : 'Воронка сиквела'}</span>
         </span>
         <span class="font-mono text-xs font-bold {anime.sequel_info?.is_sequel ? 'text-amber-300' : 'text-emerald-400'}">
           {anime.sequel_info?.is_sequel ? `-${anime.sequel_info.discount.toFixed(3)}` : '0.000'}
         </span>
       </div>
       <p class="text-xs text-slate-300">
-        {anime.sequel_info?.note || 'Межсезонное дожитие аудитории относительно точки входа во франшизу.'}
+        {anime.sequel_info?.note || (isEn ? 'Cross-season audience retention relative to franchise entry point.' : 'Межсезонное дожитие аудитории относительно точки входа во франшизу.')}
       </p>
       <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800 text-xs font-mono space-y-1.5">
         <div class="flex justify-between gap-2">
-          <span class="text-slate-400 font-sans">Корень франшизы (S₁):</span>
+          <span class="text-slate-400 font-sans">{isEn ? 'Franchise root (S₁):' : 'Корень франшизы (S₁):'}</span>
           <strong class="text-slate-200 truncate max-w-[180px]" title={anime.sequel_info?.root_title}>{anime.sequel_info?.root_title || anime.en}</strong>
         </div>
         <div class="flex justify-between">
-          <span class="text-slate-400 font-sans">Дожитие воронки r_funnel:</span>
+          <span class="text-slate-400 font-sans">{isEn ? 'Funnel ratio r_funnel:' : 'Дожитие воронки r_funnel:'}</span>
           <strong class="text-indigo-300">{((anime.sequel_info?.r_funnel ?? anime.sequel_info?.retention_ratio ?? 1.0) * 100).toFixed(1)}%</strong>
         </div>
         <div class="flex justify-between">
-          <span class="text-slate-400 font-sans">Аудитория корня (AniList):</span>
+          <span class="text-slate-400 font-sans">{isEn ? 'Root audience (AniList):' : 'Аудитория корня (AniList):'}</span>
           <strong class="text-slate-300">{(anime.sequel_info?.members_root ?? anime.members ?? 0).toLocaleString()}</strong>
         </div>
       </div>
@@ -55,26 +56,28 @@
       <div class="flex items-center justify-between gap-2">
         <span class="text-xs font-bold text-purple-300 flex items-center gap-1.5">
           <span class="rounded bg-purple-500/20 px-2 py-0.5 text-[10px] border border-purple-500/40 font-mono">Student-t / Moulin</span>
-          <span>Агрегация отзывов</span>
+          <span>{isEn ? 'Review Aggregation' : 'Агрегация отзывов'}</span>
         </span>
         <span class="font-mono text-xs font-bold text-purple-300">
           n = {anime.n_revs ?? 0}
         </span>
       </div>
       <p class="text-xs text-slate-300">
-        Робастное среднее Стьюдента (ν=4) с экзогенной медианой Мулена (веса не зависят от самой оценки) и эффективным объёмом Киша.
+        {isEn
+          ? 'Robust Student-t mean (ν=4) with Moulin generalized median (analysis_2x_no_meme exogenous weights) and Kish effective sample size.'
+          : 'Робастное среднее Стьюдента (ν=4) с экзогенной медианой Мулена (веса analysis_2x_no_meme не зависят от самой оценки) и эффективным объёмом Киша.'}
       </p>
       <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800 text-xs font-mono space-y-1.5">
         <div class="flex justify-between">
-          <span class="text-slate-400 font-sans">Student-t IRLS (отзывы):</span>
+          <span class="text-slate-400 font-sans">{isEn ? 'Student-t IRLS (reviews):' : 'Student-t IRLS (отзывы):'}</span>
           <strong class="text-indigo-300">{(anime.rev_score ?? anime.mal_score)?.toFixed(2)}</strong>
         </div>
         <div class="flex justify-between">
-          <span class="text-slate-400 font-sans">Экзогенная медиана Мулена:</span>
+          <span class="text-slate-400 font-sans">{isEn ? 'Moulin generalized median:' : 'Экзогенная медиана Мулена:'}</span>
           <strong class="text-emerald-400">{(anime.strategy_proof?.moulin_median ?? anime.cqi)?.toFixed(3)}</strong>
         </div>
         <div class="flex justify-between">
-          <span class="text-slate-400 font-sans">Сдвиг рецензий в CQI:</span>
+          <span class="text-slate-400 font-sans">{isEn ? 'Review lift in CQI:' : 'Сдвиг рецензий в CQI:'}</span>
           <strong class="text-slate-200">{(anime.rev_adj ?? 0) >= 0 ? '+' : ''}{(anime.rev_adj ?? 0).toFixed(3)}</strong>
         </div>
       </div>
@@ -87,26 +90,26 @@
       <div class="flex items-center justify-between gap-2">
         <span class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
           <span class="rounded bg-amber-500/20 px-2 py-0.5 text-[10px] text-amber-300 border border-amber-500/40 font-mono">EDT Quantiles</span>
-          <span>Ожидания vs Реальность</span>
+          <span>{isEn ? 'Expectations vs Delivery' : 'Ожидания vs Реальность'}</span>
         </span>
         <span class="font-mono text-xs font-bold text-amber-300">
           Z = {(anime.edt?.disconfirmation_z ?? 0) >= 0 ? '+' : ''}{(anime.edt?.disconfirmation_z ?? 0).toFixed(2)}
         </span>
       </div>
       <p class="text-xs text-slate-300">
-        {cleanBadgeText(anime.edt?.status_badge || 'Соответствует ожиданиям')}
+        {cleanBadgeText(anime.edt?.status_badge || (isEn ? 'Meets expectations' : 'Соответствует ожиданиям'))}
       </p>
       <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800 text-xs font-mono space-y-1.5">
         <div class="flex justify-between">
-          <span class="text-slate-400 font-sans">Априорные ожидания E:</span>
+          <span class="text-slate-400 font-sans">{isEn ? 'Prior expectation E:' : 'Априорные ожидания E:'}</span>
           <strong class="text-slate-300">{anime.edt?.expectation_e?.toFixed(2) ?? '—'}</strong>
         </div>
         <div class="flex justify-between">
-          <span class="text-slate-400 font-sans">Фактическая доставка P:</span>
+          <span class="text-slate-400 font-sans">{isEn ? 'Actual delivery P:' : 'Фактическая доставка P:'}</span>
           <strong class="text-emerald-400">{anime.edt?.perceived_p?.toFixed(3) ?? anime.cqi?.toFixed(3)}</strong>
         </div>
         <div class="flex justify-between">
-          <span class="text-slate-400 font-sans">Остаток P − E:</span>
+          <span class="text-slate-400 font-sans">{isEn ? 'Residual P − E:' : 'Остаток P − E:'}</span>
           <strong class="{(anime.edt?.disconfirmation_d ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
             {(anime.edt?.disconfirmation_d ?? 0) >= 0 ? '+' : ''}{(anime.edt?.disconfirmation_d ?? 0).toFixed(3)}
           </strong>
@@ -118,24 +121,26 @@
       <div class="flex items-center justify-between gap-2">
         <span class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
           <span class="rounded bg-slate-800 px-2 py-0.5 text-[10px] border border-slate-700 font-mono">Conformal / Condorcet</span>
-          <span>Консенсус и границы</span>
+          <span>{isEn ? 'Consensus & Bounds' : 'Консенсус и границы'}</span>
         </span>
         <span class="font-mono text-xs font-bold text-indigo-300">
           Kemeny #{anime.kemeny_rank || anime.rank}
         </span>
       </div>
       <p class="text-xs text-slate-300">
-        Сравнение ранга CQI с непараметрическим рангом Кондорсе по наблюдаемым платформам и 95% интервал неопределённости.
+        {isEn
+          ? 'Compares CQI rank against nonparametric Condorcet rank over observed platforms with 95% uncertainty interval.'
+          : 'Сравнение ранга CQI с непараметрическим рангом Кондорсе по наблюдаемым платформам и 95% интервал неопределённости.'}
       </p>
       <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800 text-xs font-mono space-y-1.5">
         <div class="flex justify-between">
-          <span class="text-slate-400 font-sans">95% Доверительный интервал:</span>
+          <span class="text-slate-400 font-sans">{isEn ? '95% Confidence interval:' : '95% Доверительный интервал:'}</span>
           <strong class="text-indigo-300">
             [{(conformalBounds?.[0] ?? (anime.cqi - 0.1)).toFixed(2)}, {(conformalBounds?.[1] ?? (anime.cqi + 0.1)).toFixed(2)}]
           </strong>
         </div>
         <div class="flex justify-between">
-          <span class="text-slate-400 font-sans">Ранг CQI vs Kemeny:</span>
+          <span class="text-slate-400 font-sans">{isEn ? 'CQI vs Kemeny rank:' : 'Ранг CQI vs Kemeny:'}</span>
           <strong class="text-slate-200">#{anime.rank} vs #{anime.kemeny_rank || anime.rank}</strong>
         </div>
       </div>

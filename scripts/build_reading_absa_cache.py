@@ -149,6 +149,7 @@ def main() -> None:
     ap.add_argument("--batch-size", type=int, default=3, help="Qwen/Groq titles per request (max safe under OTPM=1000)")
     ap.add_argument("--gemini-batch-size", type=int, default=12, help="Gemini titles per request (safe for 500 RPD free tier & JSON output)")
     ap.add_argument("--gemini-only", action="store_true", help="Skip Groq/Qwen pass (use when Groq RPD is busy/exhausted)")
+    ap.add_argument("--qwen-only", action="store_true", help="Skip Gemini pass (catch up Qwen blind audit on Gemini-only profiles)")
     args = ap.parse_args()
 
     if not os.path.exists(REV_PATH) and not os.path.exists(MAL_REV_PATH) and not os.path.exists(MAL_REV_PATH + ".gz"):
@@ -183,7 +184,7 @@ def main() -> None:
         if rid in by_id and isinstance(revs, list) and revs
         and (
             rid not in cache
-            or (gem_key and "gemini" not in (cache[rid].get("models") or []))
+            or (not args.qwen_only and gem_key and "gemini" not in (cache[rid].get("models") or []))
             or (not args.gemini_only and q_keys and "qwen" not in (cache[rid].get("models") or []))
         )
     ][: args.limit]
@@ -191,7 +192,7 @@ def main() -> None:
     g_bs = max(1, args.gemini_batch_size)
     print(
         f"Reading 2M ABSA: cached={len(cache)}, targeting={len(targets)} "
-        f"(qwen_keys={len(q_keys)} bs={q_bs}, gemini={bool(gem_key)} bs={g_bs})",
+        f"(qwen_keys={len(q_keys)} bs={q_bs} enabled={not args.gemini_only}, gemini={bool(gem_key)} bs={g_bs} enabled={not args.qwen_only})",
         flush=True,
     )
 
@@ -251,7 +252,7 @@ def main() -> None:
             if i + q_bs < len(q_pending) and elapsed < min_sp:
                 time.sleep(min_sp - elapsed)
 
-    if gem_key:
+    if gem_key and not args.qwen_only:
         g_pending = [rid for rid in targets if rid not in cache or "gemini" not in (cache[rid].get("models") or [])]
         for i in range(0, len(g_pending), g_bs):
             batch = g_pending[i : i + g_bs]

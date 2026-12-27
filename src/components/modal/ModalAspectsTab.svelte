@@ -1,17 +1,21 @@
 <script>
   import { formatAspectLabel } from '../../utils/formatters.js';
 
-  let { anime } = $props();
+  let { anime, lang = 'ru' } = $props();
+  const isEn = $derived(lang === 'en');
   const AXES = ['plot', 'animation', 'sound', 'characters', 'pacing'];
+  const EN_AXIS = { plot: 'Plot', animation: 'Animation', sound: 'Sound', characters: 'Characters', pacing: 'Pacing' };
 </script>
 
 <div class="space-y-6">
   <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-5">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
       <div>
-        <h3 class="text-base font-bold text-white">5-Осевой профиль аспектов (Честный ABSA)</h3>
+        <h3 class="text-base font-bold text-white">{isEn ? '5-Axis Aspect Profile (Honest ABSA)' : '5-Осевой профиль аспектов (Честный ABSA)'}</h3>
         <p class="text-xs text-slate-400 mt-0.5">
-          Профиль строится по реальным текстам рецензий (оффлайн LLM ABSA или лексикон с порогом ≥ 5 упоминаний) и не подгоняется под итоговый CQI.
+          {isEn
+            ? 'Built strictly from real review prose (blind 2-model LLM ABSA or lexicon with ≥ 5 mentions), never tuned to final CQI.'
+            : 'Профиль строится по реальным текстам рецензий (оффлайн LLM ABSA или лексикон с порогом ≥ 5 упоминаний) и не подгоняется под итоговый CQI.'}
         </p>
       </div>
       <div class="flex items-center gap-2">
@@ -22,7 +26,7 @@
         {/if}
         {#if anime.aspect_score !== null && anime.aspect_score !== undefined}
           <span class="rounded-lg bg-indigo-500/20 px-2.5 py-1 text-xs font-mono font-bold text-indigo-300 border border-indigo-500/40">
-            Среднее: {Number(anime.aspect_score).toFixed(2)}
+            {isEn ? 'Mean' : 'Среднее'}: {Number(anime.aspect_score).toFixed(2)}
           </span>
         {/if}
       </div>
@@ -40,22 +44,22 @@
             <div class="flex justify-between items-center text-xs font-semibold mb-1 gap-2">
               <div class="flex items-center gap-2">
                 <span class="{score === null ? 'text-slate-500' : 'text-slate-200'} tracking-wide">
-                  {formatAspectLabel(k)}
+                  {isEn ? (EN_AXIS[k] || k) : formatAspectLabel(k)}
                 </span>
                 {#if score !== null}
                   {#if isLlm || mentions === null || mentions === undefined}
                     <span class="text-[10px] font-mono px-1.5 py-0.2 rounded border {conf === 'high' ? 'bg-emerald-950/50 text-emerald-400 border-emerald-800/50' : 'bg-slate-900 text-slate-400 border-slate-700'}">
-                      LLM · {conf === 'high' ? 'выс.' : conf === 'medium' ? 'сред.' : 'низ.'}
+                      LLM · {conf === 'high' ? (isEn ? 'high' : 'выс.') : conf === 'medium' ? (isEn ? 'med' : 'сред.') : (isEn ? 'low' : 'низ.')}
                     </span>
                   {:else}
                     <span class="text-[10px] font-mono px-1.5 py-0.2 rounded border {conf === 'high' ? 'bg-emerald-950/50 text-emerald-400 border-emerald-800/50' : 'bg-slate-900 text-slate-400 border-slate-700'}">
-                      {mentions} упом.
+                      {mentions} {isEn ? 'mentions' : 'упом.'}
                     </span>
                   {/if}
                 {/if}
               </div>
               {#if score === null}
-                <span class="font-mono text-slate-500 text-xs">Недостаточно данных (&lt; 5 упом.)</span>
+                <span class="font-mono text-slate-500 text-xs">{isEn ? 'Insufficient data (< 5 mentions)' : 'Недостаточно данных (< 5 упом.)'}</span>
               {:else}
                 <span class="font-mono text-indigo-400 font-bold">{score.toFixed(2)} / 10.0</span>
               {/if}

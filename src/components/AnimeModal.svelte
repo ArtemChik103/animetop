@@ -150,13 +150,13 @@
                 <div class="text-xl font-bold text-slate-200 font-mono">{anime.mal_score?.toFixed(2)}</div>
               </div>
               <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-1.5 text-center">
-                <div class="text-[10px] uppercase font-bold text-slate-400">Дельта</div>
+                <div class="text-[10px] uppercase font-bold text-slate-400">{lang === 'en' ? 'Delta' : 'Дельта'}</div>
                 <div class="text-xl font-bold font-mono {anime.delta > 0 ? 'text-emerald-400' : anime.delta < 0 ? 'text-rose-400' : 'text-slate-300'}">
                   {anime.delta > 0 ? '+' : ''}{anime.delta?.toFixed(3)}
                 </div>
               </div>
               <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-1.5 text-center">
-                <div class="text-[10px] uppercase font-bold text-slate-400">Удержание</div>
+                <div class="text-[10px] uppercase font-bold text-slate-400">{lang === 'en' ? 'Retention' : 'Удержание'}</div>
                 <div class="text-xl font-bold text-slate-200 font-mono">{anime.retention?.retention_rate}%</div>
               </div>
             </div>
@@ -201,13 +201,13 @@
         {#if activeTab === 'overview'}
           <ModalOverviewTab {anime} {animeList} {lang} {onSelectAnime} />
         {:else if activeTab === 'aspects'}
-          <ModalAspectsTab {anime} />
+          <ModalAspectsTab {anime} {lang} />
         {:else if activeTab === 'stats'}
-          <ModalMetrologyTab {anime} />
+          <ModalMetrologyTab {anime} {lang} />
         {:else if activeTab === 'franchise'}
-          <ModalConsensusTab {anime} {animeList} {onSelectAnime} />
+          <ModalConsensusTab {anime} {animeList} {lang} {onSelectAnime} />
         {:else if activeTab === 'cultural'}
-          <ModalCulturalTab {anime} />
+          <ModalCulturalTab {anime} {lang} />
         {/if}
       </div>
     </div>

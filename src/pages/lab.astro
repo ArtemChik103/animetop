@@ -16,6 +16,8 @@ import readingValidation from '../../data/reading_validation_report.json';
 import ebVsCurator from '../../data/eb_vs_curator_report.json';
 import ebDiff from '../../public/data/eb_diff_explorer.json';
 import bombing from '../../public/data/review_bombing_stress.json';
+import readingAffine from '../../public/data/reading_absa_calibration_report.json';
+import malSortBias from '../../public/data/mal_sort_bias_report.json';
 import reactionWeights from '../../data/reaction_weights_report.json';
 import catalogIndex from '../../public/data/catalog_index.json';
 import SignalDilutionLab from '../components/SignalDilutionLab.svelte';
@@ -128,13 +130,58 @@ const ciRows = [
     <SignalDilutionLab client:load report={dilutionReport} lang="ru" />
 
     <!-- v1.16 Research Audits, Coverage Matrix & Winter 2027 t0 vs v2 -->
-    <LabInsightsPanels client:load shrinkage={shrinkageAudit} {reactionWeights} {absaDisagree} {absaAffine} {absaSweep} {agreementRows} {healthMatrix} {winterV2} {winterEval} lang="ru" {basePrefix} />
+    <LabInsightsPanels client:load shrinkage={shrinkageAudit} {reactionWeights} {absaDisagree} {absaAffine} {absaSweep} {agreementRows} {healthMatrix} {winterV2} {winterEval} kSweep={ebDiff.k_sweep || []} lang="ru" {basePrefix} />
 
     <!-- v1.18 EB-Shrink Promotion Stress-Test & Reading Edition Audit -->
     <ReadingValidationLab client:load {readingValidation} {ebVsCurator} lang="ru" {basePrefix} />
 
     <!-- v1.27 EB vs Flat rev_adj Diff Explorer & Review Bombing Stress Test -->
     <V127ScienceLab client:visible {ebDiff} {bombing} lang="ru" {basePrefix} />
+
+    <!-- v1.30 Reading Affine Calibration & MAL sort=suggested vs newest Bias Audit -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="v130-audits">
+      <div class="rounded-2xl border border-indigo-800/50 bg-slate-900/90 p-5 shadow-xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-black text-indigo-300">Reading ABSA: 5-fold Affine CV (n={readingAffine.n_paired_titles})</h2>
+          <span class="rounded border border-emerald-700/60 bg-emerald-950/40 px-2 py-0.5 font-mono text-[11px] text-emerald-300">ρ = {readingAffine.overall_spearman}</span>
+        </div>
+        <p class="text-xs text-slate-400">
+          В отличие от аниме (bias −0.47), на Reading Edition модели Qwen и Gemini уже почти выровнены (bias {readingAffine.overall_bias_gemini_minus_qwen >= 0 ? '+' : ''}{readingAffine.overall_bias_gemini_minus_qwen}). Поэтому подгонка shift/affine слегка переобучается — оставляем честный 50/50 ансамбль.
+        </p>
+        <div class="grid grid-cols-3 gap-2 font-mono text-center text-xs">
+          <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5"><div class="text-[9px] text-slate-400">Raw MAE</div><div class="text-emerald-400 font-black">{readingAffine.oof_mae.raw}</div></div>
+          <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5"><div class="text-[9px] text-slate-400">Shift MAE</div><div class="text-amber-300 font-bold">{readingAffine.oof_mae.mean_shift}</div></div>
+          <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5"><div class="text-[9px] text-slate-400">Affine MAE</div><div class="text-rose-300 font-bold">{readingAffine.oof_mae.affine}</div></div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 font-mono text-[10px] text-center">
+          {Object.entries(readingAffine.per_axis || {}).map(([ax, st]: [string, any]) => (
+            <div class="rounded-lg border border-slate-800 bg-slate-950/70 p-1.5">
+              <div class="text-slate-400 uppercase">{ax.slice(0, 5)}</div>
+              <div class="text-white font-bold">ρ {st.spearman_rho.toFixed(2)}</div>
+              <div class="text-[9px] text-slate-400">MAE {st.raw_mae.toFixed(2)}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-amber-800/50 bg-slate-900/90 p-5 shadow-xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-black text-amber-300">Смещение MAL: suggested vs newest (n={malSortBias.n_paired_capped_titles})</h2>
+          <span class="rounded border border-emerald-700/60 bg-emerald-950/40 px-2 py-0.5 font-mono text-[11px] text-emerald-300">std {malSortBias.std_reduction_pct}%</span>
+        </div>
+        <p class="text-xs text-slate-400">
+          Первая страница <code class="font-mono">sort=suggested</code> продвигает поляризующие отзывы: |d|&gt;1 у <strong>{malSortBias.suggested.gt_1_count}</strong> тайтлов (std {malSortBias.suggested.std_vs_mal}) vs <strong>{malSortBias.newest.gt_1_count}</strong> на <code class="font-mono">sort=newest</code> (std {malSortBias.newest.std_vs_mal}).
+        </p>
+        <div class="space-y-1.5 font-mono text-[11px]">
+          {(malSortBias.spotlight_examples || []).map((ex: any) => (
+            <div class="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/75 px-3 py-1.5">
+              <span class="font-sans text-slate-200 truncate">{ex.en}</span>
+              <span class="shrink-0 text-[10px]">MAL {ex.mal_score} · <span class="text-rose-400">sug {ex.suggested_mean}</span> → <span class="text-emerald-300">new {ex.newest_mean}</span></span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
 
     <!-- Pareto Curves -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
