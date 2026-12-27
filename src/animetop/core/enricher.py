@@ -69,6 +69,7 @@ from .enricher_helpers import (
     resolve_anime_episodes,
     resolve_local_poster,
     resolve_observed_cross_platform_scores,
+    summarize_mal_reactions,
 )
 from .franchise_dag import resolve_franchise_dag_discount
 from .kemeny_young import run_seasonal_kemeny_young
@@ -780,6 +781,8 @@ def enrich_dataset(
                 review_max_w=pcfg["review_max_w"],
                 review_eb_k=pcfg["review_eb_k"],
                 review_cap=pcfg["review_cap"],
+                review_shrink_k=float(pcfg.get("review_shrink_k", 0.0)),
+                members_root=si["members_root"],
                 k_rank=pcfg["k_rank"],
                 cool_factor=pcfg["cool_factor"],
             )
@@ -792,6 +795,8 @@ def enrich_dataset(
                 "west_share": res["west_share"],
                 "east_share": res["east_share"],
                 "rev_adj": res["rev_adj"],
+                "rev_adj_raw": res["rev_adj_raw"],
+                "rev_shrink_w": res["rev_shrink_w"],
                 "ret_adj": res["ret_adj"],
                 "passion_adj": res["passion_adj"],
                 "peak_adj": res["peak_adj"],
@@ -814,6 +819,11 @@ def enrich_dataset(
             it["ci_95"] = cur_res["ci_95"]
             it["calibrated_base"] = cur_res["calibrated_base"]
             it["rev_adj"] = cur_res["rev_adj"]
+            it["rev_adj_raw"] = cur_res["rev_adj_raw"]
+            it["rev_shrink_w"] = cur_res["rev_shrink_w"]
+            mal_rx = summarize_mal_reactions(it.get("mal_id") or it.get("id"))
+            if mal_rx is not None:
+                it["mal_reactions"] = mal_rx
             it["ret_adj"] = cur_res["ret_adj"]
             it["passion_adj"] = cur_res["passion_adj"]
             it["peak_adj"] = cur_res["peak_adj"]

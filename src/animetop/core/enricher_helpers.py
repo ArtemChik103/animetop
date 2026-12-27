@@ -758,12 +758,64 @@ def attach_combined_reviews(
     return combined, combined_scores, total_count
 
 
-def resolve_local_poster(new_it: Dict[str, Any]) -> None:
+def summarize_mal_reactions(mal_id: Any) -> Optional[Dict[str, Any]]:
+    """
+    Aggregates authentic 7-bucket MAL reaction counts across cached direct-MAL reviews
+    for display on title pages (anti-meme transparency widget).
+    """
+    mid_s = str(mal_id or "")
+    if not mid_s.isdigit():
+        return None
+    j_map = _load_jikan_supplement_map_cached()
+    revs = j_map.get(mid_s)
+    if not isinstance(revs, list) or not revs:
+        return None
+    buckets = ("nice", "love_it", "funny", "confusing", "informative", "well_written", "creative")
+    totals = {b: 0 for b in buckets}
+    overall = 0
+    meme_filtered = 0
+    with_rx = 0
+    for r in revs:
+        if not isinstance(r, dict):
+            continue
+        if is_review_funny_dominated(r):
+            meme_filtered += 1
+        rx = r.get("reactions")
+        if isinstance(rx, dict) and rx:
+            with_rx += 1
+            for b in buckets:
+                totals[b] += max(0, int(rx.get(b) or 0))
+            overall += max(0, int(rx.get("overall") or 0))
+    if with_rx == 0 or overall == 0:
+        return None
+    substantive = totals["nice"] + totals["love_it"] + totals["informative"] + totals["well_written"] + totals["creative"]
+    return {
+        "reviews_with_rx": with_rx,
+        "overall": overall,
+        "substantive": substantive,
+        "meme_filtered": meme_filtered,
+        "buckets": totals,
+    }
+
+
+def resolve_local_poster(new_it: Dict[str, Any], *, copy_from_archive: bool = False) -> None:
+    import shutil
+
     item_id = new_it.get("id")
     existing_poster = new_it.get("poster") or ""
     if item_id and (not existing_poster or existing_poster.startswith("/posters/")):
         for ext in ("webp", "jpg"):
             poster_path = os.path.join(_BASE_DIR, "public", "posters", f"{item_id}.{ext}")
             if os.path.exists(poster_path) and os.path.getsize(poster_path) > 500:
+                new_it["poster"] = f"/posters/{item_id}.{ext}"
+                return
+        # Prefer archived poster extension without polluting public/posters/ for unselected candidates
+        for ext in ("webp", "jpg"):
+            arch_path = os.path.join(_BASE_DIR, "data", "posters_archive", f"{item_id}.{ext}")
+            if os.path.exists(arch_path) and os.path.getsize(arch_path) > 500:
+                if copy_from_archive:
+                    dst_path = os.path.join(_BASE_DIR, "public", "posters", f"{item_id}.{ext}")
+                    os.makedirs(os.path.dirname(dst_path), exist_ok=True)
+                    shutil.copy2(arch_path, dst_path)
                 new_it["poster"] = f"/posters/{item_id}.{ext}"
                 return

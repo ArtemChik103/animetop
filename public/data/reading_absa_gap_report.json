@@ -1,96 +1,146 @@
 {
-  "reading_titles_with_absa": 445,
-  "paired_source_vs_anime_absa": 175,
-  "global_cross_corpus_shift": -1.097,
+  "reading_titles_with_absa": 761,
+  "paired_source_vs_anime_absa": 282,
+  "global_cross_corpus_shift": -0.984,
   "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift or mean_z_anime_minus_source (within-corpus z-scored) to isolate true axis-level adaptation differences.",
   "axis_comparison": [
     {
       "pair": "plot_vs_plot",
       "source_axis": "plot",
       "anime_axis": "plot",
-      "n_pairs": 171,
-      "mean_anime_minus_source": -1.14,
-      "relative_vs_corpus_shift": -0.043,
-      "mean_z_anime_minus_source": 0.246,
-      "z_anime_wins": 103,
-      "z_source_wins": 62,
-      "anime_wins": 10,
-      "source_wins": 157
+      "n_pairs": 273,
+      "mean_anime_minus_source": -0.926,
+      "relative_vs_corpus_shift": 0.058,
+      "mean_z_anime_minus_source": 0.304,
+      "z_anime_wins": 158,
+      "z_source_wins": 92,
+      "anime_wins": 32,
+      "source_wins": 235
     },
     {
       "pair": "characters_vs_characters",
       "source_axis": "characters",
       "anime_axis": "characters",
-      "n_pairs": 166,
-      "mean_anime_minus_source": -1.291,
-      "relative_vs_corpus_shift": -0.195,
-      "mean_z_anime_minus_source": 0.156,
-      "z_anime_wins": 86,
-      "z_source_wins": 58,
-      "anime_wins": 7,
-      "source_wins": 158
+      "n_pairs": 260,
+      "mean_anime_minus_source": -1.269,
+      "relative_vs_corpus_shift": -0.285,
+      "mean_z_anime_minus_source": 0.252,
+      "z_anime_wins": 156,
+      "z_source_wins": 83,
+      "anime_wins": 15,
+      "source_wins": 244
     },
     {
       "pair": "pacing_vs_pacing",
       "source_axis": "pacing",
       "anime_axis": "pacing",
-      "n_pairs": 123,
-      "mean_anime_minus_source": -0.679,
-      "relative_vs_corpus_shift": 0.418,
-      "mean_z_anime_minus_source": 0.02,
-      "z_anime_wins": 57,
-      "z_source_wins": 55,
-      "anime_wins": 24,
-      "source_wins": 95
+      "n_pairs": 180,
+      "mean_anime_minus_source": -0.481,
+      "relative_vs_corpus_shift": 0.503,
+      "mean_z_anime_minus_source": 0.022,
+      "z_anime_wins": 83,
+      "z_source_wins": 77,
+      "anime_wins": 46,
+      "source_wins": 130
     },
     {
       "pair": "animation_vs_art",
       "source_axis": "art",
       "anime_axis": "animation",
-      "n_pairs": 89,
-      "mean_anime_minus_source": -1.228,
-      "relative_vs_corpus_shift": -0.131,
-      "mean_z_anime_minus_source": 0.017,
-      "z_anime_wins": 45,
-      "z_source_wins": 35,
-      "anime_wins": 2,
-      "source_wins": 86
+      "n_pairs": 124,
+      "mean_anime_minus_source": -1.246,
+      "relative_vs_corpus_shift": -0.262,
+      "mean_z_anime_minus_source": 0.283,
+      "z_anime_wins": 77,
+      "z_source_wins": 40,
+      "anime_wins": 5,
+      "source_wins": 118
     }
   ],
   "biggest_source_wins": [
+    {
+      "id": 33097,
+      "en": "Twin Spica",
+      "cat": "manga",
+      "anime_mal_id": 344,
+      "deltas": {
+        "plot_vs_plot": -2.67,
+        "characters_vs_characters": -2.77
+      },
+      "z_deltas": {
+        "plot_vs_plot": -1.535,
+        "characters_vs_characters": -1.433
+      },
+      "mean_delta": -2.72,
+      "mean_z_delta": -1.484
+    },
+    {
+      "id": 129152,
+      "en": "7th Time Loop: The Villainess Enjoys a Carefree Life Married to Her Worst Enemy!",
+      "cat": "light_novel",
+      "anime_mal_id": 56352,
+      "deltas": {
+        "plot_vs_plot": -2.37,
+        "characters_vs_characters": -2.82
+      },
+      "z_deltas": {
+        "plot_vs_plot": -1.541,
+        "characters_vs_characters": -2.376
+      },
+      "mean_delta": -2.595,
+      "mean_z_delta": -1.958
+    },
+    {
+      "id": 51479,
+      "en": "Sword Art Online",
+      "cat": "light_novel",
+      "anime_mal_id": 39597,
+      "deltas": {
+        "plot_vs_plot": -2.47,
+        "characters_vs_characters": -2.69
+      },
+      "z_deltas": {
+        "plot_vs_plot": -1.044,
+        "characters_vs_characters": -1.226
+      },
+      "mean_delta": -2.58,
+      "mean_z_delta": -1.135
+    },
     {
       "id": 75143,
       "en": "Kono Oto Tomare!",
       "cat": "manga",
       "anime_mal_id": 38080,
       "deltas": {
-        "plot_vs_plot": -2.96,
+        "plot_vs_plot": -2.43,
         "characters_vs_characters": -2.87,
-        "pacing_vs_pacing": -2.71
+        "pacing_vs_pacing": -2.18
       },
       "z_deltas": {
-        "plot_vs_plot": -2.189,
-        "characters_vs_characters": -2.682,
-        "pacing_vs_pacing": -2.771
+        "plot_vs_plot": -2.059,
+        "characters_vs_characters": -2.505,
+        "pacing_vs_pacing": -2.679
       },
-      "mean_delta": -2.847,
-      "mean_z_delta": -2.547
+      "mean_delta": -2.493,
+      "mean_z_delta": -2.414
     },
     {
-      "id": 33031,
-      "en": "Pandora Hearts",
-      "cat": "manga",
-      "anime_mal_id": 5530,
+      "id": 50006,
+      "en": "Fate/strange Fake",
+      "cat": "light_novel",
+      "anime_mal_id": 53127,
       "deltas": {
-        "plot_vs_plot": -3.13,
-        "pacing_vs_pacing": -2.13
+        "plot_vs_plot": -2.4,
+        "pacing_vs_pacing": -2.46,
+        "animation_vs_art": -2.34
       },
       "z_deltas": {
-        "plot_vs_plot": -2.315,
-        "pacing_vs_pacing": -2.125
+        "plot_vs_plot": -2.357,
+        "pacing_vs_pacing": -3.435,
+        "animation_vs_art": -2.09
       },
-      "mean_delta": -2.63,
-      "mean_z_delta": -2.22
+      "mean_delta": -2.4,
+      "mean_z_delta": -2.627
     },
     {
       "id": 30658,
@@ -98,67 +148,13 @@
       "cat": "manga",
       "anime_mal_id": 39806,
       "deltas": {
-        "animation_vs_art": -2.61
+        "animation_vs_art": -2.23
       },
       "z_deltas": {
-        "animation_vs_art": -2.386
+        "animation_vs_art": -1.782
       },
-      "mean_delta": -2.61,
-      "mean_z_delta": -2.386
-    },
-    {
-      "id": 98263,
-      "en": "Witch Hat Atelier",
-      "cat": "manga",
-      "anime_mal_id": 51553,
-      "deltas": {
-        "plot_vs_plot": -2.63,
-        "characters_vs_characters": -2.29,
-        "pacing_vs_pacing": -2.94,
-        "animation_vs_art": -1.57
-      },
-      "z_deltas": {
-        "plot_vs_plot": -1.813,
-        "characters_vs_characters": -1.583,
-        "pacing_vs_pacing": -3.162,
-        "animation_vs_art": -0.088
-      },
-      "mean_delta": -2.357,
-      "mean_z_delta": -1.661
-    },
-    {
-      "id": 107279,
-      "en": "Aoashi",
-      "cat": "manga",
-      "anime_mal_id": 49052,
-      "deltas": {
-        "plot_vs_plot": -2.67,
-        "characters_vs_characters": -2.56,
-        "pacing_vs_pacing": -1.7
-      },
-      "z_deltas": {
-        "plot_vs_plot": -1.876,
-        "characters_vs_characters": -2.288,
-        "pacing_vs_pacing": -1.052
-      },
-      "mean_delta": -2.31,
-      "mean_z_delta": -1.739
-    },
-    {
-      "id": 87284,
-      "en": "WorldEnd: What Do You Do at the End of the World? Are You Busy? Will You Save Us?",
-      "cat": "light_novel",
-      "anime_mal_id": 33502,
-      "deltas": {
-        "plot_vs_plot": -2.51,
-        "characters_vs_characters": -2.04
-      },
-      "z_deltas": {
-        "plot_vs_plot": -1.485,
-        "characters_vs_characters": -1.346
-      },
-      "mean_delta": -2.275,
-      "mean_z_delta": -1.416
+      "mean_delta": -2.23,
+      "mean_z_delta": -1.782
     }
   ],
   "biggest_anime_upgrades": [
@@ -168,17 +164,33 @@
       "cat": "light_novel",
       "anime_mal_id": 37095,
       "deltas": {
-        "plot_vs_plot": 3.44,
-        "characters_vs_characters": 3.6,
-        "pacing_vs_pacing": 3.62
+        "plot_vs_plot": 3.53,
+        "characters_vs_characters": 3.58,
+        "pacing_vs_pacing": 3.63
       },
       "z_deltas": {
-        "plot_vs_plot": 4.877,
-        "characters_vs_characters": 5.066,
-        "pacing_vs_pacing": 4.589
+        "plot_vs_plot": 4.781,
+        "characters_vs_characters": 5.285,
+        "pacing_vs_pacing": 4.307
       },
-      "mean_delta": 3.553,
-      "mean_z_delta": 4.844
+      "mean_delta": 3.58,
+      "mean_z_delta": 4.791
+    },
+    {
+      "id": 40892,
+      "en": "Full Metal Panic!",
+      "cat": "light_novel",
+      "anime_mal_id": 71,
+      "deltas": {
+        "plot_vs_plot": 3.3,
+        "pacing_vs_pacing": 3.3
+      },
+      "z_deltas": {
+        "plot_vs_plot": 4.216,
+        "pacing_vs_pacing": 3.416
+      },
+      "mean_delta": 3.3,
+      "mean_z_delta": 3.816
     },
     {
       "id": 98544,
@@ -189,80 +201,60 @@
         "characters_vs_characters": 2.12
       },
       "z_deltas": {
-        "characters_vs_characters": 2.864
+        "characters_vs_characters": 3.123
       },
       "mean_delta": 2.12,
-      "mean_z_delta": 2.864
+      "mean_z_delta": 3.123
     },
     {
-      "id": 30017,
-      "en": "Kare Kano: His and Her Circumstances",
-      "cat": "manga",
-      "anime_mal_id": 145,
+      "id": 93313,
+      "en": "Attack on Titan: Lost Girls",
+      "cat": "light_novel",
+      "anime_mal_id": 36106,
       "deltas": {
-        "plot_vs_plot": 0.44,
-        "characters_vs_characters": 1.48
+        "plot_vs_plot": 2.03,
+        "characters_vs_characters": 1.99
       },
       "z_deltas": {
-        "plot_vs_plot": 1.587,
-        "characters_vs_characters": 2.856
+        "plot_vs_plot": 3.325,
+        "characters_vs_characters": 3.599
       },
-      "mean_delta": 0.96,
-      "mean_z_delta": 2.221
+      "mean_delta": 2.01,
+      "mean_z_delta": 3.462
     },
     {
-      "id": 30655,
-      "en": "Please Save My Earth",
-      "cat": "manga",
-      "anime_mal_id": 526,
+      "id": 97789,
+      "en": "your name. Another Side: Earthbound",
+      "cat": "light_novel",
+      "anime_mal_id": 32281,
       "deltas": {
-        "plot_vs_plot": 0.8
+        "plot_vs_plot": 1.53,
+        "characters_vs_characters": 1.3
       },
       "z_deltas": {
-        "plot_vs_plot": 2.15
+        "plot_vs_plot": 2.839,
+        "characters_vs_characters": 2.622
       },
-      "mean_delta": 0.8,
-      "mean_z_delta": 2.15
+      "mean_delta": 1.415,
+      "mean_z_delta": 2.731
     },
     {
-      "id": 30011,
-      "en": "Naruto",
-      "cat": "manga",
-      "anime_mal_id": 20,
+      "id": 94846,
+      "en": "The Saga of Tanya the Evil",
+      "cat": "light_novel",
+      "anime_mal_id": 32615,
       "deltas": {
-        "plot_vs_plot": 0.43,
-        "characters_vs_characters": 1.92,
-        "pacing_vs_pacing": 1.13,
-        "animation_vs_art": -1.06
+        "plot_vs_plot": 1.22,
+        "characters_vs_characters": 0.3,
+        "pacing_vs_pacing": 2.3
       },
       "z_deltas": {
-        "plot_vs_plot": 1.431,
-        "characters_vs_characters": 3.174,
-        "pacing_vs_pacing": 1.375,
-        "animation_vs_art": -0.068
+        "plot_vs_plot": 2.078,
+        "characters_vs_characters": 1.653,
+        "pacing_vs_pacing": 2.456
       },
-      "mean_delta": 0.605,
-      "mean_z_delta": 1.478
-    },
-    {
-      "id": 85143,
-      "en": "Tower of God",
-      "cat": "manhwa",
-      "anime_mal_id": 40221,
-      "deltas": {
-        "plot_vs_plot": -0.51,
-        "characters_vs_characters": -0.04,
-        "pacing_vs_pacing": 0.54,
-        "animation_vs_art": 2.32
-      },
-      "z_deltas": {
-        "plot_vs_plot": 0.521,
-        "characters_vs_characters": 0.55,
-        "pacing_vs_pacing": 0.541,
-        "animation_vs_art": 4.428
-      },
-      "mean_delta": 0.577,
-      "mean_z_delta": 1.51
+      "mean_delta": 1.273,
+      "mean_z_delta": 2.062
     }
   ]
 }

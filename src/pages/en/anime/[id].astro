@@ -273,6 +273,16 @@ const absaModels: string[] = Array.isArray(anime.absa_models) ? anime.absa_model
               </div>
             </div>
           </div>
+          {(anime.rev_shrink_w != null && Number(anime.rev_shrink_w) < 0.999) && (
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400 pt-1">
+              <span class="rounded-lg border border-cyan-800/50 bg-cyan-950/40 px-2 py-0.5 text-cyan-300" title="EB rev_adj shrinkage weight (eb_log_members, k=3.0)">
+                EB w_rev: {Math.round(Number(anime.rev_shrink_w) * 100)}%
+              </span>
+              {anime.rev_adj_raw != null && anime.rev_adj != null && (
+                <span>rev_adj: {Number(anime.rev_adj_raw) >= 0 ? '+' : ''}{Number(anime.rev_adj_raw).toFixed(3)} → <strong class="text-slate-200">{Number(anime.rev_adj) >= 0 ? '+' : ''}{Number(anime.rev_adj).toFixed(3)}</strong></span>
+              )}
+            </div>
+          )}
 
           <div class="flex flex-wrap gap-2 text-xs pt-1">
             <a href={`${basePrefix}/api/v1/anime/${mid}.json`} class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1 font-mono text-indigo-300">JSON API</a>
@@ -348,6 +358,48 @@ const absaModels: string[] = Array.isArray(anime.absa_models) ? anime.absa_model
       )}
 
       <!-- Timeline SVG -->
+      {anime.mal_reactions && Number(anime.mal_reactions.overall || 0) > 0 && (() => {
+        const mr = anime.mal_reactions;
+        const bk = mr.buckets || {};
+        const tot = Math.max(1, Number(mr.overall || 1));
+        const rows = [
+          ['Nice', bk.nice || 0, 'bg-emerald-500'],
+          ['Love it', bk.love_it || 0, 'bg-pink-400'],
+          ['Well-written', bk.well_written || 0, 'bg-cyan-400'],
+          ['Informative', bk.informative || 0, 'bg-indigo-400'],
+          ['Creative', bk.creative || 0, 'bg-purple-400'],
+          ['Funny', bk.funny || 0, 'bg-amber-400'],
+          ['Confusing', bk.confusing || 0, 'bg-rose-500'],
+        ].filter((r) => Number(r[1]) > 0);
+        return (
+          <section class="border-t border-slate-800 pt-5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">
+                MAL Review Reactions ({mr.reviews_with_rx} rev. • {Number(mr.overall).toLocaleString('en-US')} total)
+              </h2>
+              {Number(mr.meme_filtered || 0) > 0 && (
+                <span class="rounded-lg border border-amber-600/50 bg-amber-950/40 px-2 py-0.5 text-[11px] font-mono text-amber-300">
+                  Anti-meme: {mr.meme_filtered} damped
+                </span>
+              )}
+            </div>
+            <div class="flex h-3 w-full overflow-hidden rounded-full bg-slate-800">
+              {rows.map(([, cnt, color]) => (
+                <div class={String(color)} style={`width: ${Math.max(0.5, (Number(cnt) / tot) * 100).toFixed(2)}%`} />
+              ))}
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              {rows.map(([lbl, cnt, color]) => (
+                <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950/80 px-2 py-0.5 text-slate-200">
+                  <span class={`inline-block w-2 h-2 rounded-full ${String(color)}`}></span>
+                  <span>{lbl}: {Number(cnt).toLocaleString('en-US')}</span>
+                </span>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
+
       {timeline.length >= 2 && (
         <section class="border-t border-slate-800 pt-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">

@@ -28,6 +28,7 @@ from build_absa_llm_cache import _load_dotenv, _load_keys, select_balanced_revie
 
 READING_PATH = os.path.join(BASE_DIR, "public", "data", "reading_catalog.json")
 REV_PATH = os.path.join(BASE_DIR, "data", "reading_reviews_anilist.json")
+MAL_REV_PATH = os.path.join(BASE_DIR, "data", "reading_mal_reviews.json")
 CACHE_PATH = os.path.join(BASE_DIR, "data", "reading_absa_cache.json")
 AXES = ("plot", "art", "worldbuilding", "characters", "pacing")
 GEMINI_MODEL = "gemini-3.5-flash-lite"
@@ -122,6 +123,8 @@ def _call_gemini_batch(api_key: str, prompt: str) -> Dict[str, Any]:
             if he.code in (500, 502, 503, 504) and attempt < 3:
                 time.sleep(4.0 * (attempt + 1))
                 continue
+            if he.code == 400:
+                print(f"    HTTP 400 body: {he.read().decode('utf-8', 'ignore')[:220]}", flush=True)
             raise
         except Exception:
             if attempt >= 3:
@@ -145,12 +148,26 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=200)
     ap.add_argument("--batch-size", type=int, default=3, help="Qwen/Groq titles per request (max safe under OTPM=1000)")
     ap.add_argument("--gemini-batch-size", type=int, default=12, help="Gemini titles per request (safe for 500 RPD free tier & JSON output)")
+    ap.add_argument("--gemini-only", action="store_true", help="Skip Groq/Qwen pass (use when Groq RPD is busy/exhausted)")
     args = ap.parse_args()
 
-    if not os.path.exists(REV_PATH):
-        print(f"Missing {REV_PATH}; run fetch_reading_reviews_anilist.py first.")
+    if not os.path.exists(REV_PATH) and not os.path.exists(MAL_REV_PATH) and not os.path.exists(MAL_REV_PATH + ".gz"):
+        print(f"Missing {REV_PATH} and {MAL_REV_PATH}; run review fetchers first.")
         return
-    rev_cache = json.load(open(REV_PATH, encoding="utf-8"))
+    al_rev_cache: Dict[str, Any] = json.load(open(REV_PATH, encoding="utf-8")) if os.path.exists(REV_PATH) else {}
+    mal_rev_cache: Dict[str, Any] = {}
+    if os.path.exists(MAL_REV_PATH):
+        mal_rev_cache = json.load(open(MAL_REV_PATH, encoding="utf-8"))
+    elif os.path.exists(MAL_REV_PATH + ".gz"):
+        import gzip
+
+        with gzip.open(MAL_REV_PATH + ".gz", "rt", encoding="utf-8") as gf:
+            mal_rev_cache = json.load(gf)
+    # Prefer MAL manga/LN reviews (balanced sort=suggested + reactions) when present, else AniList
+    rev_cache: Dict[str, Any] = dict(al_rev_cache)
+    for rid, m_revs in mal_rev_cache.items():
+        if isinstance(m_revs, list) and m_revs and not rev_cache.get(rid):
+            rev_cache[rid] = m_revs
     items = json.load(open(READING_PATH, encoding="utf-8"))
     by_id = {str(x["id"]): x for x in items}
     cache: Dict[str, Any] = json.load(open(CACHE_PATH, encoding="utf-8")) if os.path.exists(CACHE_PATH) else {}
@@ -167,7 +184,7 @@ def main() -> None:
         and (
             rid not in cache
             or (gem_key and "gemini" not in (cache[rid].get("models") or []))
-            or (q_keys and "qwen" not in (cache[rid].get("models") or []))
+            or (not args.gemini_only and q_keys and "qwen" not in (cache[rid].get("models") or []))
         )
     ][: args.limit]
     q_bs = max(1, args.batch_size)
@@ -210,7 +227,7 @@ def main() -> None:
 
     ok_q = 0
     ok_g = 0
-    if q_keys:
+    if q_keys and not args.gemini_only:
         q_pending = [rid for rid in targets if rid not in cache or "qwen" not in (cache[rid].get("models") or [])]
         for i in range(0, len(q_pending), q_bs):
             batch = q_pending[i : i + q_bs]
@@ -242,6 +259,17 @@ def main() -> None:
             g_res: Dict[str, Any] = {}
             try:
                 g_res = _call_gemini_batch(gem_key, prompt)
+            except urllib.error.HTTPError as he:
+                if he.code == 400 and len(batch) > 1:
+                    g_res = {}
+                    for rid_one in batch:
+                        try:
+                            g_res.update(_call_gemini_batch(gem_key, _build_section(rid_one, 480, 1900)))
+                        except Exception as one_exc:
+                            print(f"    [SKIP] Gemini {rid_one}: {one_exc}", flush=True)
+                        time.sleep(0.25)
+                else:
+                    print(f"  [WARN] Gemini batch {i // g_bs + 1}: {he}", flush=True)
             except Exception as exc:
                 print(f"  [WARN] Gemini batch {i // g_bs + 1}: {exc}", flush=True)
                 if "daily quota exhausted" in str(exc).lower():

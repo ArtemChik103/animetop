@@ -3,9 +3,11 @@
 
   let {
     shrinkage = null,
+    reactionWeights = null,
     absaDisagree = null,
     absaAffine = null,
     absaSweep = null,
+    agreementRows = [],
     healthMatrix = null,
     winterV2 = null,
     winterEval = null,
@@ -14,6 +16,20 @@
   } = $props();
 
   let activeTab = $state('shrinkage'); // 'shrinkage' | 'absa' | 'health' | 'forecast'
+  let agreeFilter = $state('all'); // 'all' | 'high' | 'mid' | 'high_dis'
+
+  const filteredAgree = $derived.by(() => {
+    const arr = Array.isArray(agreementRows) ? agreementRows : [];
+    return arr
+      .filter((r) => {
+        const d = Number(r.d ?? 0);
+        if (agreeFilter === 'high') return d < 0.5;
+        if (agreeFilter === 'mid') return d >= 0.5 && d <= 0.85;
+        if (agreeFilter === 'high_dis') return d > 0.85;
+        return true;
+      })
+      .slice(0, 12);
+  });
 
   /** @param {number} pct */
   function heatClass(pct) {
@@ -107,6 +123,40 @@
         </div>
       {/if}
       <LabInteractiveSliders {absaSweep} {shrinkage} {lang} />
+      {#if reactionWeights?.schemes?.length}
+        <div class="rounded-xl border border-amber-800/40 bg-slate-950/75 p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+              {lang === 'en'
+                ? `MAL 7-Bucket Reaction Weights (n=${reactionWeights.n_titles_evaluated}, ${reactionWeights.meme_dominated_reviews} meme filtered)`
+                : `Веса 7-корзиночных реакций MAL (n=${reactionWeights.n_titles_evaluated}, отфильтровано ${reactionWeights.meme_dominated_reviews} мемных)`}
+            </span>
+            <span class="font-mono text-[10px] text-emerald-300">winner: {reactionWeights.winner_by_east_z}</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse font-mono text-[11px]">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400 font-sans">
+                  <th class="py-1 pr-3">{lang === 'en' ? 'Scheme' : 'Схема'}</th>
+                  <th class="py-1 px-2">ρ vs East_z</th>
+                  <th class="py-1 px-2">ρ vs MAL</th>
+                  <th class="py-1 px-2">MAE vs MAL</th>
+                </tr>
+              </thead>
+              <tbody>
+                {#each reactionWeights.schemes as rs (rs.scheme)}
+                  <tr class="border-b border-slate-800/50 {rs.scheme === reactionWeights.winner_by_east_z ? 'bg-emerald-950/25' : ''}">
+                    <td class="py-1 pr-3 text-slate-200">{rs.scheme}{rs.scheme === reactionWeights.winner_by_east_z ? ' ★' : ''}</td>
+                    <td class="py-1 px-2 {rs.scheme === reactionWeights.winner_by_east_z ? 'text-emerald-300 font-bold' : 'text-cyan-300'}">{Number(rs.rho_vs_east_z).toFixed(4)}</td>
+                    <td class="py-1 px-2 text-slate-300">{Number(rs.rho_vs_mal).toFixed(4)}</td>
+                    <td class="py-1 px-2 text-slate-400">{Number(rs.mae_vs_mal).toFixed(4)}</td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {/if}
     </div>
   {:else if activeTab === 'absa' && absaDisagree}
     <div class="space-y-4 text-xs">
@@ -204,6 +254,40 @@
               </div>
             </div>
           {/if}
+        </div>
+      {/if}
+      {#if agreementRows.length > 0}
+        <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+              {lang === 'en' ? 'Filter Titles by |Qwen − Gemini| MAE' : 'Фильтр тайтлов по согласию |Qwen − Gemini|'}
+            </span>
+            <div class="flex flex-wrap gap-1 text-[10px] font-mono">
+              {#each [
+                ['all', lang === 'en' ? 'All' : 'Все'],
+                ['high', '<0.50'],
+                ['mid', '0.50–0.85'],
+                ['high_dis', '>0.85'],
+              ] as [fid, flbl]}
+                <button
+                  type="button"
+                  onclick={() => (agreeFilter = fid)}
+                  class="rounded-lg border px-2 py-0.5 cursor-pointer transition {agreeFilter === fid ? 'border-cyan-400 bg-cyan-500/20 text-cyan-100 font-bold' : 'border-slate-700 bg-slate-900 text-slate-400 hover:text-white'}"
+                >{flbl}</button>
+              {/each}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-[11px]">
+            {#each filteredAgree as ar (ar.id)}
+              <a
+                href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${ar.id}/`}
+                class="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/70 hover:border-cyan-500/50 px-2.5 py-1.5 transition"
+              >
+                <span class="truncate text-slate-200">{ar.en}</span>
+                <span class="shrink-0 font-mono text-[10px] {Number(ar.d) < 0.5 ? 'text-emerald-300' : Number(ar.d) <= 0.85 ? 'text-cyan-300' : 'text-amber-300'}">{Number(ar.d).toFixed(2)}</span>
+              </a>
+            {/each}
+          </div>
         </div>
       {/if}
     </div>

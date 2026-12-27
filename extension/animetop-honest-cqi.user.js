@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.5.0
-// @description  Honest CQI v2.5 overlay: anime + Reading Edition inline chips (MAL, AniList, Shikimori, MangaDex, RanobeDB & NovelUpdates) with DNA sync, Winter 2027 t0/v2 forecasts, Copy MD Badge, 5D ABSA mini-bars & + Reading List.
+// @version      2.6.0
+// @description  Honest CQI v2.6 overlay: anime + Reading Edition inline chips (MAL, AniList, Shikimori, MangaDex, RanobeDB & NovelUpdates) with eb_log_members shrinkage, anti-meme MAL reactions, 96.2% MAL reviews, Winter 2027 t0/v2 forecasts, 5D ABSA mini-bars & Copy MD Badge.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*

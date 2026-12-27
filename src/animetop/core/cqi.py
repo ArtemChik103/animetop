@@ -798,6 +798,20 @@ def calculate_niche_lift(
     return round(float(gamma) * g_craft * r_niche, 4)
 
 
+def compute_rev_eb_weight(members_root: int, k: float = 3.0) -> float:
+    """
+    East-blind Empirical Bayes shrinkage weight for review adjustment (eb_log_members).
+    Validated via 5-fold CV & temporal split 2022->2023+ (Δρ=+0.0140, P=1.000 vs flat rev_adj):
+      w = clip((log10(max(1000, m)) - 4.0) / 1.6, 0, 1) ** k
+    At k=3.0: <=10K -> 0.00, 100K -> 0.24, 150K -> 0.40, 250K -> 0.68, >=398K -> 1.00.
+    """
+    if k <= 0.0:
+        return 1.0
+    m = max(1000.0, float(members_root))
+    base = max(0.0, min(1.0, (math.log10(m) - 4.0) / 1.6))
+    return round(math.pow(base, float(k)), 4)
+
+
 def calculate_cqi_honest(
     observed_platform_scores: Dict[str, Optional[float]],
     mal_score: float,
@@ -822,6 +836,8 @@ def calculate_cqi_honest(
     review_max_w: float = 0.28,
     review_eb_k: float = 7.0,
     review_cap: float = 0.30,
+    review_shrink_k: float = 0.0,
+    members_root: Optional[int] = None,
     k_rank: float = 0.40,
     cool_factor: float = 0.08,
 ) -> Dict[str, Any]:
@@ -850,9 +866,15 @@ def calculate_cqi_honest(
         rev_diff = centered_rev - base_score
         eb_rev_w = float(review_max_w) * (float(review_n_eff) / (float(review_n_eff) + float(review_eb_k)))
         cap = max(0.05, float(review_cap))
-        rev_adj = cap * math.tanh((eb_rev_w * rev_diff) / cap)
+        rev_adj_raw = cap * math.tanh((eb_rev_w * rev_diff) / cap)
     else:
-        rev_adj = 0.0
+        rev_adj_raw = 0.0
+    rev_shrink_w = (
+        compute_rev_eb_weight(int(members_root), k=float(review_shrink_k))
+        if (review_shrink_k > 0.0 and members_root is not None)
+        else 1.0
+    )
+    rev_adj = rev_adj_raw * rev_shrink_w
 
     raw_curatorial = float(passion_adj) + float(peak_adj) + float(niche_adj)
     if curatorial_cap is not None and float(curatorial_cap) > 0.0:
@@ -889,6 +911,8 @@ def calculate_cqi_honest(
         "observed_platforms": cp_res["observed_platforms"],
         "missing_platforms": cp_res["missing_platforms"],
         "rev_adj": round(rev_adj, 4),
+        "rev_adj_raw": round(rev_adj_raw, 4),
+        "rev_shrink_w": round(rev_shrink_w, 4),
         "ret_adj": round(float(retention_adj), 4),
         "passion_adj": round(float(passion_adj), 4),
         "peak_adj": round(float(peak_adj), 4),

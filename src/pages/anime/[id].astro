@@ -285,6 +285,16 @@ const jsonLd = {
               </div>
             </div>
           </div>
+          {(anime.rev_shrink_w != null && Number(anime.rev_shrink_w) < 0.999) && (
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400 pt-1">
+              <span class="rounded-lg border border-cyan-800/50 bg-cyan-950/40 px-2 py-0.5 text-cyan-300" title="Вес EB-сжатия rev_adj (eb_log_members, k=3.0)">
+                EB w_rev: {Math.round(Number(anime.rev_shrink_w) * 100)}%
+              </span>
+              {anime.rev_adj_raw != null && anime.rev_adj != null && (
+                <span>rev_adj: {Number(anime.rev_adj_raw) >= 0 ? '+' : ''}{Number(anime.rev_adj_raw).toFixed(3)} → <strong class="text-slate-200">{Number(anime.rev_adj) >= 0 ? '+' : ''}{Number(anime.rev_adj).toFixed(3)}</strong></span>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
@@ -303,9 +313,20 @@ const jsonLd = {
 
       <!-- 5D ABSA Aspects -->
       <section class="border-t border-slate-800 pt-5 space-y-3">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">
-          5-осевой профиль ({anime.absa_is_llm ? 'LLM-ABSA' : 'Лексикон'})
-        </h2>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">
+            5-осевой профиль ({anime.absa_is_llm ? 'LLM-ABSA' : 'Лексикон'})
+          </h2>
+          {anime.absa_disagreement != null && (() => {
+            const d = Number(anime.absa_disagreement);
+            const cls = d < 0.5 ? 'border-emerald-700/60 bg-emerald-950/40 text-emerald-300' : (d <= 0.85 ? 'border-cyan-700/60 bg-cyan-950/40 text-cyan-300' : 'border-amber-700/60 bg-amber-950/40 text-amber-300');
+            return (
+              <span class={`rounded-lg border px-2 py-0.5 text-[11px] font-mono ${cls}`}>
+                Qwen↔Gemini MAE: {d.toFixed(2)} ({d < 0.5 ? 'высокое согласие' : d <= 0.85 ? 'умеренное' : 'расхождение'})
+              </span>
+            );
+          })()}
+        </div>
         <div class="space-y-2">
           {aspectRows.map(([lbl, val]) => (
             <div class="flex items-center gap-3 text-xs">
@@ -351,6 +372,48 @@ const jsonLd = {
       </section>
 
       <!-- Timeline table for SEO/static view -->
+      {anime.mal_reactions && Number(anime.mal_reactions.overall || 0) > 0 && (() => {
+        const mr = anime.mal_reactions;
+        const bk = mr.buckets || {};
+        const tot = Math.max(1, Number(mr.overall || 1));
+        const rows = [
+          ['Nice', bk.nice || 0, 'bg-emerald-500'],
+          ['Love it', bk.love_it || 0, 'bg-pink-400'],
+          ['Well-written', bk.well_written || 0, 'bg-cyan-400'],
+          ['Informative', bk.informative || 0, 'bg-indigo-400'],
+          ['Creative', bk.creative || 0, 'bg-purple-400'],
+          ['Funny', bk.funny || 0, 'bg-amber-400'],
+          ['Confusing', bk.confusing || 0, 'bg-rose-500'],
+        ].filter((r) => Number(r[1]) > 0);
+        return (
+          <section class="border-t border-slate-800 pt-5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">
+                Реакции MAL на рецензии ({mr.reviews_with_rx} отз. • {Number(mr.overall).toLocaleString('ru-RU')} реакций)
+              </h2>
+              {Number(mr.meme_filtered || 0) > 0 && (
+                <span class="rounded-lg border border-amber-600/50 bg-amber-950/40 px-2 py-0.5 text-[11px] font-mono text-amber-300">
+                  Анти-мем фильтр: ослаблено {mr.meme_filtered}
+                </span>
+              )}
+            </div>
+            <div class="flex h-3 w-full overflow-hidden rounded-full bg-slate-800">
+              {rows.map(([, cnt, color]) => (
+                <div class={String(color)} style={`width: ${Math.max(0.5, (Number(cnt) / tot) * 100).toFixed(2)}%`} />
+              ))}
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              {rows.map(([lbl, cnt, color]) => (
+                <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950/80 px-2 py-0.5 text-slate-200">
+                  <span class={`inline-block w-2 h-2 rounded-full ${String(color)}`}></span>
+                  <span>{lbl}: {Number(cnt).toLocaleString('ru-RU')}</span>
+                </span>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
+
       {timeline.length >= 2 && (
         <section class="border-t border-slate-800 pt-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">

@@ -1,0 +1,37 @@
+{
+  "n_titles_evaluated": 1850,
+  "reviews_with_reactions": 23935,
+  "meme_dominated_reviews": 529,
+  "schemes": [
+    {
+      "scheme": "uniform",
+      "n_titles": 1850,
+      "rho_vs_east_z": 0.4863,
+      "rho_vs_mal": 0.5489,
+      "mae_vs_mal": 0.6349
+    },
+    {
+      "scheme": "overall_helpful",
+      "n_titles": 1850,
+      "rho_vs_east_z": 0.4757,
+      "rho_vs_mal": 0.5279,
+      "mae_vs_mal": 0.6523
+    },
+    {
+      "scheme": "substantive_no_meme",
+      "n_titles": 1850,
+      "rho_vs_east_z": 0.4984,
+      "rho_vs_mal": 0.5562,
+      "mae_vs_mal": 0.6544
+    },
+    {
+      "scheme": "analysis_2x_no_meme",
+      "n_titles": 1850,
+      "rho_vs_east_z": 0.4985,
+      "rho_vs_mal": 0.5559,
+      "mae_vs_mal": 0.6543
+    }
+  ],
+  "winner_by_east_z": "analysis_2x_no_meme",
+  "note": "Evaluated on unbiased direct-MAL review pool (sort=newest for >=20, complete pop for <20) inside Student-t IRLS (nu=4.0). Zero Eastern leakage."
+}

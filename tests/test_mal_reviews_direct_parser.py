@@ -261,3 +261,66 @@ def test_suggested_sort_excluded_from_quantitative_scoring(monkeypatch) -> None:
     assert scores2 == [2.0]
     assert combined2[0]["username"] == "HotTake"
 
+
+def test_eb_log_members_reactions_summary_and_poster_recovery(tmp_path: Path, monkeypatch) -> None:
+    from animetop.core import cqi
+    from animetop.core import enricher_helpers as eh
+
+    assert cqi.compute_rev_eb_weight(5_000, k=3.0) == 0.0
+    assert cqi.compute_rev_eb_weight(400_000, k=3.0) == 1.0
+    w150 = cqi.compute_rev_eb_weight(150_000, k=3.0)
+    assert 0.30 < w150 < 0.50
+
+    res = cqi.calculate_cqi_honest(
+        observed_platform_scores={"mal": 8.0, "anilist": 8.0},
+        mal_score=8.0,
+        review_mu=9.5,
+        review_n_eff=20.0,
+        review_shrink_k=3.0,
+        members_root=5_000,
+    )
+    assert res["rev_shrink_w"] == 0.0
+    assert res["rev_adj"] == 0.0
+    assert res["rev_adj_raw"] > 0.0
+
+    monkeypatch.setattr(
+        eh,
+        "_load_jikan_supplement_map_cached",
+        lambda: {
+            "55555": [
+                {
+                    "reactions": {
+                        "nice": 10, "love_it": 2, "funny": 30, "confusing": 20,
+                        "informative": 1, "well_written": 1, "creative": 0, "overall": 64,
+                    }
+                },
+                {
+                    "reactions": {
+                        "nice": 20, "love_it": 5, "funny": 0, "confusing": 0,
+                        "informative": 8, "well_written": 7, "creative": 2, "overall": 42,
+                    }
+                },
+            ]
+        },
+    )
+    summ = eh.summarize_mal_reactions(55555)
+    assert summ is not None
+    assert summ["overall"] == 106
+    assert summ["meme_filtered"] == 1
+    assert summ["reviews_with_rx"] == 2
+    assert summ["buckets"]["well_written"] == 8
+
+    # Poster auto-recovery from data/posters_archive/
+    arch_dir = tmp_path / "data" / "posters_archive"
+    pub_dir = tmp_path / "public" / "posters"
+    arch_dir.mkdir(parents=True)
+    pub_dir.mkdir(parents=True)
+    (arch_dir / "998877.webp").write_bytes(b"RIFF" + b"0" * 800)
+    monkeypatch.setattr(eh, "_BASE_DIR", str(tmp_path))
+    item: dict = {"id": 998877, "poster": "/posters/998877.jpg"}
+    eh.resolve_local_poster(item, copy_from_archive=False)
+    assert item["poster"] == "/posters/998877.webp"
+    assert not (pub_dir / "998877.webp").exists()
+    eh.resolve_local_poster(item, copy_from_archive=True)
+    assert (pub_dir / "998877.webp").exists()
+

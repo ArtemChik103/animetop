@@ -213,13 +213,29 @@ def compute_robust_bayesian_summary(
         exog_w = []
         for r in reviews_data:
             w = 1.0
-            if r.get("is_funny_dominated"):
+            is_meme = bool(r.get("is_funny_dominated"))
+            if is_meme:
                 w *= 0.25
             txt = str(r.get("text") or r.get("body") or "")
             if len(txt) >= 300:
                 w *= 1.15
-            upvotes = int(r.get("helpful_count") or r.get("upvotes") or 0)
-            w *= 1.0 + 0.20 * math.log1p(max(0, upvotes))
+            if not is_meme:
+                rx = r.get("reactions")
+                if isinstance(rx, dict) and rx:
+                    # Validated analysis_2x_no_meme (n=1835): +0.0231 rho vs East_z over overall helpful_count
+                    eff_votes = (
+                        max(0, int(rx.get("nice") or 0))
+                        + max(0, int(rx.get("love_it") or 0))
+                        + 2
+                        * (
+                            max(0, int(rx.get("informative") or 0))
+                            + max(0, int(rx.get("well_written") or 0))
+                            + max(0, int(rx.get("creative") or 0))
+                        )
+                    )
+                else:
+                    eff_votes = max(0, int(r.get("helpful_count") or r.get("upvotes") or 0))
+                w *= 1.0 + 0.20 * math.log1p(eff_votes)
             exog_w.append(w)
 
     if extra_scores:
