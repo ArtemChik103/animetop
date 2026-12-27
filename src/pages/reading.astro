@@ -51,6 +51,9 @@ const initialItems = readingLite.slice(0, 60);
         <span>Связано с аниме: <strong class="text-cyan-300">{readingManifest.linked_anime_adaptations}</strong></span>
         <span>Bangumi: <strong class="text-amber-300">{readingManifest.with_bangumi}</strong></span>
         <span>MangaDex: <strong class="text-rose-300">{readingManifest.with_mangadex}</strong></span>
+        {readingAbsaGap.inter_model_agreement && (
+          <span>Qwen↔Gemini (n={readingAbsaGap.inter_model_agreement.n_paired_titles}): <strong class="text-indigo-300">ρ={readingAbsaGap.inter_model_agreement.spearman_rho} • MAE={readingAbsaGap.inter_model_agreement.raw_mae}</strong></span>
+        )}
       </div>
     </div>
 

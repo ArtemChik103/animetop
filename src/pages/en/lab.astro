@@ -233,14 +233,38 @@ const ciRows = [
           <h2 class="text-lg font-black text-white">5-Year Rating Survival (non-Eastern axis, N = {surv.sample_size})</h2>
           <span class="text-xs font-mono text-slate-400">Mean 5+ yr drift: {surv.mean_5yr_drift >= 0 ? '+' : ''}{surv.mean_5yr_drift}</span>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-center">
-          {[['rev_adj', surv.spearman_vs_late_mean?.rev_adj, 'text-emerald-400'], ['passion_adj', surv.spearman_vs_late_mean?.passion_adj, 'text-cyan-400'], ['mal_score', surv.spearman_vs_late_mean?.mal_score, 'text-slate-300'], ['peak_adj', surv.spearman_vs_late_mean?.peak_adj, 'text-rose-400']].map(([lbl, val, cls]) => (
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-center">
+          {[
+            ['mal + rev_adj', surv.spearman_vs_late_mean?.mal_plus_rev_adj, 'text-emerald-400'],
+            ['rev_adj_raw', surv.spearman_vs_late_mean?.rev_adj_raw, 'text-teal-300'],
+            ['mal_score', surv.spearman_vs_late_mean?.mal_score, 'text-slate-300'],
+            ['rev_adj (EB)', surv.spearman_vs_late_mean?.rev_adj, 'text-amber-300'],
+            ['passion_adj', surv.spearman_vs_late_mean?.passion_adj, 'text-cyan-400'],
+            ['peak_adj', surv.spearman_vs_late_mean?.peak_adj, 'text-rose-400'],
+          ].filter(([, val]) => val != null).map(([lbl, val, cls]) => (
             <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
               <div class="text-[10px] uppercase text-slate-400">{lbl}</div>
               <div class={`text-2xl font-black mt-1 ${cls}`}>{Number(val ?? 0) >= 0 ? '+' : ''}{Number(val ?? 0).toFixed(3)}</div>
             </div>
           ))}
         </div>
+        {(surv.active_eb_slice_ge150k?.sample_size || surv.classic_lt100k_n30_east_guard?.sample_size) && (
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 text-xs text-slate-300 space-y-1.5">
+            <div class="font-bold text-cyan-300">Why standalone rev_adj (EB) dips below mal_score across N = {surv.sample_size}</div>
+            <div class="font-mono text-[11px] flex flex-wrap gap-x-4 gap-y-1 text-slate-200">
+              {surv.zero_clamped_eb_count != null && (
+                <span>Zero-clamped (w&lt;1%): <strong>{surv.zero_clamped_eb_count}</strong> ({(Number(surv.zero_clamped_eb_share || 0) * 100).toFixed(1)}%)</span>
+              )}
+              {surv.active_eb_slice_ge150k?.sample_size && (
+                <span>Active ≥150K (n={surv.active_eb_slice_ge150k.sample_size}): EB rev <strong class="text-emerald-400">{Number(surv.active_eb_slice_ge150k.rev_adj_eb_vs_late).toFixed(3)}</strong> vs MAL <strong>{Number(surv.active_eb_slice_ge150k.mal_score_vs_late).toFixed(3)}</strong></span>
+              )}
+              {surv.classic_lt100k_n30_east_guard?.sample_size && (
+                <span>East guard &lt;100K/30+ revs (n={surv.classic_lt100k_n30_east_guard.sample_size}): unshrunk <strong class="text-rose-400">Δρ={Number(surv.classic_lt100k_n30_east_guard.delta_rho).toFixed(4)}</strong></span>
+              )}
+            </div>
+            <p class="text-[11px] text-slate-400">{surv.interpretation}</p>
+          </div>
+        )}
       </section>
     )}
 

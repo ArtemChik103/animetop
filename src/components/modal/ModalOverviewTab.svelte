@@ -14,8 +14,16 @@
 
   {#if whyLovedText || complaintText || (anime.similar_to && anime.similar_to.length > 0)}
     <div class="rounded-xl border border-indigo-900/40 bg-indigo-950/20 p-4 space-y-2.5 text-xs">
-      <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">
-        {lang === 'en' ? 'LLM Critic Summary (Balanced Reviews)' : 'Сводка LLM-критика (по сбалансированным отзывам)'}
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">
+          {lang === 'en' ? 'LLM Critic Summary (Balanced Reviews)' : 'Сводка LLM-критика (по сбалансированным отзывам)'}
+        </div>
+        {#if anime.absa_disagreement != null}
+          {@const d = Number(anime.absa_disagreement)}
+          <span class="rounded border px-1.5 py-0.5 text-[10px] font-mono {d < 0.5 ? 'border-emerald-700/60 bg-emerald-950/40 text-emerald-300' : d <= 0.85 ? 'border-cyan-700/60 bg-cyan-950/40 text-cyan-300' : 'border-amber-700/60 bg-amber-950/40 text-amber-300'}">
+            {d < 0.5 ? (lang === 'en' ? 'High agreement' : 'Согласие') : d <= 0.85 ? (lang === 'en' ? 'Moderate' : 'Умеренно') : (lang === 'en' ? 'Divergent' : 'Расхождение')} ({d.toFixed(2)})
+          </span>
+        {/if}
       </div>
       {#if whyLovedText}
         <p class="text-slate-200"><strong class="text-emerald-300">{lang === 'en' ? 'Why loved:' : 'За что любят:'}</strong> {whyLovedText}</p>

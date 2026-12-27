@@ -83,8 +83,8 @@
       <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/90 px-6 py-3.5">
         <div class="text-[11px] text-slate-400 font-mono">
           {lang === 'en'
-            ? 'v1.28: eb_log_members (k=3.0) + analysis_2x_no_meme reaction weights • Verified OOT 2019–2022 → 2026'
-            : 'v1.28: eb_log_members (k=3.0) + веса реакций analysis_2x_no_meme • OOT 2019–2022 → 2026'}
+            ? 'v1.29: eb_log_members (k=3.0) + analysis_2x_no_meme (Student-t & Moulin) • OOT 2019–2022 → 2026'
+            : 'v1.29: eb_log_members (k=3.0) + analysis_2x_no_meme (Student-t и Мулен) • OOT 2019–2022 → 2026'}
         </div>
         <button
           onclick={onClose}

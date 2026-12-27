@@ -10,17 +10,98 @@ public/data/reading_catalog.json and writes public/data/reading_absa_gap_report.
 
 from __future__ import annotations
 
+import gzip
 import json
 import os
 import sys
 from typing import Any, Dict, List
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(BASE_DIR, "src"))
+from animetop.core.enricher_helpers import is_review_funny_dominated  # noqa: E402
+
 ANIME_PATH = os.path.join(BASE_DIR, "public", "data", "catalog_index.json")
 READING_PATH = os.path.join(BASE_DIR, "public", "data", "reading_catalog.json")
 READING_DATA_PATH = os.path.join(BASE_DIR, "data", "reading_catalog.json")
 READING_ABSA_PATH = os.path.join(BASE_DIR, "data", "reading_absa_cache.json")
+READING_MAL_REV_PATH = os.path.join(BASE_DIR, "data", "reading_mal_reviews.json")
 OUT_REPORT = os.path.join(BASE_DIR, "public", "data", "reading_absa_gap_report.json")
+_RX_BUCKETS = ("nice", "love_it", "funny", "confusing", "informative", "well_written", "creative")
+
+
+def _summarize_reactions(revs: List[Dict[str, Any]]) -> Dict[str, Any] | None:
+    totals = {b: 0 for b in _RX_BUCKETS}
+    overall = 0
+    meme_filtered = 0
+    with_rx = 0
+    for r in revs:
+        if not isinstance(r, dict):
+            continue
+        if is_review_funny_dominated(r):
+            meme_filtered += 1
+        rx = r.get("reactions")
+        if isinstance(rx, dict) and rx:
+            with_rx += 1
+            for b in _RX_BUCKETS:
+                totals[b] += max(0, int(rx.get(b) or 0))
+            overall += max(0, int(rx.get("overall") or 0))
+    if with_rx == 0 or overall == 0:
+        return None
+    substantive = totals["nice"] + totals["love_it"] + totals["informative"] + totals["well_written"] + totals["creative"]
+    return {
+        "reviews_with_rx": with_rx,
+        "overall": overall,
+        "substantive": substantive,
+        "meme_filtered": meme_filtered,
+        "buckets": totals,
+    }
+
+
+def _compute_inter_model(r_absa: Dict[str, Any]) -> Dict[str, Any] | None:
+    axes = ("plot", "art", "worldbuilding", "characters", "pacing")
+    q_all: List[float] = []
+    g_all: List[float] = []
+    per_axis: Dict[str, Dict[str, Any]] = {}
+    paired_titles = 0
+    for ent in r_absa.values():
+        if not isinstance(ent, dict):
+            continue
+        qm = ent.get("qwen")
+        gm = ent.get("gemini")
+        if isinstance(qm, dict) and isinstance(gm, dict):
+            paired_titles += 1
+    for ax in axes:
+        qs: List[float] = []
+        gs: List[float] = []
+        for ent in r_absa.values():
+            if not isinstance(ent, dict):
+                continue
+            qm = ent.get("qwen")
+            gm = ent.get("gemini")
+            if isinstance(qm, dict) and isinstance(gm, dict) and qm.get(ax) is not None and gm.get(ax) is not None:
+                qs.append(float(qm[ax]))
+                gs.append(float(gm[ax]))
+        if len(qs) >= 10:
+            mae = sum(abs(g - q) for q, g in zip(qs, gs, strict=True)) / len(qs)
+            bias = sum(g - q for q, g in zip(qs, gs, strict=True)) / len(qs)
+            per_axis[ax] = {"n": len(qs), "mae": round(mae, 3), "bias_gemini_minus_qwen": round(bias, 3)}
+            q_all.extend(qs)
+            g_all.extend(gs)
+    if len(q_all) < 20:
+        return None
+    from scipy.stats import spearmanr
+
+    rho = float(spearmanr(q_all, g_all).statistic)
+    mae_all = sum(abs(g - q) for q, g in zip(q_all, g_all, strict=True)) / len(q_all)
+    bias_all = sum(g - q for q, g in zip(q_all, g_all, strict=True)) / len(q_all)
+    return {
+        "n_paired_titles": paired_titles,
+        "n_axis_pairs": len(q_all),
+        "spearman_rho": round(rho, 4),
+        "raw_mae": round(mae_all, 4),
+        "bias_gemini_minus_qwen": round(bias_all, 4),
+        "per_axis": per_axis,
+    }
 
 
 def _get_score(asp: Dict[str, Any], key: str) -> float | None:
@@ -46,9 +127,18 @@ def main() -> None:
     anime = json.load(open(ANIME_PATH, encoding="utf-8"))
     anime_by_mal = {str(x.get("mal_id") or x.get("id")): x for x in anime}
 
+    mal_rev_map: Dict[str, Any] = {}
+    if os.path.exists(READING_MAL_REV_PATH):
+        mal_rev_map = json.load(open(READING_MAL_REV_PATH, encoding="utf-8"))
+    elif os.path.exists(READING_MAL_REV_PATH + ".gz"):
+        with gzip.open(READING_MAL_REV_PATH + ".gz", "rt", encoding="utf-8") as gf:
+            mal_rev_map = json.load(gf)
+
     attached = 0
+    rx_attached = 0
     for it in reading:
-        ent = r_absa.get(str(it["id"]))
+        rid_s = str(it["id"])
+        ent = r_absa.get(rid_s)
         if isinstance(ent, dict) and ent.get("aspects"):
             it["aspects"] = ent["aspects"]
             it["absa_models"] = ent.get("models") or []
@@ -59,6 +149,12 @@ def main() -> None:
             if ent.get("main_complaint"):
                 it["main_complaint"] = ent["main_complaint"]
             attached += 1
+        m_revs = mal_rev_map.get(rid_s)
+        if isinstance(m_revs, list) and m_revs:
+            rx_sum = _summarize_reactions(m_revs)
+            if rx_sum:
+                it["mal_reactions"] = rx_sum
+                rx_attached += 1
 
     for path in (READING_PATH, READING_DATA_PATH):
         with open(path + ".tmp", "w", encoding="utf-8") as f:
@@ -145,11 +241,14 @@ def main() -> None:
     worst_losses = sorted(scored_rows, key=lambda x: x["mean_delta"])[:6]
     biggest_upgrades = sorted(scored_rows, key=lambda x: -x["mean_delta"])[:6]
 
+    inter_model = _compute_inter_model(r_absa)
     report = {
         "reading_titles_with_absa": attached,
+        "reading_titles_with_mal_reactions": rx_attached,
         "paired_source_vs_anime_absa": len(paired_rows),
         "global_cross_corpus_shift": round(global_shift, 3),
         "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift or mean_z_anime_minus_source (within-corpus z-scored) to isolate true axis-level adaptation differences.",
+        "inter_model_agreement": inter_model,
         "axis_comparison": axis_stats,
         "biggest_source_wins": worst_losses,
         "biggest_anime_upgrades": biggest_upgrades,
@@ -157,7 +256,9 @@ def main() -> None:
     with open(OUT_REPORT + ".tmp", "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     os.replace(OUT_REPORT + ".tmp", OUT_REPORT)
-    print(f"[OK] Attached Reading ABSA to {attached} titles; paired={len(paired_rows)} -> {OUT_REPORT}", flush=True)
+    print(f"[OK] Attached Reading ABSA to {attached} titles (MAL reactions={rx_attached}); paired={len(paired_rows)} -> {OUT_REPORT}", flush=True)
+    if inter_model:
+        print(f"  Reading Qwen vs Gemini: n_titles={inter_model['n_paired_titles']}, rho={inter_model['spearman_rho']}, MAE={inter_model['raw_mae']}, bias={inter_model['bias_gemini_minus_qwen']:+.3f}", flush=True)
     for st in axis_stats:
         print(f"  {st['pair']:20s}: n={st['n_pairs']:3d} mean(anime-src)={st['mean_anime_minus_source']:+.3f} (src wins={st['source_wins']}, anime wins={st['anime_wins']})", flush=True)
 

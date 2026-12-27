@@ -339,19 +339,42 @@
   "five_year_survival_validation": {
     "sample_size": 1205,
     "mean_5yr_drift": -0.5953,
+    "zero_clamped_eb_count": 331,
+    "zero_clamped_eb_share": 0.2747,
     "spearman_vs_5yr_drift": {
       "mal_score": 0.1962,
       "passion_adj": -0.1526,
       "peak_adj": 0.0197,
-      "rev_adj": 0.1302
+      "rev_adj": 0.1302,
+      "rev_adj_raw": 0.1528,
+      "mal_plus_rev_adj": 0.1976
     },
     "spearman_vs_late_mean": {
       "mal_score": 0.5248,
       "passion_adj": -0.1661,
       "peak_adj": 0.0726,
-      "rev_adj": 0.4173
+      "rev_adj": 0.4173,
+      "rev_adj_raw": 0.5281,
+      "mal_plus_rev_adj": 0.5419
     },
-    "interpretation": "Independent non-eastern longitudinal check across titles with >=5 years of timestamped reviews: tests whether passion_adj, peak_adj, and rev_adj align with titles that hold or grow their review scores over time."
+    "active_eb_slice_ge150k": {
+      "sample_size": 294,
+      "mal_score_vs_late": 0.5833,
+      "rev_adj_eb_vs_late": 0.6172,
+      "rev_adj_raw_vs_late": 0.6263
+    },
+    "active_eb_slice_ge100k_n20": {
+      "sample_size": 379,
+      "mal_score_vs_late": 0.5866,
+      "rev_adj_eb_vs_late": 0.5995
+    },
+    "classic_lt100k_n30_east_guard": {
+      "sample_size": 516,
+      "rho_west": 0.6754,
+      "rho_west_plus_raw": 0.644,
+      "delta_rho": -0.0314
+    },
+    "interpretation": "Independent non-eastern longitudinal check across titles with >=5 years of timestamped reviews. Standalone shrunk rev_adj dips across all titles because eb_log_members (k=3.0) clamps sparse <100K titles toward zero (creating ties); however, mal_score + rev_adj beats mal_score alone on both late_mean and 5yr_drift, and shrunk rev_adj beats mal_score directly on active >=150K titles. Removing EB shrinkage on classic <100K/30+ rev titles degrades independent Eastern holdout correlation, so eb_log_members (k=3.0) is intentionally retained."
   },
   "production_prior_oot": {
     "sample_size": 119,

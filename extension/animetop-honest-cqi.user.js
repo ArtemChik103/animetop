@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.6.0
-// @description  Honest CQI v2.6 overlay: anime + Reading Edition inline chips (MAL, AniList, Shikimori, MangaDex, RanobeDB & NovelUpdates) with eb_log_members shrinkage, anti-meme MAL reactions, 96.2% MAL reviews, Winter 2027 t0/v2 forecasts, 5D ABSA mini-bars & Copy MD Badge.
+// @version      2.7.0
+// @description  Honest CQI v2.7 overlay: anime + Reading Edition inline chips (MAL, AniList, Shikimori, MangaDex, RanobeDB & NovelUpdates) with EB w_rev, MAL reactions & anti-meme pills, Winter 2027 t0/v2 forecasts, 5D ABSA mini-bars & Copy MD Badge.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -174,12 +174,25 @@
     const ewHtml = ewVal != null && Number.isFinite(ewVal) ? `<span class="pill zg" title="East vs West Z-score gap">E−W ${ewVal >= 0 ? '+' : ''}${ewVal.toFixed(2)}</span>` : '';
     const revVal = detail.rev_adj ?? null;
     const revHtml = revVal != null && Number.isFinite(Number(revVal)) ? `<span class="pill ${Number(revVal) >= 0 ? 'gem' : 'cn'}" title="Mean-centered review sentiment lift">rev ${Number(revVal) >= 0 ? '+' : ''}${Number(revVal).toFixed(2)}</span>` : '';
+    const ebW = detail.rev_shrink_w ?? null;
+    const ebRaw = detail.rev_adj_raw ?? null;
+    const ebHtml = (ebW != null && Number.isFinite(Number(ebW)) && Number(ebW) < 0.999)
+      ? `<span class="pill zg" title="EB shrinkage weight (eb_log_members k=3.0)${ebRaw != null ? `: ${Number(ebRaw) >= 0 ? '+' : ''}${Number(ebRaw).toFixed(3)} → ${Number(revVal || 0) >= 0 ? '+' : ''}${Number(revVal || 0).toFixed(3)}` : ''}">EB ${Math.round(Number(ebW) * 100)}%</span>`
+      : '';
+    const mr = detail.mal_reactions;
+    let rxHtml = '';
+    if (mr && Number(mr.overall || 0) > 0) {
+      const ov = Number(mr.overall);
+      const ovTxt = ov >= 1000 ? `${(ov / 1000).toFixed(1)}k` : String(ov);
+      const mf = Number(mr.meme_filtered || 0);
+      rxHtml = `<span class="pill ${mf > 0 ? 'dis' : 'zg'}" title="MAL review reactions (${mr.reviews_with_rx || 0} revs)${mf > 0 ? `; anti-meme damped: ${mf}` : ''}">RX ${ovTxt}${mf > 0 ? ` · -${mf}m` : ''}</span>`;
+    }
     const disVal = detail.absa_disagreement ?? null;
     const modelCnt = Array.isArray(detail.absa_models) ? detail.absa_models.length : 0;
     const disHtml = disVal != null && Number.isFinite(Number(disVal))
       ? `<span class="pill dis" title="Inter-model 5D ABSA disagreement${modelCnt >= 2 ? ' (2 blind models)' : ''}">±${Number(disVal).toFixed(2)}${modelCnt >= 2 ? ' · 2M' : ''}</span>`
       : '';
-    return `${zgHtml || ewHtml || revHtml || disHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${disHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
+    return `${zgHtml || ewHtml || revHtml || ebHtml || rxHtml || disHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${ebHtml}${rxHtml}${disHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
   }
 
   function buildCardHtml(malId, entry, compact = false, detail = null) {

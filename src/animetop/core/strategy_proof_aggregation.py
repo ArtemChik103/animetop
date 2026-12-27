@@ -9,19 +9,29 @@ analytical text length, reaction-bait status) and NEVER inspect reported ballot 
 import math
 from typing import Any, Dict, List, Optional
 
+from .student_bayes import effective_reaction_helpful_count
+
 
 def compute_reviewer_truthfulness_weight(
     helpful_count: int = 0,
     text_length: int = 0,
     is_funny_dominated: bool = False,
+    reactions: Optional[Dict[str, Any]] = None,
 ) -> float:
     """
     Strictly exogenous credibility weight w_i (independent of ballot score x_i):
-    - Sublinear reward for community helpfulness upvotes
+    - Sublinear reward for substantive community reactions (analysis_2x_no_meme when available)
     - Bonus for substantive written analysis (>= 25 / >= 80 words)
     - Discount for reaction-bait / meme reviews (is_funny_dominated)
     """
-    w = 1.0 + 0.15 * math.log1p(max(0, int(helpful_count)))
+    eff_helpful = (
+        effective_reaction_helpful_count(
+            {"helpful_count": helpful_count, "is_funny_dominated": is_funny_dominated, "reactions": reactions}
+        )
+        if reactions
+        else (0 if is_funny_dominated else max(0, int(helpful_count)))
+    )
+    w = 1.0 + 0.15 * math.log1p(eff_helpful)
     if text_length >= 80:
         w += 0.20
     elif text_length >= 25:
@@ -116,12 +126,13 @@ def aggregate_strategy_proof_score(
         for r in reviews:
             txt = str(r.get("text") or "")
             is_funny = bool(r.get("is_funny_dominated", False))
-            h_cnt = 0 if is_funny else int(r.get("helpful_count") or r.get("upvotes") or 0)
+            h_cnt = effective_reaction_helpful_count(r)
             weights.append(
                 compute_reviewer_truthfulness_weight(
                     helpful_count=h_cnt,
                     text_length=len(txt.split()),
                     is_funny_dominated=is_funny,
+                    reactions=r.get("reactions") if isinstance(r.get("reactions"), dict) else None,
                 )
             )
     else:

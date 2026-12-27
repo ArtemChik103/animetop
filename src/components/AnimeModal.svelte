@@ -160,6 +160,30 @@
                 <div class="text-xl font-bold text-slate-200 font-mono">{anime.retention?.retention_rate}%</div>
               </div>
             </div>
+
+            {#if (anime.rev_shrink_w != null && Number(anime.rev_shrink_w) < 0.999) || anime.absa_disagreement != null}
+              <div class="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                {#if anime.rev_shrink_w != null && Number(anime.rev_shrink_w) < 0.999}
+                  <span
+                    class="rounded-lg border border-cyan-800/50 bg-cyan-950/40 px-2 py-0.5 text-cyan-300"
+                    title={lang === 'en' ? 'EB shrinkage weight for rev_adj (eb_log_members, k=3.0)' : 'Вес EB-сжатия rev_adj (eb_log_members, k=3.0)'}
+                  >
+                    EB w_rev: {Math.round(Number(anime.rev_shrink_w) * 100)}%
+                  </span>
+                  {#if anime.rev_adj_raw != null && anime.rev_adj != null}
+                    <span class="text-slate-400">
+                      rev_adj: {Number(anime.rev_adj_raw) >= 0 ? '+' : ''}{Number(anime.rev_adj_raw).toFixed(3)} → <strong class="text-slate-200">{Number(anime.rev_adj) >= 0 ? '+' : ''}{Number(anime.rev_adj).toFixed(3)}</strong>
+                    </span>
+                  {/if}
+                {/if}
+                {#if anime.absa_disagreement != null}
+                  {@const d = Number(anime.absa_disagreement)}
+                  <span class="rounded-lg border px-2 py-0.5 {d < 0.5 ? 'border-emerald-700/60 bg-emerald-950/40 text-emerald-300' : d <= 0.85 ? 'border-cyan-700/60 bg-cyan-950/40 text-cyan-300' : 'border-amber-700/60 bg-amber-950/40 text-amber-300'}">
+                    Qwen↔Gemini MAE: {d.toFixed(2)}
+                  </span>
+                {/if}
+              </div>
+            {/if}
           </div>
         </div>
 

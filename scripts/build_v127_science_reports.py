@@ -35,21 +35,25 @@ def _write_json(name: str, payload: Any) -> None:
     os.replace(tmp, out_p)
 
 
-def build_eb_diff_explorer(catalog: List[Dict[str, Any]], k: float = 16.0) -> None:
+def build_eb_diff_explorer(catalog: List[Dict[str, Any]], k: float = 3.0) -> None:
     rows: List[Dict[str, Any]] = []
     for it in catalog:
         cqi_cur = float(it.get("cqi_rank") if it.get("cqi_rank") is not None else (it.get("cqi") or 0.0))
-        rev_adj = float(it.get("rev_adj") or 0.0)
+        rev_cur = float(it.get("rev_adj") or 0.0)
+        rev_raw = float(it["rev_adj_raw"]) if it.get("rev_adj_raw") is not None else rev_cur
         seq = it.get("sequel_info") or {}
         mem = max(1000.0, float(seq.get("members_root") or it.get("members") or 0.0))
-        m_fac = max(0.0, min(1.0, (math.log10(mem) - 4.0) / 1.6))
+        if it.get("rev_shrink_w") is not None:
+            w_eb = float(it["rev_shrink_w"])
+        else:
+            base = max(0.0, min(1.0, (math.log10(mem) - 4.0) / 1.6))
+            w_eb = math.pow(base, k)
+        # Reconstruct pre-shrinkage v1.27 Flat score from live v1.28+ production score
+        cqi_flat = max(1.0, min(10.0, cqi_cur - rev_cur + rev_raw))
+        shift = cqi_cur - cqi_flat
         tl = it.get("rating_timeline") or []
         tl_cnt = sum(int(pt.get("count") or 0) for pt in tl if isinstance(pt, dict))
         n_raw = int(it.get("n_revs") or tl_cnt or 0)
-        n_eff = float(n_raw) if n_raw > 0 else (12.0 if it.get("why_loved") else 1.5)
-        w_eb = m_fac * (n_eff / (n_eff + k))
-        cqi_eb = max(1.0, min(10.0, cqi_cur + (w_eb - 1.0) * rev_adj))
-        shift = cqi_eb - cqi_cur
         yr = int(it.get("year") or 0) if str(it.get("year") or "").isdigit() else 0
         rows.append({
             "mal_id": str(it.get("mal_id") or it.get("id")),
@@ -59,14 +63,15 @@ def build_eb_diff_explorer(catalog: List[Dict[str, Any]], k: float = 16.0) -> No
             "members_root": int(mem),
             "n_revs": n_raw,
             "conf": str(it.get("confidence_tier") or "medium"),
-            "cqi_flat": round(cqi_cur, 4),
-            "cqi_eb": round(cqi_eb, 4),
-            "rev_adj": round(rev_adj, 4),
+            "cqi_flat": round(cqi_flat, 4),
+            "cqi_eb": round(cqi_cur, 4),
+            "rev_adj": round(rev_raw, 4),
+            "rev_adj_eb": round(rev_cur, 4),
             "w_eb": round(w_eb, 3),
             "shift": round(shift, 4),
             "reason": (
-                "low_audience" if m_fac < 0.55
-                else ("thin_reviews" if n_eff < 8
+                "low_audience" if w_eb < 0.30
+                else ("thin_reviews" if n_raw < 8
                       else ("fresh_release" if yr >= 2025 else "balanced"))
             ),
         })
@@ -82,19 +87,21 @@ def build_eb_diff_explorer(catalog: List[Dict[str, Any]], k: float = 16.0) -> No
     demoted = sorted(rows, key=lambda x: x["shift"])[:25]
     top100_changed = [
         r for r in rows
-        if (r["rank_flat"] <= 100 or r["rank_eb"] <= 100) and abs(r["rank_delta"]) >= 3
+        if (r["rank_flat"] <= 100 or r["rank_eb"] <= 100) and abs(r["rank_delta"]) >= 1
     ]
-    top100_changed.sort(key=lambda x: -abs(x["rank_delta"]))
+    top100_changed.sort(key=lambda x: (-abs(x["rank_delta"]), -abs(x["shift"])))
 
     _write_json("eb_diff_explorer.json", {
+        "model": "eb_log_members",
         "eb_k": k,
         "total_titles": len(rows),
+        "zero_clamped_count": sum(1 for r in rows if r["w_eb"] < 0.01),
         "mean_abs_shift": round(sum(abs(r["shift"]) for r in rows) / max(1, len(rows)), 4),
         "promoted": promoted,
         "demoted": demoted,
         "top100_movers": top100_changed[:25],
     })
-    print(f"[OK] eb_diff_explorer.json ({len(rows)} titles, top100 movers={len(top100_changed)})")
+    print(f"[OK] eb_diff_explorer.json ({len(rows)} titles, eb_log_members k={k}, top100 movers={len(top100_changed)})")
 
 
 def build_review_bombing_stress() -> None:

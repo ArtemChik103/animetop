@@ -44,12 +44,12 @@
       <div class="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 class="text-base font-black text-indigo-300">
-            {lang === 'en' ? 'EB-Shrink vs Flat rev_adj — Diff Explorer' : 'Diff Explorer: Flat rev_adj vs 2D EB-Shrink'}
+            {lang === 'en' ? 'Flat (v1.27) vs EB (v1.28+) — Diff Explorer' : 'Diff Explorer: Flat (v1.27) vs eb_log_members (v1.28+)'}
           </h2>
           <p class="text-[11px] text-slate-400 mt-0.5">
             {lang === 'en'
-              ? `Mean |Δ|=${ebDiff.mean_abs_shift} across ${ebDiff.total_titles} titles (k=${ebDiff.eb_k}). Inspect who rises or drops before v2.0.`
-              : `Средний |Δ|=${ebDiff.mean_abs_shift} по ${ebDiff.total_titles} тайтлам (k=${ebDiff.eb_k}). Показывает, кого двигает сжатие перед v2.0.`}
+              ? `Mean |Δ|=${ebDiff.mean_abs_shift} across ${ebDiff.total_titles} titles (${ebDiff.model || 'eb_log_members'}, k=${ebDiff.eb_k}${ebDiff.zero_clamped_count != null ? `, w<1%: ${ebDiff.zero_clamped_count}` : ''}).`
+              : `Средний |Δ|=${ebDiff.mean_abs_shift} по ${ebDiff.total_titles} тайтлам (${ebDiff.model || 'eb_log_members'}, k=${ebDiff.eb_k}${ebDiff.zero_clamped_count != null ? `, w<1%: ${ebDiff.zero_clamped_count}` : ''}).`}
           </p>
         </div>
         <div class="flex gap-1 text-[10px] font-mono">

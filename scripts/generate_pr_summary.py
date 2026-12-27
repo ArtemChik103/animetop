@@ -90,20 +90,29 @@ def build_summary() -> str:
         for m in movers_down[:5]:
             lines.append(_fmt_mover(m, "▼"))
 
+    w27_eval = _load_json(os.path.join(BASE_DIR, "public", "data", "winter_2027_eval_report.json"), {})
     w27_snap = _load_json(os.path.join(BASE_DIR, "data", "winter_2027_live_snapshot.json"), {})
-    if isinstance(w27_snap, dict) and w27_snap.get("tracked_titles"):
+    if (isinstance(w27_eval, dict) and w27_eval.get("sha256")) or (isinstance(w27_snap, dict) and w27_snap.get("tracked_titles")):
         lines.append("")
-        lines.append("#### Winter 2027 Live Tracking")
-        lines.append(
-            f"- Captured: `{w27_snap.get('captured_at')}` • Tracked: `{w27_snap.get('tracked_titles')}` • "
-            f"Rated: `{w27_snap.get('rated_titles', 0)}`"
-        )
-        pm = w27_snap.get("preview_metrics")
-        if isinstance(pm, dict):
+        lines.append("#### Winter 2027 Pre-Registered Tracker (t0 vs v2_t0)")
+        if isinstance(w27_eval, dict) and w27_eval.get("sha256"):
+            cps = ", ".join(f"{c.get('id')}={c.get('status')}" for c in (w27_eval.get("checkpoints") or []))
             lines.append(
-                f"- Live correlation preview: `t0 ρ={pm.get('t0_spearman')} (τ={pm.get('t0_kendall')})` vs "
-                f"`v2_t0 ρ={pm.get('v2_spearman')} (τ={pm.get('v2_kendall')})`"
+                f"- Status: `{w27_eval.get('status')}` • t0: `{str(w27_eval.get('sha256'))[:12]}…` • "
+                f"v2_t0: `{str(w27_eval.get('v2_sha256') or '')[:12]}…`"
+                + (f" • Checkpoints: `{cps}`" if cps else "")
             )
+        if isinstance(w27_snap, dict) and w27_snap.get("tracked_titles"):
+            lines.append(
+                f"- Live snapshot: `{w27_snap.get('captured_at')}` • Tracked: `{w27_snap.get('tracked_titles')}` • "
+                f"Rated: `{w27_snap.get('rated_titles', 0)}`"
+            )
+            pm = w27_snap.get("preview_metrics")
+            if isinstance(pm, dict):
+                lines.append(
+                    f"- Live correlation preview: `t0 ρ={pm.get('t0_spearman')} (τ={pm.get('t0_kendall')})` vs "
+                    f"`v2_t0 ρ={pm.get('v2_spearman')} (τ={pm.get('v2_kendall')})`"
+                )
 
     return "\n".join(lines) + "\n"
 

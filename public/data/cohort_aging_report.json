@@ -2,157 +2,157 @@
   "cohorts": [
     {
       "cohort": "2010–2014",
-      "n_titles": 450,
+      "n_titles": 478,
       "points": [
         {
           "age": 0,
           "label": "+0y",
           "mean_delta": 0.0,
-          "n": 386
+          "n": 403
         },
         {
           "age": 1,
           "label": "+1y",
-          "mean_delta": 0.066,
-          "n": 298
+          "mean_delta": 0.0606,
+          "n": 307
         },
         {
           "age": 2,
           "label": "+2y",
-          "mean_delta": -0.1013,
-          "n": 269
+          "mean_delta": -0.0975,
+          "n": 275
         },
         {
           "age": 3,
           "label": "+3y",
-          "mean_delta": -0.2003,
-          "n": 268
+          "mean_delta": -0.2336,
+          "n": 277
         },
         {
           "age": 4,
           "label": "+4y",
-          "mean_delta": -0.3188,
-          "n": 229
+          "mean_delta": -0.3211,
+          "n": 241
         },
         {
           "age": 5,
           "label": "5+",
-          "mean_delta": -0.3255,
-          "n": 785
+          "mean_delta": -0.4693,
+          "n": 1639
         }
       ]
     },
     {
       "cohort": "2015–2019",
-      "n_titles": 388,
+      "n_titles": 456,
       "points": [
         {
           "age": 0,
           "label": "+0y",
           "mean_delta": 0.0,
-          "n": 364
+          "n": 407
         },
         {
           "age": 1,
           "label": "+1y",
-          "mean_delta": -0.1418,
-          "n": 266
+          "mean_delta": -0.1646,
+          "n": 308
         },
         {
           "age": 2,
           "label": "+2y",
-          "mean_delta": -0.0197,
-          "n": 173
+          "mean_delta": 0.0354,
+          "n": 238
         },
         {
           "age": 3,
           "label": "+3y",
-          "mean_delta": -0.0092,
-          "n": 117
+          "mean_delta": 0.0139,
+          "n": 210
         },
         {
           "age": 4,
           "label": "+4y",
-          "mean_delta": -0.0705,
-          "n": 65
+          "mean_delta": -0.0291,
+          "n": 185
         },
         {
           "age": 5,
           "label": "5+",
-          "mean_delta": 0.4313,
-          "n": 141
+          "mean_delta": -0.2485,
+          "n": 696
         }
       ]
     },
     {
       "cohort": "2020–2022",
-      "n_titles": 138,
+      "n_titles": 168,
       "points": [
         {
           "age": 0,
           "label": "+0y",
           "mean_delta": 0.0,
-          "n": 132
+          "n": 153
         },
         {
           "age": 1,
           "label": "+1y",
-          "mean_delta": -0.4377,
-          "n": 74
+          "mean_delta": -0.4083,
+          "n": 81
         },
         {
           "age": 2,
           "label": "+2y",
-          "mean_delta": -0.0632,
-          "n": 34
+          "mean_delta": -0.0546,
+          "n": 35
         },
         {
           "age": 3,
           "label": "+3y",
-          "mean_delta": 0.1745,
-          "n": 42
+          "mean_delta": 0.2193,
+          "n": 44
         },
         {
           "age": 4,
           "label": "+4y",
-          "mean_delta": 0.6373,
-          "n": 49
+          "mean_delta": 0.6346,
+          "n": 52
         },
         {
           "age": 5,
           "label": "5+",
-          "mean_delta": 0.392,
+          "mean_delta": 0.4193,
           "n": 54
         }
       ]
     },
     {
       "cohort": "2023–2024",
-      "n_titles": 98,
+      "n_titles": 120,
       "points": [
         {
           "age": 0,
           "label": "+0y",
           "mean_delta": 0.0,
-          "n": 93
+          "n": 109
         },
         {
           "age": 1,
           "label": "+1y",
-          "mean_delta": -0.463,
-          "n": 70
+          "mean_delta": -0.5138,
+          "n": 79
         },
         {
           "age": 2,
           "label": "+2y",
-          "mean_delta": -0.5295,
-          "n": 42
+          "mean_delta": -0.492,
+          "n": 50
         },
         {
           "age": 3,
           "label": "+3y",
-          "mean_delta": 0.3394,
-          "n": 18
+          "mean_delta": 0.2674,
+          "n": 19
         }
       ]
     }
@@ -180,7 +180,7 @@
       "start_mean": 5.2,
       "end_mean": 8.4,
       "drift": 3.2,
-      "cqi_rank": 8.58
+      "cqi_rank": 8.57
     },
     {
       "mal_id": "47778",
@@ -204,7 +204,7 @@
       "start_mean": 5.87,
       "end_mean": 8.56,
       "drift": 2.69,
-      "cqi_rank": 8.32
+      "cqi_rank": 8.33
     },
     {
       "mal_id": "42310",
@@ -228,7 +228,7 @@
       "start_mean": 7.41,
       "end_mean": 10.0,
       "drift": 2.59,
-      "cqi_rank": 8.26
+      "cqi_rank": 8.25
     },
     {
       "mal_id": "49926",
@@ -240,7 +240,7 @@
       "start_mean": 6.46,
       "end_mean": 9.0,
       "drift": 2.54,
-      "cqi_rank": 7.94
+      "cqi_rank": 7.95
     },
     {
       "mal_id": "51535",
@@ -264,7 +264,7 @@
       "start_mean": 5.96,
       "end_mean": 8.33,
       "drift": 2.37,
-      "cqi_rank": 7.61
+      "cqi_rank": 7.62
     },
     {
       "mal_id": "51096",
@@ -276,7 +276,19 @@
       "start_mean": 5.55,
       "end_mean": 7.88,
       "drift": 2.33,
-      "cqi_rank": 7.5
+      "cqi_rank": 7.49
+    },
+    {
+      "mal_id": "20847",
+      "en": "Seitokai Yakuindomo Season 2",
+      "ru": "Члены школьного совета 2",
+      "year": 2014,
+      "start_year": 2014,
+      "end_year": 2024,
+      "start_mean": 5.75,
+      "end_mean": 8.0,
+      "drift": 2.25,
+      "cqi_rank": 7.84
     },
     {
       "mal_id": "51019",
@@ -288,33 +300,57 @@
       "start_mean": 5.62,
       "end_mean": 7.86,
       "drift": 2.24,
-      "cqi_rank": 7.71
-    },
-    {
-      "mal_id": "3786",
-      "en": "Evangelion: 3.0+1.0 Thrice Upon a Time",
-      "ru": "Евангелион: 3.0+1.0",
-      "year": 2021,
-      "start_year": 2021,
-      "end_year": 2026,
-      "start_mean": 6.64,
-      "end_mean": 8.83,
-      "drift": 2.19,
-      "cqi_rank": 8.35
+      "cqi_rank": 7.7
     }
   ],
   "post_hype_fade": [
+    {
+      "mal_id": "36220",
+      "en": "Our love has always been 10 centimeters apart.",
+      "ru": "Нас всегда разделяли 10 сантиметров",
+      "year": 2017,
+      "start_year": 2017,
+      "end_year": 2021,
+      "start_mean": 7.22,
+      "end_mean": 2.73,
+      "drift": -4.49,
+      "cqi_rank": 7.6
+    },
+    {
+      "mal_id": "38753",
+      "en": "O Maidens in Your Savage Season",
+      "ru": "Сезон беспокойных дев",
+      "year": 2019,
+      "start_year": 2019,
+      "end_year": 2026,
+      "start_mean": 9.23,
+      "end_mean": 4.75,
+      "drift": -4.48,
+      "cqi_rank": 7.76
+    },
     {
       "mal_id": "32188",
       "en": "Steins;Gate 0: 23β -Divide by Zero-",
       "ru": "Врата Штейна: Найти недостающее звено — Деление на ноль",
       "year": 2015,
       "start_year": 2015,
-      "end_year": 2018,
+      "end_year": 2026,
       "start_mean": 10.0,
-      "end_mean": 6.12,
-      "drift": -3.88,
-      "cqi_rank": 7.93
+      "end_mean": 6.0,
+      "drift": -4.0,
+      "cqi_rank": 7.86
+    },
+    {
+      "mal_id": "38917",
+      "en": "Psychic Princess",
+      "ru": "Императорская наложница",
+      "year": 2018,
+      "start_year": 2019,
+      "end_year": 2026,
+      "start_mean": 9.33,
+      "end_mean": 5.5,
+      "drift": -3.83,
+      "cqi_rank": 7.61
     },
     {
       "mal_id": "47194",
@@ -329,16 +365,64 @@
       "cqi_rank": 8.33
     },
     {
-      "mal_id": "18179",
-      "en": "Yowamushi Pedal",
-      "ru": "Трусливый велосипедист",
-      "year": 2013,
+      "mal_id": "22101",
+      "en": "The World is Still Beautiful",
+      "ru": "Мир по-прежнему красив",
+      "year": 2014,
       "start_year": 2014,
-      "end_year": 2018,
-      "start_mean": 8.58,
-      "end_mean": 6.0,
-      "drift": -2.58,
-      "cqi_rank": 8.07
+      "end_year": 2025,
+      "start_mean": 8.0,
+      "end_mean": 4.78,
+      "drift": -3.22,
+      "cqi_rank": 7.68
+    },
+    {
+      "mal_id": "20031",
+      "en": "D-Frag!",
+      "ru": "Дефрагментация!",
+      "year": 2014,
+      "start_year": 2014,
+      "end_year": 2026,
+      "start_mean": 8.14,
+      "end_mean": 5.0,
+      "drift": -3.14,
+      "cqi_rank": 7.76
+    },
+    {
+      "mal_id": "6347",
+      "en": "Baka and Test - Summon the Beasts",
+      "ru": "Дурни, тесты, аватары",
+      "year": 2010,
+      "start_year": 2010,
+      "end_year": 2026,
+      "start_mean": 8.21,
+      "end_mean": 5.5,
+      "drift": -2.71,
+      "cqi_rank": 7.96
+    },
+    {
+      "mal_id": "21995",
+      "en": "Blue Spring Ride",
+      "ru": "Неудержимая юность",
+      "year": 2014,
+      "start_year": 2014,
+      "end_year": 2026,
+      "start_mean": 7.77,
+      "end_mean": 5.25,
+      "drift": -2.52,
+      "cqi_rank": 7.69
+    },
+    {
+      "mal_id": "8675",
+      "en": "Seitokai Yakuindomo",
+      "ru": "Члены школьного совета",
+      "year": 2010,
+      "start_year": 2010,
+      "end_year": 2026,
+      "start_mean": 7.0,
+      "end_mean": 4.5,
+      "drift": -2.5,
+      "cqi_rank": 7.72
     },
     {
       "mal_id": "41084",
@@ -350,103 +434,19 @@
       "start_mean": 8.83,
       "end_mean": 6.33,
       "drift": -2.5,
-      "cqi_rank": 8.3
+      "cqi_rank": 8.29
     },
     {
-      "mal_id": "42429",
-      "en": "Ascendance of a Bookworm Season 3",
-      "ru": "Власть книжного червя 3",
-      "year": 2022,
-      "start_year": 2022,
+      "mal_id": "8142",
+      "en": "Colorful ~ The Motion Picture",
+      "ru": "Многоцветье",
+      "year": 2010,
+      "start_year": 2011,
       "end_year": 2026,
-      "start_mean": 7.05,
-      "end_mean": 4.67,
-      "drift": -2.38,
-      "cqi_rank": 7.68
-    },
-    {
-      "mal_id": "37987",
-      "en": "Violet Evergarden: the Movie",
-      "ru": "Вайолет Эвергарден: Фильм",
-      "year": 2020,
-      "start_year": 2020,
-      "end_year": 2026,
-      "start_mean": 9.25,
-      "end_mean": 6.89,
-      "drift": -2.36,
-      "cqi_rank": 8.3
-    },
-    {
-      "mal_id": "40221",
-      "en": "Tower of God",
-      "ru": "Башня Бога",
-      "year": 2020,
-      "start_year": 2020,
-      "end_year": 2026,
-      "start_mean": 7.9,
-      "end_mean": 5.6,
-      "drift": -2.3,
-      "cqi_rank": 7.38
-    },
-    {
-      "mal_id": "15039",
-      "en": "Anohana the Movie: The Flower We Saw That Day",
-      "ru": "Невиданный цветок. Фильм",
-      "year": 2013,
-      "start_year": 2014,
-      "end_year": 2018,
-      "start_mean": 8.18,
-      "end_mean": 6.0,
-      "drift": -2.18,
-      "cqi_rank": 7.9
-    },
-    {
-      "mal_id": "52991",
-      "en": "Frieren: Beyond Journey’s End",
-      "ru": "Провожающая в последний путь Фрирен",
-      "year": 2023,
-      "start_year": 2023,
-      "end_year": 2026,
-      "start_mean": 9.8,
-      "end_mean": 7.75,
-      "drift": -2.05,
-      "cqi_rank": 8.83
-    },
-    {
-      "mal_id": "40571",
-      "en": "Wandering Witch: The Journey of Elaina",
-      "ru": "Путешествие Элейны",
-      "year": 2020,
-      "start_year": 2020,
-      "end_year": 2026,
-      "start_mean": 7.8,
-      "end_mean": 5.9,
-      "drift": -1.9,
-      "cqi_rank": 7.58
-    },
-    {
-      "mal_id": "19815",
-      "en": "No Game, No Life",
-      "ru": "Нет игры — нет жизни",
-      "year": 2014,
-      "start_year": 2014,
-      "end_year": 2026,
-      "start_mean": 7.9,
-      "end_mean": 6.17,
-      "drift": -1.73,
-      "cqi_rank": 8.17
-    },
-    {
-      "mal_id": "54915",
-      "en": "The Quintessential Quintuplets Specials",
-      "ru": "Пять невест: Спецвыпуски",
-      "year": 2023,
-      "start_year": 2023,
-      "end_year": 2026,
-      "start_mean": 9.0,
-      "end_mean": 7.33,
-      "drift": -1.67,
-      "cqi_rank": 7.83
+      "start_mean": 9.17,
+      "end_mean": 6.7,
+      "drift": -2.47,
+      "cqi_rank": 7.74
     }
   ]
 }

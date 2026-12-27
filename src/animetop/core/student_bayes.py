@@ -166,6 +166,28 @@ def calculate_lexical_entropy(text: str) -> Dict[str, float]:
     }
 
 
+def effective_reaction_helpful_count(review: Dict[str, Any]) -> int:
+    """
+    Validated `analysis_2x_no_meme` exogenous vote proxy (n=1,850, +0.0228 rho vs East_z over overall helpful_count):
+    nice + love_it + 2 * (informative + well_written + creative), zeroed for meme-dominated reviews.
+    """
+    if bool(review.get("is_funny_dominated")):
+        return 0
+    rx = review.get("reactions")
+    if isinstance(rx, dict) and rx:
+        return (
+            max(0, int(rx.get("nice") or 0))
+            + max(0, int(rx.get("love_it") or 0))
+            + 2
+            * (
+                max(0, int(rx.get("informative") or 0))
+                + max(0, int(rx.get("well_written") or 0))
+                + max(0, int(rx.get("creative") or 0))
+            )
+        )
+    return max(0, int(review.get("helpful_count") or review.get("upvotes") or 0))
+
+
 def compute_robust_bayesian_summary(
     scores: List[float],
     reviews_data: Optional[List[Dict[str, Any]]] = None,
@@ -220,21 +242,7 @@ def compute_robust_bayesian_summary(
             if len(txt) >= 300:
                 w *= 1.15
             if not is_meme:
-                rx = r.get("reactions")
-                if isinstance(rx, dict) and rx:
-                    # Validated analysis_2x_no_meme (n=1835): +0.0231 rho vs East_z over overall helpful_count
-                    eff_votes = (
-                        max(0, int(rx.get("nice") or 0))
-                        + max(0, int(rx.get("love_it") or 0))
-                        + 2
-                        * (
-                            max(0, int(rx.get("informative") or 0))
-                            + max(0, int(rx.get("well_written") or 0))
-                            + max(0, int(rx.get("creative") or 0))
-                        )
-                    )
-                else:
-                    eff_votes = max(0, int(r.get("helpful_count") or r.get("upvotes") or 0))
+                eff_votes = effective_reaction_helpful_count(r)
                 w *= 1.0 + 0.20 * math.log1p(eff_votes)
             exog_w.append(w)
 

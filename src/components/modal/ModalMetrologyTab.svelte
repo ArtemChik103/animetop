@@ -146,4 +146,44 @@
       </div>
     </div>
   </div>
+
+  {#if anime.mal_reactions && Number(anime.mal_reactions.overall || 0) > 0}
+    {@const mr = anime.mal_reactions}
+    {@const bk = mr.buckets || {}}
+    {@const tot = Math.max(1, Number(mr.overall || 1))}
+    {@const rxRows = [
+      ['Nice', bk.nice || 0, 'bg-emerald-500'],
+      ['Love it', bk.love_it || 0, 'bg-pink-400'],
+      ['Well-written', bk.well_written || 0, 'bg-cyan-400'],
+      ['Informative', bk.informative || 0, 'bg-indigo-400'],
+      ['Creative', bk.creative || 0, 'bg-purple-400'],
+      ['Funny', bk.funny || 0, 'bg-amber-400'],
+      ['Confusing', bk.confusing || 0, 'bg-rose-500'],
+    ].filter((r) => Number(r[1]) > 0)}
+    <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">
+          Реакции MAL на рецензии ({mr.reviews_with_rx} отз. • {Number(mr.overall).toLocaleString('ru-RU')})
+        </h3>
+        {#if Number(mr.meme_filtered || 0) > 0}
+          <span class="rounded-lg border border-amber-600/50 bg-amber-950/40 px-2 py-0.5 text-[10px] font-mono text-amber-300">
+            Анти-мем: ослаблено {mr.meme_filtered}
+          </span>
+        {/if}
+      </div>
+      <div class="flex h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+        {#each rxRows as [, cnt, color]}
+          <div class={String(color)} style="width: {Math.max(0.5, (Number(cnt) / tot) * 100).toFixed(2)}%"></div>
+        {/each}
+      </div>
+      <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+        {#each rxRows as [lbl, cnt, color]}
+          <span class="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900/90 px-2 py-0.5 text-slate-200">
+            <span class="inline-block w-1.5 h-1.5 rounded-full {String(color)}"></span>
+            <span>{lbl}: {Number(cnt).toLocaleString('ru-RU')}</span>
+          </span>
+        {/each}
+      </div>
+    </div>
+  {/if}
 </div>
