@@ -1,0 +1,113 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import malSortBias from '../../../public/data/mal_sort_bias_report.json';
+import bombing from '../../../public/data/review_bombing_stress.json';
+import reactionWeights from '../../../data/reaction_weights_report.json';
+import oot from '../../../data/oot_ablation_report.json';
+import dilution from '../../../data/signal_dilution_report.json';
+import readingAffine from '../../../public/data/reading_absa_calibration_report.json';
+
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const surv = oot.five_year_survival_validation || {};
+const funnel = oot.structural_validation || {};
+const bomb25 = (bombing.bombing_1_0 || []).find((x: any) => Number(x.attack_pct) === 25) || {};
+const rxSchemes = reactionWeights.schemes || [];
+const rxOverall = rxSchemes.find((s: any) => s.id === 'overall_helpful') || {};
+const rxBest = rxSchemes.find((s: any) => s.id === 'analysis_2x_no_meme') || {};
+---
+
+<Layout
+  title="Why Raw MAL Scores Mislead — Honest CQI Methodology | AnimeTop"
+  description="Five empirically verified distortions in raw anime scores (sort=suggested bait, review bombing, meme reactions, sequel funnel inflation, sparse review noise) and how Honest CQI corrects them."
+  ogImage={`${basePrefix}/og/home.jpg`}
+  lang="en"
+  alternates={{ ru: `${basePrefix}/methodology/`, en: `${basePrefix}/en/methodology/` }}
+>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href={`${basePrefix}/en/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← Dashboard</a>
+        <a href={`${basePrefix}/en/lab/`} class="rounded-xl border border-emerald-700/60 bg-emerald-950/40 hover:bg-emerald-900/50 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition">Open Lab</a>
+        <a href={`${basePrefix}/en/catalog/`} class="rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Catalog</a>
+      </div>
+      <a href={`${basePrefix}/methodology/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">RU</a>
+    </div>
+
+    <header class="rounded-3xl border border-slate-800 bg-gradient-to-br from-indigo-950/50 via-slate-900 to-emerald-950/30 p-7 sm:p-9 space-y-3 shadow-2xl">
+      <span class="inline-block rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+        Plain-Language Guide • Live Catalog Data
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+        Why Raw MAL Scores Mislead
+      </h1>
+      <p class="text-sm text-slate-300 leading-relaxed max-w-2xl">
+        Raw MyAnimeList averages track popularity and recency well, yet systematically distort classics, sequels, review-bombed shows, and polarizing reviews. Below are five measured failure modes and how <strong>Honest CQI</strong> addresses each without synthetic scores.
+      </p>
+    </header>
+
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-6 space-y-3">
+      <div class="text-xs font-mono text-amber-300 font-bold">01 • Review Front-Page Selection Bias</div>
+      <h2 class="text-xl font-black text-white">MAL page-1 (sort=suggested) elevates polarizing hot takes</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        Comparing page-1 <code>sort=suggested</code> against chronological <code>sort=newest</code> across <strong>{malSortBias.n_paired_capped_titles}</strong> titles with ≥20 reviews cuts variance vs MAL score by <strong class="text-emerald-300">{Math.abs(malSortBias.std_reduction_pct)}%</strong> (|d|&gt;1 drops from {malSortBias.suggested.gt_1_count} to {malSortBias.newest.gt_1_count}).
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs pt-1">
+        {(malSortBias.spotlight_examples || []).map((ex: any) => (
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 flex items-center justify-between gap-2">
+            <span class="font-sans font-semibold text-slate-100 truncate">{ex.en}</span>
+            <span class="shrink-0 text-[11px]">
+              <span class="text-rose-400">{ex.suggested_mean}</span> → <span class="text-emerald-300 font-bold">{ex.newest_mean}</span>
+              <span class="text-slate-400"> (MAL {ex.mal_score})</span>
+            </span>
+          </div>
+        ))}
+      </div>
+      <p class="text-xs text-slate-400">
+        <strong>Honest CQI guard:</strong> quantitative <code>rev_adj</code> and timelines read strictly <code>sort=newest</code> (or complete &lt;20-review populations). <code>sort=suggested</code> feeds only qualitative balanced ABSA prose.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-6 space-y-3">
+      <div class="text-xs font-mono text-rose-300 font-bold">02 • Review Bombing &amp; Astroturfing</div>
+      <h2 class="text-xl font-black text-white">Simple means collapse under 15–25% injected 1/10 scores</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        In stress tests across <strong>{bombing.n_real_titles}</strong> real MAL cohorts, injecting 25% <code>1.0</code> attacks pushes raw-mean MAE to <strong class="text-rose-400">{Number(bomb25.mean_mae || 0).toFixed(2)}</strong>, while Student-t IRLS (ν=4) holds it at <strong class="text-emerald-400">{Number(bomb25.student_t_mae || 0).toFixed(2)}</strong>.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-6 space-y-3">
+      <div class="text-xs font-mono text-cyan-300 font-bold">03 • Meme &amp; Bait Reactions</div>
+      <h2 class="text-xl font-black text-white">The most-reacted review is often a joke, not analysis</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        Separating all 7 MAL reaction buckets across <strong>{reactionWeights.n_titles_evaluated}</strong> titles shows <code>analysis_2x_no_meme</code> (2× weight on <code>informative</code>, <code>well_written</code>, <code>creative</code>; damping <code>funny</code>-dominated texts) raises correlation with held-out Eastern consensus from <strong>{rxOverall.spearman_vs_east_z}</strong> to <strong class="text-emerald-300">{rxBest.spearman_vs_east_z}</strong>.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-6 space-y-3">
+      <div class="text-xs font-mono text-indigo-300 font-bold">04 • Sequel Survivorship Bias</div>
+      <h2 class="text-xl font-black text-white">Later seasons are rated only by fans who loved Season 1</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        Across <strong>{funnel.franchise_funnel_pairs}</strong> franchise pairs, raw sequel inflation averages <strong class="text-amber-300">+{Number(funnel.mean_sequel_bias_raw || 0).toFixed(3)}</strong> points. Curator funnel shrinkage (<code>r_funnel = min(1, members_i / members_root)</code>) brings mean bias to <strong class="text-emerald-300">{Number(funnel.mean_sequel_bias_after_curator_alpha010 || 0).toFixed(4)}</strong>.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-6 space-y-3">
+      <div class="text-xs font-mono text-emerald-300 font-bold">05 • Sparse Noise &amp; 5-Year Survival</div>
+      <h2 class="text-xl font-black text-white">Empirical Bayes shrinkage protects low-volume classics</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        Across <strong>{dilution.total_holdout_n}</strong> holdout titles, review sentiment delivers significant lift on High confidence (<strong>Δρ = +0.0031 ★</strong>) and 3/3 Eastern platforms (<strong>Δρ = +0.0127 ★</strong>). <code>eb_log_members (k=3.0)</code> prevents classic &lt;100K titles from losing Eastern agreement (<strong>{surv.classic_lt100k_n30_east_guard?.delta_rho}</strong>). Over 5+ years (N={surv.sample_size}), <code>mal + rev_adj</code> outperforms raw MAL: <strong class="text-emerald-300">{Number(surv.spearman_vs_late_mean?.mal_plus_rev_adj || 0).toFixed(3)}</strong> vs <strong>{Number(surv.spearman_vs_late_mean?.mal_score || 0).toFixed(3)}</strong>.
+      </p>
+      <p class="text-xs text-slate-400">
+        On <strong>Reading Edition</strong> ({readingAffine.n_paired_titles} blind Qwen vs Gemini pairs), inter-model agreement hits <code>ρ = {readingAffine.overall_spearman}</code> (<code>MAE = {readingAffine.oof_mae.raw}</code>), confirming an unweighted 50/50 ensemble without overfitted affine calibration.
+      </p>
+    </section>
+
+    <footer class="rounded-2xl border border-emerald-800/40 bg-emerald-950/20 p-5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <span class="text-slate-200">Inspect every bootstrap CI, formula slider, and CSV/Parquet export:</span>
+      <div class="flex flex-wrap gap-2">
+        <a href={`${basePrefix}/en/lab/`} class="rounded-xl border border-emerald-600/50 bg-emerald-950/60 hover:bg-emerald-900/60 px-3.5 py-2 font-bold text-emerald-200 transition">Open /en/lab/ →</a>
+        <a href={`${basePrefix}/en/developers/`} class="rounded-xl border border-indigo-600/50 bg-indigo-950/60 hover:bg-indigo-900/60 px-3.5 py-2 font-bold text-indigo-200 transition">API &amp; Parquet →</a>
+      </div>
+    </footer>
+  </main>
+</Layout>

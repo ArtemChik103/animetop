@@ -40,14 +40,14 @@
   function handleShareMyTaste() {
     const hash = encodeTasteHash(watchlist?.entries || {});
     if (!hash) {
-      errorMsg = 'Добавьте хотя бы одну оценку (1–10), чтобы создать ссылку на вкус.';
+      errorMsg = lang === 'en' ? 'Add at least one score (1–10) to generate a shareable taste link.' : 'Добавьте хотя бы одну оценку (1–10), чтобы создать ссылку на вкус.';
       return;
     }
     const url = `${window.location.origin}${window.location.pathname}#${hash}`;
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(url).catch(() => {});
     }
-    statusMsg = 'Ссылка на совпадение вкусов скопирована! Отправьте её другу.';
+    statusMsg = lang === 'en' ? 'Taste compatibility link copied! Send it to a friend.' : 'Ссылка на совпадение вкусов скопирована! Отправьте её другу.';
     errorMsg = '';
   }
 
@@ -56,7 +56,11 @@
   let stats = $derived.by(() => computePresetAlignment(analysisPool, watchlist?.entries || {}));
   let fiveDimRecs = $derived.by(() => computeFiveDimRecommendations(analysisPool, watchlist?.entries || {}, 8));
   let tasteExtra = $derived.by(() => computeTasteExtra(analysisPool, watchlist?.entries || {}, lang));
-  const DIM_LABELS = { plot: 'Сюжет', animation: 'Анимация', sound: 'Звук', characters: 'Персонажи', pacing: 'Темп' };
+  const DIM_LABELS = $derived(
+    lang === 'en'
+      ? { plot: 'Plot', animation: 'Animation', sound: 'Sound', characters: 'Characters', pacing: 'Pacing' }
+      : { plot: 'Сюжет', animation: 'Анимация', sound: 'Звук', characters: 'Персонажи', pacing: 'Темп' }
+  );
   let unwatchedTop = $derived.by(() => {
     const entries = watchlist?.entries || {};
     return analysisPool
@@ -81,12 +85,12 @@
         const parsed = isJson ? parseShikimoriRatesJson(text) : parseMalXmlExport(text);
         if (parsed.count === 0) {
           errorMsg = isJson
-            ? 'В JSON-файле не найдено ни одной записи Shikimori.'
-            : 'В файле не найдено ни одной записи <anime>.';
+            ? (lang === 'en' ? 'No Shikimori entries found in JSON file.' : 'В JSON-файле не найдено ни одной записи Shikimori.')
+            : (lang === 'en' ? 'No <anime> entries found in XML file.' : 'В файле не найдено ни одной записи <anime>.');
           return;
         }
         onUpdateWatchlist({ entries: parsed.entries, updatedAt: parsed.updatedAt });
-        statusMsg = `Импортировано ${parsed.count} тайтлов из ${file.name}.`;
+        statusMsg = lang === 'en' ? `Imported ${parsed.count} titles from ${file.name}.` : `Импортировано ${parsed.count} тайтлов из ${file.name}.`;
       } catch (err) {
         errorMsg = err?.message || 'Ошибка чтения файла экспорта.';
       }

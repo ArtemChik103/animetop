@@ -67,9 +67,10 @@ jobs:
       - name: Polite Bangumi backfill (bounded per weekly run)
         run: python scripts/fetch_bangumi_cache.py --limit 30 || true
 
-      - name: Polite Reading Edition refresh & web novel deep enrichment
+      - name: Polite Reading Edition refresh, MangaDex RU & web novel deep enrichment
         run: |
           python scripts/fetch_reading_catalog.py --mangadex-limit 15 --bangumi-limit 15 || true
+          python scripts/backfill_reading_ru_mangadex.py || true
           python scripts/enrich_web_novels_deep.py || true
 
       - name: Refresh Winter 2027 radar & evaluate frozen t0 vs v2_t0 if aired
@@ -107,8 +108,13 @@ jobs:
           python scripts/run_signal_dilution_audit.py || true
           python scripts/run_shrinkage_audit.py || true
           python scripts/run_absa_disagreement_audit.py || true
+          python scripts/run_reading_absa_gap_audit.py || true
+          python scripts/run_reading_absa_affine_audit.py || true
           python scripts/run_reading_validation_audit.py || true
+          python scripts/build_mal_sort_bias_report.py || true
           python scripts/run_eb_vs_curator_audit.py || true
+          python scripts/build_v127_science_reports.py || true
+          python scripts/generate_svg_badges.py || true
           python scripts/build_data_health_matrix.py || true
 
       - name: Update weekly rank snapshot, history archive & movers diff

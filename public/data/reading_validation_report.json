@@ -4,23 +4,23 @@
     "manga": {
       "count": 340,
       "high": 306,
-      "medium": 31,
-      "low": 3,
-      "multi_platform": 337,
-      "with_ru": 307,
+      "medium": 33,
+      "low": 1,
+      "multi_platform": 339,
+      "with_ru": 311,
       "with_anime": 207,
-      "mean_cqi_rank": 8.3329,
+      "mean_cqi_rank": 8.333,
       "median_cqi_rank": 8.294
     },
     "light_novel": {
       "count": 200,
       "high": 121,
-      "medium": 71,
-      "low": 8,
-      "multi_platform": 192,
+      "medium": 74,
+      "low": 5,
+      "multi_platform": 195,
       "with_ru": 154,
       "with_anime": 106,
-      "mean_cqi_rank": 8.1175,
+      "mean_cqi_rank": 8.1172,
       "median_cqi_rank": 8.1165
     },
     "manhwa": {
@@ -29,7 +29,7 @@
       "medium": 40,
       "low": 31,
       "multi_platform": 169,
-      "with_ru": 127,
+      "with_ru": 131,
       "with_anime": 4,
       "mean_cqi_rank": 8.0647,
       "median_cqi_rank": 8.0545
@@ -37,23 +37,23 @@
     "manhua": {
       "count": 200,
       "high": 55,
-      "medium": 108,
-      "low": 37,
-      "multi_platform": 163,
-      "with_ru": 41,
+      "medium": 109,
+      "low": 36,
+      "multi_platform": 164,
+      "with_ru": 67,
       "with_anime": 2,
-      "mean_cqi_rank": 7.3517,
+      "mean_cqi_rank": 7.3507,
       "median_cqi_rank": 7.307
     },
     "web_novel": {
       "count": 79,
       "high": 0,
-      "medium": 50,
-      "low": 29,
-      "multi_platform": 52,
+      "medium": 56,
+      "low": 23,
+      "multi_platform": 59,
       "with_ru": 79,
       "with_anime": 12,
-      "mean_cqi_rank": 8.0625,
+      "mean_cqi_rank": 8.0634,
       "median_cqi_rank": 8.057
     }
   },
@@ -70,8 +70,8 @@
     },
     {
       "pair": "anilist vs bangumi",
-      "n": 558,
-      "spearman_rho": 0.3723
+      "n": 564,
+      "spearman_rho": 0.3707
     },
     {
       "pair": "shikimori vs mangadex",
@@ -80,8 +80,8 @@
     },
     {
       "pair": "shikimori vs bangumi",
-      "n": 512,
-      "spearman_rho": 0.4528
+      "n": 519,
+      "spearman_rho": 0.4669
     },
     {
       "pair": "mangadex vs bangumi",
@@ -90,9 +90,9 @@
     }
   ],
   "east_vs_west": {
-    "n_paired": 610,
-    "mean_east_minus_west_z": -0.2074,
-    "median_east_minus_west_z": -0.2005,
+    "n_paired": 623,
+    "mean_east_minus_west_z": -0.2032,
+    "median_east_minus_west_z": -0.194,
     "largest_divergences": [
       {
         "id": "wn_168586",
@@ -165,7 +165,7 @@
   "adaptation_gap": {
     "n_linked": 331,
     "spearman_source_vs_anime": 0.4878,
-    "mean_anime_minus_source": -0.1717,
+    "mean_anime_minus_source": -0.1718,
     "median_anime_minus_source": -0.156,
     "anime_better_count": 113,
     "source_better_count": 218,
@@ -178,7 +178,7 @@
       },
       "light_novel": {
         "n": 106,
-        "mean_anime_minus_source": -0.1238,
+        "mean_anime_minus_source": -0.1239,
         "median_anime_minus_source": -0.169,
         "anime_better_pct": 34.0
       },

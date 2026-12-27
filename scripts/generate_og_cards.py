@@ -111,7 +111,7 @@ def _draw_poster_card(
 
     # Right column content
     rx = 434
-    brand_txt = f"ANIMETOP  •  HONEST CQI v{item.get('_pkg_ver', '1.17')}"
+    brand_txt = "ANIMETOP  •  HONEST CQI"
     draw.text((rx, 76), brand_txt, font=f_badge, fill=(129, 140, 248))
 
     badges: List[tuple[str, tuple[int, int, int]]] = []
@@ -236,7 +236,7 @@ def _draw_reading_card(
 
     rx = 434
     cat_lbl = str(item.get("reading_category") or "manga").replace("_", " ").upper()
-    draw.text((rx, 76), f"READING EDITION  •  {cat_lbl}  •  v{pkg_ver}", font=f_badge, fill=(251, 191, 36))
+    draw.text((rx, 76), f"READING EDITION  •  {cat_lbl}", font=f_badge, fill=(251, 191, 36))
     en_title = _truncate(str(item.get("en") or "Title"), 36)
     ru_title = _truncate(str(item.get("ru") or ""), 44)
     draw.text((rx, 122), en_title, font=f_title, fill=(248, 250, 252))
@@ -431,7 +431,7 @@ def main() -> None:
                 st = os.stat(pf)
                 p_sig = f"{st.st_size}:{int(st.st_mtime)}"
         payload_sig = {
-            "v": pkg_ver,
+            "tpl": 2,
             "q": 58,
             "en": it.get("en"),
             "ru": it.get("ru"),
@@ -521,7 +521,7 @@ def main() -> None:
                 st = os.stat(rp_file)
                 rp_sig = f"{st.st_size}:{int(st.st_mtime)}"
             r_payload = {
-                "v": pkg_ver,
+                "tpl": 2,
                 "q": 58,
                 "en": rit.get("en"),
                 "ru": rit.get("ru"),

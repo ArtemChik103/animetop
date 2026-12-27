@@ -508,6 +508,8 @@ function optimizeDistAssets() {
           `${urlBase}/en/creators/`,
           `${urlBase}/lab/`,
           `${urlBase}/en/lab/`,
+          `${urlBase}/methodology/`,
+          `${urlBase}/en/methodology/`,
           `${urlBase}/versus/`,
           `${urlBase}/en/versus/`,
           `${urlBase}/tierlist/`,

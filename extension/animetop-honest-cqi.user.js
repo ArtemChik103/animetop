@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.8.0
-// @description  Honest CQI v2.8 overlay: deduplicated Reading lookup v2 + MAL RX & anti-meme pills on both Anime & Reading cards, EB w_rev, Winter 2027 t0/v2 forecasts, 5D ABSA mini-bars & Copy MD Badge.
+// @version      2.9.0
+// @description  Honest CQI v2.9 overlay: Reading hover tooltips (RX, 5D bars, why_loved, anime delta), deduplicated Reading lookup v2, EB w_rev, MAL RX & anti-meme pills, Winter 2027 t0/v2 forecasts & Copy MD Badge.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -313,6 +313,31 @@
     tooltipHost.style.top = `${cy + 236 > window.innerHeight ? Math.max(16, cy - 236) : cy + 16}px`;
   }
 
+  function buildReadingTooltipHtml(row) {
+    const cqi = Number(row.cqi || 0).toFixed(2);
+    const meta = [`conf: ${esc(row.conf || 'low')}`];
+    if (row.ref != null) meta.push(`ref ${Number(row.ref).toFixed(2)}`);
+    if (row.drop != null) meta.push(`drop ${(Number(row.drop) * 100).toFixed(1)}%`);
+    if (row.anime != null) meta.push(`anime ${Number(row.anime).toFixed(2)}`);
+    let rxHtml = '';
+    if (row.rx && Number(row.rx.o || 0) > 0) {
+      const ov = Number(row.rx.o);
+      const ovTxt = ov >= 1000 ? `${(ov / 1000).toFixed(1)}k` : String(ov);
+      const mf = Number(row.rx.m || 0);
+      rxHtml = `<div class="pills"><span class="pill ${mf > 0 ? 'dis' : 'zg'}">RX ${ovTxt}${row.rx.t ? ` · ${esc(row.rx.t)}` : ''}${mf > 0 ? ` · -${mf}m` : ''}</span></div>`;
+    }
+    const asp = row.asp && typeof row.asp === 'object' ? row.asp : null;
+    const aspHtml = asp
+      ? `<div class="asp">${[['Plot', asp.plot], ['Art', asp.art], ['World', asp.worldbuilding], ['Cast', asp.characters], ['Pace', asp.pacing]].filter(([, v]) => v != null).map(([lbl, v]) => {
+          const pct = Math.max(8, Math.min(100, ((Number(v) - 4) / 6) * 100));
+          return `<div class="arow"><span>${lbl}</span><div class="bar"><i style="width:${pct}%"></i></div><b>${Number(v).toFixed(1)}</b></div>`;
+        }).join('')}</div>`
+      : '';
+    const rawWhy = activeLang === 'en' ? (row.why_en || row.why || '') : (row.why || row.why_en || '');
+    const whyHtml = rawWhy ? `<div class="why">${esc(String(rawWhy).slice(0, 140))}</div>` : '';
+    return `<div class="top"><span class="brand" style="color:#fbbf24">Reading CQI · ${esc(row.cat || 'manga')}</span></div><div class="row"><span class="score" style="color:#34d399">${cqi}</span></div><div class="meta">${meta.join(' • ')}</div>${rxHtml}${aspHtml}${whyHtml}`;
+  }
+
   function setupHoverListener() {
     document.addEventListener('mouseover', (e) => {
       if (!cachedLookup) return;
@@ -321,7 +346,22 @@
       const a = rawA || cardA;
       if (!a || a === activeAnchor) return;
       const parsed = parseAnimeIdFromUrl(a.href);
-      if (!parsed || SUBROUTE_RE.test(parsed.path || '')) return;
+      if (!parsed || SUBROUTE_RE.test(parsed.path || '')) {
+        const rp = parseReadingIdFromUrl(a.href);
+        const rr = resolveReadingRow(rp);
+        if (!rr || Number(rr.cqi || 0) <= 0) return;
+        activeAnchor = a;
+        const cx = e.clientX, cy = e.clientY;
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(() => {
+          ensureTooltip();
+          const card = tooltipShadow.querySelector('.card');
+          if (!card) return;
+          card.innerHTML = buildReadingTooltipHtml(rr);
+          positionTooltip(cx, cy); tooltipHost.style.display = 'block';
+        }, 120);
+        return;
+      }
       const resolved = resolveEntry(parsed);
       if (!resolved) return;
       activeAnchor = a;

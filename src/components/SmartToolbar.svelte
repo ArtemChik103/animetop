@@ -71,7 +71,7 @@
       {#if searchQuery}
         <button
           type="button"
-          aria-label="Очистить поиск"
+          aria-label={lang === 'en' ? 'Clear search' : 'Очистить поиск'}
           onclick={() => searchQuery = ''}
           class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-300 cursor-pointer"
         >
@@ -199,15 +199,15 @@
         type="button"
         onclick={onOpenBinge}
         class="flex items-center gap-1.5 rounded-xl border border-indigo-700/60 bg-indigo-950/70 px-3 py-1.5 text-xs font-semibold text-indigo-300 hover:text-white hover:bg-indigo-900/60 transition shadow-sm cursor-pointer"
-        title="Выбрать режим просмотра: залпом или по серии в неделю"
+        title={lang === 'en' ? 'Choose watch mode: binge or weekly' : 'Выбрать режим просмотра: залпом или по серии в неделю'}
       >
         <span>{tr(lang, 'toolBinge')}</span>
       </button>
 
       <a
-        href={`${(import.meta.env.BASE_URL || '/').replace(/\/+$/, '')}/catalog/`}
+        href={`${(import.meta.env.BASE_URL || '/').replace(/\/+$/, '')}${lang === 'en' ? '/en' : ''}/catalog/`}
         class="flex items-center gap-1.5 rounded-xl border border-cyan-700/60 bg-cyan-950/50 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:text-white hover:bg-cyan-900/60 transition shadow-sm"
-        title="Открыть полный глобальный каталог с фильтром по годам и мульти-тегам"
+        title={lang === 'en' ? 'Open full global catalog with year and multi-tag filters' : 'Открыть полный глобальный каталог с фильтром по годам и мульти-тегам'}
       >
         <span>{tr(lang, 'globalCatalogLink')}</span>
       </a>
@@ -218,7 +218,7 @@
         type="button"
         onclick={onOpenWatchlist}
         class="flex items-center gap-1.5 rounded-xl border border-emerald-700/60 bg-emerald-950/50 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:text-white hover:bg-emerald-900/60 transition cursor-pointer"
-        title="Импорт MAL XML и скрытие просмотренных тайтлов (локально)"
+        title={lang === 'en' ? 'Import MAL XML and hide watched titles locally' : 'Импорт MAL XML и скрытие просмотренных тайтлов (локально)'}
       >
         <span>{tr(lang, 'myWatchlist')}</span>
         {#if watchlistCount > 0}

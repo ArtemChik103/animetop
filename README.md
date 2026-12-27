@@ -1,10 +1,18 @@
-# AnimeTop: Honest CQI v1.26 — 3 704 аниме (83 коллекции 1960–2026, 5 095 позиций) + Reading Edition (777 тайтлов, 390 ABSA, 251 автор)
+# AnimeTop: Honest CQI v1.31 — 3 833 аниме (83 коллекции 1960–2026, 5 222 позиции) + Reading Edition (1 019 тайтлов, 761 ABSA, Ext v2.9)
 
 ### Стек: Astro + Svelte 5 + Tailwind CSS & Python Statistical Core
 
 **Онлайн-демо (GitHub Pages):** [https://artemchik103.github.io/animetop/](https://artemchik103.github.io/animetop/)
 
-Аналитическая система и интерактивный веб-дашборд для кураторского аудита аниме (**All-Time Топ-500**, классические эпохи **1960–2019**, **8 тематических полок**, сезоны 2026 и **67 годовых топов 1960–2026** — **`83` коллекции, `5 095` позиций, `3 704` уникальных тайтла**) и раздела **Reading Edition** (**`777` тайтлов**: манга, классика 90-х и до 2006, ранобэ, манхва, маньхуа и web novel, **`716` мульти-платформенных (92.1%)**, **`390` ABSA-профилей (`99.2%` 2M)**, **`290` кросс-медиа связей**, **`251` автор/художник**).
+Аналитическая система и интерактивный веб-дашборд для кураторского аудита аниме (**All-Time Топ-500**, классические эпохи **1960–2019**, **8 тематических полок**, сезоны 2026 и **67 годовых топов 1960–2026** — **`83` коллекции, `5 222` позиции, `3 833` уникальных тайтла**) и раздела **Reading Edition** (**`1 019` тайтлов**: манга, ранобэ, манхва, маньхуа и web novel, **`761` ABSA (`487` пар `Qwen+Gemini`)**, **`717` тайтлов с реакциями MAL**, **`742+` RU-названий**).
+
+---
+
+## Новое в v1.28–v1.31
+- **v1.31.0:** синхронизирован еженедельный [refresh-data.yml](.github/workflows/refresh-data.yml) со всеми скриптами `v1.27–v1.30`; исправлен ключ кэша в [generate_og_cards.py](scripts/generate_og_cards.py) (удалён `pkg_ver`, чтобы релизные бампа не сбрасывали все `4 852` OG-карты); добавлены публичные лонгриды **`/methodology/`** и **`/en/methodology/`** («Почему нельзя верить рейтингу MAL напрямую»); расширение и юзерскрипт **`v2.9.0`** с **hover-превью Reading Edition** (`RX`, 5D-бары, `why_loved`, `anime_delta`); актуализированы `README.md` и `/developers/`.
+- **v1.30.0:** 5-fold CV аффинной калибровки Reading ABSA (`n=437`, `ρ=0.7974`, `MAE raw=0.3895 → shift=0.4016 → affine=0.4057`, `bias=−0.075`); аудит смещения MAL **`sort=suggested` vs `sort=newest`** (`n=892`, **`std −17.3%`**, `|d|>1: 172 → 133`, разборы *Frieren*, *FLCL*, *Toradora!*, *Paprika*); матрица покрытия Reading в `data_health_matrix.json`; живой `k_sweep` в `LabInteractiveSliders.svelte`; `+34` RU-названия Reading через MangaDex `altTitles["ru"]` (`708 → 742/1 019`); `why_loved_en: 3 229/3 229` (`100%`); `catalog_lite.json` **`3 680 → 3 343 KB`**, `reading_lookup.json v2` **`1 038 → 475.6 KB` (`−54.2%`, с `rx`)**; полная EN-локализация вкладок `AnimeModal`; `--qwen-only` в `build_reading_absa_cache.py`; тест перехода `pending → done` для Winter 2027; `E2E & Subpath QA` зелёный.
+- **v1.29.0:** честный аудит **5-летнего выживания (`N=1 205`)** (`mal + rev_adj = 0.5419` vs `MAL = 0.5248`; активный срез `≥150K`: `EB rev_adj = 0.6172` vs `0.5833`; гард `<100K/30+`: без EB `Δρ = −0.0314`); паритет `analysis_2x_no_meme` в `strategy_proof_aggregation.py`; Reading MAL reactions (`717/1 019`) и первая межмодельная проверка Reading (`n=487`, `ρ=0.7974`, `MAE=0.3895`); `EB w_rev`, `Qwen↔Gemini MAE` и реакции в `AnimeModal` и `/reading/[id]/`; стражи `.json.gz` кэшей.
+- **v1.28.0:** прямой бэкфилл MAL-отзывов (`96.2%` аниме, `820/820` Reading) взамен закрытого 1 октября 2026 публичного `api.jikan.moe` v4; защита от смещения `sort=suggested` (`mal_reviews_newest_cache.json.gz`, `903` тайтла `==20`); промоушен **`eb_log_members (k=3.0)`** и **`analysis_2x_no_meme`**; слепой 2-модельный ABSA аниме **`ρ = 0.8056`, `MAE = 0.5971` (`n=2 983`)**.
 
 ---
 

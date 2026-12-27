@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import malSortBias from '../../public/data/mal_sort_bias_report.json';
+import bombing from '../../public/data/review_bombing_stress.json';
+import reactionWeights from '../../data/reaction_weights_report.json';
+import oot from '../../data/oot_ablation_report.json';
+import dilution from '../../data/signal_dilution_report.json';
+import readingAffine from '../../public/data/reading_absa_calibration_report.json';
+
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const surv = oot.five_year_survival_validation || {};
+const funnel = oot.structural_validation || {};
+const bomb25 = (bombing.bombing_1_0 || []).find((x: any) => Number(x.attack_pct) === 25) || {};
+const rxSchemes = reactionWeights.schemes || [];
+const rxOverall = rxSchemes.find((s: any) => s.id === 'overall_helpful') || {};
+const rxBest = rxSchemes.find((s: any) => s.id === 'analysis_2x_no_meme') || {};
+---
+
+<Layout
+  title="Почему нельзя верить рейтингу MAL напрямую — Методология Honest CQI | AnimeTop"
+  description="Короткий научный разбор 5 системных искажений массовых рейтингов аниме (sort=suggested, review bombing, мемы, сиквел-воронка, локальный пузырь) и как Honest CQI их устраняет."
+  ogImage={`${basePrefix}/og/home.jpg`}
+  alternates={{ ru: `${basePrefix}/methodology/`, en: `${basePrefix}/en/methodology/` }}
+>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href={`${basePrefix}/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">← В дашборд</a>
+        <a href={`${basePrefix}/lab/`} class="rounded-xl border border-emerald-700/60 bg-emerald-950/40 hover:bg-emerald-900/50 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition">Открытая лаборатория</a>
+        <a href={`${basePrefix}/catalog/`} class="rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">Каталог</a>
+      </div>
+      <a href={`${basePrefix}/en/methodology/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">EN</a>
+    </div>
+
+    <header class="rounded-3xl border border-slate-800 bg-gradient-to-br from-indigo-950/50 via-slate-900 to-emerald-950/30 p-7 sm:p-9 space-y-3 shadow-2xl">
+      <span class="inline-block rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+        Объяснение без воды • Живые данные каталога
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+        Почему нельзя верить рейтингу MAL напрямую
+      </h1>
+      <p class="text-sm text-slate-300 leading-relaxed max-w-2xl">
+        Сырой балл MyAnimeList отлично показывает популярность хайпа, но системно ошибается на классике, сиквелах, атаках единицами и поляризующих отзывах. Ниже — 5 проверенных на реальных данных искажений и простые способы защиты в <strong>Honest CQI</strong>.
+      </p>
+    </header>
+
+    <!-- 1. sort=suggested bias -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-6 space-y-3">
+      <div class="text-xs font-mono text-amber-300 font-bold">01 • Искажение витрины рецензий</div>
+      <h2 class="text-xl font-black text-white">Первая страница MAL (sort=suggested) специально поднимает скандальные отзывы</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        Мы сравнили первую страницу <code>sort=suggested</code> с хронологической <code>sort=newest</code> на <strong>{malSortBias.n_paired_capped_titles}</strong> парных тайтлах с ≥20 рецензиями. Хронологическая выборка снижает разброс отклонений от балла MAL на <strong class="text-emerald-300">{Math.abs(malSortBias.std_reduction_pct)}%</strong> (|d|&gt;1: с {malSortBias.suggested.gt_1_count} до {malSortBias.newest.gt_1_count}).
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs pt-1">
+        {(malSortBias.spotlight_examples || []).map((ex: any) => (
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 flex items-center justify-between gap-2">
+            <span class="font-sans font-semibold text-slate-100 truncate">{ex.en}</span>
+            <span class="shrink-0 text-[11px]">
+              <span class="text-rose-400">{ex.suggested_mean}</span> → <span class="text-emerald-300 font-bold">{ex.newest_mean}</span>
+              <span class="text-slate-400"> (MAL {ex.mal_score})</span>
+            </span>
+          </div>
+        ))}
+      </div>
+      <p class="text-xs text-slate-400">
+        <strong>Защита Honest CQI:</strong> числовой сигнал <code>rev_adj</code> и таймлайны строятся строго по <code>sort=newest</code> (или полной популяции &lt;20 отзывов). <code>sort=suggested</code> используется только для сбалансированного качественного чтения ABSA.
+      </p>
+    </section>
+
+    <!-- 2. Review bombing -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-6 space-y-3">
+      <div class="text-xs font-mono text-rose-300 font-bold">02 • Review bombing и хайп-накрутки</div>
+      <h2 class="text-xl font-black text-white">Обычное среднее ломается от 15–25% вбросов 1/10 или 10/10</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        В стресс-тесте на <strong>{bombing.n_real_titles}</strong> реальных когортах MAL при вбросе 25% оценок <code>1.0</code> ошибка обычного среднего вырастает до <strong class="text-rose-400">{Number(bomb25.mean_mae || 0).toFixed(2)}</strong>, а Student-t IRLS (ν=4) удерживает её на <strong class="text-emerald-400">{Number(bomb25.student_t_mae || 0).toFixed(2)}</strong>.
+      </p>
+      <p class="text-xs text-slate-400">
+        <strong>Защита Honest CQI:</strong> тяжёлые хвосты распределения Стьюдента + взвешенная медиана Мулена с экзогенными весами (не зависящими от выставленного балла).
+      </p>
+    </section>
+
+    <!-- 3. Meme reactions -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-6 space-y-3">
+      <div class="text-xs font-mono text-cyan-300 font-bold">03 • Шутки и реакции-ловушки</div>
+      <h2 class="text-xl font-black text-white">Самая «полезная» рецензия на MAL часто просто мем</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        Разделение 7 корзин реакций MAL на <strong>{reactionWeights.n_titles_evaluated}</strong> тайтлах показало: схема <code>analysis_2x_no_meme</code> (удвоение веса <code>informative</code>, <code>well_written</code>, <code>creative</code> и подавление <code>funny</code>-доминирующих текстов) поднимает корреляцию с независимым восточным консенсусом с <strong>{rxOverall.spearman_vs_east_z}</strong> до <strong class="text-emerald-300">{rxBest.spearman_vs_east_z}</strong>.
+      </p>
+    </section>
+
+    <!-- 4. Sequel funnel -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-6 space-y-3">
+      <div class="text-xs font-mono text-indigo-300 font-bold">04 • Систематический перекос сиквелов</div>
+      <h2 class="text-xl font-black text-white">2–5 сезоны смотрят только те, кому понравился первый</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        На <strong>{funnel.franchise_funnel_pairs}</strong> парах франшиз сырой перекос сиквелов составляет <strong class="text-amber-300">+{Number(funnel.mean_sequel_bias_raw || 0).toFixed(3)}</strong> балла. После поправки воронки Curator (<code>r_funnel = min(1, members_i / members_root)</code>) средний перекос падает почти до нуля: <strong class="text-emerald-300">{Number(funnel.mean_sequel_bias_after_curator_alpha010 || 0).toFixed(4)}</strong>.
+      </p>
+    </section>
+
+    <!-- 5. Local echo chamber & sparse noise -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-6 space-y-3">
+      <div class="text-xs font-mono text-emerald-300 font-bold">05 • Шум малых выборок и 5-летняя проверка</div>
+      <h2 class="text-xl font-black text-white">Не сжимая слабые сигналы, легко ухудшить рейтинг классики</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        Аудит на <strong>{dilution.total_holdout_n}</strong> тайтлах доказал: текстовый сигнал даёт значимый плюс на High-надёжности (<strong>Δρ = +0.0031 ★</strong>) и 3/3 восточных платформах (<strong>Δρ = +0.0127 ★</strong>), а жёсткое сжатие <code>eb_log_members (k=3.0)</code> защищает классику &lt;100K от падения восточной корреляции (<strong>{surv.classic_lt100k_n30_east_guard?.delta_rho}</strong>). На 5-летнем выживании (N={surv.sample_size}) связка <code>mal + rev_adj</code> обходит чистый MAL: <strong class="text-emerald-300">{Number(surv.spearman_vs_late_mean?.mal_plus_rev_adj || 0).toFixed(3)}</strong> vs <strong>{Number(surv.spearman_vs_late_mean?.mal_score || 0).toFixed(3)}</strong>.
+      </p>
+      <p class="text-xs text-slate-400">
+        Дополнительно на <strong>Reading Edition</strong> ({readingAffine.n_paired_titles} слепых пар Qwen vs Gemini) согласие достигает <code>ρ = {readingAffine.overall_spearman}</code> при <code>MAE = {readingAffine.oof_mae.raw}</code> — поэтому там используется простой несмещённый 50/50 ансамбль.
+      </p>
+    </section>
+
+    <footer class="rounded-2xl border border-emerald-800/40 bg-emerald-950/20 p-5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <span class="text-slate-200">Хотите проверить все доверительные интервалы, формулы и CSV/Parquet?</span>
+      <div class="flex flex-wrap gap-2">
+        <a href={`${basePrefix}/lab/`} class="rounded-xl border border-emerald-600/50 bg-emerald-950/60 hover:bg-emerald-900/60 px-3.5 py-2 font-bold text-emerald-200 transition">Открыть /lab/ →</a>
+        <a href={`${basePrefix}/developers/`} class="rounded-xl border border-indigo-600/50 bg-indigo-950/60 hover:bg-indigo-900/60 px-3.5 py-2 font-bold text-indigo-200 transition">API и Parquet →</a>
+      </div>
+    </footer>
+  </main>
+</Layout>

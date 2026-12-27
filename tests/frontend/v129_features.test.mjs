@@ -39,7 +39,7 @@ test('v1.29.0 CI hygiene, PR Winter 2027 summary, strategy-proof reaction parity
 
   const zips = fs.readdirSync(ROOT).filter((n) => n.endsWith('.zip')).sort();
   if (zips.length > 0) {
-    assert.deepEqual(zips, ['animetop-extension-firefox-v2.8.0.zip', 'animetop-extension-v2.8.0.zip']);
+    assert.deepEqual(zips, ['animetop-extension-firefox-v2.9.0.zip', 'animetop-extension-v2.9.0.zip']);
   }
 });
 
