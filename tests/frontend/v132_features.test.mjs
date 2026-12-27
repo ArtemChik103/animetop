@@ -12,11 +12,9 @@ test('v1.32.0 exposes per-title absa_disagreement on Reading Edition and renders
   const withMae = items.filter((it) => typeof it.absa_disagreement === 'number');
   assert.ok(withMae.length >= 400, `Expected >=400 Reading items with absa_disagreement, got ${withMae.length}`);
 
-  for (const rel of ['src/pages/reading/[id].astro', 'src/pages/en/reading/[id].astro']) {
-    const txt = fs.readFileSync(path.join(ROOT, rel), 'utf-8');
-    assert.match(txt, /absa_disagreement/);
-    assert.match(txt, /Qwen↔Gemini MAE/);
-  }
+  const rd = fs.readFileSync(path.join(ROOT, 'src/components/ReadingDetailPage.astro'), 'utf-8');
+  assert.match(rd, /absa_disagreement/);
+  assert.match(rd, /Qwen↔Gemini MAE/);
 });
 
 test('v1.32.0 wires /methodology/ globally, fixes /en/developers/, and ships inline SVG charts', () => {

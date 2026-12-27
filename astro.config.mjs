@@ -329,6 +329,9 @@ function optimizeDistAssets() {
                   reading_absa_calibration: `${urlBase}/api/v1/reading-absa-calibration.json`,
                   reading_reaction_weights: `${urlBase}/api/v1/reading-reaction-weights.json`,
                   reading_mal_sort_bias: `${urlBase}/api/v1/reading-mal-sort-bias.json`,
+                  reading_rev_ablation: `${urlBase}/api/v1/reading-rev-ablation.json`,
+                  reading_csv: `${urlBase}/api/v1/reading.csv`,
+                  reading_parquet: `${urlBase}/api/v1/reading.parquet`,
                   winter_2027_lookup: `${urlBase}/api/v1/winter-2027-lookup.json`,
                   llms_txt: `${urlBase}/llms.txt`,
                   badge_svg: `${urlBase}/badge/{mal_id}.svg`,
@@ -355,6 +358,18 @@ function optimizeDistAssets() {
           const rCalDist = path.join(distDir, 'data', 'reading_absa_calibration_report.json');
           const rRxDist = path.join(distDir, 'data', 'reading_reaction_weights_report.json');
           const rBiasDist = path.join(distDir, 'data', 'reading_mal_sort_bias_report.json');
+          const rRevAblDist = path.join(distDir, 'data', 'reading_rev_ablation_report.json');
+          const rCsvDist = path.join(distDir, 'data', 'reading.csv');
+          const rParqDist = path.join(distDir, 'data', 'reading.parquet');
+          if (fs.existsSync(rRevAblDist)) {
+            fs.copyFileSync(rRevAblDist, path.join(apiDir, 'reading-rev-ablation.json'));
+          }
+          if (fs.existsSync(rCsvDist)) {
+            fs.copyFileSync(rCsvDist, path.join(apiDir, 'reading.csv'));
+          }
+          if (fs.existsSync(rParqDist)) {
+            fs.copyFileSync(rParqDist, path.join(apiDir, 'reading.parquet'));
+          }
           if (fs.existsSync(malBiasDist)) {
             fs.copyFileSync(malBiasDist, path.join(apiDir, 'mal-sort-bias.json'));
           }
@@ -447,6 +462,9 @@ function optimizeDistAssets() {
               '/api/v1/reading-absa-calibration.json': { get: { summary: '5-fold CV calibration audit of Reading Edition blind 2-model ABSA (Qwen vs Gemini)', responses: { '200': { description: 'JSON Reading ABSA calibration report' } } } },
               '/api/v1/reading-reaction-weights.json': { get: { summary: 'Empirical audit of 7-bucket MAL reaction weighting schemes on Reading Edition', responses: { '200': { description: 'JSON Reading reaction weights report' } } } },
               '/api/v1/reading-mal-sort-bias.json': { get: { summary: 'MAL sort=suggested vs sort=newest bias audit on Reading Edition capped titles', responses: { '200': { description: 'JSON Reading sort bias report' } } } },
+              '/api/v1/reading-rev-ablation.json': { get: { summary: '2000x paired bootstrap ablation for EB-shrunk rev_adj on Reading Edition', responses: { '200': { description: 'JSON Reading rev_adj ablation report' } } } },
+              '/api/v1/reading.csv': { get: { summary: 'Reading Edition flat UTF-8 CSV table (1,019 rows)', responses: { '200': { description: 'text/csv dataset' } } } },
+              '/api/v1/reading.parquet': { get: { summary: 'Reading Edition Apache Parquet dataset (1,019 rows)', responses: { '200': { description: 'Apache Parquet binary' } } } },
               '/api/v1/winter-2027-lookup.json': { get: { summary: 'Compact Winter 2027 pre-season forecast lookup (t0 & v2 EB) keyed by MAL/AniList ID', responses: { '200': { description: 'JSON lookup map' } } } },
               '/llms.txt': { get: { summary: 'Plain-text project brief for AI/research tools', responses: { '200': { description: 'text/plain summary' } } } },
             },

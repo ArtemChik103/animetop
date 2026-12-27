@@ -84,9 +84,10 @@ def main() -> None:
         c_cnt = cand_counts.get(cid)
         c_ratio = round(c_cnt / n, 2) if (c_cnt is not None and n > 0) else None
         is_sparse_pre80 = cid.endswith("-year") and cid[:4].isdigit() and int(cid[:4]) < 1980
+        universe_capped = cid.endswith("-year") and cid[:4].isdigit() and int(cid[:4]) <= 2000
         low_cand_warn = bool(c_ratio is not None and c_ratio < 3.0 and not is_sparse_pre80)
         if low_cand_warn:
-            under_3x.append({"id": cid, "n": len(items), "cands": c_cnt, "ratio": c_ratio})
+            under_3x.append({"id": cid, "n": len(items), "cands": c_cnt, "ratio": c_ratio, "universe_capped": universe_capped})
         obs5 = sum(1 for x in items if len(((x.get("cultural") or {}).get("observed_platforms")) or []) >= 5)
         bgm = sum(1 for x in items if int(((x.get("cultural") or {}).get("platform_votes") or {}).get("bangumi") or 0) > 0)
         adb = sum(1 for x in items if int(((x.get("cultural") or {}).get("platform_votes") or {}).get("anidb") or 0) > 0)
@@ -105,6 +106,7 @@ def main() -> None:
             "n": len(items),
             "cands": c_cnt,
             "cand_ratio": c_ratio,
+            "universe_capped": universe_capped,
             "low_cand_warn": low_cand_warn,
             "avg_cqi": round(float(m.get("avg_cqi") or 0.0), 3),
             "obs5_pct": round(100.0 * obs5 / n, 1),
@@ -150,9 +152,12 @@ def main() -> None:
                 "low_count": sum(1 for x in sub if str(x.get("confidence_tier") or "") == "low"),
             })
 
+    modern_under_3x = [u for u in under_3x if not u.get("universe_capped")]
     payload = {
         "collections_count": len(rows),
         "under_3x_count": len(under_3x),
+        "modern_under_3x_count": len(modern_under_3x),
+        "universe_capped_count": len(under_3x) - len(modern_under_3x),
         "under_3x_collections": under_3x,
         "rows": rows,
         "reading_rows": reading_rows,

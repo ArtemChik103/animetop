@@ -52,9 +52,7 @@ test('v1.33.0 adds /movers/ digest, API v1 mirrors, honest absa_active_models, a
 
   const gapAudit = fs.readFileSync(path.join(ROOT, 'scripts/run_reading_absa_gap_audit.py'), 'utf-8');
   assert.match(gapAudit, /absa_active_models/);
-  for (const rel of ['src/pages/reading/[id].astro', 'src/pages/en/reading/[id].astro']) {
-    assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf-8'), /absa_active_models/);
-  }
+  assert.match(fs.readFileSync(path.join(ROOT, 'src/components/ReadingDetailPage.astro'), 'utf-8'), /absa_active_models/);
 
   const rxReport = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/reading_reaction_weights_report.json'), 'utf-8'));
   assert.ok(rxReport.n_titles_evaluated >= 300, `Expected >=300 Reading titles in reaction weights audit, got ${rxReport.n_titles_evaluated}`);

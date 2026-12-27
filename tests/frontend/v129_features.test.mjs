@@ -17,11 +17,9 @@ test('v1.29.0 modal & Reading pages render MAL reactions, EB w_rev, and Qwen↔G
   const metrology = fs.readFileSync(path.join(ROOT, 'src/components/modal/ModalMetrologyTab.svelte'), 'utf-8');
   assert.match(metrology, /mal_reactions/);
 
-  for (const rel of ['src/pages/reading/[id].astro', 'src/pages/en/reading/[id].astro']) {
-    const txt = fs.readFileSync(path.join(ROOT, rel), 'utf-8');
-    assert.match(txt, /mal_reactions/);
-    assert.match(txt, /absa_models \|\| \[\]\)\.length >= 2/);
-  }
+  const rd = fs.readFileSync(path.join(ROOT, 'src/components/ReadingDetailPage.astro'), 'utf-8');
+  assert.match(rd, /mal_reactions/);
+  assert.match(rd, /absa_models \|\| \[\]\)\.length >= 2/);
 });
 
 test('v1.29.0 CI hygiene, PR Winter 2027 summary, strategy-proof reaction parity, and clean zip root', () => {
@@ -39,7 +37,7 @@ test('v1.29.0 CI hygiene, PR Winter 2027 summary, strategy-proof reaction parity
 
   const zips = fs.readdirSync(ROOT).filter((n) => n.endsWith('.zip')).sort();
   if (zips.length > 0) {
-    assert.deepEqual(zips, ['animetop-extension-firefox-v2.9.0.zip', 'animetop-extension-v2.9.0.zip']);
+    assert.deepEqual(zips, ['animetop-extension-firefox-v2.10.0.zip', 'animetop-extension-v2.10.0.zip']);
   }
 });
 

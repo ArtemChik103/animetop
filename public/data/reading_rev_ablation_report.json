@@ -1,0 +1,48 @@
+{
+  "corpus": "reading_edition",
+  "method": "MAL sort=newest (capped ==20) + analysis_2x_no_meme + Student-t IRLS (nu=4.0), EB k=10 revs",
+  "n_titles": 387,
+  "n_capped_15plus": 197,
+  "mal_plus_rev_raw_vs_mal": {
+    "n": 387,
+    "base_rho": 0.548,
+    "cand_rho": 0.5235,
+    "delta_rho": -0.0245,
+    "ci95_low": -0.0755,
+    "ci95_high": 0.0272,
+    "p_greater_than_zero": 0.176,
+    "significant_at_95": false
+  },
+  "mal_plus_rev_eb_vs_mal": {
+    "n": 387,
+    "base_rho": 0.548,
+    "cand_rho": 0.5502,
+    "delta_rho": 0.0022,
+    "ci95_low": -0.0274,
+    "ci95_high": 0.032,
+    "p_greater_than_zero": 0.5635,
+    "significant_at_95": false
+  },
+  "capped_15plus_eb_vs_mal": {
+    "n": 197,
+    "base_rho": 0.5583,
+    "cand_rho": 0.5421,
+    "delta_rho": -0.0162,
+    "ci95_low": -0.0588,
+    "ci95_high": 0.0222,
+    "p_greater_than_zero": 0.211,
+    "significant_at_95": false
+  },
+  "cqi_plus_rev_eb_diagnostic": {
+    "n": 387,
+    "base_rho": 0.8049,
+    "cand_rho": 0.7964,
+    "delta_rho": -0.0085,
+    "ci95_low": -0.0225,
+    "ci95_high": 0.0054,
+    "p_greater_than_zero": 0.1135,
+    "significant_at_95": false
+  },
+  "decision": "KEEP_DIAGNOSTIC_ONLY",
+  "note": "Zero-leakage Eastern holdout benchmark (Bangumi/MangaDex z-score). Promote rev_adj into reading_cqi.py only if 95% paired bootstrap CI excludes zero positively."
+}

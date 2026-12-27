@@ -43,10 +43,8 @@ test('Winter 2027 countdown, API Explorer, Adaptation Paradox, and EB CI SVG are
   const lab = fs.readFileSync(path.join(ROOT, 'src/components/LabInsightsPanels.svelte'), 'utf-8');
   assert.match(lab, /95%/);
   assert.match(lab, /<svg/);
-  const devsRu = fs.readFileSync(path.join(ROOT, 'src/pages/developers.astro'), 'utf-8');
-  const devsEn = fs.readFileSync(path.join(ROOT, 'src/pages/en/developers.astro'), 'utf-8');
-  assert.match(devsRu, /ApiExplorer/);
-  assert.match(devsEn, /ApiExplorer/);
+  const devs = fs.readFileSync(path.join(ROOT, 'src/components/DevelopersPage.astro'), 'utf-8');
+  assert.match(devs, /ApiExplorer/);
   const readRu = fs.readFileSync(path.join(ROOT, 'src/pages/reading.astro'), 'utf-8');
   const readEn = fs.readFileSync(path.join(ROOT, 'src/pages/en/reading.astro'), 'utf-8');
   assert.match(readRu, /AdaptationParadoxPanel/);

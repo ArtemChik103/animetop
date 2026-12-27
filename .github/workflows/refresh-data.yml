@@ -115,6 +115,8 @@ jobs:
           python scripts/build_reading_era_evolution.py || true
           python scripts/build_mal_sort_bias_report.py || true
           python scripts/audit_reading_reactions_and_bias.py || true
+          python scripts/run_reading_rev_adj_ablation.py || true
+          python scripts/export_reading_tables.py || true
           python scripts/run_eb_vs_curator_audit.py || true
           python scripts/build_v127_science_reports.py || true
           python scripts/generate_svg_badges.py || true

@@ -275,10 +275,27 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
             ("en/explore/", "Interactive 5D Similarity Graph"),
             ("en/developers/", "Developers API"),
             ("en/privacy/", "Zero Tracking"),
+            ("en/movers/", "Weekly Movers"),
+            ("en/winter-2027/", "Winter 2027"),
+            ("en/reading/", "Reading Edition"),
+            ("en/reading/30002/", "CQI Rank"),
+            ("en/dna/", "DNA"),
+            ("en/methodology/", "Why Raw MAL Scores Mislead"),
         ):
             page.goto(f"{static_site_url}{en_hub}", wait_until="networkidle")
             assert page.evaluate("() => document.documentElement.lang") == "en", f"Wrong lang on {en_hub}"
             assert expected_txt in page.locator("body").inner_text(), f"Missing {expected_txt!r} on {en_hub}"
+
+        for ru_hub, expected_txt in (
+            ("movers/", "Сдвиги недели"),
+            ("winter-2027/", "Winter 2027"),
+            ("reading/", "Reading Edition"),
+            ("reading/30002/", "CQI Rank"),
+            ("dna/", "DNA"),
+            ("methodology/", "Почему нельзя верить рейтингу MAL"),
+        ):
+            page.goto(f"{static_site_url}{ru_hub}", wait_until="networkidle")
+            assert expected_txt in page.locator("body").inner_text(), f"Missing {expected_txt!r} on {ru_hub}"
 
         # v1.13 checks: zero leaked RU strings on /en/catalog/, Checklist PNG button, /insights/ RU
         page.goto(f"{static_site_url}en/catalog/", wait_until="networkidle")

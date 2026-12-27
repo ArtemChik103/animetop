@@ -28,6 +28,5 @@ test('v1.21.0 Reading ABSA UI, Lab Pareto curves, Ctrl+K Reading search, and ani
   assert.match(fs.readFileSync(path.join(ROOT, 'src', 'components', 'ReadingComparePanel.svelte'), 'utf-8'), /worldbuilding/);
   assert.match(fs.readFileSync(path.join(ROOT, 'src', 'components', 'LabInsightsPanels.svelte'), 'utf-8'), /absaSweep/);
   assert.match(fs.readFileSync(path.join(ROOT, 'src', 'layouts', 'Layout.astro'), 'utf-8'), /reading_search\.json/);
-  assert.match(fs.readFileSync(path.join(ROOT, 'src', 'pages', 'anime', '[id].astro'), 'utf-8'), /readNextPicks/);
-  assert.match(fs.readFileSync(path.join(ROOT, 'src', 'pages', 'en', 'anime', '[id].astro'), 'utf-8'), /readNextPicks/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'src', 'components', 'AnimeDetailPage.astro'), 'utf-8'), /readNextPicks/);
 });

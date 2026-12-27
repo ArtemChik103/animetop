@@ -18,6 +18,7 @@ import ebDiff from '../../public/data/eb_diff_explorer.json';
 import bombing from '../../public/data/review_bombing_stress.json';
 import readingAffine from '../../public/data/reading_absa_calibration_report.json';
 import readingRx from '../../public/data/reading_reaction_weights_report.json';
+import readingRevAbl from '../../public/data/reading_rev_ablation_report.json';
 import malSortBias from '../../public/data/mal_sort_bias_report.json';
 import reactionWeights from '../../data/reaction_weights_report.json';
 import catalogIndex from '../../public/data/catalog_index.json';
@@ -210,6 +211,15 @@ const ciRows = [
               <span class="shrink-0">ρ_east <strong>{Number(s.spearman_vs_east_z).toFixed(4)}</strong> · ρ_mal {Number(s.spearman_vs_mal).toFixed(4)}</span>
             </div>
           ))}
+        </div>
+        <div class="rounded-lg border border-slate-800 bg-slate-950/80 px-3 py-2 font-mono text-[10px] text-slate-300 space-y-0.5">
+          <div class="text-slate-400">
+            {isEn ? 'Reading rev_adj ablation (2000x boot, EB k=10):' : 'Ablation rev_adj для Reading (2000x boot, EB k=10):'}{' '}
+            <strong class="text-amber-300">{readingRevAbl.decision}</strong>
+          </div>
+          <div>
+            EB Δρ = {readingRevAbl.mal_plus_rev_eb_vs_mal.delta_rho >= 0 ? '+' : ''}{readingRevAbl.mal_plus_rev_eb_vs_mal.delta_rho} [{readingRevAbl.mal_plus_rev_eb_vs_mal.ci95_low}, {readingRevAbl.mal_plus_rev_eb_vs_mal.ci95_high}] · P={readingRevAbl.mal_plus_rev_eb_vs_mal.p_greater_than_zero}
+          </div>
         </div>
       </div>
 

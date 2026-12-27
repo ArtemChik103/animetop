@@ -1,234 +1,274 @@
 {
   "collections_count": 83,
   "under_3x_count": 38,
+  "modern_under_3x_count": 17,
+  "universe_capped_count": 21,
   "under_3x_collections": [
     {
       "id": "2020-year",
       "n": 100,
       "cands": 286,
-      "ratio": 2.86
+      "ratio": 2.86,
+      "universe_capped": false
     },
     {
       "id": "2019-year",
       "n": 100,
       "cands": 289,
-      "ratio": 2.89
+      "ratio": 2.89,
+      "universe_capped": false
     },
     {
       "id": "2015-year",
       "n": 100,
       "cands": 284,
-      "ratio": 2.84
+      "ratio": 2.84,
+      "universe_capped": false
     },
     {
       "id": "2014-year",
       "n": 100,
       "cands": 299,
-      "ratio": 2.99
+      "ratio": 2.99,
+      "universe_capped": false
     },
     {
       "id": "2013-year",
       "n": 100,
       "cands": 277,
-      "ratio": 2.77
+      "ratio": 2.77,
+      "universe_capped": false
     },
     {
       "id": "2012-year",
       "n": 100,
       "cands": 286,
-      "ratio": 2.86
+      "ratio": 2.86,
+      "universe_capped": false
     },
     {
       "id": "2011-year",
       "n": 100,
       "cands": 266,
-      "ratio": 2.66
+      "ratio": 2.66,
+      "universe_capped": false
     },
     {
       "id": "2010-year",
       "n": 100,
       "cands": 236,
-      "ratio": 2.36
+      "ratio": 2.36,
+      "universe_capped": false
     },
     {
       "id": "2009-year",
       "n": 100,
       "cands": 227,
-      "ratio": 2.27
+      "ratio": 2.27,
+      "universe_capped": false
     },
     {
       "id": "2008-year",
       "n": 100,
       "cands": 217,
-      "ratio": 2.17
+      "ratio": 2.17,
+      "universe_capped": false
     },
     {
       "id": "2007-year",
       "n": 100,
       "cands": 195,
-      "ratio": 1.95
+      "ratio": 1.95,
+      "universe_capped": false
     },
     {
       "id": "2006-year",
       "n": 100,
       "cands": 197,
-      "ratio": 1.97
+      "ratio": 1.97,
+      "universe_capped": false
     },
     {
       "id": "2005-year",
       "n": 100,
       "cands": 159,
-      "ratio": 1.59
+      "ratio": 1.59,
+      "universe_capped": false
     },
     {
       "id": "2004-year",
       "n": 100,
       "cands": 153,
-      "ratio": 1.53
+      "ratio": 1.53,
+      "universe_capped": false
     },
     {
       "id": "2003-year",
       "n": 100,
       "cands": 123,
-      "ratio": 1.23
+      "ratio": 1.23,
+      "universe_capped": false
     },
     {
       "id": "2002-year",
       "n": 100,
       "cands": 122,
-      "ratio": 1.22
+      "ratio": 1.22,
+      "universe_capped": false
     },
     {
       "id": "2001-year",
       "n": 100,
       "cands": 112,
-      "ratio": 1.12
+      "ratio": 1.12,
+      "universe_capped": false
     },
     {
       "id": "2000-year",
       "n": 88,
       "cands": 88,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1999-year",
       "n": 93,
       "cands": 93,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1998-year",
       "n": 86,
       "cands": 87,
-      "ratio": 1.01
+      "ratio": 1.01,
+      "universe_capped": true
     },
     {
       "id": "1997-year",
       "n": 64,
       "cands": 64,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1996-year",
       "n": 75,
       "cands": 75,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1995-year",
       "n": 75,
       "cands": 75,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1994-year",
       "n": 62,
       "cands": 62,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1993-year",
       "n": 52,
       "cands": 52,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1992-year",
       "n": 46,
       "cands": 46,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1991-year",
       "n": 48,
       "cands": 48,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1990-year",
       "n": 43,
       "cands": 43,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1989-year",
       "n": 51,
       "cands": 51,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1988-year",
       "n": 44,
       "cands": 44,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1987-year",
       "n": 53,
       "cands": 53,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1986-year",
       "n": 42,
       "cands": 42,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1985-year",
       "n": 37,
       "cands": 37,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1984-year",
       "n": 25,
       "cands": 25,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1983-year",
       "n": 25,
       "cands": 25,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1982-year",
       "n": 18,
       "cands": 18,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1981-year",
       "n": 27,
       "cands": 27,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     },
     {
       "id": "1980-year",
       "n": 14,
       "cands": 14,
-      "ratio": 1.0
+      "ratio": 1.0,
+      "universe_capped": true
     }
   ],
   "rows": [
@@ -240,6 +280,7 @@
       "n": 500,
       "cands": 7916,
       "cand_ratio": 15.83,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 8.478,
       "obs5_pct": 54.6,
@@ -261,6 +302,7 @@
       "n": 50,
       "cands": 180,
       "cand_ratio": 3.6,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 7.956,
       "obs5_pct": 46.0,
@@ -282,6 +324,7 @@
       "n": 50,
       "cands": 172,
       "cand_ratio": 3.44,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 7.885,
       "obs5_pct": 38.0,
@@ -303,6 +346,7 @@
       "n": 50,
       "cands": 199,
       "cand_ratio": 3.98,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 8.024,
       "obs5_pct": 56.0,
@@ -324,6 +368,7 @@
       "n": 50,
       "cands": 174,
       "cand_ratio": 3.48,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 7.871,
       "obs5_pct": 20.0,
@@ -345,6 +390,7 @@
       "n": 100,
       "cands": 320,
       "cand_ratio": 3.2,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 7.993,
       "obs5_pct": 53.0,
@@ -366,6 +412,7 @@
       "n": 100,
       "cands": 314,
       "cand_ratio": 3.14,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 7.869,
       "obs5_pct": 60.0,
@@ -387,6 +434,7 @@
       "n": 100,
       "cands": 317,
       "cand_ratio": 3.17,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 7.871,
       "obs5_pct": 53.0,
@@ -408,6 +456,7 @@
       "n": 100,
       "cands": 300,
       "cand_ratio": 3.0,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 7.89,
       "obs5_pct": 53.0,
@@ -429,6 +478,7 @@
       "n": 100,
       "cands": 304,
       "cand_ratio": 3.04,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 7.906,
       "obs5_pct": 50.0,
@@ -450,6 +500,7 @@
       "n": 100,
       "cands": 305,
       "cand_ratio": 3.05,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 7.963,
       "obs5_pct": 53.0,
@@ -471,6 +522,7 @@
       "n": 100,
       "cands": 286,
       "cand_ratio": 2.86,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 7.768,
       "obs5_pct": 55.0,
@@ -492,6 +544,7 @@
       "n": 100,
       "cands": 289,
       "cand_ratio": 2.89,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 7.954,
       "obs5_pct": 47.0,
@@ -513,6 +566,7 @@
       "n": 100,
       "cands": 305,
       "cand_ratio": 3.05,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 7.995,
       "obs5_pct": 62.0,
@@ -534,6 +588,7 @@
       "n": 100,
       "cands": 300,
       "cand_ratio": 3.0,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 7.934,
       "obs5_pct": 50.0,
@@ -555,6 +610,7 @@
       "n": 100,
       "cands": 305,
       "cand_ratio": 3.05,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 8.018,
       "obs5_pct": 14.0,
@@ -576,6 +632,7 @@
       "n": 100,
       "cands": 284,
       "cand_ratio": 2.84,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 8.004,
       "obs5_pct": 45.0,
@@ -597,6 +654,7 @@
       "n": 100,
       "cands": 299,
       "cand_ratio": 2.99,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 8.006,
       "obs5_pct": 10.0,
@@ -618,6 +676,7 @@
       "n": 100,
       "cands": 277,
       "cand_ratio": 2.77,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 7.988,
       "obs5_pct": 9.0,
@@ -639,6 +698,7 @@
       "n": 100,
       "cands": 286,
       "cand_ratio": 2.86,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 8.026,
       "obs5_pct": 11.0,
@@ -660,6 +720,7 @@
       "n": 100,
       "cands": 266,
       "cand_ratio": 2.66,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 7.99,
       "obs5_pct": 17.0,
@@ -681,6 +742,7 @@
       "n": 100,
       "cands": 236,
       "cand_ratio": 2.36,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 7.97,
       "obs5_pct": 10.0,
@@ -702,6 +764,7 @@
       "n": 100,
       "cands": 227,
       "cand_ratio": 2.27,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 7.989,
       "obs5_pct": 14.0,
@@ -723,6 +786,7 @@
       "n": 100,
       "cands": 217,
       "cand_ratio": 2.17,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 7.932,
       "obs5_pct": 10.0,
@@ -744,6 +808,7 @@
       "n": 100,
       "cands": 195,
       "cand_ratio": 1.95,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 7.92,
       "obs5_pct": 10.0,
@@ -765,6 +830,7 @@
       "n": 100,
       "cands": 197,
       "cand_ratio": 1.97,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 7.907,
       "obs5_pct": 10.0,
@@ -786,6 +852,7 @@
       "n": 100,
       "cands": 159,
       "cand_ratio": 1.59,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 7.796,
       "obs5_pct": 5.0,
@@ -807,6 +874,7 @@
       "n": 100,
       "cands": 153,
       "cand_ratio": 1.53,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 7.746,
       "obs5_pct": 10.0,
@@ -828,6 +896,7 @@
       "n": 100,
       "cands": 123,
       "cand_ratio": 1.23,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 7.669,
       "obs5_pct": 6.0,
@@ -849,6 +918,7 @@
       "n": 100,
       "cands": 122,
       "cand_ratio": 1.22,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 7.677,
       "obs5_pct": 6.0,
@@ -870,6 +940,7 @@
       "n": 100,
       "cands": 112,
       "cand_ratio": 1.12,
+      "universe_capped": false,
       "low_cand_warn": true,
       "avg_cqi": 7.541,
       "obs5_pct": 3.0,
@@ -891,6 +962,7 @@
       "n": 88,
       "cands": 88,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.541,
       "obs5_pct": 2.3,
@@ -912,6 +984,7 @@
       "n": 93,
       "cands": 93,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.319,
       "obs5_pct": 5.4,
@@ -933,6 +1006,7 @@
       "n": 86,
       "cands": 87,
       "cand_ratio": 1.01,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.35,
       "obs5_pct": 4.7,
@@ -954,6 +1028,7 @@
       "n": 64,
       "cands": 64,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.428,
       "obs5_pct": 6.2,
@@ -975,6 +1050,7 @@
       "n": 75,
       "cands": 75,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.343,
       "obs5_pct": 6.7,
@@ -996,6 +1072,7 @@
       "n": 75,
       "cands": 75,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.551,
       "obs5_pct": 6.7,
@@ -1017,6 +1094,7 @@
       "n": 62,
       "cands": 62,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.371,
       "obs5_pct": 0.0,
@@ -1038,6 +1116,7 @@
       "n": 52,
       "cands": 52,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.562,
       "obs5_pct": 11.5,
@@ -1059,6 +1138,7 @@
       "n": 46,
       "cands": 46,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.224,
       "obs5_pct": 10.9,
@@ -1080,6 +1160,7 @@
       "n": 48,
       "cands": 48,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.207,
       "obs5_pct": 12.5,
@@ -1101,6 +1182,7 @@
       "n": 43,
       "cands": 43,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.294,
       "obs5_pct": 11.6,
@@ -1122,6 +1204,7 @@
       "n": 51,
       "cands": 51,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.248,
       "obs5_pct": 11.8,
@@ -1143,6 +1226,7 @@
       "n": 44,
       "cands": 44,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.55,
       "obs5_pct": 18.2,
@@ -1164,6 +1248,7 @@
       "n": 53,
       "cands": 53,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.232,
       "obs5_pct": 5.7,
@@ -1185,6 +1270,7 @@
       "n": 42,
       "cands": 42,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.032,
       "obs5_pct": 11.9,
@@ -1206,6 +1292,7 @@
       "n": 37,
       "cands": 37,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.233,
       "obs5_pct": 13.5,
@@ -1227,6 +1314,7 @@
       "n": 25,
       "cands": 25,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.567,
       "obs5_pct": 24.0,
@@ -1248,6 +1336,7 @@
       "n": 25,
       "cands": 25,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.587,
       "obs5_pct": 32.0,
@@ -1269,6 +1358,7 @@
       "n": 18,
       "cands": 18,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.618,
       "obs5_pct": 33.3,
@@ -1290,6 +1380,7 @@
       "n": 27,
       "cands": 27,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.53,
       "obs5_pct": 11.1,
@@ -1311,6 +1402,7 @@
       "n": 14,
       "cands": 14,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": true,
       "avg_cqi": 7.505,
       "obs5_pct": 21.4,
@@ -1332,6 +1424,7 @@
       "n": 14,
       "cands": 14,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.842,
       "obs5_pct": 28.6,
@@ -1353,6 +1446,7 @@
       "n": 15,
       "cands": 15,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.872,
       "obs5_pct": 26.7,
@@ -1374,6 +1468,7 @@
       "n": 7,
       "cands": 7,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.838,
       "obs5_pct": 28.6,
@@ -1395,6 +1490,7 @@
       "n": 4,
       "cands": 4,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.688,
       "obs5_pct": 50.0,
@@ -1416,6 +1512,7 @@
       "n": 13,
       "cands": 13,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.407,
       "obs5_pct": 7.7,
@@ -1437,6 +1534,7 @@
       "n": 9,
       "cands": 9,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.545,
       "obs5_pct": 33.3,
@@ -1458,6 +1556,7 @@
       "n": 6,
       "cands": 6,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.503,
       "obs5_pct": 33.3,
@@ -1479,6 +1578,7 @@
       "n": 4,
       "cands": 4,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.562,
       "obs5_pct": 50.0,
@@ -1500,6 +1600,7 @@
       "n": 5,
       "cands": 5,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.474,
       "obs5_pct": 20.0,
@@ -1521,6 +1622,7 @@
       "n": 1,
       "cands": 1,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 8.71,
       "obs5_pct": 100.0,
@@ -1542,6 +1644,7 @@
       "n": 13,
       "cands": 13,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.17,
       "obs5_pct": 0.0,
@@ -1563,6 +1666,7 @@
       "n": 11,
       "cands": 11,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.089,
       "obs5_pct": 0.0,
@@ -1584,6 +1688,7 @@
       "n": 6,
       "cands": 6,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.064,
       "obs5_pct": 0.0,
@@ -1605,6 +1710,7 @@
       "n": 6,
       "cands": 6,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.139,
       "obs5_pct": 0.0,
@@ -1626,6 +1732,7 @@
       "n": 5,
       "cands": 5,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 6.713,
       "obs5_pct": 0.0,
@@ -1647,6 +1754,7 @@
       "n": 5,
       "cands": 5,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 6.987,
       "obs5_pct": 0.0,
@@ -1668,6 +1776,7 @@
       "n": 5,
       "cands": 5,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.276,
       "obs5_pct": 0.0,
@@ -1689,6 +1798,7 @@
       "n": 3,
       "cands": 3,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 6.486,
       "obs5_pct": 0.0,
@@ -1710,6 +1820,7 @@
       "n": 1,
       "cands": 1,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 7.215,
       "obs5_pct": 0.0,
@@ -1731,6 +1842,7 @@
       "n": 1,
       "cands": 1,
       "cand_ratio": 1.0,
+      "universe_capped": true,
       "low_cand_warn": false,
       "avg_cqi": 6.909,
       "obs5_pct": 0.0,
@@ -1752,6 +1864,7 @@
       "n": 130,
       "cands": 2847,
       "cand_ratio": 21.9,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 8.526,
       "obs5_pct": 57.7,
@@ -1773,6 +1886,7 @@
       "n": 50,
       "cands": 1593,
       "cand_ratio": 31.86,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 8.662,
       "obs5_pct": 70.0,
@@ -1794,6 +1908,7 @@
       "n": 30,
       "cands": 1115,
       "cand_ratio": 37.17,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 8.684,
       "obs5_pct": 83.3,
@@ -1815,6 +1930,7 @@
       "n": 100,
       "cands": null,
       "cand_ratio": null,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 8.45,
       "obs5_pct": 41.0,
@@ -1836,6 +1952,7 @@
       "n": 100,
       "cands": null,
       "cand_ratio": null,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 8.527,
       "obs5_pct": 57.0,
@@ -1857,6 +1974,7 @@
       "n": 40,
       "cands": null,
       "cand_ratio": null,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 8.17,
       "obs5_pct": 5.0,
@@ -1878,6 +1996,7 @@
       "n": 60,
       "cands": null,
       "cand_ratio": null,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 8.605,
       "obs5_pct": 75.0,
@@ -1899,6 +2018,7 @@
       "n": 60,
       "cands": null,
       "cand_ratio": null,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 8.631,
       "obs5_pct": 76.7,
@@ -1920,6 +2040,7 @@
       "n": 60,
       "cands": null,
       "cand_ratio": null,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 8.613,
       "obs5_pct": 65.0,
@@ -1941,6 +2062,7 @@
       "n": 40,
       "cands": null,
       "cand_ratio": null,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 8.49,
       "obs5_pct": 82.5,
@@ -1962,6 +2084,7 @@
       "n": 50,
       "cands": null,
       "cand_ratio": null,
+      "universe_capped": false,
       "low_cand_warn": false,
       "avg_cqi": 8.503,
       "obs5_pct": 70.0,

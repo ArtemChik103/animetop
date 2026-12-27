@@ -43,11 +43,12 @@ test('v1.31.0 ships /methodology/ RU+EN, Reading hover tooltip v2.9.0, and fresh
     assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf-8'), /buildReadingTooltipHtml/);
   }
   assert.match(fs.readFileSync(path.join(ROOT, 'README.md'), 'utf-8'), /v1\.31/);
-  assert.match(fs.readFileSync(path.join(ROOT, 'src/pages/developers.astro'), 'utf-8'), /mal[-_]sort[-_]bias/);
-  assert.match(fs.readFileSync(path.join(ROOT, 'src/pages/en/developers.astro'), 'utf-8'), /reading[-_]absa[-_]calibration/);
+  const dp = fs.readFileSync(path.join(ROOT, 'src/components/DevelopersPage.astro'), 'utf-8');
+  assert.match(dp, /mal[-_]sort[-_]bias/);
+  assert.match(dp, /reading[-_]absa[-_]calibration/);
 
   const zips = fs.readdirSync(ROOT).filter((n) => n.endsWith('.zip')).sort();
   if (zips.length > 0) {
-    assert.deepEqual(zips, ['animetop-extension-firefox-v2.9.0.zip', 'animetop-extension-v2.9.0.zip']);
+    assert.deepEqual(zips, ['animetop-extension-firefox-v2.10.0.zip', 'animetop-extension-v2.10.0.zip']);
   }
 });

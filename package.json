@@ -1,7 +1,7 @@
 {
   "name": "animetop",
-  "version": "1.33.0",
-  "description": "MyAnimeList Season Audit & Honest CQI v1.33.0 Ranking System (Reading reaction weights + sort bias, Disagreement Explorer, /movers/ digest, unified MethodologyPage & LabPage RU/EN, 3x 2010-2023 pools, Bangumi manhua/manhwa backfill, honest absa_active_models, 3,833+ anime + 1,019 Reading Edition)",
+  "version": "1.34.0",
+  "description": "MyAnimeList Season Audit & Honest CQI v1.34.0 Ranking System (Reading sort=newest mal_reactions + rev_adj bootstrap ablation, reading.csv/parquet, unified RU/EN detail/hub templates, Reading -32.2% SVG, Ext v2.10.0, E2E modern hubs, +52 MAL reviews)",
   "private": true,
   "type": "module",
   "scripts": {

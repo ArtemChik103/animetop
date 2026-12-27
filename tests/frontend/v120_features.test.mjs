@@ -25,20 +25,18 @@ test('v1.20.0 scripts, components, and EN embed route exist', () => {
 });
 
 test('Reading Edition pages use per-title OG cards and ?action=plan hook', () => {
-  for (const rel of ['src/pages/reading/[id].astro', 'src/pages/en/reading/[id].astro']) {
-    const txt = fs.readFileSync(path.join(ROOT, rel), 'utf-8');
-    assert.match(txt, /\/og\/reading\/\$\{item\.id\}\.jpg/);
-    assert.match(txt, /get\('action'\)\s*===\s*'plan'/);
-    const occurrences = txt.split("get('action') === 'plan'").length - 1;
-    assert.equal(occurrences, 1, `${rel} must handle ?action=plan exactly once`);
-  }
+  const txt = fs.readFileSync(path.join(ROOT, 'src/components/ReadingDetailPage.astro'), 'utf-8');
+  assert.match(txt, /\/og\/reading\/\$\{item\.id\}\.jpg/);
+  assert.match(txt, /get\('action'\)\s*===\s*'plan'/);
+  const occurrences = txt.split("get('action') === 'plan'").length - 1;
+  assert.equal(occurrences, 1, 'ReadingDetailPage.astro must handle ?action=plan exactly once');
 });
 
-test('extension v2.9.0 supports MangaDex, RanobeDB, NovelUpdates, DNA Sync, inline R-CQI chips, Reading Hover, Winter 2027, Copy MD Badge, EB w_rev, MAL reactions, Reading RX, and + Reading List', () => {
+test('extension v2.10.0 supports MangaDex, RanobeDB, NovelUpdates, DNA Sync, inline R-CQI chips, Reading Hover, Winter 2027, Copy MD Badge, EB w_rev, MAL reactions, Reading RX, ABSA MAE, and + Reading List', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension', 'manifest.json'), 'utf-8'));
   const contentJs = fs.readFileSync(path.join(ROOT, 'extension', 'content.js'), 'utf-8');
   const swJs = fs.readFileSync(path.join(ROOT, 'extension', 'service-worker.js'), 'utf-8');
-  assert.equal(manifest.version, '2.9.0');
+  assert.equal(manifest.version, '2.10.0');
   assert.match(contentJs, /resolveReadingRow/);
   assert.match(contentJs, /rev_shrink_w/);
   assert.match(contentJs, /mal_reactions/);

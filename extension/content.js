@@ -395,12 +395,24 @@
     if (row.drop != null) meta.push(`drop ${(Number(row.drop) * 100).toFixed(1)}%`);
     if (row.anime != null) meta.push(`anime ${Number(row.anime).toFixed(2)}`);
     let rxHtml = '';
+    const extraPills = [];
+    if (row.am != null) {
+      const mLbl = Number(row.am) >= 2 ? '2M' : Number(row.am) === 1 ? '1M' : 'prose';
+      extraPills.push(`<span class="pill ${Number(row.am) >= 2 ? 'zg' : 'dis'}">ABSA ${mLbl}</span>`);
+    }
+    if (row.mae != null) {
+      const d = Number(row.mae);
+      extraPills.push(`<span class="pill ${d < 0.5 ? 'zg' : 'dis'}">MAE ${d.toFixed(2)}</span>`);
+    }
     if (row.rx && Number(row.rx.o || 0) > 0) {
       const ov = Number(row.rx.o);
       const ovTxt = ov >= 1000 ? `${(ov / 1000).toFixed(1)}k` : String(ov);
       const mf = Number(row.rx.m || 0);
-      rxHtml = `<div class="pills"><span class="pill ${mf > 0 ? 'dis' : 'zg'}">RX ${ovTxt}${row.rx.t ? ` · ${esc(row.rx.t)}` : ''}${mf > 0 ? ` · -${mf}m` : ''}</span></div>`;
+      extraPills.push(`<span class="pill ${mf > 0 ? 'dis' : 'zg'}">RX ${ovTxt}${row.rx.t ? ` · ${esc(row.rx.t)}` : ''}${mf > 0 ? ` · -${mf}m` : ''}</span>`);
     }
+    if (extraPills.length) rxHtml = `<div class="pills">${extraPills.join('')}</div>`;
+    const methPath = activeLang === 'en' ? '/en/methodology/#sort-bias' : '/methodology/#sort-bias';
+    const methLink = `<a href="https://artemchik103.github.io/animetop${methPath}" target="_blank" rel="noopener" style="color:#94a3b8;font-size:10px;text-decoration:underline">${activeLang === 'en' ? 'Why sort=newest?' : 'Почему sort=newest?'}</a>`;
     const asp = row.asp && typeof row.asp === 'object' ? row.asp : null;
     const aspHtml = asp
       ? `<div class="asp">${[['Plot', asp.plot], ['Art', asp.art], ['World', asp.worldbuilding], ['Cast', asp.characters], ['Pace', asp.pacing]].filter(([, v]) => v != null).map(([lbl, v]) => {
@@ -411,7 +423,7 @@
     const rawWhy = activeLang === 'en' ? (row.why_en || row.why || '') : (row.why || row.why_en || '');
     const whyHtml = rawWhy ? `<div class="why">${esc(String(rawWhy).slice(0, 140))}</div>` : '';
     return `
-      <div class="top"><span class="brand" style="color:#fbbf24">Reading CQI · ${esc(row.cat || 'manga')}</span></div>
+      <div class="top"><span class="brand" style="color:#fbbf24">Reading CQI · ${esc(row.cat || 'manga')}</span>${methLink}</div>
       <div class="row"><span class="score" style="color:#34d399">${cqi}</span></div>
       <div class="meta">${meta.join(' • ')}</div>
       ${rxHtml}${aspHtml}${whyHtml}

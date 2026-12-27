@@ -25,6 +25,7 @@ READING_PATH = os.path.join(BASE_DIR, "public", "data", "reading_catalog.json")
 READING_DATA_PATH = os.path.join(BASE_DIR, "data", "reading_catalog.json")
 READING_ABSA_PATH = os.path.join(BASE_DIR, "data", "reading_absa_cache.json")
 READING_MAL_REV_PATH = os.path.join(BASE_DIR, "data", "reading_mal_reviews.json")
+READING_MAL_NEWEST_PATH = os.path.join(BASE_DIR, "data", "reading_mal_reviews_newest.json")
 OUT_REPORT = os.path.join(BASE_DIR, "public", "data", "reading_absa_gap_report.json")
 _RX_BUCKETS = ("nice", "love_it", "funny", "confusing", "informative", "well_written", "creative")
 
@@ -133,6 +134,18 @@ def main() -> None:
     elif os.path.exists(READING_MAL_REV_PATH + ".gz"):
         with gzip.open(READING_MAL_REV_PATH + ".gz", "rt", encoding="utf-8") as gf:
             mal_rev_map = json.load(gf)
+    # Prefer unbiased chronological sort=newest for capped (==20) titles when available
+    if os.path.exists(READING_MAL_NEWEST_PATH + ".gz"):
+        with gzip.open(READING_MAL_NEWEST_PATH + ".gz", "rt", encoding="utf-8") as gf:
+            newest_map = json.load(gf)
+        for rid_k, n_revs in newest_map.items():
+            if isinstance(n_revs, list) and n_revs:
+                mal_rev_map[str(rid_k)] = n_revs
+    elif os.path.exists(READING_MAL_NEWEST_PATH):
+        newest_map = json.load(open(READING_MAL_NEWEST_PATH, encoding="utf-8"))
+        for rid_k, n_revs in newest_map.items():
+            if isinstance(n_revs, list) and n_revs:
+                mal_rev_map[str(rid_k)] = n_revs
 
     attached = 0
     rx_attached = 0

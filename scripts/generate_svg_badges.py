@@ -139,6 +139,10 @@ def main() -> None:
                 row["why"] = str(it["why_loved"])[:140]
             if it.get("why_loved_en"):
                 row["why_en"] = str(it["why_loved_en"])[:140]
+            if it.get("absa_active_models") is not None:
+                row["am"] = int(it["absa_active_models"])
+            if it.get("absa_disagreement") is not None:
+                row["mae"] = round(float(it["absa_disagreement"]), 2)
             mr = it.get("mal_reactions")
             if isinstance(mr, dict) and int(mr.get("overall") or 0) > 0:
                 bks = mr.get("buckets") or {}
