@@ -155,6 +155,7 @@
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/franchises/`} class="block rounded-xl px-3 py-2 text-purple-200 hover:bg-slate-800 font-semibold">{tr(lang, 'franchises')}</a>
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/creators/`} class="block rounded-xl px-3 py-2 text-amber-200 hover:bg-slate-800 font-semibold">{tr(lang, 'creators')}</a>
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/lab/`} class="block rounded-xl px-3 py-2 text-emerald-200 hover:bg-slate-800 font-semibold">{tr(lang, 'lab')}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/movers/`} class="block rounded-xl px-3 py-2 text-purple-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Weekly Movers' : 'Сдвиги недели'}</a>
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/methodology/`} class="block rounded-xl px-3 py-2 text-amber-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Why Not Raw MAL?' : 'Почему не MAL?'}</a>
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/versus/`} class="block rounded-xl px-3 py-2 text-rose-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? '1v1 Arena & Quiz' : '1v1 Арена и Квиз'}</a>
        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/tierlist/`} class="block rounded-xl px-3 py-2 text-amber-100 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Tier-List Maker' : 'Тир-лист (PNG)'}</a>

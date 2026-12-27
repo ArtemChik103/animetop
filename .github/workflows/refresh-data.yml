@@ -71,6 +71,7 @@ jobs:
         run: |
           python scripts/fetch_reading_catalog.py --mangadex-limit 15 --bangumi-limit 15 || true
           python scripts/backfill_reading_ru_mangadex.py || true
+          python scripts/backfill_reading_mangadex_search.py || true
           python scripts/enrich_web_novels_deep.py || true
 
       - name: Refresh Winter 2027 radar & evaluate frozen t0 vs v2_t0 if aired
@@ -111,7 +112,9 @@ jobs:
           python scripts/run_reading_absa_gap_audit.py || true
           python scripts/run_reading_absa_affine_audit.py || true
           python scripts/run_reading_validation_audit.py || true
+          python scripts/build_reading_era_evolution.py || true
           python scripts/build_mal_sort_bias_report.py || true
+          python scripts/audit_reading_reactions_and_bias.py || true
           python scripts/run_eb_vs_curator_audit.py || true
           python scripts/build_v127_science_reports.py || true
           python scripts/generate_svg_badges.py || true

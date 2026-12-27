@@ -29,10 +29,12 @@ test('v1.31.0 keeps OG card cache keys independent of patch version bumps', () =
 test('v1.31.0 ships /methodology/ RU+EN, Reading hover tooltip v2.9.0, and fresh README/developers docs', () => {
   for (const rel of ['src/pages/methodology.astro', 'src/pages/en/methodology.astro']) {
     const txt = fs.readFileSync(path.join(ROOT, rel), 'utf-8');
-    assert.match(txt, /malSortBias/);
-    assert.match(txt, /reactionWeights/);
-    assert.match(txt, /bombing/);
+    assert.match(txt, /MethodologyPage/);
   }
+  const mp = fs.readFileSync(path.join(ROOT, 'src/components/MethodologyPage.astro'), 'utf-8');
+  assert.match(mp, /malSortBias/);
+  assert.match(mp, /reactionWeights/);
+  assert.match(mp, /bombing/);
   const astroCfg = fs.readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf-8');
   assert.match(astroCfg, /\/methodology\//);
   assert.match(astroCfg, /\/en\/methodology\//);

@@ -146,6 +146,9 @@ def main() -> None:
             it["absa_models"] = ent.get("models") or []
             qm = ent.get("qwen")
             gm = ent.get("gemini")
+            q_has = isinstance(qm, dict) and any(qm.get(a) is not None for a in _axes_r)
+            g_has = isinstance(gm, dict) and any(gm.get(a) is not None for a in _axes_r)
+            it["absa_active_models"] = int(q_has) + int(g_has)
             if isinstance(qm, dict) and isinstance(gm, dict):
                 diffs = [abs(float(gm[a]) - float(qm[a])) for a in _axes_r if qm.get(a) is not None and gm.get(a) is not None]
                 if diffs:

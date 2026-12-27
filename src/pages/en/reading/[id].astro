@@ -153,9 +153,13 @@ const platEntries = Object.entries(item.platforms || {}).filter(([, v]: [string,
           <div class="rounded-2xl border border-emerald-800/40 bg-emerald-950/20 p-4 space-y-2 text-xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
-                {(item.absa_models || []).length >= 2 ? '2-Model' : 'Single-Model'} Blind ABSA ({(item.absa_models || []).join(' + ') || 'LLM'})
+                {(() => {
+                  const nAct = item.absa_active_models ?? (item.absa_models || []).length;
+                  const lbl = nAct >= 2 ? '2-Model' : nAct === 1 ? '1-Model' : 'Prose-Only';
+                  return `${lbl} Blind ABSA (${(item.absa_models || []).join(' + ') || 'LLM'})`;
+                })()}
               </h2>
-              {item.absa_disagreement != null && (() => {
+              {item.absa_disagreement != null ? (() => {
                 const d = Number(item.absa_disagreement);
                 const cls = d < 0.5 ? 'border-emerald-700/60 bg-emerald-950/40 text-emerald-300' : (d <= 0.85 ? 'border-cyan-700/60 bg-cyan-950/40 text-cyan-300' : 'border-amber-700/60 bg-amber-950/40 text-amber-300');
                 return (
@@ -163,7 +167,11 @@ const platEntries = Object.entries(item.platforms || {}).filter(([, v]: [string,
                     Qwen↔Gemini MAE: {d.toFixed(2)} ({d < 0.5 ? 'high agreement' : d <= 0.85 ? 'moderate' : 'divergent'})
                   </span>
                 );
-              })()}
+              })() : (item.absa_models || []).length >= 2 && (
+                <span class="rounded-lg border border-slate-700 bg-slate-900/70 px-2 py-0.5 text-[10px] font-mono text-slate-400">
+                  MAE: — (no shared numeric axes)
+                </span>
+              )}
             </div>
             {(item.why_loved_en || item.why_loved) && <p class="text-slate-200"><strong class="text-emerald-300">Why loved:</strong> {item.why_loved_en || item.why_loved}</p>}
             {item.main_complaint && <p class="text-slate-300"><strong class="text-rose-300">Main complaint:</strong> {item.main_complaint}</p>}

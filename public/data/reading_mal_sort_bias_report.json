@@ -1,0 +1,110 @@
+{
+  "corpus": "reading_edition",
+  "n_paired_capped_titles": 155,
+  "suggested": {
+    "mean_bias_vs_mal": 0.0184,
+    "std_vs_mal": 0.9069,
+    "rmse_vs_mal": 0.9071,
+    "gt_1_count": 23,
+    "gt_1_pct": 14.8
+  },
+  "newest": {
+    "mean_bias_vs_mal": -0.1197,
+    "std_vs_mal": 0.6151,
+    "rmse_vs_mal": 0.6267,
+    "gt_1_count": 16,
+    "gt_1_pct": 10.3
+  },
+  "std_reduction_pct": -32.2,
+  "rmse_reduction_pct": -30.9,
+  "largest_bias_corrections": [
+    {
+      "id": "30002",
+      "en": "Berserk",
+      "reading_category": "manga",
+      "mal_score": 9.46,
+      "suggested_mean": 6.15,
+      "newest_mean": 8.45,
+      "diff_suggested": -3.31,
+      "diff_newest": -1.01,
+      "gap_newest_minus_suggested": 2.3
+    },
+    {
+      "id": "105398",
+      "en": "Solo Leveling",
+      "reading_category": "manhwa",
+      "mal_score": 8.54,
+      "suggested_mean": 4.35,
+      "newest_mean": 6.15,
+      "diff_suggested": -4.19,
+      "diff_newest": -2.39,
+      "gap_newest_minus_suggested": 1.8
+    },
+    {
+      "id": "30642",
+      "en": "Vinland Saga",
+      "reading_category": "manga",
+      "mal_score": 9.09,
+      "suggested_mean": 7.3,
+      "newest_mean": 9.05,
+      "diff_suggested": -1.79,
+      "diff_newest": -0.04,
+      "gap_newest_minus_suggested": 1.75
+    },
+    {
+      "id": "34632",
+      "en": "Goodnight Punpun",
+      "reading_category": "manga",
+      "mal_score": 8.97,
+      "suggested_mean": 6.25,
+      "newest_mean": 7.95,
+      "diff_suggested": -2.72,
+      "diff_newest": -1.02,
+      "gap_newest_minus_suggested": 1.7
+    },
+    {
+      "id": "105778",
+      "en": "Chainsaw Man",
+      "reading_category": "manga",
+      "mal_score": 8.61,
+      "suggested_mean": 5.1,
+      "newest_mean": 6.8,
+      "diff_suggested": -3.51,
+      "diff_newest": -1.81,
+      "gap_newest_minus_suggested": 1.7
+    },
+    {
+      "id": "140475",
+      "en": "The Fragrant Flower Blooms With Dignity",
+      "reading_category": "manga",
+      "mal_score": 8.75,
+      "suggested_mean": 7.2,
+      "newest_mean": 8.75,
+      "diff_suggested": -1.55,
+      "diff_newest": 0.0,
+      "gap_newest_minus_suggested": 1.55
+    },
+    {
+      "id": "30013",
+      "en": "One Piece",
+      "reading_category": "manga",
+      "mal_score": 9.2,
+      "suggested_mean": 7.55,
+      "newest_mean": 9.05,
+      "diff_suggested": -1.65,
+      "diff_newest": -0.15,
+      "gap_newest_minus_suggested": 1.5
+    },
+    {
+      "id": "86551",
+      "en": "Made in Abyss",
+      "reading_category": "manga",
+      "mal_score": 8.71,
+      "suggested_mean": 5.9,
+      "newest_mean": 7.35,
+      "diff_suggested": -2.81,
+      "diff_newest": -1.36,
+      "gap_newest_minus_suggested": 1.45
+    }
+  ]
+}

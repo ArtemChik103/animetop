@@ -34,13 +34,14 @@ test('v1.32.0 wires /methodology/ globally, fixes /en/developers/, and ships inl
   }
 
   for (const rel of ['src/pages/methodology.astro', 'src/pages/en/methodology.astro']) {
-    const txt = fs.readFileSync(path.join(ROOT, rel), 'utf-8');
-    const svgCount = (txt.match(/<svg\b/g) || []).length;
-    assert.ok(svgCount >= 2, `Expected >=2 inline SVG charts in ${rel}, got ${svgCount}`);
-    assert.match(txt, /sort=suggested/);
-    assert.match(txt, /Student-t/);
-    assert.match(txt, /Median/);
+    assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf-8'), /MethodologyPage/);
   }
+  const mp = fs.readFileSync(path.join(ROOT, 'src/components/MethodologyPage.astro'), 'utf-8');
+  const svgCount = (mp.match(/<svg\b/g) || []).length;
+  assert.ok(svgCount >= 2, `Expected >=2 inline SVG charts in MethodologyPage.astro, got ${svgCount}`);
+  assert.match(mp, /sort=suggested/);
+  assert.match(mp, /Student-t/);
+  assert.match(mp, /Median/);
 });
 
 test('v1.32.0 mirrors bias & calibration reports in /api/v1/, updates notebook, and adds MangaDex search backfill', () => {

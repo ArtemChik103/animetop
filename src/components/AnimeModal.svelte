@@ -164,16 +164,21 @@
             {#if (anime.rev_shrink_w != null && Number(anime.rev_shrink_w) < 0.999) || anime.absa_disagreement != null}
               <div class="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] font-mono">
                 {#if anime.rev_shrink_w != null && Number(anime.rev_shrink_w) < 0.999}
-                  <span
-                    class="rounded-lg border border-cyan-800/50 bg-cyan-950/40 px-2 py-0.5 text-cyan-300"
-                    title={lang === 'en' ? 'EB shrinkage weight for rev_adj (eb_log_members, k=3.0)' : 'Вес EB-сжатия rev_adj (eb_log_members, k=3.0)'}
+                  <a
+                    href={`${basePrefix}${lang === 'en' ? '/en' : ''}/methodology/#eb-survival`}
+                    class="rounded-lg border border-cyan-800/50 bg-cyan-950/40 hover:border-cyan-500/70 px-2 py-0.5 text-cyan-300 transition"
+                    title={lang === 'en' ? 'EB shrinkage weight for rev_adj (eb_log_members, k=3.0) — click to read why' : 'Вес EB-сжатия rev_adj (eb_log_members, k=3.0) — открыть объяснение'}
                   >
-                    EB w_rev: {Math.round(Number(anime.rev_shrink_w) * 100)}%
-                  </span>
+                    EB w_rev: {Math.round(Number(anime.rev_shrink_w) * 100)}% ?
+                  </a>
                   {#if anime.rev_adj_raw != null && anime.rev_adj != null}
-                    <span class="text-slate-400">
-                      rev_adj: {Number(anime.rev_adj_raw) >= 0 ? '+' : ''}{Number(anime.rev_adj_raw).toFixed(3)} → <strong class="text-slate-200">{Number(anime.rev_adj) >= 0 ? '+' : ''}{Number(anime.rev_adj).toFixed(3)}</strong>
-                    </span>
+                    <a
+                      href={`${basePrefix}${lang === 'en' ? '/en' : ''}/methodology/#sort-bias`}
+                      class="text-slate-400 hover:text-cyan-300 transition"
+                      title={lang === 'en' ? 'Computed strictly from chronological sort=newest MAL reviews — click to read why' : 'Считается строго по хронологическим рецензиям sort=newest — открыть объяснение'}
+                    >
+                      rev_adj: {Number(anime.rev_adj_raw) >= 0 ? '+' : ''}{Number(anime.rev_adj_raw).toFixed(3)} → <strong class="text-slate-200">{Number(anime.rev_adj) >= 0 ? '+' : ''}{Number(anime.rev_adj).toFixed(3)}</strong> ?
+                    </a>
                   {/if}
                 {/if}
                 {#if anime.absa_disagreement != null}
