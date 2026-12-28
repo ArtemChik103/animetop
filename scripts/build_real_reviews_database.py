@@ -96,11 +96,12 @@ def load_parquet_reviews():
     return by_work_id, by_work_name, clean_wn_map
 
 def load_top500_reviews():
-    if not os.path.exists(MAL_REVIEWS_TOP500):
-        print(f"{MAL_REVIEWS_TOP500} not found, skipping.")
+    src = MAL_REVIEWS_TOP500 if os.path.exists(MAL_REVIEWS_TOP500) else MAL_REVIEWS_TOP500 + ".gz"
+    if not os.path.exists(src):
+        print(f"{MAL_REVIEWS_TOP500} (.gz) not found, skipping.")
         return {}
-    print("Loading real MAL reviews from mal_reviews_top500.csv...")
-    df = pd.read_csv(MAL_REVIEWS_TOP500)
+    print(f"Loading real MAL reviews from {os.path.basename(src)}...")
+    df = pd.read_csv(src)
     print(f"Loaded {len(df)} top500 reviews across {df['anime_id'].nunique()} anime.")
     by_anime_id = df.groupby("anime_id")
     return by_anime_id

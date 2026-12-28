@@ -1,6 +1,9 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import manifest from '../../public/data/collections_manifest.json';
 import rankDiff from '../../public/data/rank_diff.json';
 import catalogIndex from '../../public/data/catalog_index.json';
+import winterEval from '../../data/winter_2027_eval_report.json';
 
 function escXml(s: unknown): string {
   return String(s ?? '')
@@ -63,6 +66,39 @@ export async function GET() {
     desc: `Subscribe to Winter 2027 Week 2 / Week 6 / Finale evaluation checkpoints (frozen t0 vs Empirical Bayes v2).`,
     pubDate: updatedDate,
   });
+  const wEval: Record<string, any> = winterEval as Record<string, any>;
+  for (const cp of wEval.checkpoints || []) {
+    if (cp.status === 'done') {
+      const h = wEval.head_to_head;
+      const summary = h
+        ? `t0 ρ=${h.t0.spearman_rho} RMSE=${h.t0.rmse} vs v2_t0 ρ=${h.v2_t0.spearman_rho} RMSE=${h.v2_t0.rmse} (leader: ${h.leader})`
+        : `Checkpoint completed.`;
+      items.push({
+        title: `Winter 2027 Checkpoint DONE: ${cp.label}`,
+        link: `${urlBase}/winter-2027/#winter-2027-tracker`,
+        guid: `animetop-winter-2027-cp-${cp.id}-${cp.status}`,
+        desc: summary,
+        pubDate: updatedDate,
+      });
+    }
+  }
+  const liveSnapPath = path.resolve('data/winter_2027_live_snapshot.json');
+  if (fs.existsSync(liveSnapPath)) {
+    try {
+      const snap = JSON.parse(fs.readFileSync(liveSnapPath, 'utf-8'));
+      if (Number(snap.rated_titles || 0) > 0) {
+        items.push({
+          title: `Winter 2027 Live Pulse: ${snap.rated_titles}/${snap.tracked_titles} rated`,
+          link: `${urlBase}/winter-2027/#winter-2027-tracker`,
+          guid: `animetop-winter-2027-live-${snap.captured_at || rankDiff.updated_at}`,
+          desc: `Automated live snapshot captured ${snap.captured_at || ''}. Compare t0 vs Empirical Bayes v2 against early airing scores.`,
+          pubDate: updatedDate,
+        });
+      }
+    } catch {
+      // ignore optional snapshot parse error
+    }
+  }
   items.push({
     title: `Open Lab: Top-15 Rank Trajectory & ABSA Ensemble`,
     link: `${urlBase}/lab/#rank-trajectory`,

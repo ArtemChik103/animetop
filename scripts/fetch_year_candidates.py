@@ -376,11 +376,12 @@ def fetch_year(
             mid_c = int(cand["mal_id"])
             if mid_c not in merged_by_mal:
                 merged_by_mal[mid_c] = cand
+        keep_n = max(target, len(existing_by_mal))
         candidates = sorted(
             merged_by_mal.values(),
             key=lambda x: (float(x.get("mal_score") or x.get("score") or 0), int(x.get("popularity") or x.get("members") or 0)),
             reverse=True,
-        )[:target]
+        )[:keep_n]
 
     _save_json(out_path, candidates, pretty=True)
     if flush_meta:

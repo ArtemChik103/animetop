@@ -102,6 +102,17 @@ def build_summary() -> str:
                 f"v2_t0: `{str(w27_eval.get('v2_sha256') or '')[:12]}…`"
                 + (f" • Checkpoints: `{cps}`" if cps else "")
             )
+            h2h = w27_eval.get("head_to_head")
+            if isinstance(h2h, dict) and isinstance(h2h.get("t0"), dict) and isinstance(h2h.get("v2_t0"), dict):
+                t0m, v2m = h2h["t0"], h2h["v2_t0"]
+                lines.extend([
+                    "",
+                    "| Model | Matched | Spearman ρ | Kendall τ | RMSE | MAE | Top-K |",
+                    "| --- | ---: | ---: | ---: | ---: | ---: | --- |",
+                    f"| `t0` (frozen) | {t0m.get('matched_titles', '—')} | {t0m.get('spearman_rho', '—')} | {t0m.get('kendall_tau', '—')} | {t0m.get('rmse', '—')} | {t0m.get('mae', '—')} | {(t0m.get('top_k') or {}).get('hits', '—')}/{(t0m.get('top_k') or {}).get('k', '—')} |",
+                    f"| `v2_t0` (EB) | {v2m.get('matched_titles', '—')} | {v2m.get('spearman_rho', '—')} | {v2m.get('kendall_tau', '—')} | {v2m.get('rmse', '—')} | {v2m.get('mae', '—')} | {(v2m.get('top_k') or {}).get('hits', '—')}/{(v2m.get('top_k') or {}).get('k', '—')} |",
+                    f"- **Head-to-head leader:** `{h2h.get('leader', '—')}`",
+                ])
         if isinstance(w27_snap, dict) and w27_snap.get("tracked_titles"):
             lines.append(
                 f"- Live snapshot: `{w27_snap.get('captured_at')}` • Tracked: `{w27_snap.get('tracked_titles')}` • "

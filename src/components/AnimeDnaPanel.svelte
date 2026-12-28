@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { computeAnimeDna, computeReadingDna, exportUnifiedProfileJson, importUnifiedProfileJson } from '../utils/profileBackup.js';
-  import { downloadAnimeDnaCardPng } from '../utils/exportCard.js';
+  import { downloadAnimeDnaCardPng, downloadYearRecapPng } from '../utils/exportCard.js';
 
   let { pool = [], entries = {}, lang = 'ru', onProfileRestored = () => {} } = $props();
 
@@ -65,6 +65,12 @@
     toast = lang === 'en' ? 'DNA PNG 1200×630 saved!' : 'DNA-карточка PNG 1200×630 скачана!';
     setTimeout(() => { toast = ''; }, 2400);
   }
+
+  function handleDownloadRecap() {
+    downloadYearRecapPng(pool, entries, 2026, lang === 'en' ? 'en' : 'ru');
+    toast = lang === 'en' ? '2026 Recap PNG 1200×630 saved!' : 'Итоги 2026 PNG 1200×630 скачаны!';
+    setTimeout(() => { toast = ''; }, 2400);
+  }
 </script>
 
 <section class="rounded-2xl border border-fuchsia-500/40 bg-gradient-to-r from-fuchsia-950/30 via-slate-900/90 to-cyan-950/30 p-4 sm:p-5 shadow-xl space-y-3">
@@ -82,6 +88,9 @@
     <div class="flex flex-wrap items-center gap-2">
       <button type="button" onclick={handleDownloadPng} class="rounded-lg border border-fuchsia-500/50 bg-fuchsia-950/60 hover:bg-fuchsia-900/60 px-3 py-1.5 text-[11px] font-bold text-fuchsia-200 cursor-pointer">
         {lang === 'en' ? 'DNA PNG (1200×630)' : 'DNA PNG (1200×630)'}
+      </button>
+      <button type="button" onclick={handleDownloadRecap} class="rounded-lg border border-sky-500/50 bg-sky-950/60 hover:bg-sky-900/60 px-3 py-1.5 text-[11px] font-bold text-sky-200 cursor-pointer">
+        {lang === 'en' ? '2026 Recap PNG' : 'Итоги 2026 PNG'}
       </button>
       <button type="button" onclick={handleExportJson} class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] text-slate-200 cursor-pointer">
         {lang === 'en' ? 'Backup JSON' : 'Бэкап JSON'}

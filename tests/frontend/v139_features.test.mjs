@@ -39,7 +39,7 @@ test('v1.39.0 bumps service worker cache, slims OG/poster build scripts, and add
   const og = readFileSync('scripts/generate_og_cards.py', 'utf8');
   const opt = readFileSync('scripts/optimize_dist_posters.py', 'utf8');
   const post = readFileSync('docs/RELEASE_POST_V139.md', 'utf8');
-  assert.ok(sw.includes("animetop-v1.39.0") && sw.includes('./winter-2027.ics'));
+  assert.ok(/animetop-v1\.\d+\.\d+/.test(sw) && sw.includes('./winter-2027.ics'));
   assert.ok(og.includes('(960, 504)') && og.includes('quality=52'));
   assert.ok(opt.includes('w320q72') && opt.includes('320'));
   assert.ok(post.includes('−17.8%') && post.includes('−32.2%') && post.includes('KEEP_BALANCED_50_50'));

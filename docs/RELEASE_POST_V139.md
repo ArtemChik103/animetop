@@ -1,7 +1,11 @@
-# AnimeTop Honest CQI v1.39 — Case Study / Release Post Draft
+# AnimeTop Honest CQI v1.39/v1.40 — Case Study / Release Post Draft
 
 > Ready-to-publish RU + EN drafts for Habr, Telegram, and `r/anime`.
 > All statistics match committed repository reports (`public/data/*.json`, `data/winter_2027_eval_report.json`).
+> Ready-to-attach 1200×675 PNG charts live in `docs/release_v140/`:
+> - ![MAL Sort Bias](release_v140/01_mal_sort_bias.png)
+> - ![3-Model Blind Arbitration](release_v140/02_absa_3m_arbitration.png)
+> - ![Reading vs Anime Z-alignment](release_v140/03_reading_vs_anime_z.png)
 
 ---
 

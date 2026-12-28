@@ -911,3 +911,108 @@ export function downloadFriendCompareCardPng(myDna, cmp, lang = 'ru') {
     if (blob) triggerDownload(blob, 'animetop_friend_dna_v2.png');
   }, 'image/png');
 }
+
+/**
+ * Generates a 1200x630 shareable "My 2026 Anime Recap" PNG from local watchlist entries.
+ * @param {Array<any>} pool
+ * @param {Record<string, any>} entries
+ * @param {number} [year=2026]
+ * @param {'ru'|'en'} [lang='ru']
+ */
+export function downloadYearRecapPng(pool, entries, year = 2026, lang = 'ru') {
+  const isEn = lang === 'en';
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const yearPool = (pool || []).filter((it) => Number(it.year) === year);
+  const watchedYear = yearPool
+    .filter((it) => {
+      const e = entries?.[String(it.mal_id || it.id || '')];
+      return e && (e.status === 'completed' || e.status === 'watching' || Number(e.score || 0) > 0);
+    })
+    .sort((a, b) => Number(b.cqi_rank ?? b.cqi ?? 0) - Number(a.cqi_rank ?? a.cqi ?? 0));
+  const picks = watchedYear.length > 0 ? watchedYear.slice(0, 3) : [...yearPool].sort((a, b) => Number(b.cqi_rank ?? b.cqi ?? 0) - Number(a.cqi_rank ?? a.cqi ?? 0)).slice(0, 3);
+  const isSample = watchedYear.length === 0;
+  const gemsCnt = watchedYear.filter((it) => it.is_hidden_gem).length;
+  const eastDiffs = watchedYear
+    .map((it) => {
+      const ze = it.cultural?.z_east;
+      const zw = it.cultural?.z_west;
+      return ze != null && zw != null ? Number(ze) - Number(zw) : null;
+    })
+    .filter((v) => v != null);
+  const meanEw = eastDiffs.length ? eastDiffs.reduce((s, v) => s + v, 0) / eastDiffs.length : 0;
+  const tiltLbl = meanEw > 0.08 ? (isEn ? 'East-leaning' : 'Уклон к Востоку') : meanEw < -0.08 ? (isEn ? 'West-leaning' : 'Уклон к Западу') : (isEn ? 'Balanced' : 'Баланс E/W');
+
+  const grad = ctx.createLinearGradient(0, 0, 1200, 630);
+  grad.addColorStop(0, '#090d16');
+  grad.addColorStop(0.55, '#11182c');
+  grad.addColorStop(1, '#1a1130');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1200, 630);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillRect(0, 0, 1200, 8);
+
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = 'bold 18px monospace';
+  ctx.fillText(`ANIMETOP  •  ${year} RECAP`, 64, 62);
+  ctx.fillStyle = '#94a3b8';
+  ctx.textAlign = 'right';
+  ctx.fillText('100% local • Honest CQI', 1136, 62);
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 46px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(isEn ? `My ${year} in Anime` : `Мой ${year} в аниме`, 64, 128);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '20px monospace';
+  ctx.fillText(
+    isSample
+      ? (isEn ? `No ${year} logs yet — showing archive top-3 preview` : `Отметок за ${year} нет — превью топ-3 архива`)
+      : (isEn ? `Logged: ${watchedYear.length}  •  Gems: ${gemsCnt}  •  ${tiltLbl}` : `В списке: ${watchedYear.length}  •  Гемы: ${gemsCnt}  •  ${tiltLbl}`),
+    64,
+    170
+  );
+
+  picks.forEach((it, idx) => {
+    const x = 64 + idx * 368;
+    const y = 216;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+    ctx.strokeStyle = idx === 0 ? '#34d399' : '#334155';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(x, y, 338, 300, 20);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = idx === 0 ? '#34d399' : '#818cf8';
+    ctx.font = 'bold 18px monospace';
+    ctx.fillText(`#${idx + 1}  ${year}`, x + 22, y + 40);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '800 24px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText(fitText(ctx, String(isEn ? (it.en || '') : (it.ru || it.en || '')), 294), x + 22, y + 96);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '16px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText(fitText(ctx, String(it.studio || '—'), 294), x + 22, y + 132);
+
+    ctx.fillStyle = '#34d399';
+    ctx.font = '900 44px monospace';
+    ctx.fillText(Number(it.cqi_rank ?? it.cqi ?? 0).toFixed(2), x + 22, y + 216);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '15px monospace';
+    ctx.fillText(`MAL ${Number(it.mal_score ?? 0).toFixed(2)}  •  Δ ${Number(it.delta ?? 0) >= 0 ? '+' : ''}${Number(it.delta ?? 0).toFixed(2)}`, x + 22, y + 258);
+  });
+
+  ctx.fillStyle = '#64748b';
+  ctx.font = '15px monospace';
+  ctx.fillText('artemchik103.github.io/animetop/dna/', 64, 588);
+
+  canvas.toBlob((blob) => {
+    if (blob) triggerDownload(blob, `animetop_${year}_recap.png`);
+  }, 'image/png');
+}

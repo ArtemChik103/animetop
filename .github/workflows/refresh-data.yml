@@ -98,6 +98,7 @@ jobs:
 
       - name: Rebuild all Honest CQI collections & indices
         run: |
+          python scripts/build_absa_ensemble.py || true
           python scripts/build_all_collections.py
           python scripts/build_staff_search.py
           if [ "$(date -u +%Y%m%d)" -lt "20270115" ]; then
@@ -109,6 +110,8 @@ jobs:
           python scripts/run_signal_dilution_audit.py || true
           python scripts/run_shrinkage_audit.py || true
           python scripts/run_absa_disagreement_audit.py || true
+          python scripts/run_absa_weight_sweep.py || true
+          python scripts/audit_absa_v2.py || true
           python scripts/run_reading_absa_gap_audit.py || true
           python scripts/run_reading_absa_affine_audit.py || true
           python scripts/run_reading_validation_audit.py || true

@@ -177,12 +177,24 @@ def main() -> None:
             })
 
     modern_under_3x = [u for u in under_3x if not u.get("universe_capped")]
+    bt_rows = [
+        {
+            "id": r["id"],
+            "cands": r["cands"],
+            "max_pop_rank_in_top": r["max_pop_rank_in_top"],
+            "tail_headroom": r["tail_headroom"],
+        }
+        for r in rows
+        if r.get("boundary_truncated")
+    ]
     payload = {
         "collections_count": len(rows),
         "under_3x_count": len(under_3x),
         "modern_under_3x_count": len(modern_under_3x),
         "universe_capped_count": len(under_3x) - len(modern_under_3x),
         "under_3x_collections": under_3x,
+        "boundary_truncated_count": len(bt_rows),
+        "boundary_truncated_collections": bt_rows,
         "rows": rows,
         "reading_rows": reading_rows,
     }

@@ -249,11 +249,11 @@ const jsonLd = {
         </div>
       </div>
 
-      <section class="border-t border-slate-800 pt-5 space-y-3">
+      <section class="ad-sec">
         <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">{isEn ? 'Scores Across 5 Platforms (Observed-Only)' : 'Оценки на 5 платформах (Observed-Only)'}</h2>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
           {platforms.map(([lbl, val]) => (
-            <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+            <div class="ad-plat">
               <div class="text-[10px] font-bold uppercase text-slate-400">{lbl}</div>
               <div class="text-base font-black text-slate-100 font-mono mt-1">{val}</div>
             </div>
@@ -261,7 +261,7 @@ const jsonLd = {
         </div>
       </section>
 
-      <section class="border-t border-slate-800 pt-5 space-y-3">
+      <section class="ad-sec">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">
             {isEn ? `5-Axis Profile (${anime.absa_is_llm ? 'LLM-ABSA' : 'Lexicon'})` : `5-осевой профиль (${anime.absa_is_llm ? 'LLM-ABSA' : 'Лексикон'})`}
@@ -355,7 +355,7 @@ const jsonLd = {
             </div>
             <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
               {rows.map(([lbl, cnt, color]) => (
-                <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950/80 px-2 py-0.5 text-slate-200">
+                <span class="ad-rx">
                   <span class={`inline-block w-2 h-2 rounded-full ${String(color)}`}></span>
                   <span>{lbl}: {Number(cnt).toLocaleString(numLocale)}</span>
                 </span>
@@ -366,14 +366,14 @@ const jsonLd = {
       })()}
 
       {timeline.length >= 2 && (
-        <section class="border-t border-slate-800 pt-5 space-y-3">
+        <section class="ad-sec">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-sm font-bold uppercase tracking-wider text-cyan-300">{isEn ? 'Time Machine (Review Scores by Year)' : 'Машина времени (оценки рецензий по годам)'}</h2>
             {trend != null && <span class="rounded border border-slate-700 bg-slate-950 px-2 py-0.5 text-[11px] font-mono text-slate-200">{isEn ? 'trend' : 'тренд'}: {Number(trend) >= 0 ? '+' : ''}{Number(trend).toFixed(2)}</span>}
           </div>
           <div class="flex flex-wrap gap-2">
             {timeline.map((pt: { year: number; mean: number; count: number }) => (
-              <div class="rounded-lg bg-slate-950/80 border border-slate-800 px-2.5 py-1.5 text-[11px] font-mono text-center">
+              <div class="ad-tl">
                 <div class="text-slate-400">{pt.year}</div>
                 <div class="text-cyan-300 font-bold">{Number(pt.mean).toFixed(2)}</div>
                 <div class="text-[9px] text-slate-400">n={pt.count}</div>
@@ -420,14 +420,14 @@ const jsonLd = {
       </section>
 
       {similarTitles.length > 0 && (
-        <section class="border-t border-slate-800 pt-5 space-y-3">
+        <section class="ad-sec">
           <h2 class="text-sm font-bold uppercase tracking-wider text-indigo-300">{isEn ? 'Similar by 5D Profile & Genres' : 'Похожие по 5D-профилю и жанрам'}</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
             {similarTitles.map((sim: any) => {
               const sResPoster = resolvePosterUrl(String(sim.poster || ''), basePrefix, import.meta.env.PROD);
               return (
-                <a href={`${basePrefix}${lp}/anime/${sim.mal_id || sim.id}/`} class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/70 hover:border-indigo-500/60 p-2.5 transition">
-                  {sResPoster && <img src={sResPoster} alt={sim.en} width="44" height="62" loading="lazy" class="w-11 h-[62px] shrink-0 rounded-lg object-cover border border-slate-700 bg-slate-900" referrerpolicy="no-referrer" onerror={`this.onerror=null;this.src="${svgFallbackDataUri}"`} />}
+                <a href={`${basePrefix}${lp}/anime/${sim.mal_id || sim.id}/`} class="ad-sim">
+                  {sResPoster && <img src={sResPoster} alt={sim.en} width="44" height="62" loading="lazy" class="ad-thumb" referrerpolicy="no-referrer" onerror={`this.onerror=null;this.src="${svgFallbackDataUri}"`} />}
                   <div class="min-w-0 flex-1">
                     <div class="text-xs font-bold text-slate-100 truncate">{sim.en}</div>
                     <div class="flex items-center gap-1.5 text-[10px] font-mono mt-0.5">
@@ -443,12 +443,12 @@ const jsonLd = {
       )}
 
       {readNextPicks.length > 0 && (
-        <section class="border-t border-slate-800 pt-5 space-y-3">
+        <section class="ad-sec">
           <h2 class="text-sm font-bold uppercase tracking-wider text-amber-300">{isEn ? 'What to Read Next (Reading Edition)' : 'Если понравилось это аниме — что почитать (Reading Edition)'}</h2>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {readNextPicks.map((rd: any) => (
-              <a href={`${basePrefix}${lp}/reading/${rd.id}/`} class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/70 hover:border-amber-500/60 p-2.5 transition">
-                {rd.poster && <img src={`${basePrefix}${rd.poster}`} alt={rd.en} width="44" height="62" loading="lazy" class="w-11 h-[62px] shrink-0 rounded-lg object-cover border border-slate-700 bg-slate-900" />}
+              <a href={`${basePrefix}${lp}/reading/${rd.id}/`} class="ad-rd">
+                {rd.poster && <img src={`${basePrefix}${rd.poster}`} alt={rd.en} width="44" height="62" loading="lazy" class="ad-thumb" />}
                 <div class="min-w-0 flex-1">
                   <div class="text-xs font-bold text-slate-100 truncate">{isEn ? rd.en : (rd.ru || rd.en)}</div>
                   <div class="flex items-center gap-1.5 text-[10px] font-mono mt-0.5">

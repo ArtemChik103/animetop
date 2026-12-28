@@ -1,0 +1,187 @@
+"""Generate 3 publication-ready 1200x675 dark-theme PNG charts for the v1.40 release post."""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+OUT_DIR = BASE_DIR / "docs" / "release_v140"
+
+
+def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    candidates = (
+        ["C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
+        if bold
+        else ["C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
+    )
+    for fp in candidates:
+        if os.path.exists(fp):
+            return ImageFont.truetype(fp, size)
+    return ImageFont.load_default()
+
+
+def _base_canvas(tag: str, title: str, subtitle: str, accent: tuple[int, int, int]) -> tuple[Image.Image, ImageDraw.ImageDraw]:
+    img = Image.new("RGB", (1200, 675), (9, 13, 22))
+    draw = ImageDraw.Draw(img)
+    draw.rounded_rectangle([28, 28, 1172, 647], radius=24, fill=(15, 23, 42), outline=(51, 65, 85), width=2)
+    draw.rounded_rectangle([60, 28, 1140, 36], radius=4, fill=accent)
+    draw.text((64, 62), tag, font=_font(20, True), fill=accent)
+    t_size = 40
+    t_font = _font(t_size, True)
+    while t_size > 26 and draw.textlength(title, font=t_font) > 1072:
+        t_size -= 2
+        t_font = _font(t_size, True)
+    draw.text((64, 98), title, font=t_font, fill=(248, 250, 252))
+    draw.text((64, 152), subtitle, font=_font(22), fill=(148, 163, 184))
+    draw.text((64, 608), "AnimeTop Honest CQI v1.40  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
+    return img, draw
+
+
+def build_mal_sort_bias_chart() -> None:
+    anime = json.loads((BASE_DIR / "public" / "data" / "mal_sort_bias_report.json").read_text(encoding="utf-8"))
+    reading = json.loads((BASE_DIR / "public" / "data" / "reading_mal_sort_bias_report.json").read_text(encoding="utf-8"))
+    img, draw = _base_canvas(
+        "MYANIMELIST REVIEW SORT BIAS AUDIT",
+        "sort=suggested vs sort=newest Dispersion vs MAL",
+        f"Anime (n={anime['n_paired_capped_titles']}) std {anime['std_reduction_pct']}%  •  Reading (n={reading['n_paired_capped_titles']}) std {reading['std_reduction_pct']}%",
+        (56, 189, 248),
+    )
+
+    # Dumbbell plot for 6 spotlights (scale 4.0 .. 9.6)
+    examples = [
+        ("FLCL (Anime)", 5.70, 7.85, 8.04),
+        ("Toradora! (Anime)", 5.80, 7.25, 8.03),
+        ("Frieren (Anime)", 6.40, 7.45, 9.24),
+        ("Berserk (Manga)", 6.15, 8.45, 9.46),
+        ("Solo Leveling (Manhwa)", 4.35, 6.15, 8.54),
+        ("Vinland Saga (Manga)", 7.30, 9.05, 9.09),
+    ]
+    x0, x1 = 360, 1110
+    sx = lambda v: int(x0 + ((v - 4.0) / 5.7) * (x1 - x0))
+    for tick in (4, 5, 6, 7, 8, 9):
+        tx = sx(tick)
+        draw.line([(tx, 215), (tx, 540)], fill=(30, 41, 59), width=1)
+        draw.text((tx - 6, 548), str(tick), font=_font(16), fill=(100, 116, 139))
+
+    for idx, (label, sug, new, mal) in enumerate(examples):
+        y = 245 + idx * 50
+        draw.text((64, y - 12), label, font=_font(22, True), fill=(226, 232, 240))
+        draw.line([(sx(sug), y), (sx(new), y)], fill=(52, 211, 153), width=6)
+        draw.ellipse([sx(sug) - 10, y - 10, sx(sug) + 10, y + 10], fill=(251, 113, 133))
+        draw.ellipse([sx(new) - 10, y - 10, sx(new) + 10, y + 10], fill=(52, 211, 153))
+        draw.rectangle([sx(mal) - 4, y - 14, sx(mal) + 4, y + 14], fill=(251, 191, 36))
+        draw.text((sx(sug) - 46, y - 28), f"{sug:.2f}", font=_font(15), fill=(251, 113, 133))
+        draw.text((sx(new) - 16, y + 14), f"{new:.2f}", font=_font(15), fill=(52, 211, 153))
+
+    # Legend
+    draw.ellipse([760, 608, 774, 622], fill=(251, 113, 133))
+    draw.text((782, 605), "suggested", font=_font(16), fill=(203, 213, 225))
+    draw.ellipse([885, 608, 899, 622], fill=(52, 211, 153))
+    draw.text((907, 605), "newest", font=_font(16), fill=(203, 213, 225))
+    draw.rectangle([995, 606, 1005, 624], fill=(251, 191, 36))
+    draw.text((1014, 605), "MAL score", font=_font(16), fill=(203, 213, 225))
+
+    img.save(OUT_DIR / "01_mal_sort_bias.png", optimize=True)
+
+
+def build_arbitration_chart() -> None:
+    arb = json.loads((BASE_DIR / "public" / "data" / "absa_arbitration_report.json").read_text(encoding="utf-8"))
+    tb = arb["tie_break_vote"]
+    vr = arb["validity_vs_rev_adj"]
+    ve = arb["validity_vs_east_z"]
+    img, draw = _base_canvas(
+        "3-MODEL BLIND ARBITRATION  •  openai/gpt-oss-120b",
+        f"Tie-Breaking {arb['anime_arbitrated']} Disputed Anime (|Qwen − Gemini| > 1.5)",
+        f"Votes: Gemini {tb['closer_to_gemini']} vs Qwen {tb['closer_to_qwen']} ({tb['exact_tie']} ties)  •  Full catalog keeps balanced 50/50",
+        (244, 63, 94),
+    )
+
+    # Top bar: vote split
+    tot = max(1, tb["closer_to_gemini"] + tb["closer_to_qwen"] + tb["exact_tie"])
+    bx, by, bw, bh = 64, 228, 1072, 62
+    gw = int(bw * tb["closer_to_gemini"] / tot)
+    qw = int(bw * tb["closer_to_qwen"] / tot)
+    draw.rounded_rectangle([bx, by, bx + gw, by + bh], radius=12, fill=(16, 185, 129))
+    draw.rounded_rectangle([bx + gw + 4, by, bx + gw + qw, by + bh], radius=12, fill=(245, 158, 11))
+    draw.text((bx + 24, by + 16), f"Gemini closer: {tb['closer_to_gemini']} ({100*tb['closer_to_gemini']/tot:.1f}%)", font=_font(26, True), fill=(9, 13, 22))
+    draw.text((bx + gw + 24, by + 16), f"Qwen closer: {tb['closer_to_qwen']} ({100*tb['closer_to_qwen']/tot:.1f}%)", font=_font(26, True), fill=(9, 13, 22))
+
+    # Left panel: vs rev_adj
+    draw.rounded_rectangle([64, 330, 582, 570], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+    draw.text((88, 352), f"Spearman ρ vs rev_adj (n={vr['n']})", font=_font(21, True), fill=(226, 232, 240))
+    bars_l = [("Qwen", vr["rho_qwen"], (251, 113, 133)), ("Gemini", vr["rho_gemini"], (52, 211, 153)), ("Arbiter", vr["rho_arbiter"], (56, 189, 248)), ("2M Mean", vr["rho_2m_mean"], (129, 140, 248))]
+    for i, (lbl, val, col) in enumerate(bars_l):
+        y = 402 + i * 40
+        draw.text((88, y), lbl, font=_font(18, True), fill=(203, 213, 225))
+        zero_x = 260
+        px = int(zero_x + val * 1100)
+        draw.line([(zero_x, 396), (zero_x, 552)], fill=(71, 85, 105), width=2)
+        draw.rounded_rectangle([min(zero_x, px), y + 2, max(zero_x, px), y + 24], radius=5, fill=col)
+        draw.text((488, y), f"{val:+.4f}", font=_font(18, True), fill=col)
+
+    # Right panel: vs east_z
+    draw.rounded_rectangle([618, 330, 1136, 570], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+    draw.text((642, 352), f"Spearman ρ vs east_z (n={ve['n']})", font=_font(21, True), fill=(226, 232, 240))
+    bars_r = [("2M Mean", ve["rho_2m_mean"], (52, 211, 153)), ("3M Median", ve["rho_3m_median"], (129, 140, 248)), ("Arbiter", ve["rho_arbiter"], (251, 191, 36))]
+    for i, (lbl, val, col) in enumerate(bars_r):
+        y = 412 + i * 50
+        draw.text((642, y), lbl, font=_font(18, True), fill=(203, 213, 225))
+        bar_w = max(8, int((val / 0.45) * 240))
+        draw.rounded_rectangle([768, y + 2, 768 + bar_w, y + 26], radius=6, fill=col)
+        draw.text((1026, y), f"{val:+.4f}", font=_font(18, True), fill=col)
+
+    img.save(OUT_DIR / "02_absa_3m_arbitration.png", optimize=True)
+
+
+def build_cross_corpus_chart() -> None:
+    cc = json.loads((BASE_DIR / "public" / "data" / "reading_absa_cross_corpus_calibration.json").read_text(encoding="utf-8"))
+    v = cc["validity_vs_cqi_delta"]
+    img, draw = _base_canvas(
+        "CROSS-CORPUS CALIBRATION  •  READING → ANIME",
+        f"Raw LLM Penalizes Anime by {cc['global_raw_offset_anime_minus_source']:+.3f} vs Real CQI Δ {cc['global_mean_cqi_adaptation_delta']:+.3f}",
+        f"Within-corpus z-alignment doubles correlation with true Adaptation Δ (n={cc['n_paired_titles']} pairs, {cc['n_axis_observations']} axis obs)",
+        (245, 158, 11),
+    )
+
+    # Left: Per-axis raw offset
+    draw.rounded_rectangle([64, 228, 608, 560], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+    draw.text((88, 250), "Paired Offset (Anime − Source raw)", font=_font(21, True), fill=(226, 232, 240))
+    axes = list(cc["per_axis"].items())
+    for i, (k, d) in enumerate(axes):
+        y = 308 + i * 58
+        lbl = k.replace("_vs_", " → ").replace("_", " ").title()
+        val = float(d["paired_mean_anime_minus_source"])
+        draw.text((88, y), lbl, font=_font(18, True), fill=(203, 213, 225))
+        bw = int(min(1.8, abs(val)) / 1.8 * 210)
+        draw.rounded_rectangle([320, y + 2, 320 + bw, y + 26], radius=6, fill=(251, 113, 133))
+        draw.text((536, y), f"{val:+.2f}", font=_font(18, True), fill=(251, 113, 133))
+
+    # Right: Validity jump rho raw -> z
+    draw.rounded_rectangle([640, 228, 1136, 560], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+    draw.text((666, 250), "Correlation with CQI Adaptation Δ", font=_font(21, True), fill=(226, 232, 240))
+    r_raw = float(v["rho_raw_axis_delta"])
+    r_z = float(v["rho_within_corpus_z_delta"])
+    for idx, (lbl, val, col) in enumerate([("Raw Axis Δ", r_raw, (148, 163, 184)), ("Z-aligned Δ", r_z, (52, 211, 153))]):
+        bx = 735 + idx * 195
+        bh = int((val / 0.40) * 195)
+        draw.rounded_rectangle([bx, 495 - bh, bx + 115, 495], radius=10, fill=col)
+        draw.text((bx + 12, 456 - bh), f"ρ={val:.3f}", font=_font(22, True), fill=col)
+        draw.text((bx - 2, 510), lbl, font=_font(18, True), fill=(226, 232, 240))
+
+    img.save(OUT_DIR / "03_reading_vs_anime_z.png", optimize=True)
+
+
+def main() -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    build_mal_sort_bias_chart()
+    build_arbitration_chart()
+    build_cross_corpus_chart()
+    print(f"[OK] Generated 3 release PNG charts in {OUT_DIR}")
+
+
+if __name__ == "__main__":
+    main()

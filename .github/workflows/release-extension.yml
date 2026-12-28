@@ -31,7 +31,7 @@ jobs:
           ls -lh animetop-extension*.zip extension/animetop-honest-cqi.user.js
 
       - name: Upload extension build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: animetop-extension
           path: |
