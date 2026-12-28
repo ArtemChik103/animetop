@@ -1,27 +1,27 @@
 {
-  "total_titles": 1019,
+  "total_titles": 1021,
   "categories": {
     "manga": {
-      "count": 340,
-      "high": 309,
+      "count": 341,
+      "high": 310,
       "medium": 31,
       "low": 0,
-      "multi_platform": 340,
-      "with_ru": 312,
+      "multi_platform": 341,
+      "with_ru": 313,
       "with_anime": 207,
-      "mean_cqi_rank": 8.3344,
-      "median_cqi_rank": 8.295
+      "mean_cqi_rank": 8.3333,
+      "median_cqi_rank": 8.293
     },
     "light_novel": {
-      "count": 200,
-      "high": 121,
+      "count": 201,
+      "high": 122,
       "medium": 74,
       "low": 5,
-      "multi_platform": 195,
-      "with_ru": 154,
+      "multi_platform": 196,
+      "with_ru": 155,
       "with_anime": 106,
-      "mean_cqi_rank": 8.1172,
-      "median_cqi_rank": 8.1165
+      "mean_cqi_rank": 8.1137,
+      "median_cqi_rank": 8.115
     },
     "manhwa": {
       "count": 200,
@@ -30,7 +30,7 @@
       "low": 27,
       "multi_platform": 173,
       "with_ru": 132,
-      "with_anime": 4,
+      "with_anime": 5,
       "mean_cqi_rank": 8.0649,
       "median_cqi_rank": 8.055
     },
@@ -60,28 +60,28 @@
   "platform_correlations": [
     {
       "pair": "anilist vs shikimori",
-      "n": 628,
-      "spearman_rho": 0.9003
+      "n": 630,
+      "spearman_rho": 0.9005
     },
     {
       "pair": "anilist vs mangadex",
-      "n": 590,
-      "spearman_rho": 0.7324
+      "n": 591,
+      "spearman_rho": 0.7325
     },
     {
       "pair": "anilist vs bangumi",
-      "n": 564,
-      "spearman_rho": 0.3707
+      "n": 565,
+      "spearman_rho": 0.3737
     },
     {
       "pair": "shikimori vs mangadex",
-      "n": 391,
-      "spearman_rho": 0.6569
+      "n": 392,
+      "spearman_rho": 0.6572
     },
     {
       "pair": "shikimori vs bangumi",
-      "n": 519,
-      "spearman_rho": 0.4669
+      "n": 520,
+      "spearman_rho": 0.4692
     },
     {
       "pair": "mangadex vs bangumi",
@@ -90,9 +90,9 @@
     }
   ],
   "east_vs_west": {
-    "n_paired": 623,
-    "mean_east_minus_west_z": -0.2092,
-    "median_east_minus_west_z": -0.194,
+    "n_paired": 624,
+    "mean_east_minus_west_z": -0.2113,
+    "median_east_minus_west_z": -0.196,
     "largest_divergences": [
       {
         "id": "wn_168586",
@@ -157,48 +157,48 @@
     ]
   },
   "retention_audit": {
-    "n_with_drop_rate": 960,
-    "mean_drop_rate": 0.0562,
+    "n_with_drop_rate": 962,
+    "mean_drop_rate": 0.0563,
     "median_drop_rate": 0.0491,
-    "spearman_drop_vs_score": -0.4155
+    "spearman_drop_vs_score": -0.417
   },
   "adaptation_gap": {
-    "n_linked": 331,
-    "spearman_source_vs_anime": 0.4878,
-    "mean_anime_minus_source": -0.1723,
-    "median_anime_minus_source": -0.156,
-    "anime_better_count": 112,
-    "source_better_count": 219,
+    "n_linked": 332,
+    "spearman_source_vs_anime": 0.5032,
+    "mean_anime_minus_source": -0.1815,
+    "median_anime_minus_source": -0.1665,
+    "anime_better_count": 111,
+    "source_better_count": 221,
     "by_category": {
       "manga": {
         "n": 207,
-        "mean_anime_minus_source": -0.2063,
-        "median_anime_minus_source": -0.14,
-        "anime_better_pct": 33.3
+        "mean_anime_minus_source": -0.2227,
+        "median_anime_minus_source": -0.157,
+        "anime_better_pct": 31.4
       },
       "light_novel": {
         "n": 106,
-        "mean_anime_minus_source": -0.1239,
-        "median_anime_minus_source": -0.169,
-        "anime_better_pct": 34.0
+        "mean_anime_minus_source": -0.1172,
+        "median_anime_minus_source": -0.1775,
+        "anime_better_pct": 35.8
       },
       "manhwa": {
-        "n": 4,
-        "mean_anime_minus_source": -0.4423,
-        "median_anime_minus_source": -0.463,
+        "n": 5,
+        "mean_anime_minus_source": -0.4364,
+        "median_anime_minus_source": -0.459,
         "anime_better_pct": 0.0
       },
       "manhua": {
         "n": 2,
-        "mean_anime_minus_source": 0.1575,
-        "median_anime_minus_source": 0.1575,
+        "mean_anime_minus_source": 0.1645,
+        "median_anime_minus_source": 0.1645,
         "anime_better_pct": 100.0
       },
       "web_novel": {
         "n": 12,
-        "mean_anime_minus_source": 0.022,
-        "median_anime_minus_source": -0.105,
-        "anime_better_pct": 41.7
+        "mean_anime_minus_source": 0.009,
+        "median_anime_minus_source": -0.0325,
+        "anime_better_pct": 50.0
       }
     },
     "top_anime_upgrades": [
@@ -210,8 +210,8 @@
         "anime_mal_id": "820",
         "anime_en": "Legend of the Galactic Heroes",
         "source_cqi": 8.112,
-        "anime_cqi": 9.262,
-        "anime_minus_source": 1.15,
+        "anime_cqi": 9.11,
+        "anime_minus_source": 0.998,
         "status": "FINISHED",
         "confidence": "medium"
       },
@@ -222,9 +222,9 @@
         "cat": "light_novel",
         "anime_mal_id": "32281",
         "anime_en": "Your Name.",
-        "source_cqi": 8.05,
+        "source_cqi": 8.048,
         "anime_cqi": 8.732,
-        "anime_minus_source": 0.682,
+        "anime_minus_source": 0.684,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -248,9 +248,9 @@
         "cat": "light_novel",
         "anime_mal_id": "35247",
         "anime_en": "Owarimonogatari Second Season",
-        "source_cqi": 8.28,
-        "anime_cqi": 8.843,
-        "anime_minus_source": 0.563,
+        "source_cqi": 8.278,
+        "anime_cqi": 8.829,
+        "anime_minus_source": 0.551,
         "status": "FINISHED",
         "confidence": "medium"
       },
@@ -261,24 +261,11 @@
         "cat": "light_novel",
         "anime_mal_id": "17074",
         "anime_en": "Monogatari Series Second Season",
-        "source_cqi": 8.13,
-        "anime_cqi": 8.676,
-        "anime_minus_source": 0.546,
+        "source_cqi": 8.128,
+        "anime_cqi": 8.666,
+        "anime_minus_source": 0.538,
         "status": "FINISHED",
         "confidence": "medium"
-      },
-      {
-        "id": 30660,
-        "en": "The Rose of Versailles",
-        "ru": "Роза Версаля",
-        "cat": "manga",
-        "anime_mal_id": "338",
-        "anime_en": "Lady Oscar: The Rose of Versailles",
-        "source_cqi": 8.324,
-        "anime_cqi": 8.865,
-        "anime_minus_source": 0.541,
-        "status": "FINISHED",
-        "confidence": "high"
       },
       {
         "id": 143720,
@@ -287,9 +274,9 @@
         "cat": "light_novel",
         "anime_mal_id": "17074",
         "anime_en": "Monogatari Series Second Season",
-        "source_cqi": 8.171,
-        "anime_cqi": 8.676,
-        "anime_minus_source": 0.505,
+        "source_cqi": 8.169,
+        "anime_cqi": 8.666,
+        "anime_minus_source": 0.497,
         "status": "FINISHED",
         "confidence": "medium"
       },
@@ -300,11 +287,24 @@
         "cat": "light_novel",
         "anime_mal_id": "17074",
         "anime_en": "Monogatari Series Second Season",
-        "source_cqi": 8.184,
-        "anime_cqi": 8.676,
-        "anime_minus_source": 0.492,
+        "source_cqi": 8.181,
+        "anime_cqi": 8.666,
+        "anime_minus_source": 0.485,
         "status": "FINISHED",
         "confidence": "medium"
+      },
+      {
+        "id": 111258,
+        "en": "Bocchi the Rock!",
+        "ru": "Одинокий рокер!",
+        "cat": "manga",
+        "anime_mal_id": "47917",
+        "anime_en": "BOCCHI THE ROCK!",
+        "source_cqi": 8.208,
+        "anime_cqi": 8.653,
+        "anime_minus_source": 0.445,
+        "status": "RELEASING",
+        "confidence": "high"
       }
     ],
     "top_read_the_source": [
@@ -315,9 +315,9 @@
         "cat": "manga",
         "anime_mal_id": "3147",
         "anime_en": "Daigo of Fire Company",
-        "source_cqi": 8.168,
-        "anime_cqi": 6.047,
-        "anime_minus_source": -2.121,
+        "source_cqi": 8.167,
+        "anime_cqi": 5.967,
+        "anime_minus_source": -2.2,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -329,8 +329,8 @@
         "anime_mal_id": "1055",
         "anime_en": "BLAME! Ver.0.11",
         "source_cqi": 8.422,
-        "anime_cqi": 6.893,
-        "anime_minus_source": -1.529,
+        "anime_cqi": 7.141,
+        "anime_minus_source": -1.281,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -341,9 +341,9 @@
         "cat": "manga",
         "anime_mal_id": "2006",
         "anime_en": "Yu☆Gi☆Oh! (Movie)",
-        "source_cqi": 8.114,
-        "anime_cqi": 6.86,
-        "anime_minus_source": -1.254,
+        "source_cqi": 8.113,
+        "anime_cqi": 6.85,
+        "anime_minus_source": -1.263,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -355,8 +355,8 @@
         "anime_mal_id": "12067",
         "anime_en": "Samurai X Special",
         "source_cqi": 8.293,
-        "anime_cqi": 7.062,
-        "anime_minus_source": -1.231,
+        "anime_cqi": 7.137,
+        "anime_minus_source": -1.156,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -367,9 +367,35 @@
         "cat": "light_novel",
         "anime_mal_id": "4654",
         "anime_en": "A Certain Magical Index",
-        "source_cqi": 8.268,
-        "anime_cqi": 7.17,
-        "anime_minus_source": -1.098,
+        "source_cqi": 8.267,
+        "anime_cqi": 7.25,
+        "anime_minus_source": -1.017,
+        "status": "FINISHED",
+        "confidence": "high"
+      },
+      {
+        "id": 31461,
+        "en": "Sanctuary",
+        "ru": "Святилище",
+        "cat": "manga",
+        "anime_mal_id": "2698",
+        "anime_en": "Sanctuary",
+        "source_cqi": 8.163,
+        "anime_cqi": 7.153,
+        "anime_minus_source": -1.01,
+        "status": "FINISHED",
+        "confidence": "high"
+      },
+      {
+        "id": 30018,
+        "en": "Kodocha: Sana's Stage",
+        "ru": "Детская игрушка",
+        "cat": "manga",
+        "anime_mal_id": "3421",
+        "anime_en": "Kodomo no Omocha (OVA)",
+        "source_cqi": 8.277,
+        "anime_cqi": 7.273,
+        "anime_minus_source": -1.004,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -381,35 +407,9 @@
         "anime_mal_id": "2252",
         "anime_en": "Devilman",
         "source_cqi": 8.29,
-        "anime_cqi": 7.197,
-        "anime_minus_source": -1.093,
+        "anime_cqi": 7.352,
+        "anime_minus_source": -0.938,
         "status": "FINISHED",
-        "confidence": "high"
-      },
-      {
-        "id": 30018,
-        "en": "Kodocha: Sana's Stage",
-        "ru": "Детская игрушка",
-        "cat": "manga",
-        "anime_mal_id": "3421",
-        "anime_en": "Kodomo no Omocha (OVA)",
-        "source_cqi": 8.278,
-        "anime_cqi": 7.275,
-        "anime_minus_source": -1.003,
-        "status": "FINISHED",
-        "confidence": "high"
-      },
-      {
-        "id": 46765,
-        "en": "Kingdom",
-        "ru": "Царство",
-        "cat": "manga",
-        "anime_mal_id": "12031",
-        "anime_en": "Kingdom",
-        "source_cqi": 8.592,
-        "anime_cqi": 7.644,
-        "anime_minus_source": -0.948,
-        "status": "RELEASING",
         "confidence": "high"
       }
     ]

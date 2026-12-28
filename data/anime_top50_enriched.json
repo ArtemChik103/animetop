@@ -2051,21 +2051,21 @@
       }
     ],
     "timeline_trend": 0.45,
-    "cqi": 8.701,
-    "cqi_rank": 8.693,
-    "cqi_lcb": 8.663,
+    "cqi": 8.703,
+    "cqi_rank": 8.695,
+    "cqi_lcb": 8.665,
     "ci_95": [
-      8.663,
-      8.739
+      8.665,
+      8.741
     ],
-    "calibrated_base": 8.41,
+    "calibrated_base": 8.412,
     "rev_adj": -0.0,
     "ret_adj": 0.0,
     "cooling_drift": 0.0,
     "sigma_age": 0.0,
     "se_total": 0.0192,
     "age_months": 56.0,
-    "delta": 0.061,
+    "delta": 0.063,
     "cross_sigma": 1.852,
     "aspects": {
       "plot": 7.34,
@@ -2123,13 +2123,13 @@
         6.0,
         10.0
       ],
-      "margin_95": 2.36,
+      "margin_95": 2.37,
       "coverage_guaranteed": false,
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        8.663,
-        8.739
+        8.665,
+        8.741
       ]
     },
     "cultural": {
@@ -2138,15 +2138,15 @@
       "bangumi": 7.2,
       "anidb": null,
       "filmarks": 4.4,
-      "cri": 0.289,
-      "mean_z": 1.341,
+      "cri": 0.29,
+      "mean_z": 1.342,
       "status": "Высокий консенсус",
       "badge": "Высокий консенсус",
       "z_scores": {
         "mal": 1.39,
         "anilist": 1.365,
         "bangumi": 0.9,
-        "filmarks": 1.711
+        "filmarks": 1.713
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -2159,7 +2159,7 @@
         "anidb"
       ],
       "z_west": 1.7964,
-      "z_east": 1.1899,
+      "z_east": 1.1908,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -2255,18 +2255,18 @@
     "peak_adj": 0.1782,
     "preset_scores": {
       "curator": {
-        "cqi": 8.701,
-        "cqi_rank": 8.693,
-        "delta": 0.061,
+        "cqi": 8.703,
+        "cqi_rank": 8.695,
+        "delta": 0.063,
         "ci_95": [
-          8.663,
-          8.739
+          8.665,
+          8.741
         ],
-        "calibrated_base": 8.41,
+        "calibrated_base": 8.412,
         "west_share": 0.35,
         "east_share": 0.65,
         "rev_adj": -0.0,
-        "rev_adj_raw": -0.0467,
+        "rev_adj_raw": -0.0469,
         "rev_shrink_w": 0.0006,
         "ret_adj": 0.0,
         "passion_adj": 0.1375,
@@ -2355,19 +2355,19 @@
         "se_total": 0.0192
       }
     },
-    "rev_adj_raw": -0.0467,
+    "rev_adj_raw": -0.0469,
     "rev_shrink_w": 0.0006,
     "niche_adj": 0.088,
     "curatorial_adj": 0.2909,
     "curatorial_compression": -0.1128,
     "edt": {
       "expectation_e": 7.68,
-      "perceived_p": 8.701,
-      "disconfirmation_d": 1.021,
-      "disconfirmation_z": 2.395,
+      "perceived_p": 8.703,
+      "disconfirmation_d": 1.023,
+      "disconfirmation_z": 2.401,
       "edt_regime": "POSITIVE_DISCONFIRMATION",
       "edt_delta": 0.2,
-      "edt_score": 8.901,
+      "edt_score": 8.903,
       "status_badge": "Скрытый триумф (Топ-12% сверх ожиданий)",
       "delight_index": 0.84
     },
@@ -2384,7 +2384,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 8.64,
-      "final_cqi": 8.701,
+      "final_cqi": 8.703,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -2395,50 +2395,50 @@
         },
         {
           "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": -0.23,
-          "running_total": 8.41,
+          "impact": -0.228,
+          "running_total": 8.412,
           "type": "negative",
           "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, filmarks)"
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.138,
-          "running_total": 8.547,
+          "running_total": 8.55,
           "type": "positive",
           "description": "Избранное: 16.0% сверх нормы для аудитории корня и балла (Z = +2.21)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.178,
-          "running_total": 8.726,
+          "running_total": 8.728,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +18.0 п.п. (Z = +5.31)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": 0.088,
-          "running_total": 8.814,
+          "running_total": 8.816,
           "type": "positive",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 13,631)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.113,
-          "running_total": 8.701,
+          "running_total": 8.703,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.701,
-          "running_total": 8.701,
+          "impact": 8.703,
+          "running_total": 8.703,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.701 (Ранг-скор: 8.693)"
+          "description": "Честная точечная оценка качества: 8.703 (Ранг-скор: 8.695)"
         }
       ]
     },
     "topology": {
-      "x": -64.91,
+      "x": -64.92,
       "y": -4.96,
       "z": -0.98,
       "cluster_id": "polarized_battleground",
@@ -4143,7 +4143,7 @@
       "bangumi": 7.7,
       "anidb": 8.58,
       "filmarks": 4.1,
-      "cri": 0.291,
+      "cri": 0.29,
       "mean_z": 1.462,
       "status": "Высокий консенсус",
       "badge": "Высокий консенсус",
@@ -4152,7 +4152,7 @@
         "anilist": 1.791,
         "bangumi": 1.217,
         "anidb": 1.396,
-        "filmarks": 1.1
+        "filmarks": 1.101
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -4164,7 +4164,7 @@
       ],
       "missing_platforms": [],
       "z_west": 2.9066,
-      "z_east": 1.2415,
+      "z_east": 1.2416,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -4466,7 +4466,7 @@
     },
     "topology": {
       "x": -72.28,
-      "y": -15.14,
+      "y": -15.15,
       "z": -19.79,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
@@ -5208,7 +5208,7 @@
       "bangumi": 8.0,
       "anidb": 9.03,
       "filmarks": 4.2,
-      "cri": 0.097,
+      "cri": 0.096,
       "mean_z": 1.426,
       "status": "Высокий консенсус",
       "badge": "Высокий консенсус",
@@ -5217,7 +5217,7 @@
         "anilist": 1.415,
         "bangumi": 1.407,
         "anidb": 1.601,
-        "filmarks": 1.304
+        "filmarks": 1.305
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -5229,7 +5229,7 @@
       ],
       "missing_platforms": [],
       "z_west": 1.8549,
-      "z_east": 1.4394,
+      "z_east": 1.4397,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -5531,7 +5531,7 @@
     },
     "topology": {
       "x": -69.4,
-      "y": -14.23,
+      "y": -14.24,
       "z": -25.07,
       "cluster_id": "hype_blockbusters",
       "cluster_name": "Мейнстрим-блокбастеры 🔥",
@@ -6099,7 +6099,7 @@
       "bangumi": 8.1,
       "anidb": 8.31,
       "filmarks": 4.3,
-      "cri": 0.113,
+      "cri": 0.114,
       "mean_z": 1.351,
       "status": "Высокий консенсус",
       "badge": "Высокий консенсус",
@@ -6108,7 +6108,7 @@
         "anilist": 1.261,
         "bangumi": 1.47,
         "anidb": 1.272,
-        "filmarks": 1.507
+        "filmarks": 1.509
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -6120,7 +6120,7 @@
       ],
       "missing_platforms": [],
       "z_west": 1.5323,
-      "z_east": 1.4202,
+      "z_east": 1.4207,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -6274,11 +6274,11 @@
           8.372,
           9.014
         ],
-        "calibrated_base": 8.464,
+        "calibrated_base": 8.465,
         "west_share": 0.4,
         "east_share": 0.6,
-        "rev_adj": 0.2567,
-        "rev_adj_raw": 0.2567,
+        "rev_adj": 0.2563,
+        "rev_adj_raw": 0.2563,
         "rev_shrink_w": 1.0,
         "ret_adj": 0.023,
         "passion_adj": 0.0324,
@@ -6287,7 +6287,7 @@
         "curatorial_adj": -0.0061,
         "curatorial_compression": 0.0,
         "b_seq": 0.016,
-        "cooling_drift": 0.029,
+        "cooling_drift": 0.0291,
         "sigma_age": 0.1637,
         "se_total": 0.1638
       },
@@ -7484,21 +7484,21 @@
       }
     ],
     "timeline_trend": -1.5,
-    "cqi": 8.356,
-    "cqi_rank": 8.355,
-    "cqi_lcb": 8.349,
+    "cqi": 8.357,
+    "cqi_rank": 8.356,
+    "cqi_lcb": 8.35,
     "ci_95": [
-      8.349,
-      8.363
+      8.35,
+      8.364
     ],
-    "calibrated_base": 8.233,
-    "rev_adj": 0.0359,
+    "calibrated_base": 8.234,
+    "rev_adj": 0.0358,
     "ret_adj": -0.1423,
     "cooling_drift": 0.0,
     "sigma_age": 0.0,
     "se_total": 0.0037,
     "age_months": 371.0,
-    "delta": 0.176,
+    "delta": 0.177,
     "cross_sigma": 1.522,
     "aspects": {
       "plot": 7.61,
@@ -7561,8 +7561,8 @@
       "empirical_coverage": 0.969,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        8.349,
-        8.363
+        8.35,
+        8.364
       ]
     },
     "cultural": {
@@ -7571,7 +7571,7 @@
       "bangumi": 7.5,
       "anidb": 7.49,
       "filmarks": 4.2,
-      "cri": 0.154,
+      "cri": 0.155,
       "mean_z": 1.028,
       "status": "Высокий интерес",
       "badge": "Одобрение аудитории",
@@ -7580,7 +7580,7 @@
         "anilist": 0.934,
         "bangumi": 1.09,
         "anidb": 0.898,
-        "filmarks": 1.304
+        "filmarks": 1.305
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -7592,7 +7592,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.9701,
-      "z_east": 1.0861,
+      "z_east": 1.0864,
       "west_share": 0.33,
       "east_share": 0.67
     },
@@ -7689,18 +7689,18 @@
     "peak_adj": 0.1352,
     "preset_scores": {
       "curator": {
-        "cqi": 8.356,
-        "cqi_rank": 8.355,
-        "delta": 0.176,
+        "cqi": 8.357,
+        "cqi_rank": 8.356,
+        "delta": 0.177,
         "ci_95": [
-          8.349,
-          8.363
+          8.35,
+          8.364
         ],
-        "calibrated_base": 8.233,
+        "calibrated_base": 8.234,
         "west_share": 0.33,
         "east_share": 0.67,
-        "rev_adj": 0.0359,
-        "rev_adj_raw": 0.1904,
+        "rev_adj": 0.0358,
+        "rev_adj_raw": 0.1902,
         "rev_shrink_w": 0.1884,
         "ret_adj": -0.1423,
         "passion_adj": 0.1315,
@@ -7789,19 +7789,19 @@
         "se_total": 0.0037
       }
     },
-    "rev_adj_raw": 0.1904,
+    "rev_adj_raw": 0.1902,
     "rev_shrink_w": 0.1884,
     "niche_adj": 0.0039,
     "curatorial_adj": 0.229,
     "curatorial_compression": -0.0416,
     "edt": {
       "expectation_e": 8.15,
-      "perceived_p": 8.356,
-      "disconfirmation_d": 0.206,
-      "disconfirmation_z": 0.02,
+      "perceived_p": 8.357,
+      "disconfirmation_d": 0.207,
+      "disconfirmation_z": 0.023,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 8.356,
+      "edt_score": 8.357,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -7818,7 +7818,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 8.18,
-      "final_cqi": 8.356,
+      "final_cqi": 8.357,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -7829,15 +7829,15 @@
         },
         {
           "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": 0.053,
-          "running_total": 8.233,
+          "impact": 0.054,
+          "running_total": 8.234,
           "type": "positive",
           "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, anidb, filmarks)"
         },
         {
           "feature": "Сигнал рецензий (Student-t IRLS)",
           "impact": 0.036,
-          "running_total": 8.269,
+          "running_total": 8.27,
           "type": "positive",
           "description": "Центрированный сдвиг по 89 отзывам с Empirical Bayes сжатием"
         },
@@ -7851,37 +7851,37 @@
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.132,
-          "running_total": 8.258,
+          "running_total": 8.259,
           "type": "positive",
           "description": "Избранное: 16.3% сверх нормы для аудитории корня и балла (Z = +2.04)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.135,
-          "running_total": 8.393,
+          "running_total": 8.394,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +6.2 п.п. (Z = +1.95)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": 0.004,
-          "running_total": 8.397,
+          "running_total": 8.398,
           "type": "positive",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 82,647)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
-          "impact": -0.042,
-          "running_total": 8.356,
+          "impact": -0.041,
+          "running_total": 8.357,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.356,
-          "running_total": 8.356,
+          "impact": 8.357,
+          "running_total": 8.357,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.356 (Ранг-скор: 8.355)"
+          "description": "Честная точечная оценка качества: 8.357 (Ранг-скор: 8.356)"
         }
       ]
     },
@@ -8740,7 +8740,7 @@
       "anidb": 7.59,
       "filmarks": 4.3,
       "cri": 0.36,
-      "mean_z": 1.256,
+      "mean_z": 1.257,
       "status": "Высокий консенсус",
       "badge": "Высокий консенсус",
       "z_scores": {
@@ -8748,7 +8748,7 @@
         "anilist": 1.605,
         "bangumi": 0.71,
         "anidb": 0.944,
-        "filmarks": 1.507
+        "filmarks": 1.509
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -8760,7 +8760,7 @@
       ],
       "missing_platforms": [],
       "z_west": 2.2192,
-      "z_east": 0.9797,
+      "z_east": 0.9802,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -10587,7 +10587,7 @@
         "anilist": 1.163,
         "bangumi": 1.344,
         "anidb": 1.113,
-        "filmarks": 1.304
+        "filmarks": 1.305
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -10599,7 +10599,7 @@
       ],
       "missing_platforms": [],
       "z_west": 1.2999,
-      "z_east": 1.2645,
+      "z_east": 1.2648,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -12231,7 +12231,7 @@
         "anilist": 0.939,
         "bangumi": 1.47,
         "anidb": 0.707,
-        "filmarks": 1.1
+        "filmarks": 1.101
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -12243,7 +12243,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.8974,
-      "z_east": 1.1487,
+      "z_east": 1.1489,
       "west_share": 0.31,
       "east_share": 0.69
     },
@@ -14085,21 +14085,21 @@
         "count": 20
       }
     ],
-    "cqi": 8.324,
-    "cqi_rank": 8.265,
-    "cqi_lcb": 8.033,
+    "cqi": 8.322,
+    "cqi_rank": 8.263,
+    "cqi_lcb": 8.031,
     "ci_95": [
-      8.033,
-      8.615
+      8.031,
+      8.613
     ],
-    "calibrated_base": 8.162,
-    "rev_adj": 0.0033,
+    "calibrated_base": 8.16,
+    "rev_adj": 0.0034,
     "ret_adj": 0.0024,
-    "cooling_drift": 0.013,
+    "cooling_drift": 0.0129,
     "sigma_age": 0.1482,
     "se_total": 0.1483,
     "age_months": 3.0,
-    "delta": -0.106,
+    "delta": -0.108,
     "cross_sigma": 1.383,
     "aspects": {
       "plot": 7.25,
@@ -14162,8 +14162,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        8.033,
-        8.615
+        8.031,
+        8.613
       ]
     },
     "cultural": {
@@ -14172,7 +14172,7 @@
       "bangumi": 7.3,
       "anidb": 6.93,
       "filmarks": 3.7,
-      "cri": 0.35,
+      "cri": 0.351,
       "mean_z": 0.857,
       "status": "Высокий интерес",
       "badge": "Одобрение аудитории",
@@ -14181,7 +14181,7 @@
         "anilist": 1.218,
         "bangumi": 0.964,
         "anidb": 0.643,
-        "filmarks": 0.287
+        "filmarks": 0.285
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -14193,7 +14193,7 @@
       ],
       "missing_platforms": [],
       "z_west": 1.4307,
-      "z_east": 0.6981,
+      "z_east": 0.6976,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -14282,45 +14282,45 @@
       0.5,
       0.6
     ],
-    "cult_residual": 0.7979,
-    "passion_z": 1.436,
-    "passion_adj": 0.1032,
+    "cult_residual": 0.7983,
+    "passion_z": 1.437,
+    "passion_adj": 0.1033,
     "peak_excess": 0.0198,
     "peak_z": 0.729,
     "peak_adj": 0.0629,
     "preset_scores": {
       "curator": {
-        "cqi": 8.324,
-        "cqi_rank": 8.265,
-        "delta": -0.106,
+        "cqi": 8.322,
+        "cqi_rank": 8.263,
+        "delta": -0.108,
         "ci_95": [
-          8.033,
-          8.615
+          8.031,
+          8.613
         ],
-        "calibrated_base": 8.162,
+        "calibrated_base": 8.16,
         "west_share": 0.35,
         "east_share": 0.65,
-        "rev_adj": 0.0033,
-        "rev_adj_raw": 0.0284,
+        "rev_adj": 0.0034,
+        "rev_adj_raw": 0.0288,
         "rev_shrink_w": 0.1176,
         "ret_adj": 0.0024,
-        "passion_adj": 0.1032,
+        "passion_adj": 0.1033,
         "peak_adj": 0.0629,
         "niche_adj": 0.0172,
-        "curatorial_adj": 0.1689,
+        "curatorial_adj": 0.169,
         "curatorial_compression": -0.0144,
         "b_seq": 0.0,
-        "cooling_drift": 0.013,
+        "cooling_drift": 0.0129,
         "sigma_age": 0.1482,
         "se_total": 0.1483
       },
       "critics": {
-        "cqi": 8.318,
-        "cqi_rank": 8.274,
-        "delta": -0.112,
+        "cqi": 8.319,
+        "cqi_rank": 8.275,
+        "delta": -0.111,
         "ci_95": [
-          8.027,
-          8.609
+          8.028,
+          8.61
         ],
         "calibrated_base": 8.1,
         "west_share": 0.25,
@@ -14329,10 +14329,10 @@
         "rev_adj_raw": 0.059,
         "rev_shrink_w": 0.343,
         "ret_adj": 0.0024,
-        "passion_adj": 0.1259,
+        "passion_adj": 0.126,
         "peak_adj": 0.0767,
         "niche_adj": 0.0196,
-        "curatorial_adj": 0.2036,
+        "curatorial_adj": 0.2037,
         "curatorial_compression": -0.0187,
         "b_seq": 0.0,
         "cooling_drift": 0.0078,
@@ -14354,10 +14354,10 @@
         "rev_adj_raw": 0.0493,
         "rev_shrink_w": 1.0,
         "ret_adj": 0.0024,
-        "passion_adj": 0.0877,
+        "passion_adj": 0.0878,
         "peak_adj": 0.0535,
         "niche_adj": 0.0147,
-        "curatorial_adj": 0.1432,
+        "curatorial_adj": 0.1433,
         "curatorial_compression": -0.0127,
         "b_seq": 0.0,
         "cooling_drift": 0.0118,
@@ -14365,18 +14365,18 @@
         "se_total": 0.1483
       },
       "hall_of_fame": {
-        "cqi": 8.231,
-        "cqi_rank": 8.046,
-        "delta": -0.199,
+        "cqi": 8.23,
+        "cqi_rank": 8.045,
+        "delta": -0.2,
         "ci_95": [
-          7.94,
-          8.522
+          7.939,
+          8.521
         ],
-        "calibrated_base": 8.242,
+        "calibrated_base": 8.241,
         "west_share": 0.5,
         "east_share": 0.5,
         "rev_adj": 0.0005,
-        "rev_adj_raw": 0.0041,
+        "rev_adj_raw": 0.0042,
         "rev_shrink_w": 0.1176,
         "ret_adj": 0.0024,
         "passion_adj": 0.0,
@@ -14385,24 +14385,24 @@
         "curatorial_adj": 0.0,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
-        "cooling_drift": 0.0139,
+        "cooling_drift": 0.0138,
         "sigma_age": 0.1482,
         "se_total": 0.1483
       }
     },
-    "rev_adj_raw": 0.0284,
+    "rev_adj_raw": 0.0288,
     "rev_shrink_w": 0.1176,
     "niche_adj": 0.0172,
-    "curatorial_adj": 0.1689,
+    "curatorial_adj": 0.169,
     "curatorial_compression": -0.0144,
     "edt": {
       "expectation_e": 7.95,
-      "perceived_p": 8.324,
-      "disconfirmation_d": 0.374,
-      "disconfirmation_z": 0.51,
+      "perceived_p": 8.322,
+      "disconfirmation_d": 0.372,
+      "disconfirmation_z": 0.504,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 8.324,
+      "edt_score": 8.322,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -14419,7 +14419,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 8.43,
-      "final_cqi": 8.324,
+      "final_cqi": 8.322,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -14430,71 +14430,71 @@
         },
         {
           "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": -0.268,
-          "running_total": 8.162,
+          "impact": -0.27,
+          "running_total": 8.16,
           "type": "negative",
           "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, anidb, filmarks)"
         },
         {
           "feature": "Сигнал рецензий (Student-t IRLS)",
           "impact": 0.003,
-          "running_total": 8.165,
+          "running_total": 8.163,
           "type": "positive",
           "description": "Центрированный сдвиг по 35 отзывам с Empirical Bayes сжатием"
         },
         {
           "feature": "Удержание аудитории (Статусы)",
           "impact": 0.002,
-          "running_total": 8.168,
+          "running_total": 8.166,
           "type": "positive",
           "description": "Дожитие 92.3% относительно нормы формата"
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.103,
-          "running_total": 8.271,
+          "running_total": 8.269,
           "type": "positive",
           "description": "Избранное: 11.3% сверх нормы для аудитории корня и балла (Z = +1.44)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.063,
-          "running_total": 8.334,
+          "running_total": 8.332,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +2.0 п.п. (Z = +0.73)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": 0.017,
-          "running_total": 8.351,
+          "running_total": 8.349,
           "type": "positive",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 60,808)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.014,
-          "running_total": 8.337,
+          "running_total": 8.335,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Поправка на возраст / остывание",
           "impact": -0.013,
-          "running_total": 8.324,
+          "running_total": 8.322,
           "type": "negative",
           "description": "Эмпирическое остывание нового релиза (возраст 3.0 мес.)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.324,
-          "running_total": 8.324,
+          "impact": 8.322,
+          "running_total": 8.322,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.324 (Ранг-скор: 8.265)"
+          "description": "Честная точечная оценка качества: 8.322 (Ранг-скор: 8.263)"
         }
       ]
     },
     "topology": {
-      "x": -72.98,
+      "x": -72.95,
       "y": -4.15,
       "z": -14.55,
       "cluster_id": "evergreen_comfort",
@@ -15076,7 +15076,7 @@
       ]
     },
     "topology": {
-      "x": -59.92,
+      "x": -59.93,
       "y": -0.91,
       "z": -0.89,
       "cluster_id": "polarized_battleground",
@@ -17668,7 +17668,7 @@
       ]
     },
     "topology": {
-      "x": -52.12,
+      "x": -52.11,
       "y": -8.72,
       "z": -17.25,
       "cluster_id": "evergreen_comfort",
@@ -19511,7 +19511,7 @@
         "anilist": 0.934,
         "bangumi": 0.647,
         "anidb": 0.834,
-        "filmarks": 0.694
+        "filmarks": 0.693
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -19523,7 +19523,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.9568,
-      "z_east": 0.7149,
+      "z_east": 0.7147,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -20289,7 +20289,7 @@
         "anilist": 0.802,
         "bangumi": 1.09,
         "anidb": 0.383,
-        "filmarks": 0.694
+        "filmarks": 0.693
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -20301,7 +20301,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.7747,
-      "z_east": 0.7788,
+      "z_east": 0.7787,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -20604,7 +20604,7 @@
     "topology": {
       "x": -62.98,
       "y": -5.94,
-      "z": -14.15,
+      "z": -14.14,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -20854,15 +20854,15 @@
       "bangumi": 6.7,
       "anidb": null,
       "filmarks": 4.1,
-      "cri": 0.264,
-      "mean_z": 0.66,
+      "cri": 0.265,
+      "mean_z": 0.661,
       "status": "Умеренный консенсус",
       "badge": "Международный релиз",
       "z_scores": {
         "mal": 0.394,
         "anilist": 0.564,
         "bangumi": 0.584,
-        "filmarks": 1.1
+        "filmarks": 1.101
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -20875,7 +20875,7 @@
         "anidb"
       ],
       "z_west": 0.5009,
-      "z_east": 0.7683,
+      "z_east": 0.7685,
       "west_share": 0.31,
       "east_share": 0.69
     },
@@ -20996,18 +20996,18 @@
         "se_total": 0.0401
       },
       "critics": {
-        "cqi": 8.009,
-        "cqi_rank": 7.997,
-        "delta": 0.329,
+        "cqi": 8.01,
+        "cqi_rank": 7.998,
+        "delta": 0.33,
         "ci_95": [
-          7.93,
-          8.088
+          7.931,
+          8.089
         ],
-        "calibrated_base": 7.818,
+        "calibrated_base": 7.819,
         "west_share": 0.21,
         "east_share": 0.79,
         "rev_adj": 0.0,
-        "rev_adj_raw": 0.0027,
+        "rev_adj_raw": 0.0026,
         "rev_shrink_w": 0.0,
         "ret_adj": 0.0,
         "passion_adj": 0.0442,
@@ -24681,21 +24681,21 @@
         "count": 24
       }
     ],
-    "cqi": 7.91,
-    "cqi_rank": 7.856,
-    "cqi_lcb": 7.644,
+    "cqi": 7.907,
+    "cqi_rank": 7.853,
+    "cqi_lcb": 7.641,
     "ci_95": [
-      7.644,
-      8.176
+      7.641,
+      8.173
     ],
-    "calibrated_base": 7.985,
-    "rev_adj": -0.1647,
+    "calibrated_base": 7.982,
+    "rev_adj": -0.1644,
     "ret_adj": -0.0017,
     "cooling_drift": 0.0,
     "sigma_age": 0.1341,
     "se_total": 0.136,
     "age_months": 4.0,
-    "delta": -0.22,
+    "delta": -0.223,
     "cross_sigma": 1.645,
     "aspects": {
       "plot": 6.81,
@@ -24758,8 +24758,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.644,
-        8.176
+        7.641,
+        8.173
       ]
     },
     "cultural": {
@@ -24769,14 +24769,14 @@
       "anidb": null,
       "filmarks": 3.7,
       "cri": 0.298,
-      "mean_z": 0.771,
+      "mean_z": 0.77,
       "status": "Высокий интерес",
       "badge": "Одобрение аудитории",
       "z_scores": {
         "mal": 0.861,
         "anilist": 1.099,
         "bangumi": 0.837,
-        "filmarks": 0.287
+        "filmarks": 0.285
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -24789,7 +24789,7 @@
         "anidb"
       ],
       "z_west": 1.0818,
-      "z_east": 0.6405,
+      "z_east": 0.6398,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -24877,32 +24877,32 @@
       0.5,
       0.0
     ],
-    "cult_residual": 1.3125,
-    "passion_z": 2.368,
-    "passion_adj": 0.1425,
+    "cult_residual": 1.3136,
+    "passion_z": 2.37,
+    "passion_adj": 0.1426,
     "peak_excess": 0.0623,
     "peak_z": 1.946,
     "peak_adj": 0.135,
     "preset_scores": {
       "curator": {
-        "cqi": 7.91,
-        "cqi_rank": 7.856,
-        "delta": -0.22,
+        "cqi": 7.907,
+        "cqi_rank": 7.853,
+        "delta": -0.223,
         "ci_95": [
-          7.644,
-          8.176
+          7.641,
+          8.173
         ],
-        "calibrated_base": 7.985,
+        "calibrated_base": 7.982,
         "west_share": 0.35,
         "east_share": 0.65,
-        "rev_adj": -0.1647,
-        "rev_adj_raw": -0.1889,
+        "rev_adj": -0.1644,
+        "rev_adj_raw": -0.1885,
         "rev_shrink_w": 0.8718,
         "ret_adj": -0.0017,
-        "passion_adj": 0.1425,
+        "passion_adj": 0.1426,
         "peak_adj": 0.135,
         "niche_adj": -0.0035,
-        "curatorial_adj": 0.231,
+        "curatorial_adj": 0.2311,
         "curatorial_compression": -0.043,
         "b_seq": 0.14,
         "cooling_drift": 0.0,
@@ -24924,7 +24924,7 @@
         "rev_adj_raw": -0.2464,
         "rev_shrink_w": 0.9337,
         "ret_adj": -0.0017,
-        "passion_adj": 0.1738,
+        "passion_adj": 0.174,
         "peak_adj": 0.1647,
         "niche_adj": -0.004,
         "curatorial_adj": 0.2781,
@@ -24949,7 +24949,7 @@
         "rev_adj_raw": -0.4212,
         "rev_shrink_w": 1.0,
         "ret_adj": -0.0017,
-        "passion_adj": 0.1211,
+        "passion_adj": 0.1212,
         "peak_adj": 0.1148,
         "niche_adj": -0.003,
         "curatorial_adj": 0.1952,
@@ -24960,18 +24960,18 @@
         "se_total": 0.136
       },
       "hall_of_fame": {
-        "cqi": 7.651,
-        "cqi_rank": 7.481,
-        "delta": -0.479,
+        "cqi": 7.648,
+        "cqi_rank": 7.478,
+        "delta": -0.482,
         "ci_95": [
-          7.385,
-          7.917
+          7.382,
+          7.914
         ],
-        "calibrated_base": 8.059,
+        "calibrated_base": 8.056,
         "west_share": 0.5,
         "east_share": 0.5,
-        "rev_adj": -0.0726,
-        "rev_adj_raw": -0.0832,
+        "rev_adj": -0.0724,
+        "rev_adj_raw": -0.083,
         "rev_shrink_w": 0.8718,
         "ret_adj": -0.0017,
         "passion_adj": 0.0,
@@ -24985,19 +24985,19 @@
         "se_total": 0.136
       }
     },
-    "rev_adj_raw": -0.1889,
+    "rev_adj_raw": -0.1885,
     "rev_shrink_w": 0.8718,
     "niche_adj": -0.0035,
-    "curatorial_adj": 0.231,
+    "curatorial_adj": 0.2311,
     "curatorial_compression": -0.043,
     "edt": {
       "expectation_e": 7.9,
-      "perceived_p": 7.91,
-      "disconfirmation_d": 0.01,
-      "disconfirmation_z": -0.551,
+      "perceived_p": 7.907,
+      "disconfirmation_d": 0.007,
+      "disconfirmation_z": -0.559,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 7.91,
+      "edt_score": 7.907,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -25014,7 +25014,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 8.13,
-      "final_cqi": 7.91,
+      "final_cqi": 7.907,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -25025,64 +25025,64 @@
         },
         {
           "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": -0.145,
-          "running_total": 7.985,
+          "impact": -0.148,
+          "running_total": 7.982,
           "type": "negative",
           "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, filmarks)"
         },
         {
           "feature": "Сигнал рецензий (Student-t IRLS)",
-          "impact": -0.165,
-          "running_total": 7.82,
+          "impact": -0.164,
+          "running_total": 7.818,
           "type": "negative",
           "description": "Центрированный сдвиг по 24 отзывам с Empirical Bayes сжатием"
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
-          "impact": 0.142,
-          "running_total": 7.963,
+          "impact": 0.143,
+          "running_total": 7.96,
           "type": "positive",
           "description": "Избранное: 21.3% сверх нормы для аудитории корня и балла (Z = +2.37)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.135,
-          "running_total": 8.098,
+          "running_total": 8.095,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +6.2 п.п. (Z = +1.95)"
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
           "impact": -0.004,
-          "running_total": 8.094,
+          "running_total": 8.092,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 337,678)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.043,
-          "running_total": 8.051,
+          "running_total": 8.049,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Воронка франшизы (Sequel Funnel)",
-          "impact": -0.141,
-          "running_total": 7.91,
+          "impact": -0.142,
+          "running_total": 7.907,
           "type": "negative",
           "description": "Компенсация ошибки выжившего (дожитие r = 0.156)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 7.91,
-          "running_total": 7.91,
+          "impact": 7.907,
+          "running_total": 7.907,
           "type": "total",
-          "description": "Честная точечная оценка качества: 7.910 (Ранг-скор: 7.856)"
+          "description": "Честная точечная оценка качества: 7.907 (Ранг-скор: 7.853)"
         }
       ]
     },
     "topology": {
-      "x": -48.69,
+      "x": -48.67,
       "y": -13.45,
       "z": -9.58,
       "cluster_id": "evergreen_comfort",
@@ -25654,7 +25654,7 @@
         "anilist": 0.926,
         "bangumi": 0.52,
         "anidb": 0.392,
-        "filmarks": 1.304
+        "filmarks": 1.305
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -25666,7 +25666,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.891,
-      "z_east": 0.6777,
+      "z_east": 0.6781,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -26989,7 +26989,7 @@
       ]
     },
     "topology": {
-      "x": -50.44,
+      "x": -50.43,
       "y": -14.74,
       "z": -23.72,
       "cluster_id": "hype_blockbusters",
@@ -27623,21 +27623,21 @@
         "count": 20
       }
     ],
-    "cqi": 7.87,
-    "cqi_rank": 7.811,
-    "cqi_lcb": 7.579,
+    "cqi": 7.866,
+    "cqi_rank": 7.807,
+    "cqi_lcb": 7.575,
     "ci_95": [
-      7.579,
-      8.161
+      7.575,
+      8.157
     ],
-    "calibrated_base": 7.75,
+    "calibrated_base": 7.746,
     "rev_adj": -0.0002,
     "ret_adj": 0.0,
     "cooling_drift": 0.0,
     "sigma_age": 0.1482,
     "se_total": 0.1485,
     "age_months": 3.0,
-    "delta": 0.06,
+    "delta": 0.056,
     "cross_sigma": 1.379,
     "aspects": {
       "plot": 6.81,
@@ -27692,7 +27692,7 @@
         10.0
       ],
       "conformal_interval_90": [
-        5.48,
+        5.47,
         10.0
       ],
       "margin_95": 3.74,
@@ -27700,8 +27700,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.579,
-        8.161
+        7.575,
+        8.157
       ]
     },
     "cultural": {
@@ -27719,7 +27719,7 @@
         "anilist": 0.646,
         "bangumi": 0.647,
         "anidb": 0.647,
-        "filmarks": 0.083
+        "filmarks": 0.081
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -27731,7 +27731,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.6235,
-      "z_east": 0.5062,
+      "z_east": 0.5055,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -27828,18 +27828,18 @@
     "peak_adj": 0.0405,
     "preset_scores": {
       "curator": {
-        "cqi": 7.87,
-        "cqi_rank": 7.811,
-        "delta": 0.06,
+        "cqi": 7.866,
+        "cqi_rank": 7.807,
+        "delta": 0.056,
         "ci_95": [
-          7.579,
-          8.161
+          7.575,
+          8.157
         ],
-        "calibrated_base": 7.75,
+        "calibrated_base": 7.746,
         "west_share": 0.35,
         "east_share": 0.65,
         "rev_adj": -0.0002,
-        "rev_adj_raw": -0.0108,
+        "rev_adj_raw": -0.0099,
         "rev_shrink_w": 0.0221,
         "ret_adj": 0.0,
         "passion_adj": 0.0856,
@@ -27928,19 +27928,19 @@
         "se_total": 0.1485
       }
     },
-    "rev_adj_raw": -0.0108,
+    "rev_adj_raw": -0.0099,
     "rev_shrink_w": 0.0221,
     "niche_adj": -0.0007,
     "curatorial_adj": 0.1206,
     "curatorial_compression": -0.0048,
     "edt": {
       "expectation_e": 7.8,
-      "perceived_p": 7.87,
-      "disconfirmation_d": 0.07,
-      "disconfirmation_z": -0.376,
+      "perceived_p": 7.866,
+      "disconfirmation_d": 0.066,
+      "disconfirmation_z": -0.388,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 7.87,
+      "edt_score": 7.866,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -27957,7 +27957,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 7.81,
-      "final_cqi": 7.87,
+      "final_cqi": 7.866,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -27968,45 +27968,45 @@
         },
         {
           "feature": "Кросс-платформенная калибровка (Probit/MAD-Z)",
-          "impact": -0.06,
-          "running_total": 7.75,
+          "impact": -0.064,
+          "running_total": 7.746,
           "type": "negative",
           "description": "Выравнивание по наблюдаемым платформам (mal, anilist, bangumi, anidb, filmarks)"
         },
         {
           "feature": "Культовость без гейтвей-эффекта (CultResidual)",
           "impact": 0.086,
-          "running_total": 7.836,
+          "running_total": 7.832,
           "type": "positive",
           "description": "Избранное: 7.4% сверх нормы для аудитории корня и балла (Z = +1.14)"
         },
         {
           "feature": "Индекс непопсового гения (Excess 10s)",
           "impact": 0.041,
-          "running_total": 7.876,
+          "running_total": 7.872,
           "type": "positive",
           "description": "Доля 10/10 относительно среднего без WAR-атак: +1.0 п.п. (Z = +0.46)"
         },
         {
           "feature": "Насыщение кураторского лифта (tanh)",
           "impact": -0.006,
-          "running_total": 7.87,
+          "running_total": 7.866,
           "type": "negative",
           "description": "Общий гладкий предел суммы CultResidual + Excess 10s + Δ_niche (0.36·tanh)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 7.87,
-          "running_total": 7.87,
+          "impact": 7.866,
+          "running_total": 7.866,
           "type": "total",
-          "description": "Честная точечная оценка качества: 7.870 (Ранг-скор: 7.811)"
+          "description": "Честная точечная оценка качества: 7.866 (Ранг-скор: 7.807)"
         }
       ]
     },
     "topology": {
-      "x": -52.13,
+      "x": -52.1,
       "y": -4.47,
-      "z": -13.91,
+      "z": -13.92,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
       "cluster_color": "#06b6d4"
@@ -29917,7 +29917,7 @@
         "mal": 0.56,
         "anilist": 1.363,
         "bangumi": 0.837,
-        "filmarks": 1.304
+        "filmarks": 1.305
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -29930,7 +29930,7 @@
         "anidb"
       ],
       "z_west": 1.2131,
-      "z_east": 1.0038,
+      "z_east": 1.0043,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -30447,7 +30447,7 @@
         "mal": 0.405,
         "anilist": 1.0,
         "bangumi": 1.407,
-        "filmarks": 1.304
+        "filmarks": 1.305
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -30460,7 +30460,7 @@
         "anidb"
       ],
       "z_west": 0.7694,
-      "z_east": 1.3702,
+      "z_east": 1.3706,
       "west_share": 0.27,
       "east_share": 0.73
     },
@@ -31034,7 +31034,7 @@
         "anilist": -0.065,
         "bangumi": 1.09,
         "anidb": 0.364,
-        "filmarks": 0.49
+        "filmarks": 0.489
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -31046,7 +31046,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.0887,
-      "z_east": 0.7225,
+      "z_east": 0.7222,
       "west_share": 0.27,
       "east_share": 0.73
     },
@@ -31342,7 +31342,7 @@
     "topology": {
       "x": -55.47,
       "y": -18.29,
-      "z": -1.51,
+      "z": -1.5,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -31800,7 +31800,7 @@
         "anilist": 0.11,
         "bangumi": 0.71,
         "anidb": 0.205,
-        "filmarks": 0.694
+        "filmarks": 0.693
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -31812,7 +31812,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.091,
-      "z_east": 0.5545,
+      "z_east": 0.5544,
       "west_share": 0.29,
       "east_share": 0.71
     },
@@ -33785,8 +33785,8 @@
       "bangumi": 6.9,
       "anidb": 7.23,
       "filmarks": 3.6,
-      "cri": 0.246,
-      "mean_z": 0.544,
+      "cri": 0.247,
+      "mean_z": 0.543,
       "status": "Умеренный консенсус",
       "badge": "Международный релиз",
       "z_scores": {
@@ -33794,7 +33794,7 @@
         "anilist": 0.627,
         "bangumi": 0.71,
         "anidb": 0.78,
-        "filmarks": 0.083
+        "filmarks": 0.081
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -33806,7 +33806,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.607,
-      "z_east": 0.5744,
+      "z_east": 0.5737,
       "west_share": 0.35,
       "east_share": 0.65
     },
@@ -33919,8 +33919,8 @@
         "ret_adj": 0.0183,
         "passion_adj": -0.0111,
         "peak_adj": -0.0805,
-        "niche_adj": 0.0055,
-        "curatorial_adj": -0.0845,
+        "niche_adj": 0.0054,
+        "curatorial_adj": -0.0846,
         "curatorial_compression": 0.0016,
         "b_seq": 0.023,
         "cooling_drift": 0.0,
@@ -33944,8 +33944,8 @@
         "ret_adj": 0.0183,
         "passion_adj": -0.0135,
         "peak_adj": -0.0982,
-        "niche_adj": 0.0063,
-        "curatorial_adj": -0.1033,
+        "niche_adj": 0.0061,
+        "curatorial_adj": -0.1035,
         "curatorial_compression": 0.0022,
         "b_seq": 0.014,
         "cooling_drift": 0.0,
@@ -33969,7 +33969,7 @@
         "ret_adj": 0.0183,
         "passion_adj": -0.0094,
         "peak_adj": -0.0684,
-        "niche_adj": 0.0047,
+        "niche_adj": 0.0046,
         "curatorial_adj": -0.0718,
         "curatorial_compression": 0.0014,
         "b_seq": 0.014,
@@ -34005,8 +34005,8 @@
     },
     "rev_adj_raw": 0.0832,
     "rev_shrink_w": 0.2339,
-    "niche_adj": 0.0055,
-    "curatorial_adj": -0.0845,
+    "niche_adj": 0.0054,
+    "curatorial_adj": -0.0846,
     "curatorial_compression": 0.0016,
     "edt": {
       "expectation_e": 8.11,
@@ -34101,7 +34101,7 @@
     },
     "topology": {
       "x": -57.93,
-      "y": -3.2,
+      "y": -3.19,
       "z": -20.45,
       "cluster_id": "evergreen_comfort",
       "cluster_name": "Уютная стабильная классика 🍃",
@@ -34680,7 +34680,7 @@
         "anilist": 0.423,
         "bangumi": 0.394,
         "anidb": 0.501,
-        "filmarks": 0.49
+        "filmarks": 0.489
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -34692,7 +34692,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.3977,
-      "z_east": 0.4502,
+      "z_east": 0.4498,
       "west_share": 0.34,
       "east_share": 0.66
     },
@@ -35439,7 +35439,7 @@
         "anilist": 0.369,
         "bangumi": 1.027,
         "anidb": -0.156,
-        "filmarks": 0.694
+        "filmarks": 0.693
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -35451,7 +35451,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.3729,
-      "z_east": 0.5888,
+      "z_east": 0.5887,
       "west_share": 0.32,
       "east_share": 0.68
     },
@@ -36299,7 +36299,7 @@
         "anilist": 0.31,
         "bangumi": 0.52,
         "anidb": 0.246,
-        "filmarks": 0.287
+        "filmarks": 0.285
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -36311,7 +36311,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.2984,
-      "z_east": 0.3796,
+      "z_east": 0.3791,
       "west_share": 0.34,
       "east_share": 0.66
     },
@@ -37640,7 +37640,7 @@
       "anidb": 5.67,
       "filmarks": 3.6,
       "cri": 0.358,
-      "mean_z": 0.333,
+      "mean_z": 0.332,
       "status": "Умеренный консенсус",
       "badge": "Международный релиз",
       "z_scores": {
@@ -37648,7 +37648,7 @@
         "anilist": 0.31,
         "bangumi": 1.027,
         "anidb": 0.068,
-        "filmarks": 0.083
+        "filmarks": 0.081
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -37660,7 +37660,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.2565,
-      "z_east": 0.5033,
+      "z_east": 0.5027,
       "west_share": 0.31,
       "east_share": 0.69
     },
@@ -38161,7 +38161,7 @@
       "anidb": 6.0,
       "filmarks": 3.7,
       "cri": 0.291,
-      "mean_z": 0.332,
+      "mean_z": 0.331,
       "status": "Умеренный консенсус",
       "badge": "Международный релиз",
       "z_scores": {
@@ -38169,7 +38169,7 @@
         "anilist": 0.161,
         "bangumi": 0.9,
         "anidb": 0.218,
-        "filmarks": 0.287
+        "filmarks": 0.285
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -38181,7 +38181,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.1263,
-      "z_east": 0.5423,
+      "z_east": 0.5419,
       "west_share": 0.29,
       "east_share": 0.71
     },
@@ -38931,7 +38931,7 @@
     "topology": {
       "x": -43.07,
       "y": 12.33,
-      "z": 16.61,
+      "z": 16.62,
       "cluster_id": "polarized_battleground",
       "cluster_name": "Поляризованные тайтлы ⚔️",
       "cluster_color": "#ef4444"
@@ -39449,7 +39449,7 @@
         "anilist": 0.113,
         "bangumi": 0.394,
         "anidb": 0.405,
-        "filmarks": 0.287
+        "filmarks": 0.285
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -39461,7 +39461,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.2314,
-      "z_east": 0.3706,
+      "z_east": 0.3701,
       "west_share": 0.33,
       "east_share": 0.67
     },
@@ -39914,7 +39914,7 @@
       "z_scores": {
         "mal": -0.488,
         "anilist": 0.129,
-        "filmarks": 1.1
+        "filmarks": 1.101
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -39927,7 +39927,7 @@
         "anidb"
       ],
       "z_west": -0.1474,
-      "z_east": 1.1005,
+      "z_east": 1.1011,
       "west_share": 0.25,
       "east_share": 0.75
     },
@@ -40072,14 +40072,14 @@
         "se_total": 0.1561
       },
       "reviews_first": {
-        "cqi": 7.538,
-        "cqi_rank": 7.483,
-        "delta": 0.708,
+        "cqi": 7.54,
+        "cqi_rank": 7.485,
+        "delta": 0.71,
         "ci_95": [
-          7.232,
-          7.844
+          7.234,
+          7.846
         ],
-        "calibrated_base": 7.515,
+        "calibrated_base": 7.517,
         "west_share": 0.3,
         "east_share": 0.7,
         "rev_adj": 0.0,
@@ -40556,7 +40556,7 @@
         "anilist": 0.455,
         "bangumi": 0.647,
         "anidb": 0.36,
-        "filmarks": 0.694
+        "filmarks": 0.693
       },
       "is_estimated": false,
       "observed_platforms": [
@@ -40568,7 +40568,7 @@
       ],
       "missing_platforms": [],
       "z_west": 0.3819,
-      "z_east": 0.5725,
+      "z_east": 0.5724,
       "west_share": 0.32,
       "east_share": 0.68
     },
@@ -40690,18 +40690,18 @@
         "se_total": 0.1647
       },
       "critics": {
-        "cqi": 7.619,
-        "cqi_rank": 7.57,
-        "delta": 0.059,
+        "cqi": 7.618,
+        "cqi_rank": 7.569,
+        "delta": 0.058,
         "ci_95": [
-          7.296,
-          7.942
+          7.295,
+          7.941
         ],
-        "calibrated_base": 7.72,
+        "calibrated_base": 7.719,
         "west_share": 0.22,
         "east_share": 0.78,
-        "rev_adj": 0.0399,
-        "rev_adj_raw": 0.0833,
+        "rev_adj": 0.04,
+        "rev_adj_raw": 0.0835,
         "rev_shrink_w": 0.4791,
         "ret_adj": 0.0,
         "passion_adj": -0.0244,
@@ -40855,7 +40855,7 @@
       ]
     },
     "topology": {
-      "x": -53.58,
+      "x": -53.59,
       "y": -3.14,
       "z": -13.25,
       "cluster_id": "evergreen_comfort",

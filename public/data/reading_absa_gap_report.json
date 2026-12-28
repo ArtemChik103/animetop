@@ -1,8 +1,8 @@
 {
   "reading_titles_with_absa": 761,
   "reading_titles_with_mal_reactions": 717,
-  "paired_source_vs_anime_absa": 285,
-  "global_cross_corpus_shift": -0.964,
+  "paired_source_vs_anime_absa": 287,
+  "global_cross_corpus_shift": -0.966,
   "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift or mean_z_anime_minus_source (within-corpus z-scored) to isolate true axis-level adaptation differences.",
   "inter_model_agreement": {
     "n_paired_titles": 761,
@@ -43,27 +43,27 @@
       "pair": "plot_vs_plot",
       "source_axis": "plot",
       "anime_axis": "plot",
-      "n_pairs": 279,
-      "mean_anime_minus_source": -0.928,
+      "n_pairs": 281,
+      "mean_anime_minus_source": -0.93,
       "relative_vs_corpus_shift": 0.036,
-      "mean_z_anime_minus_source": 0.312,
-      "z_anime_wins": 164,
-      "z_source_wins": 88,
+      "mean_z_anime_minus_source": 0.306,
+      "z_anime_wins": 165,
+      "z_source_wins": 89,
       "anime_wins": 31,
-      "source_wins": 240
+      "source_wins": 242
     },
     {
       "pair": "characters_vs_characters",
       "source_axis": "characters",
       "anime_axis": "characters",
-      "n_pairs": 265,
-      "mean_anime_minus_source": -1.256,
-      "relative_vs_corpus_shift": -0.292,
-      "mean_z_anime_minus_source": 0.208,
-      "z_anime_wins": 156,
-      "z_source_wins": 89,
+      "n_pairs": 267,
+      "mean_anime_minus_source": -1.259,
+      "relative_vs_corpus_shift": -0.293,
+      "mean_z_anime_minus_source": 0.199,
+      "z_anime_wins": 157,
+      "z_source_wins": 90,
       "anime_wins": 18,
-      "source_wins": 246
+      "source_wins": 248
     },
     {
       "pair": "pacing_vs_pacing",
@@ -71,7 +71,7 @@
       "anime_axis": "pacing",
       "n_pairs": 192,
       "mean_anime_minus_source": -0.47,
-      "relative_vs_corpus_shift": 0.494,
+      "relative_vs_corpus_shift": 0.496,
       "mean_z_anime_minus_source": 0.097,
       "z_anime_wins": 105,
       "z_source_wins": 78,
@@ -84,7 +84,7 @@
       "anime_axis": "animation",
       "n_pairs": 127,
       "mean_anime_minus_source": -1.179,
-      "relative_vs_corpus_shift": -0.215,
+      "relative_vs_corpus_shift": -0.213,
       "mean_z_anime_minus_source": 0.253,
       "z_anime_wins": 79,
       "z_source_wins": 39,
@@ -116,10 +116,10 @@
         "animation_vs_art": -2.61
       },
       "z_deltas": {
-        "animation_vs_art": -1.843
+        "animation_vs_art": -1.842
       },
       "mean_delta": -2.61,
-      "mean_z_delta": -1.843
+      "mean_z_delta": -1.842
     },
     {
       "id": 50006,
@@ -132,12 +132,12 @@
         "animation_vs_art": -2.74
       },
       "z_deltas": {
-        "plot_vs_plot": -2.46,
+        "plot_vs_plot": -2.459,
         "pacing_vs_pacing": -2.952,
         "animation_vs_art": -2.054
       },
       "mean_delta": -2.54,
-      "mean_z_delta": -2.489
+      "mean_z_delta": -2.488
     },
     {
       "id": "wn_162032",
@@ -151,7 +151,7 @@
       },
       "z_deltas": {
         "plot_vs_plot": -1.6,
-        "characters_vs_characters": -1.012,
+        "characters_vs_characters": -1.013,
         "pacing_vs_pacing": -2.541
       },
       "mean_delta": -2.52,
@@ -205,7 +205,7 @@
       },
       "z_deltas": {
         "plot_vs_plot": 4.705,
-        "characters_vs_characters": 5.109,
+        "characters_vs_characters": 5.108,
         "pacing_vs_pacing": 4.346
       },
       "mean_delta": 3.573,
@@ -238,10 +238,10 @@
       },
       "z_deltas": {
         "plot_vs_plot": 3.518,
-        "characters_vs_characters": 3.708
+        "characters_vs_characters": 3.707
       },
       "mean_delta": 2.255,
-      "mean_z_delta": 3.613
+      "mean_z_delta": 3.612
     },
     {
       "id": 98544,
@@ -268,7 +268,7 @@
       },
       "z_deltas": {
         "plot_vs_plot": 4.247,
-        "characters_vs_characters": 2.68
+        "characters_vs_characters": 2.679
       },
       "mean_delta": 1.74,
       "mean_z_delta": 3.463
