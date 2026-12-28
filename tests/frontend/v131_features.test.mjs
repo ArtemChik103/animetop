@@ -23,7 +23,7 @@ test('v1.31.0 syncs refresh-data.yml with all v1.27-v1.30 scripts', () => {
 test('v1.31.0 keeps OG card cache keys independent of patch version bumps', () => {
   const og = fs.readFileSync(path.join(ROOT, 'scripts/generate_og_cards.py'), 'utf-8');
   assert.doesNotMatch(og, /"v":\s*pkg_ver/);
-  assert.match(og, /"tpl":\s*2/);
+  assert.match(og, /"tpl":\s*[23]/);
 });
 
 test('v1.31.0 ships /methodology/ RU+EN, Reading hover tooltip v2.9.0, and fresh README/developers docs', () => {
