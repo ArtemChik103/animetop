@@ -2,11 +2,16 @@
   import ShapWaterfall from '../ShapWaterfall.svelte';
   import { computeSimilarTitles } from '../../utils/watchlist.js';
   import { handleImageError } from '../../utils/imageFallback.js';
+  import arbitrationLookup from '../../../public/data/absa_arbitration_lookup.json';
 
   let { anime, animeList = [], lang = 'ru', onSelectAnime = null } = $props();
   let similarTitles = $derived.by(() => computeSimilarTitles(anime, animeList, 6));
   let whyLovedText = $derived(lang === 'en' ? (anime.why_loved_en || anime.why_loved) : anime.why_loved);
   let complaintText = $derived(lang === 'en' ? (anime.main_complaint_en || anime.main_complaint) : anime.main_complaint);
+  let arbEntry = $derived.by(() => {
+    const mid = String(anime?.mal_id || anime?.id || '');
+    return /** @type {Record<string, any>} */ (arbitrationLookup)[mid] || null;
+  });
 </script>
 
 <div class="space-y-6">
@@ -30,6 +35,15 @@
       {/if}
       {#if complaintText}
         <p class="text-slate-200"><strong class="text-rose-300">{lang === 'en' ? 'Main complaint:' : 'Главная претензия:'}</strong> {complaintText}</p>
+      {/if}
+      {#if arbEntry}
+        <div class="rounded-lg border border-rose-500/35 bg-rose-950/25 px-2.5 py-1.5 text-[11px] font-mono text-rose-100 flex flex-wrap items-center gap-x-3 gap-y-0.5">
+          <span class="font-bold text-rose-300">{lang === 'en' ? '3M Arbitration:' : 'Арбитраж 3M:'}</span>
+          <span>Qwen <strong>{arbEntry.q}</strong></span>
+          <span>Gemini <strong>{arbEntry.g}</strong></span>
+          <span>{arbEntry.m} <strong>{arbEntry.a}</strong></span>
+          <span class="text-amber-300">({arbEntry.v === 'gemini' ? (lang === 'en' ? 'closer to Gemini' : 'ближе к Gemini') : arbEntry.v === 'qwen' ? (lang === 'en' ? 'closer to Qwen' : 'ближе к Qwen') : (lang === 'en' ? 'exact tie' : 'ничья')})</span>
+        </div>
       {/if}
       {#if anime.similar_to && anime.similar_to.length > 0}
         <div class="flex flex-wrap items-center gap-1.5 pt-1">

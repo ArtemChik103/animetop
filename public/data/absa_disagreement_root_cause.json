@@ -1,56 +1,56 @@
 {
   "anime": {
     "distribution": {
-      "n": 3583,
-      "mean": 0.7239,
-      "median": 0.544,
-      "p90": 1.402,
-      "lte_0_5": 1612,
-      "b_0_5_1_0": 1224,
-      "b_1_0_1_5": 440,
-      "gt_1_5": 307,
-      "pct_gt_1_5": 8.57
+      "n": 3625,
+      "mean": 0.7232,
+      "median": 0.546,
+      "p90": 1.4,
+      "lte_0_5": 1631,
+      "b_0_5_1_0": 1238,
+      "b_1_0_1_5": 446,
+      "gt_1_5": 310,
+      "pct_gt_1_5": 8.55
     },
-    "rho_mae_vs_log_reviews": 0.1023,
-    "rho_mae_vs_abs_rev_adj": 0.0462,
+    "rho_mae_vs_log_reviews": 0.1042,
+    "rho_mae_vs_abs_rev_adj": 0.0469,
     "by_review_bucket": [
       {
         "bucket": "30-99",
-        "n": 686,
-        "mean_mae": 0.8013,
-        "median_mae": 0.566,
-        "pct_gt_1_0": 26.2,
-        "pct_gt_1_5": 14.1
+        "n": 691,
+        "mean_mae": 0.8015,
+        "median_mae": 0.583,
+        "pct_gt_1_0": 26.3,
+        "pct_gt_1_5": 14.0
       },
       {
         "bucket": "10-29",
-        "n": 1050,
-        "mean_mae": 0.7856,
-        "median_mae": 0.625,
-        "pct_gt_1_0": 25.0,
+        "n": 1073,
+        "mean_mae": 0.7834,
+        "median_mae": 0.623,
+        "pct_gt_1_0": 24.9,
         "pct_gt_1_5": 9.6
       },
       {
         "bucket": "100+",
         "n": 268,
-        "mean_mae": 0.7658,
-        "median_mae": 0.5655,
+        "mean_mae": 0.7657,
+        "median_mae": 0.565,
         "pct_gt_1_0": 22.4,
         "pct_gt_1_5": 11.9
       },
       {
         "bucket": "1-9",
-        "n": 1574,
-        "mean_mae": 0.6427,
-        "median_mae": 0.502,
+        "n": 1588,
+        "mean_mae": 0.642,
+        "median_mae": 0.5025,
         "pct_gt_1_0": 15.6,
         "pct_gt_1_5": 4.9
       },
       {
         "bucket": "0/unknown",
         "n": 5,
-        "mean_mae": 0.4884,
-        "median_mae": 0.403,
+        "mean_mae": 0.4876,
+        "median_mae": 0.4,
         "pct_gt_1_0": 0.0,
         "pct_gt_1_5": 0.0
       }
@@ -58,41 +58,41 @@
     "by_decade": [
       {
         "bucket": "2020-2026",
-        "n": 656,
-        "mean_mae": 0.7749,
-        "median_mae": 0.585,
-        "pct_gt_1_0": 24.4,
+        "n": 657,
+        "mean_mae": 0.7738,
+        "median_mae": 0.583,
+        "pct_gt_1_0": 24.5,
         "pct_gt_1_5": 11.0
       },
       {
         "bucket": "1990-1999",
-        "n": 589,
-        "mean_mae": 0.7562,
-        "median_mae": 0.544,
-        "pct_gt_1_0": 22.1,
-        "pct_gt_1_5": 9.0
+        "n": 605,
+        "mean_mae": 0.7503,
+        "median_mae": 0.563,
+        "pct_gt_1_0": 21.5,
+        "pct_gt_1_5": 8.8
       },
       {
         "bucket": "1960-1989",
-        "n": 430,
-        "mean_mae": 0.7289,
-        "median_mae": 0.5775,
-        "pct_gt_1_0": 21.6,
-        "pct_gt_1_5": 8.6
+        "n": 437,
+        "mean_mae": 0.7303,
+        "median_mae": 0.566,
+        "pct_gt_1_0": 21.7,
+        "pct_gt_1_5": 8.9
       },
       {
         "bucket": "2000-2009",
-        "n": 935,
-        "mean_mae": 0.718,
-        "median_mae": 0.581,
-        "pct_gt_1_0": 21.6,
+        "n": 950,
+        "mean_mae": 0.7195,
+        "median_mae": 0.5855,
+        "pct_gt_1_0": 21.9,
         "pct_gt_1_5": 8.0
       },
       {
         "bucket": "2010-2019",
-        "n": 973,
-        "mean_mae": 0.6735,
-        "median_mae": 0.514,
+        "n": 976,
+        "mean_mae": 0.6727,
+        "median_mae": 0.5135,
         "pct_gt_1_0": 16.6,
         "pct_gt_1_5": 7.2
       }
@@ -100,25 +100,25 @@
     "by_confidence": [
       {
         "bucket": "high",
-        "n": 1968,
-        "mean_mae": 0.7725,
-        "median_mae": 0.591,
-        "pct_gt_1_0": 24.4,
+        "n": 1992,
+        "mean_mae": 0.7721,
+        "median_mae": 0.59,
+        "pct_gt_1_0": 24.5,
         "pct_gt_1_5": 10.9
       },
       {
         "bucket": "medium",
-        "n": 1561,
-        "mean_mae": 0.6696,
-        "median_mae": 0.522,
-        "pct_gt_1_0": 16.7,
-        "pct_gt_1_5": 5.8
+        "n": 1579,
+        "mean_mae": 0.6682,
+        "median_mae": 0.523,
+        "pct_gt_1_0": 16.6,
+        "pct_gt_1_5": 5.7
       },
       {
         "bucket": "low",
         "n": 54,
-        "mean_mae": 0.5273,
-        "median_mae": 0.3565,
+        "mean_mae": 0.5267,
+        "median_mae": 0.3545,
         "pct_gt_1_0": 11.1,
         "pct_gt_1_5": 5.6
       }
@@ -127,71 +127,71 @@
       {
         "bucket": "Sports",
         "n": 27,
-        "mean_mae": 0.8761,
-        "median_mae": 0.767,
+        "mean_mae": 0.8753,
+        "median_mae": 0.768,
         "pct_gt_1_0": 37.0,
         "pct_gt_1_5": 11.1
       },
       {
         "bucket": "Horror",
-        "n": 35,
-        "mean_mae": 0.7921,
-        "median_mae": 0.572,
-        "pct_gt_1_0": 25.7,
-        "pct_gt_1_5": 11.4
+        "n": 36,
+        "mean_mae": 0.78,
+        "median_mae": 0.5525,
+        "pct_gt_1_0": 25.0,
+        "pct_gt_1_5": 11.1
       },
       {
         "bucket": "Action",
-        "n": 1487,
-        "mean_mae": 0.7518,
-        "median_mae": 0.597,
+        "n": 1508,
+        "mean_mae": 0.7511,
+        "median_mae": 0.6,
         "pct_gt_1_0": 22.5,
         "pct_gt_1_5": 9.6
       },
       {
-        "bucket": "Comedy",
-        "n": 910,
-        "mean_mae": 0.7312,
-        "median_mae": 0.527,
-        "pct_gt_1_0": 21.6,
-        "pct_gt_1_5": 8.5
-      },
-      {
         "bucket": "Fantasy",
         "n": 53,
-        "mean_mae": 0.7304,
-        "median_mae": 0.625,
+        "mean_mae": 0.7302,
+        "median_mae": 0.623,
         "pct_gt_1_0": 18.9,
         "pct_gt_1_5": 7.5
       },
       {
+        "bucket": "Comedy",
+        "n": 918,
+        "mean_mae": 0.73,
+        "median_mae": 0.525,
+        "pct_gt_1_0": 21.8,
+        "pct_gt_1_5": 8.4
+      },
+      {
         "bucket": "Music",
         "n": 32,
-        "mean_mae": 0.6968,
-        "median_mae": 0.3825,
+        "mean_mae": 0.6961,
+        "median_mae": 0.3815,
         "pct_gt_1_0": 12.5,
         "pct_gt_1_5": 9.4
       },
       {
         "bucket": "Adventure",
-        "n": 465,
-        "mean_mae": 0.6847,
-        "median_mae": 0.522,
-        "pct_gt_1_0": 19.4,
-        "pct_gt_1_5": 6.5
+        "n": 472,
+        "mean_mae": 0.6872,
+        "median_mae": 0.523,
+        "pct_gt_1_0": 19.5,
+        "pct_gt_1_5": 6.6
       },
       {
         "bucket": "Drama",
-        "n": 462,
-        "mean_mae": 0.6826,
-        "median_mae": 0.5285,
-        "pct_gt_1_0": 17.3,
-        "pct_gt_1_5": 8.2
+        "n": 467,
+        "mean_mae": 0.6796,
+        "median_mae": 0.528,
+        "pct_gt_1_0": 17.1,
+        "pct_gt_1_5": 8.1
       },
       {
         "bucket": "Mystery",
         "n": 26,
-        "mean_mae": 0.443,
+        "mean_mae": 0.4427,
         "median_mae": 0.375,
         "pct_gt_1_0": 3.8,
         "pct_gt_1_5": 0.0
@@ -200,35 +200,35 @@
     "by_bombing": [
       {
         "bucket": "normal",
-        "n": 3583,
-        "mean_mae": 0.7239,
-        "median_mae": 0.544,
-        "pct_gt_1_0": 20.8,
+        "n": 3625,
+        "mean_mae": 0.7232,
+        "median_mae": 0.546,
+        "pct_gt_1_0": 20.9,
         "pct_gt_1_5": 8.6
       }
     ],
     "validity_ablation": {
       "all": {
-        "n": 3583,
-        "rho_absa_vs_rev_adj": 0.2818,
-        "rho_absa_vs_mal": 0.4959
+        "n": 3625,
+        "rho_absa_vs_rev_adj": 0.2807,
+        "rho_absa_vs_mal": 0.4965
       },
       "mae_lte_1_5": {
-        "n": 3276,
-        "rho_absa_vs_rev_adj": 0.2936,
-        "rho_absa_vs_mal": 0.5045
+        "n": 3315,
+        "rho_absa_vs_rev_adj": 0.2927,
+        "rho_absa_vs_mal": 0.5047
       },
       "mae_lte_1_0": {
-        "n": 2836,
-        "rho_absa_vs_rev_adj": 0.3046,
-        "rho_absa_vs_mal": 0.4996
+        "n": 2869,
+        "rho_absa_vs_rev_adj": 0.3042,
+        "rho_absa_vs_mal": 0.5008
       }
     },
     "top_outliers": [
       {
         "id": "3702",
         "en": "Detroit Metal City",
-        "mae": 7.278,
+        "mae": 7.277,
         "genre": "Comedy",
         "n_revs": 84,
         "bombed": false
@@ -236,7 +236,7 @@
       {
         "id": "19815",
         "en": "No Game, No Life",
-        "mae": 7.256,
+        "mae": 7.258,
         "genre": "Adventure",
         "n_revs": 405,
         "bombed": false
@@ -244,7 +244,7 @@
       {
         "id": "2460",
         "en": "Maison Ikkoku: Final Chapter",
-        "mae": 6.527,
+        "mae": 6.523,
         "genre": "Comedy",
         "n_revs": 6,
         "bombed": false
@@ -252,7 +252,7 @@
       {
         "id": "8197",
         "en": "Sound of the Sky OVA",
-        "mae": 6.275,
+        "mae": 6.273,
         "genre": "Music",
         "n_revs": 6,
         "bombed": false
@@ -268,7 +268,7 @@
       {
         "id": "637",
         "en": "Iketeru Futari",
-        "mae": 5.375,
+        "mae": 5.373,
         "genre": "Comedy",
         "n_revs": 10,
         "bombed": false
@@ -276,7 +276,7 @@
       {
         "id": "2414",
         "en": "Assemble Insert",
-        "mae": 5.222,
+        "mae": 5.223,
         "genre": "Comedy",
         "n_revs": 6,
         "bombed": false
@@ -284,7 +284,7 @@
       {
         "id": "36838",
         "en": "Gintama.: Silver Soul Arc",
-        "mae": 4.815,
+        "mae": 4.817,
         "genre": "Action",
         "n_revs": 13,
         "bombed": false
@@ -292,7 +292,7 @@
       {
         "id": "379",
         "en": "Excel Saga",
-        "mae": 4.336,
+        "mae": 4.337,
         "genre": "Comedy",
         "n_revs": 44,
         "bombed": false
@@ -300,7 +300,7 @@
       {
         "id": "16870",
         "en": "The Last: Naruto the Movie",
-        "mae": 4.278,
+        "mae": 4.277,
         "genre": "Action",
         "n_revs": 70,
         "bombed": false
@@ -308,7 +308,7 @@
       {
         "id": "610",
         "en": "Popotan",
-        "mae": 4.222,
+        "mae": 4.223,
         "genre": "Comedy",
         "n_revs": 14,
         "bombed": false
@@ -316,7 +316,7 @@
       {
         "id": "49052",
         "en": "Aoashi",
-        "mae": 4.075,
+        "mae": 4.077,
         "genre": "Drama",
         "n_revs": 20,
         "bombed": false

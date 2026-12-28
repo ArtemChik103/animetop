@@ -23,6 +23,7 @@ import malSortBias from '../../public/data/mal_sort_bias_report.json';
 import reactionWeights from '../../data/reaction_weights_report.json';
 import conformalAudit from '../../public/data/conformal_calibration_report.json';
 import disagreementRc from '../../public/data/absa_disagreement_root_cause.json';
+import absaArbitration from '../../public/data/absa_arbitration_report.json';
 import catalogIndex from '../../public/data/catalog_index.json';
 import readingCatalog from '../../public/data/reading_catalog.json';
 import SignalDilutionLab from './SignalDilutionLab.svelte';
@@ -480,6 +481,6 @@ const ciRows = [
       </div>
     </section>
 
-    <ConformalReliabilityPanel client:visible conformal={conformalAudit} {disagreementRc} {lang} />
+    <ConformalReliabilityPanel client:visible conformal={conformalAudit} {disagreementRc} arbitration={absaArbitration} {lang} />
   </main>
 </Layout>

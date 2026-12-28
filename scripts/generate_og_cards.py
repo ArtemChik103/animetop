@@ -189,7 +189,7 @@ def _draw_poster_card(
         else:
             draw.text((bx0 + bar_w + 14, y0 - 2), "—", font=f_sm, fill=(100, 116, 139))
 
-    img.save(out_path, "JPEG", quality=58, optimize=True, progressive=True)
+    img.resize((960, 504), Image.Resampling.LANCZOS).save(out_path, "JPEG", quality=52, optimize=True, progressive=True)
 
 
 def _draw_reading_card(
@@ -281,7 +281,7 @@ def _draw_reading_card(
         )
     elif item.get("drop_rate") is not None:
         draw.text((rx, 502), f"Drop Rate: {float(item['drop_rate']) * 100:.1f}%", font=f_sm, fill=(203, 213, 225))
-    img.save(out_path, "JPEG", quality=58, optimize=True, progressive=True)
+    img.resize((960, 504), Image.Resampling.LANCZOS).save(out_path, "JPEG", quality=52, optimize=True, progressive=True)
 
 
 def _draw_banner_card(title: str, subtitle: str, badge: str, stats: List[tuple[str, str]], out_path: str) -> None:
@@ -431,8 +431,9 @@ def main() -> None:
                 st = os.stat(pf)
                 p_sig = f"{st.st_size}:{int(st.st_mtime)}"
         payload_sig = {
-            "tpl": 2,
-            "q": 58,
+            "tpl": 3,
+            "q": 52,
+            "w": 960,
             "en": it.get("en"),
             "ru": it.get("ru"),
             "st": it.get("studio"),
@@ -521,8 +522,9 @@ def main() -> None:
                 st = os.stat(rp_file)
                 rp_sig = f"{st.st_size}:{int(st.st_mtime)}"
             r_payload = {
-                "tpl": 2,
-                "q": 58,
+                "tpl": 3,
+                "q": 52,
+                "w": 960,
                 "en": rit.get("en"),
                 "ru": rit.get("ru"),
                 "cat": rit.get("reading_category"),

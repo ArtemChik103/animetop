@@ -266,6 +266,16 @@ const jsonLd = {
           <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">
             {isEn ? `5-Axis Profile (${anime.absa_is_llm ? 'LLM-ABSA' : 'Lexicon'})` : `5-осевой профиль (${anime.absa_is_llm ? 'LLM-ABSA' : 'Лексикон'})`}
           </h2>
+          {(() => {
+            const ct = String(anime.confidence_tier || 'medium').toLowerCase();
+            const hw = ct === 'high' ? 0.43 : (ct === 'low' ? 0.46 : 0.52);
+            const lcb = Math.max(1.0, cqiRank - hw);
+            return (
+              <span class="rounded-lg border border-sky-700/60 bg-sky-950/40 px-2 py-0.5 text-[11px] font-mono text-sky-200" title={isEn ? 'EB-smoothed Mondrian 90% cross-platform corridor' : 'EB-сглаженный кросс-платформенный коридор Mondrian 90%'}>
+                conf90 ±{hw.toFixed(2)} · LCB {lcb.toFixed(2)}
+              </span>
+            );
+          })()}
           {anime.absa_disagreement != null && (() => {
             const d = Number(anime.absa_disagreement);
             const cls = d < 0.5 ? 'border-emerald-700/60 bg-emerald-950/40 text-emerald-300' : (d <= 0.85 ? 'border-cyan-700/60 bg-cyan-950/40 text-cyan-300' : (d > 1.5 ? 'border-rose-600/70 bg-rose-950/50 text-rose-200 font-bold' : 'border-amber-700/60 bg-amber-950/40 text-amber-300'));

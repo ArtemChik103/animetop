@@ -19,6 +19,7 @@ from typing import Any, Dict, List
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE_DIR, "src"))
 
+from animetop.core.io_utils import load_json_or_gz  # noqa: E402
 from animetop.core.student_bayes import estimate_weighted_student_t  # noqa: E402
 
 CATALOG_PATH = os.path.join(BASE_DIR, "public", "data", "catalog_index.json")
@@ -159,8 +160,8 @@ def build_eb_diff_explorer(catalog: List[Dict[str, Any]], k: float = 3.0) -> Non
 def build_review_bombing_stress() -> None:
     """Measure real bias & RMSE of Mean vs Median vs Student-t IRLS (nu=4) under 0-25% attack injection."""
     real_cohorts: List[List[float]] = []
-    if os.path.exists(REVIEWS_PATH):
-        raw = json.load(open(REVIEWS_PATH, encoding="utf-8"))
+    raw = load_json_or_gz(REVIEWS_PATH)
+    if isinstance(raw, list):
         for entry in raw:
             scs = [
                 float(r.get("score") if r.get("score") is not None else r.get("rating"))

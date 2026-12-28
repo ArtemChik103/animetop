@@ -1,8 +1,12 @@
 <script>
-  let { conformal = null, disagreementRc = null, lang = 'ru' } = $props();
+  let { conformal = null, disagreementRc = null, arbitration = null, lang = 'ru' } = $props();
   const isEn = $derived(lang === 'en');
 
   const curve = $derived(Array.isArray(conformal?.reliability_curve) ? conformal.reliability_curve : []);
+  let selectedNominal = $state(0.9);
+  const selectedPoint = $derived(
+    curve.find((/** @type {any} */ p) => Math.abs(Number(p.nominal) - selectedNominal) < 0.01) || curve[curve.length - 2] || null
+  );
   const byConf = $derived(Array.isArray(conformal?.by_confidence) ? conformal.by_confidence : []);
   const byDecade = $derived(Array.isArray(conformal?.by_decade) ? conformal.by_decade : []);
   const ov = $derived(conformal?.overall || {});
@@ -24,7 +28,7 @@
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div>
         <h2 class="text-xl font-black text-white tracking-tight">
-          {isEn ? 'Conformal Calibration & Disagreement Root-Cause (v1.38)' : 'Калибровка Conformal CI и причины расхождений LLM (v1.38)'}
+          {isEn ? 'Conformal Calibration & Disagreement Root-Cause (v1.39)' : 'Калибровка Conformal CI и причины расхождений LLM (v1.39)'}
         </h2>
         <p class="text-xs text-slate-400 mt-0.5">
           {isEn
@@ -69,6 +73,29 @@
             {/each}
             <text x="161" y="203" fill="#64748b" font-size="8.5" font-family="monospace" text-anchor="middle">{isEn ? 'Nominal target coverage' : 'Номинальное покрытие'}</text>
           </svg>
+          {#if curve.length}
+            <div class="rounded-xl border border-cyan-500/30 bg-cyan-950/20 p-2.5 space-y-2 text-[11px] font-mono">
+              <div class="flex flex-wrap gap-1">
+                {#each curve as pt}
+                  <button
+                    type="button"
+                    onclick={() => { selectedNominal = Number(pt.nominal); }}
+                    class={`rounded-md border px-2 py-0.5 cursor-pointer transition ${Math.abs(Number(pt.nominal) - selectedNominal) < 0.01 ? 'border-cyan-400 bg-cyan-600/30 text-white font-bold' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}`}
+                  >
+                    {(Number(pt.nominal) * 100).toFixed(0)}%
+                  </button>
+                {/each}
+              </div>
+              {#if selectedPoint}
+                <div class="text-slate-200 flex flex-wrap gap-x-3 gap-y-0.5">
+                  <span>{isEn ? 'Target:' : 'Цель:'} <strong>{(Number(selectedPoint.nominal) * 100).toFixed(0)}%</strong></span>
+                  <span>OOF: <strong class="text-emerald-300">{(Number(selectedPoint.empirical_oof) * 100).toFixed(1)}%</strong></span>
+                  <span>gap: <strong class="text-cyan-300">{Number(selectedPoint.gap) >= 0 ? '+' : ''}{(Number(selectedPoint.gap) * 100).toFixed(1)}%</strong></span>
+                  <span>±hw: <strong>{Number(selectedPoint.mean_halfwidth).toFixed(3)}</strong></span>
+                </div>
+              {/if}
+            </div>
+          {/if}
           <p class="text-[11px] text-slate-400 leading-relaxed">
             {isEn
               ? `Split-conformal OOF bands achieve exact nominal coverage (±${Number(ov.mean_conf90_halfwidth || 0).toFixed(3)} at 90%, ±${Number(ov.mean_conf95_halfwidth || 0).toFixed(3)} at 95%), whereas parametric ci_95 captures only vote-sampling noise.`
@@ -180,6 +207,26 @@
                   </span>
                 {/each}
               </div>
+            </div>
+          {/if}
+
+          {#if arbitration?.validity_vs_rev_adj}
+            {@const vr = arbitration.validity_vs_rev_adj}
+            {@const ve = arbitration.validity_vs_east_z}
+            {@const tb = arbitration.tie_break_vote || {}}
+            <div class="rounded-xl border border-rose-500/35 bg-rose-950/20 p-3 text-[11px] font-mono space-y-1">
+              <div class="text-rose-200 font-bold">
+                {isEn ? `3-Model Blind Arbitration (n=${arbitration.anime_arbitrated}/${arbitration.anime_disputed_total})` : `Слепой арбитраж 3M (n=${arbitration.anime_arbitrated}/${arbitration.anime_disputed_total})`}
+              </div>
+              <div class="text-slate-200 flex flex-wrap gap-x-3 gap-y-0.5">
+                <span>votes: <strong class="text-emerald-300">Gemini {tb.closer_to_gemini}</strong> vs <strong>Qwen {tb.closer_to_qwen}</strong></span>
+                <span>vs rev_adj: Q {vr.rho_qwen} · G {vr.rho_gemini} · Arb {vr.rho_arbiter}</span>
+              </div>
+              {#if ve}
+                <div class="text-[10px] text-slate-400">
+                  vs east_z (n={ve.n}): 2M mean <strong class="text-emerald-300">{ve.rho_2m_mean}</strong> · 3M med {ve.rho_3m_median} · Arb {ve.rho_arbiter}
+                </div>
+              {/if}
             </div>
           {/if}
         </div>

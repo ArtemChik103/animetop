@@ -8,6 +8,7 @@ import winterV2 from '../../data/winter_2027_predictions_v2.json';
 import winterEval from '../../data/winter_2027_eval_report.json';
 import springRadar from '../../public/data/spring_2027_radar.json';
 import springEval from '../../public/data/spring_2027_eval_report.json';
+import springAudit from '../../public/data/spring_2027_audit.json';
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -69,7 +70,33 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
       <a href={`${basePrefix}/winter-2027.ics`} download="animetop-winter-2027.ics" class="rounded-full border border-amber-500/50 bg-amber-950/40 hover:bg-amber-900/60 px-3.5 py-1.5 text-xs font-bold text-amber-200 transition">
         {isEn ? '📅 Checkpoint Calendar (.ics)' : '📅 Календарь проверок (.ics)'}
       </a>
+      <a href={`${basePrefix}/rss.xml`} class="rounded-full border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-1.5 text-xs font-bold text-slate-200 transition">
+        RSS
+      </a>
     </nav>
+
+    <div class="rounded-2xl border border-cyan-500/30 bg-cyan-950/15 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-200">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span class="inline-flex items-center gap-1.5 text-cyan-300 font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          {isEn ? 'Live Pulse' : 'Пульс сезона'}
+        </span>
+        {liveSnapshot?.items?.length ? (
+          <span>
+            {liveSnapshot.items.length} {isEn ? 'tracked' : 'в трекере'} · {liveSnapshot.items.filter((x: any) => x.live_avg != null).length} {isEn ? 'rated' : 'с оценкой'}
+          </span>
+        ) : (
+          <span>
+            {isEn
+              ? 'Dry-run 2026-12-29: 40 tracked · 1 releasing/rated · AniList 40/40 · Shikimori 38/40'
+              : 'Проверка 29.12.2026: 40 в трекере · 1 вышел/с оценкой · AniList 40/40 · Shikimori 38/40'}
+          </span>
+        )}
+      </div>
+      <span class="text-[11px] text-slate-400">
+        {isEn ? 'Checkpoints: week2 / week6 / final' : 'Чекпоинты: week2 / week6 / final'}
+      </span>
+    </div>
 
     <div id="winter-2027-tracker" class="scroll-mt-20">
       <Winter2027Tracker client:load {winterV2} {winterEval} {liveSnapshot} {lang} {basePrefix} />
@@ -91,6 +118,6 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
         ))}
       </div>
     </section>
-    <Spring2027RadarPanel client:visible radar={springRadar} {lang} {basePrefix} />
+    <Spring2027RadarPanel client:visible radar={springRadar} {springAudit} {lang} {basePrefix} />
   </main>
 </Layout>

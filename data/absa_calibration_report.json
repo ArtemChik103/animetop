@@ -1,67 +1,67 @@
 {
   "total_cache_entries": 3816,
-  "v2_matched_in_catalog": 3600,
-  "ref_mal_omitted_count": 3600,
+  "v2_matched_in_catalog": 3643,
+  "ref_mal_omitted_count": 3643,
   "correlations": {
-    "spearman_absa_vs_mal": 0.5136,
-    "spearman_absa_vs_cqi_rank": 0.5186,
-    "spearman_absa_vs_rev_adj": 0.2497
+    "spearman_absa_vs_mal": 0.5139,
+    "spearman_absa_vs_cqi_rank": 0.5169,
+    "spearman_absa_vs_rev_adj": 0.2486
   },
   "axis_stats": {
     "plot": {
-      "count": 3549,
-      "null_pct": 1.4,
-      "mean": 7.261,
-      "std": 1.424,
+      "count": 3589,
+      "null_pct": 1.5,
+      "mean": 7.256,
+      "std": 1.423,
       "median": 7.5
     },
     "animation": {
-      "count": 2599,
-      "null_pct": 27.8,
-      "mean": 7.768,
+      "count": 2623,
+      "null_pct": 28.0,
+      "mean": 7.765,
       "std": 1.212,
       "median": 8.0
     },
     "sound": {
-      "count": 1534,
-      "null_pct": 57.4,
-      "mean": 7.959,
-      "std": 1.146,
+      "count": 1548,
+      "null_pct": 57.5,
+      "mean": 7.953,
+      "std": 1.156,
       "median": 8.0
     },
     "characters": {
-      "count": 3252,
-      "null_pct": 9.7,
-      "mean": 7.683,
-      "std": 1.329,
+      "count": 3282,
+      "null_pct": 9.9,
+      "mean": 7.676,
+      "std": 1.333,
       "median": 8.0
     },
     "pacing": {
-      "count": 2578,
-      "null_pct": 28.4,
-      "mean": 7.041,
-      "std": 1.209,
+      "count": 2587,
+      "null_pct": 29.0,
+      "mean": 7.037,
+      "std": 1.211,
       "median": 7.0
     }
   },
   "era_drift": {
     "classic_pre2010": {
-      "n": 1966,
+      "n": 2005,
       "mean_absa": 7.043,
-      "mean_mal": 7.076,
-      "gap_absa_minus_mal": -0.033
+      "mean_mal": 7.077,
+      "gap_absa_minus_mal": -0.035
     },
     "decade_2010s": {
-      "n": 980,
-      "mean_absa": 7.793,
+      "n": 983,
+      "mean_absa": 7.789,
       "mean_mal": 7.758,
-      "gap_absa_minus_mal": 0.035
+      "gap_absa_minus_mal": 0.031
     },
     "era_2020_2024": {
-      "n": 446,
-      "mean_absa": 7.856,
-      "mean_mal": 8.001,
-      "gap_absa_minus_mal": -0.146
+      "n": 447,
+      "mean_absa": 7.858,
+      "mean_mal": 8.0,
+      "gap_absa_minus_mal": -0.142
     },
     "recent_2025_2026": {
       "n": 208,

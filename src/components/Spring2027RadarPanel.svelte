@@ -1,6 +1,16 @@
 <script>
-  let { radar = null, lang = 'ru', basePrefix = '' } = $props();
+  let { radar = null, springAudit = null, lang = 'ru', basePrefix = '' } = $props();
   let items = $derived((radar?.items || []).slice(0, 12));
+  const studioMap = $derived.by(() => {
+    /** @type {Record<string, { studio: string, source: string }>} */
+    const m = {};
+    for (const ov of springAudit?.studio_overrides || []) {
+      if (ov?.anilist_id && ov?.verified_studio) {
+        m[String(ov.anilist_id)] = { studio: String(ov.verified_studio), source: String(ov.source || '') };
+      }
+    }
+    return m;
+  });
 </script>
 
 {#if items.length > 0}
@@ -26,7 +36,11 @@
             <span class="font-mono font-black text-cyan-300 shrink-0">{Number(it.eb_expectation).toFixed(2)}</span>
           </div>
           <div class="text-[11px] text-slate-400">
-            {it.studio}{it.studio_avg_cqi ? ` · avg ${it.studio_avg_cqi}` : ''}{it.episodes ? ` · ${it.episodes} ep` : ''}
+            {#if studioMap[String(it.anilist_id)]}
+              <span class="text-cyan-300 font-semibold" title={studioMap[String(it.anilist_id)].source}>{studioMap[String(it.anilist_id)].studio}*</span>
+            {:else}
+              {it.studio}
+            {/if}{it.studio_avg_cqi ? ` · avg ${it.studio_avg_cqi}` : ''}{it.episodes ? ` · ${it.episodes} ep` : ''}
           </div>
           {#if it.prequel}
             <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${it.prequel.mal_id}/`} class="block text-[10px] font-mono text-emerald-300 hover:underline truncate">
@@ -36,5 +50,12 @@
         </div>
       {/each}
     </div>
+    {#if (springAudit?.unknown_studios_resolved_non_destructively || 0) > 0}
+      <p class="text-[10px] font-mono text-slate-400">
+        {lang === 'en'
+          ? '* Studio verified post-freeze via official announcement (companion spring_2027_audit.json); frozen t0 SHA-256 baseline remains untouched.'
+          : '* Студия подтверждена после заморозки по официальному анонсу (spring_2027_audit.json); замороженный t0 SHA-256 не изменён.'}
+      </p>
+    {/if}
   </section>
 {/if}

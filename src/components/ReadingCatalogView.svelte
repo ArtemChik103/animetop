@@ -229,6 +229,9 @@
                   {pk === 'anilist' ? 'AL' : pk === 'shikimori' ? 'Shiki' : pk === 'bangumi' ? 'BGM' : 'MD'} {Number(it.platforms?.[pk]?.score ?? 0).toFixed(2)}
                 </span>
               {/each}
+              <span class={`rounded border px-1.5 py-0.5 text-[9px] font-bold ${it.aspects || it.why_loved ? 'border-emerald-700/50 bg-emerald-950/40 text-emerald-300' : 'border-slate-700 bg-slate-950 text-slate-400'}`}>
+                {it.aspects || it.why_loved ? (isEn ? 'review-backed' : 'с отзывами') : (isEn ? 'rating-only' : 'только оценки')}
+              </span>
             </div>
 
             {#if it.why_loved_en || it.why_loved}

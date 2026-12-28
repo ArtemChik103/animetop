@@ -39,34 +39,37 @@ def main() -> None:
     def _prep_one(fname: str) -> tuple[str | None, int, bool]:
         stem, ext = os.path.splitext(fname)
         webp_src = os.path.join(src_dir, stem + ".webp")
-        if os.path.exists(webp_src):
-            _link_or_copy(webp_src, os.path.join(dist_posters_dir, stem + ".webp"))
-            return (stem, 1, ext.lower() == ".jpg")
-        src = os.path.join(src_dir, fname)
-        if not os.path.exists(src):
+        raw_src = webp_src if os.path.exists(webp_src) else os.path.join(src_dir, fname)
+        if not os.path.exists(raw_src):
             return (None, 0, False)
-        if ext.lower() != ".jpg":
-            _link_or_copy(src, os.path.join(dist_posters_dir, fname))
+        if ext.lower() not in (".jpg", ".webp") and not os.path.exists(webp_src):
+            _link_or_copy(raw_src, os.path.join(dist_posters_dir, fname))
             return (None, 1, False)
-        # Fallback only for any newly fetched unconverted .jpg poster
+        # Emit compact w<=320 q=72 WebP into dist/posters/ (cached by content SHA-256),
+        # leaving full-resolution public/posters/ untouched.
         from PIL import Image
 
         os.makedirs(cache_dir, exist_ok=True)
         out = os.path.join(dist_posters_dir, stem + ".webp")
         try:
-            data = Path(src).read_bytes()
+            data = Path(raw_src).read_bytes()
             h = hashlib.sha256(data).hexdigest()[:16]
-            cached = os.path.join(cache_dir, f"{stem}_{h}.webp")
+            cached = os.path.join(cache_dir, f"{stem}_{h}_w320q72.webp")
             if os.path.exists(cached):
                 _link_or_copy(cached, out)
-                return (stem, 1, True)
-            with Image.open(src) as im:
-                im.convert("RGB").save(out, "WEBP", quality=82, method=4)
+                return (stem, 1, ext.lower() == ".jpg")
+            with Image.open(raw_src) as im:
+                rgb = im.convert("RGB")
+                if rgb.width > 320:
+                    nh = max(1, round(rgb.height * (320.0 / rgb.width)))
+                    rgb = rgb.resize((320, nh), Image.Resampling.LANCZOS)
+                rgb.save(out, "WEBP", quality=72, method=4)
             _link_or_copy(out, cached)
-            return (stem, 0, True)
+            return (stem, 0, ext.lower() == ".jpg")
         except Exception as exc:
-            print(f"WARN: WebP conversion failed for {src}: {exc}")
-            return (None, 0, False)
+            print(f"WARN: WebP optimization failed for {raw_src}: {exc}")
+            _link_or_copy(raw_src, out)
+            return (stem, 0, ext.lower() == ".jpg")
 
     workers = min(8, os.cpu_count() or 4)
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:

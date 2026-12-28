@@ -74,6 +74,9 @@ const numLocale = isEn ? 'en-US' : 'ru-RU';
             <span class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-slate-300">#{item.global_rank}</span>
             <span class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-slate-300">{item.country} • {item.status}</span>
             <span class={`rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 ${item.confidence_tier === 'high' ? 'text-emerald-300' : item.confidence_tier === 'medium' ? 'text-cyan-300' : 'text-amber-300'}`}>conf: {item.confidence_tier}</span>
+            <span class={`rounded-full border px-2.5 py-0.5 ${item.aspects || item.why_loved ? 'border-emerald-700/60 bg-emerald-950/40 text-emerald-300' : 'border-slate-700 bg-slate-950 text-slate-400'}`}>
+              {item.aspects || item.why_loved ? (isEn ? 'review-backed' : 'с отзывами') : (isEn ? 'rating-only' : 'только оценки')}
+            </span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-black text-white">{primaryTitle}</h1>
           {secondaryTitle && <p class="text-sm text-slate-400">{secondaryTitle}</p>}
