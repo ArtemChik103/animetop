@@ -177,6 +177,9 @@ def main() -> None:
                         "cat": it.get("reading_category"),
                         "cqi": round(r_cqi, 2),
                         "d": round(float(it.get("adaptation_delta") or 0.0), 2),
+                        "ch": it.get("chapters"),
+                        "vol": it.get("volumes"),
+                        "st": it.get("status") or "",
                     }
             sr: Dict[str, Any] = {
                 "id": it["id"],

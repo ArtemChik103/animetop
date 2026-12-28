@@ -196,8 +196,27 @@ def main() -> None:
             page.screenshot(path=str(p4), full_page=False)
             print(f"Saved {p4.name} ({p4.stat().st_size // 1024} KB)")
 
+            # 5) Extension v2.11 Sort Bias warning pill on MAL /reviews page
+            reviews_url = "https://myanimelist.net/anime/820/Ginga_Eiyuu_Densetsu/reviews"
+            page.unroute("**/*")
+            def _rev_route(route):
+                if route.request.url == reviews_url:
+                    route.fulfill(status=200, content_type="text/html; charset=utf-8", body=mal_html)
+                elif route.request.url.startswith(base_url) or route.request.url.startswith("data:"):
+                    route.continue_()
+                else:
+                    route.abort()
+            page.route("**/*", _rev_route)
+            page.goto(reviews_url, wait_until="domcontentloaded")
+            page.add_script_tag(content=chrome_stub)
+            page.add_script_tag(content=ext_js)
+            page.wait_for_timeout(600)
+            p5 = OUT_DIR / "05_mal_reviews_sort_bias.png"
+            page.screenshot(path=str(p5), full_page=False)
+            print(f"Saved {p5.name} ({p5.stat().st_size // 1024} KB)")
+
             # Also verify no accidental empty output
-            meta = {"screenshots": [p1.name, p2.name, p3.name, p4.name], "size": [1280, 800]}
+            meta = {"screenshots": [p1.name, p2.name, p3.name, p4.name, p5.name], "size": [1280, 800]}
             (OUT_DIR / "manifest.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
             browser.close()
     finally:

@@ -1,52 +1,52 @@
 {
   "total_cache_entries": 3812,
-  "v2_matched_in_catalog": 3619,
-  "ref_mal_omitted_count": 3619,
+  "v2_matched_in_catalog": 3611,
+  "ref_mal_omitted_count": 3611,
   "correlations": {
-    "spearman_absa_vs_mal": 0.5126,
-    "spearman_absa_vs_cqi_rank": 0.5179,
-    "spearman_absa_vs_rev_adj": 0.2475
+    "spearman_absa_vs_mal": 0.5141,
+    "spearman_absa_vs_cqi_rank": 0.5186,
+    "spearman_absa_vs_rev_adj": 0.2486
   },
   "axis_stats": {
     "plot": {
-      "count": 3568,
+      "count": 3560,
       "null_pct": 1.4,
-      "mean": 7.257,
-      "std": 1.427,
+      "mean": 7.259,
+      "std": 1.425,
       "median": 7.5
     },
     "animation": {
-      "count": 2610,
-      "null_pct": 27.9,
-      "mean": 7.766,
+      "count": 2606,
+      "null_pct": 27.8,
+      "mean": 7.765,
       "std": 1.214,
       "median": 8.0
     },
     "sound": {
       "count": 1536,
-      "null_pct": 57.6,
+      "null_pct": 57.5,
       "mean": 7.958,
       "std": 1.146,
       "median": 8.0
     },
     "characters": {
-      "count": 3268,
+      "count": 3262,
       "null_pct": 9.7,
       "mean": 7.681,
-      "std": 1.331,
+      "std": 1.33,
       "median": 8.0
     },
     "pacing": {
-      "count": 2589,
-      "null_pct": 28.5,
+      "count": 2586,
+      "null_pct": 28.4,
       "mean": 7.038,
-      "std": 1.213,
+      "std": 1.212,
       "median": 7.0
     }
   },
   "era_drift": {
     "classic_pre2010": {
-      "n": 1978,
+      "n": 1977,
       "mean_absa": 7.041,
       "mean_mal": 7.074,
       "gap_absa_minus_mal": -0.033
@@ -58,16 +58,16 @@
       "gap_absa_minus_mal": 0.035
     },
     "era_2020_2024": {
-      "n": 450,
-      "mean_absa": 7.845,
-      "mean_mal": 7.998,
-      "gap_absa_minus_mal": -0.153
+      "n": 446,
+      "mean_absa": 7.856,
+      "mean_mal": 8.001,
+      "gap_absa_minus_mal": -0.146
     },
     "recent_2025_2026": {
-      "n": 211,
-      "mean_absa": 7.73,
-      "mean_mal": 7.986,
-      "gap_absa_minus_mal": -0.256
+      "n": 208,
+      "mean_absa": 7.743,
+      "mean_mal": 7.992,
+      "gap_absa_minus_mal": -0.249
     }
   },
   "note": "Blind zero-anchoring audit: balanced_v2 prompts omit Ref MAL; correlations reflect genuine alignment between real review prose and platform consensus."

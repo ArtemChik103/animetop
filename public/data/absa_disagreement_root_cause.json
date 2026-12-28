@@ -1,18 +1,18 @@
 {
   "anime": {
     "distribution": {
-      "n": 3389,
-      "mean": 0.6795,
+      "n": 3381,
+      "mean": 0.6791,
       "median": 0.522,
       "p90": 1.288,
-      "lte_0_5": 1593,
-      "b_0_5_1_0": 1166,
-      "b_1_0_1_5": 391,
-      "gt_1_5": 239,
-      "pct_gt_1_5": 7.05
+      "lte_0_5": 1589,
+      "b_0_5_1_0": 1165,
+      "b_1_0_1_5": 389,
+      "gt_1_5": 238,
+      "pct_gt_1_5": 7.04
     },
-    "rho_mae_vs_log_reviews": 0.0898,
-    "rho_mae_vs_abs_rev_adj": 0.0609,
+    "rho_mae_vs_log_reviews": 0.0909,
+    "rho_mae_vs_abs_rev_adj": 0.0604,
     "by_review_bucket": [
       {
         "bucket": "30-99",
@@ -32,44 +32,44 @@
       },
       {
         "bucket": "10-29",
-        "n": 968,
-        "mean_mae": 0.7255,
-        "median_mae": 0.587,
+        "n": 967,
+        "mean_mae": 0.7256,
+        "median_mae": 0.586,
         "pct_gt_1_0": 22.3,
         "pct_gt_1_5": 7.2
       },
       {
         "bucket": "1-9",
-        "n": 1521,
-        "mean_mae": 0.6135,
+        "n": 1516,
+        "mean_mae": 0.6115,
         "median_mae": 0.496,
-        "pct_gt_1_0": 14.1,
+        "pct_gt_1_0": 13.9,
         "pct_gt_1_5": 4.2
       },
       {
         "bucket": "0/unknown",
-        "n": 7,
-        "mean_mae": 0.401,
-        "median_mae": 0.285,
-        "pct_gt_1_0": 14.3,
+        "n": 5,
+        "mean_mae": 0.4868,
+        "median_mae": 0.405,
+        "pct_gt_1_0": 20.0,
         "pct_gt_1_5": 0.0
       }
     ],
     "by_decade": [
       {
         "bucket": "2020-2026",
-        "n": 651,
-        "mean_mae": 0.7772,
+        "n": 644,
+        "mean_mae": 0.7758,
         "median_mae": 0.577,
-        "pct_gt_1_0": 25.2,
-        "pct_gt_1_5": 11.4
+        "pct_gt_1_0": 25.0,
+        "pct_gt_1_5": 11.3
       },
       {
         "bucket": "2000-2009",
-        "n": 891,
-        "mean_mae": 0.6766,
+        "n": 890,
+        "mean_mae": 0.6767,
         "median_mae": 0.533,
-        "pct_gt_1_0": 18.7,
+        "pct_gt_1_0": 18.8,
         "pct_gt_1_5": 6.3
       },
       {
@@ -100,27 +100,27 @@
     "by_confidence": [
       {
         "bucket": "high",
-        "n": 1840,
-        "mean_mae": 0.7235,
-        "median_mae": 0.549,
+        "n": 1839,
+        "mean_mae": 0.7236,
+        "median_mae": 0.548,
         "pct_gt_1_0": 21.7,
         "pct_gt_1_5": 9.0
       },
       {
         "bucket": "medium",
-        "n": 1497,
-        "mean_mae": 0.6313,
+        "n": 1491,
+        "mean_mae": 0.6297,
         "median_mae": 0.512,
-        "pct_gt_1_0": 15.1,
+        "pct_gt_1_0": 15.0,
         "pct_gt_1_5": 4.7
       },
       {
         "bucket": "low",
-        "n": 52,
-        "mean_mae": 0.5151,
-        "median_mae": 0.348,
-        "pct_gt_1_0": 9.6,
-        "pct_gt_1_5": 5.8
+        "n": 51,
+        "mean_mae": 0.5173,
+        "median_mae": 0.341,
+        "pct_gt_1_0": 9.8,
+        "pct_gt_1_5": 5.9
       }
     ],
     "by_genre_worst": [
@@ -142,43 +142,43 @@
       },
       {
         "bucket": "Action",
-        "n": 1410,
-        "mean_mae": 0.7107,
+        "n": 1404,
+        "mean_mae": 0.7093,
         "median_mae": 0.572,
-        "pct_gt_1_0": 20.6,
-        "pct_gt_1_5": 8.1
+        "pct_gt_1_0": 20.4,
+        "pct_gt_1_5": 8.0
       },
       {
         "bucket": "Fantasy",
-        "n": 51,
-        "mean_mae": 0.6775,
-        "median_mae": 0.526,
-        "pct_gt_1_0": 13.7,
-        "pct_gt_1_5": 5.9
+        "n": 50,
+        "mean_mae": 0.679,
+        "median_mae": 0.5155,
+        "pct_gt_1_0": 14.0,
+        "pct_gt_1_5": 6.0
       },
       {
         "bucket": "Comedy",
-        "n": 847,
-        "mean_mae": 0.6684,
-        "median_mae": 0.514,
+        "n": 846,
+        "mean_mae": 0.6689,
+        "median_mae": 0.5155,
         "pct_gt_1_0": 18.3,
         "pct_gt_1_5": 6.3
       },
       {
         "bucket": "Adventure",
-        "n": 449,
-        "mean_mae": 0.6581,
+        "n": 448,
+        "mean_mae": 0.659,
         "median_mae": 0.5,
         "pct_gt_1_0": 17.4,
         "pct_gt_1_5": 5.6
       },
       {
         "bucket": "Drama",
-        "n": 437,
-        "mean_mae": 0.6397,
-        "median_mae": 0.511,
-        "pct_gt_1_0": 15.6,
-        "pct_gt_1_5": 6.9
+        "n": 438,
+        "mean_mae": 0.6392,
+        "median_mae": 0.509,
+        "pct_gt_1_0": 15.5,
+        "pct_gt_1_5": 6.8
       },
       {
         "bucket": "Music",
@@ -200,28 +200,28 @@
     "by_bombing": [
       {
         "bucket": "normal",
-        "n": 3389,
-        "mean_mae": 0.6795,
+        "n": 3381,
+        "mean_mae": 0.6791,
         "median_mae": 0.522,
-        "pct_gt_1_0": 18.6,
-        "pct_gt_1_5": 7.1
+        "pct_gt_1_0": 18.5,
+        "pct_gt_1_5": 7.0
       }
     ],
     "validity_ablation": {
       "all": {
-        "n": 3389,
-        "rho_absa_vs_rev_adj": 0.2847,
-        "rho_absa_vs_mal": 0.4987
+        "n": 3381,
+        "rho_absa_vs_rev_adj": 0.285,
+        "rho_absa_vs_mal": 0.5004
       },
       "mae_lte_1_5": {
-        "n": 3150,
-        "rho_absa_vs_rev_adj": 0.292,
-        "rho_absa_vs_mal": 0.507
+        "n": 3143,
+        "rho_absa_vs_rev_adj": 0.2925,
+        "rho_absa_vs_mal": 0.5082
       },
       "mae_lte_1_0": {
-        "n": 2759,
-        "rho_absa_vs_rev_adj": 0.3033,
-        "rho_absa_vs_mal": 0.5034
+        "n": 2754,
+        "rho_absa_vs_rev_adj": 0.3046,
+        "rho_absa_vs_mal": 0.5043
       }
     },
     "top_outliers": [

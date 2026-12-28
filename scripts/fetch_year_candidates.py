@@ -210,6 +210,9 @@ def fetch_year(
     al_meta: Dict[str, Any] | None = None,
     flush_meta: bool = True,
     skip_if_ge: int = 0,
+    score_tail_min: float = 0.0,
+    pop_pages: int = 0,
+    score_pages: int = 0,
 ) -> int:
     if ru_cache is None:
         ru_cache = _load_json(RU_CACHE_PATH, {})
@@ -232,9 +235,12 @@ def fetch_year(
     seen_mal: set[int] = set()
     media_rows: List[Dict[str, Any]] = []
 
-    # Mix top popularity + top score so both beloved classics and niche gems enter the pool
-    pages_per_sort = max(2, min(5, (target + 49) // 50))
-    for sort_key, pages in ((["POPULARITY_DESC"], pages_per_sort), (["SCORE_DESC"], pages_per_sort)):
+    # Dual-queue pool: Popularity (mainstream + sleepers) + Score DESC tail (high-rated niche/donghua/movies)
+    auto_pages = max(2, min(10, (target + 49) // 50))
+    p_pop = pop_pages if pop_pages > 0 else auto_pages
+    p_sc = score_pages if score_pages > 0 else max(2, min(6, auto_pages))
+    for sort_key, pages in ((["POPULARITY_DESC"], p_pop), (["SCORE_DESC"], p_sc)):
+        is_score_q = sort_key[0] == "SCORE_DESC"
         for page in range(1, pages + 1):
             resp = _fetch_page(year, page, sort_key, 50, use_start_date=use_start_date)
             p_obj = ((resp.get("data") or {}).get("Page")) or {}
@@ -252,12 +258,14 @@ def fetch_year(
                 pop = int(m.get("popularity") or 0)
                 if not avg or pop < min_pop:
                     continue
+                if is_score_q and score_tail_min > 0 and (float(avg) / 10.0) < score_tail_min:
+                    continue
                 seen_al.add(int(aid))
                 seen_mal.add(int(mid))
                 media_rows.append(m)
             if not (p_obj.get("pageInfo") or {}).get("hasNextPage"):
                 break
-            time.sleep(0.85)
+            time.sleep(1.2)
 
     # Sort primarily by score * mild popularity stabilizer, take top `target`
     media_rows.sort(
@@ -392,6 +400,9 @@ def main() -> None:
     ap.add_argument("--use-start-date", action="store_true")
     ap.add_argument("--merge-existing", action="store_true")
     ap.add_argument("--skip-if-ge", type=int, default=0)
+    ap.add_argument("--score-tail-min", type=float, default=0.0, help="Min AniList 0-10 score for SCORE_DESC queue")
+    ap.add_argument("--pop-pages", type=int, default=0, help="Override pages (50/page) for POPULARITY_DESC queue")
+    ap.add_argument("--score-pages", type=int, default=0, help="Override pages (50/page) for SCORE_DESC queue")
     args = ap.parse_args()
     ru_cache = _load_json(RU_CACHE_PATH, {})
     al_meta = _load_json(AL_META_PATH, {})
@@ -406,6 +417,9 @@ def main() -> None:
             al_meta=al_meta,
             flush_meta=(idx % 5 == 0 or idx == len(args.years)),
             skip_if_ge=args.skip_if_ge,
+            score_tail_min=args.score_tail_min,
+            pop_pages=args.pop_pages,
+            score_pages=args.score_pages,
         )
 
 

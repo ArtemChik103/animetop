@@ -20,8 +20,8 @@
         </div>
         {#if anime.absa_disagreement != null}
           {@const d = Number(anime.absa_disagreement)}
-          <span class="rounded border px-1.5 py-0.5 text-[10px] font-mono {d < 0.5 ? 'border-emerald-700/60 bg-emerald-950/40 text-emerald-300' : d <= 0.85 ? 'border-cyan-700/60 bg-cyan-950/40 text-cyan-300' : 'border-amber-700/60 bg-amber-950/40 text-amber-300'}">
-            {d < 0.5 ? (lang === 'en' ? 'High agreement' : 'Согласие') : d <= 0.85 ? (lang === 'en' ? 'Moderate' : 'Умеренно') : (lang === 'en' ? 'Divergent' : 'Расхождение')} ({d.toFixed(2)})
+          <span class="rounded border px-1.5 py-0.5 text-[10px] font-mono {d < 0.5 ? 'border-emerald-700/60 bg-emerald-950/40 text-emerald-300' : d <= 0.85 ? 'border-cyan-700/60 bg-cyan-950/40 text-cyan-300' : d > 1.5 ? 'border-rose-600/70 bg-rose-950/50 text-rose-200 font-bold' : 'border-amber-700/60 bg-amber-950/40 text-amber-300'}">
+            {d < 0.5 ? (lang === 'en' ? 'High agreement' : 'Согласие') : d <= 0.85 ? (lang === 'en' ? 'Moderate' : 'Умеренно') : d > 1.5 ? (lang === 'en' ? '2M disagree' : 'Спор моделей') : (lang === 'en' ? 'Divergent' : 'Расхождение')} ({d.toFixed(2)})
           </span>
         {/if}
       </div>

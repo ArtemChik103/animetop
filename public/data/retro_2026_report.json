@@ -2,17 +2,17 @@
   "year": 2026,
   "snapshot_date": "2026-12-26",
   "total_year_titles": 100,
-  "avg_cqi": 7.937,
-  "avg_mal": 8.073,
-  "avg_delta": -0.136,
+  "avg_cqi": 7.936,
+  "avg_mal": 8.069,
+  "avg_delta": -0.133,
   "seasons": [
     {
       "id": "2026-winter",
       "label": "Winter 2026",
       "count": 50,
-      "avg_cqi": 7.919,
-      "avg_mal": 8.043,
-      "avg_delta": -0.123,
+      "avg_cqi": 7.906,
+      "avg_mal": 8.034,
+      "avg_delta": -0.127,
       "high_conf_pct": 56.0,
       "top_title": {
         "mal_id": "21",
@@ -24,7 +24,7 @@
         "mal_score": 8.72,
         "cqi_rank": 8.959,
         "delta": 0.239,
-        "east_minus_west": -0.607,
+        "east_minus_west": -0.599,
         "confidence_tier": "high",
         "is_sequel": false
       },
@@ -38,7 +38,7 @@
         "mal_score": 8.72,
         "cqi_rank": 8.959,
         "delta": 0.239,
-        "east_minus_west": -0.607,
+        "east_minus_west": -0.599,
         "confidence_tier": "high",
         "is_sequel": false
       }
@@ -47,9 +47,9 @@
       "id": "2026-spring",
       "label": "Spring 2026",
       "count": 50,
-      "avg_cqi": 7.841,
+      "avg_cqi": 7.827,
       "avg_mal": 7.957,
-      "avg_delta": -0.116,
+      "avg_delta": -0.13,
       "high_conf_pct": 50.0,
       "top_title": {
         "mal_id": "21",
@@ -61,7 +61,7 @@
         "mal_score": 8.72,
         "cqi_rank": 8.959,
         "delta": 0.239,
-        "east_minus_west": -0.607,
+        "east_minus_west": -0.599,
         "confidence_tier": "high",
         "is_sequel": false
       },
@@ -75,7 +75,7 @@
         "mal_score": 8.72,
         "cqi_rank": 8.959,
         "delta": 0.239,
-        "east_minus_west": -0.607,
+        "east_minus_west": -0.599,
         "confidence_tier": "high",
         "is_sequel": false
       }
@@ -84,9 +84,9 @@
       "id": "2026-summer",
       "label": "Summer 2026",
       "count": 50,
-      "avg_cqi": 7.972,
-      "avg_mal": 8.015,
-      "avg_delta": -0.043,
+      "avg_cqi": 7.961,
+      "avg_mal": 8.05,
+      "avg_delta": -0.09,
       "high_conf_pct": 60.0,
       "top_title": {
         "mal_id": "21",
@@ -98,7 +98,7 @@
         "mal_score": 8.72,
         "cqi_rank": 8.959,
         "delta": 0.239,
-        "east_minus_west": -0.607,
+        "east_minus_west": -0.599,
         "confidence_tier": "high",
         "is_sequel": false
       },
@@ -112,7 +112,7 @@
         "mal_score": 8.72,
         "cqi_rank": 8.959,
         "delta": 0.239,
-        "east_minus_west": -0.607,
+        "east_minus_west": -0.599,
         "confidence_tier": "high",
         "is_sequel": false
       }
@@ -121,9 +121,9 @@
       "id": "2026-fall",
       "label": "Fall 2026",
       "count": 50,
-      "avg_cqi": 7.805,
-      "avg_mal": 7.986,
-      "avg_delta": -0.18,
+      "avg_cqi": 7.784,
+      "avg_mal": 7.985,
+      "avg_delta": -0.201,
       "high_conf_pct": 20.0,
       "top_title": {
         "mal_id": "21",
@@ -135,7 +135,7 @@
         "mal_score": 8.72,
         "cqi_rank": 8.959,
         "delta": 0.239,
-        "east_minus_west": -0.607,
+        "east_minus_west": -0.599,
         "confidence_tier": "high",
         "is_sequel": false
       },
@@ -149,7 +149,7 @@
         "mal_score": 8.72,
         "cqi_rank": 8.959,
         "delta": 0.239,
-        "east_minus_west": -0.607,
+        "east_minus_west": -0.599,
         "confidence_tier": "high",
         "is_sequel": false
       }
@@ -164,9 +164,9 @@
       "season": "Winter 2026",
       "members": 136261,
       "mal_score": 8.7,
-      "cqi_rank": 8.639,
-      "delta": -0.061,
-      "east_minus_west": -0.525,
+      "cqi_rank": 8.638,
+      "delta": -0.062,
+      "east_minus_west": -0.52,
       "confidence_tier": "high",
       "is_sequel": false
     },
@@ -180,7 +180,7 @@
       "mal_score": 8.71,
       "cqi_rank": 8.571,
       "delta": -0.139,
-      "east_minus_west": -1.239,
+      "east_minus_west": -1.205,
       "confidence_tier": "medium",
       "is_sequel": false
     },
@@ -192,9 +192,9 @@
       "season": "Spring 2026",
       "members": 381878,
       "mal_score": 9.04,
-      "cqi_rank": 8.554,
-      "delta": -0.486,
-      "east_minus_west": -1.667,
+      "cqi_rank": 8.558,
+      "delta": -0.482,
+      "east_minus_west": -1.637,
       "confidence_tier": "high",
       "is_sequel": true
     },
@@ -222,7 +222,7 @@
       "mal_score": 8.65,
       "cqi_rank": 8.469,
       "delta": -0.181,
-      "east_minus_west": -0.419,
+      "east_minus_west": -0.412,
       "confidence_tier": "high",
       "is_sequel": true
     },
@@ -236,7 +236,7 @@
       "mal_score": 8.43,
       "cqi_rank": 8.468,
       "delta": 0.038,
-      "east_minus_west": -0.208,
+      "east_minus_west": -0.202,
       "confidence_tier": "high",
       "is_sequel": false
     },
@@ -248,9 +248,9 @@
       "season": "Winter 2026",
       "members": 80310,
       "mal_score": 8.44,
-      "cqi_rank": 8.401,
-      "delta": -0.039,
-      "east_minus_west": -0.628,
+      "cqi_rank": 8.403,
+      "delta": -0.037,
+      "east_minus_west": -0.603,
       "confidence_tier": "high",
       "is_sequel": false
     },
@@ -264,7 +264,7 @@
       "mal_score": 8.5,
       "cqi_rank": 8.4,
       "delta": -0.1,
-      "east_minus_west": -0.117,
+      "east_minus_west": -0.115,
       "confidence_tier": "high",
       "is_sequel": true
     },
@@ -278,7 +278,7 @@
       "mal_score": 8.76,
       "cqi_rank": 8.342,
       "delta": -0.418,
-      "east_minus_west": -1.243,
+      "east_minus_west": -1.208,
       "confidence_tier": "high",
       "is_sequel": true
     },
@@ -290,9 +290,9 @@
       "season": "Winter 2026",
       "members": 19184,
       "mal_score": 8.76,
-      "cqi_rank": 8.342,
-      "delta": -0.418,
-      "east_minus_west": -1.295,
+      "cqi_rank": 8.341,
+      "delta": -0.419,
+      "east_minus_west": -1.266,
       "confidence_tier": "medium",
       "is_sequel": true
     }
@@ -306,9 +306,9 @@
       "season": "Winter 2026",
       "members": 136261,
       "mal_score": 8.7,
-      "cqi_rank": 8.639,
-      "delta": -0.061,
-      "east_minus_west": -0.525,
+      "cqi_rank": 8.638,
+      "delta": -0.062,
+      "east_minus_west": -0.52,
       "confidence_tier": "high",
       "is_sequel": false
     },
@@ -322,7 +322,7 @@
       "mal_score": 8.71,
       "cqi_rank": 8.571,
       "delta": -0.139,
-      "east_minus_west": -1.239,
+      "east_minus_west": -1.205,
       "confidence_tier": "medium",
       "is_sequel": false
     },
@@ -336,7 +336,7 @@
       "mal_score": 8.43,
       "cqi_rank": 8.468,
       "delta": 0.038,
-      "east_minus_west": -0.208,
+      "east_minus_west": -0.202,
       "confidence_tier": "high",
       "is_sequel": false
     },
@@ -348,9 +348,9 @@
       "season": "Winter 2026",
       "members": 80310,
       "mal_score": 8.44,
-      "cqi_rank": 8.401,
-      "delta": -0.039,
-      "east_minus_west": -0.628,
+      "cqi_rank": 8.403,
+      "delta": -0.037,
+      "east_minus_west": -0.603,
       "confidence_tier": "high",
       "is_sequel": false
     },
@@ -362,9 +362,9 @@
       "season": "Winter 2026",
       "members": 40355,
       "mal_score": 8.18,
-      "cqi_rank": 8.319,
-      "delta": 0.139,
-      "east_minus_west": 0.074,
+      "cqi_rank": 8.311,
+      "delta": 0.131,
+      "east_minus_west": 0.072,
       "confidence_tier": "medium",
       "is_sequel": false
     },
@@ -378,7 +378,7 @@
       "mal_score": 8.34,
       "cqi_rank": 8.304,
       "delta": -0.036,
-      "east_minus_west": -0.039,
+      "east_minus_west": -0.037,
       "confidence_tier": "high",
       "is_sequel": false
     },
@@ -392,7 +392,7 @@
       "mal_score": 8.05,
       "cqi_rank": 8.294,
       "delta": 0.244,
-      "east_minus_west": 0.248,
+      "east_minus_west": 0.24,
       "confidence_tier": "high",
       "is_sequel": false
     },
@@ -404,9 +404,9 @@
       "season": "Summer 2026",
       "members": 125516,
       "mal_score": 8.43,
-      "cqi_rank": 8.267,
-      "delta": -0.163,
-      "east_minus_west": -0.731,
+      "cqi_rank": 8.269,
+      "delta": -0.161,
+      "east_minus_west": -0.704,
       "confidence_tier": "high",
       "is_sequel": false
     },
@@ -420,7 +420,7 @@
       "mal_score": 8.25,
       "cqi_rank": 8.262,
       "delta": 0.012,
-      "east_minus_west": 0.124,
+      "east_minus_west": 0.122,
       "confidence_tier": "high",
       "is_sequel": false
     },
@@ -434,7 +434,7 @@
       "mal_score": 8.25,
       "cqi_rank": 8.259,
       "delta": 0.009,
-      "east_minus_west": -0.174,
+      "east_minus_west": -0.164,
       "confidence_tier": "high",
       "is_sequel": false
     }
@@ -448,10 +448,24 @@
       "season": "Winter 2026",
       "members": 4477,
       "mal_score": 7.0,
-      "cqi_rank": 7.591,
-      "delta": 0.591,
-      "east_minus_west": 0.844,
+      "cqi_rank": 7.554,
+      "delta": 0.554,
+      "east_minus_west": 0.813,
       "confidence_tier": "low",
+      "is_sequel": false
+    },
+    {
+      "mal_id": "64382",
+      "en": "All Wishes Come True!",
+      "ru": "Восемь небожителей!",
+      "studio": "Unknown",
+      "season": "Summer 2026",
+      "members": 908,
+      "mal_score": 7.2,
+      "cqi_rank": 7.657,
+      "delta": 0.457,
+      "east_minus_west": 0.135,
+      "confidence_tier": "medium",
       "is_sequel": false
     },
     {
@@ -462,9 +476,9 @@
       "season": "Spring 2026",
       "members": 22503,
       "mal_score": 7.22,
-      "cqi_rank": 7.641,
-      "delta": 0.421,
-      "east_minus_west": 0.947,
+      "cqi_rank": 7.631,
+      "delta": 0.411,
+      "east_minus_west": 0.904,
       "confidence_tier": "high",
       "is_sequel": false
     },
@@ -490,9 +504,9 @@
       "season": "Spring 2026",
       "members": 7693,
       "mal_score": 7.3,
-      "cqi_rank": 7.675,
-      "delta": 0.375,
-      "east_minus_west": 0.597,
+      "cqi_rank": 7.637,
+      "delta": 0.337,
+      "east_minus_west": 0.575,
       "confidence_tier": "medium",
       "is_sequel": true
     },
@@ -504,9 +518,9 @@
       "season": "Winter 2026",
       "members": 16011,
       "mal_score": 7.6,
-      "cqi_rank": 7.932,
-      "delta": 0.332,
-      "east_minus_west": 0.298,
+      "cqi_rank": 7.913,
+      "delta": 0.313,
+      "east_minus_west": 0.291,
       "confidence_tier": "medium",
       "is_sequel": false
     },
@@ -518,23 +532,9 @@
       "season": "Summer 2026",
       "members": 8987,
       "mal_score": 7.4,
-      "cqi_rank": 7.707,
-      "delta": 0.307,
-      "east_minus_west": 0.768,
-      "confidence_tier": "medium",
-      "is_sequel": false
-    },
-    {
-      "mal_id": "50668",
-      "en": "Witch on the Holy Night",
-      "ru": "Ночь ведьм",
-      "studio": "ufotable",
-      "season": "Fall 2026",
-      "members": 51715,
-      "mal_score": 7.39,
-      "cqi_rank": 7.676,
-      "delta": 0.286,
-      "east_minus_west": -0.016,
+      "cqi_rank": 7.661,
+      "delta": 0.261,
+      "east_minus_west": 0.733,
       "confidence_tier": "medium",
       "is_sequel": false
     },
@@ -546,9 +546,9 @@
       "season": "Summer 2026",
       "members": 107312,
       "mal_score": 7.8,
-      "cqi_rank": 8.061,
-      "delta": 0.261,
-      "east_minus_west": 0.44,
+      "cqi_rank": 8.052,
+      "delta": 0.252,
+      "east_minus_west": 0.427,
       "confidence_tier": "high",
       "is_sequel": false
     }
@@ -564,7 +564,7 @@
       "mal_score": 9.0,
       "cqi_rank": 8.291,
       "delta": -0.709,
-      "east_minus_west": -0.705,
+      "east_minus_west": -0.7,
       "confidence_tier": "medium",
       "is_sequel": true
     },
@@ -578,7 +578,7 @@
       "mal_score": 8.57,
       "cqi_rank": 7.872,
       "delta": -0.698,
-      "east_minus_west": -0.56,
+      "east_minus_west": -0.544,
       "confidence_tier": "high",
       "is_sequel": true
     },
@@ -592,7 +592,7 @@
       "mal_score": 8.31,
       "cqi_rank": 7.663,
       "delta": -0.647,
-      "east_minus_west": -0.861,
+      "east_minus_west": -0.827,
       "confidence_tier": "medium",
       "is_sequel": true
     },
@@ -606,7 +606,7 @@
       "mal_score": 8.83,
       "cqi_rank": 8.187,
       "delta": -0.643,
-      "east_minus_west": -0.885,
+      "east_minus_west": -0.869,
       "confidence_tier": "high",
       "is_sequel": true
     },
@@ -618,24 +618,10 @@
       "season": "Spring 2026",
       "members": 25599,
       "mal_score": 8.67,
-      "cqi_rank": 8.053,
-      "delta": -0.617,
-      "east_minus_west": -1.24,
+      "cqi_rank": 8.063,
+      "delta": -0.607,
+      "east_minus_west": -1.201,
       "confidence_tier": "medium",
-      "is_sequel": true
-    },
-    {
-      "mal_id": "59229",
-      "en": "Fire Force Season 3 Part 2",
-      "ru": "Пламенная бригада пожарных 3 (Часть 2)",
-      "studio": "david production",
-      "season": "Winter 2026",
-      "members": 230707,
-      "mal_score": 8.09,
-      "cqi_rank": 7.504,
-      "delta": -0.586,
-      "east_minus_west": -0.646,
-      "confidence_tier": "high",
       "is_sequel": true
     },
     {
@@ -646,9 +632,9 @@
       "season": "Fall 2026",
       "members": 116184,
       "mal_score": 8.29,
-      "cqi_rank": 7.711,
-      "delta": -0.579,
-      "east_minus_west": -0.904,
+      "cqi_rank": 7.702,
+      "delta": -0.588,
+      "east_minus_west": -0.865,
       "confidence_tier": "medium",
       "is_sequel": true
     },
@@ -662,8 +648,22 @@
       "mal_score": 8.08,
       "cqi_rank": 7.55,
       "delta": -0.53,
-      "east_minus_west": -0.365,
+      "east_minus_west": -0.346,
       "confidence_tier": "high",
+      "is_sequel": true
+    },
+    {
+      "mal_id": "10217628",
+      "en": "Wanmei Shijie 7",
+      "ru": "Безупречный мир 7",
+      "studio": "Foch",
+      "season": "Fall 2026",
+      "members": 2500,
+      "mal_score": 8.5,
+      "cqi_rank": 8.007,
+      "delta": -0.493,
+      "east_minus_west": null,
+      "confidence_tier": "low",
       "is_sequel": true
     }
   ],
@@ -676,9 +676,9 @@
       "season": "Spring 2026",
       "members": 22503,
       "mal_score": 7.22,
-      "cqi_rank": 7.641,
-      "delta": 0.421,
-      "east_minus_west": 0.947,
+      "cqi_rank": 7.631,
+      "delta": 0.411,
+      "east_minus_west": 0.904,
       "confidence_tier": "high",
       "is_sequel": false
     },
@@ -690,9 +690,9 @@
       "season": "Winter 2026",
       "members": 4477,
       "mal_score": 7.0,
-      "cqi_rank": 7.591,
-      "delta": 0.591,
-      "east_minus_west": 0.844,
+      "cqi_rank": 7.554,
+      "delta": 0.554,
+      "east_minus_west": 0.813,
       "confidence_tier": "low",
       "is_sequel": false
     },
@@ -704,9 +704,9 @@
       "season": "Summer 2026",
       "members": 8987,
       "mal_score": 7.4,
-      "cqi_rank": 7.707,
-      "delta": 0.307,
-      "east_minus_west": 0.768,
+      "cqi_rank": 7.661,
+      "delta": 0.261,
+      "east_minus_west": 0.733,
       "confidence_tier": "medium",
       "is_sequel": false
     },
@@ -718,9 +718,9 @@
       "season": "Summer 2026",
       "members": 171000,
       "mal_score": 7.49,
-      "cqi_rank": 7.717,
-      "delta": 0.227,
-      "east_minus_west": 0.632,
+      "cqi_rank": 7.708,
+      "delta": 0.218,
+      "east_minus_west": 0.609,
       "confidence_tier": "medium",
       "is_sequel": false
     },
@@ -732,9 +732,9 @@
       "season": "Spring 2026",
       "members": 7693,
       "mal_score": 7.3,
-      "cqi_rank": 7.675,
-      "delta": 0.375,
-      "east_minus_west": 0.597,
+      "cqi_rank": 7.637,
+      "delta": 0.337,
+      "east_minus_west": 0.575,
       "confidence_tier": "medium",
       "is_sequel": true
     },
@@ -746,9 +746,9 @@
       "season": "Summer 2026",
       "members": 25106,
       "mal_score": 7.3,
-      "cqi_rank": 7.515,
-      "delta": 0.215,
-      "east_minus_west": 0.466,
+      "cqi_rank": 7.506,
+      "delta": 0.206,
+      "east_minus_west": 0.447,
       "confidence_tier": "medium",
       "is_sequel": false
     }
@@ -762,9 +762,9 @@
       "season": "Spring 2026",
       "members": 381878,
       "mal_score": 9.04,
-      "cqi_rank": 8.554,
-      "delta": -0.486,
-      "east_minus_west": -1.667,
+      "cqi_rank": 8.558,
+      "delta": -0.482,
+      "east_minus_west": -1.637,
       "confidence_tier": "high",
       "is_sequel": true
     },
@@ -776,9 +776,9 @@
       "season": "Winter 2026",
       "members": 19184,
       "mal_score": 8.76,
-      "cqi_rank": 8.342,
-      "delta": -0.418,
-      "east_minus_west": -1.295,
+      "cqi_rank": 8.341,
+      "delta": -0.419,
+      "east_minus_west": -1.266,
       "confidence_tier": "medium",
       "is_sequel": true
     },
@@ -792,22 +792,8 @@
       "mal_score": 8.76,
       "cqi_rank": 8.342,
       "delta": -0.418,
-      "east_minus_west": -1.243,
+      "east_minus_west": -1.208,
       "confidence_tier": "high",
-      "is_sequel": true
-    },
-    {
-      "mal_id": "62276",
-      "en": "Lord of Mysteries Specials",
-      "ru": "Повелитель тайн: Спешлы",
-      "studio": "B.CMAY PICTURES",
-      "season": "Spring 2026",
-      "members": 25599,
-      "mal_score": 8.67,
-      "cqi_rank": 8.053,
-      "delta": -0.617,
-      "east_minus_west": -1.24,
-      "confidence_tier": "medium",
       "is_sequel": true
     },
     {
@@ -820,9 +806,23 @@
       "mal_score": 8.71,
       "cqi_rank": 8.571,
       "delta": -0.139,
-      "east_minus_west": -1.239,
+      "east_minus_west": -1.205,
       "confidence_tier": "medium",
       "is_sequel": false
+    },
+    {
+      "mal_id": "62276",
+      "en": "Lord of Mysteries Specials",
+      "ru": "Повелитель тайн: Спешлы",
+      "studio": "B.CMAY PICTURES",
+      "season": "Spring 2026",
+      "members": 25599,
+      "mal_score": 8.67,
+      "cqi_rank": 8.063,
+      "delta": -0.607,
+      "east_minus_west": -1.201,
+      "confidence_tier": "medium",
+      "is_sequel": true
     },
     {
       "mal_id": "62234",
@@ -832,9 +832,9 @@
       "season": "Summer 2026",
       "members": 2181,
       "mal_score": 8.05,
-      "cqi_rank": 7.696,
-      "delta": -0.354,
-      "east_minus_west": -1.234,
+      "cqi_rank": 7.677,
+      "delta": -0.373,
+      "east_minus_west": -1.188,
       "confidence_tier": "medium",
       "is_sequel": true
     }
@@ -848,7 +848,7 @@
     {
       "studio": "Science SARU",
       "n": 2,
-      "avg_cqi": 8.183
+      "avg_cqi": 8.178
     },
     {
       "studio": "Doga Kobo",
@@ -858,17 +858,17 @@
     {
       "studio": "WIT STUDIO",
       "n": 2,
-      "avg_cqi": 8.091
+      "avg_cqi": 8.093
     },
     {
       "studio": "Bandai Namco Pictures",
       "n": 2,
-      "avg_cqi": 8.088
+      "avg_cqi": 8.087
     },
     {
       "studio": "Shin-Ei Animation",
       "n": 2,
-      "avg_cqi": 8.056
+      "avg_cqi": 8.052
     },
     {
       "studio": "Studio KAI",
@@ -883,74 +883,74 @@
     {
       "studio": "OLM",
       "n": 3,
-      "avg_cqi": 7.991
+      "avg_cqi": 7.985
     },
     {
       "studio": "Shaft",
       "n": 2,
-      "avg_cqi": 7.988
+      "avg_cqi": 7.981
     },
     {
       "studio": "MADHOUSE",
       "n": 2,
-      "avg_cqi": 7.914
+      "avg_cqi": 7.909
     },
     {
-      "studio": "CloverWorks",
-      "n": 2,
-      "avg_cqi": 7.909
+      "studio": "MAPPA",
+      "n": 4,
+      "avg_cqi": 7.876
     }
   ],
   "genres": [
     {
       "genre": "Psychological",
       "n": 12,
-      "avg_cqi": 8.074
+      "avg_cqi": 8.068
     },
     {
       "genre": "Drama",
-      "n": 38,
-      "avg_cqi": 8.005
+      "n": 37,
+      "avg_cqi": 8.013
     },
     {
       "genre": "Mystery",
       "n": 10,
-      "avg_cqi": 7.986
+      "avg_cqi": 7.977
     },
     {
       "genre": "Romance",
       "n": 27,
-      "avg_cqi": 7.969
+      "avg_cqi": 7.965
     },
     {
       "genre": "Comedy",
       "n": 34,
-      "avg_cqi": 7.962
-    },
-    {
-      "genre": "Adventure",
-      "n": 24,
-      "avg_cqi": 7.955
+      "avg_cqi": 7.963
     },
     {
       "genre": "Sci-Fi",
       "n": 15,
-      "avg_cqi": 7.953
-    },
-    {
-      "genre": "Slice of Life",
-      "n": 21,
-      "avg_cqi": 7.949
+      "avg_cqi": 7.957
     },
     {
       "genre": "Action",
       "n": 44,
-      "avg_cqi": 7.945
+      "avg_cqi": 7.949
     },
     {
-      "genre": "Fantasy",
-      "n": 33,
-      "avg_cqi": 7.911
+      "genre": "Adventure",
+      "n": 25,
+      "avg_cqi": 7.947
+    },
+    {
+      "genre": "Slice of Life",
+      "n": 21,
+      "avg_cqi": 7.941
+    },
+    {
+      "genre": "Sports",
+      "n": 6,
+      "avg_cqi": 7.894
     }
   ]
 }

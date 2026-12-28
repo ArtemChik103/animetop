@@ -98,6 +98,27 @@ def main() -> None:
         tags = sum(1 for x in items if len(x.get("tags_top") or []) > 0)
         hi = sum(1 for x in items if str(x.get("confidence_tier") or "") == "high")
         lo = sum(1 for x in items if str(x.get("confidence_tier") or "") == "low")
+        # Boundary Truncation Check (annual collections): detects if Top-100 pulls heavily from the pool edge.
+        max_pop_rank_in_top: int | None = None
+        tail_headroom: int | None = None
+        boundary_truncated = False
+        cand_fname = CANDIDATE_FILE_MAP.get(cid)
+        if cand_fname and cid.endswith("-year") and c_cnt and c_cnt > len(items):
+            cand_fp = os.path.join(CAND_DIR, cand_fname)
+            try:
+                cand_arr = json.load(open(cand_fp, encoding="utf-8"))
+                c_sorted = sorted(
+                    [c for c in cand_arr if isinstance(c, dict)],
+                    key=lambda c: -int(c.get("popularity") or c.get("members") or 0),
+                )
+                pop_idx = {str(c.get("mal_id") or c.get("id")): i + 1 for i, c in enumerate(c_sorted)}
+                matched_ranks = [pop_idx[str(x.get("mal_id") or x.get("id"))] for x in items if str(x.get("mal_id") or x.get("id")) in pop_idx]
+                if matched_ranks:
+                    max_pop_rank_in_top = max(matched_ranks)
+                    tail_headroom = int(c_cnt) - max_pop_rank_in_top
+                    boundary_truncated = bool(tail_headroom < 20 and not universe_capped)
+            except Exception:
+                pass
         rows.append({
             "id": cid,
             "label": m.get("label") or cid,
@@ -108,6 +129,9 @@ def main() -> None:
             "cand_ratio": c_ratio,
             "universe_capped": universe_capped,
             "low_cand_warn": low_cand_warn,
+            "max_pop_rank_in_top": max_pop_rank_in_top,
+            "tail_headroom": tail_headroom,
+            "boundary_truncated": boundary_truncated,
             "avg_cqi": round(float(m.get("avg_cqi") or 0.0), 3),
             "obs5_pct": round(100.0 * obs5 / n, 1),
             "bgm_pct": round(100.0 * bgm / n, 1),

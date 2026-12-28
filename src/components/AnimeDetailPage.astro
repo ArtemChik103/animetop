@@ -205,6 +205,14 @@ const jsonLd = {
                 </span>
               )}
               {anime.studio && anime.studio !== 'Unknown' && <span class="text-slate-400 font-mono">· {anime.studio}</span>}
+              {(sourceWork.chapters || sourceWork.volumes || sourceWork.status) && (
+                <span class="text-amber-200/90 font-mono">
+                  · {isEn ? 'Continue:' : 'Дальше:'}
+                  {sourceWork.volumes ? ` ${sourceWork.volumes} ${isEn ? 'vol.' : 'т.'}` : ''}
+                  {sourceWork.chapters ? ` ${sourceWork.chapters} ${isEn ? 'ch.' : 'гл.'}` : ''}
+                  {sourceWork.status ? ` (${String(sourceWork.status).toLowerCase()})` : ''}
+                </span>
+              )}
             </a>
           )}
 
@@ -260,8 +268,8 @@ const jsonLd = {
           </h2>
           {anime.absa_disagreement != null && (() => {
             const d = Number(anime.absa_disagreement);
-            const cls = d < 0.5 ? 'border-emerald-700/60 bg-emerald-950/40 text-emerald-300' : (d <= 0.85 ? 'border-cyan-700/60 bg-cyan-950/40 text-cyan-300' : 'border-amber-700/60 bg-amber-950/40 text-amber-300');
-            const note = isEn ? (d < 0.5 ? 'high agreement' : d <= 0.85 ? 'moderate' : 'divergent') : (d < 0.5 ? 'высокое согласие' : d <= 0.85 ? 'умеренное' : 'расхождение');
+            const cls = d < 0.5 ? 'border-emerald-700/60 bg-emerald-950/40 text-emerald-300' : (d <= 0.85 ? 'border-cyan-700/60 bg-cyan-950/40 text-cyan-300' : (d > 1.5 ? 'border-rose-600/70 bg-rose-950/50 text-rose-200 font-bold' : 'border-amber-700/60 bg-amber-950/40 text-amber-300'));
+            const note = isEn ? (d < 0.5 ? 'high agreement' : d <= 0.85 ? 'moderate' : d > 1.5 ? '2M disagree' : 'divergent') : (d < 0.5 ? 'высокое согласие' : d <= 0.85 ? 'умеренное' : d > 1.5 ? 'спор моделей' : 'расхождение');
             return <span class={`rounded-lg border px-2 py-0.5 text-[11px] font-mono ${cls}`}>Qwen↔Gemini MAE: {d.toFixed(2)} ({note})</span>;
           })()}
         </div>

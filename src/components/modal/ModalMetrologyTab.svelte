@@ -1,6 +1,11 @@
 <script>
+  import { getMondrianConformalBand } from '../../utils/conformalLookup.js';
+  import conformalReport from '../../../public/data/conformal_calibration_report.json';
   let { anime, lang = 'ru' } = $props();
   const isEn = $derived(lang === 'en');
+  const conformalBand = $derived(
+    getMondrianConformalBand(anime.cqi_rank ?? anime.cqi, anime.confidence_tier, conformalReport)
+  );
 
   const histEntries = $derived.by(() => {
     const h = anime.score_histogram || {};
@@ -58,6 +63,16 @@
             [{((anime.ci_95?.[0]) ?? anime.cqi_lcb ?? anime.cqi).toFixed(2)}, {((anime.ci_95?.[1]) ?? anime.cqi).toFixed(2)}]
           </strong>
         </div>
+        {#if conformalBand}
+          <div class="flex justify-between pt-1 border-t border-slate-800/70">
+            <span class="text-slate-400 font-sans" title={isEn ? '5-fold OOF Mondrian split-conformal West vs East cross-platform band' : '5-fold OOF Mondrian split-conformal кросс-платформенный коридор Запад vs Восток'}>
+              {isEn ? `Cross-platform 90% (${conformalBand.tier}):` : `Запад↔Восток 90% (${conformalBand.tier}):`}
+            </span>
+            <strong class="text-cyan-300">
+              [{conformalBand.lo90.toFixed(2)}, {conformalBand.hi90.toFixed(2)}] <span class="text-[10px] text-slate-400">±{conformalBand.hw90.toFixed(2)}</span>
+            </strong>
+          </div>
+        {/if}
       </div>
     </div>
 

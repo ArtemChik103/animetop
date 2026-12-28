@@ -69,23 +69,23 @@
   "curatorial_validation": {
     "mal_top50": {
       "niche_under_400k_in_top50": 25,
-      "avg_bangumi": 8.015,
-      "avg_anidb": 8.987
+      "avg_bangumi": 7.998,
+      "avg_anidb": 9.001
     },
     "hall_of_fame_top50": {
       "niche_under_400k_in_top50": 28,
-      "avg_bangumi": 8.341,
-      "avg_anidb": 9.006
+      "avg_bangumi": 8.322,
+      "avg_anidb": 8.991
     },
     "curator_top50": {
-      "niche_under_400k_in_top50": 33,
-      "avg_bangumi": 8.348,
-      "avg_anidb": 8.964
+      "niche_under_400k_in_top50": 32,
+      "avg_bangumi": 8.362,
+      "avg_anidb": 8.951
     },
     "critics_top50": {
       "niche_under_400k_in_top50": 34,
-      "avg_bangumi": 8.392,
-      "avg_anidb": 8.878
+      "avg_bangumi": 8.396,
+      "avg_anidb": 8.883
     },
     "reviews_first_top50": {
       "niche_under_400k_in_top50": 37,
@@ -94,57 +94,57 @@
     }
   },
   "connoisseur_holdout_benchmark": {
-    "sample_size": 491,
+    "sample_size": 492,
     "heldout_target": "mean_z(Bangumi, AniDB, Filmarks) — zero eastern score leakage",
     "signals_used": "MAL/AniList, rev_adj, and editorial passion_adj/peak_adj (excludes q_conn/niche_adj to prevent leakage)",
-    "spearman_mal_vs_east": 0.3509,
-    "spearman_anilist_vs_east": 0.3286,
-    "spearman_west_avg_vs_east": 0.3427,
-    "spearman_west_plus_rev_vs_east": 0.3419,
-    "spearman_mal_plus_rev_vs_east": 0.3501,
-    "spearman_west_plus_curatorial_vs_east": 0.2992,
-    "spearman_gain_vs_mal": -0.0517,
-    "ndcg20_mal_vs_east": 0.823,
-    "ndcg20_west_plus_curatorial_vs_east": 0.8064,
-    "ndcg20_gain_vs_mal": -0.0166,
+    "spearman_mal_vs_east": 0.3526,
+    "spearman_anilist_vs_east": 0.3272,
+    "spearman_west_avg_vs_east": 0.343,
+    "spearman_west_plus_rev_vs_east": 0.3413,
+    "spearman_mal_plus_rev_vs_east": 0.3512,
+    "spearman_west_plus_curatorial_vs_east": 0.2997,
+    "spearman_gain_vs_mal": -0.0529,
+    "ndcg20_mal_vs_east": 0.8226,
+    "ndcg20_west_plus_curatorial_vs_east": 0.8062,
+    "ndcg20_gain_vs_mal": -0.0164,
     "all_titles": {
-      "sample_size": 491,
-      "spearman_mal": 0.3509,
-      "spearman_anilist": 0.3286,
-      "spearman_west_avg": 0.3427,
-      "spearman_west_plus_rev": 0.3419,
-      "spearman_mal_plus_rev": 0.3501,
-      "spearman_west_plus_passion": 0.3188,
-      "spearman_west_plus_peak": 0.3281,
-      "spearman_west_plus_editorial": 0.2992,
-      "ndcg20_mal": 0.823,
-      "ndcg20_west_plus_editorial": 0.8064,
+      "sample_size": 492,
+      "spearman_mal": 0.3526,
+      "spearman_anilist": 0.3272,
+      "spearman_west_avg": 0.343,
+      "spearman_west_plus_rev": 0.3413,
+      "spearman_mal_plus_rev": 0.3512,
+      "spearman_west_plus_passion": 0.3189,
+      "spearman_west_plus_peak": 0.3289,
+      "spearman_west_plus_editorial": 0.2997,
+      "ndcg20_mal": 0.8226,
+      "ndcg20_west_plus_editorial": 0.8062,
       "bootstrap_2000": {
         "west_plus_rev_vs_mal": {
-          "delta_rho": -0.009,
-          "ci95_low": -0.0255,
-          "ci95_high": 0.0081,
-          "p_greater_than_zero": 0.141,
+          "delta_rho": -0.0113,
+          "ci95_low": -0.0287,
+          "ci95_high": 0.0052,
+          "p_greater_than_zero": 0.084,
           "significant_at_95": false
         },
         "west_plus_rev_vs_west_avg": {
-          "delta_rho": -0.0008,
-          "ci95_low": -0.0098,
-          "ci95_high": 0.0081,
-          "p_greater_than_zero": 0.425,
+          "delta_rho": -0.0017,
+          "ci95_low": -0.0108,
+          "ci95_high": 0.007,
+          "p_greater_than_zero": 0.351,
           "significant_at_95": false
         },
         "mal_plus_rev_vs_mal": {
-          "delta_rho": -0.0008,
-          "ci95_low": -0.0107,
-          "ci95_high": 0.0096,
-          "p_greater_than_zero": 0.425,
+          "delta_rho": -0.0014,
+          "ci95_low": -0.0113,
+          "ci95_high": 0.0082,
+          "p_greater_than_zero": 0.395,
           "significant_at_95": false
         },
         "west_plus_editorial_vs_mal": {
-          "delta_rho": -0.0517,
-          "ci95_low": -0.0764,
-          "ci95_high": -0.0265,
+          "delta_rho": -0.0529,
+          "ci95_low": -0.0781,
+          "ci95_high": -0.0286,
           "p_greater_than_zero": 0.0,
           "significant_at_95": true
         }
@@ -152,42 +152,42 @@
     },
     "niche_under_400k": {
       "sample_size": 349,
-      "spearman_mal": 0.1925,
-      "spearman_anilist": 0.1595,
-      "spearman_west_avg": 0.1782,
-      "spearman_west_plus_rev": 0.1721,
-      "spearman_mal_plus_rev": 0.1897,
-      "spearman_west_plus_passion": 0.1524,
-      "spearman_west_plus_peak": 0.1654,
-      "spearman_west_plus_editorial": 0.1344,
-      "ndcg20_mal": 0.632,
+      "spearman_mal": 0.192,
+      "spearman_anilist": 0.1536,
+      "spearman_west_avg": 0.175,
+      "spearman_west_plus_rev": 0.1674,
+      "spearman_mal_plus_rev": 0.1882,
+      "spearman_west_plus_passion": 0.1491,
+      "spearman_west_plus_peak": 0.1626,
+      "spearman_west_plus_editorial": 0.1311,
+      "ndcg20_mal": 0.6311,
       "ndcg20_west_plus_editorial": 0.7048,
       "bootstrap_2000": {
         "west_plus_rev_vs_mal": {
-          "delta_rho": -0.0204,
-          "ci95_low": -0.0456,
-          "ci95_high": 0.0045,
-          "p_greater_than_zero": 0.064,
+          "delta_rho": -0.0246,
+          "ci95_low": -0.0516,
+          "ci95_high": 0.0026,
+          "p_greater_than_zero": 0.04,
           "significant_at_95": false
         },
         "west_plus_rev_vs_west_avg": {
-          "delta_rho": -0.0061,
-          "ci95_low": -0.0133,
-          "ci95_high": 0.0002,
-          "p_greater_than_zero": 0.028,
-          "significant_at_95": false
+          "delta_rho": -0.0076,
+          "ci95_low": -0.0152,
+          "ci95_high": -0.0009,
+          "p_greater_than_zero": 0.013,
+          "significant_at_95": true
         },
         "mal_plus_rev_vs_mal": {
-          "delta_rho": -0.0028,
-          "ci95_low": -0.0106,
-          "ci95_high": 0.005,
-          "p_greater_than_zero": 0.218,
+          "delta_rho": -0.0038,
+          "ci95_low": -0.0113,
+          "ci95_high": 0.0041,
+          "p_greater_than_zero": 0.157,
           "significant_at_95": false
         },
         "west_plus_editorial_vs_mal": {
-          "delta_rho": -0.0581,
-          "ci95_low": -0.0885,
-          "ci95_high": -0.0259,
+          "delta_rho": -0.0609,
+          "ci95_low": -0.0919,
+          "ci95_high": -0.0288,
           "p_greater_than_zero": 0.0,
           "significant_at_95": true
         }
@@ -196,79 +196,79 @@
     "editorial_note": "rev_adj shows a consistently positive direction (+0.02 to +0.05 vs identical base), but 95% paired bootstrap CIs span 0 on n=245 (positive, not statistically significant at p<0.05). passion_adj and peak_adj are deliberate editorial tilt additives (rewarding western cult passion and 10/10 peak acclaim), NOT predictors of eastern connoisseur consensus — they significantly shift rankings away from Bangumi/AniDB/Filmarks on both All-Time and niche (<400K) slices."
   },
   "full_catalog_holdout_benchmark": {
-    "sample_size": 3377,
+    "sample_size": 3373,
     "heldout_target": "mean_z(Bangumi, AniDB, Filmarks) — full catalog zero eastern leakage",
     "all_titles": {
-      "sample_size": 3377,
+      "sample_size": 3373,
       "spearman_mal": 0.661,
-      "spearman_west_avg": 0.6542,
-      "spearman_west_plus_rev": 0.6548,
-      "spearman_mal_plus_rev": 0.6615,
-      "spearman_west_plus_editorial": 0.6487,
+      "spearman_west_avg": 0.6547,
+      "spearman_west_plus_rev": 0.6555,
+      "spearman_mal_plus_rev": 0.6616,
+      "spearman_west_plus_editorial": 0.6494,
       "bootstrap_2000": {
         "west_plus_rev_vs_mal": {
-          "delta_rho": -0.0062,
-          "ci95_low": -0.011,
-          "ci95_high": -0.0016,
-          "p_greater_than_zero": 0.004,
+          "delta_rho": -0.0055,
+          "ci95_low": -0.0102,
+          "ci95_high": -0.0008,
+          "p_greater_than_zero": 0.013,
           "significant_at_95": true
         },
         "west_plus_rev_vs_west_avg": {
-          "delta_rho": 0.0006,
-          "ci95_low": -0.0005,
-          "ci95_high": 0.0018,
-          "p_greater_than_zero": 0.856,
+          "delta_rho": 0.0008,
+          "ci95_low": -0.0004,
+          "ci95_high": 0.0019,
+          "p_greater_than_zero": 0.907,
           "significant_at_95": false
         },
         "mal_plus_rev_vs_mal": {
-          "delta_rho": 0.0005,
-          "ci95_low": -0.0008,
+          "delta_rho": 0.0006,
+          "ci95_low": -0.0006,
           "ci95_high": 0.0019,
-          "p_greater_than_zero": 0.79,
+          "p_greater_than_zero": 0.832,
           "significant_at_95": false
         },
         "west_plus_editorial_vs_mal": {
-          "delta_rho": -0.0123,
-          "ci95_low": -0.0179,
-          "ci95_high": -0.0067,
-          "p_greater_than_zero": 0.001,
+          "delta_rho": -0.0116,
+          "ci95_low": -0.0172,
+          "ci95_high": -0.0062,
+          "p_greater_than_zero": 0.0,
           "significant_at_95": true
         }
       }
     },
     "niche_under_400k": {
-      "sample_size": 3182,
-      "spearman_mal": 0.6419,
-      "spearman_west_avg": 0.6365,
-      "spearman_west_plus_rev": 0.6367,
-      "spearman_mal_plus_rev": 0.6422,
-      "spearman_west_plus_editorial": 0.6303,
+      "sample_size": 3177,
+      "spearman_mal": 0.6422,
+      "spearman_west_avg": 0.6375,
+      "spearman_west_plus_rev": 0.6378,
+      "spearman_mal_plus_rev": 0.6425,
+      "spearman_west_plus_editorial": 0.6313,
       "bootstrap_2000": {
         "west_plus_rev_vs_mal": {
-          "delta_rho": -0.0052,
-          "ci95_low": -0.0102,
-          "ci95_high": 0.0003,
-          "p_greater_than_zero": 0.032,
+          "delta_rho": -0.0044,
+          "ci95_low": -0.0096,
+          "ci95_high": 0.0007,
+          "p_greater_than_zero": 0.046,
           "significant_at_95": false
         },
         "west_plus_rev_vs_west_avg": {
-          "delta_rho": 0.0002,
+          "delta_rho": 0.0003,
           "ci95_low": -0.0006,
           "ci95_high": 0.0012,
-          "p_greater_than_zero": 0.737,
+          "p_greater_than_zero": 0.725,
           "significant_at_95": false
         },
         "mal_plus_rev_vs_mal": {
           "delta_rho": 0.0003,
           "ci95_low": -0.0007,
-          "ci95_high": 0.0014,
-          "p_greater_than_zero": 0.746,
+          "ci95_high": 0.0013,
+          "p_greater_than_zero": 0.713,
           "significant_at_95": false
         },
         "west_plus_editorial_vs_mal": {
-          "delta_rho": -0.0116,
-          "ci95_low": -0.0174,
-          "ci95_high": -0.006,
+          "delta_rho": -0.0109,
+          "ci95_low": -0.0167,
+          "ci95_high": -0.0052,
           "p_greater_than_zero": 0.0,
           "significant_at_95": true
         }
@@ -279,60 +279,60 @@
     "c_max_sweep": [
       {
         "c_max": 0.0,
-        "niche_under_400k_in_top50": 27,
-        "avg_bangumi_top50": 8.451,
-        "holdout_spearman_no_east_leakage": 0.3427
+        "niche_under_400k_in_top50": 26,
+        "avg_bangumi_top50": 8.432,
+        "holdout_spearman_no_east_leakage": 0.343
       },
       {
         "c_max": 0.12,
         "niche_under_400k_in_top50": 28,
         "avg_bangumi_top50": 8.358,
-        "holdout_spearman_no_east_leakage": 0.3197
+        "holdout_spearman_no_east_leakage": 0.32
       },
       {
         "c_max": 0.24,
         "niche_under_400k_in_top50": 30,
         "avg_bangumi_top50": 8.348,
-        "holdout_spearman_no_east_leakage": 0.3086
+        "holdout_spearman_no_east_leakage": 0.3089
       },
       {
         "c_max": 0.36,
         "niche_under_400k_in_top50": 31,
         "avg_bangumi_top50": 8.327,
-        "holdout_spearman_no_east_leakage": 0.3043
+        "holdout_spearman_no_east_leakage": 0.3047
       },
       {
         "c_max": 0.48,
         "niche_under_400k_in_top50": 32,
         "avg_bangumi_top50": 8.29,
-        "holdout_spearman_no_east_leakage": 0.3027
+        "holdout_spearman_no_east_leakage": 0.3031
       }
     ],
     "review_weight_sweep": [
       {
         "rev_multiplier": 0.0,
-        "niche_under_400k_in_top50": 27,
-        "holdout_spearman_west_plus_rev": 0.3427
+        "niche_under_400k_in_top50": 28,
+        "holdout_spearman_west_plus_rev": 0.343
       },
       {
         "rev_multiplier": 0.5,
-        "niche_under_400k_in_top50": 29,
-        "holdout_spearman_west_plus_rev": 0.3434
+        "niche_under_400k_in_top50": 28,
+        "holdout_spearman_west_plus_rev": 0.3433
       },
       {
         "rev_multiplier": 1.0,
-        "niche_under_400k_in_top50": 28,
-        "holdout_spearman_west_plus_rev": 0.3419
+        "niche_under_400k_in_top50": 27,
+        "holdout_spearman_west_plus_rev": 0.3413
       },
       {
         "rev_multiplier": 1.5,
         "niche_under_400k_in_top50": 24,
-        "holdout_spearman_west_plus_rev": 0.3387
+        "holdout_spearman_west_plus_rev": 0.3374
       },
       {
         "rev_multiplier": 2.0,
         "niche_under_400k_in_top50": 26,
-        "holdout_spearman_west_plus_rev": 0.3351
+        "holdout_spearman_west_plus_rev": 0.3329
       }
     ]
   },
@@ -343,36 +343,36 @@
     "zero_clamped_eb_share": 0.2747,
     "spearman_vs_5yr_drift": {
       "mal_score": 0.1961,
-      "passion_adj": -0.1516,
+      "passion_adj": -0.1517,
       "peak_adj": 0.022,
-      "rev_adj": 0.1317,
-      "rev_adj_raw": 0.1526,
+      "rev_adj": 0.1327,
+      "rev_adj_raw": 0.1518,
       "mal_plus_rev_adj": 0.1975
     },
     "spearman_vs_late_mean": {
       "mal_score": 0.5249,
-      "passion_adj": -0.1657,
+      "passion_adj": -0.1661,
       "peak_adj": 0.0721,
-      "rev_adj": 0.4181,
-      "rev_adj_raw": 0.5276,
+      "rev_adj": 0.4198,
+      "rev_adj_raw": 0.5249,
       "mal_plus_rev_adj": 0.5421
     },
     "active_eb_slice_ge150k": {
       "sample_size": 294,
       "mal_score_vs_late": 0.5836,
-      "rev_adj_eb_vs_late": 0.6194,
-      "rev_adj_raw_vs_late": 0.628
+      "rev_adj_eb_vs_late": 0.6183,
+      "rev_adj_raw_vs_late": 0.6269
     },
     "active_eb_slice_ge100k_n20": {
       "sample_size": 380,
       "mal_score_vs_late": 0.5872,
-      "rev_adj_eb_vs_late": 0.6006
+      "rev_adj_eb_vs_late": 0.5996
     },
     "classic_lt100k_n30_east_guard": {
-      "sample_size": 516,
-      "rho_west": 0.6752,
-      "rho_west_plus_raw": 0.6442,
-      "delta_rho": -0.031
+      "sample_size": 517,
+      "rho_west": 0.6745,
+      "rho_west_plus_raw": 0.6437,
+      "delta_rho": -0.0308
     },
     "interpretation": "Independent non-eastern longitudinal check across titles with >=5 years of timestamped reviews. Standalone shrunk rev_adj dips across all titles because eb_log_members (k=3.0) clamps sparse <100K titles toward zero (creating ties); however, mal_score + rev_adj beats mal_score alone on both late_mean and 5yr_drift, and shrunk rev_adj beats mal_score directly on active >=150K titles. Removing EB shrinkage on classic <100K/30+ rev titles degrades independent Eastern holdout correlation, so eb_log_members (k=3.0) is intentionally retained."
   },

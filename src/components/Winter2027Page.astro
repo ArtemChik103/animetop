@@ -59,8 +59,19 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
       </p>
     </div>
 
-    <Winter2027Tracker client:load {winterV2} {winterEval} {liveSnapshot} {lang} {basePrefix} />
-    <section id="spring-2027-t0" class="rounded-2xl border border-emerald-500/35 bg-slate-900/90 p-4 sm:p-5 space-y-2">
+    <nav aria-label={isEn ? 'Forecast seasons' : 'Сезоны прогнозов'} class="flex flex-wrap gap-2">
+      <a href="#winter-2027-tracker" class="rounded-full border border-indigo-500/50 bg-indigo-950/50 hover:bg-indigo-900/60 px-3.5 py-1.5 text-xs font-bold text-indigo-200 transition">
+        {isEn ? 'Winter 2027 (T−17d • t0 vs v2)' : 'Зима 2027 (t0 vs v2)'}
+      </a>
+      <a href="#spring-2027-t0" class="rounded-full border border-emerald-500/50 bg-emerald-950/50 hover:bg-emerald-900/60 px-3.5 py-1.5 text-xs font-bold text-emerald-200 transition">
+        {isEn ? 'Spring 2027 (Frozen t0 • 40 titles)' : 'Весна 2027 (Заморожен t0 • 40 тайтлов)'}
+      </a>
+    </nav>
+
+    <div id="winter-2027-tracker" class="scroll-mt-20">
+      <Winter2027Tracker client:load {winterV2} {winterEval} {liveSnapshot} {lang} {basePrefix} />
+    </div>
+    <section id="spring-2027-t0" class="scroll-mt-20 rounded-2xl border border-emerald-500/35 bg-slate-900/90 p-4 sm:p-5 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="text-xs font-black uppercase tracking-wider text-emerald-300">
           {isEn ? 'Spring 2027 Pre-Registered t0 (Multi-Season Benchmark)' : 'Весна 2027 • Замороженный t0 (мультисезонный бенчмарк)'}

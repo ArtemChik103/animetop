@@ -560,10 +560,24 @@ function optimizeDistAssets() {
             rawBytes += rawBuf.length;
             const parsed = JSON.parse(rawBuf.toString('utf-8'));
             if (!Array.isArray(parsed)) continue;
+            const PRESET_LITE_KEYS = ['cqi', 'cqi_rank', 'delta', 'ci_95', 'rev_adj', 'west_share', 'east_share'];
             const slim = parsed.map((row) => {
               if (!row || typeof row !== 'object') return row;
               const copy = { ...row };
               for (const k of STRIP_KEYS) delete copy[k];
+              if (copy.preset_scores && typeof copy.preset_scores === 'object') {
+                const slimPs = {};
+                for (const [pk, pv] of Object.entries(copy.preset_scores)) {
+                  if (pv && typeof pv === 'object') {
+                    const out = {};
+                    for (const f of PRESET_LITE_KEYS) {
+                      if (pv[f] !== undefined) out[f] = pv[f];
+                    }
+                    slimPs[pk] = out;
+                  }
+                }
+                copy.preset_scores = slimPs;
+              }
               return copy;
             });
             const outStr = JSON.stringify(slim);

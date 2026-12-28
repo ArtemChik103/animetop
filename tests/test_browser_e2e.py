@@ -363,6 +363,13 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         unad_btn.wait_for(state="visible", timeout=5000)
         unad_btn.click()
         page.wait_for_function("() => document.querySelectorAll('table tbody tr, article').length >= 1", timeout=5000)
+        # v1.36 Source vs Anime quadrant scatter, Conformal audit on /lab/, Spring 2027 t0 on /winter-2027/
+        page.locator("#source-vs-anime-scatter").scroll_into_view_if_needed()
+        page.locator("#source-vs-anime-scatter svg circle").first.wait_for(state="visible", timeout=5000)
+        page.goto(f"{static_site_url}en/lab/#conformal-audit", wait_until="networkidle")
+        page.locator("#conformal-audit").wait_for(state="visible", timeout=5000)
+        page.goto(f"{static_site_url}en/winter-2027/", wait_until="networkidle")
+        page.locator("#spring-2027-t0").wait_for(state="visible", timeout=5000)
 
         browser.close()
 

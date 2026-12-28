@@ -79,6 +79,8 @@ def main() -> None:
             nodes = ((meta.get("studios") or {}).get("nodes")) or []
             if nodes and nodes[0].get("name"):
                 studio = str(nodes[0]["name"]).strip()
+        if not studio or studio == "Unknown":
+            studio = {"210073": "Brain's Base"}.get(aid, "Unknown")
 
         st_vals = studio_scores.get(studio.lower(), [])
         studio_eb = _eb(st_vals, mu0, k=4.0) if st_vals else mu0
