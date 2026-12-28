@@ -1,35 +1,35 @@
 {
-  "n_titles_evaluated": 1852,
-  "reviews_with_reactions": 23948,
+  "n_titles_evaluated": 1850,
+  "reviews_with_reactions": 23934,
   "meme_dominated_reviews": 529,
   "schemes": [
     {
       "scheme": "uniform",
-      "n_titles": 1852,
-      "rho_vs_east_z": 0.4882,
-      "rho_vs_mal": 0.5494,
-      "mae_vs_mal": 0.6343
+      "n_titles": 1850,
+      "rho_vs_east_z": 0.4866,
+      "rho_vs_mal": 0.548,
+      "mae_vs_mal": 0.6337
     },
     {
       "scheme": "overall_helpful",
-      "n_titles": 1852,
-      "rho_vs_east_z": 0.4777,
-      "rho_vs_mal": 0.5285,
-      "mae_vs_mal": 0.6519
+      "n_titles": 1850,
+      "rho_vs_east_z": 0.4761,
+      "rho_vs_mal": 0.5271,
+      "mae_vs_mal": 0.6514
     },
     {
       "scheme": "substantive_no_meme",
-      "n_titles": 1852,
-      "rho_vs_east_z": 0.5003,
-      "rho_vs_mal": 0.5567,
-      "mae_vs_mal": 0.654
+      "n_titles": 1850,
+      "rho_vs_east_z": 0.4988,
+      "rho_vs_mal": 0.5554,
+      "mae_vs_mal": 0.6535
     },
     {
       "scheme": "analysis_2x_no_meme",
-      "n_titles": 1852,
-      "rho_vs_east_z": 0.5005,
-      "rho_vs_mal": 0.5565,
-      "mae_vs_mal": 0.6539
+      "n_titles": 1850,
+      "rho_vs_east_z": 0.499,
+      "rho_vs_mal": 0.5551,
+      "mae_vs_mal": 0.6534
     }
   ],
   "winner_by_east_z": "analysis_2x_no_meme",

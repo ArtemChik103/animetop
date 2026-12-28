@@ -4,8 +4,8 @@
  * Complements tight vote-sampling parametric ci_95 with real West-vs-East spread.
  */
 
-const FALLBACK_HALFWIDTH_90 = { high: 0.44, medium: 0.49, low: 0.56 };
-const FALLBACK_HALFWIDTH_95 = { high: 0.55, medium: 0.60, low: 0.68 };
+const FALLBACK_HALFWIDTH_90 = { high: 0.4344, medium: 0.5218, low: 0.4558 };
+const FALLBACK_HALFWIDTH_95 = { high: 0.5178, medium: 0.6545, low: 0.6327 };
 
 /**
  * Returns { lo90, hi90, hw90, lo95, hi95, hw95, tier } for an anime score.

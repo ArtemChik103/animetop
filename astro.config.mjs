@@ -151,6 +151,24 @@ function optimizeDistAssets() {
           const lookup = {};
           const anilistLookup = {};
           const compactCatalog = [];
+          // Collect lazy modal-only fields from public/data/collections/ so /api/v1/anime/{mid}.json
+          // serves the complete profile after full dist/data/collections/ is stripped from Pages.
+          const modalExtraByMal = {};
+          const MODAL_EXTRA_KEYS = ['shap', 'multicultural_quotes', 'score_histogram', 'bimodality', 'conformal_prediction', 'strategy_proof', 'pros', 'cons'];
+          for (const fname of fs.readdirSync(publicCollDir)) {
+            if (!fname.endsWith('.json')) continue;
+            const cArr = JSON.parse(fs.readFileSync(path.join(publicCollDir, fname), 'utf-8'));
+            if (!Array.isArray(cArr)) continue;
+            for (const row of cArr) {
+              const rm = String(row?.mal_id || row?.id || '');
+              if (!rm || modalExtraByMal[rm]) continue;
+              const extra = {};
+              for (const k of MODAL_EXTRA_KEYS) {
+                if (row?.[k] !== undefined) extra[k] = row[k];
+              }
+              if (Object.keys(extra).length > 0) modalExtraByMal[rm] = extra;
+            }
+          }
           for (const it of catalog) {
             const mid = String(it.mal_id || it.id || '');
             if (!mid) continue;
@@ -201,6 +219,7 @@ function optimizeDistAssets() {
             fs.writeFileSync(
               path.join(apiAnimeDir, `${mid}.json`),
               JSON.stringify({
+                ...(modalExtraByMal[mid] || {}),
                 ...it,
                 url: `${urlBase}/anime/${mid}/`,
                 og_image: `${urlBase}/og/${mid}.jpg`,
@@ -332,6 +351,12 @@ function optimizeDistAssets() {
                   reading_rev_ablation: `${urlBase}/api/v1/reading-rev-ablation.json`,
                   reading_csv: `${urlBase}/api/v1/reading.csv`,
                   reading_parquet: `${urlBase}/api/v1/reading.parquet`,
+                  conformal_calibration: `${urlBase}/api/v1/conformal-calibration.json`,
+                  absa_arbitration: `${urlBase}/api/v1/absa-arbitration.json`,
+                  reaction_cqi_ablation: `${urlBase}/api/v1/reaction-cqi-ablation.json`,
+                  reading_cross_corpus_calibration: `${urlBase}/api/v1/reading-cross-corpus-calibration.json`,
+                  spring_2027_audit: `${urlBase}/api/v1/spring-2027-audit.json`,
+                  winter_2027_ics: `${urlBase}/winter-2027.ics`,
                   winter_2027_lookup: `${urlBase}/api/v1/winter-2027-lookup.json`,
                   llms_txt: `${urlBase}/llms.txt`,
                   badge_svg: `${urlBase}/badge/{mal_id}.svg`,
@@ -384,8 +409,12 @@ function optimizeDistAssets() {
           }
           for (const [srcName, dstName] of [
             ['spring_2027_predictions_t0.json', 'spring-2027-predictions.json'],
+            ['spring_2027_audit.json', 'spring-2027-audit.json'],
             ['conformal_calibration_report.json', 'conformal-calibration.json'],
             ['absa_disagreement_root_cause.json', 'absa-disagreement-root-cause.json'],
+            ['absa_arbitration_report.json', 'absa-arbitration.json'],
+            ['reaction_cqi_ablation_report.json', 'reaction-cqi-ablation.json'],
+            ['reading_absa_cross_corpus_calibration.json', 'reading-cross-corpus-calibration.json'],
           ]) {
             const pSrc = path.join(distDir, 'data', srcName);
             if (fs.existsSync(pSrc)) {
@@ -476,6 +505,11 @@ function optimizeDistAssets() {
               '/api/v1/spring-2027-predictions.json': { get: { summary: 'Immutable SHA-256 frozen Spring 2027 pre-season t0 forecast (40 titles)', responses: { '200': { description: 'JSON Spring 2027 t0 forecast' } } } },
               '/api/v1/conformal-calibration.json': { get: { summary: '5-fold OOF split-conformal coverage calibration audit (West z vs East z)', responses: { '200': { description: 'JSON conformal calibration report' } } } },
               '/api/v1/absa-disagreement-root-cause.json': { get: { summary: 'Root-cause audit of Qwen vs Gemini blind ABSA disagreement across Anime and Reading', responses: { '200': { description: 'JSON disagreement root-cause report' } } } },
+              '/api/v1/absa-arbitration.json': { get: { summary: 'Blind 3rd-model arbitration audit (openai/gpt-oss-120b) on high-disagreement ABSA titles (>1.5)', responses: { '200': { description: 'JSON arbitration validity report' } } } },
+              '/api/v1/reaction-cqi-ablation.json': { get: { summary: '2000x paired bootstrap OOT ablation for MAL 7-bucket reaction weights in full CQI pipeline', responses: { '200': { description: 'JSON reaction CQI ablation report' } } } },
+              '/api/v1/reading-cross-corpus-calibration.json': { get: { summary: '5-fold CV calibration audit removing the -1.164 raw cross-corpus shift between Reading and Anime ABSA', responses: { '200': { description: 'JSON cross-corpus calibration report' } } } },
+              '/api/v1/spring-2027-audit.json': { get: { summary: 'Non-destructive studio & prequel audit companion to immutable Spring 2027 t0 forecast', responses: { '200': { description: 'JSON Spring 2027 audit' } } } },
+              '/winter-2027.ics': { get: { summary: 'iCalendar (.ics) subscription for Winter 2027 Forecast vs Reality checkpoints', responses: { '200': { description: 'text/calendar ICS file' } } } },
               '/api/v1/reading.csv': { get: { summary: 'Reading Edition flat UTF-8 CSV table (1,019 rows)', responses: { '200': { description: 'text/csv dataset' } } } },
               '/api/v1/reading.parquet': { get: { summary: 'Reading Edition Apache Parquet dataset (1,019 rows)', responses: { '200': { description: 'Apache Parquet binary' } } } },
               '/api/v1/winter-2027-lookup.json': { get: { summary: 'Compact Winter 2027 pre-season forecast lookup (t0 & v2 EB) keyed by MAL/AniList ID', responses: { '200': { description: 'JSON lookup map' } } } },
@@ -590,6 +624,10 @@ function optimizeDistAssets() {
             console.log(
               `[optimizeDistAssets] Emitted ${liteCount} collections_lite/*.json (${(rawBytes / 1048576).toFixed(2)} MB -> ${(liteBytes / 1048576).toFixed(2)} MB, -${pct}%).`
             );
+            // Strip full dist/data/collections/ (~52.6 MB): App.svelte loads collections_lite/,
+            // and Astro SSR / OG cards / feeds read public/data/collections/ at build time.
+            fs.rmSync(distCollDir, { recursive: true, force: true });
+            console.log('[optimizeDistAssets] Excluded duplicate full dist/data/collections/ from Pages bundle.');
           }
         }
 

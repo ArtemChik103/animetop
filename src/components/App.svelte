@@ -185,7 +185,7 @@
         if (curMid !== mid) return;
         const merged = { ...inspectedAnime, ...detail };
         const ps = merged.preset_scores?.[activePreset];
-        inspectedAnime = ps && activePreset !== 'curator' && activePreset !== 'curator_eb'
+        inspectedAnime = ps && activePreset !== 'curator' && activePreset !== 'curator_eb' && activePreset !== 'safe_lcb'
           ? {
               ...merged,
               ...ps,
@@ -486,7 +486,7 @@
   // Filtered dataset (supports global search across all collections with full filter parity)
   let filteredList = $derived.by(() => {
     const wlEntries = watchlist?.entries || {};
-    const basePreset = activePreset === 'curator_eb' ? 'curator' : activePreset;
+    const basePreset = activePreset === 'curator_eb' || activePreset === 'safe_lcb' ? 'curator' : activePreset;
     const isGlobal = useGlobalSearch && globalCatalog.length > 0;
     const sourceList = isGlobal
       ? globalCatalog.map((it, idx) => {

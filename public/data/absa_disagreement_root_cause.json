@@ -1,197 +1,197 @@
 {
   "anime": {
     "distribution": {
-      "n": 3381,
-      "mean": 0.6791,
-      "median": 0.522,
-      "p90": 1.288,
-      "lte_0_5": 1589,
-      "b_0_5_1_0": 1165,
-      "b_1_0_1_5": 389,
-      "gt_1_5": 238,
-      "pct_gt_1_5": 7.04
+      "n": 3583,
+      "mean": 0.7239,
+      "median": 0.544,
+      "p90": 1.402,
+      "lte_0_5": 1612,
+      "b_0_5_1_0": 1224,
+      "b_1_0_1_5": 440,
+      "gt_1_5": 307,
+      "pct_gt_1_5": 8.57
     },
-    "rho_mae_vs_log_reviews": 0.0909,
-    "rho_mae_vs_abs_rev_adj": 0.0604,
+    "rho_mae_vs_log_reviews": 0.1023,
+    "rho_mae_vs_abs_rev_adj": 0.0462,
     "by_review_bucket": [
       {
         "bucket": "30-99",
-        "n": 633,
-        "mean_mae": 0.7489,
-        "median_mae": 0.522,
-        "pct_gt_1_0": 23.1,
-        "pct_gt_1_5": 12.3
-      },
-      {
-        "bucket": "100+",
-        "n": 260,
-        "mean_mae": 0.7339,
-        "median_mae": 0.5335,
-        "pct_gt_1_0": 20.4,
-        "pct_gt_1_5": 10.4
+        "n": 686,
+        "mean_mae": 0.8013,
+        "median_mae": 0.566,
+        "pct_gt_1_0": 26.2,
+        "pct_gt_1_5": 14.1
       },
       {
         "bucket": "10-29",
-        "n": 967,
-        "mean_mae": 0.7256,
-        "median_mae": 0.586,
-        "pct_gt_1_0": 22.3,
-        "pct_gt_1_5": 7.2
+        "n": 1050,
+        "mean_mae": 0.7856,
+        "median_mae": 0.625,
+        "pct_gt_1_0": 25.0,
+        "pct_gt_1_5": 9.6
+      },
+      {
+        "bucket": "100+",
+        "n": 268,
+        "mean_mae": 0.7658,
+        "median_mae": 0.5655,
+        "pct_gt_1_0": 22.4,
+        "pct_gt_1_5": 11.9
       },
       {
         "bucket": "1-9",
-        "n": 1516,
-        "mean_mae": 0.6115,
-        "median_mae": 0.496,
-        "pct_gt_1_0": 13.9,
-        "pct_gt_1_5": 4.2
+        "n": 1574,
+        "mean_mae": 0.6427,
+        "median_mae": 0.502,
+        "pct_gt_1_0": 15.6,
+        "pct_gt_1_5": 4.9
       },
       {
         "bucket": "0/unknown",
         "n": 5,
-        "mean_mae": 0.4868,
-        "median_mae": 0.405,
-        "pct_gt_1_0": 20.0,
+        "mean_mae": 0.4884,
+        "median_mae": 0.403,
+        "pct_gt_1_0": 0.0,
         "pct_gt_1_5": 0.0
       }
     ],
     "by_decade": [
       {
         "bucket": "2020-2026",
-        "n": 644,
-        "mean_mae": 0.7758,
-        "median_mae": 0.577,
-        "pct_gt_1_0": 25.0,
-        "pct_gt_1_5": 11.3
-      },
-      {
-        "bucket": "2000-2009",
-        "n": 890,
-        "mean_mae": 0.6767,
-        "median_mae": 0.533,
-        "pct_gt_1_0": 18.8,
-        "pct_gt_1_5": 6.3
+        "n": 656,
+        "mean_mae": 0.7749,
+        "median_mae": 0.585,
+        "pct_gt_1_0": 24.4,
+        "pct_gt_1_5": 11.0
       },
       {
         "bucket": "1990-1999",
-        "n": 538,
-        "mean_mae": 0.6682,
-        "median_mae": 0.522,
-        "pct_gt_1_0": 17.7,
-        "pct_gt_1_5": 6.7
+        "n": 589,
+        "mean_mae": 0.7562,
+        "median_mae": 0.544,
+        "pct_gt_1_0": 22.1,
+        "pct_gt_1_5": 9.0
       },
       {
         "bucket": "1960-1989",
-        "n": 390,
-        "mean_mae": 0.6524,
-        "median_mae": 0.5195,
-        "pct_gt_1_0": 18.2,
-        "pct_gt_1_5": 5.4
+        "n": 430,
+        "mean_mae": 0.7289,
+        "median_mae": 0.5775,
+        "pct_gt_1_0": 21.6,
+        "pct_gt_1_5": 8.6
+      },
+      {
+        "bucket": "2000-2009",
+        "n": 935,
+        "mean_mae": 0.718,
+        "median_mae": 0.581,
+        "pct_gt_1_0": 21.6,
+        "pct_gt_1_5": 8.0
       },
       {
         "bucket": "2010-2019",
-        "n": 919,
-        "mean_mae": 0.6314,
-        "median_mae": 0.5,
-        "pct_gt_1_0": 14.5,
-        "pct_gt_1_5": 5.7
+        "n": 973,
+        "mean_mae": 0.6735,
+        "median_mae": 0.514,
+        "pct_gt_1_0": 16.6,
+        "pct_gt_1_5": 7.2
       }
     ],
     "by_confidence": [
       {
         "bucket": "high",
-        "n": 1839,
-        "mean_mae": 0.7236,
-        "median_mae": 0.548,
-        "pct_gt_1_0": 21.7,
-        "pct_gt_1_5": 9.0
+        "n": 1968,
+        "mean_mae": 0.7725,
+        "median_mae": 0.591,
+        "pct_gt_1_0": 24.4,
+        "pct_gt_1_5": 10.9
       },
       {
         "bucket": "medium",
-        "n": 1491,
-        "mean_mae": 0.6297,
-        "median_mae": 0.512,
-        "pct_gt_1_0": 15.0,
-        "pct_gt_1_5": 4.7
+        "n": 1561,
+        "mean_mae": 0.6696,
+        "median_mae": 0.522,
+        "pct_gt_1_0": 16.7,
+        "pct_gt_1_5": 5.8
       },
       {
         "bucket": "low",
-        "n": 51,
-        "mean_mae": 0.5173,
-        "median_mae": 0.341,
-        "pct_gt_1_0": 9.8,
-        "pct_gt_1_5": 5.9
+        "n": 54,
+        "mean_mae": 0.5273,
+        "median_mae": 0.3565,
+        "pct_gt_1_0": 11.1,
+        "pct_gt_1_5": 5.6
       }
     ],
     "by_genre_worst": [
       {
         "bucket": "Sports",
-        "n": 26,
-        "mean_mae": 0.8592,
-        "median_mae": 0.75,
-        "pct_gt_1_0": 34.6,
-        "pct_gt_1_5": 11.5
+        "n": 27,
+        "mean_mae": 0.8761,
+        "median_mae": 0.767,
+        "pct_gt_1_0": 37.0,
+        "pct_gt_1_5": 11.1
       },
       {
         "bucket": "Horror",
-        "n": 33,
-        "mean_mae": 0.787,
-        "median_mae": 0.591,
-        "pct_gt_1_0": 24.2,
-        "pct_gt_1_5": 12.1
+        "n": 35,
+        "mean_mae": 0.7921,
+        "median_mae": 0.572,
+        "pct_gt_1_0": 25.7,
+        "pct_gt_1_5": 11.4
       },
       {
         "bucket": "Action",
-        "n": 1404,
-        "mean_mae": 0.7093,
-        "median_mae": 0.572,
-        "pct_gt_1_0": 20.4,
-        "pct_gt_1_5": 8.0
-      },
-      {
-        "bucket": "Fantasy",
-        "n": 50,
-        "mean_mae": 0.679,
-        "median_mae": 0.5155,
-        "pct_gt_1_0": 14.0,
-        "pct_gt_1_5": 6.0
+        "n": 1487,
+        "mean_mae": 0.7518,
+        "median_mae": 0.597,
+        "pct_gt_1_0": 22.5,
+        "pct_gt_1_5": 9.6
       },
       {
         "bucket": "Comedy",
-        "n": 846,
-        "mean_mae": 0.6689,
-        "median_mae": 0.5155,
-        "pct_gt_1_0": 18.3,
-        "pct_gt_1_5": 6.3
+        "n": 910,
+        "mean_mae": 0.7312,
+        "median_mae": 0.527,
+        "pct_gt_1_0": 21.6,
+        "pct_gt_1_5": 8.5
       },
       {
-        "bucket": "Adventure",
-        "n": 448,
-        "mean_mae": 0.659,
-        "median_mae": 0.5,
-        "pct_gt_1_0": 17.4,
-        "pct_gt_1_5": 5.6
-      },
-      {
-        "bucket": "Drama",
-        "n": 438,
-        "mean_mae": 0.6392,
-        "median_mae": 0.509,
-        "pct_gt_1_0": 15.5,
-        "pct_gt_1_5": 6.8
+        "bucket": "Fantasy",
+        "n": 53,
+        "mean_mae": 0.7304,
+        "median_mae": 0.625,
+        "pct_gt_1_0": 18.9,
+        "pct_gt_1_5": 7.5
       },
       {
         "bucket": "Music",
-        "n": 29,
-        "mean_mae": 0.5085,
-        "median_mae": 0.367,
-        "pct_gt_1_0": 10.3,
-        "pct_gt_1_5": 6.9
+        "n": 32,
+        "mean_mae": 0.6968,
+        "median_mae": 0.3825,
+        "pct_gt_1_0": 12.5,
+        "pct_gt_1_5": 9.4
+      },
+      {
+        "bucket": "Adventure",
+        "n": 465,
+        "mean_mae": 0.6847,
+        "median_mae": 0.522,
+        "pct_gt_1_0": 19.4,
+        "pct_gt_1_5": 6.5
+      },
+      {
+        "bucket": "Drama",
+        "n": 462,
+        "mean_mae": 0.6826,
+        "median_mae": 0.5285,
+        "pct_gt_1_0": 17.3,
+        "pct_gt_1_5": 8.2
       },
       {
         "bucket": "Mystery",
         "n": 26,
-        "mean_mae": 0.4426,
+        "mean_mae": 0.443,
         "median_mae": 0.375,
         "pct_gt_1_0": 3.8,
         "pct_gt_1_5": 0.0
@@ -200,35 +200,35 @@
     "by_bombing": [
       {
         "bucket": "normal",
-        "n": 3381,
-        "mean_mae": 0.6791,
-        "median_mae": 0.522,
-        "pct_gt_1_0": 18.5,
-        "pct_gt_1_5": 7.0
+        "n": 3583,
+        "mean_mae": 0.7239,
+        "median_mae": 0.544,
+        "pct_gt_1_0": 20.8,
+        "pct_gt_1_5": 8.6
       }
     ],
     "validity_ablation": {
       "all": {
-        "n": 3381,
-        "rho_absa_vs_rev_adj": 0.285,
-        "rho_absa_vs_mal": 0.5004
+        "n": 3583,
+        "rho_absa_vs_rev_adj": 0.2818,
+        "rho_absa_vs_mal": 0.4959
       },
       "mae_lte_1_5": {
-        "n": 3143,
-        "rho_absa_vs_rev_adj": 0.2925,
-        "rho_absa_vs_mal": 0.5082
+        "n": 3276,
+        "rho_absa_vs_rev_adj": 0.2936,
+        "rho_absa_vs_mal": 0.5045
       },
       "mae_lte_1_0": {
-        "n": 2754,
+        "n": 2836,
         "rho_absa_vs_rev_adj": 0.3046,
-        "rho_absa_vs_mal": 0.5043
+        "rho_absa_vs_mal": 0.4996
       }
     },
     "top_outliers": [
       {
         "id": "3702",
         "en": "Detroit Metal City",
-        "mae": 7.288,
+        "mae": 7.278,
         "genre": "Comedy",
         "n_revs": 84,
         "bombed": false
@@ -236,7 +236,7 @@
       {
         "id": "19815",
         "en": "No Game, No Life",
-        "mae": 7.255,
+        "mae": 7.256,
         "genre": "Adventure",
         "n_revs": 405,
         "bombed": false
@@ -244,8 +244,16 @@
       {
         "id": "2460",
         "en": "Maison Ikkoku: Final Chapter",
-        "mae": 6.522,
+        "mae": 6.527,
         "genre": "Comedy",
+        "n_revs": 6,
+        "bombed": false
+      },
+      {
+        "id": "8197",
+        "en": "Sound of the Sky OVA",
+        "mae": 6.275,
+        "genre": "Music",
         "n_revs": 6,
         "bombed": false
       },
@@ -258,67 +266,59 @@
         "bombed": false
       },
       {
+        "id": "637",
+        "en": "Iketeru Futari",
+        "mae": 5.375,
+        "genre": "Comedy",
+        "n_revs": 10,
+        "bombed": false
+      },
+      {
+        "id": "2414",
+        "en": "Assemble Insert",
+        "mae": 5.222,
+        "genre": "Comedy",
+        "n_revs": 6,
+        "bombed": false
+      },
+      {
         "id": "36838",
         "en": "Gintama.: Silver Soul Arc",
-        "mae": 4.836,
+        "mae": 4.815,
         "genre": "Action",
         "n_revs": 13,
         "bombed": false
       },
       {
+        "id": "379",
+        "en": "Excel Saga",
+        "mae": 4.336,
+        "genre": "Comedy",
+        "n_revs": 44,
+        "bombed": false
+      },
+      {
         "id": "16870",
         "en": "The Last: Naruto the Movie",
-        "mae": 4.288,
+        "mae": 4.278,
         "genre": "Action",
         "n_revs": 70,
         "bombed": false
       },
       {
+        "id": "610",
+        "en": "Popotan",
+        "mae": 4.222,
+        "genre": "Comedy",
+        "n_revs": 14,
+        "bombed": false
+      },
+      {
         "id": "49052",
         "en": "Aoashi",
-        "mae": 4.083,
+        "mae": 4.075,
         "genre": "Drama",
         "n_revs": 20,
-        "bombed": false
-      },
-      {
-        "id": "21",
-        "en": "ONE PIECE",
-        "mae": 3.883,
-        "genre": "Action",
-        "n_revs": 414,
-        "bombed": false
-      },
-      {
-        "id": "477",
-        "en": "ARIA The ANIMATION",
-        "mae": 3.788,
-        "genre": "Fantasy",
-        "n_revs": 81,
-        "bombed": false
-      },
-      {
-        "id": "39783",
-        "en": "The Quintessential Quintuplets 2",
-        "mae": 3.672,
-        "genre": "Comedy",
-        "n_revs": 15,
-        "bombed": false
-      },
-      {
-        "id": "529",
-        "en": "She, The Ultimate Weapon",
-        "mae": 3.669,
-        "genre": "Drama",
-        "n_revs": 51,
-        "bombed": false
-      },
-      {
-        "id": "39535",
-        "en": "Mushoku Tensei: Jobless Reincarnation",
-        "mae": 3.633,
-        "genre": "Adventure",
-        "n_revs": 35,
         "bombed": false
       }
     ]

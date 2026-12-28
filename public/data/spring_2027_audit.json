@@ -1,0 +1,122 @@
+{
+  "season": "SPRING",
+  "frozen_at": "2026-12-28",
+  "lf_sha256_data": "a37f0104c35ef67507e32cda2315cfc815db5c8e3e435c442f6dd4f420399a91",
+  "lf_sha256_public": "a37f0104c35ef67507e32cda2315cfc815db5c8e3e435c442f6dd4f420399a91",
+  "hashes_match": true,
+  "total_items": 40,
+  "unknown_studios_in_frozen_t0": 2,
+  "unknown_studios_resolved_non_destructively": 2,
+  "studio_overrides": [
+    {
+      "anilist_id": 185543,
+      "mal_id": 60525,
+      "en": "Nozomanu Fushi no Boukensha 2nd Season",
+      "frozen_studio": "Unknown",
+      "verified_studio": "CONNECT",
+      "source": "Official Season 2 announcement (returning from S1, April 2027 premiere)"
+    },
+    {
+      "anilist_id": 219243,
+      "mal_id": 65298,
+      "en": "Romelia Senki: Maou wo Taoshita nochi mo Jinrui Yabasou dakara Guntai Soshiki Shita Part II",
+      "frozen_studio": "Unknown",
+      "verified_studio": "Atra",
+      "source": "Split-cour series official credits (Cour 1 Oct-Dec 2026, Cour 2 Apr 2027)"
+    }
+  ],
+  "prequels_total": 12,
+  "prequels_linked_in_catalog": 12,
+  "prequel_checks": [
+    {
+      "anilist_id": 209247,
+      "en": "The Dangers in My Heart Season 3",
+      "prequel_title": "The Dangers in My Heart Season 2",
+      "prequel_in_catalog": true,
+      "prequel_cqi": 8.607
+    },
+    {
+      "anilist_id": 185657,
+      "en": "Skip and Loafer Season 2",
+      "prequel_title": "Skip and Loafer",
+      "prequel_in_catalog": true,
+      "prequel_cqi": 8.269
+    },
+    {
+      "anilist_id": 214725,
+      "en": "Digimon Crest Azul",
+      "prequel_title": "Digimon: Digital Monsters",
+      "prequel_in_catalog": true,
+      "prequel_cqi": 8.44
+    },
+    {
+      "anilist_id": 171952,
+      "en": "The Eminence in Shadow: Lost Echoes",
+      "prequel_title": "The Eminence in Shadow Season 2",
+      "prequel_in_catalog": true,
+      "prequel_cqi": 8.169
+    },
+    {
+      "anilist_id": 174871,
+      "en": "Haikyuu!!: VS Chiisana Kyojin",
+      "prequel_title": "HAIKYU!! The Dumpster Battle",
+      "prequel_in_catalog": true,
+      "prequel_cqi": 8.057
+    },
+    {
+      "anilist_id": 199152,
+      "en": "GIRLS BAND CRY THE MOVIE",
+      "prequel_title": "Girls Band Cry",
+      "prequel_in_catalog": true,
+      "prequel_cqi": 8.424
+    },
+    {
+      "anilist_id": 184141,
+      "en": "Boukyaku Battery (TV) 2nd Season",
+      "prequel_title": "Oblivion Battery",
+      "prequel_in_catalog": true,
+      "prequel_cqi": 8.103
+    },
+    {
+      "anilist_id": 221350,
+      "en": "Aoashi 2nd Season Part 2",
+      "prequel_title": "Aoashi Season 2",
+      "prequel_in_catalog": true,
+      "prequel_cqi": 8.133
+    },
+    {
+      "anilist_id": 200927,
+      "en": "The Apothecary Diaries Season 3 Cour 2",
+      "prequel_title": "The Apothecary Diaries Season 3",
+      "prequel_in_catalog": true,
+      "prequel_cqi": 8.186
+    },
+    {
+      "anilist_id": 179088,
+      "en": "Minami-ke: Korekara",
+      "prequel_title": "Minami-ke Natsuyasumi",
+      "prequel_in_catalog": true,
+      "prequel_cqi": 7.877
+    },
+    {
+      "anilist_id": 184072,
+      "en": "Yuru Camp△ SEASON 4",
+      "prequel_title": "Laid-Back Camp Season 3",
+      "prequel_in_catalog": true,
+      "prequel_cqi": 7.851
+    },
+    {
+      "anilist_id": 217330,
+      "en": "Tensei Shitara Slime Datta Ken: Clayman REVENGE",
+      "prequel_title": "That Time I Got Reincarnated as a Slime",
+      "prequel_in_catalog": true,
+      "prequel_cqi": 7.749
+    }
+  ],
+  "risk_tier_distribution": {
+    "sequel_proven": 12,
+    "pedigree_verified": 11,
+    "low_data": 17
+  },
+  "note": "spring_2027_predictions_t0.json remains strictly immutable; studio overrides are applied only in this companion audit report."
+}

@@ -1,7 +1,7 @@
 {
   "name": "animetop",
-  "version": "1.37.0",
-  "description": "MyAnimeList Season Audit & Honest CQI v1.37.0 Ranking System (dual-queue 4x-5x candidate pools + Boundary Truncation Check, tighter collections_lite & minified reading_lite, Mondrian Conformal CI + 2M disagree badge, Winter/Spring 2027 multi-season hub, refresh-data sync, E2E v1.36 guards, store 05 screenshot)",
+  "version": "1.38.0",
+  "description": "MyAnimeList Season Audit & Honest CQI v1.38.0 Ranking System (2001-2009 dual-queue pools, dist/data/collections stripped -52.6 MB, 0 Unknown studios, Reading multi-source authors & cross-corpus calibration, EB-smoothed Mondrian + LCB -90% lens, Reaction CQI ablation, 3rd-model ABSA arbitration, Spring 2027 audit, Winter 2027 .ics, single-source Extension/Userscript v2.12.0)",
   "private": true,
   "type": "module",
   "scripts": {

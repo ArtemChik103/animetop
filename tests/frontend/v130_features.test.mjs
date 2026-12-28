@@ -57,6 +57,6 @@ test('v1.30.0 modal tabs accept lang prop, qwen-only flag exists, and Ext v2.8.0
   }
   const zips = fs.readdirSync(ROOT).filter((n) => n.endsWith('.zip')).sort();
   if (zips.length > 0) {
-    assert.deepEqual(zips, ['animetop-extension-firefox-v2.11.0.zip', 'animetop-extension-v2.11.0.zip']);
+    assert.deepEqual(zips, ['animetop-extension-firefox-v2.12.0.zip', 'animetop-extension-v2.12.0.zip']);
   }
 });

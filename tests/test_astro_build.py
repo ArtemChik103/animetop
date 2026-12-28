@@ -32,21 +32,22 @@ def test_astro_dist_contains_cqi4_innovations():
     assert "Re:ZERO" in html
     assert "Bleach" in html
 
-    # CQI 4.0 Mathematical concepts shipped in season JSON payload
-    season_json = os.path.join(base_dir, "dist", "data", "collections", "season_2026_summer.json")
-    with open(season_json, encoding="utf-8") as f:
-        season_raw = f.read()
-    # Honest CQI data schema checks (zero bloat)
+    # Honest CQI fields in slim collections_lite JSON + lazy modal-only fields in /api/v1/anime/{id}.json
+    season_json = os.path.join(base_dir, "dist", "data", "collections_lite", "season_2026_summer.json")
     with open(season_json, encoding="utf-8") as f:
         season_raw = f.read()
     assert "cqi_rank" in season_raw
     assert "ci_95" in season_raw
     assert "sequel_info" in season_raw
-    assert "score_histogram" in season_raw
     assert "observed_platforms" in season_raw
-    assert "shap" in season_raw
     assert "bocpd_changepoint" not in season_raw
     assert "narrative_tda" not in season_raw
+    # Heavy modal-only fields are served lazily via /api/v1/anime/{id}.json
+    sample_detail = os.path.join(base_dir, "dist", "api", "v1", "anime", "5114.json")
+    with open(sample_detail, encoding="utf-8") as f:
+        detail_raw = f.read()
+    assert "score_histogram" in detail_raw
+    assert "shap" in detail_raw
 
 
 def test_export_assets_present_in_dist():
@@ -83,12 +84,16 @@ def test_astro_dist_contains_formula_modal():
 
 def test_astro_dist_contains_honest_cqi_features():
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    season_json = os.path.join(base_dir, "dist", "data", "collections", "season_2026_summer.json")
+    season_json = os.path.join(base_dir, "dist", "data", "collections_lite", "season_2026_summer.json")
     with open(season_json, encoding="utf-8") as f:
         season_raw = f.read()
 
-    for key in ("cqi_rank", "ci_95", "sigma_age", "cooling_drift", "is_dpp_diverse_pick", "strategy_proof", "completion_ratio"):
-        assert key in season_raw, f"Missing Honest CQI field '{key}' in dist Summer 2026 payload"
+    for key in ("cqi_rank", "ci_95", "sigma_age", "cooling_drift", "is_dpp_diverse_pick", "completion_ratio"):
+        assert key in season_raw, f"Missing Honest CQI field '{key}' in dist Summer 2026 lite payload"
+    # Verify strategy_proof stays intact in public source collection / API detail
+    src_summer = os.path.join(base_dir, "public", "data", "collections", "season_2026_summer.json")
+    with open(src_summer, encoding="utf-8") as f:
+        assert "strategy_proof" in f.read()
 
     for dead_key in ("evidential_uncertainty", "narrative_tda", "temporal_hypergraph", "aspect_copula", "abm_simulation"):
         assert dead_key not in season_raw, f"Dead math-washing field '{dead_key}' leaked into dist Summer 2026 payload"
@@ -117,7 +122,8 @@ def test_dist_posters_pruned_and_favicon_present():
     ), "Duplicate dist/data/anime_top50_enriched.json should not be shipped"
 
     expected_posters = set()
-    coll_dir = os.path.join(dist_dir, "data", "collections")
+    coll_dir = os.path.join(dist_dir, "data", "collections_lite")
+    assert not os.path.exists(os.path.join(dist_dir, "data", "collections")), "Duplicate dist/data/collections/ must be stripped"
     for fname in os.listdir(coll_dir):
         if fname.endswith(".json"):
             with open(os.path.join(coll_dir, fname), encoding="utf-8") as f:
@@ -234,12 +240,12 @@ def test_static_seo_anime_pages_generated():
         "sports_top.json",
         "iyashikei_top.json",
     ):
-        assert os.path.isfile(os.path.join(dist_dir, "data", "collections", themed_file)), f"Missing {themed_file}"
-    assert os.path.isfile(os.path.join(dist_dir, "data", "collections", "year_2019.json"))
+        assert os.path.isfile(os.path.join(dist_dir, "data", "collections_lite", themed_file)), f"Missing {themed_file}"
+    assert os.path.isfile(os.path.join(dist_dir, "data", "collections_lite", "year_2019.json"))
     manifest_data = json.load(open(os.path.join(dist_dir, "data", "collections_manifest.json"), encoding="utf-8"))
     assert len(manifest_data) >= 24, f"Expected >=24 collections, got {len(manifest_data)}"
     # Verify pure themed shelves & zero MV/promo leaks
-    iya_top = json.load(open(os.path.join(dist_dir, "data", "collections", "iyashikei_top.json"), encoding="utf-8"))
+    iya_top = json.load(open(os.path.join(dist_dir, "data", "collections_lite", "iyashikei_top.json"), encoding="utf-8"))
     assert all("Sports" not in (x.get("genres") or []) and "Action" not in (x.get("genres") or []) for x in iya_top[:10])
     # Ensure build-time-only 9+ MB catalog_index.json is stripped from deployed dist/data/
     assert not os.path.exists(os.path.join(dist_dir, "data", "catalog_index.json")), "catalog_index.json should not be deployed in dist/data/"

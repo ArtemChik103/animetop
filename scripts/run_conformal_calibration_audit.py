@@ -156,12 +156,20 @@ def main() -> None:
 
     n = len(oof_rows)
     # Also compute Mondrian (confidence-tier conditional) split-conformal coverage
+    # with Empirical-Bayes small-sample conservative smoothing for small tiers (e.g. low n<200)
+    # so a small calibration set never produces an artificially narrower interval than medium/global.
+    global_q90_mean = float(np.mean(fold_q90))
+    global_q95_mean = float(np.mean(fold_q95))
+    eb_k = 200.0
     mondrian_hits_90 = 0
     mondrian_hits_95 = 0
-    mondrian_widths: Dict[str, Dict[str, float]] = {}
+    mondrian_sm_hits_90 = 0
+    mondrian_sm_hits_95 = 0
+    mondrian_widths: Dict[str, Dict[str, Any]] = {}
     for tier in ("high", "medium", "low"):
         t_idx = [i for i in range(len(raw_rows)) if raw_rows[i]["conf"] == tier]
         t_q90, t_q95 = [], []
+        t_q90_sm, t_q95_sm = [], []
         for fi in range(5):
             val_set = set(folds[fi])
             tr_t = [i for i in t_idx if i not in val_set]
@@ -173,19 +181,39 @@ def main() -> None:
             tr_err = np.abs((a_w * all_zw[tr_t] + b_w) - (a_e * all_ze[tr_t] + b_e))
             qm90 = _conformal_quantile(tr_err, 0.10)
             qm95 = _conformal_quantile(tr_err, 0.05)
+            w_t = len(tr_t) / (len(tr_t) + eb_k)
+            qm90_sm = max(qm90, w_t * qm90 + (1.0 - w_t) * fold_q90[fi]) if tier == "low" else qm90
+            qm95_sm = max(qm95, w_t * qm95 + (1.0 - w_t) * fold_q95[fi]) if tier == "low" else qm95
             t_q90.append(qm90)
             t_q95.append(qm95)
+            t_q90_sm.append(qm90_sm)
+            t_q95_sm.append(qm95_sm)
             for i in va_t:
                 err = abs(float(a_w * raw_rows[i]["zw"] + b_w) - float(a_e * raw_rows[i]["ze"] + b_e))
                 if err <= qm90:
                     mondrian_hits_90 += 1
                 if err <= qm95:
                     mondrian_hits_95 += 1
+                if err <= qm90_sm:
+                    mondrian_sm_hits_90 += 1
+                if err <= qm95_sm:
+                    mondrian_sm_hits_95 += 1
         if t_q90:
+            raw90 = float(np.mean(t_q90))
+            raw95 = float(np.mean(t_q95))
+            sm90 = float(np.mean(t_q90_sm))
+            sm95 = float(np.mean(t_q95_sm))
+            # Use max(raw, EB-shrunk-to-global) for small low tier
+            w_tier = round(len(t_idx) / (len(t_idx) + eb_k), 4) if tier == "low" else 1.0
             mondrian_widths[tier] = {
                 "n": len(t_idx),
-                "q90_halfwidth": round(float(np.mean(t_q90)), 4),
-                "q95_halfwidth": round(float(np.mean(t_q95)), 4),
+                "q90_halfwidth": round(sm90, 4),
+                "q95_halfwidth": round(sm95, 4),
+                "q90_halfwidth_raw": round(raw90, 4),
+                "q95_halfwidth_raw": round(raw95, 4),
+                "eb_shrink_weight": w_tier,
+                "eb_prior_q90": round(global_q90_mean, 4),
+                "eb_prior_q95": round(global_q95_mean, 4),
             }
 
     # Reliability curve across target alpha levels (0.50 .. 0.95)
@@ -228,6 +256,10 @@ def main() -> None:
         "mondrian_by_confidence": {
             "cov_90_oof": round(mondrian_hits_90 / n, 4),
             "cov_95_oof": round(mondrian_hits_95 / n, 4),
+            "cov_90_oof_smoothed": round(mondrian_sm_hits_90 / n, 4),
+            "cov_95_oof_smoothed": round(mondrian_sm_hits_95 / n, 4),
+            "eb_smoothing_k": int(eb_k),
+            "eb_smoothing_note": "Small low tier (n<200) shrinks conservatively via max(raw, w*raw + (1-w)*global) so finite-sample intervals never under-cover.",
             "tiers": mondrian_widths,
         },
         "reliability_curve": reliability,

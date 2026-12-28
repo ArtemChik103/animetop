@@ -57,6 +57,13 @@ export async function GET() {
     });
   }
   items.push({
+    title: `Winter 2027 Checkpoints (.ics) — Pre-Registered Forecast vs Reality`,
+    link: `${urlBase}/winter-2027.ics`,
+    guid: `animetop-winter-2027-ics-${rankDiff.updated_at}`,
+    desc: `Subscribe to Winter 2027 Week 2 / Week 6 / Finale evaluation checkpoints (frozen t0 vs Empirical Bayes v2).`,
+    pubDate: updatedDate,
+  });
+  items.push({
     title: `Open Lab: Top-15 Rank Trajectory & ABSA Ensemble`,
     link: `${urlBase}/lab/#rank-trajectory`,
     guid: `animetop-lab-trajectory-${rankDiff.updated_at}`,

@@ -23,6 +23,10 @@
     { id: 'spring_2027', label: 'Spring 2027 t0 (frozen)', ds: 'spring_2027', cqi: 0, yr: 1960, g: 'all' },
     { id: 'conformal', label: 'Conformal OOF CI', ds: 'conformal', cqi: 0, yr: 1960, g: 'all' },
     { id: 'disagree_rc', label: 'LLM disagreement causes', ds: 'disagree_rc', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'reaction_cqi', label: 'Reaction CQI ablation', ds: 'reaction_cqi', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'arbitration', label: '3M ABSA arbitration', ds: 'arbitration', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'cross_corpus', label: 'Cross-corpus ABSA shift', ds: 'cross_corpus', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'spring_audit', label: 'Spring 2027 audit', ds: 'spring_audit', cqi: 0, yr: 1960, g: 'all' },
   ];
 
   const DATA_PATHS = {
@@ -36,6 +40,10 @@
     spring_2027: '/data/spring_2027_predictions_t0.json',
     conformal: '/data/conformal_calibration_report.json',
     disagree_rc: '/data/absa_disagreement_root_cause.json',
+    reaction_cqi: '/data/reaction_cqi_ablation_report.json',
+    arbitration: '/data/absa_arbitration_report.json',
+    cross_corpus: '/data/reading_absa_cross_corpus_calibration.json',
+    spring_audit: '/data/spring_2027_audit.json',
   };
 
   /** @param {any} p */
@@ -78,6 +86,22 @@
           rows = d?.reliability_curve || [];
         } else if (dataset === 'disagree_rc') {
           rows = d?.anime?.by_review_bucket || [];
+        } else if (dataset === 'reaction_cqi') {
+          rows = d?.schemes || [];
+        } else if (dataset === 'arbitration') {
+          rows = d?.validity_vs_rev_adj
+            ? [
+                { id: 'qwen', label: 'Qwen (2M)', v: d.validity_vs_rev_adj.rho_qwen },
+                { id: 'gemini', label: 'Gemini (2M)', v: d.validity_vs_rev_adj.rho_gemini },
+                { id: 'arbiter', label: '3rd Arbiter', v: d.validity_vs_rev_adj.rho_arbiter },
+                { id: 'm2', label: '2M Mean', v: d.validity_vs_rev_adj.rho_2m_mean },
+                { id: 'm3', label: '3M Median', v: d.validity_vs_rev_adj.rho_3m_median },
+              ]
+            : [];
+        } else if (dataset === 'cross_corpus') {
+          rows = Object.entries(d?.per_axis || {}).map(([k, v]) => ({ id: k, ...(v || {}) }));
+        } else if (dataset === 'spring_audit') {
+          rows = d?.studio_overrides || [];
         } else {
           rows = [];
         }
@@ -119,6 +143,18 @@
     if (dataset === 'disagree_rc') {
       return rows.map((r) => ({ id: r.bucket, en: `reviews ${r.bucket}`, sc: Number(r.mean_mae ?? 0), yr: `n=${r.n}`, studio: `>1.5: ${r.pct_gt_1_5}%` }));
     }
+    if (dataset === 'reaction_cqi') {
+      return rows.map((r) => ({ id: r.scheme, en: r.scheme, sc: Number(r.rho_cqi_vs_east_z ?? 0), yr: `raw ${Number(r.rho_raw_vs_east_z ?? 0).toFixed(3)}`, studio: `n=${r.n_titles}` }));
+    }
+    if (dataset === 'arbitration') {
+      return rows.map((r) => ({ id: r.id, en: r.label, sc: Number(r.v ?? 0), yr: 'vs rev_adj', studio: '' }));
+    }
+    if (dataset === 'cross_corpus') {
+      return rows.map((r) => ({ id: r.id, en: r.id, sc: Number(r.rho_z_delta_vs_cqi_delta ?? 0), yr: `raw ${Number(r.rho_raw_delta_vs_cqi_delta ?? 0).toFixed(3)}`, studio: `Δ ${r.paired_mean_anime_minus_source}` }));
+    }
+    if (dataset === 'spring_audit') {
+      return rows.map((r) => ({ id: r.anilist_id, en: r.en, sc: 0, yr: r.frozen_studio, studio: r.verified_studio || 'TBA' }));
+    }
     const out = [];
     for (const r of rows) {
       const sc = Number(r.cqi_rank ?? r.c ?? 0);
@@ -143,6 +179,10 @@
     spring_2027: 'spring-2027-predictions.json',
     conformal: 'conformal-calibration.json',
     disagree_rc: 'absa-disagreement-root-cause.json',
+    reaction_cqi: 'reaction-cqi-ablation.json',
+    arbitration: 'absa-arbitration.json',
+    cross_corpus: 'reading-cross-corpus-calibration.json',
+    spring_audit: 'spring-2027-audit.json',
   };
   const apiUrl = $derived(`${siteOrigin}/api/v1/${apiEndpointMap[dataset] || 'catalog.parquet'}`);
   const snippetCurl = $derived(

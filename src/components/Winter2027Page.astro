@@ -59,12 +59,15 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
       </p>
     </div>
 
-    <nav aria-label={isEn ? 'Forecast seasons' : 'Сезоны прогнозов'} class="flex flex-wrap gap-2">
+    <nav aria-label={isEn ? 'Forecast seasons' : 'Сезоны прогнозов'} class="flex flex-wrap items-center gap-2">
       <a href="#winter-2027-tracker" class="rounded-full border border-indigo-500/50 bg-indigo-950/50 hover:bg-indigo-900/60 px-3.5 py-1.5 text-xs font-bold text-indigo-200 transition">
-        {isEn ? 'Winter 2027 (T−17d • t0 vs v2)' : 'Зима 2027 (t0 vs v2)'}
+        {isEn ? 'Winter 2027 (t0 vs v2)' : 'Зима 2027 (t0 vs v2)'}
       </a>
       <a href="#spring-2027-t0" class="rounded-full border border-emerald-500/50 bg-emerald-950/50 hover:bg-emerald-900/60 px-3.5 py-1.5 text-xs font-bold text-emerald-200 transition">
         {isEn ? 'Spring 2027 (Frozen t0 • 40 titles)' : 'Весна 2027 (Заморожен t0 • 40 тайтлов)'}
+      </a>
+      <a href={`${basePrefix}/winter-2027.ics`} download="animetop-winter-2027.ics" class="rounded-full border border-amber-500/50 bg-amber-950/40 hover:bg-amber-900/60 px-3.5 py-1.5 text-xs font-bold text-amber-200 transition">
+        {isEn ? '📅 Checkpoint Calendar (.ics)' : '📅 Календарь проверок (.ics)'}
       </a>
     </nav>
 

@@ -40,8 +40,10 @@ export function computePresetRankedList(animeList, activePreset, customWeights, 
   if (isPersonalized || (activePreset === 'curator' && !applyCw)) {
     return animeList;
   }
-  const basePreset = activePreset === 'curator_eb' ? 'curator' : activePreset;
+  const basePreset = activePreset === 'curator_eb' || activePreset === 'safe_lcb' ? 'curator' : activePreset;
   const isEb = activePreset === 'curator_eb';
+  const isLcb = activePreset === 'safe_lcb';
+  const MONDRIAN_90_HW = { high: 0.4344, medium: 0.5218, low: 0.4558 };
 
   const mapped = animeList.map((item) => {
     const ps = basePreset !== 'curator' ? item.preset_scores?.[basePreset] : null;
@@ -85,6 +87,15 @@ export function computePresetRankedList(animeList, activePreset, customWeights, 
       next.eb_weight = Number(wEb.toFixed(3));
     }
 
+    if (isLcb) {
+      const ctRaw = String(next.confidence_tier || 'medium').toLowerCase();
+      const ct = ctRaw === 'high' || ctRaw === 'low' ? ctRaw : 'medium';
+      const hw90 = MONDRIAN_90_HW[ct];
+      const baseRank = Number(next.cqi_rank ?? next.cqi ?? 7.5);
+      next.lcb_hw90 = hw90;
+      next.lcb_90 = Number(Math.max(1.0, baseRank - hw90).toFixed(3));
+    }
+
     if (applyCw && customWeights) {
       const sc = computeCustomPresetScore(next, customWeights, basePreset);
       next.cqi = sc.cqi;
@@ -95,6 +106,11 @@ export function computePresetRankedList(animeList, activePreset, customWeights, 
   });
 
   mapped.sort((a, b) => {
+    if (isLcb) {
+      const la = a.lcb_90 ?? 0;
+      const lb = b.lcb_90 ?? 0;
+      if (lb !== la) return lb - la;
+    }
     const ra = a.cqi_rank ?? a.cqi ?? 0;
     const rb = b.cqi_rank ?? b.cqi ?? 0;
     if (rb !== ra) return rb - ra;

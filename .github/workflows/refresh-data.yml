@@ -117,6 +117,9 @@ jobs:
           python scripts/audit_reaction_weights.py || true
           python scripts/audit_reading_reactions_and_bias.py || true
           python scripts/run_reading_rev_adj_ablation.py || true
+          python scripts/run_reading_cross_corpus_calibration.py || true
+          python scripts/run_reaction_cqi_ablation.py || true
+          python scripts/audit_spring_2027.py || true
           python scripts/run_conformal_calibration_audit.py || true
           python scripts/run_llm_disagreement_root_cause.py || true
           python scripts/freeze_spring_2027_t0.py || true

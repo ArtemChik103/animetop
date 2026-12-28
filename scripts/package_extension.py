@@ -32,6 +32,9 @@ def _build_zip(out_zip: str, firefox: bool = False) -> tuple[int, float]:
 
 
 def main() -> None:
+    import build_userscript
+
+    build_userscript.main()
     manifest = json.load(open(os.path.join(EXT_DIR, "manifest.json"), encoding="utf-8"))
     ver = manifest.get("version", "1.0.0")
     cr_zip = os.path.join(BASE_DIR, f"animetop-extension-v{ver}.zip")

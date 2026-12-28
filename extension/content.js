@@ -178,10 +178,14 @@
     }
     const disVal = detail.absa_disagreement ?? null;
     const modelCnt = Array.isArray(detail.absa_models) ? detail.absa_models.length : 0;
-    const disHtml = disVal != null && Number.isFinite(Number(disVal))
-      ? `<span class="pill dis" title="Inter-model 5D ABSA disagreement${modelCnt >= 2 ? ' (2 blind models)' : ''}">±${Number(disVal).toFixed(2)}${modelCnt >= 2 ? ' · 2M' : ''}</span>`
+    const disNum = disVal != null && Number.isFinite(Number(disVal)) ? Number(disVal) : null;
+    const disHtml = disNum != null
+      ? `<span class="pill ${disNum > 1.5 ? 'cn' : 'dis'}" title="${disNum > 1.5 ? 'High inter-model disagreement (>1.5): Qwen and Gemini diverge sharply on review tone' : 'Inter-model 5D ABSA disagreement'}${modelCnt >= 2 ? ' (2 blind models)' : ''}">${disNum > 1.5 ? '⚠ 2M disagree ' : ''}±${disNum.toFixed(2)}${modelCnt >= 2 && disNum <= 1.5 ? ' · 2M' : ''}</span>`
       : '';
-    return `${zgHtml || ewHtml || revHtml || ebHtml || rxHtml || disHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${ebHtml}${rxHtml}${disHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
+    const ctNorm = String(detail.confidence_tier || 'medium').toLowerCase();
+    const mBand = ctNorm === 'high' ? 0.43 : ctNorm === 'low' ? 0.46 : 0.52;
+    const confBandHtml = `<span class="pill zg" title="5-fold OOF Mondrian 90% cross-platform interval (EB-smoothed low tier)">conf90 ±${mBand.toFixed(2)}</span>`;
+    return `${zgHtml || ewHtml || revHtml || ebHtml || rxHtml || disHtml || confBandHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${ebHtml}${rxHtml}${disHtml}${confBandHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
   }
 
   function buildCardHtml(malId, entry, compact = false, detail = null) {
@@ -873,8 +877,19 @@
     const parts = [`conf: ${row.conf || 'low'}`];
     if (row.ref != null) parts.push(`ref: ${Number(row.ref).toFixed(2)}`);
     if (row.drop != null) parts.push(`drop: ${(Number(row.drop) * 100).toFixed(1)}%`);
-    if (row.anime != null) parts.push(`anime: ${Number(row.anime).toFixed(2)}`);
+    if (row.anime != null) {
+      const ad = Number(row.anime) - Number(row.cqi || 0);
+      parts.push(`anime: ${Number(row.anime).toFixed(2)} (${ad >= 0 ? '+' : ''}${ad.toFixed(2)})`);
+    }
     meta.textContent = parts.join(' • ');
+    const adaptBadge = row.anime != null ? document.createElement('div') : null;
+    if (adaptBadge) {
+      const ad = Number(row.anime) - Number(row.cqi || 0);
+      adaptBadge.style.cssText = `display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:800;font-family:monospace;background:${ad >= 0.05 ? 'rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);' : ad <= -0.05 ? 'rgba(245,158,11,0.18);color:#fcd34d;border:1px solid rgba(245,158,11,0.4);' : 'rgba(99,102,241,0.18);color:#c7d2fe;border:1px solid rgba(99,102,241,0.4);'}`;
+      adaptBadge.textContent = activeLang === 'en'
+        ? `Adaptation Δ ${ad >= 0 ? '+' : ''}${ad.toFixed(2)} (${ad >= 0.05 ? 'Anime ≥ Source' : ad <= -0.05 ? 'Read Source First' : 'Parity'})`
+        : `Адаптация Δ ${ad >= 0 ? '+' : ''}${ad.toFixed(2)} (${ad >= 0.05 ? 'Аниме ≥ Источник' : ad <= -0.05 ? 'Лучше читать' : 'Паритет'})`;
+    }
     const link = document.createElement('a');
     link.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}reading/${row.id}/`;
     link.target = '_blank';
@@ -891,6 +906,7 @@
     addBtn.style.cssText = 'padding:3px 8px;border-radius:7px;background:#1e293b;border:1px solid #f59e0b;color:#fde68a;font-weight:700;font-size:10px;text-decoration:none;';
     btnRow.append(addBtn);
     wrap.append(top, score, meta);
+    if (adaptBadge) wrap.appendChild(adaptBadge);
     if (row.rx && Number(row.rx.o || 0) > 0) {
       const ov = Number(row.rx.o);
       const ovTxt = ov >= 1000 ? `${(ov / 1000).toFixed(1)}k` : String(ov);

@@ -1,0 +1,104 @@
+{
+  "n_titles": 1850,
+  "n_niche_lt400k": 1817,
+  "n_le2022": 1830,
+  "n_2023plus": 20,
+  "n_bootstrap": 2000,
+  "schemes": [
+    {
+      "scheme": "uniform",
+      "n_titles": 1850,
+      "rho_raw_vs_east_z": 0.4866,
+      "rho_cqi_vs_east_z": 0.9131,
+      "rho_cqi_niche_lt400k": 0.9145,
+      "rho_cqi_le2022": 0.9139,
+      "rho_cqi_2023plus": 0.818,
+      "bootstrap_cqi_vs_uniform": null,
+      "bootstrap_cqi_vs_helpful": {
+        "delta_rho": 0.0004,
+        "p_win": 0.851,
+        "ci95_lo": -0.0003,
+        "ci95_hi": 0.0011
+      },
+      "bootstrap_raw_vs_helpful": {
+        "delta_rho": 0.0106,
+        "p_win": 1.0,
+        "ci95_lo": 0.0055,
+        "ci95_hi": 0.0156
+      }
+    },
+    {
+      "scheme": "overall_helpful",
+      "n_titles": 1850,
+      "rho_raw_vs_east_z": 0.4761,
+      "rho_cqi_vs_east_z": 0.9127,
+      "rho_cqi_niche_lt400k": 0.9143,
+      "rho_cqi_le2022": 0.9134,
+      "rho_cqi_2023plus": 0.8105,
+      "bootstrap_cqi_vs_uniform": {
+        "delta_rho": -0.0004,
+        "p_win": 0.149,
+        "ci95_lo": -0.0011,
+        "ci95_hi": 0.0003
+      },
+      "bootstrap_cqi_vs_helpful": null,
+      "bootstrap_raw_vs_helpful": null
+    },
+    {
+      "scheme": "substantive_no_meme",
+      "n_titles": 1850,
+      "rho_raw_vs_east_z": 0.4988,
+      "rho_cqi_vs_east_z": 0.9131,
+      "rho_cqi_niche_lt400k": 0.9146,
+      "rho_cqi_le2022": 0.9139,
+      "rho_cqi_2023plus": 0.8045,
+      "bootstrap_cqi_vs_uniform": {
+        "delta_rho": 0.0,
+        "p_win": 0.549,
+        "ci95_lo": -0.0009,
+        "ci95_hi": 0.0009
+      },
+      "bootstrap_cqi_vs_helpful": {
+        "delta_rho": 0.0004,
+        "p_win": 0.833,
+        "ci95_lo": -0.0005,
+        "ci95_hi": 0.0013
+      },
+      "bootstrap_raw_vs_helpful": {
+        "delta_rho": 0.0227,
+        "p_win": 1.0,
+        "ci95_lo": 0.0159,
+        "ci95_hi": 0.0296
+      }
+    },
+    {
+      "scheme": "analysis_2x_no_meme",
+      "n_titles": 1850,
+      "rho_raw_vs_east_z": 0.499,
+      "rho_cqi_vs_east_z": 0.9131,
+      "rho_cqi_niche_lt400k": 0.9146,
+      "rho_cqi_le2022": 0.9139,
+      "rho_cqi_2023plus": 0.809,
+      "bootstrap_cqi_vs_uniform": {
+        "delta_rho": 0.0,
+        "p_win": 0.5535,
+        "ci95_lo": -0.0009,
+        "ci95_hi": 0.0009
+      },
+      "bootstrap_cqi_vs_helpful": {
+        "delta_rho": 0.0004,
+        "p_win": 0.832,
+        "ci95_lo": -0.0005,
+        "ci95_hi": 0.0013
+      },
+      "bootstrap_raw_vs_helpful": {
+        "delta_rho": 0.0229,
+        "p_win": 1.0,
+        "ci95_lo": 0.0161,
+        "ci95_hi": 0.0297
+      }
+    }
+  ],
+  "recommend_promote_default": false,
+  "verdict": "KEEP_PRESET_OR_GUARD: analysis_2x_no_meme beats overall_helpful on raw Student-t review mean; full CQI pipeline delta is modest — validate before changing default weights."
+}

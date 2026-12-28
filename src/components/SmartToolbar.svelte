@@ -331,6 +331,17 @@
         </button>
         <button
           type="button"
+          aria-pressed={activePreset === 'safe_lcb'}
+          onclick={() => (activePreset = 'safe_lcb')}
+          title={lang === 'en' ? 'Conservative Lower Bound: ranks by CQI − EB-smoothed Mondrian 90% half-width (high ±0.43, med ±0.52, low ±0.46)' : 'Консервативная нижняя граница: сортировка по CQI − EB-сглаженной полуширине Mondrian 90% (high ±0.43, med ±0.52, low ±0.46)'}
+          class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer whitespace-nowrap {activePreset === 'safe_lcb'
+            ? 'bg-sky-600 text-white shadow'
+            : 'text-slate-400 hover:text-slate-200'}"
+        >
+          {lang === 'en' ? 'LCB −90%' : 'LCB −90%'}
+        </button>
+        <button
+          type="button"
           aria-pressed={activePreset === 'critics'}
           onclick={() => (activePreset = 'critics')}
           title="Выбор критиков: Знатоки 75% (до 82%) / Запад 25%, усиленные CultResidual, Excess 10s и Δ_niche, критики до 38%, мягкий α_seq=0.06"

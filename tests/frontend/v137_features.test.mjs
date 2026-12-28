@@ -39,5 +39,5 @@ test('v1.37.0 wires dual-queue pools, Boundary Truncation Check, Mondrian CI, 2M
   assert.match(read('tests/test_browser_e2e.py'), /conformal-audit/);
   assert.match(read('tests/test_browser_e2e.py'), /source-vs-anime-scatter/);
   assert.match(read('tests/test_browser_e2e.py'), /spring-2027-t0/);
-  assert.match(read('scripts/capture_store_screenshots.py'), /05_mal_reviews_sort_bias\.png/);
+  assert.match(read('scripts/capture_store_screenshots.py'), /07_mal_reviews_sort_bias\.png/);
 });

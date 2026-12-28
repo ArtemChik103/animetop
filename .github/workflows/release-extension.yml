@@ -24,8 +24,9 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Package Chrome & Firefox MV3 extension ZIPs
+      - name: Build unified userscript & package Chrome/Firefox MV3 extension ZIPs
         run: |
+          python scripts/build_userscript.py
           python scripts/package_extension.py
           ls -lh animetop-extension*.zip extension/animetop-honest-cqi.user.js
 

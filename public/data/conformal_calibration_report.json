@@ -1,199 +1,218 @@
 {
   "method": "5-fold OOF Split-Conformal cross-platform calibration (West z -> East z mapped to CQI scale)",
-  "n_titles": 3373,
+  "n_titles": 3369,
   "overall": {
-    "cov_90_oof": 0.9004,
-    "cov_95_oof": 0.949,
-    "cov_param_ci95_vs_cross_platform": 0.094,
-    "mean_conf90_halfwidth": 0.487,
+    "cov_90_oof": 0.9006,
+    "cov_95_oof": 0.9501,
+    "cov_param_ci95_vs_cross_platform": 0.0977,
+    "mean_conf90_halfwidth": 0.4867,
     "mean_conf95_halfwidth": 0.6012,
     "mean_param_ci95_halfwidth": 0.0432,
-    "mean_abs_err": 0.2433
+    "mean_abs_err": 0.2428
   },
   "mondrian_by_confidence": {
-    "cov_90_oof": 0.9019,
-    "cov_95_oof": 0.9517,
+    "cov_90_oof": 0.8982,
+    "cov_95_oof": 0.9513,
+    "cov_90_oof_smoothed": 0.8994,
+    "cov_95_oof_smoothed": 0.9516,
+    "eb_smoothing_k": 200,
+    "eb_smoothing_note": "Small low tier (n<200) shrinks conservatively via max(raw, w*raw + (1-w)*global) so finite-sample intervals never under-cover.",
     "tiers": {
       "high": {
-        "n": 1950,
-        "q90_halfwidth": 0.4344,
-        "q95_halfwidth": 0.5178
+        "n": 1986,
+        "q90_halfwidth": 0.4373,
+        "q95_halfwidth": 0.5189,
+        "q90_halfwidth_raw": 0.4373,
+        "q95_halfwidth_raw": 0.5189,
+        "eb_shrink_weight": 1.0,
+        "eb_prior_q90": 0.4867,
+        "eb_prior_q95": 0.6012
       },
       "medium": {
-        "n": 1354,
-        "q90_halfwidth": 0.5218,
-        "q95_halfwidth": 0.6545
+        "n": 1315,
+        "q90_halfwidth": 0.5191,
+        "q95_halfwidth": 0.6549,
+        "q90_halfwidth_raw": 0.5191,
+        "q95_halfwidth_raw": 0.6549,
+        "eb_shrink_weight": 1.0,
+        "eb_prior_q90": 0.4867,
+        "eb_prior_q95": 0.6012
       },
       "low": {
-        "n": 69,
-        "q90_halfwidth": 0.3426,
-        "q95_halfwidth": 0.5914
+        "n": 68,
+        "q90_halfwidth": 0.4542,
+        "q95_halfwidth": 0.624,
+        "q90_halfwidth_raw": 0.3346,
+        "q95_halfwidth_raw": 0.5686,
+        "eb_shrink_weight": 0.2537,
+        "eb_prior_q90": 0.4867,
+        "eb_prior_q95": 0.6012
       }
     }
   },
   "reliability_curve": [
     {
       "nominal": 0.5,
-      "empirical_oof": 0.5004,
-      "gap": 0.0004,
-      "mean_halfwidth": 0.202
+      "empirical_oof": 0.5022,
+      "gap": 0.0022,
+      "mean_halfwidth": 0.2018
     },
     {
       "nominal": 0.6,
-      "empirical_oof": 0.6001,
-      "gap": 0.0001,
-      "mean_halfwidth": 0.2481
+      "empirical_oof": 0.5999,
+      "gap": -0.0001,
+      "mean_halfwidth": 0.2474
     },
     {
       "nominal": 0.7,
-      "empirical_oof": 0.7006,
-      "gap": 0.0006,
-      "mean_halfwidth": 0.3072
+      "empirical_oof": 0.7005,
+      "gap": 0.0005,
+      "mean_halfwidth": 0.3068
     },
     {
       "nominal": 0.8,
-      "empirical_oof": 0.8005,
-      "gap": 0.0005,
-      "mean_halfwidth": 0.3791
+      "empirical_oof": 0.7991,
+      "gap": -0.0009,
+      "mean_halfwidth": 0.3788
     },
     {
       "nominal": 0.9,
-      "empirical_oof": 0.9004,
-      "gap": 0.0004,
-      "mean_halfwidth": 0.487
+      "empirical_oof": 0.9006,
+      "gap": 0.0006,
+      "mean_halfwidth": 0.4867
     },
     {
       "nominal": 0.95,
-      "empirical_oof": 0.949,
-      "gap": -0.001,
+      "empirical_oof": 0.9501,
+      "gap": 0.0001,
       "mean_halfwidth": 0.6012
     }
   ],
   "by_confidence": [
     {
       "bucket": "high",
-      "n": 1950,
-      "cov_90_oof": 0.9277,
-      "cov_95_oof": 0.9662,
-      "cov_param_ci95": 0.0821,
-      "mean_abs_err": 0.2249,
-      "mean_param_halfwidth": 0.033,
-      "mean_conf90_halfwidth": 0.487,
-      "mean_conf95_halfwidth": 0.6011
-    },
-    {
-      "bucket": "medium",
-      "n": 1354,
-      "cov_90_oof": 0.8685,
-      "cov_95_oof": 0.9284,
-      "cov_param_ci95": 0.1078,
-      "mean_abs_err": 0.2651,
-      "mean_param_halfwidth": 0.0538,
-      "mean_conf90_halfwidth": 0.487,
+      "n": 1986,
+      "cov_90_oof": 0.9265,
+      "cov_95_oof": 0.9658,
+      "cov_param_ci95": 0.0811,
+      "mean_abs_err": 0.2257,
+      "mean_param_halfwidth": 0.0332,
+      "mean_conf90_halfwidth": 0.4867,
       "mean_conf95_halfwidth": 0.6013
     },
     {
+      "bucket": "medium",
+      "n": 1315,
+      "cov_90_oof": 0.8684,
+      "cov_95_oof": 0.9308,
+      "cov_param_ci95": 0.1186,
+      "mean_abs_err": 0.264,
+      "mean_param_halfwidth": 0.0543,
+      "mean_conf90_halfwidth": 0.4866,
+      "mean_conf95_halfwidth": 0.601
+    },
+    {
       "bucket": "low",
-      "n": 69,
-      "cov_90_oof": 0.7536,
-      "cov_95_oof": 0.8696,
-      "cov_param_ci95": 0.1594,
-      "mean_abs_err": 0.334,
-      "mean_param_halfwidth": 0.1274,
-      "mean_conf90_halfwidth": 0.4868,
-      "mean_conf95_halfwidth": 0.6006
+      "n": 68,
+      "cov_90_oof": 0.7647,
+      "cov_95_oof": 0.8676,
+      "cov_param_ci95": 0.1765,
+      "mean_abs_err": 0.3324,
+      "mean_param_halfwidth": 0.1227,
+      "mean_conf90_halfwidth": 0.4865,
+      "mean_conf95_halfwidth": 0.6009
     }
   ],
   "by_decade": [
     {
       "bucket": "1960-1989",
       "n": 394,
-      "cov_90_oof": 0.901,
-      "cov_95_oof": 0.9543,
-      "cov_param_ci95": 0.1117,
-      "mean_abs_err": 0.2554,
+      "cov_90_oof": 0.9036,
+      "cov_95_oof": 0.9518,
+      "cov_param_ci95": 0.1142,
+      "mean_abs_err": 0.2555,
       "mean_param_halfwidth": 0.0481,
-      "mean_conf90_halfwidth": 0.487,
+      "mean_conf90_halfwidth": 0.4867,
       "mean_conf95_halfwidth": 0.601
     },
     {
       "bucket": "1990-1999",
       "n": 521,
-      "cov_90_oof": 0.9098,
+      "cov_90_oof": 0.9117,
       "cov_95_oof": 0.9501,
-      "cov_param_ci95": 0.0787,
-      "mean_abs_err": 0.2412,
+      "cov_param_ci95": 0.0883,
+      "mean_abs_err": 0.2411,
       "mean_param_halfwidth": 0.0417,
-      "mean_conf90_halfwidth": 0.487,
-      "mean_conf95_halfwidth": 0.6015
+      "mean_conf90_halfwidth": 0.4866,
+      "mean_conf95_halfwidth": 0.6009
     },
     {
       "bucket": "2000-2009",
-      "n": 877,
-      "cov_90_oof": 0.9282,
-      "cov_95_oof": 0.9658,
-      "cov_param_ci95": 0.0901,
-      "mean_abs_err": 0.2327,
-      "mean_param_halfwidth": 0.0314,
-      "mean_conf90_halfwidth": 0.487,
-      "mean_conf95_halfwidth": 0.6012
+      "n": 873,
+      "cov_90_oof": 0.9278,
+      "cov_95_oof": 0.9679,
+      "cov_param_ci95": 0.0985,
+      "mean_abs_err": 0.2309,
+      "mean_param_halfwidth": 0.0313,
+      "mean_conf90_halfwidth": 0.4868,
+      "mean_conf95_halfwidth": 0.6015
     },
     {
       "bucket": "2010-2019",
       "n": 908,
-      "cov_90_oof": 0.9515,
-      "cov_95_oof": 0.978,
-      "cov_param_ci95": 0.0562,
-      "mean_abs_err": 0.1941,
+      "cov_90_oof": 0.9493,
+      "cov_95_oof": 0.9791,
+      "cov_param_ci95": 0.0573,
+      "mean_abs_err": 0.1943,
       "mean_param_halfwidth": 0.0207,
-      "mean_conf90_halfwidth": 0.487,
-      "mean_conf95_halfwidth": 0.6011
+      "mean_conf90_halfwidth": 0.4867,
+      "mean_conf95_halfwidth": 0.601
     },
     {
       "bucket": "2020-2026",
       "n": 673,
-      "cov_90_oof": 0.7875,
-      "cov_95_oof": 0.8841,
-      "cov_param_ci95": 0.1516,
-      "mean_abs_err": 0.3178,
+      "cov_90_oof": 0.789,
+      "cov_95_oof": 0.8871,
+      "cov_param_ci95": 0.1486,
+      "mean_abs_err": 0.3175,
       "mean_param_halfwidth": 0.0875,
-      "mean_conf90_halfwidth": 0.487,
-      "mean_conf95_halfwidth": 0.601
+      "mean_conf90_halfwidth": 0.4867,
+      "mean_conf95_halfwidth": 0.6012
     }
   ],
   "by_audience": [
     {
       "bucket": "<50K",
-      "n": 2274,
-      "cov_90_oof": 0.905,
-      "cov_95_oof": 0.9529,
-      "cov_param_ci95": 0.1095,
-      "mean_abs_err": 0.2429,
+      "n": 2270,
+      "cov_90_oof": 0.9057,
+      "cov_95_oof": 0.9542,
+      "cov_param_ci95": 0.1154,
+      "mean_abs_err": 0.2424,
       "mean_param_halfwidth": 0.0468,
-      "mean_conf90_halfwidth": 0.487,
-      "mean_conf95_halfwidth": 0.6012
+      "mean_conf90_halfwidth": 0.4867,
+      "mean_conf95_halfwidth": 0.601
     },
     {
       "bucket": "50K-150K",
       "n": 549,
-      "cov_90_oof": 0.8998,
+      "cov_90_oof": 0.898,
       "cov_95_oof": 0.9417,
-      "cov_param_ci95": 0.082,
-      "mean_abs_err": 0.2366,
+      "cov_param_ci95": 0.0783,
+      "mean_abs_err": 0.2361,
       "mean_param_halfwidth": 0.0403,
-      "mean_conf90_halfwidth": 0.487,
-      "mean_conf95_halfwidth": 0.601
+      "mean_conf90_halfwidth": 0.4868,
+      "mean_conf95_halfwidth": 0.6016
     },
     {
       "bucket": "150K-400K",
       "n": 354,
       "cov_90_oof": 0.8814,
-      "cov_95_oof": 0.935,
-      "cov_param_ci95": 0.0424,
-      "mean_abs_err": 0.2537,
+      "cov_95_oof": 0.9379,
+      "cov_param_ci95": 0.0452,
+      "mean_abs_err": 0.2536,
       "mean_param_halfwidth": 0.0303,
-      "mean_conf90_halfwidth": 0.487,
-      "mean_conf95_halfwidth": 0.601
+      "mean_conf90_halfwidth": 0.4868,
+      "mean_conf95_halfwidth": 0.6016
     },
     {
       "bucket": "400K+",
@@ -201,10 +220,10 @@
       "cov_90_oof": 0.8827,
       "cov_95_oof": 0.949,
       "cov_param_ci95": 0.0408,
-      "mean_abs_err": 0.247,
+      "mean_abs_err": 0.2466,
       "mean_param_halfwidth": 0.0335,
-      "mean_conf90_halfwidth": 0.4872,
-      "mean_conf95_halfwidth": 0.6015
+      "mean_conf90_halfwidth": 0.4867,
+      "mean_conf95_halfwidth": 0.6011
     }
   ],
   "interpretation": "Parametric ci_95 captures sampling noise within observed vote totals (very tight), while OOF split-conformal intervals reflect true cross-platform West-vs-East disagreement."

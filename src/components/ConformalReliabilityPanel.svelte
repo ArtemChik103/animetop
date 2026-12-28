@@ -24,7 +24,7 @@
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div>
         <h2 class="text-xl font-black text-white tracking-tight">
-          {isEn ? 'Conformal Calibration & Disagreement Root-Cause (v1.36)' : 'Калибровка Conformal CI и причины расхождений LLM (v1.36)'}
+          {isEn ? 'Conformal Calibration & Disagreement Root-Cause (v1.38)' : 'Калибровка Conformal CI и причины расхождений LLM (v1.38)'}
         </h2>
         <p class="text-xs text-slate-400 mt-0.5">
           {isEn
@@ -73,6 +73,12 @@
             {isEn
               ? `Split-conformal OOF bands achieve exact nominal coverage (±${Number(ov.mean_conf90_halfwidth || 0).toFixed(3)} at 90%, ±${Number(ov.mean_conf95_halfwidth || 0).toFixed(3)} at 95%), whereas parametric ci_95 captures only vote-sampling noise.`
               : `OOF split-conformal интервалы точно держат номинальное покрытие (±${Number(ov.mean_conf90_halfwidth || 0).toFixed(3)} на 90%, ±${Number(ov.mean_conf95_halfwidth || 0).toFixed(3)} на 95%), тогда как параметрический ci_95 отражает лишь дисперсию выборки голосов.`}
+            {#if conformal?.mondrian_by_confidence?.tiers?.low}
+              {@const t = conformal.mondrian_by_confidence.tiers}
+              <span class="block mt-1 font-mono text-[10px] text-cyan-300">
+                EB Mondrian 90%: high ±{Number(t.high?.q90_halfwidth || 0).toFixed(3)} · med ±{Number(t.medium?.q90_halfwidth || 0).toFixed(3)} · low ±{Number(t.low?.q90_halfwidth || 0).toFixed(3)} (raw ±{Number(t.low?.q90_halfwidth_raw || 0).toFixed(3)}, k={conformal.mondrian_by_confidence.eb_smoothing_k || 200})
+              </span>
+            {/if}
           </p>
           <div class="overflow-x-auto">
             <table class="w-full text-[11px] font-mono">

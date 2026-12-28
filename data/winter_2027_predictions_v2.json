@@ -2,7 +2,7 @@
   "season": "WINTER 2027",
   "t0_frozen_at": "2026-12-22",
   "t0_sha256": "6d80d74db9ae346ced9a6d16ffe864dc81a5f38822a60611bf9ea3110dd9c5c4",
-  "prior_mu0": 7.709,
+  "prior_mu0": 7.71,
   "model": "v2_empirical_bayes_shrinkage",
   "note": "Parallel calibrated forecast; data/winter_2027_predictions_t0.json remains strictly immutable for honest multi-checkpoint evaluation.",
   "items": [
@@ -39,8 +39,8 @@
         "cqi_rank": 8.18
       },
       "t0_expectation": 8.18,
-      "v2_expectation": 8.01,
-      "delta_v2_minus_t0": -0.17,
+      "v2_expectation": 8.02,
+      "delta_v2_minus_t0": -0.16,
       "risk_v2": "sequel_proven",
       "t0_risk": "sequel_safe"
     },
@@ -507,6 +507,48 @@
       "t0_risk": "pedigree_solid"
     },
     {
+      "anilist_id": 186741,
+      "mal_id": 61015,
+      "en": "The Kept Man of the Princess Knight",
+      "studio": "BLADE",
+      "studio_works": 1,
+      "studio_eb_cqi": 7.66,
+      "qualified_creators": [
+        {
+          "name": "Hitomi Mieno",
+          "works": 24,
+          "eb_cqi": 7.91
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.26,
+      "v2_expectation": 7.8,
+      "delta_v2_minus_t0": -0.46,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_high"
+    },
+    {
+      "anilist_id": 196333,
+      "mal_id": 62100,
+      "en": "Hirayasumi",
+      "studio": "Production +h",
+      "studio_works": 1,
+      "studio_eb_cqi": 7.83,
+      "qualified_creators": [
+        {
+          "name": "Naoyuki Asano",
+          "works": 2,
+          "eb_cqi": 7.77
+        }
+      ],
+      "prequel": null,
+      "t0_expectation": 8.18,
+      "v2_expectation": 7.8,
+      "delta_v2_minus_t0": -0.38,
+      "risk_v2": "unproven_original",
+      "t0_risk": "pedigree_high"
+    },
+    {
       "anilist_id": 213360,
       "mal_id": 64439,
       "en": "Akane-banashi Season 2",
@@ -535,48 +577,6 @@
       "delta_v2_minus_t0": -0.18,
       "risk_v2": "sequel_proven",
       "t0_risk": "sequel_watch"
-    },
-    {
-      "anilist_id": 186741,
-      "mal_id": 61015,
-      "en": "The Kept Man of the Princess Knight",
-      "studio": "BLADE",
-      "studio_works": 1,
-      "studio_eb_cqi": 7.66,
-      "qualified_creators": [
-        {
-          "name": "Hitomi Mieno",
-          "works": 24,
-          "eb_cqi": 7.91
-        }
-      ],
-      "prequel": null,
-      "t0_expectation": 8.26,
-      "v2_expectation": 7.79,
-      "delta_v2_minus_t0": -0.47,
-      "risk_v2": "unproven_original",
-      "t0_risk": "pedigree_high"
-    },
-    {
-      "anilist_id": 196333,
-      "mal_id": 62100,
-      "en": "Hirayasumi",
-      "studio": "Production +h",
-      "studio_works": 1,
-      "studio_eb_cqi": 7.83,
-      "qualified_creators": [
-        {
-          "name": "Naoyuki Asano",
-          "works": 2,
-          "eb_cqi": 7.76
-        }
-      ],
-      "prequel": null,
-      "t0_expectation": 8.18,
-      "v2_expectation": 7.79,
-      "delta_v2_minus_t0": -0.39,
-      "risk_v2": "unproven_original",
-      "t0_risk": "pedigree_high"
     },
     {
       "anilist_id": 213497,
@@ -626,7 +626,7 @@
       "en": "Dengeki Daisy",
       "studio": "Studio DEEN",
       "studio_works": 113,
-      "studio_eb_cqi": 7.72,
+      "studio_eb_cqi": 7.73,
       "qualified_creators": [
         {
           "name": "Sawako Hirabayashi",
@@ -636,8 +636,8 @@
       ],
       "prequel": null,
       "t0_expectation": 8.23,
-      "v2_expectation": 7.76,
-      "delta_v2_minus_t0": -0.47,
+      "v2_expectation": 7.77,
+      "delta_v2_minus_t0": -0.46,
       "risk_v2": "pedigree_verified",
       "t0_risk": "pedigree_high"
     },
@@ -652,7 +652,7 @@
         {
           "name": "Mitsutaka Hirota",
           "works": 9,
-          "eb_cqi": 7.84
+          "eb_cqi": 7.85
         }
       ],
       "prequel": null,
@@ -678,8 +678,8 @@
       ],
       "prequel": null,
       "t0_expectation": 8.17,
-      "v2_expectation": 7.74,
-      "delta_v2_minus_t0": -0.43,
+      "v2_expectation": 7.75,
+      "delta_v2_minus_t0": -0.42,
       "risk_v2": "pedigree_verified",
       "t0_risk": "pedigree_high"
     },
@@ -831,14 +831,14 @@
       "qualified_creators": [
         {
           "name": "Takao Yoshioka",
-          "works": 26,
-          "eb_cqi": 7.61
+          "works": 25,
+          "eb_cqi": 7.63
         }
       ],
       "prequel": null,
       "t0_expectation": 7.98,
-      "v2_expectation": 7.62,
-      "delta_v2_minus_t0": -0.36,
+      "v2_expectation": 7.63,
+      "delta_v2_minus_t0": -0.35,
       "risk_v2": "pedigree_verified",
       "t0_risk": "pedigree_solid"
     }

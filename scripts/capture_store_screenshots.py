@@ -211,7 +211,7 @@ def main() -> None:
             page.add_script_tag(content=chrome_stub)
             page.add_script_tag(content=ext_js)
             page.wait_for_timeout(600)
-            p5 = OUT_DIR / "05_mal_reviews_sort_bias.png"
+            p5 = OUT_DIR / "07_mal_reviews_sort_bias.png"
             page.screenshot(path=str(p5), full_page=False)
             print(f"Saved {p5.name} ({p5.stat().st_size // 1024} KB)")
 
