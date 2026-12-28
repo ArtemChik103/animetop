@@ -130,10 +130,10 @@ const writers = aggregateByRole('writers', 2);
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
-        <a href={`${basePrefix}${lp}/`} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">{isEn ? '← Dashboard' : '← В дашборд'}</a>
-        <a href={`${basePrefix}${lp}/catalog/`} class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">{isEn ? 'Catalog' : 'Каталог'}</a>
-        <a href={`${basePrefix}${lp}/franchises/`} class="inline-flex items-center gap-1.5 rounded-xl border border-purple-700/60 bg-purple-950/40 hover:bg-purple-900/50 px-3.5 py-2 text-xs font-semibold text-purple-200 transition">{isEn ? 'Franchises' : 'Франшизы'}</a>
-        <a href={`${basePrefix}${lp}/lab/`} class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-700/60 bg-emerald-950/40 hover:bg-emerald-900/50 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition">{isEn ? 'Open Lab' : 'Лаборатория'}</a>
+        <a href={`${basePrefix}${lp}/`} data-i18n={isEn ? undefined : 'backToDashboard'} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">{isEn ? '← Dashboard' : '← В дашборд'}</a>
+        <a href={`${basePrefix}${lp}/catalog/`} data-i18n={isEn ? undefined : 'catalog'} class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">{isEn ? 'Catalog' : 'Каталог'}</a>
+        <a href={`${basePrefix}${lp}/franchises/`} data-i18n={isEn ? undefined : 'franchises'} class="inline-flex items-center gap-1.5 rounded-xl border border-purple-700/60 bg-purple-950/40 hover:bg-purple-900/50 px-3.5 py-2 text-xs font-semibold text-purple-200 transition">{isEn ? 'Franchises' : 'Франшизы'}</a>
+        <a href={`${basePrefix}${lp}/lab/`} data-i18n={isEn ? undefined : 'lab'} class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-700/60 bg-emerald-950/40 hover:bg-emerald-900/50 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition">{isEn ? 'Open Lab' : 'Лаборатория'}</a>
       </div>
       <div class="flex items-center gap-2">
         <a href={`${basePrefix}${isEn ? '' : '/en'}/creators/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">{isEn ? 'RU' : 'EN'}</a>
@@ -145,10 +145,10 @@ const writers = aggregateByRole('writers', 2);
       <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-300 border border-amber-500/30 mb-3">
         AniList Staff Graph • {catalogIndex.length} {isEn ? 'titles' : 'тайтлов'}
       </span>
-      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight" data-i18n={isEn ? undefined : 'creatorsHeading'}>
         {isEn ? 'Directors, Composers & Writers' : 'Режиссёры, композиторы и сценаристы'}
       </h1>
-      <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl">
+      <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl" data-i18n={isEn ? undefined : 'creatorsSubtitle'}>
         {isEn
           ? 'Mean Honest CQI, Δ vs MAL, and author uplift vs studio median for creators with at least 2 archived titles.'
           : 'Средний Honest CQI, дельта к MAL и «автор vs медиана студии» для создателей с минимум 2 тайтлами в архиве AnimeTop.'}
@@ -158,7 +158,7 @@ const writers = aggregateByRole('writers', 2);
     {duos.length > 0 && (
       <section class="space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class="text-xl font-black text-emerald-300">{isEn ? `Director × Studio Duos (${duos.length})` : `Дуэты «Режиссёр × Студия» (${duos.length})`}</h2>
+          <h2 class="text-xl font-black text-emerald-300" data-i18n={isEn ? undefined : 'duosHeading'}>{isEn ? `Director × Studio Duos (${duos.length})` : `Дуэты «Режиссёр × Студия» (${duos.length})`}</h2>
           <span class="text-[11px] font-mono text-slate-400">min 2 collabs</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">

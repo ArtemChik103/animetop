@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import math
 from pathlib import Path
-
-import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 PUB = ROOT / "public" / "data"
@@ -14,19 +13,34 @@ PUB = ROOT / "public" / "data"
 
 def test_reading_csv_and_parquet_schema_and_parity() -> None:
     rc = json.loads((PUB / "reading_catalog.json").read_text(encoding="utf-8"))
-    df_csv = pd.read_csv(PUB / "reading.csv")
-    df_pq = pd.read_parquet(PUB / "reading.parquet")
+    with (PUB / "reading.csv").open("r", encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    csv_cols = list(rows[0].keys()) if rows else []
 
-    assert len(df_csv) == len(rc)
+    assert len(rows) == len(rc)
+    assert any(str(r.get("id", "")).startswith("wn_") for r in rows), "Web novel wn_* IDs must stay preserved"
+    for col in ("cqi_rank", "cqi", "ref_score"):
+        vals = [float(r[col]) for r in rows if r.get(col) not in ("", None)]
+        assert len(vals) == len(rc)
+        assert all(math.isfinite(v) for v in vals)
+
+    pq_path = PUB / "reading.parquet"
+    assert pq_path.exists() and pq_path.stat().st_size > 10_000
+
+    try:
+        import pandas as pd
+    except ImportError:
+        return
+
+    df_pq = pd.read_parquet(pq_path)
     assert len(df_pq) == len(rc)
-    assert list(df_csv.columns) == list(df_pq.columns)
+    assert csv_cols == list(df_pq.columns)
     assert df_pq["id"].dtype == object or str(df_pq["id"].dtype).startswith(("str", "string"))
     assert any(str(v).startswith("wn_") for v in df_pq["id"].tolist()), "Web novel wn_* IDs must stay preserved"
-
     for col in ("cqi_rank", "cqi", "ref_score"):
-        vals = df_pq[col].dropna()
-        assert len(vals) == len(rc)
-        assert all(math.isfinite(float(v)) for v in vals)
+        vals_pq = df_pq[col].dropna()
+        assert len(vals_pq) == len(rc)
+        assert all(math.isfinite(float(v)) for v in vals_pq)
 
 
 def test_reading_audits_invariants() -> None:
