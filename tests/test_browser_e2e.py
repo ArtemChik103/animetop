@@ -123,12 +123,13 @@ def test_e2e_dashboard_modals_switching_and_images(static_site_url):
 
         # Switch interactive views cleanly (Grid -> Topology -> What-If -> Analytics -> Table)
         page.get_by_role("button", name="Карточки").click()
-        assert page.locator("main img").count() >= 20
+        page.wait_for_function("() => document.querySelectorAll('main img').length >= 20", timeout=10000)
 
         page.get_by_role("button", name="Топология 2D/3D").click()
-        assert page.locator("main svg").count() >= 1
+        page.wait_for_function("() => document.querySelectorAll('main svg').length >= 1", timeout=10000)
 
         page.get_by_role("button", name="What-If").click()
+        page.get_by_text("What-If").first.wait_for(state="visible", timeout=10000)
         assert "What-If" in page.locator("main").inner_text()
 
         page.get_by_role("button", name="Аналитика").click()
