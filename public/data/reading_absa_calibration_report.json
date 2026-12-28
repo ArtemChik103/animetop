@@ -1,89 +1,95 @@
 {
-  "n_paired_titles": 437,
-  "n_axis_pairs": 1298,
-  "overall_spearman": 0.7974,
-  "overall_bias_gemini_minus_qwen": -0.0749,
+  "n_paired_titles": 708,
+  "n_axis_pairs": 2123,
+  "overall_spearman": 0.8337,
+  "overall_bias_gemini_minus_qwen": 0.0143,
   "oof_mae": {
-    "raw": 0.3895,
-    "mean_shift": 0.4016,
-    "affine": 0.4057,
-    "gain_affine_vs_raw": -0.0161
+    "raw": 0.3938,
+    "mean_shift": 0.4123,
+    "affine": 0.4162,
+    "gain_affine_vs_raw": -0.0224
   },
   "oof_rmse": {
-    "raw": 0.5647,
-    "affine": 0.5515
+    "raw": 0.5854,
+    "affine": 0.5802
   },
   "per_axis": {
     "plot": {
-      "n": 410,
-      "spearman_rho": 0.8131,
-      "raw_mae": 0.4027,
-      "mean_shift_mae": 0.4123,
-      "affine_mae": 0.4107,
-      "mean_slope": 1.08,
-      "bias_gemini_minus_qwen": -0.19
+      "n": 670,
+      "spearman_rho": 0.8423,
+      "raw_mae": 0.3848,
+      "mean_shift_mae": 0.4045,
+      "affine_mae": 0.406,
+      "mean_slope": 1.077,
+      "bias_gemini_minus_qwen": -0.078
     },
     "art": {
-      "n": 141,
-      "spearman_rho": 0.6265,
-      "raw_mae": 0.4348,
-      "mean_shift_mae": 0.4615,
-      "affine_mae": 0.4453,
-      "mean_slope": 0.826,
-      "bias_gemini_minus_qwen": -0.151
+      "n": 242,
+      "spearman_rho": 0.7399,
+      "raw_mae": 0.4289,
+      "mean_shift_mae": 0.4336,
+      "affine_mae": 0.4433,
+      "mean_slope": 1.03,
+      "bias_gemini_minus_qwen": -0.012
     },
     "worldbuilding": {
-      "n": 184,
-      "spearman_rho": 0.7078,
-      "raw_mae": 0.3625,
-      "mean_shift_mae": 0.3796,
-      "affine_mae": 0.3915,
-      "mean_slope": 0.92,
-      "bias_gemini_minus_qwen": 0.033
+      "n": 290,
+      "spearman_rho": 0.7325,
+      "raw_mae": 0.3817,
+      "mean_shift_mae": 0.4171,
+      "affine_mae": 0.4172,
+      "mean_slope": 1.001,
+      "bias_gemini_minus_qwen": 0.138
     },
     "characters": {
-      "n": 382,
-      "spearman_rho": 0.7764,
-      "raw_mae": 0.3547,
-      "mean_shift_mae": 0.361,
-      "affine_mae": 0.3749,
-      "mean_slope": 1.081,
-      "bias_gemini_minus_qwen": -0.004
+      "n": 614,
+      "spearman_rho": 0.8252,
+      "raw_mae": 0.3624,
+      "mean_shift_mae": 0.3717,
+      "affine_mae": 0.3791,
+      "mean_slope": 1.069,
+      "bias_gemini_minus_qwen": 0.019
     },
     "pacing": {
-      "n": 181,
-      "spearman_rho": 0.8232,
-      "raw_mae": 0.4254,
-      "mean_shift_mae": 0.4386,
-      "affine_mae": 0.4427,
-      "mean_slope": 0.904,
-      "bias_gemini_minus_qwen": -0.014
+      "n": 307,
+      "spearman_rho": 0.8465,
+      "raw_mae": 0.4603,
+      "mean_shift_mae": 0.4894,
+      "affine_mae": 0.4906,
+      "mean_slope": 0.968,
+      "bias_gemini_minus_qwen": 0.11
     }
   },
   "by_category": {
     "light_novel": {
-      "n_axis_pairs": 224,
-      "raw_mae": 0.3795,
-      "mean_shift_mae": 0.3866,
-      "affine_mae": 0.3945
+      "n_axis_pairs": 381,
+      "raw_mae": 0.3622,
+      "mean_shift_mae": 0.3859,
+      "affine_mae": 0.3875
     },
     "manga": {
-      "n_axis_pairs": 818,
-      "raw_mae": 0.3822,
-      "mean_shift_mae": 0.3891,
-      "affine_mae": 0.3928
+      "n_axis_pairs": 980,
+      "raw_mae": 0.396,
+      "mean_shift_mae": 0.4118,
+      "affine_mae": 0.4144
     },
     "manhua": {
-      "n_axis_pairs": 76,
-      "raw_mae": 0.5434,
-      "mean_shift_mae": 0.5714,
-      "affine_mae": 0.5814
+      "n_axis_pairs": 152,
+      "raw_mae": 0.5447,
+      "mean_shift_mae": 0.562,
+      "affine_mae": 0.5617
     },
     "manhwa": {
-      "n_axis_pairs": 180,
-      "raw_mae": 0.3706,
-      "mean_shift_mae": 0.4049,
-      "affine_mae": 0.4038
+      "n_axis_pairs": 494,
+      "raw_mae": 0.3607,
+      "mean_shift_mae": 0.3794,
+      "affine_mae": 0.3875
+    },
+    "web_novel": {
+      "n_axis_pairs": 116,
+      "raw_mae": 0.4224,
+      "mean_shift_mae": 0.4474,
+      "affine_mae": 0.4577
     }
   }
 }

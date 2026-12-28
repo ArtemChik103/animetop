@@ -100,6 +100,19 @@
         <span class="ml-1.5 font-mono text-[10px] opacity-80">{cnt}</span>
       </button>
     {/each}
+    <button
+      type="button"
+      id="reading-unadapted-showcase-btn"
+      onclick={() => {
+        unadaptedOnly = !unadaptedOnly;
+        if (unadaptedOnly) { adaptedOnly = false; sortBy = 'cqi'; }
+        showCount = 60;
+      }}
+      class="rounded-xl border px-3.5 py-2 text-xs font-bold transition cursor-pointer {unadaptedOnly ? 'border-fuchsia-400 bg-fuchsia-500/25 text-white shadow' : 'border-fuchsia-700/60 bg-fuchsia-950/40 text-fuchsia-200 hover:border-fuchsia-400'}"
+    >
+      {isEn ? 'Top Unadapted' : 'Без экранизации'}
+      <span class="ml-1.5 font-mono text-[10px] opacity-90">{items.filter((x) => !x.anime_adaptation).length}</span>
+    </button>
   </div>
 
   <!-- Filter & Sort Bar -->

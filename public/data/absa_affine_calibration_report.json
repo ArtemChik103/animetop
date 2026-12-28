@@ -1,51 +1,51 @@
 {
-  "n_paired": 1687,
+  "n_paired": 3390,
   "cv_folds": 5,
   "spearman_vs_rev_adj": {
-    "qwen_only": 0.5211,
-    "raw_mean": 0.6034,
-    "mean_shift_ensemble": 0.602,
-    "oof_affine_ensemble": 0.5852
+    "qwen_only": 0.2552,
+    "raw_mean": 0.3098,
+    "mean_shift_ensemble": 0.31,
+    "oof_affine_ensemble": 0.3033
   },
   "spearman_vs_mal_score": {
-    "qwen_only": 0.2995,
-    "mean_shift_ensemble": 0.2119,
-    "oof_affine_ensemble": 0.2299
+    "qwen_only": 0.4881,
+    "mean_shift_ensemble": 0.4327,
+    "oof_affine_ensemble": 0.4403
   },
   "affine_vs_mean_shift_bootstrap": {
-    "delta_rho": -0.0168,
-    "ci95_low": -0.0217,
-    "ci95_high": -0.0123,
+    "delta_rho": -0.0067,
+    "ci95_low": -0.009,
+    "ci95_high": -0.0044,
     "p_gt_zero": 0.0,
     "sig95": false
   },
   "affine_vs_qwen_bootstrap": {
-    "delta_rho": 0.0641,
-    "ci95_low": 0.0477,
-    "ci95_high": 0.081,
+    "delta_rho": 0.0481,
+    "ci95_low": 0.0357,
+    "ci95_high": 0.0597,
     "p_gt_zero": 1.0,
     "sig95": true
   },
   "median_affine_params": {
     "plot": {
-      "slope": 0.696,
-      "intercept": 2.5986
+      "slope": 0.786,
+      "intercept": 1.7074
     },
     "animation": {
-      "slope": 0.5671,
-      "intercept": 3.8528
+      "slope": 0.7407,
+      "intercept": 2.2078
     },
     "sound": {
-      "slope": 0.4956,
-      "intercept": 4.4369
+      "slope": 0.6928,
+      "intercept": 2.5604
     },
     "characters": {
-      "slope": 0.5839,
-      "intercept": 3.784
+      "slope": 0.6656,
+      "intercept": 2.9364
     },
     "pacing": {
-      "slope": 0.667,
-      "intercept": 2.6401
+      "slope": 0.7295,
+      "intercept": 2.0046
     }
   },
   "recommendation": "KEEP_MEAN_SHIFT_EQUIVALENT"

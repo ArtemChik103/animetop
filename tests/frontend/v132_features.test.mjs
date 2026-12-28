@@ -22,14 +22,8 @@ test('v1.32.0 wires /methodology/ globally, fixes /en/developers/, and ships inl
   assert.match(navbar, /\/methodology\//);
   assert.match(navbar, /lang === 'en' \? '\/en' : ''\}\/developers\//);
 
-  for (const rel of [
-    'src/pages/reading.astro',
-    'src/pages/en/reading.astro',
-    'src/pages/winter-2027.astro',
-    'src/pages/en/winter-2027.astro',
-  ]) {
-    assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf-8'), /\/methodology\//, `Missing /methodology/ link in ${rel}`);
-  }
+  assert.match(fs.readFileSync(path.join(ROOT, 'src/components/ReadingPage.astro'), 'utf-8'), /\/methodology\//);
+  assert.match(fs.readFileSync(path.join(ROOT, 'src/components/Winter2027Page.astro'), 'utf-8'), /\/methodology\//);
 
   for (const rel of ['src/pages/methodology.astro', 'src/pages/en/methodology.astro']) {
     assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf-8'), /MethodologyPage/);

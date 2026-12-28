@@ -1,40 +1,40 @@
 {
   "reading_titles_with_absa": 761,
   "reading_titles_with_mal_reactions": 717,
-  "paired_source_vs_anime_absa": 281,
-  "global_cross_corpus_shift": -0.974,
+  "paired_source_vs_anime_absa": 285,
+  "global_cross_corpus_shift": -0.964,
   "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift or mean_z_anime_minus_source (within-corpus z-scored) to isolate true axis-level adaptation differences.",
   "inter_model_agreement": {
-    "n_paired_titles": 487,
-    "n_axis_pairs": 1298,
-    "spearman_rho": 0.7974,
-    "raw_mae": 0.3895,
-    "bias_gemini_minus_qwen": -0.0749,
+    "n_paired_titles": 761,
+    "n_axis_pairs": 2123,
+    "spearman_rho": 0.8337,
+    "raw_mae": 0.3938,
+    "bias_gemini_minus_qwen": 0.0143,
     "per_axis": {
       "plot": {
-        "n": 410,
-        "mae": 0.403,
-        "bias_gemini_minus_qwen": -0.19
+        "n": 670,
+        "mae": 0.385,
+        "bias_gemini_minus_qwen": -0.078
       },
       "art": {
-        "n": 141,
-        "mae": 0.435,
-        "bias_gemini_minus_qwen": -0.151
+        "n": 242,
+        "mae": 0.429,
+        "bias_gemini_minus_qwen": -0.012
       },
       "worldbuilding": {
-        "n": 184,
-        "mae": 0.362,
-        "bias_gemini_minus_qwen": 0.032
+        "n": 290,
+        "mae": 0.382,
+        "bias_gemini_minus_qwen": 0.138
       },
       "characters": {
-        "n": 382,
-        "mae": 0.355,
-        "bias_gemini_minus_qwen": -0.004
+        "n": 614,
+        "mae": 0.362,
+        "bias_gemini_minus_qwen": 0.019
       },
       "pacing": {
-        "n": 181,
-        "mae": 0.425,
-        "bias_gemini_minus_qwen": -0.014
+        "n": 307,
+        "mae": 0.46,
+        "bias_gemini_minus_qwen": 0.11
       }
     }
   },
@@ -43,56 +43,120 @@
       "pair": "plot_vs_plot",
       "source_axis": "plot",
       "anime_axis": "plot",
-      "n_pairs": 272,
-      "mean_anime_minus_source": -0.93,
-      "relative_vs_corpus_shift": 0.044,
-      "mean_z_anime_minus_source": 0.324,
-      "z_anime_wins": 161,
-      "z_source_wins": 87,
-      "anime_wins": 32,
-      "source_wins": 234
+      "n_pairs": 279,
+      "mean_anime_minus_source": -0.928,
+      "relative_vs_corpus_shift": 0.036,
+      "mean_z_anime_minus_source": 0.312,
+      "z_anime_wins": 164,
+      "z_source_wins": 88,
+      "anime_wins": 31,
+      "source_wins": 240
     },
     {
       "pair": "characters_vs_characters",
       "source_axis": "characters",
       "anime_axis": "characters",
-      "n_pairs": 260,
-      "mean_anime_minus_source": -1.263,
-      "relative_vs_corpus_shift": -0.289,
-      "mean_z_anime_minus_source": 0.241,
-      "z_anime_wins": 159,
-      "z_source_wins": 81,
-      "anime_wins": 15,
-      "source_wins": 244
+      "n_pairs": 265,
+      "mean_anime_minus_source": -1.256,
+      "relative_vs_corpus_shift": -0.292,
+      "mean_z_anime_minus_source": 0.208,
+      "z_anime_wins": 156,
+      "z_source_wins": 89,
+      "anime_wins": 18,
+      "source_wins": 246
     },
     {
       "pair": "pacing_vs_pacing",
       "source_axis": "pacing",
       "anime_axis": "pacing",
-      "n_pairs": 187,
-      "mean_anime_minus_source": -0.466,
-      "relative_vs_corpus_shift": 0.508,
-      "mean_z_anime_minus_source": 0.08,
-      "z_anime_wins": 98,
+      "n_pairs": 192,
+      "mean_anime_minus_source": -0.47,
+      "relative_vs_corpus_shift": 0.494,
+      "mean_z_anime_minus_source": 0.097,
+      "z_anime_wins": 105,
       "z_source_wins": 78,
-      "anime_wins": 48,
-      "source_wins": 134
+      "anime_wins": 49,
+      "source_wins": 138
     },
     {
       "pair": "animation_vs_art",
       "source_axis": "art",
       "anime_axis": "animation",
-      "n_pairs": 126,
-      "mean_anime_minus_source": -1.229,
-      "relative_vs_corpus_shift": -0.254,
-      "mean_z_anime_minus_source": 0.319,
-      "z_anime_wins": 78,
+      "n_pairs": 127,
+      "mean_anime_minus_source": -1.179,
+      "relative_vs_corpus_shift": -0.215,
+      "mean_z_anime_minus_source": 0.253,
+      "z_anime_wins": 79,
       "z_source_wins": 39,
       "anime_wins": 5,
       "source_wins": 120
     }
   ],
   "biggest_source_wins": [
+    {
+      "id": 33074,
+      "en": "Shakugan no Shana",
+      "cat": "light_novel",
+      "anime_mal_id": 6773,
+      "deltas": {
+        "plot_vs_plot": -3.34
+      },
+      "z_deltas": {
+        "plot_vs_plot": -3.008
+      },
+      "mean_delta": -3.34,
+      "mean_z_delta": -3.008
+    },
+    {
+      "id": 30658,
+      "en": "Blade of the Immortal",
+      "cat": "manga",
+      "anime_mal_id": 39806,
+      "deltas": {
+        "animation_vs_art": -2.61
+      },
+      "z_deltas": {
+        "animation_vs_art": -1.843
+      },
+      "mean_delta": -2.61,
+      "mean_z_delta": -1.843
+    },
+    {
+      "id": 50006,
+      "en": "Fate/strange Fake",
+      "cat": "light_novel",
+      "anime_mal_id": 53127,
+      "deltas": {
+        "plot_vs_plot": -2.66,
+        "pacing_vs_pacing": -2.22,
+        "animation_vs_art": -2.74
+      },
+      "z_deltas": {
+        "plot_vs_plot": -2.46,
+        "pacing_vs_pacing": -2.952,
+        "animation_vs_art": -2.054
+      },
+      "mean_delta": -2.54,
+      "mean_z_delta": -2.489
+    },
+    {
+      "id": "wn_162032",
+      "en": "Guimi Zhi Zhu",
+      "cat": "web_novel",
+      "anime_mal_id": 49818,
+      "deltas": {
+        "plot_vs_plot": -2.59,
+        "characters_vs_characters": -2.45,
+        "pacing_vs_pacing": -2.52
+      },
+      "z_deltas": {
+        "plot_vs_plot": -1.6,
+        "characters_vs_characters": -1.012,
+        "pacing_vs_pacing": -2.541
+      },
+      "mean_delta": -2.52,
+      "mean_z_delta": -1.718
+    },
     {
       "id": 75143,
       "en": "Kono Oto Tomare!",
@@ -101,15 +165,15 @@
       "deltas": {
         "plot_vs_plot": -2.44,
         "characters_vs_characters": -2.87,
-        "pacing_vs_pacing": -2.19
+        "pacing_vs_pacing": -2.18
       },
       "z_deltas": {
-        "plot_vs_plot": -1.996,
-        "characters_vs_characters": -2.433,
-        "pacing_vs_pacing": -2.567
+        "plot_vs_plot": -1.944,
+        "characters_vs_characters": -2.396,
+        "pacing_vs_pacing": -2.463
       },
-      "mean_delta": -2.5,
-      "mean_z_delta": -2.332
+      "mean_delta": -2.497,
+      "mean_z_delta": -2.268
     },
     {
       "id": 30736,
@@ -121,75 +185,11 @@
         "characters_vs_characters": -2.44
       },
       "z_deltas": {
-        "plot_vs_plot": -2.372,
-        "characters_vs_characters": -2.123
-      },
-      "mean_delta": -2.445,
-      "mean_z_delta": -2.248
-    },
-    {
-      "id": 50006,
-      "en": "Fate/strange Fake",
-      "cat": "light_novel",
-      "anime_mal_id": 53127,
-      "deltas": {
-        "plot_vs_plot": -2.66,
-        "pacing_vs_pacing": -2.22,
-        "animation_vs_art": -2.34
-      },
-      "z_deltas": {
-        "plot_vs_plot": -2.519,
-        "pacing_vs_pacing": -3.045,
-        "animation_vs_art": -2.015
-      },
-      "mean_delta": -2.407,
-      "mean_z_delta": -2.526
-    },
-    {
-      "id": 33097,
-      "en": "Twin Spica",
-      "cat": "manga",
-      "anime_mal_id": 344,
-      "deltas": {
-        "plot_vs_plot": -2.39,
-        "characters_vs_characters": -2.37
-      },
-      "z_deltas": {
-        "plot_vs_plot": -0.819,
-        "characters_vs_characters": -0.429
-      },
-      "mean_delta": -2.38,
-      "mean_z_delta": -0.624
-    },
-    {
-      "id": 129152,
-      "en": "7th Time Loop: The Villainess Enjoys a Carefree Life Married to Her Worst Enemy!",
-      "cat": "light_novel",
-      "anime_mal_id": 56352,
-      "deltas": {
-        "plot_vs_plot": -2.13,
-        "characters_vs_characters": -2.58
-      },
-      "z_deltas": {
-        "plot_vs_plot": -1.258,
+        "plot_vs_plot": -2.316,
         "characters_vs_characters": -2.092
       },
-      "mean_delta": -2.355,
-      "mean_z_delta": -1.675
-    },
-    {
-      "id": 30658,
-      "en": "Blade of the Immortal",
-      "cat": "manga",
-      "anime_mal_id": 39806,
-      "deltas": {
-        "animation_vs_art": -2.23
-      },
-      "z_deltas": {
-        "animation_vs_art": -1.72
-      },
-      "mean_delta": -2.23,
-      "mean_z_delta": -1.72
+      "mean_delta": -2.445,
+      "mean_z_delta": -2.204
     }
   ],
   "biggest_anime_upgrades": [
@@ -204,12 +204,12 @@
         "pacing_vs_pacing": 3.62
       },
       "z_deltas": {
-        "plot_vs_plot": 4.789,
-        "characters_vs_characters": 5.256,
-        "pacing_vs_pacing": 4.34
+        "plot_vs_plot": 4.705,
+        "characters_vs_characters": 5.109,
+        "pacing_vs_pacing": 4.346
       },
       "mean_delta": 3.573,
-      "mean_z_delta": 4.795
+      "mean_z_delta": 4.72
     },
     {
       "id": 40892,
@@ -221,11 +221,27 @@
         "pacing_vs_pacing": 3.3
       },
       "z_deltas": {
-        "plot_vs_plot": 4.265,
-        "pacing_vs_pacing": 3.518
+        "plot_vs_plot": 4.19,
+        "pacing_vs_pacing": 3.542
       },
       "mean_delta": 3.3,
-      "mean_z_delta": 3.891
+      "mean_z_delta": 3.866
+    },
+    {
+      "id": 93313,
+      "en": "Attack on Titan: Lost Girls",
+      "cat": "light_novel",
+      "anime_mal_id": 36106,
+      "deltas": {
+        "plot_vs_plot": 2.27,
+        "characters_vs_characters": 2.24
+      },
+      "z_deltas": {
+        "plot_vs_plot": 3.518,
+        "characters_vs_characters": 3.708
+      },
+      "mean_delta": 2.255,
+      "mean_z_delta": 3.613
     },
     {
       "id": 98544,
@@ -236,42 +252,10 @@
         "characters_vs_characters": 2.12
       },
       "z_deltas": {
-        "characters_vs_characters": 3.143
+        "characters_vs_characters": 3.049
       },
       "mean_delta": 2.12,
-      "mean_z_delta": 3.143
-    },
-    {
-      "id": 93313,
-      "en": "Attack on Titan: Lost Girls",
-      "cat": "light_novel",
-      "anime_mal_id": 36106,
-      "deltas": {
-        "plot_vs_plot": 2.02,
-        "characters_vs_characters": 1.99
-      },
-      "z_deltas": {
-        "plot_vs_plot": 3.333,
-        "characters_vs_characters": 3.58
-      },
-      "mean_delta": 2.005,
-      "mean_z_delta": 3.457
-    },
-    {
-      "id": 97789,
-      "en": "your name. Another Side: Earthbound",
-      "cat": "light_novel",
-      "anime_mal_id": 32281,
-      "deltas": {
-        "plot_vs_plot": 1.52,
-        "characters_vs_characters": 1.3
-      },
-      "z_deltas": {
-        "plot_vs_plot": 2.848,
-        "characters_vs_characters": 2.623
-      },
-      "mean_delta": 1.41,
-      "mean_z_delta": 2.736
+      "mean_z_delta": 3.049
     },
     {
       "id": "wn_134999",
@@ -279,15 +263,31 @@
       "cat": "web_novel",
       "anime_mal_id": 40716,
       "deltas": {
-        "plot_vs_plot": 1.74,
+        "plot_vs_plot": 2.73,
         "characters_vs_characters": 0.75
       },
       "z_deltas": {
-        "plot_vs_plot": 3.372,
-        "characters_vs_characters": 2.774
+        "plot_vs_plot": 4.247,
+        "characters_vs_characters": 2.68
       },
-      "mean_delta": 1.245,
-      "mean_z_delta": 3.073
+      "mean_delta": 1.74,
+      "mean_z_delta": 3.463
+    },
+    {
+      "id": 97789,
+      "en": "your name. Another Side: Earthbound",
+      "cat": "light_novel",
+      "anime_mal_id": 32281,
+      "deltas": {
+        "plot_vs_plot": 2.02,
+        "characters_vs_characters": 1.3
+      },
+      "z_deltas": {
+        "plot_vs_plot": 3.28,
+        "characters_vs_characters": 2.538
+      },
+      "mean_delta": 1.66,
+      "mean_z_delta": 2.909
     }
   ]
 }

@@ -2,7 +2,7 @@
   let { lang = 'ru', basePrefix = '', siteOrigin = 'https://artemchik103.github.io/animetop' } = $props();
   const isEn = $derived(lang === 'en');
 
-  let dataset = $state('anime'); // 'anime' | 'reading' | 'paradox'
+  let dataset = $state('anime'); // 'anime' | 'reading' | 'paradox' | 'sort_bias' | 'reading_bias' | 'reading_rx' | 'reading_abl'
   let minCqi = $state(8.0);
   let yearMin = $state(1960);
   let genre = $state('all');
@@ -15,8 +15,22 @@
   const PRESETS = [
     { id: 'classic', label: '1960–1989 Gems', ds: 'anime', cqi: 7.5, yr: 1960, g: 'all' },
     { id: 'reading', label: 'Top Reading ≥8.5', ds: 'reading', cqi: 8.5, yr: 1960, g: 'all' },
-    { id: 'paradox', label: 'Adaptation Paradox (Studios)', ds: 'paradox', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'paradox', label: 'Adaptation Paradox', ds: 'paradox', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'sort_bias', label: 'Anime sort bias', ds: 'sort_bias', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'reading_bias', label: 'Reading sort bias (−32.2%)', ds: 'reading_bias', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'reading_rx', label: 'Reading RX weights', ds: 'reading_rx', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'reading_abl', label: 'Reading rev_adj ablation', ds: 'reading_abl', cqi: 0, yr: 1960, g: 'all' },
   ];
+
+  const DATA_PATHS = {
+    anime: '/data/search_index.json',
+    reading: '/data/reading_lite.json',
+    paradox: '/data/adaptation_paradox_report.json',
+    sort_bias: '/data/mal_sort_bias_report.json',
+    reading_bias: '/data/reading_mal_sort_bias_report.json',
+    reading_rx: '/data/reading_reaction_weights_report.json',
+    reading_abl: '/data/reading_rev_ablation_report.json',
+  };
 
   /** @param {any} p */
   async function applyPreset(p) {
@@ -35,22 +49,34 @@
     if (loadedKind === dataset && rows.length) return;
     loading = true;
     try {
-      const path =
-        dataset === 'reading'
-          ? `${basePrefix}/data/reading_lite.json`
-          : dataset === 'paradox'
-            ? `${basePrefix}/data/adaptation_paradox_report.json`
-            : `${basePrefix}/data/search_index.json`;
-      const res = await fetch(path);
+      const res = await fetch(`${basePrefix}${DATA_PATHS[dataset] || DATA_PATHS.anime}`);
       if (res.ok) {
         const d = await res.json();
-        rows = Array.isArray(d) ? d : (dataset === 'paradox' ? [...(d?.best_adapters || []), ...(d?.source_stronger_studios || [])] : []);
+        if (Array.isArray(d)) {
+          rows = d;
+        } else if (dataset === 'paradox') {
+          rows = [...(d?.best_adapters || []), ...(d?.source_stronger_studios || [])];
+        } else if (dataset === 'sort_bias' || dataset === 'reading_bias') {
+          rows = [...(d?.spotlight_examples || []), ...(d?.largest_bias_corrections || [])];
+        } else if (dataset === 'reading_rx') {
+          rows = d?.schemes || [];
+        } else if (dataset === 'reading_abl') {
+          rows = [
+            { id: 'mal_plus_rev_raw_vs_mal', ...(d?.mal_plus_rev_raw_vs_mal || {}) },
+            { id: 'mal_plus_rev_eb_vs_mal', ...(d?.mal_plus_rev_eb_vs_mal || {}) },
+            { id: 'capped_15plus_eb_vs_mal', ...(d?.capped_15plus_eb_vs_mal || {}) },
+          ].filter((x) => x.delta_rho != null);
+        } else {
+          rows = [];
+        }
         loadedKind = dataset;
       }
     } finally {
       loading = false;
     }
   }
+
+  const isCatalogDataset = $derived(dataset === 'anime' || dataset === 'reading');
 
   const matched = $derived.by(() => {
     if (dataset === 'paradox') {
@@ -59,6 +85,18 @@
         .filter((r) => r?.studio && !seen.has(r.studio) && seen.add(r.studio))
         .map((r) => ({ id: r.studio, en: r.studio, sc: Number(r.mean_delta ?? 0), yr: r.n, studio: `${r.anime_wins}A/${r.source_wins}S` }))
         .sort((a, b) => b.sc - a.sc);
+    }
+    if (dataset === 'sort_bias' || dataset === 'reading_bias') {
+      const seen = new Set();
+      return rows
+        .filter((r) => r?.en && !seen.has(r.en) && seen.add(r.en))
+        .map((r) => ({ id: r.mal_id || r.id || r.en, en: `${r.en} (sug ${r.suggested_mean} → new ${r.newest_mean})`, sc: Number(r.gap_newest_minus_suggested ?? 0), yr: `MAL ${r.mal_score}`, studio: '' }));
+    }
+    if (dataset === 'reading_rx') {
+      return rows.map((r) => ({ id: r.id, en: r.id, sc: Number(r.spearman_vs_east_z ?? 0), yr: `MAL ${Number(r.spearman_vs_mal ?? 0).toFixed(3)}`, studio: '' }));
+    }
+    if (dataset === 'reading_abl') {
+      return rows.map((r) => ({ id: r.id, en: r.id, sc: Number(r.delta_rho ?? 0), yr: `P=${r.p_greater_than_zero}`, studio: '' }));
     }
     const out = [];
     for (const r of rows) {
@@ -73,18 +111,33 @@
     return out.sort((a, b) => b.sc - a.sc);
   });
 
-  const apiUrl = $derived(`${siteOrigin}/api/v1/${dataset === 'reading' ? 'reading-lite.json' : dataset === 'paradox' ? 'adaptation-paradox.json' : 'catalog.parquet'}`);
+  const apiEndpointMap = {
+    anime: 'catalog.parquet',
+    reading: 'reading.parquet',
+    paradox: 'adaptation-paradox.json',
+    sort_bias: 'mal-sort-bias.json',
+    reading_bias: 'reading-mal-sort-bias.json',
+    reading_rx: 'reading-reaction-weights.json',
+    reading_abl: 'reading-rev-ablation.json',
+  };
+  const apiUrl = $derived(`${siteOrigin}/api/v1/${apiEndpointMap[dataset] || 'catalog.parquet'}`);
   const snippetCurl = $derived(
     dataset === 'paradox'
       ? `curl -sL "${siteOrigin}/api/v1/adaptation-paradox.json" | jq '.best_adapters[:${limit}]'`
-      : `curl -sL "${siteOrigin}/api/v1/${dataset === 'reading' ? 'reading-lite.json' : 'catalog.json'}" | jq '[.[] | select((.cqi_rank // .cqi // 0) >= ${minCqi})][:${limit}]'`
+      : dataset === 'sort_bias' || dataset === 'reading_bias'
+        ? `curl -sL "${apiUrl}" | jq '{n_paired_capped_titles, std_reduction_pct, top: .largest_bias_corrections[:${limit}]}'`
+        : dataset === 'reading_rx'
+          ? `curl -sL "${apiUrl}" | jq '{n_titles_evaluated, best_scheme_east, schemes}'`
+          : dataset === 'reading_abl'
+            ? `curl -sL "${apiUrl}" | jq '{n_titles, decision, mal_plus_rev_eb_vs_mal}'`
+            : `curl -sL "${siteOrigin}/api/v1/${dataset === 'reading' ? 'reading.csv' : 'catalog.json'}" | ${dataset === 'reading' ? `head -n ${Number(limit) + 1}` : `jq '[.[] | select((.cqi_rank // .cqi // 0) >= ${minCqi})][:${limit}]'`}`
   );
   const snippetPandas = $derived(
     dataset === 'reading'
-      ? `import pandas as pd\ndf = pd.read_json("${siteOrigin}/api/v1/reading-lite.json")\nprint(df[df["cqi_rank"] >= ${minCqi}].head(${limit})[["en","reading_category","cqi_rank"]])`
-      : dataset === 'paradox'
-        ? `import json, urllib.request\nd = json.load(urllib.request.urlopen("${siteOrigin}/api/v1/adaptation-paradox.json"))\nprint(d["best_adapters"][:${limit}], d["best_directors"][:${limit}])`
-        : `import pandas as pd\ndf = pd.read_parquet("${siteOrigin}/api/v1/catalog.parquet")\nprint(df[(df["cqi_rank"] >= ${minCqi}) & (df["year"] >= ${yearMin})].head(${limit})[["en","year","cqi_rank"]])`
+      ? `import pandas as pd\ndf = pd.read_parquet("${siteOrigin}/api/v1/reading.parquet")\nprint(df[df["cqi_rank"] >= ${minCqi}].head(${limit})[["en","reading_category","cqi_rank"]])`
+      : dataset === 'anime'
+        ? `import pandas as pd\ndf = pd.read_parquet("${siteOrigin}/api/v1/catalog.parquet")\nprint(df[(df["cqi_rank"] >= ${minCqi}) & (df["year"] >= ${yearMin})].head(${limit})[["en","year","cqi_rank"]])`
+        : `import json, urllib.request\nd = json.load(urllib.request.urlopen("${apiUrl}"))\nprint(json.dumps(d, indent=2)[:800])`
   );
 
   /** @param {string} key @param {string} txt */
@@ -101,7 +154,7 @@
   <div class="flex flex-wrap items-center justify-between gap-2">
     <div>
       <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">{isEn ? 'Live Query Builder' : 'Интерактивный конструктор запросов'}</div>
-      <h2 class="text-lg font-black text-white">{isEn ? 'Query Anime & Reading Datasets' : 'Фильтр по Anime и Reading датасетам'}</h2>
+      <h2 class="text-lg font-black text-white">{isEn ? 'Query Anime, Reading & Audit Datasets' : 'Фильтр по Anime, Reading и научным отчётам'}</h2>
     </div>
     <button type="button" onclick={ensureData} class="rounded-xl border border-cyan-500/60 bg-cyan-950/60 hover:bg-cyan-900/70 px-3.5 py-2 text-xs font-bold text-cyan-100 cursor-pointer">
       {loading ? '…' : (loadedKind === dataset && rows.length ? `${isEn ? 'Loaded' : 'Загружено'}: ${rows.length}` : (isEn ? 'Load Preview Data' : 'Загрузить данные'))}
@@ -118,22 +171,26 @@
     <label class="space-y-1">
       <span class="text-[10px] uppercase text-slate-400">Dataset</span>
       <select bind:value={dataset} onchange={() => { rows = []; loadedKind = ''; }} class="w-full rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-slate-100">
-        <option value="anime">Anime (catalog)</option>
-        <option value="reading">Reading Edition (lite)</option>
+        <option value="anime">Anime (catalog.parquet)</option>
+        <option value="reading">Reading (reading.parquet / csv / reading-lite.json)</option>
         <option value="paradox">Adaptation Paradox</option>
+        <option value="sort_bias">mal-sort-bias.json</option>
+        <option value="reading_bias">reading-mal-sort-bias.json</option>
+        <option value="reading_rx">reading-reaction-weights.json</option>
+        <option value="reading_abl">reading-rev-ablation.json</option>
       </select>
     </label>
     <label class="space-y-1">
       <span class="text-[10px] uppercase text-slate-400">Min CQI</span>
-      <input type="number" step="0.1" min="5" max="9.5" bind:value={minCqi} class="w-full rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-slate-100 font-mono" />
+      <input type="number" step="0.1" min="5" max="9.5" bind:value={minCqi} disabled={!isCatalogDataset} class="w-full rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-slate-100 font-mono disabled:opacity-40" />
     </label>
     <label class="space-y-1">
       <span class="text-[10px] uppercase text-slate-400">Year ≥</span>
-      <input type="number" step="5" min="1960" max="2026" bind:value={yearMin} class="w-full rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-slate-100 font-mono" />
+      <input type="number" step="5" min="1960" max="2026" bind:value={yearMin} disabled={!isCatalogDataset} class="w-full rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-slate-100 font-mono disabled:opacity-40" />
     </label>
     <label class="space-y-1">
       <span class="text-[10px] uppercase text-slate-400">Genre</span>
-      <select bind:value={genre} class="w-full rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-slate-100">
+      <select bind:value={genre} disabled={!isCatalogDataset} class="w-full rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-slate-100 disabled:opacity-40">
         {#each GENRES as g (g)}<option value={g}>{g}</option>{/each}
       </select>
     </label>
@@ -149,7 +206,7 @@
       {#each matched.slice(0, limit) as m (m.id)}
         <div class="flex items-center justify-between gap-2 font-mono text-[11px] border-t border-slate-800/60 pt-1">
           <span class="font-sans text-slate-100 truncate">{m.en} <span class="text-slate-400 font-mono text-[10px]">{m.yr || ''}</span></span>
-          <span class="text-cyan-300 shrink-0">{m.sc.toFixed(2)}</span>
+          <span class="text-cyan-300 shrink-0">{m.sc >= 0 && !isCatalogDataset ? '+' : ''}{m.sc.toFixed(isCatalogDataset ? 2 : 4)}</span>
         </div>
       {/each}
     </div>
@@ -157,7 +214,7 @@
 
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-[11px] font-mono">
     <div class="rounded-xl border border-slate-800 bg-slate-950 p-3 space-y-1.5">
-      <div class="flex justify-between"><span class="text-[10px] uppercase font-sans font-bold text-slate-400">cURL + jq</span><button type="button" onclick={() => copy('curl', snippetCurl)} class="text-cyan-300 hover:text-white cursor-pointer">{copied === 'curl' ? 'Copied!' : 'Copy'}</button></div>
+      <div class="flex justify-between"><span class="text-[10px] uppercase font-sans font-bold text-slate-400">cURL + jq / CSV</span><button type="button" onclick={() => copy('curl', snippetCurl)} class="text-cyan-300 hover:text-white cursor-pointer">{copied === 'curl' ? 'Copied!' : 'Copy'}</button></div>
       <code class="block text-cyan-300 break-all whitespace-pre-wrap">{snippetCurl}</code>
     </div>
     <div class="rounded-xl border border-slate-800 bg-slate-950 p-3 space-y-1.5">

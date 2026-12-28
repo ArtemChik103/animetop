@@ -7,6 +7,7 @@ import readingRx from '../../public/data/reading_reaction_weights_report.json';
 import oot from '../../data/oot_ablation_report.json';
 import dilution from '../../data/signal_dilution_report.json';
 import readingAffine from '../../public/data/reading_absa_calibration_report.json';
+import SpotTheBiasQuiz from './SpotTheBiasQuiz.svelte';
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -48,6 +49,25 @@ try {
 } catch {
   readingBias = null;
 }
+
+const quizCards = [
+  ...(readingBias?.largest_bias_corrections || []).slice(0, 3).map((r: any) => ({
+    id: String(r.id || r.en),
+    corpus: 'reading' as const,
+    en: String(r.en),
+    mal_score: Number(r.mal_score),
+    suggested_mean: Number(r.suggested_mean),
+    newest_mean: Number(r.newest_mean),
+  })),
+  ...(malSortBias.spotlight_examples || []).slice(0, 3).map((r: any) => ({
+    id: String(r.mal_id || r.en),
+    corpus: 'anime' as const,
+    en: String(r.en),
+    mal_score: Number(r.mal_score),
+    suggested_mean: Number(r.suggested_mean),
+    newest_mean: Number(r.newest_mean),
+  })),
+];
 ---
 
 <Layout
@@ -327,6 +347,8 @@ try {
         )}
       </p>
     </section>
+
+    <SpotTheBiasQuiz client:visible cards={quizCards} {lang} />
 
     <footer class="rounded-2xl border border-emerald-800/40 bg-emerald-950/20 p-5 flex flex-wrap items-center justify-between gap-3 text-xs">
       <span class="text-slate-200">{isEn ? 'Inspect every bootstrap CI, formula slider, and CSV/Parquet export:' : 'Хотите проверить все доверительные интервалы, формулы и CSV/Parquet?'}</span>

@@ -14924,14 +14924,22 @@
     "aspects": {
       "plot": 8.5,
       "art": 9.0,
-      "worldbuilding": 8.0,
-      "characters": 9.0,
-      "pacing": 8.5
+      "worldbuilding": 7.75,
+      "characters": 8.5,
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 7.5,
+      "characters": 8.0,
+      "pacing": 8.0
+    }
   },
   "54875": {
     "gemini": {
@@ -14947,14 +14955,22 @@
     "aspects": {
       "plot": 9.0,
       "art": null,
-      "worldbuilding": 9.5,
+      "worldbuilding": 9.25,
       "characters": 8.5,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": 8.5,
+      "pacing": 8.0
+    }
   },
   "171729": {
     "gemini": {
@@ -14970,14 +14986,22 @@
     "aspects": {
       "plot": 8.0,
       "art": 9.0,
-      "worldbuilding": 8.0,
-      "characters": 8.5,
-      "pacing": 8.0
+      "worldbuilding": 7.75,
+      "characters": 8.25,
+      "pacing": 7.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 9.0,
+      "worldbuilding": 7.5,
+      "characters": 8.0,
+      "pacing": 7.5
+    }
   },
   "165131": {
     "gemini": {
@@ -15177,16 +15201,24 @@
     "main_complaint": "Поначалу сюжет кажется излишне токсичным и нереалистичным.",
     "why_loved_en": "Stunning visuals and deep development of complex characters.",
     "aspects": {
-      "plot": 8.0,
-      "art": 9.0,
+      "plot": 7.75,
+      "art": 8.75,
       "worldbuilding": null,
-      "characters": 8.5,
-      "pacing": 7.5
+      "characters": 8.25,
+      "pacing": 7.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": 7.0
+    }
   },
   "87197": {
     "gemini": {
@@ -15202,14 +15234,22 @@
     "aspects": {
       "plot": 8.0,
       "art": null,
-      "worldbuilding": 8.5,
-      "characters": 8.0,
-      "pacing": 8.0
+      "worldbuilding": 8.25,
+      "characters": 7.75,
+      "pacing": 7.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 7.5,
+      "pacing": 7.5
+    }
   },
   "113891": {
     "gemini": {
@@ -15223,16 +15263,24 @@
     "main_complaint": "Порог входа слишком высок для новичков из-за огромного объема.",
     "why_loved_en": "A massive universe that continues to expand and surprise.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.75,
       "art": null,
       "worldbuilding": 9.0,
       "characters": 8.5,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": null,
+      "pacing": null
+    }
   },
   "83537": {
     "gemini": {
@@ -15246,16 +15294,24 @@
     "main_complaint": "Отзывов слишком мало для объективной оценки всех аспектов.",
     "why_loved_en": "A competently told and engaging mystery series that is essential reading for Danganronpa fans.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.25,
       "art": null,
       "worldbuilding": null,
-      "characters": 8.5,
+      "characters": 8.25,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "143003": {
     "gemini": {
@@ -15269,16 +15325,24 @@
     "main_complaint": "Сюжет порой напоминает клишированные мыльные оперы с банальными тропами.",
     "why_loved_en": "A straightforward, fluffy romance with no unnecessary drama and wonderful character development.",
     "aspects": {
-      "plot": 7.0,
+      "plot": 6.75,
       "art": null,
       "worldbuilding": null,
-      "characters": 7.5,
+      "characters": 7.25,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": 8.0
+    }
   },
   "72867": {
     "gemini": {
@@ -15292,16 +15356,24 @@
     "main_complaint": "Сложно воспринимать сюжет в отрыве от других частей масштабной медиафраншизы.",
     "why_loved_en": "A strange and fascinating non-linear story featuring unique eye powers and different timelines.",
     "aspects": {
-      "plot": 7.5,
+      "plot": 7.25,
       "art": null,
       "worldbuilding": 8.0,
       "characters": null,
-      "pacing": 6.5
+      "pacing": 6.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": 7.0
+    }
   },
   "87262": {
     "gemini": {
@@ -15315,16 +15387,24 @@
     "main_complaint": "Некоторые моменты кажутся затянутыми и требуют усидчивости для завершения.",
     "why_loved_en": "An amazing spin-off that brilliantly expands the world and deepens the lore of key side characters.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.75,
       "art": null,
       "worldbuilding": 9.0,
       "characters": 9.0,
-      "pacing": 7.5
+      "pacing": 7.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "101853": {
     "gemini": {
@@ -15341,13 +15421,21 @@
       "plot": 8.0,
       "art": null,
       "worldbuilding": 9.0,
-      "characters": 8.5,
+      "characters": 8.75,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "182516": {
     "gemini": {
@@ -15362,15 +15450,23 @@
     "why_loved_en": "Great artwork, fluid action scenes, and an entertaining dynamic between the well-written main characters.",
     "aspects": {
       "plot": 7.5,
-      "art": 8.0,
+      "art": 8.25,
       "worldbuilding": null,
       "characters": 8.0,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "159441": {
     "gemini": {
@@ -15384,16 +15480,24 @@
     "main_complaint": "Некоторым читателям концепция кажется вторичной на фоне других произведений.",
     "why_loved_en": "A top-tier, unique RPG survival concept with realistic progression and stunning artwork.",
     "aspects": {
-      "plot": 8.5,
-      "art": 9.0,
+      "plot": 8.25,
+      "art": 9.25,
       "worldbuilding": 8.5,
-      "characters": 8.0,
+      "characters": 7.75,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 9.5,
+      "worldbuilding": 8.5,
+      "characters": 7.5,
+      "pacing": null
+    }
   },
   "52651": {
     "gemini": {
@@ -15407,16 +15511,24 @@
     "main_complaint": "Повествование часто топчется на месте и страдает от затянутости сюжета.",
     "why_loved_en": "An intense thrill ride that builds upon the prequel with stunning art and exciting martial arts action.",
     "aspects": {
-      "plot": 7.5,
-      "art": 8.5,
+      "plot": 6.75,
+      "art": 8.25,
       "worldbuilding": 8.0,
-      "characters": 7.5,
-      "pacing": 6.0
+      "characters": 7.25,
+      "pacing": 5.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.0,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": 5.0
+    }
   },
   "146656": {
     "gemini": {
@@ -15437,9 +15549,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "145940": {
     "gemini": {
@@ -15456,13 +15576,21 @@
       "plot": 7.0,
       "art": null,
       "worldbuilding": null,
-      "characters": 8.0,
-      "pacing": 6.5
+      "characters": 8.25,
+      "pacing": 6.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": 6.0
+    }
   },
   "113533": {
     "gemini": {
@@ -15472,20 +15600,28 @@
       "characters": 8.5,
       "pacing": null
     },
-    "why_loved": "",
+    "why_loved": "Пользователи ценят невероятно трогательную атмосферу и детально проработанные отношения главных героев.",
     "main_complaint": "Сюжет кажется излишне приторным и невероятным для скептически настроенных читателей.",
     "why_loved_en": "An utterly sweet and wholesome romance with meticulous details that deeply strengthen the bond between the leads.",
     "aspects": {
       "plot": 8.0,
       "art": null,
       "worldbuilding": null,
-      "characters": 8.5,
-      "pacing": null
+      "characters": 8.75,
+      "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "38586": {
     "gemini": {
@@ -15499,16 +15635,24 @@
     "main_complaint": "Сюжет и тропы выглядят вторично для тех, кто знаком с восточными боевыми искусствами.",
     "why_loved_en": "A captivating dive into a secret martial arts society featuring strong emotions and intense progression.",
     "aspects": {
-      "plot": 7.5,
-      "art": 8.0,
-      "worldbuilding": 8.5,
-      "characters": 7.0,
-      "pacing": null
+      "plot": 7.25,
+      "art": 7.0,
+      "worldbuilding": 7.75,
+      "characters": 6.5,
+      "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": 6.0,
+      "worldbuilding": 7.0,
+      "characters": 6.0,
+      "pacing": 8.0
+    }
   },
   "111489": {
     "gemini": {
@@ -15522,16 +15666,24 @@
     "main_complaint": "Сюжет настолько тяжелый, что буквально разбивает сердце на мелкие кусочки.",
     "why_loved_en": "A tragic, beautifully written historical drama with incredible depth and an emotional punch.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": 9.0,
       "worldbuilding": 9.0,
       "characters": 9.5,
-      "pacing": null
+      "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": 9.0,
+      "worldbuilding": 9.0,
+      "characters": 9.5,
+      "pacing": 9.0
+    }
   },
   "127122": {
     "gemini": {
@@ -15545,16 +15697,24 @@
     "main_complaint": "Персонажи ощущаются как токсичные манипуляторы, а драма строится на поверхностной объективации.",
     "why_loved_en": "The artwork is consistently great and the suspense keeps you hooked throughout the read.",
     "aspects": {
-      "plot": 6.5,
-      "art": 8.0,
-      "worldbuilding": 7.0,
+      "plot": 6.25,
+      "art": 8.25,
+      "worldbuilding": 6.5,
       "characters": 5.0,
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.0,
+      "art": 8.5,
+      "worldbuilding": 6.0,
+      "characters": 5.0,
+      "pacing": 7.0
+    }
   },
   "168509": {
     "gemini": {
@@ -15565,7 +15725,7 @@
       "pacing": null
     },
     "why_loved": "Освежающая и зрелая BL-история, которая ставит во главу угла сюжет и здоровые отношения, а не клише.",
-    "main_complaint": "",
+    "main_complaint": "Отзывы не содержат конкретных жалоб, только похвалу за отличие от токсичных шаблонов.",
     "why_loved_en": "A refreshing BL masterclass that focuses on a genuine story rather than toxic tropes.",
     "aspects": {
       "plot": 9.0,
@@ -15575,9 +15735,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "85635": {
     "gemini": {
@@ -15588,19 +15756,27 @@
       "pacing": null
     },
     "why_loved": "Отличный спин-офф, который прекрасно раскрывает второстепенных персонажей и их предысторию.",
-    "main_complaint": "",
+    "main_complaint": "Некоторые читатели сомневались в успехе истории без главного героя оригинала, но в итоге остались довольны.",
     "why_loved_en": "An amazing spin-off that lets the brilliant supporting cast shine and expands the world.",
     "aspects": {
       "plot": 8.5,
       "art": null,
-      "worldbuilding": 9.0,
+      "worldbuilding": 8.75,
       "characters": 9.0,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "104533": {
     "gemini": {
@@ -15611,19 +15787,27 @@
       "pacing": 9.0
     },
     "why_loved": "Реалистичная и здоровая романтика без лишней драмы, с отличным юмором и темпом.",
-    "main_complaint": "",
+    "main_complaint": "Отзывы не содержат существенных жалоб, все отмечают высокое качество и отсутствие лишней драмы.",
     "why_loved_en": "A realistic, refreshing romance showcasing healthy relationship dynamics and great humor.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": null,
       "worldbuilding": null,
-      "characters": 9.0,
+      "characters": 9.25,
       "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": 9.0
+    }
   },
   "98620": {
     "gemini": {
@@ -15634,19 +15818,27 @@
       "pacing": null
     },
     "why_loved": "Милая и уютная история с уважительным отношением героев к личным границам друг друга.",
-    "main_complaint": "",
+    "main_complaint": "Некоторые читатели считают, что история начинается как типичная комедия и может не впечатлить тех, кто ищет более глубокую драму.",
     "why_loved_en": "A surprisingly sweet and respectful BL story with fun, endearing characters.",
     "aspects": {
-      "plot": 8.5,
-      "art": 8.0,
+      "plot": 8.0,
+      "art": 7.5,
       "worldbuilding": null,
-      "characters": 9.0,
+      "characters": 8.75,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": 7.0,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": null
+    }
   },
   "168656": {
     "gemini": {
@@ -15657,19 +15849,27 @@
       "pacing": null
     },
     "why_loved": "Главная героиня умна и уверена в себе, а ее прямое общение помогает избежать глупых недоразумений.",
-    "main_complaint": "",
+    "main_complaint": "Отзывы не содержат конкретных жалоб, только восторг от дизайна и характера персонажей.",
     "why_loved_en": "The mature, confident female lead and green-flag male lead make this an absolute joy to read.",
     "aspects": {
-      "plot": 8.5,
-      "art": 8.5,
+      "plot": 8.75,
+      "art": 8.25,
       "worldbuilding": null,
       "characters": 9.5,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "186608": {
     "gemini": {
@@ -15680,19 +15880,27 @@
       "pacing": 8.5
     },
     "why_loved": "Заземленная и ностальгическая школьная драма с живыми персонажами и реалистичной атмосферой.",
-    "main_complaint": "",
+    "main_complaint": "Начало истории кажется медленным и нерешительным.",
     "why_loved_en": "A grounded, nostalgic slice-of-life that brilliantly captures youth without candy-coated tropes.",
     "aspects": {
       "plot": 9.0,
       "art": 7.5,
-      "worldbuilding": 9.0,
-      "characters": 9.0,
-      "pacing": 8.5
+      "worldbuilding": 8.75,
+      "characters": 9.25,
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 9.5,
+      "pacing": 8.0
+    }
   },
   "153726": {
     "gemini": {
@@ -15709,13 +15917,21 @@
       "plot": 7.5,
       "art": null,
       "worldbuilding": null,
-      "characters": 6.0,
+      "characters": 5.5,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 5.0,
+      "pacing": null
+    }
   },
   "212562": {
     "gemini": {
@@ -15729,16 +15945,24 @@
     "main_complaint": "Повествование порой превращается в запутанный хаос с резкими переключениями на комедию.",
     "why_loved_en": "Intricate writing, great suspense, and an engaging protagonist navigating dark creepy situations.",
     "aspects": {
-      "plot": 6.0,
+      "plot": 7.0,
       "art": 4.0,
-      "worldbuilding": 7.5,
-      "characters": 7.5,
-      "pacing": 5.0
+      "worldbuilding": 8.0,
+      "characters": 8.5,
+      "pacing": 6.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 9.5,
+      "pacing": 7.0
+    }
   },
   "138196": {
     "gemini": {
@@ -15752,16 +15976,24 @@
     "main_complaint": "Внешние конфликты за пределами пары разрешаются слишком просто и быстро.",
     "why_loved_en": "An emotionally devastating yet beautiful BL masterpiece with great depth and romance.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 8.75,
       "art": null,
       "worldbuilding": null,
       "characters": 9.0,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "130429": {
     "gemini": {
@@ -15775,16 +16007,24 @@
     "main_complaint": "Главная героиня становится слишком имбовой, а антагонисты и мужской персонаж кажутся пресными.",
     "why_loved_en": "A unique regression manhwa featuring a brilliant, independent female lead and great art.",
     "aspects": {
-      "plot": 7.5,
-      "art": 8.5,
+      "plot": 7.25,
+      "art": 8.25,
       "worldbuilding": 8.0,
-      "characters": 8.0,
-      "pacing": 6.5
+      "characters": 7.75,
+      "pacing": 6.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 7.5,
+      "pacing": 6.0
+    }
   },
   "98689": {
     "gemini": {
@@ -15802,12 +16042,20 @@
       "art": 8.0,
       "worldbuilding": null,
       "characters": 7.0,
-      "pacing": 7.0
+      "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": 8.0
+    }
   },
   "136092": {
     "gemini": {
@@ -15818,19 +16066,27 @@
       "pacing": null
     },
     "why_loved": "Интересная историческая атмосфера эпохи Чосон и завораживающая динамика между брутальным мясником и холодным дворянином.",
-    "main_complaint": "",
+    "main_complaint": "Отзывов недостаточно для оценки остальных аспектов.",
     "why_loved_en": "An interesting historical Joseon-era setting and a captivating dynamic between the feral butcher and cold nobleman.",
     "aspects": {
-      "plot": null,
+      "plot": 8.0,
       "art": null,
       "worldbuilding": 8.0,
-      "characters": 8.0,
+      "characters": 8.5,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "147567": {
     "gemini": {
@@ -15841,7 +16097,7 @@
       "pacing": 9.0
     },
     "why_loved": "Прекрасная романтическая история с тропами «от врагов к возлюбленным» и умными, сильными женскими персонажами.",
-    "main_complaint": "",
+    "main_complaint": "Отзывов недостаточно для выявления конкретных недостатков.",
     "why_loved_en": "A wonderfully sweet enemies-to-lovers romance featuring smart and strong female characters.",
     "aspects": {
       "plot": 9.0,
@@ -15851,9 +16107,17 @@
       "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 9.0
+    }
   },
   "140951": {
     "gemini": {
@@ -15867,16 +16131,24 @@
     "main_complaint": "Конкатенация событий в конце кажется слишком поспешной и антиклиматичной.",
     "why_loved_en": "A unique and touching premise about an assassin falling for an actor, backed by great chemistry.",
     "aspects": {
-      "plot": 8.5,
-      "art": 8.0,
+      "plot": 8.25,
+      "art": 8.5,
       "worldbuilding": null,
-      "characters": 8.5,
-      "pacing": 7.5
+      "characters": 8.75,
+      "pacing": 7.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 7.0
+    }
   },
   "135096": {
     "gemini": {
@@ -15887,7 +16159,7 @@
       "pacing": null
     },
     "why_loved": "Трогательная история исцеления двух травмированных душ с невероятно милой рисовкой.",
-    "main_complaint": "",
+    "main_complaint": "Отзывов недостаточно для выявления конкретных недостатков.",
     "why_loved_en": "A touching tale of two traumatized souls healing each other, paired with irresistibly cute art.",
     "aspects": {
       "plot": 9.0,
@@ -15897,9 +16169,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "86037": {
     "gemini": {
@@ -15920,9 +16200,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "164857": {
     "gemini": {
@@ -15936,16 +16224,24 @@
     "main_complaint": "Поступки персонажей иногда кажутся нелогичными, а эмоциональную связь с ними выстроить трудно.",
     "why_loved_en": "Immersive worldbuilding and brutal survival elements make this a refreshing take on the game-reincarnation trope.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 7.75,
       "art": null,
       "worldbuilding": 9.0,
-      "characters": 8.0,
+      "characters": 6.5,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": 5.0,
+      "pacing": null
+    }
   },
   "138363": {
     "gemini": {
@@ -15959,16 +16255,24 @@
     "main_complaint": "Сюжет во многом повторяет стандартные клише жанра отоме-исекай.",
     "why_loved_en": "The hilarious and heartwarming dynamic between a ruthless tyrant father and his adorable adopted daughter.",
     "aspects": {
-      "plot": 7.5,
+      "plot": 8.0,
       "art": null,
       "worldbuilding": null,
       "characters": 8.5,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": null
+    }
   },
   "188781": {
     "gemini": {
@@ -15985,13 +16289,21 @@
       "plot": 8.5,
       "art": 8.0,
       "worldbuilding": null,
-      "characters": 7.5,
+      "characters": 7.25,
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": 7.0
+    }
   },
   "130665": {
     "gemini": {
@@ -16006,15 +16318,23 @@
     "why_loved_en": "A unique fantasy BL story with clean art and exceptionally lovable main characters.",
     "aspects": {
       "plot": 9.0,
-      "art": 8.5,
+      "art": 8.25,
       "worldbuilding": null,
       "characters": 9.0,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "165673": {
     "gemini": {
@@ -16028,16 +16348,24 @@
     "main_complaint": "Некоторые недоразумения и действия персонажей изрядно раздражают.",
     "why_loved_en": "Gorgeous art, compelling side characters, and a healthy, engaging dynamic between the leads.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": 9.5,
       "worldbuilding": null,
-      "characters": 9.0,
+      "characters": 9.25,
       "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": 9.5,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": 9.0
+    }
   },
   "103822": {
     "gemini": {
@@ -16052,15 +16380,23 @@
     "why_loved_en": "A clean, well-rendered romance with a decent number of fleshed-out characters.",
     "aspects": {
       "plot": 7.5,
-      "art": 8.0,
+      "art": 8.25,
       "worldbuilding": null,
       "characters": 8.0,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "wn_134999": {
     "gemini": {
@@ -16074,16 +16410,24 @@
     "main_complaint": "Концовка слишком обрывочная и оставляет слишком много вопросов без ответов.",
     "why_loved_en": "Intiguing writing style, though the abrupt ending left much to be desired.",
     "aspects": {
-      "plot": 6.0,
+      "plot": 5.0,
       "art": null,
       "worldbuilding": null,
       "characters": 7.0,
-      "pacing": 5.0
+      "pacing": 4.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 4.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": 4.0
+    }
   },
   "wn_119949": {
     "gemini": {
@@ -16104,9 +16448,17 @@
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "wn_119038": {
     "gemini": {
@@ -16117,19 +16469,27 @@
       "pacing": 8.0
     },
     "why_loved": "Умный обход штампов коробочных битв за счет смены точек зрения вместо одного главного героя.",
-    "main_complaint": "",
+    "main_complaint": "Отзыв не содержит конкретных жалоб, только похвалу за структуру сюжета.",
     "why_loved_en": "Cleverly avoids battle royale tropes by discarding the traditional single protagonist and shifting perspectives.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 8.25,
       "art": null,
       "worldbuilding": 8.0,
       "characters": 8.0,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "wn_134261": {
     "gemini": {
@@ -16143,16 +16503,24 @@
     "main_complaint": "Главный минус в том, что книга заканчивается, и расставаться с ней очень грустно.",
     "why_loved_en": "An ingenious and deeply touching story about rebuilding life with the help of endearing NPCs.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": null,
-      "worldbuilding": 9.0,
+      "worldbuilding": 8.75,
       "characters": 9.5,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "wn_47585": {
     "gemini": {
@@ -16163,7 +16531,7 @@
       "pacing": 9.0
     },
     "why_loved": "Почти идеальное дополнение к Final Fantasy VII, прекрасно раскрывающее знакомых персонажей.",
-    "main_complaint": "",
+    "main_complaint": "Некоторые читатели считают, что роман и фильм не достигают уровня оригинальной игры 1997 года.",
     "why_loved_en": "A near-perfect epilogue and companion to Final Fantasy VII that develops the beloved cast exceptionally well.",
     "aspects": {
       "plot": 9.0,
@@ -16173,9 +16541,17 @@
       "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "wn_118243": {
     "gemini": {
@@ -16196,9 +16572,17 @@
       "pacing": 5.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 5.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "wn_121230": {
     "gemini": {
@@ -16216,12 +16600,20 @@
       "art": null,
       "worldbuilding": null,
       "characters": 7.5,
-      "pacing": 8.5
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": 8.0
+    }
   },
   "wn_119991": {
     "gemini": {
@@ -16235,16 +16627,24 @@
     "main_complaint": "Многие сюжетные линии обрываются без полноценного разрешения и развязки.",
     "why_loved_en": "A uniquely disturbing horror experience featuring fascinatingly alien protagonists.",
     "aspects": {
-      "plot": 7.5,
+      "plot": 6.75,
       "art": null,
       "worldbuilding": 7.0,
-      "characters": 8.0,
-      "pacing": 7.0
+      "characters": 6.5,
+      "pacing": 6.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 5.0,
+      "pacing": 5.0
+    }
   },
   "wn_155115": {
     "gemini": {
@@ -16265,9 +16665,17 @@
       "pacing": 4.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 4.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "wn_29699": {
     "gemini": {
@@ -16281,16 +16689,24 @@
     "main_complaint": "Начало может показаться несколько затянутым и медленным.",
     "why_loved_en": "A masterfully planned out, clever dark mystery that hooks the reader instantly.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 8.5,
       "art": null,
       "worldbuilding": 8.5,
       "characters": 8.5,
-      "pacing": 8.0
+      "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": 7.0
+    }
   },
   "wn_120616": {
     "gemini": {
@@ -16304,16 +16720,24 @@
     "main_complaint": "Описания сущностей и экшена в тексте иногда кажутся слишком подробными и затянутыми.",
     "why_loved_en": "Phenomenal character development, slow-burn romance, and a fascinating genre mashup of sci-fi and horror.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.25,
       "art": null,
-      "worldbuilding": 9.0,
+      "worldbuilding": 8.5,
       "characters": 9.0,
-      "pacing": 8.0
+      "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": 7.0
+    }
   },
   "wn_161366": {
     "gemini": {
@@ -16324,7 +16748,7 @@
       "pacing": 9.0
     },
     "why_loved": "Великолепный представитель жанра уся с проработанным миром и интересной завязкой.",
-    "main_complaint": "",
+    "main_complaint": "Отсутствуют значимые жалобы в предоставленных отзывах.",
     "why_loved_en": "An incredible entry into the New Wuxia movement with a captivating Murim setting.",
     "aspects": {
       "plot": 9.0,
@@ -16334,9 +16758,17 @@
       "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": null,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": null,
+      "pacing": null
+    }
   },
   "wn_176921": {
     "gemini": {
@@ -16353,13 +16785,21 @@
       "plot": 9.0,
       "art": null,
       "worldbuilding": null,
-      "characters": 10.0,
+      "characters": 9.75,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": null,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "wn_123936": {
     "gemini": {
@@ -16373,16 +16813,24 @@
     "main_complaint": "Слабое взаимодействие с NPC и несколько скомканная концовка.",
     "why_loved_en": "Compelling atmosphere, massive scale, and fantastic battles despite being a typical LitRPG.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 7.75,
       "art": null,
       "worldbuilding": 8.0,
-      "characters": null,
+      "characters": 7.0,
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 7.0,
+      "pacing": null
+    }
   },
   "wn_122883": {
     "gemini": {
@@ -16398,14 +16846,22 @@
     "aspects": {
       "plot": 3.0,
       "art": null,
-      "worldbuilding": 4.0,
+      "worldbuilding": 3.5,
       "characters": null,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 3.0,
+      "art": null,
+      "worldbuilding": 3.0,
+      "characters": null,
+      "pacing": null
+    }
   },
   "wn_168586": {
     "gemini": {
@@ -16419,16 +16875,24 @@
     "main_complaint": "Некоторым читателям не хватает старого главного героя из первой части.",
     "why_loved_en": "A worthy continuation of the masterpiece that keeps the high standards of worldbuilding and characters.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": null,
       "worldbuilding": 9.0,
-      "characters": 9.0,
-      "pacing": 8.0
+      "characters": 9.25,
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": 9.5,
+      "pacing": 8.5
+    }
   },
   "154361": {
     "gemini": {
@@ -16442,16 +16906,24 @@
     "main_complaint": "Существенных жалоб нет.",
     "why_loved_en": "Unique story with marvelous art and exceptionally well-written characters.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": 9.5,
-      "worldbuilding": null,
+      "worldbuilding": 9.0,
       "characters": 9.5,
-      "pacing": null
+      "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": 9.5,
+      "worldbuilding": 9.0,
+      "characters": 9.5,
+      "pacing": 9.0
+    }
   },
   "112518": {
     "gemini": {
@@ -16465,16 +16937,24 @@
     "main_complaint": "Некоторых смущает статус онгоинга на разных платформах.",
     "why_loved_en": "Deeply emotional narrative and unforgettable characters that touch the heart.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 8.25,
       "art": null,
       "worldbuilding": null,
-      "characters": 9.0,
+      "characters": 8.75,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": null
+    }
   },
   "213942": {
     "gemini": {
@@ -16490,14 +16970,22 @@
     "aspects": {
       "plot": 9.0,
       "art": 10.0,
-      "worldbuilding": null,
+      "worldbuilding": 8.5,
       "characters": null,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 10.0,
+      "worldbuilding": 8.5,
+      "characters": null,
+      "pacing": null
+    }
   },
   "197386": {
     "gemini": {
@@ -16511,16 +16999,24 @@
     "main_complaint": "Недостаток критических замечаний в отзывах.",
     "why_loved_en": "Engaging mature themes and wonderfully natural character dynamics.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 8.75,
       "art": null,
       "worldbuilding": null,
       "characters": 9.0,
-      "pacing": null
+      "pacing": 8.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 8.5
+    }
   },
   "128642": {
     "gemini": {
@@ -16534,16 +17030,24 @@
     "main_complaint": "Сюжет местами банален и не оправдывает завышенных ожиданий.",
     "why_loved_en": "Refreshing main characters with mutual respect and healthy romance dynamics.",
     "aspects": {
-      "plot": 6.5,
+      "plot": 6.75,
       "art": null,
       "worldbuilding": null,
-      "characters": 7.0,
+      "characters": 7.5,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "182270": {
     "gemini": {
@@ -16564,9 +17068,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "175946": {
     "gemini": {
@@ -16580,16 +17092,24 @@
     "main_complaint": "Слишком неприязненный главный герой и порой излишне спешный темп.",
     "why_loved_en": "Gorgeous artwork and intriguing plot twists despite a divisive protagonist.",
     "aspects": {
-      "plot": 6.5,
-      "art": 9.5,
-      "worldbuilding": null,
+      "plot": 6.75,
+      "art": 9.25,
+      "worldbuilding": 8.0,
       "characters": 6.0,
-      "pacing": 5.0
+      "pacing": 5.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": 9.0,
+      "worldbuilding": 8.0,
+      "characters": 6.0,
+      "pacing": 6.0
+    }
   },
   "117918": {
     "gemini": {
@@ -16604,15 +17124,23 @@
     "why_loved_en": "Spellbinding and emotionally gripping narrative with stunning artwork.",
     "aspects": {
       "plot": 9.0,
-      "art": 9.5,
+      "art": 9.25,
       "worldbuilding": null,
       "characters": 9.0,
-      "pacing": null
+      "pacing": 8.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 8.5
+    }
   },
   "173329": {
     "gemini": {
@@ -16627,15 +17155,23 @@
     "why_loved_en": "Masterful capture of human emotions with natural progression and great fantasy world-building.",
     "aspects": {
       "plot": 9.5,
-      "art": 9.5,
+      "art": 9.25,
       "worldbuilding": 9.0,
       "characters": 9.5,
       "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": 9.0,
+      "worldbuilding": 9.0,
+      "characters": 9.5,
+      "pacing": 9.0
+    }
   },
   "188768": {
     "gemini": {
@@ -16649,16 +17185,24 @@
     "main_complaint": "Произведение слишком короткое.",
     "why_loved_en": "Immersive, atmospheric apocalyptic short story with well-paced and morally grey characters.",
     "aspects": {
-      "plot": 9.5,
-      "art": 9.0,
-      "worldbuilding": 9.5,
+      "plot": 9.25,
+      "art": 8.75,
+      "worldbuilding": 9.0,
       "characters": 9.0,
-      "pacing": 9.5
+      "pacing": 9.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 8.5,
+      "worldbuilding": 8.5,
+      "characters": 9.0,
+      "pacing": 9.0
+    }
   },
   "180395": {
     "gemini": {
@@ -16672,16 +17216,24 @@
     "main_complaint": "Романтическая линия развивается медленно.",
     "why_loved_en": "A brilliant combination of mystery, thriller, and horror with breathtaking art.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": 9.0,
       "worldbuilding": null,
       "characters": 9.0,
-      "pacing": null
+      "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 9.0
+    }
   },
   "139640": {
     "gemini": {
@@ -16702,9 +17254,17 @@
       "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": 9.5,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": 9.0
+    }
   },
   "159436": {
     "gemini": {
@@ -16719,15 +17279,23 @@
     "why_loved_en": "A refreshing subversion of the villainess genre focusing on the protagonist's daughter.",
     "aspects": {
       "plot": 9.0,
-      "art": 9.0,
-      "worldbuilding": null,
-      "characters": 9.0,
-      "pacing": null
+      "art": 9.25,
+      "worldbuilding": 8.5,
+      "characters": 9.25,
+      "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 9.5,
+      "worldbuilding": 8.5,
+      "characters": 9.5,
+      "pacing": 9.0
+    }
   },
   "200205": {
     "gemini": {
@@ -16748,9 +17316,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": null,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "137304": {
     "gemini": {
@@ -16765,15 +17341,23 @@
     "why_loved_en": "Great surreal comedy and a hilariously unhinged main character.",
     "aspects": {
       "plot": 6.5,
-      "art": 8.5,
+      "art": 8.75,
       "worldbuilding": null,
-      "characters": 6.5,
+      "characters": 7.0,
       "pacing": 6.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 7.5,
+      "pacing": 6.0
+    }
   },
   "130116": {
     "gemini": {
@@ -16791,12 +17375,20 @@
       "art": 8.5,
       "worldbuilding": 8.0,
       "characters": 9.0,
-      "pacing": 7.0
+      "pacing": 6.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 6.5
+    }
   },
   "180891": {
     "gemini": {
@@ -16810,16 +17402,24 @@
     "main_complaint": "Диалоги порой звучат излишне пафосно и неестественно.",
     "why_loved_en": "Engaging revenge story featuring great art and surprisingly nuanced characters.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 7.75,
       "art": 8.5,
       "worldbuilding": null,
       "characters": 8.0,
-      "pacing": null
+      "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": 8.0
+    }
   },
   "167886": {
     "gemini": {
@@ -16836,13 +17436,21 @@
       "plot": 7.5,
       "art": null,
       "worldbuilding": null,
-      "characters": 7.5,
+      "characters": 7.25,
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": 7.0
+    }
   },
   "155485": {
     "gemini": {
@@ -16863,9 +17471,17 @@
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 9.5,
+      "characters": 7.5,
+      "pacing": null
+    }
   },
   "168843": {
     "gemini": {
@@ -16886,9 +17502,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 9.5,
+      "worldbuilding": 9.0,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "182066": {
     "gemini": {
@@ -16903,15 +17527,23 @@
     "why_loved_en": "Fast-paced adventure with a proactive and decisive protagonist.",
     "aspects": {
       "plot": 7.0,
-      "art": 6.5,
+      "art": 5.25,
       "worldbuilding": null,
       "characters": 7.0,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": 4.0,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": null
+    }
   },
   "120385": {
     "gemini": {
@@ -16925,16 +17557,24 @@
     "main_complaint": "Юмор может казаться натянутым или несмешным.",
     "why_loved_en": "Fantastic character chemistry and brilliant blending of hunter and murim worlds.",
     "aspects": {
-      "plot": 8.5,
-      "art": 8.5,
-      "worldbuilding": 9.0,
-      "characters": 9.0,
-      "pacing": 8.5
+      "plot": 8.25,
+      "art": 8.75,
+      "worldbuilding": 8.5,
+      "characters": 8.75,
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 9.0,
+      "worldbuilding": 8.0,
+      "characters": 8.5,
+      "pacing": 8.0
+    }
   },
   "174154": {
     "gemini": {
@@ -16955,9 +17595,17 @@
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": 7.0
+    }
   },
   "180121": {
     "gemini": {
@@ -16974,13 +17622,21 @@
       "plot": 9.0,
       "art": null,
       "worldbuilding": null,
-      "characters": 9.0,
+      "characters": 9.25,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": null,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "194727": {
     "gemini": {
@@ -16996,14 +17652,22 @@
     "aspects": {
       "plot": 9.0,
       "art": null,
-      "worldbuilding": null,
-      "characters": 9.0,
+      "worldbuilding": 8.5,
+      "characters": 8.5,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "186963": {
     "gemini": {
@@ -17018,15 +17682,23 @@
     "why_loved_en": "Stunning unique art style paired with deeply developed characters and refreshing MMORPG elements.",
     "aspects": {
       "plot": 9.0,
-      "art": 10.0,
-      "worldbuilding": null,
+      "art": 9.75,
+      "worldbuilding": 8.0,
       "characters": 9.5,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 9.5,
+      "worldbuilding": 8.0,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "188735": {
     "gemini": {
@@ -17040,16 +17712,24 @@
     "main_complaint": "Сюжету не хватает масштаба и глубины великих классических произведений жанра.",
     "why_loved_en": "A pleasant and straightforward romance set in a Victorian-esque world that is great for casual reading.",
     "aspects": {
-      "plot": 7.0,
+      "plot": 6.75,
       "art": null,
-      "worldbuilding": 7.0,
-      "characters": 7.0,
+      "worldbuilding": 6.5,
+      "characters": 6.75,
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": 6.0,
+      "characters": 6.5,
+      "pacing": null
+    }
   },
   "142201": {
     "gemini": {
@@ -17064,15 +17744,23 @@
     "why_loved_en": "Majestic and breathtaking art that makes every single panel an absolute visual treat.",
     "aspects": {
       "plot": 7.0,
-      "art": 10.0,
+      "art": 9.75,
       "worldbuilding": null,
       "characters": 7.5,
-      "pacing": 6.0
+      "pacing": 5.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": 9.5,
+      "worldbuilding": null,
+      "characters": 7.5,
+      "pacing": 5.5
+    }
   },
   "73915": {
     "gemini": {
@@ -17093,9 +17781,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 10.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "154159": {
     "gemini": {
@@ -17109,16 +17805,24 @@
     "main_complaint": "Со временем повествование может затягиваться, а смена фокуса характера героини нравится не всем.",
     "why_loved_en": "Stunning art combined with a thick, emotionally gripping narrative and phenomenal character development.",
     "aspects": {
-      "plot": 9.0,
-      "art": 10.0,
+      "plot": 8.5,
+      "art": 9.75,
       "worldbuilding": null,
-      "characters": 9.5,
-      "pacing": 7.5
+      "characters": 9.25,
+      "pacing": 6.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 9.5,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 6.0
+    }
   },
   "74711": {
     "gemini": {
@@ -17132,16 +17836,24 @@
     "main_complaint": "Отзывы не содержат существенных жалоб на эту часть.",
     "why_loved_en": "An outstanding epic finale that perfectly balances classic tropes with nuanced innovations.",
     "aspects": {
-      "plot": 10.0,
+      "plot": 9.5,
       "art": null,
       "worldbuilding": 9.5,
       "characters": null,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "109762": {
     "gemini": {
@@ -17162,9 +17874,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 10.0,
+      "art": 10.0,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "132954": {
     "gemini": {
@@ -17178,16 +17898,24 @@
     "main_complaint": "Медленное развитие сюжета может показаться излишне размеренным.",
     "why_loved_en": "A cute and cozy slice-of-life with endearing character dynamics and gorgeous art.",
     "aspects": {
-      "plot": 8.0,
-      "art": 9.5,
+      "plot": 7.5,
+      "art": 9.25,
       "worldbuilding": null,
       "characters": 9.0,
-      "pacing": 7.5
+      "pacing": 7.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 7.0
+    }
   },
   "85453": {
     "gemini": {
@@ -17201,16 +17929,24 @@
     "main_complaint": "Сюжет временами кажется хаотичным, а главный герой и общая концепция вторичны.",
     "why_loved_en": "An engaging classic cultivation tale that successfully blends serious action with comedic relief.",
     "aspects": {
-      "plot": 7.5,
+      "plot": 7.0,
       "art": 8.5,
-      "worldbuilding": 8.0,
-      "characters": 7.0,
-      "pacing": 6.5
+      "worldbuilding": 7.75,
+      "characters": 6.5,
+      "pacing": 6.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": 7.5,
+      "characters": 6.0,
+      "pacing": 6.0
+    }
   },
   "97662": {
     "gemini": {
@@ -17224,16 +17960,24 @@
     "main_complaint": "Огромный объем произведения может утомлять при чтении.",
     "why_loved_en": "Incredible depth put into MMORPG game mechanics, classes, and the internal logic of competitive gaming.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.25,
       "art": null,
-      "worldbuilding": 9.0,
+      "worldbuilding": 8.75,
       "characters": 8.0,
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.0,
+      "pacing": 7.0
+    }
   },
   "154074": {
     "gemini": {
@@ -17249,14 +17993,22 @@
     "aspects": {
       "plot": 9.0,
       "art": null,
-      "worldbuilding": 9.0,
-      "characters": 9.0,
-      "pacing": null
+      "worldbuilding": 8.75,
+      "characters": 9.25,
+      "pacing": 8.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 9.5,
+      "pacing": 8.5
+    }
   },
   "86558": {
     "gemini": {
@@ -17270,16 +18022,24 @@
     "main_complaint": "Некоторые участки повествования могут казаться затянутыми или скучными.",
     "why_loved_en": "An engaging story with satisfying power progression, cute art, and enjoyable characters.",
     "aspects": {
-      "plot": 7.5,
-      "art": 8.0,
+      "plot": 7.75,
+      "art": 8.25,
       "worldbuilding": 8.0,
-      "characters": 8.0,
-      "pacing": 7.5
+      "characters": 8.25,
+      "pacing": 7.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 8.5,
+      "worldbuilding": 8.0,
+      "characters": 8.5,
+      "pacing": 8.0
+    }
   },
   "108420": {
     "gemini": {
@@ -17293,16 +18053,24 @@
     "main_complaint": "Сюжет довольно клишированный, а в начале присутствует много информации о системе сил.",
     "why_loved_en": "Stunning art and an emotional, classic cultivation revenge story.",
     "aspects": {
-      "plot": 7.0,
+      "plot": 7.25,
       "art": 9.5,
       "worldbuilding": 7.5,
       "characters": 8.0,
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": 9.5,
+      "worldbuilding": 7.5,
+      "characters": 8.0,
+      "pacing": 7.0
+    }
   },
   "85446": {
     "gemini": {
@@ -17316,16 +18084,24 @@
     "main_complaint": "Излишне затянутые описания способностей и трав, которые не играют роли в сюжете.",
     "why_loved_en": "Enjoyable colored art and a steady, fun leveling-up adventure.",
     "aspects": {
-      "plot": 7.0,
-      "art": 8.0,
-      "worldbuilding": 7.5,
+      "plot": 6.25,
+      "art": 8.25,
+      "worldbuilding": 6.75,
       "characters": 7.5,
-      "pacing": 7.0
+      "pacing": 6.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 5.5,
+      "art": 8.5,
+      "worldbuilding": 6.0,
+      "characters": 7.5,
+      "pacing": 6.0
+    }
   },
   "111411": {
     "gemini": {
@@ -17339,16 +18115,24 @@
     "main_complaint": "Для столь выдающегося произведения хотелось бы еще больше контента и популярности.",
     "why_loved_en": "A unique world-hopping concept with exceptionally satisfying and well-executed revenge.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": null,
-      "worldbuilding": 8.5,
+      "worldbuilding": 8.75,
       "characters": 9.0,
-      "pacing": 8.5
+      "pacing": 8.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": 9.0,
+      "pacing": 9.0
+    }
   },
   "31013": {
     "gemini": {
@@ -17369,9 +18153,17 @@
       "pacing": 8.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "30704": {
     "gemini": {
@@ -17385,16 +18177,24 @@
     "main_complaint": "Экшен-сцены могут быть слишком суматошными и сложными для восприятия из-за стиля рисовки.",
     "why_loved_en": "A gut-wrenching story with a deeply memorable pacifist protagonist.",
     "aspects": {
-      "plot": 7.5,
-      "art": 6.5,
-      "worldbuilding": 7.0,
-      "characters": 9.0,
-      "pacing": 7.0
+      "plot": 7.0,
+      "art": 6.0,
+      "worldbuilding": 6.5,
+      "characters": 8.75,
+      "pacing": 6.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": 5.5,
+      "worldbuilding": 6.0,
+      "characters": 8.5,
+      "pacing": 6.0
+    }
   },
   "30085": {
     "gemini": {
@@ -17408,16 +18208,24 @@
     "main_complaint": "Сюжет как таковой практически отсутствует, что может не всем подойти.",
     "why_loved_en": "Hilarious random humor and delightful characters defining the slice-of-life genre.",
     "aspects": {
-      "plot": 7.0,
-      "art": 7.5,
+      "plot": 8.0,
+      "art": 8.25,
       "worldbuilding": 7.0,
       "characters": 9.5,
-      "pacing": 8.0
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": 8.5
+    }
   },
   "56704": {
     "gemini": {
@@ -17433,14 +18241,22 @@
     "aspects": {
       "plot": 8.5,
       "art": 9.0,
-      "worldbuilding": 9.0,
+      "worldbuilding": 8.5,
       "characters": 9.0,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "33573": {
     "gemini": {
@@ -17454,16 +18270,24 @@
     "main_complaint": "Темп повествования порой сильно проседает из-за затянутых сцен и повторяющихся кадров.",
     "why_loved_en": "Insanely engaging tension, high stakes, and unpredictable psychological gambling games.",
     "aspects": {
-      "plot": 9.5,
-      "art": 7.0,
+      "plot": 9.0,
+      "art": 6.5,
       "worldbuilding": 8.0,
       "characters": 9.0,
-      "pacing": 7.5
+      "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 6.0,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 6.5
+    }
   },
   "30018": {
     "gemini": {
@@ -17477,16 +18301,24 @@
     "main_complaint": "Во второй половине сюжет начинает скатываться в типичные любовные многоугольники.",
     "why_loved_en": "A unique blend of distinct humor, childhood acting, and serious family drama.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 7.75,
       "art": null,
       "worldbuilding": null,
       "characters": 8.5,
-      "pacing": 7.5
+      "pacing": 7.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": 7.0
+    }
   },
   "30445": {
     "gemini": {
@@ -17500,16 +18332,24 @@
     "main_complaint": "В определенные моменты манга начинает уделять слишком много времени дракам в ущерб комедии.",
     "why_loved_en": "A hilarious and action-packed prequel with charismatic delinquents and true friendship.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.25,
       "art": 8.5,
       "worldbuilding": 7.5,
-      "characters": 9.0,
-      "pacing": 8.0
+      "characters": 8.75,
+      "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": 7.0
+    }
   },
   "31061": {
     "gemini": {
@@ -17523,16 +18363,24 @@
     "main_complaint": "Основной сюжет продвигается крайне медленно, а множество проходных дел утомляют.",
     "why_loved_en": "Brilliant overarching plot regarding the Black Organization, paired with creative mystery cases.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 7.5,
       "art": 7.5,
       "worldbuilding": 8.0,
-      "characters": 7.5,
-      "pacing": 6.5
+      "characters": 6.75,
+      "pacing": 6.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 6.0,
+      "pacing": 6.0
+    }
   },
   "31469": {
     "gemini": {
@@ -17546,16 +18394,24 @@
     "main_complaint": "Некоторые находят элементы комедии и перепалок раздражающими.",
     "why_loved_en": "An engaging storyline free of common clichés combined with strong, memorable main characters.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.75,
       "art": 7.5,
       "worldbuilding": null,
       "characters": 9.0,
-      "pacing": null
+      "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 7.5,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 9.0
+    }
   },
   "30735": {
     "gemini": {
@@ -17573,12 +18429,20 @@
       "art": 8.0,
       "worldbuilding": 9.0,
       "characters": 9.5,
-      "pacing": null
+      "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": 9.5,
+      "pacing": 8.0
+    }
   },
   "46144": {
     "gemini": {
@@ -17592,16 +18456,24 @@
     "main_complaint": "Некоторым читателям концовка арки показалась разочаровывающей.",
     "why_loved_en": "A deeply engaging mystery arc with compelling psychological battles and meaningful character flashbacks.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.75,
       "art": null,
       "worldbuilding": 8.5,
-      "characters": 8.0,
-      "pacing": null
+      "characters": 8.25,
+      "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.5,
+      "pacing": 8.0
+    }
   },
   "109921": {
     "gemini": {
@@ -17616,15 +18488,23 @@
     "why_loved_en": "A funny and refreshing romance that breaks typical tropes and delivers pure wholesome fluff.",
     "aspects": {
       "plot": 8.0,
-      "art": 8.0,
+      "art": 7.75,
       "worldbuilding": null,
-      "characters": 7.5,
-      "pacing": null
+      "characters": 8.0,
+      "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 7.5,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": 8.0
+    }
   },
   "153007": {
     "gemini": {
@@ -17638,16 +18518,24 @@
     "main_complaint": "Сюжет порой буксует, а направление развития истории вызывает споры.",
     "why_loved_en": "Stunning artwork and deep, subtle commentary on war and violence.",
     "aspects": {
-      "plot": 7.5,
+      "plot": 7.75,
       "art": 9.0,
       "worldbuilding": 8.5,
-      "characters": 7.5,
-      "pacing": 7.5
+      "characters": 8.25,
+      "pacing": 7.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 9.0,
+      "worldbuilding": 8.5,
+      "characters": 9.0,
+      "pacing": 7.0
+    }
   },
   "38652": {
     "gemini": {
@@ -17661,16 +18549,24 @@
     "main_complaint": "Сюжет невероятно тяжелый, мрачный и порой монотонный.",
     "why_loved_en": "An intensely realistic and harrowing portrayal of psychological trauma and survival.",
     "aspects": {
-      "plot": 7.5,
-      "art": 6.5,
+      "plot": 7.25,
+      "art": 5.75,
       "worldbuilding": null,
       "characters": 8.0,
-      "pacing": 6.5
+      "pacing": 5.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": 5.0,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": 4.0
+    }
   },
   "48074": {
     "gemini": {
@@ -17684,16 +18580,24 @@
     "main_complaint": "Простой и прямолинейный сюжет без излишних сложностей.",
     "why_loved_en": "A classic and foundational pillar of the super robot genre with a timeless appeal.",
     "aspects": {
-      "plot": 7.5,
+      "plot": 7.75,
       "art": null,
       "worldbuilding": 8.0,
       "characters": null,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "32924": {
     "gemini": {
@@ -17707,16 +18611,24 @@
     "main_complaint": "Медленный старт и спорные вольности с историческими личностями.",
     "why_loved_en": "A fascinating historical adventure anchored by a wonderfully sweet and engaging protagonist.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 7.5,
       "art": 8.0,
-      "worldbuilding": 8.5,
+      "worldbuilding": 7.25,
       "characters": 8.0,
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": 6.0,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "148305": {
     "gemini": {
@@ -17730,16 +18642,24 @@
     "main_complaint": "Сюжет быстро скатывается в предсказуемое клише и посредственную месть.",
     "why_loved_en": "An addictive villainess premise that evokes strong emotional reactions against hateful antagonists.",
     "aspects": {
-      "plot": 6.5,
+      "plot": 6.25,
       "art": null,
       "worldbuilding": null,
-      "characters": 6.0,
+      "characters": 5.5,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 5.0,
+      "pacing": null
+    }
   },
   "31297": {
     "gemini": {
@@ -17753,16 +18673,24 @@
     "main_complaint": "Излишний фокус на второстепенных стажерах в ущерб главному герою.",
     "why_loved_en": "A realistic and thoroughly researched medical drama with engaging character dynamics.",
     "aspects": {
-      "plot": 8.0,
-      "art": 7.5,
+      "plot": 7.5,
+      "art": 6.75,
       "worldbuilding": 8.5,
-      "characters": 8.0,
-      "pacing": 7.0
+      "characters": 7.5,
+      "pacing": 6.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": 6.0,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": 6.0
+    }
   },
   "34453": {
     "gemini": {
@@ -17776,16 +18704,24 @@
     "main_complaint": "Некоторые главы ощущаются как филлерные и не двигают сюжет.",
     "why_loved_en": "A beautiful, melancholic episodic journey with an overarching plot that leaves a lasting impression.",
     "aspects": {
-      "plot": 9.0,
-      "art": 8.5,
+      "plot": 9.25,
+      "art": 8.25,
       "worldbuilding": 8.5,
-      "characters": 9.0,
-      "pacing": null
+      "characters": 9.25,
+      "pacing": 8.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": 8.5
+    }
   },
   "163002": {
     "gemini": {
@@ -17806,9 +18742,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 9.5,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "146238": {
     "gemini": {
@@ -17822,16 +18766,24 @@
     "main_complaint": "Начало истории кажется довольно клишированным и слабым.",
     "why_loved_en": "A surprisingly sophisticated blend of angst, comedy, and strong character chemistry.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 8.25,
       "art": null,
       "worldbuilding": null,
-      "characters": 8.5,
-      "pacing": 8.0
+      "characters": 8.75,
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 8.5
+    }
   },
   "31414": {
     "gemini": {
@@ -17845,16 +18797,24 @@
     "main_complaint": "Сюжет довольно слабый и эпизодический, особенно концовка.",
     "why_loved_en": "Fantastic comedy paired with an interesting, unique cast of well-developed characters.",
     "aspects": {
-      "plot": 7.0,
+      "plot": 7.25,
       "art": 8.0,
       "worldbuilding": null,
-      "characters": 9.0,
+      "characters": 9.25,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "34658": {
     "gemini": {
@@ -17868,16 +18828,24 @@
     "main_complaint": "Это всего лишь сборник независимых филлерных историй вне основного сюжета.",
     "why_loved_en": "Fun side stories that genuinely feel like a part of the original world rather than mere filler.",
     "aspects": {
-      "plot": 7.0,
+      "plot": 6.75,
       "art": null,
-      "worldbuilding": 8.0,
+      "worldbuilding": 7.5,
       "characters": null,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": 7.0,
+      "characters": null,
+      "pacing": null
+    }
   },
   "40892": {
     "gemini": {
@@ -17898,9 +18866,17 @@
       "pacing": 4.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 4.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "37149": {
     "gemini": {
@@ -17918,12 +18894,20 @@
       "art": null,
       "worldbuilding": null,
       "characters": 9.0,
-      "pacing": 7.5
+      "pacing": 7.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 7.0
+    }
   },
   "30128": {
     "gemini": {
@@ -17939,14 +18923,22 @@
     "aspects": {
       "plot": 8.0,
       "art": null,
-      "worldbuilding": 8.5,
+      "worldbuilding": 8.25,
       "characters": 8.0,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "111258": {
     "gemini": {
@@ -17960,16 +18952,24 @@
     "main_complaint": "Формат 4-панельной манги нравится далеко не всем читателям.",
     "why_loved_en": "Great comedy and a highly relatable, endearing protagonist that makes it a comfort read.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 7.5,
       "art": null,
       "worldbuilding": null,
       "characters": 9.0,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "79567": {
     "gemini": {
@@ -17990,9 +18990,17 @@
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "30393": {
     "gemini": {
@@ -18006,16 +19014,24 @@
     "main_complaint": "Отсутствует глобальный сквозной сюжет, все держится на отдельных делах.",
     "why_loved_en": "The definitive murder mystery manga featuring consistently well-written, clever cases.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.25,
       "art": null,
       "worldbuilding": null,
       "characters": 8.0,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "31216": {
     "gemini": {
@@ -18029,16 +19045,24 @@
     "main_complaint": "Местами избыточный юмор портит серьезные драматические моменты.",
     "why_loved_en": "An interesting take on dependency set against a vibrant art institute background.",
     "aspects": {
-      "plot": 7.0,
+      "plot": 6.5,
       "art": 8.0,
       "worldbuilding": 8.0,
-      "characters": 8.0,
+      "characters": 7.5,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": null
+    }
   },
   "37747": {
     "gemini": {
@@ -18052,16 +19076,24 @@
     "main_complaint": "Слишком много повторов и затянутых диалогов, пересказывающих старые события.",
     "why_loved_en": "An epic and heartwarming partnership set against a rich backdrop of Japanese folklore.",
     "aspects": {
-      "plot": 7.5,
+      "plot": 7.25,
       "art": null,
       "worldbuilding": 8.0,
-      "characters": 8.5,
-      "pacing": 6.5
+      "characters": 8.25,
+      "pacing": 6.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": 6.0
+    }
   },
   "55409": {
     "gemini": {
@@ -18075,16 +19107,24 @@
     "main_complaint": "Сюжет временами излишне клиширован и полагается на рояли в кустах.",
     "why_loved_en": "A surprisingly fantastic and deep story that goes far beyond its ecchi reputation.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 7.5,
       "art": null,
       "worldbuilding": 8.0,
-      "characters": 8.0,
+      "characters": 7.5,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": null
+    }
   },
   "70099": {
     "gemini": {
@@ -18098,16 +19138,24 @@
     "main_complaint": "Сюжет начинает ухудшаться ближе к финалу серии.",
     "why_loved_en": "A unique and engaging story that differs completely from the anime adaptation.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 8.5,
       "art": null,
       "worldbuilding": 7.5,
-      "characters": 8.5,
+      "characters": 8.75,
       "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "76024": {
     "gemini": {
@@ -18123,14 +19171,22 @@
     "aspects": {
       "plot": 9.0,
       "art": null,
-      "worldbuilding": 9.5,
+      "worldbuilding": 9.25,
       "characters": 8.5,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": null,
+      "pacing": null
+    }
   },
   "87224": {
     "gemini": {
@@ -18146,14 +19202,22 @@
     "aspects": {
       "plot": 8.0,
       "art": 8.0,
-      "worldbuilding": 8.5,
-      "characters": 7.0,
-      "pacing": 7.0
+      "worldbuilding": 8.25,
+      "characters": 6.5,
+      "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 8.0,
+      "worldbuilding": 8.0,
+      "characters": 6.0,
+      "pacing": 8.0
+    }
   },
   "97466": {
     "gemini": {
@@ -18167,16 +19231,24 @@
     "main_complaint": "Использует много стандартных штампов и клише жанра исекай.",
     "why_loved_en": "Charismatic main characters and thrilling adventures reminiscent of classic journeys.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.25,
       "art": null,
       "worldbuilding": 8.0,
       "characters": 9.0,
-      "pacing": 8.5
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "130687": {
     "gemini": {
@@ -18193,13 +19265,21 @@
       "plot": 7.0,
       "art": null,
       "worldbuilding": 6.5,
-      "characters": 7.5,
+      "characters": 7.75,
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "64127": {
     "gemini": {
@@ -18215,14 +19295,22 @@
     "aspects": {
       "plot": 8.0,
       "art": null,
-      "worldbuilding": 8.5,
+      "worldbuilding": 8.25,
       "characters": 7.0,
-      "pacing": 8.0
+      "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 7.0,
+      "pacing": 7.0
+    }
   },
   "173062": {
     "gemini": {
@@ -18236,16 +19324,24 @@
     "main_complaint": "Концепция отношений уже много раз использовалась в других мангах.",
     "why_loved_en": "Relaxed, rewarding slow-paced romance featuring highly likeable main characters.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 7.75,
       "art": null,
       "worldbuilding": 7.0,
-      "characters": 8.0,
-      "pacing": 8.5
+      "characters": 8.25,
+      "pacing": 7.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": 7.0
+    }
   },
   "138711": {
     "gemini": {
@@ -18260,15 +19356,23 @@
     "why_loved_en": "Heart-warming, cozy winter atmosphere paired with beautiful art and a mature relationship.",
     "aspects": {
       "plot": 8.5,
-      "art": 9.5,
-      "worldbuilding": 9.0,
+      "art": 9.25,
+      "worldbuilding": 8.5,
       "characters": 9.0,
-      "pacing": 8.5
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 9.0,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "31184": {
     "gemini": {
@@ -18286,12 +19390,20 @@
       "art": 8.0,
       "worldbuilding": 7.5,
       "characters": 8.0,
-      "pacing": 7.5
+      "pacing": 7.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": 7.0
+    }
   },
   "46081": {
     "gemini": {
@@ -18307,14 +19419,22 @@
     "aspects": {
       "plot": 8.5,
       "art": 8.5,
-      "worldbuilding": 9.0,
-      "characters": 8.5,
-      "pacing": 8.0
+      "worldbuilding": 8.5,
+      "characters": 8.25,
+      "pacing": 7.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 8.0,
+      "pacing": 7.5
+    }
   },
   "56201": {
     "gemini": {
@@ -18331,13 +19451,21 @@
       "plot": 9.0,
       "art": null,
       "worldbuilding": 8.5,
-      "characters": 9.0,
-      "pacing": 9.0
+      "characters": 8.75,
+      "pacing": 8.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.5,
+      "pacing": 8.0
+    }
   },
   "138072": {
     "gemini": {
@@ -18353,14 +19481,22 @@
     "aspects": {
       "plot": 8.5,
       "art": 9.0,
-      "worldbuilding": 8.5,
+      "worldbuilding": 8.25,
       "characters": 9.0,
       "pacing": 8.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "30928": {
     "gemini": {
@@ -18381,9 +19517,17 @@
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "40179": {
     "gemini": {
@@ -18397,16 +19541,24 @@
     "main_complaint": "Произведение может показаться тяжелым для восприятия из-за своей мрачной и сырой атмосферы.",
     "why_loved_en": "A deeply realistic and emotionally profound family drama exploring the complex bonds between father and son.",
     "aspects": {
-      "plot": 8.5,
-      "art": null,
+      "plot": 8.25,
+      "art": 8.5,
       "worldbuilding": null,
-      "characters": 9.0,
+      "characters": 8.75,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": null
+    }
   },
   "30762": {
     "gemini": {
@@ -18420,16 +19572,24 @@
     "main_complaint": "Многие читатели критикуют откровенно слабый и неприятный стиль рисовки.",
     "why_loved_en": "An addictive and action-packed blend of genres set in a gritty yakuza world with great character dynamics.",
     "aspects": {
-      "plot": 8.5,
-      "art": 5.0,
-      "worldbuilding": 8.0,
+      "plot": 8.75,
+      "art": 4.25,
+      "worldbuilding": 7.75,
       "characters": 8.5,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 3.5,
+      "worldbuilding": 7.5,
+      "characters": 8.5,
+      "pacing": null
+    }
   },
   "35711": {
     "gemini": {
@@ -18445,14 +19605,22 @@
     "aspects": {
       "plot": 9.0,
       "art": 7.5,
-      "worldbuilding": 9.0,
+      "worldbuilding": 8.5,
       "characters": 9.0,
       "pacing": 8.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 7.5,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "31461": {
     "gemini": {
@@ -18466,16 +19634,24 @@
     "main_complaint": "Структура повествования запутанная, а главные герои кажутся неразличимыми по характеру.",
     "why_loved_en": "An ambitious and profound epic about political corruption and societal change in Japan.",
     "aspects": {
-      "plot": 8.0,
-      "art": 7.0,
+      "plot": 8.25,
+      "art": 7.5,
       "worldbuilding": 8.5,
       "characters": 6.5,
       "pacing": 6.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 8.0,
+      "worldbuilding": 8.5,
+      "characters": 6.5,
+      "pacing": 6.0
+    }
   },
   "111335": {
     "gemini": {
@@ -18489,16 +19665,24 @@
     "main_complaint": "",
     "why_loved_en": "A refreshing manhwa featuring a unique comic-like art style and exceptionally well-written characters.",
     "aspects": {
-      "plot": null,
+      "plot": 8.5,
       "art": 9.0,
       "worldbuilding": null,
       "characters": 9.0,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "30057": {
     "gemini": {
@@ -18513,15 +19697,23 @@
     "why_loved_en": "Hilarious and sweet shoujo romance that delivers top-tier comedy and memorable interactions.",
     "aspects": {
       "plot": 8.0,
-      "art": null,
+      "art": 8.5,
       "worldbuilding": null,
       "characters": 8.5,
       "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": 7.5
+    }
   },
   "102308": {
     "gemini": {
@@ -18542,9 +19734,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "34305": {
     "gemini": {
@@ -18559,15 +19759,23 @@
     "why_loved_en": "A remarkable and melancholic supernatural tale that explores the bittersweet burden of immortality.",
     "aspects": {
       "plot": 9.0,
-      "art": 9.0,
-      "worldbuilding": 9.0,
+      "art": 8.75,
+      "worldbuilding": 8.75,
       "characters": 9.0,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 8.5,
+      "worldbuilding": 8.5,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "46593": {
     "gemini": {
@@ -18581,16 +19789,24 @@
     "main_complaint": "Сюжет оставляет после себя тяжелое чувство душевной боли.",
     "why_loved_en": "Deeply emotional side stories that expand beautifully on the psychological background of the main cast.",
     "aspects": {
-      "plot": 8.5,
-      "art": 8.5,
+      "plot": 8.25,
+      "art": 8.25,
       "worldbuilding": null,
       "characters": 9.0,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "100147": {
     "gemini": {
@@ -18601,19 +19817,27 @@
       "pacing": null
     },
     "why_loved": "Отличное дополнение к основной истории, подробно раскрывающее прошлое и характер Мегумин.",
-    "main_complaint": "",
+    "main_complaint": "Отсутствие значимых критических замечаний в отзывах.",
     "why_loved_en": "A fantastic companion novel that brilliantly expands on Megumin's background and daily life.",
     "aspects": {
       "plot": 8.0,
-      "art": 8.5,
-      "worldbuilding": 8.5,
-      "characters": 8.5,
+      "art": 8.25,
+      "worldbuilding": 8.25,
+      "characters": 8.25,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 8.0,
+      "worldbuilding": 8.0,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "110720": {
     "gemini": {
@@ -18624,19 +19848,27 @@
       "pacing": null
     },
     "why_loved": "Напряженная психологическая драма с красивой рисовкой и сложными, морально неоднозначными героями.",
-    "main_complaint": "",
+    "main_complaint": "Токсичная динамика власти и тяжёлая атмосфера.",
     "why_loved_en": "A hauntingly beautiful psychological GL drama featuring morally complex characters and stunning art.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.25,
       "art": 9.0,
       "worldbuilding": 8.0,
       "characters": 9.0,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "40557": {
     "gemini": {
@@ -18651,15 +19883,23 @@
     "why_loved_en": "A short yet powerful yuri with beautiful soft art and a touching, meaningful story.",
     "aspects": {
       "plot": 8.5,
-      "art": 8.5,
+      "art": 8.75,
       "worldbuilding": null,
-      "characters": 8.5,
+      "characters": 8.75,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "102178": {
     "gemini": {
@@ -18674,15 +19914,23 @@
     "why_loved_en": "An inspirational and emotional story about an old man pursuing his childhood dream of ballet despite societal and family opposition.",
     "aspects": {
       "plot": 9.0,
-      "art": null,
+      "art": 8.0,
       "worldbuilding": null,
-      "characters": 9.5,
+      "characters": 9.25,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "86640": {
     "gemini": {
@@ -18699,13 +19947,21 @@
       "plot": 7.5,
       "art": null,
       "worldbuilding": null,
-      "characters": 8.0,
-      "pacing": 7.0
+      "characters": 8.5,
+      "pacing": 6.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 6.5
+    }
   },
   "31332": {
     "gemini": {
@@ -18719,16 +19975,24 @@
     "main_complaint": "Местами главная героиня слишком сильно уходит в свои мысли во время противостояний.",
     "why_loved_en": "A mesmerizing masterpiece featuring angelic, captivating artwork and an engaging competitive journey.",
     "aspects": {
-      "plot": 9.0,
-      "art": 9.5,
+      "plot": 8.75,
+      "art": 9.25,
       "worldbuilding": null,
       "characters": 8.5,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": null
+    }
   },
   "100942": {
     "gemini": {
@@ -18743,15 +20007,23 @@
     "why_loved_en": "An extremely well-written slice-of-life romance that cleverly avoids clichés and stands out from typical school settings.",
     "aspects": {
       "plot": 9.0,
-      "art": 8.5,
+      "art": 8.25,
       "worldbuilding": null,
-      "characters": 9.0,
+      "characters": 8.75,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": null
+    }
   },
   "104664": {
     "gemini": {
@@ -18765,16 +20037,24 @@
     "main_complaint": "Слишком много самоповторов и уже известной по оригиналу информации.",
     "why_loved_en": "It enriches Ace's character arc and background with immersive and descriptive writing.",
     "aspects": {
-      "plot": 6.5,
+      "plot": 6.25,
       "art": null,
       "worldbuilding": 7.0,
-      "characters": 7.5,
+      "characters": 7.75,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.0,
+      "art": null,
+      "worldbuilding": 7.0,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "154060": {
     "gemini": {
@@ -18788,16 +20068,24 @@
     "main_complaint": "Иногда сюжет теряет серьезность тона и перегибает с неправдоподобными силами персонажей.",
     "why_loved_en": "An unorthodox premise featuring fast-paced death games, solid worldbuilding, and high unpredictability.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 7.75,
       "art": null,
       "worldbuilding": 8.5,
-      "characters": 7.5,
-      "pacing": 8.5
+      "characters": 7.75,
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.0,
+      "pacing": 8.0
+    }
   },
   "43419": {
     "gemini": {
@@ -18811,16 +20099,24 @@
     "main_complaint": "Некоторая бессвязность повествования и отсутствие классической сюжетной арки.",
     "why_loved_en": "An inspiring, quiet, and introspective autobiography capturing a deep passion for manga creation.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 7.75,
       "art": 8.0,
       "worldbuilding": 8.0,
       "characters": 8.0,
-      "pacing": 7.0
+      "pacing": 6.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": 6.5
+    }
   },
   "87154": {
     "gemini": {
@@ -18834,16 +20130,24 @@
     "main_complaint": "Многие конфликты искусственно затягиваются из-за банального нежелания персонажей нормально общаться.",
     "why_loved_en": "One of the most realistic depictions of friends-to-lovers romance with unique and expressive art, though hampered by communication issues.",
     "aspects": {
-      "plot": 7.5,
+      "plot": 7.25,
       "art": 8.5,
       "worldbuilding": null,
-      "characters": 7.0,
+      "characters": 7.5,
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": 7.0
+    }
   },
   "47462": {
     "gemini": {
@@ -18864,9 +20168,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": null,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "115000": {
     "gemini": {
@@ -18880,16 +20192,24 @@
     "main_complaint": "Концовка оставляет вопросы из-за незначительных сюжетных дыр.",
     "why_loved_en": "A well-rounded vampire action manhwa featuring top-tier godly art, a badass protagonist, and perfect pacing.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.25,
       "art": 9.5,
-      "worldbuilding": 8.5,
+      "worldbuilding": 8.25,
       "characters": 9.0,
-      "pacing": 9.0
+      "pacing": 8.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 9.5,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": 8.5
+    }
   },
   "153513": {
     "gemini": {
@@ -18903,16 +20223,24 @@
     "main_complaint": "Сюжет порой скатывается в избыточный юмор и клишированные поиски магических предметов.",
     "why_loved_en": "Features fluid, high-quality art during intense tower defense battles and a thoughtful development compared to generic titles.",
     "aspects": {
-      "plot": 7.0,
+      "plot": 6.75,
       "art": 8.5,
-      "worldbuilding": 7.5,
-      "characters": 7.0,
-      "pacing": 8.0
+      "worldbuilding": 7.25,
+      "characters": 6.5,
+      "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": 8.5,
+      "worldbuilding": 7.0,
+      "characters": 6.0,
+      "pacing": 7.0
+    }
   },
   "199496": {
     "gemini": {
@@ -18926,16 +20254,24 @@
     "main_complaint": "Некоторые моменты могут показаться излишне мрачными или специфическими.",
     "why_loved_en": "Unique and engaging plot featuring a truly human main character and memorable side characters.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": null,
       "worldbuilding": 8.5,
       "characters": 9.0,
       "pacing": 8.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "132165": {
     "gemini": {
@@ -18951,14 +20287,22 @@
     "aspects": {
       "plot": 7.5,
       "art": 8.0,
-      "worldbuilding": 7.0,
-      "characters": 7.5,
-      "pacing": 7.0
+      "worldbuilding": 6.5,
+      "characters": 7.25,
+      "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": 8.0,
+      "worldbuilding": 6.0,
+      "characters": 7.0,
+      "pacing": 8.0
+    }
   },
   "189051": {
     "gemini": {
@@ -18972,16 +20316,24 @@
     "main_complaint": "Сюжет во многом вторичен и повторяет проверенные формулы.",
     "why_loved_en": "Great comedy and a fun farming-focused vibe similar to its spiritual predecessor.",
     "aspects": {
-      "plot": null,
+      "plot": 8.0,
       "art": 8.0,
-      "worldbuilding": null,
+      "worldbuilding": 8.0,
       "characters": null,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 8.0,
+      "worldbuilding": 8.0,
+      "characters": null,
+      "pacing": null
+    }
   },
   "147586": {
     "gemini": {
@@ -18996,15 +20348,23 @@
     "why_loved_en": "Gorgeous vibrant art and a delightful blend of action, comedy, and character dynamics.",
     "aspects": {
       "plot": 8.0,
-      "art": 9.5,
-      "worldbuilding": 7.5,
-      "characters": 8.5,
-      "pacing": 6.5
+      "art": 9.25,
+      "worldbuilding": 7.25,
+      "characters": 8.25,
+      "pacing": 6.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 9.0,
+      "worldbuilding": 7.0,
+      "characters": 8.0,
+      "pacing": 6.0
+    }
   },
   "133797": {
     "gemini": {
@@ -19019,15 +20379,23 @@
     "why_loved_en": "Fresh and dark setting with great chemistry and balanced power dynamics between the leads.",
     "aspects": {
       "plot": 8.0,
-      "art": 7.5,
-      "worldbuilding": 8.0,
-      "characters": 8.5,
-      "pacing": 7.5
+      "art": 7.25,
+      "worldbuilding": 7.75,
+      "characters": 8.25,
+      "pacing": 7.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 7.0,
+      "worldbuilding": 7.5,
+      "characters": 8.0,
+      "pacing": 7.0
+    }
   },
   "127993": {
     "gemini": {
@@ -19044,13 +20412,21 @@
       "plot": 8.5,
       "art": null,
       "worldbuilding": 8.0,
-      "characters": 8.5,
+      "characters": 8.75,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "183367": {
     "gemini": {
@@ -19065,15 +20441,23 @@
     "why_loved_en": "Interesting premise with unique relationship dynamics, though dragged down by poor execution.",
     "aspects": {
       "plot": 7.0,
-      "art": 5.0,
+      "art": 4.5,
       "worldbuilding": 6.5,
       "characters": 7.0,
-      "pacing": 6.5
+      "pacing": 6.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": 4.0,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": 6.0
+    }
   },
   "163824": {
     "gemini": {
@@ -19087,16 +20471,24 @@
     "main_complaint": "Местами история слишком сильно скатывается в стандартные клише корейского пауэр-фэнтези.",
     "why_loved_en": "Action-packed revenge story with great artwork, intense fights, and a smart protagonist.",
     "aspects": {
-      "plot": 7.5,
-      "art": 8.5,
+      "plot": 6.75,
+      "art": 8.0,
       "worldbuilding": 7.5,
-      "characters": 7.5,
+      "characters": 6.75,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.0,
+      "art": 7.5,
+      "worldbuilding": null,
+      "characters": 6.0,
+      "pacing": null
+    }
   },
   "111485": {
     "gemini": {
@@ -19110,16 +20502,24 @@
     "main_complaint": "Сюжет местами опирается на привычные и стереотипные жанровые тропы.",
     "why_loved_en": "Distinctive watercolor-esque art style and a high-quality traditional wuxia adventure.",
     "aspects": {
-      "plot": 8.0,
-      "art": 9.0,
+      "plot": 7.5,
+      "art": 8.75,
       "worldbuilding": 8.5,
       "characters": 8.0,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "120288": {
     "gemini": {
@@ -19133,16 +20533,24 @@
     "main_complaint": "Формульный сюжет, посредственная рисовка и отсутствие развития второстепенных героев.",
     "why_loved_en": "Serves as an okay read for fans of traditional cultivation formulas despite generic elements.",
     "aspects": {
-      "plot": 5.5,
-      "art": 5.5,
+      "plot": 4.75,
+      "art": 4.75,
       "worldbuilding": 6.0,
-      "characters": 6.0,
+      "characters": 5.0,
       "pacing": 5.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 4.0,
+      "art": 4.0,
+      "worldbuilding": null,
+      "characters": 4.0,
+      "pacing": null
+    }
   },
   "87121": {
     "gemini": {
@@ -19156,16 +20564,24 @@
     "main_complaint": "Предсказуемость сюжетных ходов для опытных читателей жанра.",
     "why_loved_en": "Superb gothic art paired with a tightly paced and suspenseful psychological mystery.",
     "aspects": {
-      "plot": 8.5,
-      "art": 9.0,
+      "plot": 7.5,
+      "art": 9.25,
       "worldbuilding": 8.0,
-      "characters": 8.5,
-      "pacing": 9.0
+      "characters": 7.75,
+      "pacing": 8.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": 9.5,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": 8.0
+    }
   },
   "30895": {
     "gemini": {
@@ -19186,9 +20602,17 @@
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 7.5,
+      "pacing": null
+    }
   },
   "38557": {
     "gemini": {
@@ -19202,16 +20626,24 @@
     "main_complaint": "У сюжета как такового нет глобальной цели или сильной глубины.",
     "why_loved_en": "A sweet and funny slice-of-life story about friendship that always brings a smile.",
     "aspects": {
-      "plot": 7.0,
+      "plot": 7.75,
       "art": null,
       "worldbuilding": null,
-      "characters": 8.5,
+      "characters": 9.0,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "75855": {
     "gemini": {
@@ -19229,12 +20661,20 @@
       "art": null,
       "worldbuilding": 8.0,
       "characters": 7.5,
-      "pacing": 6.5
+      "pacing": 6.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 7.5,
+      "pacing": 6.0
+    }
   },
   "42295": {
     "gemini": {
@@ -19248,16 +20688,24 @@
     "main_complaint": "Академическая система деления классов выглядит слишком безумно и однобоко.",
     "why_loved_en": "Hilariously funny with a ridiculous premise and a lovable cast of idiot characters.",
     "aspects": {
-      "plot": 7.5,
+      "plot": 7.75,
       "art": null,
       "worldbuilding": null,
-      "characters": 8.5,
+      "characters": 8.75,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "31362": {
     "gemini": {
@@ -19278,9 +20726,17 @@
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": null,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "33074": {
     "gemini": {
@@ -19294,16 +20750,24 @@
     "main_complaint": "Слабая адаптация в виде аниме не смогла передать всю глубину оригинала.",
     "why_loved_en": "A brilliant hidden gem of a light novel with captivating mysteries and characters.",
     "aspects": {
-      "plot": null,
+      "plot": 10.0,
       "art": null,
       "worldbuilding": null,
       "characters": null,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 10.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "61651": {
     "gemini": {
@@ -19317,16 +20781,24 @@
     "main_complaint": "Нельзя читать в отрыве от основного произведения, так как требуется знание лора.",
     "why_loved_en": "Great side stories featuring a faster-paced, interconnected narrative structure.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.75,
       "art": null,
       "worldbuilding": 8.5,
       "characters": null,
-      "pacing": 8.5
+      "pacing": 8.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": 9.0
+    }
   },
   "97789": {
     "gemini": {
@@ -19340,16 +20812,24 @@
     "main_complaint": "Сборник не образует цельного самостоятельного сюжета.",
     "why_loved_en": "An interesting expansion of the original film's universe for curious fans.",
     "aspects": {
-      "plot": 6.0,
+      "plot": 5.5,
       "art": null,
       "worldbuilding": 6.5,
       "characters": 6.0,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 5.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "93313": {
     "gemini": {
@@ -19363,16 +20843,24 @@
     "main_complaint": "Характеры персонажей ощущаются чужеродными, напоминая фанфик.",
     "why_loved_en": "Provides extra context for fans, though it feels a bit like fanfiction.",
     "aspects": {
-      "plot": 5.5,
+      "plot": 5.25,
       "art": null,
       "worldbuilding": 6.0,
-      "characters": 5.5,
+      "characters": 5.25,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 5.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 5.0,
+      "pacing": null
+    }
   },
   "85465": {
     "gemini": {
@@ -19388,14 +20876,22 @@
     "aspects": {
       "plot": 7.5,
       "art": null,
-      "worldbuilding": 8.0,
+      "worldbuilding": 8.25,
       "characters": 8.0,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "103852": {
     "gemini": {
@@ -19409,16 +20905,24 @@
     "main_complaint": "Сюжет довольно поверхностный и не претендует на глубокую драматургию.",
     "why_loved_en": "A fun, fluffy, and relaxing adventure featuring a creative and overpowered protagonist.",
     "aspects": {
-      "plot": 7.0,
+      "plot": 6.75,
       "art": 8.0,
-      "worldbuilding": 7.5,
-      "characters": 8.0,
+      "worldbuilding": 7.25,
+      "characters": 7.75,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": 7.0,
+      "characters": 7.5,
+      "pacing": null
+    }
   },
   "100559": {
     "gemini": {
@@ -19432,16 +20936,24 @@
     "main_complaint": "Автор злоупотребляет дословным повторением одних и тех же сцен от лица разных персонажей.",
     "why_loved_en": "A hilarious and charismatic protagonist who subverts typical isekai tropes with charm.",
     "aspects": {
-      "plot": 7.0,
+      "plot": 7.25,
       "art": null,
-      "worldbuilding": 7.5,
+      "worldbuilding": 7.25,
       "characters": 8.5,
       "pacing": 6.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": 7.0,
+      "characters": 8.5,
+      "pacing": 6.0
+    }
   },
   "30770": {
     "gemini": {
@@ -19455,16 +20967,24 @@
     "main_complaint": "Спорные сюжетные решения и ретконы ломают преемственность с оригинальной серией.",
     "why_loved_en": "Stunning art and a unique sci-fi setting that boldly breaks away from predictable formulas.",
     "aspects": {
-      "plot": 7.0,
+      "plot": 6.75,
       "art": 8.5,
       "worldbuilding": 8.0,
       "characters": 7.5,
-      "pacing": 6.5
+      "pacing": 6.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": 8.5,
+      "worldbuilding": 8.0,
+      "characters": 7.5,
+      "pacing": 6.0
+    }
   },
   "100470": {
     "gemini": {
@@ -19482,12 +21002,20 @@
       "art": null,
       "worldbuilding": 8.5,
       "characters": 9.0,
-      "pacing": null
+      "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "146139": {
     "gemini": {
@@ -19502,15 +21030,23 @@
     "why_loved_en": "A hilarious and relatable romantic comedy about adult childhood friends entering a fake marriage.",
     "aspects": {
       "plot": 8.5,
-      "art": 8.0,
+      "art": 8.5,
       "worldbuilding": null,
       "characters": 8.5,
-      "pacing": null
+      "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": 7.5
+    }
   },
   "160454": {
     "gemini": {
@@ -19526,14 +21062,22 @@
     "aspects": {
       "plot": 8.5,
       "art": null,
-      "worldbuilding": null,
-      "characters": 8.0,
+      "worldbuilding": 8.0,
+      "characters": 8.5,
       "pacing": 8.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": 8.5
+    }
   },
   "46276": {
     "gemini": {
@@ -19550,13 +21094,21 @@
       "plot": 8.0,
       "art": 9.0,
       "worldbuilding": 8.5,
-      "characters": 8.5,
-      "pacing": null
+      "characters": 8.25,
+      "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 9.0,
+      "worldbuilding": 8.5,
+      "characters": 8.0,
+      "pacing": 7.0
+    }
   },
   "31741": {
     "gemini": {
@@ -19570,16 +21122,24 @@
     "main_complaint": "Многие персонажи страдают от нехватки глубокого развития и выглядят как стереотипы.",
     "why_loved_en": "A fantastic delinquent manga centered on great fights, genuine friendship, and mutual respect.",
     "aspects": {
-      "plot": 8.5,
-      "art": null,
-      "worldbuilding": 8.0,
-      "characters": 8.0,
-      "pacing": null
+      "plot": 7.75,
+      "art": 8.0,
+      "worldbuilding": 7.75,
+      "characters": 7.25,
+      "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": 8.0,
+      "worldbuilding": 7.5,
+      "characters": 6.5,
+      "pacing": 7.5
+    }
   },
   "181287": {
     "gemini": {
@@ -19590,19 +21150,27 @@
       "pacing": 9.5
     },
     "why_loved": "Потрясающий шедевр с красивой рисовкой, который очень реалистично и трогательно раскрывает темы утраты и горя.",
-    "main_complaint": "",
+    "main_complaint": "Отсутствие значимых недостатков в предоставленных отзывах.",
     "why_loved_en": "An absolute masterpiece with gorgeous art that handles heavy themes like grief and loss with incredible realism.",
     "aspects": {
       "plot": 9.5,
       "art": 9.5,
-      "worldbuilding": null,
+      "worldbuilding": 8.5,
       "characters": 9.5,
-      "pacing": 9.5
+      "pacing": 9.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": 9.5,
+      "worldbuilding": 8.5,
+      "characters": 9.5,
+      "pacing": 9.0
+    }
   },
   "129774": {
     "gemini": {
@@ -19613,19 +21181,27 @@
       "pacing": null
     },
     "why_loved": "Восхитительная романтическая история о преодолении прошлого и второй попытке для давних влюбленных.",
-    "main_complaint": "",
+    "main_complaint": "Отсутствуют значимые претензии в предоставленных отзывах.",
     "why_loved_en": "A wonderful romance about a second chance at love after a painful rejection from high school.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": null,
       "worldbuilding": null,
-      "characters": 9.0,
+      "characters": 9.25,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "98561": {
     "gemini": {
@@ -19642,13 +21218,21 @@
       "plot": 9.0,
       "art": 9.0,
       "worldbuilding": null,
-      "characters": 9.0,
-      "pacing": 7.5
+      "characters": 9.25,
+      "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": 6.5
+    }
   },
   "136177": {
     "gemini": {
@@ -19659,19 +21243,27 @@
       "pacing": null
     },
     "why_loved": "Отличный баланс между захватывающей местью и развитием романтических отношений главных героев.",
-    "main_complaint": "",
+    "main_complaint": "Желание, чтобы были адаптированы все побочные истории из оригинала.",
     "why_loved_en": "A well-balanced story that seamlessly blends a gripping revenge plot with engaging romance and great art.",
     "aspects": {
       "plot": 9.0,
       "art": 9.5,
       "worldbuilding": null,
-      "characters": 9.0,
+      "characters": 9.25,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "100685": {
     "gemini": {
@@ -19682,19 +21274,27 @@
       "pacing": null
     },
     "why_loved": "Прекрасное спин-офф продолжение, сохраняющее атмосферу и дух оригинальной вселенной.",
-    "main_complaint": "",
+    "main_complaint": "Отсутствие значимых претензий, хотя автор признаёт возможное влияние ностальгии.",
     "why_loved_en": "A wonderful spin-off that captures the nostalgic atmosphere and engaging travel dynamics of the original series.",
     "aspects": {
       "plot": 8.5,
       "art": null,
-      "worldbuilding": 9.0,
+      "worldbuilding": 8.75,
       "characters": 8.5,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.5,
+      "pacing": null
+    }
   },
   "166619": {
     "gemini": {
@@ -19705,7 +21305,7 @@
       "pacing": null
     },
     "why_loved": "Отличная структура сюжета, которая удачно балансирует между динамичным экшеном и развитием романтики.",
-    "main_complaint": "",
+    "main_complaint": "Общий рейтинг ниже среднего, несмотря на похвалу за баланс жанров.",
     "why_loved_en": "A great hunterverse manhwa that successfully balances dungeon action with proper romantic character interactions.",
     "aspects": {
       "plot": 8.0,
@@ -19715,9 +21315,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "166658": {
     "gemini": {
@@ -19731,16 +21339,24 @@
     "main_complaint": "Совершенно не подходит тем, кто ищет динамичный экшен или серьезную драму.",
     "why_loved_en": "A uniquely calming tower manhwa focused on cute animals and farming rather than endless fighting.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.0,
       "art": 9.0,
-      "worldbuilding": 8.5,
+      "worldbuilding": 8.25,
       "characters": 9.0,
-      "pacing": 8.5
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": 9.0,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "75597": {
     "gemini": {
@@ -19755,15 +21371,23 @@
     "why_loved_en": "Interesting pacing, dark plot, and great illustrations.",
     "aspects": {
       "plot": 7.5,
-      "art": 8.0,
-      "worldbuilding": 8.0,
-      "characters": null,
+      "art": 7.5,
+      "worldbuilding": 7.75,
+      "characters": 7.0,
       "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": 7.0,
+      "worldbuilding": 7.5,
+      "characters": 7.0,
+      "pacing": 7.5
+    }
   },
   "116141": {
     "gemini": {
@@ -19779,14 +21403,22 @@
     "aspects": {
       "plot": 6.0,
       "art": null,
-      "worldbuilding": 6.5,
-      "characters": 7.5,
-      "pacing": 5.5
+      "worldbuilding": 6.25,
+      "characters": 7.25,
+      "pacing": 5.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.0,
+      "art": null,
+      "worldbuilding": 6.0,
+      "characters": 7.0,
+      "pacing": 5.0
+    }
   },
   "87233": {
     "gemini": {
@@ -19800,16 +21432,24 @@
     "main_complaint": "Некоторые читатели считают подобные спин-оффы простым коммерческим дополнением.",
     "why_loved_en": "The interconnected short stories stand well on their own even without knowing the main franchise.",
     "aspects": {
-      "plot": 7.5,
+      "plot": 7.75,
       "art": null,
       "worldbuilding": 8.0,
       "characters": 8.0,
       "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 8.0,
+      "pacing": 7.5
+    }
   },
   "74167": {
     "gemini": {
@@ -19823,16 +21463,24 @@
     "main_complaint": "Разочаровывающая концовка и нереализованный потенциал детективной линии.",
     "why_loved_en": "Engaging chemistry between the main characters and an intriguing beginning.",
     "aspects": {
-      "plot": 7.0,
+      "plot": 6.75,
       "art": null,
       "worldbuilding": 6.5,
-      "characters": 7.5,
-      "pacing": 7.0
+      "characters": 8.0,
+      "pacing": 6.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": 6.0
+    }
   },
   "173936": {
     "gemini": {
@@ -19846,16 +21494,24 @@
     "main_complaint": "Романтическая линия развивается слишком медленно и часто отходит на второй план из-за фэнтези.",
     "why_loved_en": "Engaging fantasy plot with a nuanced world, interesting political intrigue, and compelling characters.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.25,
       "art": 8.0,
       "worldbuilding": 8.5,
-      "characters": 8.5,
+      "characters": 8.25,
       "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 8.0,
+      "worldbuilding": 8.5,
+      "characters": 8.0,
+      "pacing": 7.5
+    }
   },
   "102259": {
     "gemini": {
@@ -19869,16 +21525,24 @@
     "main_complaint": "Сюжет со временем скатывается в избитые клише и утомляет к концу",
     "why_loved_en": "The unique curse premise and generational intertwined romance captivated readers",
     "aspects": {
-      "plot": 7.2,
-      "art": 7.5,
+      "plot": 7.1,
+      "art": 7.75,
       "worldbuilding": 7.0,
-      "characters": 7.0,
-      "pacing": 7.3
+      "characters": 7.25,
+      "pacing": 7.15
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 7.5,
+      "pacing": 7.0
+    }
   },
   "155877": {
     "gemini": {
@@ -19892,16 +21556,24 @@
     "main_complaint": "На данный момент недостаточно развернутых отзывов о сюжете или персонажах.",
     "why_loved_en": "Unique and captivating setting combining the Wild West with murim martial arts.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 8.25,
       "art": null,
       "worldbuilding": 8.5,
       "characters": 8.0,
-      "pacing": null
+      "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.0,
+      "pacing": 8.0
+    }
   },
   "104504": {
     "gemini": {
@@ -19917,14 +21589,22 @@
     "aspects": {
       "plot": 6.5,
       "art": null,
-      "worldbuilding": 7.0,
-      "characters": 5.5,
-      "pacing": 6.0
+      "worldbuilding": 7.25,
+      "characters": 5.75,
+      "pacing": 6.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": 7.5,
+      "characters": 6.0,
+      "pacing": 6.5
+    }
   },
   "182000": {
     "gemini": {
@@ -19938,16 +21618,24 @@
     "main_complaint": "Манхва немного теряет в нюансах по сравнению с оригинальным романом.",
     "why_loved_en": "An engaging story with a logical and realistic approach to acting.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 8.25,
       "art": null,
-      "worldbuilding": null,
+      "worldbuilding": 8.0,
       "characters": 8.5,
-      "pacing": 7.5
+      "pacing": 7.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 8.5,
+      "pacing": 8.0
+    }
   },
   "97865": {
     "gemini": {
@@ -19964,13 +21652,21 @@
       "plot": 8.0,
       "art": null,
       "worldbuilding": null,
-      "characters": null,
+      "characters": 8.0,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "106599": {
     "gemini": {
@@ -19984,16 +21680,24 @@
     "main_complaint": "Многие повороты сюжетно кажутся неожиданными из-за специфической подачи.",
     "why_loved_en": "Deep lore, great character work, and charming interactions.",
     "aspects": {
-      "plot": 7.0,
+      "plot": 6.75,
       "art": null,
-      "worldbuilding": 8.5,
-      "characters": 8.5,
+      "worldbuilding": 8.25,
+      "characters": 8.25,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "149332": {
     "gemini": {
@@ -20009,14 +21713,22 @@
     "aspects": {
       "plot": 7.5,
       "art": 8.5,
-      "worldbuilding": 6.5,
-      "characters": 7.5,
-      "pacing": null
+      "worldbuilding": 6.25,
+      "characters": 7.75,
+      "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": 8.5,
+      "worldbuilding": 6.0,
+      "characters": 8.0,
+      "pacing": 7.0
+    }
   },
   "119352": {
     "gemini": {
@@ -20033,13 +21745,21 @@
       "plot": 8.0,
       "art": null,
       "worldbuilding": 8.0,
-      "characters": 8.5,
+      "characters": 8.25,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "207874": {
     "gemini": {
@@ -20056,13 +21776,21 @@
       "plot": 8.0,
       "art": 8.0,
       "worldbuilding": null,
-      "characters": 8.5,
+      "characters": 8.75,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": null
+    }
   },
   "174515": {
     "gemini": {
@@ -20083,9 +21811,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "97929": {
     "gemini": {
@@ -20099,16 +21835,24 @@
     "main_complaint": "Сюжет порой уходит в излишнюю простоту и теряет комедийную составляющую.",
     "why_loved_en": "A relaxing, fluffy read with plenty of charming moments.",
     "aspects": {
-      "plot": 7.5,
+      "plot": 7.25,
       "art": null,
       "worldbuilding": null,
       "characters": 8.0,
-      "pacing": 6.5
+      "pacing": 6.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": 6.0
+    }
   },
   "100068": {
     "gemini": {
@@ -20122,16 +21866,24 @@
     "main_complaint": "Темп повествования в начале может показаться слишком быстрым.",
     "why_loved_en": "A relaxing and cozy story filled with fun characters.",
     "aspects": {
-      "plot": 8.0,
-      "art": 8.5,
+      "plot": 8.25,
+      "art": 8.75,
       "worldbuilding": null,
-      "characters": 8.5,
+      "characters": 8.75,
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 7.0
+    }
   },
   "208208": {
     "gemini": {
@@ -20148,13 +21900,21 @@
       "plot": 7.0,
       "art": null,
       "worldbuilding": 8.0,
-      "characters": 6.5,
+      "characters": 6.25,
       "pacing": 6.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 6.0,
+      "pacing": 6.0
+    }
   },
   "151512": {
     "gemini": {
@@ -20169,15 +21929,23 @@
     "why_loved_en": "An immersive story with fantastic pacing and distinct characters.",
     "aspects": {
       "plot": 8.5,
-      "art": 8.5,
+      "art": 8.25,
       "worldbuilding": 8.0,
       "characters": 8.5,
-      "pacing": null
+      "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": 8.0
+    }
   },
   "87320": {
     "gemini": {
@@ -20191,16 +21959,24 @@
     "main_complaint": "Со временем повествование становится монотонным и затянутым.",
     "why_loved_en": "A unique, gritty realism that stands out in dark fantasy.",
     "aspects": {
-      "plot": 7.0,
+      "plot": 6.75,
       "art": 8.0,
       "worldbuilding": 8.0,
-      "characters": 7.5,
-      "pacing": 6.0
+      "characters": 7.25,
+      "pacing": 5.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": 5.0
+    }
   },
   "201009": {
     "gemini": {
@@ -20214,16 +21990,24 @@
     "main_complaint": "Некоторым сюжет кажется слишком наивным и построенным на удобных совпадениях.",
     "why_loved_en": "Unique and hilarious misunderstanding premise with great growth for the villain characters.",
     "aspects": {
-      "plot": 8.0,
-      "art": 8.0,
+      "plot": 8.25,
+      "art": 8.25,
       "worldbuilding": null,
-      "characters": 8.0,
-      "pacing": null
+      "characters": 8.5,
+      "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "102196": {
     "gemini": {
@@ -20237,16 +22021,24 @@
     "main_complaint": "Темп повествования местами может казаться слишком быстрым.",
     "why_loved_en": "Gorgeous Hong Kong-style art and an exciting, fresh twist on the classic Journey to the West tale.",
     "aspects": {
-      "plot": 8.0,
-      "art": 10.0,
+      "plot": 8.25,
+      "art": 9.75,
       "worldbuilding": 8.0,
-      "characters": 8.0,
+      "characters": 8.25,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 9.5,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": 8.0
+    }
   },
   "100998": {
     "gemini": {
@@ -20267,9 +22059,17 @@
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": 8.0
+    }
   },
   "86624": {
     "gemini": {
@@ -20280,7 +22080,7 @@
       "pacing": null
     },
     "why_loved": "Увлекательное и динамичное боевое фэнтези по мотивам популярного ранобэ.",
-    "main_complaint": "",
+    "main_complaint": "Отзывы не содержат конкретных жалоб на недостатки произведения.",
     "why_loved_en": "Entertaining and engaging martial arts fantasy adapted from a popular light novel.",
     "aspects": {
       "plot": 9.0,
@@ -20290,9 +22090,17 @@
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "102799": {
     "gemini": {
@@ -20306,16 +22114,24 @@
     "main_complaint": "Очень медленное начало, где долгое время ничего существенного не происходит.",
     "why_loved_en": "A funny and unique concept centered around a modern chat group for cultivators.",
     "aspects": {
-      "plot": 7.5,
+      "plot": 8.25,
       "art": null,
       "worldbuilding": null,
       "characters": null,
-      "pacing": 6.5
+      "pacing": 5.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": 5.0
+    }
   },
   "85979": {
     "gemini": {
@@ -20332,13 +22148,21 @@
       "plot": 7.0,
       "art": 9.0,
       "worldbuilding": 9.0,
-      "characters": 6.5,
+      "characters": 5.75,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": null,
+      "art": 9.0,
+      "worldbuilding": 9.0,
+      "characters": 5.0,
+      "pacing": null
+    }
   },
   "101242": {
     "gemini": {
@@ -20352,16 +22176,24 @@
     "main_complaint": "Качество рисовки со временем ухудшается, а сюжет после трехсот глав теряет былой эффект.",
     "why_loved_en": "Nostalgic and straightforward superhero action with a humble, grounded main character.",
     "aspects": {
-      "plot": 5.5,
-      "art": 4.5,
+      "plot": 5.25,
+      "art": 4.25,
       "worldbuilding": null,
-      "characters": 5.0,
+      "characters": 6.0,
       "pacing": 6.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 5.0,
+      "art": 4.0,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": null
+    }
   },
   "wn_162032": {
     "gemini": {
@@ -20372,19 +22204,27 @@
       "pacing": 9.0
     },
     "why_loved": "Масштабный и детализированный мир, уникальная система магии и живые запоминающиеся персонажи.",
-    "main_complaint": "",
+    "main_complaint": "Отзывы не содержат существенных жалоб, все аспекты оцениваются как образцовые.",
     "why_loved_en": "Masterclass worldbuilding, a unique power system, and exceptionally well-written characters.",
     "aspects": {
-      "plot": 9.5,
+      "plot": 9.75,
       "art": null,
       "worldbuilding": 10.0,
-      "characters": 9.5,
-      "pacing": 9.0
+      "characters": 9.75,
+      "pacing": 9.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 10.0,
+      "art": null,
+      "worldbuilding": 10.0,
+      "characters": 10.0,
+      "pacing": 10.0
+    }
   },
   "wn_143441": {
     "gemini": {
@@ -20400,14 +22240,22 @@
     "aspects": {
       "plot": 8.5,
       "art": null,
-      "worldbuilding": 8.0,
+      "worldbuilding": 8.25,
       "characters": 9.0,
       "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 9.0,
+      "pacing": 7.5
+    }
   },
   "wn_26728": {
     "gemini": {
@@ -20418,19 +22266,27 @@
       "pacing": null
     },
     "why_loved": "Прекрасная антиутопическая атмосфера и глубокая химия между главными героями.",
-    "main_complaint": "",
+    "main_complaint": "Наличие шунэн-ай сцен может оттолкнуть читателей, не открытых к подобным отношениям.",
     "why_loved_en": "Wonderful dystopian atmosphere and great chemistry between the main characters.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": null,
       "worldbuilding": 9.0,
-      "characters": 9.0,
-      "pacing": null
+      "characters": 9.25,
+      "pacing": 8.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": 9.5,
+      "pacing": 8.5
+    }
   },
   "wn_116479": {
     "gemini": {
@@ -20441,19 +22297,27 @@
       "pacing": null
     },
     "why_loved": "Глубокая философская антиутопия, которая заставляет переосмыслить природу человечности.",
-    "main_complaint": "",
+    "main_complaint": "Отсутствие официального перевода может быть барьером, хотя фанатский перевод считается качественным.",
     "why_loved_en": "Deeply philosophical dystopian work that raises compelling questions about human nature.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": null,
-      "worldbuilding": 9.5,
-      "characters": 9.0,
-      "pacing": null
+      "worldbuilding": 9.25,
+      "characters": 8.75,
+      "pacing": 8.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": 8.5,
+      "pacing": 8.5
+    }
   },
   "wn_117077": {
     "gemini": {
@@ -20467,16 +22331,24 @@
     "main_complaint": "Спойлер концовки прямо в прологе может испортить интригу.",
     "why_loved_en": "Touching and deeply emotional story about life, death, and human connection.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 8.75,
       "art": null,
-      "worldbuilding": null,
-      "characters": 9.5,
-      "pacing": null
+      "worldbuilding": 7.0,
+      "characters": 9.25,
+      "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 7.0,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "wn_6978": {
     "gemini": {
@@ -20492,14 +22364,22 @@
     "aspects": {
       "plot": 9.5,
       "art": null,
-      "worldbuilding": 9.5,
-      "characters": 9.0,
+      "worldbuilding": 9.25,
+      "characters": 9.25,
       "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": 9.5,
+      "pacing": 9.0
+    }
   },
   "wn_7458": {
     "gemini": {
@@ -20515,14 +22395,22 @@
     "aspects": {
       "plot": 8.5,
       "art": null,
-      "worldbuilding": null,
-      "characters": 8.0,
-      "pacing": null
+      "worldbuilding": 8.0,
+      "characters": 8.25,
+      "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 8.5,
+      "pacing": 8.0
+    }
   },
   "wn_117586": {
     "gemini": {
@@ -20543,9 +22431,17 @@
       "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.5,
+      "pacing": 9.0
+    }
   },
   "wn_148415": {
     "gemini": {
@@ -20563,12 +22459,20 @@
       "art": null,
       "worldbuilding": 6.0,
       "characters": 6.0,
-      "pacing": 5.5
+      "pacing": 5.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.0,
+      "art": null,
+      "worldbuilding": 6.0,
+      "characters": 6.0,
+      "pacing": 5.0
+    }
   },
   "wn_113830": {
     "gemini": {
@@ -20584,14 +22488,22 @@
     "aspects": {
       "plot": 7.5,
       "art": null,
-      "worldbuilding": null,
+      "worldbuilding": 7.0,
       "characters": 7.5,
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": 7.0,
+      "characters": 7.5,
+      "pacing": 7.0
+    }
   },
   "wn_124161": {
     "gemini": {
@@ -20605,16 +22517,24 @@
     "main_complaint": "Аниме-адаптация сильно урезала глубину оригинала.",
     "why_loved_en": "Dives into the hearts of people through gemstones with brilliant side characters.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 8.75,
       "art": null,
-      "worldbuilding": 8.5,
+      "worldbuilding": 8.25,
       "characters": 9.0,
-      "pacing": 8.5
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "wn_119184": {
     "gemini": {
@@ -20635,9 +22555,17 @@
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "wn_120455": {
     "gemini": {
@@ -20654,13 +22582,21 @@
       "plot": 9.5,
       "art": null,
       "worldbuilding": 9.0,
-      "characters": 9.0,
+      "characters": 9.25,
       "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "wn_22627": {
     "gemini": {
@@ -20681,9 +22617,17 @@
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": null
+    }
   },
   "wn_32793": {
     "gemini": {
@@ -20697,16 +22641,24 @@
     "main_complaint": "Первый том может казаться лишь введением в масштабную историю.",
     "why_loved_en": "Closer to classic high fantasy novels and historical epics than a standard light novel.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 8.25,
       "art": null,
-      "worldbuilding": 8.5,
+      "worldbuilding": 8.75,
       "characters": 8.0,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": null,
+      "pacing": null
+    }
   },
   "wn_136319": {
     "gemini": {
@@ -20720,16 +22672,24 @@
     "main_complaint": "Недостаточно массово известное произведение.",
     "why_loved_en": "A wonderful story featuring a disciplined protagonist and supernatural forces.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": null,
       "worldbuilding": 9.0,
-      "characters": 9.0,
+      "characters": 9.25,
       "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": null,
+      "worldbuilding": 9.0,
+      "characters": 9.5,
+      "pacing": null
+    }
   },
   "wn_145695": {
     "gemini": {
@@ -20745,14 +22705,22 @@
     "aspects": {
       "plot": 8.5,
       "art": null,
-      "worldbuilding": 8.0,
+      "worldbuilding": 7.0,
       "characters": 9.0,
-      "pacing": 7.0
+      "pacing": 6.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": null,
+      "art": null,
+      "worldbuilding": 6.0,
+      "characters": null,
+      "pacing": 5.0
+    }
   },
   "wn_121781": {
     "gemini": {
@@ -20766,16 +22734,24 @@
     "main_complaint": "Сюжет вторичен и во многом повторяет фильм, уступая ему в визуале.",
     "why_loved_en": "Offers little extra details and dialogue for fans of the original movie.",
     "aspects": {
-      "plot": 6.5,
+      "plot": 5.75,
       "art": null,
       "worldbuilding": 6.0,
-      "characters": 7.0,
+      "characters": 6.5,
       "pacing": 6.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 5.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 6.0,
+      "pacing": null
+    }
   },
   "wn_19357": {
     "gemini": {
@@ -20789,16 +22765,24 @@
     "main_complaint": "Некоторые моменты кажутся предсказуемыми.",
     "why_loved_en": "Engaging supernatural detective story with sensible, evolving characters.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.25,
       "art": null,
       "worldbuilding": 8.0,
-      "characters": 8.5,
+      "characters": 8.25,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "wn_150413": {
     "gemini": {
@@ -20812,16 +22796,24 @@
     "main_complaint": "Местами затянуто.",
     "why_loved_en": "Extensive and compelling main story arc for the villainess.",
     "aspects": {
-      "plot": 7.5,
+      "plot": 7.25,
       "art": null,
       "worldbuilding": 8.0,
       "characters": 8.0,
       "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "wn_13583": {
     "gemini": {
@@ -20835,16 +22827,24 @@
     "main_complaint": "Некоторые книги в серии разочаровывают по сравнению с оригиналом.",
     "why_loved_en": "Iconic horror classic that set the stage for countless supernatural thrillers.",
     "aspects": {
-      "plot": 8.5,
+      "plot": 8.25,
       "art": null,
-      "worldbuilding": 8.5,
+      "worldbuilding": 8.25,
       "characters": 8.0,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 8.0,
+      "pacing": null
+    }
   },
   "wn_34841": {
     "gemini": {
@@ -20858,16 +22858,24 @@
     "main_complaint": "Концовка оставляет горькое чувство из-за своей реалистичности.",
     "why_loved_en": "Deeply sincere and emotionally resonant romance that feels close to reality.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": null,
       "worldbuilding": 8.0,
       "characters": 9.0,
       "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 9.0
+    }
   },
   "wn_45885": {
     "gemini": {
@@ -20881,16 +22889,24 @@
     "main_complaint": "Местами тяжело воспринимается из-за тяжелой атмосферы.",
     "why_loved_en": "Impressive dystopian perspective with nuanced and compelling characters.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 9.25,
       "art": null,
-      "worldbuilding": 9.0,
-      "characters": 9.5,
-      "pacing": 8.5
+      "worldbuilding": 9.25,
+      "characters": 9.25,
+      "pacing": 8.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": null,
+      "worldbuilding": 9.5,
+      "characters": 9.0,
+      "pacing": 9.0
+    }
   },
   "wn_25594": {
     "gemini": {
@@ -20904,16 +22920,24 @@
     "main_complaint": "Странный и невнятный стиль иллюстраций.",
     "why_loved_en": "Expands brilliantly on Evangelion's lore and mysteries with intriguing ideas.",
     "aspects": {
-      "plot": 7.5,
+      "plot": 7.75,
       "art": 6.0,
-      "worldbuilding": 8.5,
+      "worldbuilding": 8.75,
       "characters": 7.5,
       "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 6.0,
+      "worldbuilding": 9.0,
+      "characters": 7.5,
+      "pacing": 7.5
+    }
   },
   "wn_127221": {
     "gemini": {
@@ -20927,16 +22951,24 @@
     "main_complaint": "Оригинальный формат книги поначалу вызывает сомнения.",
     "why_loved_en": "Surprisingly engaging and magical text-only version focusing on motherhood.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 8.25,
       "art": null,
-      "worldbuilding": 7.5,
-      "characters": 8.5,
+      "worldbuilding": 7.75,
+      "characters": 8.75,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "wn_134997": {
     "gemini": {
@@ -20950,16 +22982,24 @@
     "main_complaint": "Сюжет может показаться наивным в начале.",
     "why_loved_en": "Inspiring and thought-provoking story about finding the true meaning of happiness.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 8.75,
       "art": null,
       "worldbuilding": 7.5,
       "characters": 9.0,
-      "pacing": 8.5
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "wn_144393": {
     "gemini": {
@@ -20973,16 +23013,24 @@
     "main_complaint": "Медленное развитие событий в самом начале.",
     "why_loved_en": "Engaging mysteries and endearing, relatable characters with great development.",
     "aspects": {
-      "plot": 9.0,
+      "plot": 8.75,
       "art": null,
       "worldbuilding": 8.5,
       "characters": 9.0,
-      "pacing": 8.0
+      "pacing": 7.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 6.5
+    }
   },
   "wn_134181": {
     "gemini": {
@@ -21003,9 +23051,17 @@
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "wn_144859": {
     "gemini": {
@@ -21019,16 +23075,24 @@
     "main_complaint": "Слишком короткая история.",
     "why_loved_en": "Deeply emotional and poignant supernatural story about wanting to live.",
     "aspects": {
-      "plot": 9.5,
+      "plot": 9.25,
       "art": null,
       "worldbuilding": 8.5,
       "characters": 9.0,
       "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "85568": {
     "gemini": {
@@ -21042,16 +23106,24 @@
     "main_complaint": "Некоторым читателям сюжет кажется спорным из-за личных предпочтений к финалу и деталям.",
     "why_loved_en": "It successfully humanizes Guren and develops his team, serving as a strong and compelling prequel.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 8.25,
       "art": null,
       "worldbuilding": 8.0,
-      "characters": 8.5,
-      "pacing": 7.5
+      "characters": 8.75,
+      "pacing": 7.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "64329": {
     "gemini": {
@@ -21072,9 +23144,17 @@
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 7.5,
+      "pacing": 7.0
+    }
   },
   "132403": {
     "gemini": {
@@ -21084,9 +23164,9 @@
       "characters": 3.0,
       "pacing": 3.0
     },
-    "why_loved": "",
+    "why_loved": "Попытка создать гей-романтику в офисной среде.",
     "main_complaint": "Слабый сюжет и путаница с персонажами портят впечатление от романтики.",
-    "why_loved_en": "",
+    "why_loved_en": "Attempt at an office gay romance.",
     "aspects": {
       "plot": 3.0,
       "art": null,
@@ -21095,9 +23175,17 @@
       "pacing": 3.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 3.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 3.0,
+      "pacing": 3.0
+    }
   },
   "129384": {
     "gemini": {
@@ -21111,16 +23199,24 @@
     "main_complaint": "Главный герой поначалу может вызывать сильное смущение и раздражение.",
     "why_loved_en": "Stunning art and deep, meaningful dialogues elevate this beyond a standard romance into a psychological read.",
     "aspects": {
-      "plot": 8.0,
+      "plot": 8.25,
       "art": 9.0,
       "worldbuilding": null,
-      "characters": 8.5,
+      "characters": 8.75,
       "pacing": 8.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "196510": {
     "gemini": {
@@ -21135,15 +23231,23 @@
     "why_loved_en": "Captivating mystery, spooky suspense, and a gorgeous art style that incorporates roses everywhere.",
     "aspects": {
       "plot": 9.0,
-      "art": 9.0,
+      "art": 8.75,
       "worldbuilding": 8.5,
       "characters": 9.0,
-      "pacing": 8.5
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.0,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 8.0
+    }
   },
   "129407": {
     "gemini": {
@@ -21160,13 +23264,21 @@
       "plot": 9.5,
       "art": 9.0,
       "worldbuilding": 8.5,
-      "characters": 9.5,
+      "characters": 9.75,
       "pacing": 9.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 9.5,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 10.0,
+      "pacing": 9.0
+    }
   },
   "147587": {
     "gemini": {
@@ -21181,15 +23293,23 @@
     "why_loved_en": "Stunning art and emotionally resonant characters that undergo meaningful growth.",
     "aspects": {
       "plot": 8.0,
-      "art": 9.0,
+      "art": 9.25,
       "worldbuilding": 8.0,
       "characters": 8.5,
-      "pacing": 8.0
+      "pacing": 7.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 9.5,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": 7.5
+    }
   },
   "105819": {
     "gemini": {
@@ -21206,13 +23326,21 @@
       "plot": 7.0,
       "art": null,
       "worldbuilding": null,
-      "characters": 6.5,
+      "characters": 6.25,
       "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 6.0,
+      "pacing": 7.5
+    }
   },
   "119425": {
     "gemini": {
@@ -21226,16 +23354,24 @@
     "main_complaint": "События носят неканоничный характер.",
     "why_loved_en": "A decent and recommended read specifically for fans of Law and One Piece completionists.",
     "aspects": {
-      "plot": 6.0,
+      "plot": 6.25,
       "art": null,
       "worldbuilding": 6.0,
-      "characters": 7.0,
+      "characters": 6.75,
       "pacing": 6.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 6.5,
+      "pacing": null
+    }
   },
   "48511": {
     "gemini": {
@@ -21256,9 +23392,17 @@
       "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "129640": {
     "gemini": {
@@ -21279,9 +23423,17 @@
       "pacing": 7.0
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
   },
   "87114": {
     "gemini": {
@@ -21297,14 +23449,22 @@
     "aspects": {
       "plot": 8.0,
       "art": null,
-      "worldbuilding": 8.0,
+      "worldbuilding": 7.5,
       "characters": 8.0,
-      "pacing": 8.5
+      "pacing": 8.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 7.0,
+      "characters": 8.0,
+      "pacing": 9.0
+    }
   },
   "134119": {
     "gemini": {
@@ -21318,16 +23478,24 @@
     "main_complaint": "Слишком короткие истории.",
     "why_loved_en": "Fans are excited to dive into new adventures with the beloved characters.",
     "aspects": {
-      "plot": null,
+      "plot": 7.0,
       "art": null,
       "worldbuilding": null,
-      "characters": 8.0,
+      "characters": 7.5,
       "pacing": null
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": null
+    }
   },
   "211413": {
     "gemini": {
@@ -21341,16 +23509,24 @@
     "main_complaint": "Местами сюжет кажется немного клишированным и быстрым.",
     "why_loved_en": "Each chapter never lets you down and is very enjoyable to read.",
     "aspects": {
-      "plot": null,
+      "plot": 8.5,
       "art": null,
       "worldbuilding": null,
       "characters": null,
-      "pacing": 7.5
+      "pacing": 7.75
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": 8.0
+    }
   },
   "91588": {
     "gemini": {
@@ -21367,13 +23543,21 @@
       "plot": 8.5,
       "art": null,
       "worldbuilding": 8.0,
-      "characters": null,
-      "pacing": 8.5
+      "characters": 8.0,
+      "pacing": 8.25
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 8.0,
+      "pacing": 8.0
+    }
   },
   "158706": {
     "gemini": {
@@ -21389,13 +23573,21 @@
     "aspects": {
       "plot": 8.0,
       "art": 9.0,
-      "worldbuilding": null,
+      "worldbuilding": 7.5,
       "characters": 8.5,
-      "pacing": null
+      "pacing": 7.5
     },
     "models": [
-      "gemini"
+      "gemini",
+      "qwen"
     ],
-    "ref_score_omitted": true
+    "ref_score_omitted": true,
+    "qwen": {
+      "plot": 8.0,
+      "art": 9.0,
+      "worldbuilding": 7.5,
+      "characters": 8.5,
+      "pacing": 7.5
+    }
   }
 }

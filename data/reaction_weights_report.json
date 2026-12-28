@@ -1,35 +1,35 @@
 {
-  "n_titles_evaluated": 1850,
-  "reviews_with_reactions": 23935,
+  "n_titles_evaluated": 1852,
+  "reviews_with_reactions": 23945,
   "meme_dominated_reviews": 529,
   "schemes": [
     {
       "scheme": "uniform",
-      "n_titles": 1850,
-      "rho_vs_east_z": 0.4863,
-      "rho_vs_mal": 0.5489,
-      "mae_vs_mal": 0.6349
+      "n_titles": 1852,
+      "rho_vs_east_z": 0.487,
+      "rho_vs_mal": 0.5487,
+      "mae_vs_mal": 0.6348
     },
     {
       "scheme": "overall_helpful",
-      "n_titles": 1850,
-      "rho_vs_east_z": 0.4757,
+      "n_titles": 1852,
+      "rho_vs_east_z": 0.4765,
       "rho_vs_mal": 0.5279,
       "mae_vs_mal": 0.6523
     },
     {
       "scheme": "substantive_no_meme",
-      "n_titles": 1850,
-      "rho_vs_east_z": 0.4984,
+      "n_titles": 1852,
+      "rho_vs_east_z": 0.4992,
       "rho_vs_mal": 0.5562,
       "mae_vs_mal": 0.6544
     },
     {
       "scheme": "analysis_2x_no_meme",
-      "n_titles": 1850,
-      "rho_vs_east_z": 0.4985,
+      "n_titles": 1852,
+      "rho_vs_east_z": 0.4994,
       "rho_vs_mal": 0.5559,
-      "mae_vs_mal": 0.6543
+      "mae_vs_mal": 0.6544
     }
   ],
   "winner_by_east_z": "analysis_2x_no_meme",

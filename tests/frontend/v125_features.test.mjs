@@ -25,11 +25,9 @@ test('v1.25.0 components, scripts, and reports exist', () => {
 });
 
 test('v1.25.0 UI wiring, OpenAPI endpoints, and PR Winter 2027 summary', () => {
-  for (const rel of ['src/pages/reading.astro', 'src/pages/en/reading.astro']) {
-    const txt = fs.readFileSync(path.join(ROOT, rel), 'utf-8');
-    assert.match(txt, /ReadingEraChart/);
-    assert.match(txt, /ReadingRouletteWidget/);
-  }
+  const rp = fs.readFileSync(path.join(ROOT, 'src/components/ReadingPage.astro'), 'utf-8');
+  assert.match(rp, /ReadingEraChart/);
+  assert.match(rp, /ReadingRouletteWidget/);
   const lab = fs.readFileSync(path.join(ROOT, 'src/components/LabInsightsPanels.svelte'), 'utf-8');
   assert.match(lab, /LabInteractiveSliders/);
   const w27 = fs.readFileSync(path.join(ROOT, 'src/components/Winter2027Tracker.svelte'), 'utf-8');
