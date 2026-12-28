@@ -21,6 +21,8 @@ import readingRx from '../../public/data/reading_reaction_weights_report.json';
 import readingRevAbl from '../../public/data/reading_rev_ablation_report.json';
 import malSortBias from '../../public/data/mal_sort_bias_report.json';
 import reactionWeights from '../../data/reaction_weights_report.json';
+import conformalAudit from '../../public/data/conformal_calibration_report.json';
+import disagreementRc from '../../public/data/absa_disagreement_root_cause.json';
 import catalogIndex from '../../public/data/catalog_index.json';
 import readingCatalog from '../../public/data/reading_catalog.json';
 import SignalDilutionLab from './SignalDilutionLab.svelte';
@@ -28,6 +30,7 @@ import LabInsightsPanels from './LabInsightsPanels.svelte';
 import ReadingValidationLab from './ReadingValidationLab.svelte';
 import V127ScienceLab from './V127ScienceLab.svelte';
 import DisagreementExplorer from './DisagreementExplorer.svelte';
+import ConformalReliabilityPanel from './ConformalReliabilityPanel.svelte';
 import ResearchExportBar from './ResearchExportBar.svelte';
 
 interface Props {
@@ -476,5 +479,7 @@ const ciRows = [
         </ul>
       </div>
     </section>
+
+    <ConformalReliabilityPanel client:visible conformal={conformalAudit} {disagreementRc} {lang} />
   </main>
 </Layout>

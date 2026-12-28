@@ -1,0 +1,457 @@
+{
+  "anime": {
+    "distribution": {
+      "n": 3389,
+      "mean": 0.6795,
+      "median": 0.522,
+      "p90": 1.288,
+      "lte_0_5": 1593,
+      "b_0_5_1_0": 1166,
+      "b_1_0_1_5": 391,
+      "gt_1_5": 239,
+      "pct_gt_1_5": 7.05
+    },
+    "rho_mae_vs_log_reviews": 0.0898,
+    "rho_mae_vs_abs_rev_adj": 0.0609,
+    "by_review_bucket": [
+      {
+        "bucket": "30-99",
+        "n": 633,
+        "mean_mae": 0.7489,
+        "median_mae": 0.522,
+        "pct_gt_1_0": 23.1,
+        "pct_gt_1_5": 12.3
+      },
+      {
+        "bucket": "100+",
+        "n": 260,
+        "mean_mae": 0.7339,
+        "median_mae": 0.5335,
+        "pct_gt_1_0": 20.4,
+        "pct_gt_1_5": 10.4
+      },
+      {
+        "bucket": "10-29",
+        "n": 968,
+        "mean_mae": 0.7255,
+        "median_mae": 0.587,
+        "pct_gt_1_0": 22.3,
+        "pct_gt_1_5": 7.2
+      },
+      {
+        "bucket": "1-9",
+        "n": 1521,
+        "mean_mae": 0.6135,
+        "median_mae": 0.496,
+        "pct_gt_1_0": 14.1,
+        "pct_gt_1_5": 4.2
+      },
+      {
+        "bucket": "0/unknown",
+        "n": 7,
+        "mean_mae": 0.401,
+        "median_mae": 0.285,
+        "pct_gt_1_0": 14.3,
+        "pct_gt_1_5": 0.0
+      }
+    ],
+    "by_decade": [
+      {
+        "bucket": "2020-2026",
+        "n": 651,
+        "mean_mae": 0.7772,
+        "median_mae": 0.577,
+        "pct_gt_1_0": 25.2,
+        "pct_gt_1_5": 11.4
+      },
+      {
+        "bucket": "2000-2009",
+        "n": 891,
+        "mean_mae": 0.6766,
+        "median_mae": 0.533,
+        "pct_gt_1_0": 18.7,
+        "pct_gt_1_5": 6.3
+      },
+      {
+        "bucket": "1990-1999",
+        "n": 538,
+        "mean_mae": 0.6682,
+        "median_mae": 0.522,
+        "pct_gt_1_0": 17.7,
+        "pct_gt_1_5": 6.7
+      },
+      {
+        "bucket": "1960-1989",
+        "n": 390,
+        "mean_mae": 0.6524,
+        "median_mae": 0.5195,
+        "pct_gt_1_0": 18.2,
+        "pct_gt_1_5": 5.4
+      },
+      {
+        "bucket": "2010-2019",
+        "n": 919,
+        "mean_mae": 0.6314,
+        "median_mae": 0.5,
+        "pct_gt_1_0": 14.5,
+        "pct_gt_1_5": 5.7
+      }
+    ],
+    "by_confidence": [
+      {
+        "bucket": "high",
+        "n": 1840,
+        "mean_mae": 0.7235,
+        "median_mae": 0.549,
+        "pct_gt_1_0": 21.7,
+        "pct_gt_1_5": 9.0
+      },
+      {
+        "bucket": "medium",
+        "n": 1497,
+        "mean_mae": 0.6313,
+        "median_mae": 0.512,
+        "pct_gt_1_0": 15.1,
+        "pct_gt_1_5": 4.7
+      },
+      {
+        "bucket": "low",
+        "n": 52,
+        "mean_mae": 0.5151,
+        "median_mae": 0.348,
+        "pct_gt_1_0": 9.6,
+        "pct_gt_1_5": 5.8
+      }
+    ],
+    "by_genre_worst": [
+      {
+        "bucket": "Sports",
+        "n": 26,
+        "mean_mae": 0.8592,
+        "median_mae": 0.75,
+        "pct_gt_1_0": 34.6,
+        "pct_gt_1_5": 11.5
+      },
+      {
+        "bucket": "Horror",
+        "n": 33,
+        "mean_mae": 0.787,
+        "median_mae": 0.591,
+        "pct_gt_1_0": 24.2,
+        "pct_gt_1_5": 12.1
+      },
+      {
+        "bucket": "Action",
+        "n": 1410,
+        "mean_mae": 0.7107,
+        "median_mae": 0.572,
+        "pct_gt_1_0": 20.6,
+        "pct_gt_1_5": 8.1
+      },
+      {
+        "bucket": "Fantasy",
+        "n": 51,
+        "mean_mae": 0.6775,
+        "median_mae": 0.526,
+        "pct_gt_1_0": 13.7,
+        "pct_gt_1_5": 5.9
+      },
+      {
+        "bucket": "Comedy",
+        "n": 847,
+        "mean_mae": 0.6684,
+        "median_mae": 0.514,
+        "pct_gt_1_0": 18.3,
+        "pct_gt_1_5": 6.3
+      },
+      {
+        "bucket": "Adventure",
+        "n": 449,
+        "mean_mae": 0.6581,
+        "median_mae": 0.5,
+        "pct_gt_1_0": 17.4,
+        "pct_gt_1_5": 5.6
+      },
+      {
+        "bucket": "Drama",
+        "n": 437,
+        "mean_mae": 0.6397,
+        "median_mae": 0.511,
+        "pct_gt_1_0": 15.6,
+        "pct_gt_1_5": 6.9
+      },
+      {
+        "bucket": "Music",
+        "n": 29,
+        "mean_mae": 0.5085,
+        "median_mae": 0.367,
+        "pct_gt_1_0": 10.3,
+        "pct_gt_1_5": 6.9
+      },
+      {
+        "bucket": "Mystery",
+        "n": 26,
+        "mean_mae": 0.4426,
+        "median_mae": 0.375,
+        "pct_gt_1_0": 3.8,
+        "pct_gt_1_5": 0.0
+      }
+    ],
+    "by_bombing": [
+      {
+        "bucket": "normal",
+        "n": 3389,
+        "mean_mae": 0.6795,
+        "median_mae": 0.522,
+        "pct_gt_1_0": 18.6,
+        "pct_gt_1_5": 7.1
+      }
+    ],
+    "validity_ablation": {
+      "all": {
+        "n": 3389,
+        "rho_absa_vs_rev_adj": 0.2847,
+        "rho_absa_vs_mal": 0.4987
+      },
+      "mae_lte_1_5": {
+        "n": 3150,
+        "rho_absa_vs_rev_adj": 0.292,
+        "rho_absa_vs_mal": 0.507
+      },
+      "mae_lte_1_0": {
+        "n": 2759,
+        "rho_absa_vs_rev_adj": 0.3033,
+        "rho_absa_vs_mal": 0.5034
+      }
+    },
+    "top_outliers": [
+      {
+        "id": "3702",
+        "en": "Detroit Metal City",
+        "mae": 7.288,
+        "genre": "Comedy",
+        "n_revs": 84,
+        "bombed": false
+      },
+      {
+        "id": "19815",
+        "en": "No Game, No Life",
+        "mae": 7.255,
+        "genre": "Adventure",
+        "n_revs": 405,
+        "bombed": false
+      },
+      {
+        "id": "2460",
+        "en": "Maison Ikkoku: Final Chapter",
+        "mae": 6.522,
+        "genre": "Comedy",
+        "n_revs": 6,
+        "bombed": false
+      },
+      {
+        "id": "56215",
+        "en": "A Will Eternal 3rd Season",
+        "mae": 5.5,
+        "genre": "Action",
+        "n_revs": 1,
+        "bombed": false
+      },
+      {
+        "id": "36838",
+        "en": "Gintama.: Silver Soul Arc",
+        "mae": 4.836,
+        "genre": "Action",
+        "n_revs": 13,
+        "bombed": false
+      },
+      {
+        "id": "16870",
+        "en": "The Last: Naruto the Movie",
+        "mae": 4.288,
+        "genre": "Action",
+        "n_revs": 70,
+        "bombed": false
+      },
+      {
+        "id": "49052",
+        "en": "Aoashi",
+        "mae": 4.083,
+        "genre": "Drama",
+        "n_revs": 20,
+        "bombed": false
+      },
+      {
+        "id": "21",
+        "en": "ONE PIECE",
+        "mae": 3.883,
+        "genre": "Action",
+        "n_revs": 414,
+        "bombed": false
+      },
+      {
+        "id": "477",
+        "en": "ARIA The ANIMATION",
+        "mae": 3.788,
+        "genre": "Fantasy",
+        "n_revs": 81,
+        "bombed": false
+      },
+      {
+        "id": "39783",
+        "en": "The Quintessential Quintuplets 2",
+        "mae": 3.672,
+        "genre": "Comedy",
+        "n_revs": 15,
+        "bombed": false
+      },
+      {
+        "id": "529",
+        "en": "She, The Ultimate Weapon",
+        "mae": 3.669,
+        "genre": "Drama",
+        "n_revs": 51,
+        "bombed": false
+      },
+      {
+        "id": "39535",
+        "en": "Mushoku Tensei: Jobless Reincarnation",
+        "mae": 3.633,
+        "genre": "Adventure",
+        "n_revs": 35,
+        "bombed": false
+      }
+    ]
+  },
+  "reading": {
+    "distribution": {
+      "n": 708,
+      "mean": 0.3859,
+      "median": 0.333,
+      "p90": 0.8,
+      "lte_0_5": 581,
+      "b_0_5_1_0": 103,
+      "b_1_0_1_5": 16,
+      "gt_1_5": 8,
+      "pct_gt_1_5": 1.13
+    },
+    "by_category": [
+      {
+        "bucket": "manhua",
+        "n": 52,
+        "mean_mae": 0.5587,
+        "median_mae": 0.4665,
+        "pct_gt_1_0": 11.5,
+        "pct_gt_1_5": 3.8
+      },
+      {
+        "bucket": "web_novel",
+        "n": 45,
+        "mean_mae": 0.423,
+        "median_mae": 0.333,
+        "pct_gt_1_0": 8.9,
+        "pct_gt_1_5": 4.4
+      },
+      {
+        "bucket": "manga",
+        "n": 309,
+        "mean_mae": 0.3877,
+        "median_mae": 0.333,
+        "pct_gt_1_0": 2.6,
+        "pct_gt_1_5": 0.3
+      },
+      {
+        "bucket": "light_novel",
+        "n": 137,
+        "mean_mae": 0.356,
+        "median_mae": 0.333,
+        "pct_gt_1_0": 0.7,
+        "pct_gt_1_5": 0.7
+      },
+      {
+        "bucket": "manhwa",
+        "n": 165,
+        "mean_mae": 0.3428,
+        "median_mae": 0.25,
+        "pct_gt_1_0": 3.0,
+        "pct_gt_1_5": 1.2
+      }
+    ],
+    "by_confidence": [
+      {
+        "bucket": "medium",
+        "n": 140,
+        "mean_mae": 0.3999,
+        "median_mae": 0.333,
+        "pct_gt_1_0": 4.3,
+        "pct_gt_1_5": 2.1
+      },
+      {
+        "bucket": "high",
+        "n": 537,
+        "mean_mae": 0.3827,
+        "median_mae": 0.333,
+        "pct_gt_1_0": 3.2,
+        "pct_gt_1_5": 0.7
+      },
+      {
+        "bucket": "low",
+        "n": 31,
+        "mean_mae": 0.3771,
+        "median_mae": 0.25,
+        "pct_gt_1_0": 3.2,
+        "pct_gt_1_5": 3.2
+      }
+    ],
+    "top_outliers": [
+      {
+        "id": "wn_119991",
+        "en": "Goth: Wristcut Jiken",
+        "mae": 2.167,
+        "category": "web_novel"
+      },
+      {
+        "id": "wn_145695",
+        "en": "Koukyuu no Karasu",
+        "mae": 2.0,
+        "category": "web_novel"
+      },
+      {
+        "id": "138726",
+        "en": "Rebirth Of The Ultimate Master",
+        "mae": 2.0,
+        "category": "manhua"
+      },
+      {
+        "id": "118408",
+        "en": "Villains Are Destined to Die",
+        "mae": 1.9,
+        "category": "manhwa"
+      },
+      {
+        "id": "129574",
+        "en": "1-nichi Go ni Shinu Gorilla",
+        "mae": 1.833,
+        "category": "manga"
+      },
+      {
+        "id": "212562",
+        "en": "Goedame Tteoreojyeodo Chulgeuneul Haeya Haneunguna",
+        "mae": 1.75,
+        "category": "manhwa"
+      },
+      {
+        "id": "122462",
+        "en": "There’s No Freaking Way I’ll be Your Lover! Unless…",
+        "mae": 1.75,
+        "category": "light_novel"
+      },
+      {
+        "id": "120288",
+        "en": "Spare Me, Great Lord!",
+        "mae": 1.667,
+        "category": "manhua"
+      }
+    ]
+  }
+}

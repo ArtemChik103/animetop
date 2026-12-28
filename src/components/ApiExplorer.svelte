@@ -20,6 +20,9 @@
     { id: 'reading_bias', label: 'Reading sort bias (−32.2%)', ds: 'reading_bias', cqi: 0, yr: 1960, g: 'all' },
     { id: 'reading_rx', label: 'Reading RX weights', ds: 'reading_rx', cqi: 0, yr: 1960, g: 'all' },
     { id: 'reading_abl', label: 'Reading rev_adj ablation', ds: 'reading_abl', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'spring_2027', label: 'Spring 2027 t0 (frozen)', ds: 'spring_2027', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'conformal', label: 'Conformal OOF CI', ds: 'conformal', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'disagree_rc', label: 'LLM disagreement causes', ds: 'disagree_rc', cqi: 0, yr: 1960, g: 'all' },
   ];
 
   const DATA_PATHS = {
@@ -30,6 +33,9 @@
     reading_bias: '/data/reading_mal_sort_bias_report.json',
     reading_rx: '/data/reading_reaction_weights_report.json',
     reading_abl: '/data/reading_rev_ablation_report.json',
+    spring_2027: '/data/spring_2027_predictions_t0.json',
+    conformal: '/data/conformal_calibration_report.json',
+    disagree_rc: '/data/absa_disagreement_root_cause.json',
   };
 
   /** @param {any} p */
@@ -66,6 +72,12 @@
             { id: 'mal_plus_rev_eb_vs_mal', ...(d?.mal_plus_rev_eb_vs_mal || {}) },
             { id: 'capped_15plus_eb_vs_mal', ...(d?.capped_15plus_eb_vs_mal || {}) },
           ].filter((x) => x.delta_rho != null);
+        } else if (dataset === 'spring_2027') {
+          rows = d?.items || [];
+        } else if (dataset === 'conformal') {
+          rows = d?.reliability_curve || [];
+        } else if (dataset === 'disagree_rc') {
+          rows = d?.anime?.by_review_bucket || [];
         } else {
           rows = [];
         }
@@ -98,6 +110,15 @@
     if (dataset === 'reading_abl') {
       return rows.map((r) => ({ id: r.id, en: r.id, sc: Number(r.delta_rho ?? 0), yr: `P=${r.p_greater_than_zero}`, studio: '' }));
     }
+    if (dataset === 'spring_2027') {
+      return rows.map((r) => ({ id: r.anilist_id || r.mal_id, en: r.en, sc: Number(r.eb_expectation_t0 ?? 0), yr: r.risk_tier || '', studio: r.studio || '' }));
+    }
+    if (dataset === 'conformal') {
+      return rows.map((r) => ({ id: r.nominal, en: `nominal ${(r.nominal * 100).toFixed(0)}%`, sc: Number(r.empirical_oof ?? 0), yr: `±${r.mean_halfwidth}`, studio: '' }));
+    }
+    if (dataset === 'disagree_rc') {
+      return rows.map((r) => ({ id: r.bucket, en: `reviews ${r.bucket}`, sc: Number(r.mean_mae ?? 0), yr: `n=${r.n}`, studio: `>1.5: ${r.pct_gt_1_5}%` }));
+    }
     const out = [];
     for (const r of rows) {
       const sc = Number(r.cqi_rank ?? r.c ?? 0);
@@ -119,6 +140,9 @@
     reading_bias: 'reading-mal-sort-bias.json',
     reading_rx: 'reading-reaction-weights.json',
     reading_abl: 'reading-rev-ablation.json',
+    spring_2027: 'spring-2027-predictions.json',
+    conformal: 'conformal-calibration.json',
+    disagree_rc: 'absa-disagreement-root-cause.json',
   };
   const apiUrl = $derived(`${siteOrigin}/api/v1/${apiEndpointMap[dataset] || 'catalog.parquet'}`);
   const snippetCurl = $derived(

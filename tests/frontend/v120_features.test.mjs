@@ -32,11 +32,11 @@ test('Reading Edition pages use per-title OG cards and ?action=plan hook', () =>
   assert.equal(occurrences, 1, 'ReadingDetailPage.astro must handle ?action=plan exactly once');
 });
 
-test('extension v2.10.0 supports MangaDex, RanobeDB, NovelUpdates, DNA Sync, inline R-CQI chips, Reading Hover, Winter 2027, Copy MD Badge, EB w_rev, MAL reactions, Reading RX, ABSA MAE, and + Reading List', () => {
+test('extension v2.11.0 supports MangaDex, RanobeDB, NovelUpdates, DNA Sync, inline R-CQI chips, Reading Hover, Winter 2027, Copy MD Badge, EB w_rev, MAL reactions, Reading RX, ABSA MAE, Sort Bias pill, and + Reading List', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension', 'manifest.json'), 'utf-8'));
   const contentJs = fs.readFileSync(path.join(ROOT, 'extension', 'content.js'), 'utf-8');
   const swJs = fs.readFileSync(path.join(ROOT, 'extension', 'service-worker.js'), 'utf-8');
-  assert.equal(manifest.version, '2.10.0');
+  assert.equal(manifest.version, '2.11.0');
   assert.match(contentJs, /resolveReadingRow/);
   assert.match(contentJs, /rev_shrink_w/);
   assert.match(contentJs, /mal_reactions/);

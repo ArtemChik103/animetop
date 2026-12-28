@@ -128,8 +128,11 @@
 
     const meta = manifest.find(c => c.id === id);
     const rawUrl = meta?.url || `/data/collections/${id}.json`;
-    const url = rawUrl.startsWith('/') ? `${basePrefix}${rawUrl}` : rawUrl;
-    const p = fetch(url)
+    const liteRawUrl = rawUrl.replace('/data/collections/', '/data/collections_lite/');
+    const liteUrl = liteRawUrl.startsWith('/') ? `${basePrefix}${liteRawUrl}` : liteRawUrl;
+    const fullUrl = rawUrl.startsWith('/') ? `${basePrefix}${rawUrl}` : rawUrl;
+    const p = fetch(liteUrl)
+      .then((res) => (res.ok ? res : fetch(fullUrl)))
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -146,7 +149,9 @@
           }
           if (inspectedAnime) {
             const fullItem = data.find((d) => d.id === inspectedAnime.id);
-            if (fullItem) inspectedAnime = fullItem;
+            if (fullItem && !inspectedAnime.shap) {
+              inspectedAnime = fullItem;
+            }
           }
         }
         return data;
@@ -169,19 +174,44 @@
     }
   }
 
+  function hydrateModalDetail(item) {
+    const mid = String(item?.mal_id || item?.id || '');
+    if (!mid || (item?.shap && item?.multicultural_quotes)) return;
+    fetch(`${basePrefix}/api/v1/anime/${mid}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((detail) => {
+        if (!detail || !inspectedAnime) return;
+        const curMid = String(inspectedAnime.mal_id || inspectedAnime.id || '');
+        if (curMid !== mid) return;
+        const merged = { ...inspectedAnime, ...detail };
+        const ps = merged.preset_scores?.[activePreset];
+        inspectedAnime = ps && activePreset !== 'curator' && activePreset !== 'curator_eb'
+          ? {
+              ...merged,
+              ...ps,
+              cultural: { ...(merged.cultural || {}), west_share: ps.west_share ?? merged.cultural?.west_share, east_share: ps.east_share ?? merged.cultural?.east_share },
+              shap: rebuildShapWaterfall(merged, ps),
+            }
+          : merged;
+      })
+      .catch(() => {});
+  }
+
   let shareToastTimer = null;
 
   function openAnimeDetail(item) {
     inspectedAnime = item;
+    hydrateModalDetail(item);
     if (useGlobalSearch && item?.collection_id && item.collection_id !== activeCollectionId && manifest.some((c) => c.id === item.collection_id)) {
       fetchCollectionData(item.collection_id, true)
         .then((data) => {
           const hit = data.find((d) => String(d.id) === String(item.id) || String(d.mal_id) === String(item.mal_id));
           if (hit && inspectedAnime && String(inspectedAnime.id) === String(item.id)) {
             const ps = hit.preset_scores?.[activePreset];
+            const merged = inspectedAnime.shap ? { ...hit, ...inspectedAnime } : hit;
             inspectedAnime = ps && activePreset !== 'curator'
-              ? { ...hit, ...ps, cultural: { ...(hit.cultural || {}), west_share: ps.west_share ?? hit.cultural?.west_share, east_share: ps.east_share ?? hit.cultural?.east_share }, shap: rebuildShapWaterfall(hit, ps) }
-              : hit;
+              ? { ...merged, ...ps, cultural: { ...(merged.cultural || {}), west_share: ps.west_share ?? merged.cultural?.west_share, east_share: ps.east_share ?? merged.cultural?.east_share }, shap: rebuildShapWaterfall(merged, ps) }
+              : merged;
           }
         })
         .catch(() => {});
@@ -247,11 +277,15 @@
       const target = animeList.find((it) => String(it.id) === String(initial.anime) || String(it.mal_id) === String(initial.anime));
       if (target) {
         inspectedAnime = target;
+        hydrateModalDetail(target);
         ensureActiveFullData();
       } else {
         const gc = await ensureGlobalCatalog();
         const gHit = gc.find((it) => String(it.id) === String(initial.anime) || String(it.mal_id) === String(initial.anime));
-        if (gHit) inspectedAnime = gHit;
+        if (gHit) {
+          inspectedAnime = gHit;
+          hydrateModalDetail(gHit);
+        }
       }
     }
     if (initial.compare?.length === 2) {

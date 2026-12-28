@@ -1,21 +1,21 @@
 {
-  "n_paired_capped_titles": 891,
+  "n_paired_capped_titles": 892,
   "suggested": {
-    "mean_bias_vs_mal": -0.154,
-    "std_vs_mal": 0.7801,
-    "rmse_vs_mal": 0.7952,
-    "gt_1_count": 172,
-    "gt_1_pct": 19.3
+    "mean_bias_vs_mal": -0.1566,
+    "std_vs_mal": 0.7836,
+    "rmse_vs_mal": 0.7991,
+    "gt_1_count": 173,
+    "gt_1_pct": 19.4
   },
   "newest": {
-    "mean_bias_vs_mal": -0.2708,
+    "mean_bias_vs_mal": -0.2714,
     "std_vs_mal": 0.6438,
-    "rmse_vs_mal": 0.6985,
+    "rmse_vs_mal": 0.6987,
     "gt_1_count": 132,
     "gt_1_pct": 14.8
   },
-  "std_reduction_pct": -17.5,
-  "rmse_reduction_pct": -12.2,
+  "std_reduction_pct": -17.8,
+  "rmse_reduction_pct": -12.6,
   "spotlight_examples": [
     {
       "mal_id": "52991",
@@ -110,6 +110,16 @@
       "gap_newest_minus_suggested": 1.65
     },
     {
+      "mal_id": "35972",
+      "en": "Fairy Tail Final Season",
+      "mal_score": 7.6,
+      "suggested_mean": 5.1,
+      "newest_mean": 6.75,
+      "diff_suggested": -2.5,
+      "diff_newest": -0.85,
+      "gap_newest_minus_suggested": 1.65
+    },
+    {
       "mal_id": "35860",
       "en": "Teasing Master Takagi-san",
       "mal_score": 7.4,
@@ -127,16 +137,6 @@
       "newest_mean": 6.4,
       "diff_suggested": -2.64,
       "diff_newest": -1.09,
-      "gap_newest_minus_suggested": 1.55
-    },
-    {
-      "mal_id": "36456",
-      "en": "My Hero Academia Season 3",
-      "mal_score": 7.9,
-      "suggested_mean": 5.5,
-      "newest_mean": 7.05,
-      "diff_suggested": -2.4,
-      "diff_newest": -0.85,
       "gap_newest_minus_suggested": 1.55
     }
   ]

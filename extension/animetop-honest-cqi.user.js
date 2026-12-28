@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.10.0
-// @description  Honest CQI v2.10 overlay: Reading hover shows active ABSA models (2M/1M/prose), Qwen<->Gemini MAE, RX, 5D bars & /methodology/#sort-bias link; deduplicated lookup v2, EB w_rev, Winter 2027 t0/v2.
+// @version      2.11.0
+// @description  Honest CQI v2.11 overlay: MAL /reviews Sort Bias warning pill (suggested->newest std -17.5%/-32.2%), Reading hover (2M/1M/prose, MAE, RX, 5D), deduplicated lookup v2, EB w_rev, Winter 2027 t0/v2.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -776,6 +776,30 @@
     document.documentElement.appendChild(host);
   }
 
+  function maybeInjectMalReviewSortBiasPill() {
+    const BIAS_PILL_ID = 'animetop-mal-sort-bias-pill';
+    const existing = document.getElementById(BIAS_PILL_ID);
+    const isMalReviews = location.hostname.includes('myanimelist.net') && /^\/(anime|manga)\/\d+\/[^/]+\/reviews(?:\/|$)/i.test(location.pathname);
+    if (!isMalReviews) {
+      if (existing) existing.remove();
+      return;
+    }
+    if (existing) return;
+    const isManga = /^\/manga\//i.test(location.pathname);
+    const pill = document.createElement('a');
+    pill.id = BIAS_PILL_ID;
+    pill.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}methodology/#sort-bias`;
+    pill.target = '_blank';
+    pill.rel = 'noopener noreferrer';
+    pill.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:2147483641;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:10px;background:#1e1b4b;border:1px solid #f59e0b;color:#fde68a;font:700 11px/1.25 system-ui,-apple-system,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,0.45);';
+    const stdTxt = isManga ? '−32.2%' : '−17.8%';
+    const nTxt = isManga ? 'n=155' : 'n=892';
+    pill.textContent = activeLang === 'en'
+      ? `⚠ MAL Sort Bias: suggested→newest std ${stdTxt} (${nTxt}) · Audit →`
+      : `⚠ Смещение MAL: suggested→newest std ${stdTxt} (${nTxt}) · Разбор →`;
+    document.documentElement.appendChild(pill);
+  }
+
   async function inspectCurrentPage(force = false) {
     const url = location.href;
     if (!force && url === lastUrl) return;
@@ -799,6 +823,7 @@
       else removePageCard();
     }
     maybeInjectMalTopSortButton();
+    maybeInjectMalReviewSortBiasPill();
     annotateVisibleLinks();
   }
 

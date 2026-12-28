@@ -7,6 +7,7 @@ import Spring2027RadarPanel from './Spring2027RadarPanel.svelte';
 import winterV2 from '../../data/winter_2027_predictions_v2.json';
 import winterEval from '../../data/winter_2027_eval_report.json';
 import springRadar from '../../public/data/spring_2027_radar.json';
+import springEval from '../../public/data/spring_2027_eval_report.json';
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -59,6 +60,23 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
     </div>
 
     <Winter2027Tracker client:load {winterV2} {winterEval} {liveSnapshot} {lang} {basePrefix} />
+    <section id="spring-2027-t0" class="rounded-2xl border border-emerald-500/35 bg-slate-900/90 p-4 sm:p-5 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs font-black uppercase tracking-wider text-emerald-300">
+          {isEn ? 'Spring 2027 Pre-Registered t0 (Multi-Season Benchmark)' : 'Весна 2027 • Замороженный t0 (мультисезонный бенчмарк)'}
+        </div>
+        <span class="rounded-full border border-emerald-500/40 bg-emerald-950/50 px-2.5 py-0.5 text-[10px] font-mono text-emerald-200">
+          {springEval.predicted_titles} {isEn ? 'titles' : 'тайтлов'} · SHA-256: {String(springEval.sha256 || '').slice(0, 12)}…
+        </span>
+      </div>
+      <div class="flex flex-wrap gap-2 text-[11px] font-mono text-slate-300">
+        {(springEval.top5_preview || []).map((row: any, idx: number) => (
+          <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-2.5 py-1">
+            #{idx + 1} <strong class="text-white">{row.en}</strong> <span class="text-emerald-300">{Number(row.t0).toFixed(2)}</span>
+          </span>
+        ))}
+      </div>
+    </section>
     <Spring2027RadarPanel client:visible radar={springRadar} {lang} {basePrefix} />
   </main>
 </Layout>

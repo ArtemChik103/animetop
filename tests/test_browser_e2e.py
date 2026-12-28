@@ -353,6 +353,17 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         page.goto(f"{static_site_url}privacy/?lang=en", wait_until="networkidle")
         assert "Zero Tracking" in page.locator("body").inner_text()
 
+        # v1.35 SpotTheBiasQuiz on /methodology/#spot-the-bias + Top Unadapted toggle on /reading/
+        page.goto(f"{static_site_url}methodology/#spot-the-bias", wait_until="networkidle")
+        quiz = page.locator("#spot-the-bias")
+        quiz.wait_for(state="visible", timeout=5000)
+        quiz.locator("button").first.click()
+        page.goto(f"{static_site_url}en/reading/", wait_until="networkidle")
+        unad_btn = page.locator("#reading-unadapted-showcase-btn")
+        unad_btn.wait_for(state="visible", timeout=5000)
+        unad_btn.click()
+        page.wait_for_function("() => document.querySelectorAll('table tbody tr, article').length >= 1", timeout=5000)
+
         browser.close()
 
     assert console_errors == [], f"Unexpected browser console errors: {console_errors}"

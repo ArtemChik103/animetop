@@ -114,6 +114,7 @@ jobs:
           python scripts/run_reading_validation_audit.py || true
           python scripts/build_reading_era_evolution.py || true
           python scripts/build_mal_sort_bias_report.py || true
+          python scripts/audit_reaction_weights.py || true
           python scripts/audit_reading_reactions_and_bias.py || true
           python scripts/run_reading_rev_adj_ablation.py || true
           python scripts/export_reading_tables.py || true

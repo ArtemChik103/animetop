@@ -3,69 +3,69 @@
   "eb_k": 3.0,
   "total_titles": 3833,
   "zero_clamped_count": 2120,
-  "mean_abs_shift": 0.0628,
+  "mean_abs_shift": 0.0627,
   "k_sweep": [
     {
       "k": 0.0,
-      "east_delta_all": -0.0105,
-      "east_delta_e3": 0.0206,
-      "east_delta_lt150k": -0.0158,
+      "east_delta_all": -0.0102,
+      "east_delta_e3": 0.0208,
+      "east_delta_lt150k": -0.0156,
       "surv_mal_plus_rev": 0.5858,
-      "surv_ge150k": 0.6267,
+      "surv_ge150k": 0.6279,
       "zero_clamped_pct": 0.0
     },
     {
       "k": 0.5,
-      "east_delta_all": -0.0024,
-      "east_delta_e3": 0.0169,
-      "east_delta_lt150k": -0.0043,
+      "east_delta_all": -0.0023,
+      "east_delta_e3": 0.017,
+      "east_delta_lt150k": -0.0042,
       "surv_mal_plus_rev": 0.5642,
-      "surv_ge150k": 0.625,
+      "surv_ge150k": 0.6264,
       "zero_clamped_pct": 12.7
     },
     {
       "k": 1.0,
-      "east_delta_all": -0.001,
-      "east_delta_e3": 0.0152,
-      "east_delta_lt150k": -0.0023,
+      "east_delta_all": -0.0009,
+      "east_delta_e3": 0.0153,
+      "east_delta_lt150k": -0.0022,
       "surv_mal_plus_rev": 0.5557,
-      "surv_ge150k": 0.6262,
+      "surv_ge150k": 0.6274,
       "zero_clamped_pct": 13.2
     },
     {
       "k": 1.5,
-      "east_delta_all": -0.0002,
-      "east_delta_e3": 0.0143,
+      "east_delta_all": -0.0001,
+      "east_delta_e3": 0.0144,
       "east_delta_lt150k": -0.0013,
       "surv_mal_plus_rev": 0.5504,
-      "surv_ge150k": 0.6253,
+      "surv_ge150k": 0.6272,
       "zero_clamped_pct": 15.4
     },
     {
       "k": 2.0,
-      "east_delta_all": 0.0002,
-      "east_delta_e3": 0.014,
+      "east_delta_all": 0.0003,
+      "east_delta_e3": 0.0141,
       "east_delta_lt150k": -0.0007,
       "surv_mal_plus_rev": 0.5465,
-      "surv_ge150k": 0.6244,
+      "surv_ge150k": 0.6255,
       "zero_clamped_pct": 18.6
     },
     {
       "k": 2.5,
-      "east_delta_all": 0.0004,
+      "east_delta_all": 0.0005,
       "east_delta_e3": 0.0133,
       "east_delta_lt150k": -0.0005,
       "surv_mal_plus_rev": 0.5441,
-      "surv_ge150k": 0.6204,
+      "surv_ge150k": 0.6218,
       "zero_clamped_pct": 22.7
     },
     {
       "k": 3.0,
-      "east_delta_all": 0.0005,
+      "east_delta_all": 0.0006,
       "east_delta_e3": 0.0129,
       "east_delta_lt150k": -0.0003,
       "surv_mal_plus_rev": 0.5422,
-      "surv_ge150k": 0.6177,
+      "surv_ge150k": 0.6194,
       "zero_clamped_pct": 27.5
     },
     {
@@ -73,17 +73,17 @@
       "east_delta_all": 0.0006,
       "east_delta_e3": 0.0121,
       "east_delta_lt150k": -0.0002,
-      "surv_mal_plus_rev": 0.5408,
-      "surv_ge150k": 0.6154,
-      "zero_clamped_pct": 32.1
+      "surv_mal_plus_rev": 0.5407,
+      "surv_ge150k": 0.6166,
+      "zero_clamped_pct": 32.0
     },
     {
       "k": 4.0,
-      "east_delta_all": 0.0006,
+      "east_delta_all": 0.0007,
       "east_delta_e3": 0.0117,
       "east_delta_lt150k": -0.0002,
-      "surv_mal_plus_rev": 0.5396,
-      "surv_ge150k": 0.6141,
+      "surv_mal_plus_rev": 0.5395,
+      "surv_ge150k": 0.6152,
       "zero_clamped_pct": 35.8
     }
   ],
@@ -103,9 +103,9 @@
       "w_eb": 0.001,
       "shift": 0.2793,
       "reason": "low_audience",
-      "rank_flat": 2998,
-      "rank_eb": 2140,
-      "rank_delta": 858
+      "rank_flat": 2996,
+      "rank_eb": 2137,
+      "rank_delta": 859
     },
     {
       "mal_id": "124",
@@ -115,16 +115,16 @@
       "members_root": 3301,
       "n_revs": 11,
       "conf": "medium",
-      "cqi_flat": 6.3574,
-      "cqi_eb": 6.629,
-      "rev_adj": -0.2716,
+      "cqi_flat": 6.34,
+      "cqi_eb": 6.611,
+      "rev_adj": -0.271,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
-      "shift": 0.2716,
+      "shift": 0.271,
       "reason": "low_audience",
       "rank_flat": 3740,
-      "rank_eb": 3680,
-      "rank_delta": 60
+      "rank_eb": 3684,
+      "rank_delta": 56
     },
     {
       "mal_id": "838",
@@ -141,9 +141,9 @@
       "w_eb": 0.0,
       "shift": 0.2702,
       "reason": "low_audience",
-      "rank_flat": 3668,
-      "rank_eb": 3546,
-      "rank_delta": 122
+      "rank_flat": 3666,
+      "rank_eb": 3543,
+      "rank_delta": 123
     },
     {
       "mal_id": "6383",
@@ -161,8 +161,8 @@
       "shift": 0.2684,
       "reason": "low_audience",
       "rank_flat": 3725,
-      "rank_eb": 3651,
-      "rank_delta": 74
+      "rank_eb": 3649,
+      "rank_delta": 76
     },
     {
       "mal_id": "1657",
@@ -199,8 +199,8 @@
       "shift": 0.2626,
       "reason": "low_audience",
       "rank_flat": 3632,
-      "rank_eb": 3506,
-      "rank_delta": 126
+      "rank_eb": 3502,
+      "rank_delta": 130
     },
     {
       "mal_id": "1252",
@@ -217,9 +217,9 @@
       "w_eb": 0.0,
       "shift": 0.2602,
       "reason": "low_audience",
-      "rank_flat": 3733,
-      "rank_eb": 3669,
-      "rank_delta": 64
+      "rank_flat": 3734,
+      "rank_eb": 3667,
+      "rank_delta": 67
     },
     {
       "mal_id": "1542",
@@ -229,16 +229,16 @@
       "members_root": 6244,
       "n_revs": 24,
       "conf": "high",
-      "cqi_flat": 7.5069,
-      "cqi_eb": 7.766,
-      "rev_adj": -0.2591,
+      "cqi_flat": 7.4984,
+      "cqi_eb": 7.757,
+      "rev_adj": -0.2586,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
-      "shift": 0.2591,
+      "shift": 0.2586,
       "reason": "low_audience",
-      "rank_flat": 2798,
-      "rank_eb": 1892,
-      "rank_delta": 906
+      "rank_flat": 2823,
+      "rank_eb": 1923,
+      "rank_delta": 900
     },
     {
       "mal_id": "4531",
@@ -248,12 +248,12 @@
       "members_root": 2312,
       "n_revs": 17,
       "conf": "high",
-      "cqi_flat": 6.0954,
-      "cqi_eb": 6.349,
-      "rev_adj": -0.2536,
+      "cqi_flat": 6.0945,
+      "cqi_eb": 6.348,
+      "rev_adj": -0.2535,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
-      "shift": 0.2536,
+      "shift": 0.2535,
       "reason": "low_audience",
       "rank_flat": 3771,
       "rank_eb": 3745,
@@ -267,16 +267,16 @@
       "members_root": 7863,
       "n_revs": 11,
       "conf": "high",
-      "cqi_flat": 7.5533,
-      "cqi_eb": 7.806,
-      "rev_adj": -0.2527,
+      "cqi_flat": 7.5437,
+      "cqi_eb": 7.796,
+      "rev_adj": -0.2523,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
-      "shift": 0.2527,
+      "shift": 0.2523,
       "reason": "low_audience",
-      "rank_flat": 2647,
-      "rank_eb": 1776,
-      "rank_delta": 871
+      "rank_flat": 2668,
+      "rank_eb": 1807,
+      "rank_delta": 861
     },
     {
       "mal_id": "6288",
@@ -286,16 +286,16 @@
       "members_root": 15590,
       "n_revs": 36,
       "conf": "high",
-      "cqi_flat": 7.6197,
-      "cqi_eb": 7.871,
-      "rev_adj": -0.2518,
+      "cqi_flat": 7.6179,
+      "cqi_eb": 7.869,
+      "rev_adj": -0.2516,
       "rev_adj_eb": -0.0005,
       "w_eb": 0.002,
-      "shift": 0.2513,
+      "shift": 0.2511,
       "reason": "low_audience",
-      "rank_flat": 2414,
-      "rank_eb": 1563,
-      "rank_delta": 851
+      "rank_flat": 2419,
+      "rank_eb": 1567,
+      "rank_delta": 852
     },
     {
       "mal_id": "1239",
@@ -312,8 +312,8 @@
       "w_eb": 0.018,
       "shift": 0.2504,
       "reason": "low_audience",
-      "rank_flat": 1163,
-      "rank_eb": 612,
+      "rank_flat": 1159,
+      "rank_eb": 608,
       "rank_delta": 551
     },
     {
@@ -331,9 +331,9 @@
       "w_eb": 0.0,
       "shift": 0.25,
       "reason": "low_audience",
-      "rank_flat": 3558,
-      "rank_eb": 3375,
-      "rank_delta": 183
+      "rank_flat": 3557,
+      "rank_eb": 3372,
+      "rank_delta": 185
     },
     {
       "mal_id": "219",
@@ -350,9 +350,9 @@
       "w_eb": 0.0,
       "shift": 0.2477,
       "reason": "low_audience",
-      "rank_flat": 1487,
-      "rank_eb": 817,
-      "rank_delta": 670
+      "rank_flat": 1485,
+      "rank_eb": 813,
+      "rank_delta": 672
     },
     {
       "mal_id": "8246",
@@ -369,9 +369,9 @@
       "w_eb": 0.106,
       "shift": 0.2439,
       "reason": "low_audience",
-      "rank_flat": 3257,
-      "rank_eb": 2862,
-      "rank_delta": 395
+      "rank_flat": 3255,
+      "rank_eb": 2861,
+      "rank_delta": 394
     },
     {
       "mal_id": "1496",
@@ -381,16 +381,16 @@
       "members_root": 4336,
       "n_revs": 11,
       "conf": "medium",
-      "cqi_flat": 6.7514,
-      "cqi_eb": 6.995,
-      "rev_adj": -0.2436,
+      "cqi_flat": 6.7381,
+      "cqi_eb": 6.981,
+      "rev_adj": -0.2429,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
-      "shift": 0.2436,
+      "shift": 0.2429,
       "reason": "low_audience",
-      "rank_flat": 3626,
-      "rank_eb": 3507,
-      "rank_delta": 119
+      "rank_flat": 3628,
+      "rank_eb": 3515,
+      "rank_delta": 113
     },
     {
       "mal_id": "3269",
@@ -400,16 +400,16 @@
       "members_root": 6005,
       "n_revs": 10,
       "conf": "medium",
-      "cqi_flat": 7.4131,
-      "cqi_eb": 7.655,
+      "cqi_flat": 7.4141,
+      "cqi_eb": 7.656,
       "rev_adj": -0.2419,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
       "shift": 0.2419,
       "reason": "low_audience",
-      "rank_flat": 3024,
-      "rank_eb": 2305,
-      "rank_delta": 719
+      "rank_flat": 3016,
+      "rank_eb": 2299,
+      "rank_delta": 717
     },
     {
       "mal_id": "6922",
@@ -419,16 +419,16 @@
       "members_root": 56467,
       "n_revs": 44,
       "conf": "high",
-      "cqi_flat": 7.3503,
-      "cqi_eb": 7.591,
-      "rev_adj": -0.2686,
+      "cqi_flat": 7.3599,
+      "cqi_eb": 7.601,
+      "rev_adj": -0.269,
       "rev_adj_eb": -0.0279,
       "w_eb": 0.104,
-      "shift": 0.2407,
+      "shift": 0.2411,
       "reason": "low_audience",
-      "rank_flat": 3127,
-      "rank_eb": 2556,
-      "rank_delta": 571
+      "rank_flat": 3116,
+      "rank_eb": 2511,
+      "rank_delta": 605
     },
     {
       "mal_id": "9926",
@@ -438,16 +438,16 @@
       "members_root": 34936,
       "n_revs": 56,
       "conf": "high",
-      "cqi_flat": 7.5713,
-      "cqi_eb": 7.811,
+      "cqi_flat": 7.5723,
+      "cqi_eb": 7.812,
       "rev_adj": -0.2495,
       "rev_adj_eb": -0.0098,
       "w_eb": 0.039,
       "shift": 0.2397,
       "reason": "low_audience",
-      "rank_flat": 2580,
-      "rank_eb": 1762,
-      "rank_delta": 818
+      "rank_flat": 2577,
+      "rank_eb": 1753,
+      "rank_delta": 824
     },
     {
       "mal_id": "196",
@@ -465,8 +465,8 @@
       "shift": 0.239,
       "reason": "low_audience",
       "rank_flat": 3095,
-      "rank_eb": 2481,
-      "rank_delta": 614
+      "rank_eb": 2480,
+      "rank_delta": 615
     },
     {
       "mal_id": "1669",
@@ -483,9 +483,9 @@
       "w_eb": 0.001,
       "shift": 0.2378,
       "reason": "low_audience",
-      "rank_flat": 3239,
+      "rank_flat": 3241,
       "rank_eb": 2847,
-      "rank_delta": 392
+      "rank_delta": 394
     },
     {
       "mal_id": "1045",
@@ -502,9 +502,9 @@
       "w_eb": 0.0,
       "shift": 0.2376,
       "reason": "low_audience",
-      "rank_flat": 3489,
+      "rank_flat": 3485,
       "rank_eb": 3298,
-      "rank_delta": 191
+      "rank_delta": 187
     },
     {
       "mal_id": "953",
@@ -521,9 +521,9 @@
       "w_eb": 0.0,
       "shift": 0.2374,
       "reason": "low_audience",
-      "rank_flat": 3186,
-      "rank_eb": 2700,
-      "rank_delta": 486
+      "rank_flat": 3184,
+      "rank_eb": 2703,
+      "rank_delta": 481
     },
     {
       "mal_id": "248",
@@ -533,16 +533,16 @@
       "members_root": 19953,
       "n_revs": 29,
       "conf": "high",
-      "cqi_flat": 7.1689,
-      "cqi_eb": 7.406,
+      "cqi_flat": 7.1699,
+      "cqi_eb": 7.407,
       "rev_adj": -0.2387,
       "rev_adj_eb": -0.0016,
       "w_eb": 0.007,
       "shift": 0.2371,
       "reason": "low_audience",
-      "rank_flat": 3343,
+      "rank_flat": 3337,
       "rank_eb": 3084,
-      "rank_delta": 259
+      "rank_delta": 253
     },
     {
       "mal_id": "19469",
@@ -559,9 +559,9 @@
       "w_eb": 0.002,
       "shift": 0.2366,
       "reason": "low_audience",
-      "rank_flat": 2081,
-      "rank_eb": 1274,
-      "rank_delta": 807
+      "rank_flat": 2079,
+      "rank_eb": 1271,
+      "rank_delta": 808
     }
   ],
   "demoted": [
@@ -573,16 +573,16 @@
       "members_root": 9437,
       "n_revs": 11,
       "conf": "medium",
-      "cqi_flat": 7.4243,
-      "cqi_eb": 7.168,
-      "rev_adj": 0.2563,
+      "cqi_flat": 7.4064,
+      "cqi_eb": 7.149,
+      "rev_adj": 0.2574,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
-      "shift": -0.2563,
+      "shift": -0.2574,
       "reason": "low_audience",
-      "rank_flat": 2996,
-      "rank_eb": 3356,
-      "rank_delta": -360
+      "rank_flat": 3038,
+      "rank_eb": 3363,
+      "rank_delta": -325
     },
     {
       "mal_id": "6505",
@@ -599,9 +599,9 @@
       "w_eb": 0.0,
       "shift": -0.2413,
       "reason": "low_audience",
-      "rank_flat": 1504,
-      "rank_eb": 2329,
-      "rank_delta": -825
+      "rank_flat": 1501,
+      "rank_eb": 2330,
+      "rank_delta": -829
     },
     {
       "mal_id": "36259",
@@ -618,9 +618,9 @@
       "w_eb": 0.0,
       "shift": -0.2403,
       "reason": "low_audience",
-      "rank_flat": 1602,
-      "rank_eb": 2452,
-      "rank_delta": -850
+      "rank_flat": 1600,
+      "rank_eb": 2449,
+      "rank_delta": -849
     },
     {
       "mal_id": "44235",
@@ -630,16 +630,16 @@
       "members_root": 9609,
       "n_revs": 20,
       "conf": "high",
-      "cqi_flat": 8.6448,
-      "cqi_eb": 8.407,
+      "cqi_flat": 8.6438,
+      "cqi_eb": 8.406,
       "rev_adj": 0.2378,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
       "shift": -0.2378,
       "reason": "low_audience",
-      "rank_flat": 100,
+      "rank_flat": 96,
       "rank_eb": 282,
-      "rank_delta": -182
+      "rank_delta": -186
     },
     {
       "mal_id": "39020",
@@ -676,8 +676,8 @@
       "shift": -0.224,
       "reason": "low_audience",
       "rank_flat": 2848,
-      "rank_eb": 3267,
-      "rank_delta": -419
+      "rank_eb": 3264,
+      "rank_delta": -416
     },
     {
       "mal_id": "1316",
@@ -687,16 +687,16 @@
       "members_root": 6890,
       "n_revs": 5,
       "conf": "medium",
-      "cqi_flat": 7.2998,
-      "cqi_eb": 7.079,
-      "rev_adj": 0.2208,
+      "cqi_flat": 7.3282,
+      "cqi_eb": 7.109,
+      "rev_adj": 0.2192,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
-      "shift": -0.2208,
+      "shift": -0.2192,
       "reason": "low_audience",
-      "rank_flat": 3202,
-      "rank_eb": 3432,
-      "rank_delta": -230
+      "rank_flat": 3159,
+      "rank_eb": 3408,
+      "rank_delta": -249
     },
     {
       "mal_id": "1050",
@@ -713,8 +713,8 @@
       "w_eb": 0.01,
       "shift": -0.2182,
       "reason": "low_audience",
-      "rank_flat": 786,
-      "rank_eb": 1297,
+      "rank_flat": 783,
+      "rank_eb": 1294,
       "rank_delta": -511
     },
     {
@@ -725,16 +725,16 @@
       "members_root": 12460,
       "n_revs": 20,
       "conf": "high",
-      "cqi_flat": 8.1137,
-      "cqi_eb": 7.896,
+      "cqi_flat": 8.1117,
+      "cqi_eb": 7.894,
       "rev_adj": 0.2177,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
       "shift": -0.2177,
       "reason": "low_audience",
       "rank_flat": 884,
-      "rank_eb": 1468,
-      "rank_delta": -584
+      "rank_eb": 1472,
+      "rank_delta": -588
     },
     {
       "mal_id": "2150",
@@ -744,16 +744,16 @@
       "members_root": 10681,
       "n_revs": 17,
       "conf": "high",
-      "cqi_flat": 8.6563,
-      "cqi_eb": 8.44,
+      "cqi_flat": 8.6553,
+      "cqi_eb": 8.439,
       "rev_adj": 0.2163,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
       "shift": -0.2163,
       "reason": "low_audience",
       "rank_flat": 88,
-      "rank_eb": 238,
-      "rank_delta": -150
+      "rank_eb": 239,
+      "rank_delta": -151
     },
     {
       "mal_id": "62927",
@@ -771,8 +771,8 @@
       "shift": -0.2135,
       "reason": "low_audience",
       "rank_flat": 179,
-      "rank_eb": 451,
-      "rank_delta": -272
+      "rank_eb": 448,
+      "rank_delta": -269
     },
     {
       "mal_id": "35382",
@@ -789,9 +789,9 @@
       "w_eb": 0.02,
       "shift": -0.2126,
       "reason": "low_audience",
-      "rank_flat": 594,
-      "rank_eb": 1025,
-      "rank_delta": -431
+      "rank_flat": 590,
+      "rank_eb": 1015,
+      "rank_delta": -425
     },
     {
       "mal_id": "60570",
@@ -808,8 +808,8 @@
       "w_eb": 0.0,
       "shift": -0.2123,
       "reason": "low_audience",
-      "rank_flat": 1961,
-      "rank_eb": 2754,
+      "rank_flat": 1959,
+      "rank_eb": 2752,
       "rank_delta": -793
     },
     {
@@ -820,16 +820,16 @@
       "members_root": 3958,
       "n_revs": 6,
       "conf": "low",
-      "cqi_flat": 7.3452,
-      "cqi_eb": 7.133,
+      "cqi_flat": 7.3462,
+      "cqi_eb": 7.134,
       "rev_adj": 0.2122,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
       "shift": -0.2122,
       "reason": "low_audience",
-      "rank_flat": 3136,
-      "rank_eb": 3386,
-      "rank_delta": -250
+      "rank_flat": 3134,
+      "rank_eb": 3383,
+      "rank_delta": -249
     },
     {
       "mal_id": "2602",
@@ -846,9 +846,9 @@
       "w_eb": 0.0,
       "shift": -0.2099,
       "reason": "low_audience",
-      "rank_flat": 2686,
-      "rank_eb": 3187,
-      "rank_delta": -501
+      "rank_flat": 2685,
+      "rank_eb": 3185,
+      "rank_delta": -500
     },
     {
       "mal_id": "37208",
@@ -865,9 +865,9 @@
       "w_eb": 0.151,
       "shift": -0.2076,
       "reason": "low_audience",
-      "rank_flat": 68,
-      "rank_eb": 191,
-      "rank_delta": -123
+      "rank_flat": 66,
+      "rank_eb": 186,
+      "rank_delta": -120
     },
     {
       "mal_id": "202",
@@ -884,9 +884,9 @@
       "w_eb": 0.124,
       "shift": -0.2069,
       "reason": "low_audience",
-      "rank_flat": 329,
-      "rank_eb": 706,
-      "rank_delta": -377
+      "rank_flat": 328,
+      "rank_eb": 700,
+      "rank_delta": -372
     },
     {
       "mal_id": "2623",
@@ -903,9 +903,9 @@
       "w_eb": 0.0,
       "shift": -0.2066,
       "reason": "low_audience",
-      "rank_flat": 1257,
-      "rank_eb": 1909,
-      "rank_delta": -652
+      "rank_flat": 1254,
+      "rank_eb": 1905,
+      "rank_delta": -651
     },
     {
       "mal_id": "53747",
@@ -922,9 +922,28 @@
       "w_eb": 0.022,
       "shift": -0.2059,
       "reason": "low_audience",
-      "rank_flat": 941,
-      "rank_eb": 1528,
+      "rank_flat": 935,
+      "rank_eb": 1522,
       "rank_delta": -587
+    },
+    {
+      "mal_id": "5025",
+      "en": "Butt Attack Punisher Girl Gautaman",
+      "ru": "Butt Attack Punisher Girl Gautaman",
+      "year": 1994,
+      "members_root": 3286,
+      "n_revs": 9,
+      "conf": "medium",
+      "cqi_flat": 5.4613,
+      "cqi_eb": 5.258,
+      "rev_adj": 0.2033,
+      "rev_adj_eb": 0.0,
+      "w_eb": 0.0,
+      "shift": -0.2033,
+      "reason": "low_audience",
+      "rank_flat": 3814,
+      "rank_eb": 3818,
+      "rank_delta": -4
     },
     {
       "mal_id": "122",
@@ -941,28 +960,9 @@
       "w_eb": 0.011,
       "shift": -0.2027,
       "reason": "low_audience",
-      "rank_flat": 633,
-      "rank_eb": 1058,
-      "rank_delta": -425
-    },
-    {
-      "mal_id": "5025",
-      "en": "Butt Attack Punisher Girl Gautaman",
-      "ru": "Butt Attack Punisher Girl Gautaman",
-      "year": 1994,
-      "members_root": 3286,
-      "n_revs": 9,
-      "conf": "medium",
-      "cqi_flat": 5.4854,
-      "cqi_eb": 5.284,
-      "rev_adj": 0.2014,
-      "rev_adj_eb": 0.0,
-      "w_eb": 0.0,
-      "shift": -0.2014,
-      "reason": "low_audience",
-      "rank_flat": 3813,
-      "rank_eb": 3817,
-      "rank_delta": -4
+      "rank_flat": 630,
+      "rank_eb": 1054,
+      "rank_delta": -424
     },
     {
       "mal_id": "1189",
@@ -980,8 +980,8 @@
       "shift": -0.2013,
       "reason": "low_audience",
       "rank_flat": 3614,
-      "rank_eb": 3690,
-      "rank_delta": -76
+      "rank_eb": 3689,
+      "rank_delta": -75
     },
     {
       "mal_id": "1830",
@@ -998,9 +998,9 @@
       "w_eb": 0.0,
       "shift": -0.201,
       "reason": "low_audience",
-      "rank_flat": 3158,
-      "rank_eb": 3392,
-      "rank_delta": -234
+      "rank_flat": 3157,
+      "rank_eb": 3389,
+      "rank_delta": -232
     },
     {
       "mal_id": "10083",
@@ -1017,9 +1017,9 @@
       "w_eb": 0.003,
       "shift": -0.2006,
       "reason": "low_audience",
-      "rank_flat": 1349,
-      "rank_eb": 2000,
-      "rank_delta": -651
+      "rank_flat": 1347,
+      "rank_eb": 1996,
+      "rank_delta": -649
     },
     {
       "mal_id": "914",
@@ -1036,9 +1036,9 @@
       "w_eb": 0.0,
       "shift": -0.1998,
       "reason": "low_audience",
-      "rank_flat": 1698,
-      "rank_eb": 2408,
-      "rank_delta": -710
+      "rank_flat": 1696,
+      "rank_eb": 2405,
+      "rank_delta": -709
     }
   ],
   "top100_movers": [
@@ -1050,16 +1050,16 @@
       "members_root": 9609,
       "n_revs": 20,
       "conf": "high",
-      "cqi_flat": 8.6448,
-      "cqi_eb": 8.407,
+      "cqi_flat": 8.6438,
+      "cqi_eb": 8.406,
       "rev_adj": 0.2378,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
       "shift": -0.2378,
       "reason": "low_audience",
-      "rank_flat": 100,
+      "rank_flat": 96,
       "rank_eb": 282,
-      "rank_delta": -182
+      "rank_delta": -186
     },
     {
       "mal_id": "9734",
@@ -1076,9 +1076,9 @@
       "w_eb": 0.058,
       "shift": 0.1199,
       "reason": "low_audience",
-      "rank_flat": 280,
+      "rank_flat": 278,
       "rank_eb": 100,
-      "rank_delta": 180
+      "rank_delta": 178
     },
     {
       "mal_id": "2150",
@@ -1088,16 +1088,16 @@
       "members_root": 10681,
       "n_revs": 17,
       "conf": "high",
-      "cqi_flat": 8.6563,
-      "cqi_eb": 8.44,
+      "cqi_flat": 8.6553,
+      "cqi_eb": 8.439,
       "rev_adj": 0.2163,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
       "shift": -0.2163,
       "reason": "low_audience",
       "rank_flat": 88,
-      "rank_eb": 238,
-      "rank_delta": -150
+      "rank_eb": 239,
+      "rank_delta": -151
     },
     {
       "mal_id": "37208",
@@ -1114,9 +1114,9 @@
       "w_eb": 0.151,
       "shift": -0.2076,
       "reason": "low_audience",
-      "rank_flat": 68,
-      "rank_eb": 191,
-      "rank_delta": -123
+      "rank_flat": 66,
+      "rank_eb": 186,
+      "rank_delta": -120
     },
     {
       "mal_id": "1486",
@@ -1126,16 +1126,16 @@
       "members_root": 21314,
       "n_revs": 54,
       "conf": "high",
-      "cqi_flat": 8.6658,
-      "cqi_eb": 8.485,
-      "rev_adj": 0.1824,
+      "cqi_flat": 8.6588,
+      "cqi_eb": 8.477,
+      "rev_adj": 0.1834,
       "rev_adj_eb": 0.0016,
       "w_eb": 0.009,
-      "shift": -0.1808,
+      "shift": -0.1818,
       "reason": "low_audience",
-      "rank_flat": 82,
-      "rank_eb": 179,
-      "rank_delta": -97
+      "rank_flat": 87,
+      "rank_eb": 190,
+      "rank_delta": -103
     },
     {
       "mal_id": "139",
@@ -1145,15 +1145,15 @@
       "members_root": 29163,
       "n_revs": 9,
       "conf": "medium",
-      "cqi_flat": 8.5876,
-      "cqi_eb": 8.696,
-      "rev_adj": -0.1111,
+      "cqi_flat": 8.5768,
+      "cqi_eb": 8.684,
+      "rev_adj": -0.1099,
       "rev_adj_eb": -0.0027,
       "w_eb": 0.025,
-      "shift": 0.1084,
+      "shift": 0.1072,
       "reason": "low_audience",
-      "rank_flat": 140,
-      "rank_eb": 47,
+      "rank_flat": 144,
+      "rank_eb": 51,
       "rank_delta": 93
     },
     {
@@ -1164,16 +1164,16 @@
       "members_root": 25838,
       "n_revs": 13,
       "conf": "high",
-      "cqi_flat": 8.6918,
-      "cqi_eb": 8.51,
+      "cqi_flat": 8.6908,
+      "cqi_eb": 8.509,
       "rev_adj": 0.185,
       "rev_adj_eb": 0.0032,
       "w_eb": 0.017,
       "shift": -0.1818,
       "reason": "low_audience",
-      "rank_flat": 63,
+      "rank_flat": 64,
       "rank_eb": 152,
-      "rank_delta": -89
+      "rank_delta": -88
     },
     {
       "mal_id": "6421",
@@ -1191,8 +1191,8 @@
       "shift": 0.0752,
       "reason": "low_audience",
       "rank_flat": 139,
-      "rank_eb": 57,
-      "rank_delta": 82
+      "rank_eb": 55,
+      "rank_delta": 84
     },
     {
       "mal_id": "82",
@@ -1209,9 +1209,28 @@
       "w_eb": 0.012,
       "shift": -0.1538,
       "reason": "low_audience",
-      "rank_flat": 73,
-      "rank_eb": 137,
+      "rank_flat": 71,
+      "rank_eb": 135,
       "rank_delta": -64
+    },
+    {
+      "mal_id": "427",
+      "en": "Kaleido Star",
+      "ru": "Огни Пёстрой арены",
+      "year": 2003,
+      "members_root": 19073,
+      "n_revs": 43,
+      "conf": "high",
+      "cqi_flat": 8.7258,
+      "cqi_eb": 8.55,
+      "rev_adj": 0.1768,
+      "rev_adj_eb": 0.001,
+      "w_eb": 0.005,
+      "shift": -0.1758,
+      "reason": "low_audience",
+      "rank_flat": 56,
+      "rank_eb": 117,
+      "rank_delta": -61
     },
     {
       "mal_id": "353",
@@ -1228,9 +1247,9 @@
       "w_eb": 0.0,
       "shift": -0.1531,
       "reason": "low_audience",
-      "rank_flat": 64,
-      "rank_eb": 125,
-      "rank_delta": -61
+      "rank_flat": 63,
+      "rank_eb": 123,
+      "rank_delta": -60
     },
     {
       "mal_id": "329",
@@ -1247,28 +1266,9 @@
       "w_eb": 0.138,
       "shift": 0.0104,
       "reason": "low_audience",
-      "rank_flat": 152,
+      "rank_flat": 151,
       "rank_eb": 97,
-      "rank_delta": 55
-    },
-    {
-      "mal_id": "427",
-      "en": "Kaleido Star",
-      "ru": "Огни Пёстрой арены",
-      "year": 2003,
-      "members_root": 19073,
-      "n_revs": 43,
-      "conf": "high",
-      "cqi_flat": 8.7337,
-      "cqi_eb": 8.559,
-      "rev_adj": 0.1756,
-      "rev_adj_eb": 0.0009,
-      "w_eb": 0.005,
-      "shift": -0.1747,
-      "reason": "low_audience",
-      "rank_flat": 55,
-      "rank_eb": 109,
-      "rank_delta": -54
+      "rank_delta": 54
     },
     {
       "mal_id": "6114",
@@ -1278,16 +1278,16 @@
       "members_root": 91841,
       "n_revs": 120,
       "conf": "high",
-      "cqi_flat": 8.6704,
-      "cqi_eb": 8.53,
+      "cqi_flat": 8.6694,
+      "cqi_eb": 8.529,
       "rev_adj": 0.1796,
       "rev_adj_eb": 0.0392,
       "w_eb": 0.218,
       "shift": -0.1404,
       "reason": "low_audience",
       "rank_flat": 79,
-      "rank_eb": 132,
-      "rank_delta": -53
+      "rank_eb": 131,
+      "rank_delta": -52
     },
     {
       "mal_id": "1065",
@@ -1297,16 +1297,35 @@
       "members_root": 12821,
       "n_revs": 23,
       "conf": "high",
-      "cqi_flat": 8.6797,
-      "cqi_eb": 8.538,
+      "cqi_flat": 8.6787,
+      "cqi_eb": 8.537,
       "rev_adj": 0.1417,
       "rev_adj_eb": 0.0,
       "w_eb": 0.0,
       "shift": -0.1417,
       "reason": "low_audience",
-      "rank_flat": 74,
+      "rank_flat": 73,
       "rank_eb": 124,
-      "rank_delta": -50
+      "rank_delta": -51
+    },
+    {
+      "mal_id": "9996",
+      "en": "Hyouge Mono",
+      "ru": "Чудные вещи",
+      "year": 2011,
+      "members_root": 11235,
+      "n_revs": 16,
+      "conf": "high",
+      "cqi_flat": 8.653,
+      "cqi_eb": 8.523,
+      "rev_adj": 0.13,
+      "rev_adj_eb": 0.0,
+      "w_eb": 0.0,
+      "shift": -0.13,
+      "reason": "low_audience",
+      "rank_flat": 89,
+      "rank_eb": 136,
+      "rank_delta": -47
     },
     {
       "mal_id": "50250",
@@ -1323,28 +1342,9 @@
       "w_eb": 0.001,
       "shift": 0.0467,
       "reason": "low_audience",
-      "rank_flat": 97,
-      "rank_eb": 48,
-      "rank_delta": 49
-    },
-    {
-      "mal_id": "9996",
-      "en": "Hyouge Mono",
-      "ru": "Чудные вещи",
-      "year": 2011,
-      "members_root": 11235,
-      "n_revs": 16,
-      "conf": "high",
-      "cqi_flat": 8.6554,
-      "cqi_eb": 8.526,
-      "rev_adj": 0.1294,
-      "rev_adj_eb": 0.0,
-      "w_eb": 0.0,
-      "shift": -0.1294,
-      "reason": "low_audience",
-      "rank_flat": 89,
-      "rank_eb": 136,
-      "rank_delta": -47
+      "rank_flat": 94,
+      "rank_eb": 47,
+      "rank_delta": 47
     },
     {
       "mal_id": "50183",
@@ -1354,15 +1354,15 @@
       "members_root": 25912,
       "n_revs": 20,
       "conf": "high",
-      "cqi_flat": 8.6487,
-      "cqi_eb": 8.522,
-      "rev_adj": 0.1289,
-      "rev_adj_eb": 0.0022,
+      "cqi_flat": 8.6428,
+      "cqi_eb": 8.515,
+      "rev_adj": 0.1301,
+      "rev_adj_eb": 0.0023,
       "w_eb": 0.017,
-      "shift": -0.1267,
+      "shift": -0.1278,
       "reason": "low_audience",
-      "rank_flat": 94,
-      "rank_eb": 138,
+      "rank_flat": 98,
+      "rank_eb": 142,
       "rank_delta": -44
     },
     {
@@ -1380,8 +1380,8 @@
       "w_eb": 0.946,
       "shift": -0.0065,
       "reason": "balanced",
-      "rank_flat": 135,
-      "rank_eb": 92,
+      "rank_flat": 134,
+      "rank_eb": 91,
       "rank_delta": 43
     },
     {
@@ -1399,9 +1399,9 @@
       "w_eb": 0.878,
       "shift": -0.0004,
       "reason": "balanced",
-      "rank_flat": 129,
+      "rank_flat": 130,
       "rank_eb": 87,
-      "rank_delta": 42
+      "rank_delta": 43
     },
     {
       "mal_id": "4224",
@@ -1418,9 +1418,28 @@
       "w_eb": 1.0,
       "shift": 0.0,
       "reason": "balanced",
-      "rank_flat": 130,
+      "rank_flat": 131,
       "rank_eb": 88,
-      "rank_delta": 42
+      "rank_delta": 43
+    },
+    {
+      "mal_id": "4772",
+      "en": "ARIA The ORIGINATION: That Little Secret Place...",
+      "ru": "Ария: Происхождение — В маленьком секретном месте...",
+      "year": 2008,
+      "members_root": 7701,
+      "n_revs": 2,
+      "conf": "medium",
+      "cqi_flat": 8.6377,
+      "cqi_eb": 8.649,
+      "rev_adj": -0.0113,
+      "rev_adj_eb": 0.0,
+      "w_eb": 0.0,
+      "shift": 0.0113,
+      "reason": "low_audience",
+      "rank_flat": 105,
+      "rank_eb": 64,
+      "rank_delta": 41
     },
     {
       "mal_id": "28851",
@@ -1461,25 +1480,6 @@
       "rank_delta": 41
     },
     {
-      "mal_id": "4772",
-      "en": "ARIA The ORIGINATION: That Little Secret Place...",
-      "ru": "Ария: Происхождение — В маленьком секретном месте...",
-      "year": 2008,
-      "members_root": 7701,
-      "n_revs": 2,
-      "conf": "medium",
-      "cqi_flat": 8.6377,
-      "cqi_eb": 8.649,
-      "rev_adj": -0.0113,
-      "rev_adj_eb": 0.0,
-      "w_eb": 0.0,
-      "shift": 0.0113,
-      "reason": "low_audience",
-      "rank_flat": 105,
-      "rank_eb": 65,
-      "rank_delta": 40
-    },
-    {
       "mal_id": "16498",
       "en": "Attack on Titan",
       "ru": "Атака титанов",
@@ -1499,23 +1499,23 @@
       "rank_delta": 40
     },
     {
-      "mal_id": "57555",
-      "en": "Chainsaw Man – The Movie: Reze Arc",
-      "ru": "Человек-бензопила: Арка Резе",
-      "year": 2025,
-      "members_root": 663454,
-      "n_revs": 20,
+      "mal_id": "486",
+      "en": "Kino's Journey",
+      "ru": "Путешествие Кино: Прекрасный мир",
+      "year": 2003,
+      "members_root": 98309,
+      "n_revs": 100,
       "conf": "high",
-      "cqi_flat": 8.619,
-      "cqi_eb": 8.619,
-      "rev_adj": 0.0049,
-      "rev_adj_eb": 0.0049,
-      "w_eb": 1.0,
-      "shift": 0.0,
-      "reason": "fresh_release",
-      "rank_flat": 117,
-      "rank_eb": 78,
-      "rank_delta": 39
+      "cqi_flat": 8.6825,
+      "cqi_eb": 8.559,
+      "rev_adj": 0.1623,
+      "rev_adj_eb": 0.0388,
+      "w_eb": 0.239,
+      "shift": -0.1235,
+      "reason": "low_audience",
+      "rank_flat": 68,
+      "rank_eb": 107,
+      "rank_delta": -39
     }
   ]
 }

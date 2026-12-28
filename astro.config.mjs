@@ -382,6 +382,16 @@ function optimizeDistAssets() {
           if (fs.existsSync(rBiasDist)) {
             fs.copyFileSync(rBiasDist, path.join(apiDir, 'reading-mal-sort-bias.json'));
           }
+          for (const [srcName, dstName] of [
+            ['spring_2027_predictions_t0.json', 'spring-2027-predictions.json'],
+            ['conformal_calibration_report.json', 'conformal-calibration.json'],
+            ['absa_disagreement_root_cause.json', 'absa-disagreement-root-cause.json'],
+          ]) {
+            const pSrc = path.join(distDir, 'data', srcName);
+            if (fs.existsSync(pSrc)) {
+              fs.copyFileSync(pSrc, path.join(apiDir, dstName));
+            }
+          }
           if (fs.existsSync(rCatDist)) {
             fs.copyFileSync(rCatDist, path.join(apiDir, 'reading.json'));
           }
@@ -463,6 +473,9 @@ function optimizeDistAssets() {
               '/api/v1/reading-reaction-weights.json': { get: { summary: 'Empirical audit of 7-bucket MAL reaction weighting schemes on Reading Edition', responses: { '200': { description: 'JSON Reading reaction weights report' } } } },
               '/api/v1/reading-mal-sort-bias.json': { get: { summary: 'MAL sort=suggested vs sort=newest bias audit on Reading Edition capped titles', responses: { '200': { description: 'JSON Reading sort bias report' } } } },
               '/api/v1/reading-rev-ablation.json': { get: { summary: '2000x paired bootstrap ablation for EB-shrunk rev_adj on Reading Edition', responses: { '200': { description: 'JSON Reading rev_adj ablation report' } } } },
+              '/api/v1/spring-2027-predictions.json': { get: { summary: 'Immutable SHA-256 frozen Spring 2027 pre-season t0 forecast (40 titles)', responses: { '200': { description: 'JSON Spring 2027 t0 forecast' } } } },
+              '/api/v1/conformal-calibration.json': { get: { summary: '5-fold OOF split-conformal coverage calibration audit (West z vs East z)', responses: { '200': { description: 'JSON conformal calibration report' } } } },
+              '/api/v1/absa-disagreement-root-cause.json': { get: { summary: 'Root-cause audit of Qwen vs Gemini blind ABSA disagreement across Anime and Reading', responses: { '200': { description: 'JSON disagreement root-cause report' } } } },
               '/api/v1/reading.csv': { get: { summary: 'Reading Edition flat UTF-8 CSV table (1,019 rows)', responses: { '200': { description: 'text/csv dataset' } } } },
               '/api/v1/reading.parquet': { get: { summary: 'Reading Edition Apache Parquet dataset (1,019 rows)', responses: { '200': { description: 'Apache Parquet binary' } } } },
               '/api/v1/winter-2027-lookup.json': { get: { summary: 'Compact Winter 2027 pre-season forecast lookup (t0 & v2 EB) keyed by MAL/AniList ID', responses: { '200': { description: 'JSON lookup map' } } } },
@@ -515,6 +528,55 @@ function optimizeDistAssets() {
         if (fs.existsSync(distCatIdx)) {
           fs.unlinkSync(distCatIdx);
           console.log('[optimizeDistAssets] Excluded build-time catalog_index.json from dist/data/.');
+        }
+
+        // Emit slim minified collections_lite/*.json for fast dashboard switching (modal-only fields hydrate lazily via /api/v1/anime/{id}.json)
+        const distCollDir = path.join(distDir, 'data', 'collections');
+        const distCollLiteDir = path.join(distDir, 'data', 'collections_lite');
+        if (fs.existsSync(distCollDir)) {
+          fs.mkdirSync(distCollLiteDir, { recursive: true });
+          const STRIP_KEYS = [
+            'shap',
+            'multicultural_quotes',
+            'score_histogram',
+            'bimodality',
+            'conformal_prediction',
+            'strategy_proof',
+            'pros',
+            'cons',
+            'similar_to',
+            'aspect_mentions',
+            'aspect_confidence',
+            'raw_reviews',
+            'reviews',
+          ];
+          let rawBytes = 0;
+          let liteBytes = 0;
+          let liteCount = 0;
+          for (const fname of fs.readdirSync(distCollDir)) {
+            if (!fname.endsWith('.json')) continue;
+            const fullPath = path.join(distCollDir, fname);
+            const rawBuf = fs.readFileSync(fullPath);
+            rawBytes += rawBuf.length;
+            const parsed = JSON.parse(rawBuf.toString('utf-8'));
+            if (!Array.isArray(parsed)) continue;
+            const slim = parsed.map((row) => {
+              if (!row || typeof row !== 'object') return row;
+              const copy = { ...row };
+              for (const k of STRIP_KEYS) delete copy[k];
+              return copy;
+            });
+            const outStr = JSON.stringify(slim);
+            liteBytes += Buffer.byteLength(outStr, 'utf-8');
+            fs.writeFileSync(path.join(distCollLiteDir, fname), outStr, 'utf-8');
+            liteCount += 1;
+          }
+          if (liteCount > 0 && rawBytes > 0) {
+            const pct = (((rawBytes - liteBytes) / rawBytes) * 100).toFixed(1);
+            console.log(
+              `[optimizeDistAssets] Emitted ${liteCount} collections_lite/*.json (${(rawBytes / 1048576).toFixed(2)} MB -> ${(liteBytes / 1048576).toFixed(2)} MB, -${pct}%).`
+            );
+          }
         }
 
         // Generate 1200x630 OpenGraph JPEG cards into dist/og/ (skippable via SKIP_OG=1 for intermediate subpath QA builds)

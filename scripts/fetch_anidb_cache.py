@@ -1,8 +1,9 @@
 """
 Polite, resumable AniDB HTTP API fetcher using the registered client `animetop` (v1).
 Maps MAL IDs -> AniDB IDs via Fribb/anime-lists and caches permanent/temporary ratings
-into data/anidb_cache.json with a strict >= 2.4s delay per request.
-Stops immediately on any AniDB ban/error code (500/555).
+into data/anidb_cache.json with a strict >= 4.0s delay + random jitter per request and
+per-`anidb_id` deduplication so the same anime ID is never queried twice within 24h.
+Stops immediately on any AniDB ban/error code (500/501/503/504/555).
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ import glob
 import gzip
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -23,7 +25,10 @@ CACHE_PATH = os.path.join(BASE_DIR, "data", "anidb_cache.json")
 FRIBB_URL = "https://raw.githubusercontent.com/Fribb/anime-lists/master/anime-list-mini.json"
 CLIENT_NAME = os.environ.get("ANIDB_CLIENT", "animetop")
 CLIENT_VER = os.environ.get("ANIDB_CLIENT_VER", "1")
-DELAY_SECONDS = 2.4
+DELAY_SECONDS = 4.5
+JITTER_SECONDS = 1.5
+MIN_DELAY_SECONDS = 4.0
+DEFAULT_LIMIT = 100
 
 
 def _load_json(path: str, default: Any) -> Any:
@@ -127,24 +132,66 @@ def _fetch_one(aid: int) -> tuple[str, Optional[str]]:
     return "OK", text
 
 
+def filter_pending_targets(
+    targets: List[Dict[str, Any]],
+    mapping: Dict[int, int],
+    cache: Dict[str, Any],
+    limit: int = 0,
+) -> List[Dict[str, Any]]:
+    """Return uncached targets while deduplicating AniDB IDs already cached or queued."""
+    seen_aids: set[int] = {
+        int(v["anidb_id"])
+        for v in cache.values()
+        if isinstance(v, dict) and str(v.get("anidb_id", "")).isdigit()
+    }
+    pending: List[Dict[str, Any]] = []
+    for t in targets:
+        mid = int(t["mal_id"])
+        if str(mid) in cache or mid not in mapping:
+            continue
+        aid = int(mapping[mid])
+        if aid in seen_aids:
+            continue
+        seen_aids.add(aid)
+        pending.append(t)
+        if limit > 0 and len(pending) >= limit:
+            break
+    return pending
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--limit", type=int, default=0, help="Max new requests (0 = all missing)")
-    parser.add_argument("--delay", type=float, default=DELAY_SECONDS, help="Min seconds between requests (>= 2.2)")
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=DEFAULT_LIMIT,
+        help="Max new requests per run (default 100 safe daily cap; 0 = all missing)",
+    )
+    parser.add_argument(
+        "--delay",
+        type=float,
+        default=DELAY_SECONDS,
+        help=f"Min seconds between requests (>= {MIN_DELAY_SECONDS:.1f})",
+    )
+    parser.add_argument(
+        "--jitter",
+        type=float,
+        default=JITTER_SECONDS,
+        help="Extra random uniform jitter in seconds (0..jitter)",
+    )
     args = parser.parse_args()
-    delay = max(2.2, float(args.delay))
+    delay = max(MIN_DELAY_SECONDS, float(args.delay))
+    jitter = max(0.0, float(args.jitter))
 
     cache: Dict[str, Any] = _load_json(CACHE_PATH, {})
     mapping = _load_mal_to_anidb()
     targets = _collect_target_items()
     print(f"Loaded {len(mapping)} MAL->AniDB mappings, {len(targets)} target titles, {len(cache)} already cached.")
 
-    pending = [t for t in targets if str(t["mal_id"]) not in cache and t["mal_id"] in mapping]
-    if args.limit > 0:
-        pending = pending[: args.limit]
-    print(f"Fetching {len(pending)} new AniDB entries (delay={delay:.1f}s)...")
+    pending = filter_pending_targets(targets, mapping, cache, limit=max(0, args.limit))
+    print(f"Fetching {len(pending)} new AniDB entries (delay={delay:.1f}s + 0..{jitter:.1f}s jitter, unique aids)...")
 
     fetched_ok = 0
     for idx, t in enumerate(pending, 1):
@@ -180,8 +227,9 @@ def main() -> None:
             _save_cache(cache)
 
         elapsed = time.monotonic() - t0
-        if idx < len(pending) and elapsed < delay:
-            time.sleep(delay - elapsed)
+        target_wait = delay + (random.uniform(0.0, jitter) if jitter > 0 else 0.0)
+        if idx < len(pending) and elapsed < target_wait:
+            time.sleep(target_wait - elapsed)
 
     _save_cache(cache)
     valid = sum(1 for v in cache.values() if isinstance(v, dict) and float(v.get("score") or 0) > 0 and int(v.get("votes") or 0) >= 20)
