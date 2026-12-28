@@ -105,7 +105,7 @@
     </div>
 
     <div class="relative overflow-x-auto">
-      <svg viewBox="0 0 600 310" class="w-full min-w-[420px] max-w-4xl mx-auto block" role="img" aria-label={isEn ? 'Source CQI vs Anime CQI scatter plot' : 'Точечный график Source CQI vs Anime CQI'}>
+      <svg viewBox="0 0 600 310" class="w-full min-w-[420px] max-w-4xl mx-auto block" role="group" aria-label={isEn ? 'Source CQI vs Anime CQI scatter plot' : 'Точечный график Source CQI vs Anime CQI'}>
         <!-- Masterpiece zone >= 8.2 -->
         <rect x={sx(8.2)} y={sy(maxV)} width={sx(maxV) - sx(8.2)} height={sy(8.2) - sy(maxV)} fill="rgba(251,191,36,0.08)" stroke="rgba(251,191,36,0.25)" stroke-dasharray="3 3" />
         <line x1="48" y1="32" x2="48" y2="270" stroke="#334155" stroke-width="1" />

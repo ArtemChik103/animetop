@@ -33,9 +33,11 @@ def test_spring_2027_t0_sha256_integrity() -> None:
     pub = PUB / "spring_2027_predictions_t0.json"
     ev = json.loads((PUB / "spring_2027_eval_report.json").read_text(encoding="utf-8"))
     assert frozen.exists() and pub.exists()
-    digest = hashlib.sha256(frozen.read_bytes()).hexdigest()
+    frozen_lf = frozen.read_bytes().replace(b"\r\n", b"\n")
+    pub_lf = pub.read_bytes().replace(b"\r\n", b"\n")
+    digest = hashlib.sha256(frozen_lf).hexdigest()
     assert digest == ev["sha256"]
-    assert hashlib.sha256(pub.read_bytes()).hexdigest() == digest
+    assert hashlib.sha256(pub_lf).hexdigest() == digest
     assert ev["predicted_titles"] >= 35
 
 

@@ -27,7 +27,8 @@ OUT_EVAL = BASE_DIR / "public" / "data" / "spring_2027_eval_report.json"
 
 def _sha256_file(path: Path) -> str:
     h = hashlib.sha256()
-    h.update(path.read_bytes())
+    # Canonical LF bytes keep the frozen checksum identical on Windows CRLF and Linux LF checkouts.
+    h.update(path.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 
