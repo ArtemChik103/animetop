@@ -244,7 +244,7 @@
                     </div>
                     <button
                       type="button"
-                      class="block max-w-full font-bold text-slate-100 group-hover:text-indigo-300 transition truncate cursor-pointer text-xs sm:text-sm text-left bg-transparent border-0 p-0"
+                      class="block max-w-full min-h-[24px] py-0.5 font-bold text-slate-100 group-hover:text-indigo-300 transition truncate cursor-pointer text-xs sm:text-sm text-left bg-transparent border-0 px-0"
                       onclick={() => onSelectAnime && onSelectAnime(item)}
                       title={item.en}
                     >

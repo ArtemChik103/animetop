@@ -85,18 +85,18 @@
 
   {#if rankDiff && (topRisers.length > 0 || topFallers.length > 0)}
     <div class="mt-2 sm:mt-3 pt-2 sm:pt-2.5 border-t border-slate-800/70 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono">
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
-        <a href={`${basePrefix}${lp}/movers/`} class="font-semibold text-slate-400 hover:text-indigo-300 whitespace-nowrap">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 min-w-0">
+        <a href={`${basePrefix}${lp}/movers/`} class="inline-flex items-center min-h-[24px] font-semibold text-slate-400 hover:text-indigo-300 whitespace-nowrap">
           {tr(lang, 'weeklyMovers')} ({rankDiff.updated_at})
         </a>
         {#each topRisers as mv}
-          <a href={`${basePrefix}${lp}/anime/${mv.mal_id}/`} class="text-emerald-400 hover:underline truncate max-w-[180px]">↑{mv.rank_delta} {mv.en}</a>
+          <a href={`${basePrefix}${lp}/anime/${mv.mal_id}/`} class="inline-flex items-center min-h-[24px] text-emerald-400 hover:underline truncate max-w-[180px]">↑{mv.rank_delta} {mv.en}</a>
         {/each}
         {#each topFallers as mv}
-          <a href={`${basePrefix}${lp}/anime/${mv.mal_id}/`} class="text-rose-400 hover:underline truncate max-w-[180px]">↓{Math.abs(mv.rank_delta)} {mv.en}</a>
+          <a href={`${basePrefix}${lp}/anime/${mv.mal_id}/`} class="inline-flex items-center min-h-[24px] text-rose-400 hover:underline truncate max-w-[180px]">↓{Math.abs(mv.rank_delta)} {mv.en}</a>
         {/each}
       </div>
-      <a href={`${basePrefix}${lp}/movers/`} class="text-indigo-300 hover:underline font-sans font-semibold whitespace-nowrap">
+      <a href={`${basePrefix}${lp}/movers/`} class="inline-flex items-center min-h-[24px] text-indigo-300 hover:underline font-sans font-semibold whitespace-nowrap">
         {lang === 'en' ? 'All movers' : 'Все сдвиги'}
       </a>
     </div>
