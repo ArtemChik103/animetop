@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+
   interface DisagreeRow {
     id: string;
     corpus: 'anime' | 'reading';
@@ -13,12 +15,44 @@
   let {
     rows = [],
     lang = 'ru',
+    basePrefix = '',
   }: {
-    rows: DisagreeRow[];
+    rows?: DisagreeRow[];
     lang?: 'ru' | 'en';
+    basePrefix?: string;
   } = $props();
 
   const isEn = $derived(lang === 'en');
+  const lp = $derived(isEn ? '/en' : '');
+  let loadedRows = $state<DisagreeRow[]>([]);
+  let loading = $state(false);
+  const allRows = $derived(rows.length > 0 ? rows : loadedRows);
+
+  onMount(async () => {
+    if (rows.length > 0) return;
+    loading = true;
+    try {
+      const res = await fetch(`${basePrefix}/data/disagreement_explorer_data.json`);
+      if (res.ok) {
+        const raw = await res.json();
+        if (Array.isArray(raw)) {
+          loadedRows = raw.map((d) => ({
+            id: String(d.id),
+            corpus: d.c === 'r' ? 'reading' : 'anime',
+            en: String(d.en || d.id),
+            sub: String(d.sub || ''),
+            year: d.y != null ? Number(d.y) : null,
+            mae: Number(d.mae || 0),
+            cqi: Number(d.cqi || 0),
+            href: `${basePrefix}${lp}/${d.c === 'r' ? 'reading' : 'anime'}/${d.id}/`,
+          }));
+        }
+      }
+    } finally {
+      loading = false;
+    }
+  });
+
   let corpus = $state<'all' | 'anime' | 'reading'>('all');
   let minMae = $state<number>(0.85);
   let decade = $state<string>('all');
@@ -27,7 +61,7 @@
 
   const filtered = $derived.by(() => {
     const q = query.trim().toLowerCase();
-    const out = rows.filter((r) => {
+    const out = allRows.filter((r) => {
       if (corpus !== 'all' && r.corpus !== corpus) return false;
       if (r.mae < minMae) return false;
       if (decade !== 'all') {
@@ -40,8 +74,8 @@
     return out.sort((a, b) => (sortDir === 'desc' ? b.mae - a.mae : a.mae - b.mae)).slice(0, 40);
   });
 
-  const animeCount = $derived(rows.filter((r) => r.corpus === 'anime').length);
-  const readingCount = $derived(rows.filter((r) => r.corpus === 'reading').length);
+  const animeCount = $derived(allRows.filter((r) => r.corpus === 'anime').length);
+  const readingCount = $derived(allRows.filter((r) => r.corpus === 'reading').length);
 </script>
 
 <section id="disagreement-explorer" class="rounded-2xl border border-rose-800/50 bg-slate-900/90 p-5 sm:p-6 shadow-xl space-y-4">
@@ -52,8 +86,8 @@
       </h2>
       <p class="text-xs text-slate-400 mt-0.5">
         {isEn
-          ? `Filter ${rows.length} blind-paired titles (Anime: ${animeCount}, Reading: ${readingCount}) by corpus, decade, and minimum per-title MAE.`
-          : `Фильтр по ${rows.length} слепым парам (Anime: ${animeCount}, Reading: ${readingCount}): корпус, декада и порог MAE.`}
+          ? (loading ? 'Loading blind-paired disagreement dataset…' : `Filter ${allRows.length} blind-paired titles (Anime: ${animeCount}, Reading: ${readingCount}) by corpus, decade, and minimum per-title MAE.`)
+          : (loading ? 'Загружаю слепые пары расхождений…' : `Фильтр по ${allRows.length} слепым парам (Anime: ${animeCount}, Reading: ${readingCount}): корпус, декада и порог MAE.`)}
       </p>
     </div>
     <button
@@ -71,7 +105,7 @@
       aria-label={isEn ? 'Corpus filter' : 'Корпус'}
       class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-slate-200"
     >
-      <option value="all">{isEn ? `All (${rows.length})` : `Все (${rows.length})`}</option>
+      <option value="all">{isEn ? `All (${allRows.length})` : `Все (${allRows.length})`}</option>
       <option value="anime">Anime ({animeCount})</option>
       <option value="reading">Reading ({readingCount})</option>
     </select>

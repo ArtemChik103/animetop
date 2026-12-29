@@ -1,0 +1,151 @@
+{
+  "slices": [
+    {
+      "slice": "ALL_DISPUTES",
+      "n_arbitrated": 306,
+      "votes": {
+        "gemini": 177,
+        "qwen": 127,
+        "tie": 2
+      },
+      "vs_rev_adj": {
+        "n": 306,
+        "rho_2m_mean": 0.0436,
+        "rho_3m_median": 0.1455,
+        "rho_arbiter": 0.1508
+      },
+      "vs_east_z": {
+        "n": 288,
+        "rho_2m_mean": 0.3952,
+        "rho_3m_median": 0.2232,
+        "rho_arbiter": 0.0754
+      }
+    },
+    {
+      "slice": "Horror",
+      "n_arbitrated": 24,
+      "votes": {
+        "gemini": 12,
+        "qwen": 11,
+        "tie": 1
+      },
+      "vs_rev_adj": {
+        "n": 24,
+        "rho_2m_mean": 0.1229,
+        "rho_3m_median": 0.2202,
+        "rho_arbiter": 0.1385
+      },
+      "vs_east_z": {
+        "n": 23,
+        "rho_2m_mean": 0.5368,
+        "rho_3m_median": 0.3883,
+        "rho_arbiter": 0.0663
+      }
+    },
+    {
+      "slice": "Ecchi",
+      "n_arbitrated": 27,
+      "votes": {
+        "gemini": 17,
+        "qwen": 9,
+        "tie": 1
+      },
+      "vs_rev_adj": {
+        "n": 27,
+        "rho_2m_mean": -0.3449,
+        "rho_3m_median": 0.1339,
+        "rho_arbiter": 0.2766
+      },
+      "vs_east_z": {
+        "n": 24,
+        "rho_2m_mean": 0.4965,
+        "rho_3m_median": 0.2058,
+        "rho_arbiter": -0.0416
+      }
+    },
+    {
+      "slice": "Mecha",
+      "n_arbitrated": 40,
+      "votes": {
+        "gemini": 21,
+        "qwen": 18,
+        "tie": 1
+      },
+      "vs_rev_adj": {
+        "n": 40,
+        "rho_2m_mean": 0.1829,
+        "rho_3m_median": 0.2414,
+        "rho_arbiter": 0.2715
+      },
+      "vs_east_z": {
+        "n": 37,
+        "rho_2m_mean": 0.6941,
+        "rho_3m_median": 0.4798,
+        "rho_arbiter": 0.2101
+      }
+    },
+    {
+      "slice": "Action",
+      "n_arbitrated": 144,
+      "votes": {
+        "gemini": 76,
+        "qwen": 66,
+        "tie": 2
+      },
+      "vs_rev_adj": {
+        "n": 144,
+        "rho_2m_mean": 0.0142,
+        "rho_3m_median": 0.1552,
+        "rho_arbiter": 0.1666
+      },
+      "vs_east_z": {
+        "n": 134,
+        "rho_2m_mean": 0.437,
+        "rho_3m_median": 0.1696,
+        "rho_arbiter": 0.0039
+      }
+    },
+    {
+      "slice": "2020s",
+      "n_arbitrated": 73,
+      "votes": {
+        "gemini": 50,
+        "qwen": 22,
+        "tie": 1
+      },
+      "vs_rev_adj": {
+        "n": 73,
+        "rho_2m_mean": 0.1187,
+        "rho_3m_median": 0.2628,
+        "rho_arbiter": 0.2245
+      },
+      "vs_east_z": {
+        "n": 70,
+        "rho_2m_mean": 0.1916,
+        "rho_3m_median": 0.0183,
+        "rho_arbiter": -0.004
+      }
+    },
+    {
+      "slice": "Pre-2010",
+      "n_arbitrated": 164,
+      "votes": {
+        "gemini": 93,
+        "qwen": 70,
+        "tie": 1
+      },
+      "vs_rev_adj": {
+        "n": 164,
+        "rho_2m_mean": 0.1607,
+        "rho_3m_median": 0.106,
+        "rho_arbiter": -0.0124
+      },
+      "vs_east_z": {
+        "n": 152,
+        "rho_2m_mean": 0.4542,
+        "rho_3m_median": 0.3144,
+        "rho_arbiter": 0.1784
+      }
+    }
+  ]
+}

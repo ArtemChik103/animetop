@@ -114,10 +114,10 @@ def test_extension_card_grid_badges_compare_link_and_disagreement_pill():
       runtime: {{
         sendMessage: async (msg) => {{
           if (msg.type === 'GET_CQI_DATA') {{
-            return {{ ok: true, enabled: true, preset: 'c', lookup: {json.dumps(mock_lookup)}, alLookup: {json.dumps(mock_al)}, eastLookup: {{ bangumi: {{}}, anidb: {{}}, filmarks: {{}} }} }};
+            return {{ ok: true, enabled: true, preset: 'c', lookup: {json.dumps(mock_lookup)}, alLookup: {json.dumps(mock_al)}, eastLookup: {{ bangumi: {{}}, anidb: {{}}, filmarks: {{}} }}, arbLookup: {{ "820": {{ q: 6.2, g: 8.1, a: 7.9, m: "gpt-oss-120b", v: "gemini" }} }} }};
           }}
           if (msg.type === 'GET_DETAIL') {{
-            return {{ ok: true, detail: {{ absa_disagreement: 0.42, absa_models: ['qwen', 'gemini'], genre_z: 1.5, why_loved_en: 'Quiet masterpiece.' }} }};
+            return {{ ok: true, detail: {{ mal_id: String(msg.malId || '820'), absa_disagreement: 0.42, absa_models: ['qwen', 'gemini'], genre_z: 1.5, why_loved_en: 'Quiet masterpiece.' }} }};
           }}
           return {{ ok: false }};
         }}
@@ -164,7 +164,7 @@ def test_extension_card_grid_badges_compare_link_and_disagreement_pill():
         page2.wait_for_function(
             """() => {
                 const h = document.getElementById('animetop-honest-cqi-overlay-host');
-                return h && h.shadowRoot && h.shadowRoot.innerHTML.includes('±0.42') && h.shadowRoot.innerHTML.includes('/versus/?a=820') && h.shadowRoot.innerHTML.includes('HIGH CONF') && h.shadowRoot.innerHTML.includes('/catalog/?backlog=820') && h.shadowRoot.innerHTML.includes('/franchises/');
+                return h && h.shadowRoot && h.shadowRoot.innerHTML.includes('±0.42') && h.shadowRoot.innerHTML.includes('/versus/?a=820') && h.shadowRoot.innerHTML.includes('HIGH CONF') && h.shadowRoot.innerHTML.includes('/catalog/?backlog=820') && h.shadowRoot.innerHTML.includes('/franchises/') && h.shadowRoot.innerHTML.includes('3M Arb → Gemini');
             }""",
             timeout=5000,
         )

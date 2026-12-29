@@ -37,7 +37,7 @@ def _base_canvas(tag: str, title: str, subtitle: str, accent: tuple[int, int, in
         t_font = _font(t_size, True)
     draw.text((64, 98), title, font=t_font, fill=(248, 250, 252))
     draw.text((64, 152), subtitle, font=_font(22), fill=(148, 163, 184))
-    draw.text((64, 608), "AnimeTop Honest CQI v1.40  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
+    draw.text((64, 608), "AnimeTop Honest CQI v1.42  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
     return img, draw
 
 
@@ -175,12 +175,45 @@ def build_cross_corpus_chart() -> None:
     img.save(OUT_DIR / "03_reading_vs_anime_z.png", optimize=True)
 
 
+def build_dispute_odds_chart() -> None:
+    dr = json.loads((BASE_DIR / "public" / "data" / "absa_dispute_rates.json").read_text(encoding="utf-8"))
+    img, draw = _base_canvas(
+        "LLM DISPUTE ODDS RATIOS  •  FISHER EXACT TEST",
+        f"Which Genres & Decades Split Qwen vs Gemini? (Base {dr['baseline_rate_pct']}%)",
+        f"Normalized odds ratio (95% CI, Haldane-Anscombe) across {dr['paired_titles']} blind-paired anime",
+        (168, 85, 247),
+    )
+
+    picked = list(dr["by_genre"][:5]) + [r for r in dr["by_genre"] if r["bucket"] in ("Comedy", "Mahou Shoujo")] + [r for r in dr["by_decade"] if r["bucket"] in ("2020s", "2010s")]
+    x_min, x_max = 0.2, 3.2
+    x0, x1 = 360, 1110
+    sx = lambda v: int(x0 + ((max(x_min, min(x_max, v)) - x_min) / (x_max - x_min)) * (x1 - x0))
+    for tick in (0.5, 1.0, 1.5, 2.0, 2.5, 3.0):
+        tx = sx(tick)
+        draw.line([(tx, 212), (tx, 548)], fill=(148, 163, 184) if tick == 1.0 else (30, 41, 59), width=2 if tick == 1.0 else 1)
+        draw.text((tx - 12, 556), f"{tick:.1f}x", font=_font(15), fill=(148, 163, 184) if tick == 1.0 else (100, 116, 139))
+
+    for i, r in enumerate(picked[:9]):
+        y = 232 + i * 36
+        sig = float(r["p_value"]) < 0.05
+        col = (251, 113, 133) if (sig and r["odds_ratio"] > 1) else (52, 211, 153) if r["odds_ratio"] < 0.85 else (148, 163, 184)
+        lbl = f"{r['bucket']} ({r['rate_pct']}%)" + (" *" if sig else "")
+        draw.text((64, y - 11), lbl, font=_font(19, sig), fill=(248, 250, 252) if sig else (203, 213, 225))
+        draw.line([(sx(r["ci95_low"]), y), (sx(r["ci95_high"]), y)], fill=col, width=4)
+        draw.ellipse([sx(r["odds_ratio"]) - 7, y - 7, sx(r["odds_ratio"]) + 7, y + 7], fill=col)
+        draw.text((sx(r["ci95_high"]) + 10, y - 10), f"OR {r['odds_ratio']:.2f}", font=_font(15, sig), fill=col)
+
+    draw.text((820, 608), "* p < 0.05 (Fisher exact)  •  1.0x = base rate", font=_font(15), fill=(148, 163, 184))
+    img.save(OUT_DIR / "04_dispute_odds_ratios.png", optimize=True)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     build_mal_sort_bias_chart()
     build_arbitration_chart()
     build_cross_corpus_chart()
-    print(f"[OK] Generated 3 release PNG charts in {OUT_DIR}")
+    build_dispute_odds_chart()
+    print(f"[OK] Generated 4 release PNG charts in {OUT_DIR}")
 
 
 if __name__ == "__main__":

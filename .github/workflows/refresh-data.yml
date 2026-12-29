@@ -65,7 +65,9 @@ jobs:
         run: echo "Skipping live AniDB scrape (upstream previously returned 500 banned). Keeping committed cache."
 
       - name: Polite Bangumi backfill (bounded per weekly run)
-        run: python scripts/fetch_bangumi_cache.py --limit 30 || true
+        run: |
+          python scripts/backfill_priority_gaps.py --limit 20 || true
+          python scripts/fetch_bangumi_cache.py --limit 30 || true
 
       - name: Polite Reading Edition refresh, MangaDex RU & web novel deep enrichment
         run: |
@@ -130,6 +132,11 @@ jobs:
           python scripts/run_eb_vs_curator_audit.py || true
           python scripts/build_v127_science_reports.py || true
           python scripts/generate_svg_badges.py || true
+          python scripts/build_disagreement_explorer_data.py || true
+          python scripts/run_arbitration_slice_audit.py || true
+          python scripts/build_ranking_sensitivity_matrix.py || true
+          python scripts/build_absa_arbitration_list.py || true
+          python scripts/build_absa_dispute_rates.py || true
           python scripts/build_data_health_matrix.py || true
 
       - name: Update weekly rank snapshot, history archive & movers diff

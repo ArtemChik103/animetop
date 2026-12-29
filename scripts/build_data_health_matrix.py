@@ -102,6 +102,8 @@ def main() -> None:
         max_pop_rank_in_top: int | None = None
         tail_headroom: int | None = None
         boundary_truncated = False
+        edge_item_type: str | None = None
+        edge_title: str | None = None
         cand_fname = CANDIDATE_FILE_MAP.get(cid)
         if cand_fname and cid.endswith("-year") and c_cnt and c_cnt > len(items):
             cand_fp = os.path.join(CAND_DIR, cand_fname)
@@ -112,11 +114,17 @@ def main() -> None:
                     key=lambda c: -int(c.get("popularity") or c.get("members") or 0),
                 )
                 pop_idx = {str(c.get("mal_id") or c.get("id")): i + 1 for i, c in enumerate(c_sorted)}
-                matched_ranks = [pop_idx[str(x.get("mal_id") or x.get("id"))] for x in items if str(x.get("mal_id") or x.get("id")) in pop_idx]
-                if matched_ranks:
-                    max_pop_rank_in_top = max(matched_ranks)
+                matched_pairs = [
+                    (pop_idx[str(x.get("mal_id") or x.get("id"))], x)
+                    for x in items
+                    if str(x.get("mal_id") or x.get("id")) in pop_idx
+                ]
+                if matched_pairs:
+                    max_pop_rank_in_top, edge_item = max(matched_pairs, key=lambda pair: pair[0])
                     tail_headroom = int(c_cnt) - max_pop_rank_in_top
                     boundary_truncated = bool(tail_headroom < 20 and not universe_capped)
+                    edge_item_type = str(edge_item.get("format_type") or edge_item.get("format") or "Unknown")
+                    edge_title = str(edge_item.get("en") or "")
             except Exception:
                 pass
         rows.append({
@@ -132,6 +140,8 @@ def main() -> None:
             "max_pop_rank_in_top": max_pop_rank_in_top,
             "tail_headroom": tail_headroom,
             "boundary_truncated": boundary_truncated,
+            "edge_item_type": edge_item_type,
+            "edge_title": edge_title,
             "avg_cqi": round(float(m.get("avg_cqi") or 0.0), 3),
             "obs5_pct": round(100.0 * obs5 / n, 1),
             "bgm_pct": round(100.0 * bgm / n, 1),
@@ -209,6 +219,8 @@ def main() -> None:
             "cands": r["cands"],
             "max_pop_rank_in_top": r["max_pop_rank_in_top"],
             "tail_headroom": r["tail_headroom"],
+            "edge_item_type": r["edge_item_type"],
+            "edge_title": r["edge_title"],
         }
         for r in rows
         if r.get("boundary_truncated")

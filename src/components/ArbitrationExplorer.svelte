@@ -1,7 +1,26 @@
 <script>
-  let { rows = [], disputeRates = null, lang = 'ru', basePrefix = '' } = $props();
+  import { onMount } from 'svelte';
+
+  let { rows = [], disputeRates = null, sliceAudit = null, lang = 'ru', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
   const lp = $derived(isEn ? '/en' : '');
+  let loadedRows = $state(/** @type {any[]} */ ([]));
+  let loading = $state(false);
+  const allRows = $derived(rows.length > 0 ? rows : loadedRows);
+
+  onMount(async () => {
+    if (rows.length > 0) return;
+    loading = true;
+    try {
+      const res = await fetch(`${basePrefix}/data/absa_arbitration_list.json`);
+      if (res.ok) {
+        const raw = await res.json();
+        if (Array.isArray(raw)) loadedRows = raw;
+      }
+    } finally {
+      loading = false;
+    }
+  });
 
   let winner = $state('all'); // 'all' | 'gemini' | 'qwen' | 'tie'
   let sortBy = $state('gap'); // 'gap' | 'cqi' | 'gemini' | 'qwen'
@@ -12,7 +31,7 @@
   // Guess Who Agreed mini-quiz (3 disputes with |Δ| >= 2.0)
   let quizSeed = $state(0);
   let quizAnswers = $state(/** @type {Record<string, string>} */ ({}));
-  const quizPool = $derived(rows.filter((/** @type {any} */ r) => (r.v === 'gemini' || r.v === 'qwen') && Number(r.gap) >= 2.0));
+  const quizPool = $derived(allRows.filter((/** @type {any} */ r) => (r.v === 'gemini' || r.v === 'qwen') && Number(r.gap) >= 2.0));
   const quizItems = $derived.by(() => {
     if (quizPool.length === 0) return [];
     const out = [];
@@ -28,17 +47,17 @@
 
   const counts = $derived.by(() => {
     let g = 0, q = 0, t = 0;
-    for (const r of rows) {
+    for (const r of allRows) {
       if (r.v === 'gemini') g += 1;
       else if (r.v === 'qwen') q += 1;
       else t += 1;
     }
-    return { all: rows.length, gemini: g, qwen: q, tie: t };
+    return { all: allRows.length, gemini: g, qwen: q, tie: t };
   });
 
   const filtered = $derived.by(() => {
     const ql = query.trim().toLowerCase();
-    return rows
+    return allRows
       .filter((/** @type {any} */ r) => {
         if (winner !== 'all' && r.v !== winner) return false;
         if (ql) {
@@ -58,19 +77,20 @@
   const visibleRows = $derived(showAll ? filtered : filtered.slice(0, 24));
 </script>
 
-{#if rows.length > 0}
-  <section id="arbitration-explorer" class="rounded-2xl border border-rose-500/35 bg-slate-900/90 p-5 sm:p-6 shadow-xl space-y-4">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h2 class="text-xl font-black text-white tracking-tight">
-          {isEn ? `3-Model Blind Arbitration Explorer (${rows.length} disputes)` : `Браузер слепого арбитража 3M (${rows.length} споров)`}
-        </h2>
-        <p class="text-xs text-slate-400 mt-0.5">
-          {isEn
+<section id="arbitration-explorer" class="rounded-2xl border border-rose-500/35 bg-slate-900/90 p-5 sm:p-6 shadow-xl space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h2 class="text-xl font-black text-white tracking-tight">
+        {isEn ? `3-Model Blind Arbitration Explorer (${allRows.length || '308'} disputes)` : `Браузер слепого арбитража 3M (${allRows.length || '308'} споров)`}
+      </h2>
+      <p class="text-xs text-slate-400 mt-0.5">
+        {loading
+          ? (isEn ? 'Loading arbitrated disputes…' : 'Загружаю список споров…')
+          : isEn
             ? 'Every |Qwen − Gemini| > 1.5 case arbitrated blind by openai/gpt-oss-120b (fallback gemini-3.1-flash-lite). Filter by winner or sort by gap.'
             : 'Каждый спор |Qwen − Gemini| > 1.5, рассуженный вслепую моделью openai/gpt-oss-120b (резерв gemini-3.1-flash-lite). Фильтр по победителю и сортировка по |Δ|.'}
-        </p>
-      </div>
+      </p>
+    </div>
       <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
         {#each [['all', isEn ? 'All' : 'Все', counts.all], ['gemini', 'Gemini', counts.gemini], ['qwen', 'Qwen', counts.qwen], ['tie', isEn ? 'Tie' : 'Ничья', counts.tie]] as [k, lbl, cnt]}
           <button
@@ -216,5 +236,35 @@
         </div>
       </div>
     {/if}
+    {#if Array.isArray(sliceAudit?.slices) && sliceAudit.slices.length > 0}
+      <div class="border-t border-slate-800 pt-4 space-y-2">
+        <div class="text-xs font-black uppercase tracking-wider text-emerald-300">
+          {isEn ? '2M Mean vs 3M Median Inside High-Dispute Slices' : '2M Среднее vs 3M Медиана внутри спорных срезов'}
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-[11px] font-mono">
+            <thead>
+              <tr class="text-slate-400 border-b border-slate-800 text-left">
+                <th class="py-1 pr-2">Slice</th>
+                <th class="py-1 px-2 text-right">n</th>
+                <th class="py-1 px-2 text-right">Votes (G/Q)</th>
+                <th class="py-1 px-2 text-right">rev_adj 2M → 3M</th>
+                <th class="py-1 pl-2 text-right">east_z 2M → 3M</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/50">
+              {#each sliceAudit.slices as sl}
+                <tr>
+                  <td class="py-1 pr-2 text-slate-100 font-bold">{sl.slice}</td>
+                  <td class="py-1 px-2 text-right text-slate-400">{sl.n_arbitrated}</td>
+                  <td class="py-1 px-2 text-right text-slate-300">{sl.votes.gemini}/{sl.votes.qwen}</td>
+                  <td class="py-1 px-2 text-right text-emerald-300">{sl.vs_rev_adj.rho_2m_mean} → <strong>{sl.vs_rev_adj.rho_3m_median}</strong></td>
+                  <td class="py-1 pl-2 text-right text-cyan-300"><strong>{sl.vs_east_z.rho_2m_mean}</strong> → {sl.vs_east_z.rho_3m_median}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {/if}
   </section>
-{/if}
