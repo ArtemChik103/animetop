@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
 
-  let { rows = [], disputeRates = null, sliceAudit = null, lang = 'ru', basePrefix = '' } = $props();
+  let { rows = [], disputeRates = null, sliceAudit = null, routingOof = null, lang = 'ru', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
   const lp = $derived(isEn ? '/en' : '');
   let loadedRows = $state(/** @type {any[]} */ ([]));
@@ -81,7 +81,7 @@
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
       <h2 class="text-xl font-black text-white tracking-tight">
-        {isEn ? `3-Model Blind Arbitration Explorer (${allRows.length || '308'} disputes)` : `Браузер слепого арбитража 3M (${allRows.length || '308'} споров)`}
+        {isEn ? `3-Model Blind Arbitration Explorer (${allRows.length || '315'} disputes)` : `Браузер слепого арбитража 3M (${allRows.length || '315'} споров)`}
       </h2>
       <p class="text-xs text-slate-400 mt-0.5">
         {loading
@@ -265,6 +265,25 @@
             </tbody>
           </table>
         </div>
+      </div>
+    {/if}
+    {#if routingOof?.splits?.length}
+      <div class="border-t border-slate-800 pt-4 space-y-2 text-[11px] font-mono">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-black uppercase tracking-wider text-indigo-300 font-sans">
+            {isEn ? `5-Fold OOF Regime Routing Audit (n=${routingOof.n_arbitrated_total})` : `5-fold OOF аудит роутинга режимов (n=${routingOof.n_arbitrated_total})`}
+          </span>
+          <span class={`rounded px-2 py-0.5 border font-bold ${routingOof.decision === 'PROMOTE_HYBRID_ROUTING' ? 'border-emerald-500/50 bg-emerald-950/50 text-emerald-300' : 'border-amber-500/50 bg-amber-950/50 text-amber-200'}`}>
+            {routingOof.decision}
+          </span>
+        </div>
+        <p class="font-sans text-xs text-slate-400">{routingOof.rationale}</p>
+        {#if routingOof.cross_target_hybrid_on_east_z}
+          {@const ce = routingOof.cross_target_hybrid_on_east_z}
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2 text-slate-200">
+            {isEn ? 'Cross-target check' : 'Кросс-таргет проверка'} ({ce.policy}) → east_z (n={ce.n}): 2M <strong>{ce.rho_baseline}</strong> → Hybrid <strong class={ce.delta_rho < 0 ? 'text-rose-300' : 'text-emerald-300'}>{ce.rho_candidate}</strong> ({ce.delta_rho >= 0 ? '+' : ''}{ce.delta_rho} [{ce.ci95_low}, {ce.ci95_high}])
+          </div>
+        {/if}
       </div>
     {/if}
   </section>

@@ -1,7 +1,18 @@
 <script>
-  let { items = [], lang = 'ru', basePrefix = '' } = $props();
+  import { onMount } from 'svelte';
+  import { loadReadingLite } from '../utils/readingLiteLoader.js';
+
+  let { items = null, lang = 'ru', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
   const lp = $derived(isEn ? '/en' : '');
+  let loadedItems = $state(/** @type {any[]} */ ([]));
+  const activeItems = $derived(Array.isArray(items) && items.length ? items : loadedItems);
+
+  onMount(async () => {
+    if (!Array.isArray(items) || !items.length) {
+      loadedItems = await loadReadingLite(basePrefix);
+    }
+  });
 
   let quadrant = $state('all'); // 'all' | 'anime_better' | 'both_masterpiece' | 'source_better'
   let category = $state('all');
@@ -9,7 +20,7 @@
   let hovered = $state(/** @type {any} */ (null));
 
   const rawPaired = $derived.by(() =>
-    (Array.isArray(items) ? items : [])
+    activeItems
       .filter((x) => x?.anime_adaptation && x.anime_adaptation.cqi_rank != null && x.cqi_rank != null)
       .map((x) => {
         const src = Number(x.cqi_rank);
@@ -80,7 +91,7 @@
 </script>
 
 {#if paired.length > 0}
-  <section id="source-vs-anime-scatter" class="rounded-3xl border border-slate-800 bg-slate-900/90 p-5 sm:p-6 shadow-2xl space-y-4">
+  <section class="rounded-3xl border border-slate-800 bg-slate-900/90 p-5 sm:p-6 shadow-2xl space-y-4">
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <h2 class="text-lg sm:text-xl font-black text-white tracking-tight">

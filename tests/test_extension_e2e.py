@@ -164,7 +164,7 @@ def test_extension_card_grid_badges_compare_link_and_disagreement_pill():
         page2.wait_for_function(
             """() => {
                 const h = document.getElementById('animetop-honest-cqi-overlay-host');
-                return h && h.shadowRoot && h.shadowRoot.innerHTML.includes('±0.42') && h.shadowRoot.innerHTML.includes('/versus/?a=820') && h.shadowRoot.innerHTML.includes('HIGH CONF') && h.shadowRoot.innerHTML.includes('/catalog/?backlog=820') && h.shadowRoot.innerHTML.includes('/franchises/') && h.shadowRoot.innerHTML.includes('3M Arb → Gemini');
+                return h && h.shadowRoot && h.shadowRoot.innerHTML.includes('±0.42') && h.shadowRoot.innerHTML.includes('/versus/?a=820') && h.shadowRoot.innerHTML.includes('HIGH CONF') && h.shadowRoot.innerHTML.includes('/catalog/?backlog=820') && h.shadowRoot.innerHTML.includes('/franchises/') && h.shadowRoot.innerHTML.includes('3M Arb → Gemini') && h.shadowRoot.innerHTML.includes('#guess-who-agreed');
             }""",
             timeout=5000,
         )

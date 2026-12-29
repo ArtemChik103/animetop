@@ -98,6 +98,25 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
       </span>
     </div>
 
+    <div id="winter-2027-readiness" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <a href="#winter-2027-tracker" class="rounded-2xl border border-indigo-500/35 bg-indigo-950/20 hover:border-indigo-400/60 p-4 transition space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="font-black text-indigo-300 uppercase">{isEn ? 'Winter 2027 • Ready' : 'Зима 2027 • Готовность'}</span>
+          <span class="rounded bg-indigo-950/80 border border-indigo-500/40 px-2 py-0.5 text-[10px] text-indigo-200">{winterEval.predicted_titles || 40} {isEn ? 'locked' : 'зафикс.'}</span>
+        </div>
+        <div class="text-slate-300">{isEn ? 't0 vs Empirical Bayes v2 · starts 2027-01-15' : 't0 vs Empirical Bayes v2 · старт 15.01.2027'}</div>
+        <div class="text-[10px] text-slate-400">SHA-256: {String(winterEval.sha256_t0 || winterEval.sha256 || '').slice(0, 12) || 'locked'}… · {isEn ? 'status' : 'статус'}: {winterEval.status}</div>
+      </a>
+      <a href="#spring-2027-t0" class="rounded-2xl border border-emerald-500/35 bg-emerald-950/20 hover:border-emerald-400/60 p-4 transition space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="font-black text-emerald-300 uppercase">{isEn ? 'Spring 2027 • Frozen t0' : 'Весна 2027 • Заморожен t0'}</span>
+          <span class="rounded bg-emerald-950/80 border border-emerald-500/40 px-2 py-0.5 text-[10px] text-emerald-200">{springEval.predicted_titles} {isEn ? 'locked' : 'зафикс.'}</span>
+        </div>
+        <div class="text-slate-300">{isEn ? 'Multi-season benchmark · LF SHA-256 verified' : 'Мультисезонный бенчмарк · LF SHA-256 проверен'}</div>
+        <div class="text-[10px] text-slate-400">SHA-256: {String(springEval.sha256 || '').slice(0, 12)}… · {springAudit.hashes_match ? 'HASH OK' : 'CHECK'}</div>
+      </a>
+    </div>
+
     <div id="winter-2027-tracker" class="scroll-mt-20">
       <Winter2027Tracker client:load {winterV2} {winterEval} {liveSnapshot} {lang} {basePrefix} />
     </div>

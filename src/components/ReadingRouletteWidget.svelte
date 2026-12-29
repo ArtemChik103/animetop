@@ -1,8 +1,18 @@
 <script>
+  import { onMount } from 'svelte';
   import { handleImageError } from '../utils/imageFallback.js';
+  import { loadReadingLite } from '../utils/readingLiteLoader.js';
 
-  let { items = [], lang = 'ru', basePrefix = '' } = $props();
+  let { items = null, lang = 'ru', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
+  let loadedItems = $state(/** @type {any[]} */ ([]));
+  const activeItems = $derived(Array.isArray(items) && items.length ? items : loadedItems);
+
+  onMount(async () => {
+    if (!Array.isArray(items) || !items.length) {
+      loadedItems = await loadReadingLite(basePrefix);
+    }
+  });
 
   let format = $state('all'); // 'all' | 'manga' | 'light_novel' | 'manhwa' | 'manhua' | 'web_novel'
   let statusPref = $state('all'); // 'all' | 'FINISHED' | 'RELEASING'
@@ -10,7 +20,7 @@
   let seed = $state(0);
 
   const pool = $derived.by(() => {
-    return (items || []).filter((it) => {
+    return activeItems.filter((it) => {
       if (unadaptedOnly && it.anime_adaptation) return false;
       if (format !== 'all' && it.reading_category !== format) return false;
       if (statusPref !== 'all' && it.status !== statusPref) return false;

@@ -36,7 +36,7 @@ test('extension v2.13.0 supports MangaDex, RanobeDB, NovelUpdates, DNA Sync, inl
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension', 'manifest.json'), 'utf-8'));
   const contentJs = fs.readFileSync(path.join(ROOT, 'extension', 'content.js'), 'utf-8');
   const swJs = fs.readFileSync(path.join(ROOT, 'extension', 'service-worker.js'), 'utf-8');
-  assert.equal(manifest.version, '2.13.0');
+  assert.equal(manifest.version, '2.14.0');
   assert.match(contentJs, /resolveReadingRow/);
   assert.match(contentJs, /rev_shrink_w/);
   assert.match(contentJs, /mal_reactions/);

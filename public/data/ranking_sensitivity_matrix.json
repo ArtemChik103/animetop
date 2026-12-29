@@ -90,19 +90,19 @@
           "key": "safe_lcb",
           "overlap_100": 71,
           "jaccard_100": 0.55,
-          "spearman_rho": 0.9009
+          "spearman_rho": 0.901
         },
         {
           "key": "critics",
           "overlap_100": 73,
           "jaccard_100": 0.575,
-          "spearman_rho": 0.91
+          "spearman_rho": 0.9101
         },
         {
           "key": "hall_of_fame",
           "overlap_100": 58,
           "jaccard_100": 0.408,
-          "spearman_rho": 0.8801
+          "spearman_rho": 0.8802
         },
         {
           "key": "mal_raw",
@@ -126,7 +126,7 @@
           "key": "reviews_first",
           "overlap_100": 71,
           "jaccard_100": 0.55,
-          "spearman_rho": 0.9009
+          "spearman_rho": 0.901
         },
         {
           "key": "safe_lcb",
@@ -168,7 +168,7 @@
           "key": "reviews_first",
           "overlap_100": 73,
           "jaccard_100": 0.575,
-          "spearman_rho": 0.91
+          "spearman_rho": 0.9101
         },
         {
           "key": "safe_lcb",
@@ -210,7 +210,7 @@
           "key": "reviews_first",
           "overlap_100": 58,
           "jaccard_100": 0.408,
-          "spearman_rho": 0.8801
+          "spearman_rho": 0.8802
         },
         {
           "key": "safe_lcb",
@@ -286,9 +286,9 @@
       "mal_id": "11981",
       "en": "Puella Magi Madoka Magica the Movie -Rebellion-",
       "conf": "medium",
-      "curator_rank": 163,
+      "curator_rank": 164,
       "lcb_rank": 266,
-      "rank_delta": -103,
+      "rank_delta": -102,
       "cqi": 8.492,
       "lcb_90": 7.973
     },
@@ -348,8 +348,8 @@
       "mal_id": "44074",
       "en": "Link Click",
       "conf": "high",
-      "curator_rank": 166,
-      "lcb_rank": 159,
+      "curator_rank": 167,
+      "lcb_rank": 160,
       "rank_delta": 7,
       "cqi": 8.492,
       "lcb_90": 8.055
@@ -358,8 +358,8 @@
       "mal_id": "237",
       "en": "Eureka Seven",
       "conf": "high",
-      "curator_rank": 164,
-      "lcb_rank": 157,
+      "curator_rank": 165,
+      "lcb_rank": 158,
       "rank_delta": 7,
       "cqi": 8.492,
       "lcb_90": 8.055
@@ -368,21 +368,11 @@
       "mal_id": "387",
       "en": "Haibane Renmei",
       "conf": "high",
-      "curator_rank": 165,
-      "lcb_rank": 158,
+      "curator_rank": 166,
+      "lcb_rank": 159,
       "rank_delta": 7,
       "cqi": 8.492,
       "lcb_90": 8.055
-    },
-    {
-      "mal_id": "10800",
-      "en": "Chihayafuru",
-      "conf": "high",
-      "curator_rank": 167,
-      "lcb_rank": 160,
-      "rank_delta": 7,
-      "cqi": 8.49,
-      "lcb_90": 8.053
     },
     {
       "mal_id": "41467",
@@ -400,6 +390,16 @@
       "conf": "high",
       "curator_rank": 170,
       "lcb_rank": 163,
+      "rank_delta": 7,
+      "cqi": 8.489,
+      "lcb_90": 8.052
+    },
+    {
+      "mal_id": "30654",
+      "en": "Assassination Classroom Second Season",
+      "conf": "high",
+      "curator_rank": 169,
+      "lcb_rank": 162,
       "rank_delta": 7,
       "cqi": 8.489,
       "lcb_90": 8.052

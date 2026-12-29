@@ -134,6 +134,7 @@ jobs:
           python scripts/generate_svg_badges.py || true
           python scripts/build_disagreement_explorer_data.py || true
           python scripts/run_arbitration_slice_audit.py || true
+          python scripts/run_arbitration_routing_oof.py || true
           python scripts/build_ranking_sensitivity_matrix.py || true
           python scripts/build_absa_arbitration_list.py || true
           python scripts/build_absa_dispute_rates.py || true

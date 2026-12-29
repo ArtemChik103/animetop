@@ -1,0 +1,59 @@
+"""Schema integrity guards for all mutable upstream cache files under data/."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+
+def _load(name: str) -> Any:
+    p = DATA_DIR / name
+    assert p.exists(), f"Missing cache file: {p}"
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def test_anilist_tags_cache_schema() -> None:
+    tc = _load("anilist_tags_cache.json")
+    assert isinstance(tc, dict) and len(tc) > 2000
+    for k, v in tc.items():
+        assert isinstance(v, dict), f"anilist_tags_cache[{k}] must be dict, got {type(v).__name__}"
+        if "tags" in v and v["tags"] is not None:
+            assert isinstance(v["tags"], list), f"anilist_tags_cache[{k}].tags must be list"
+
+
+def test_bangumi_cache_schema() -> None:
+    bgm = _load("bangumi_cache.json")
+    assert isinstance(bgm, dict) and len(bgm) > 2500
+    for k, v in bgm.items():
+        assert isinstance(v, dict), f"bangumi_cache[{k}] must be dict, got {type(v).__name__}"
+        assert "bgm_id" not in v, f"bangumi_cache[{k}] uses deprecated key 'bgm_id' instead of 'bangumi_id'"
+        if v.get("score") is not None:
+            assert isinstance(v["score"], (int, float)), f"bangumi_cache[{k}].score invalid"
+            assert 1.0 <= float(v["score"]) <= 10.0, f"bangumi_cache[{k}].score out of range"
+        if v.get("votes") is not None:
+            assert isinstance(v["votes"], int) and v["votes"] >= 0, f"bangumi_cache[{k}].votes invalid"
+    # Guard verified 2025 BL ONA Quiet Please! against 1945 Tom & Jerry collision (bgm 132372)
+    assert "62419" not in bgm or bgm["62419"].get("bangumi_id") != 132372
+
+
+def test_ru_titles_cache_schema() -> None:
+    ru = _load("ru_titles_cache.json")
+    assert isinstance(ru, dict) and len(ru) > 3000
+    for k, v in ru.items():
+        assert isinstance(v, str), f"ru_titles_cache[{k}] must be str, got {type(v).__name__}"
+
+
+def test_filmarks_cache_schema_no_dupes() -> None:
+    fm = _load("filmarks_cache.json")
+    assert isinstance(fm, dict) and len(fm) > 1500
+    seen_urls: dict[str, str] = {}
+    for k, v in fm.items():
+        if not isinstance(v, dict):
+            continue
+        url = str(v.get("url") or "").strip().rstrip("/")
+        if url:
+            assert url not in seen_urls, f"Duplicate Filmarks URL {url}: {seen_urls[url]} vs {k}"
+            seen_urls[url] = str(k)

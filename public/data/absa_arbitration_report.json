@@ -1,30 +1,30 @@
 {
   "threshold": 1.5,
   "models_used": {
-    "openai/gpt-oss-120b": 304,
+    "openai/gpt-oss-120b": 311,
     "gemini-3.1-flash-lite": 2
   },
-  "anime_disputed_total": 307,
-  "anime_arbitrated": 306,
+  "anime_disputed_total": 311,
+  "anime_arbitrated": 313,
   "reading_disputed_total": 8,
   "reading_arbitrated": 2,
   "tie_break_vote": {
-    "closer_to_qwen": 127,
-    "closer_to_gemini": 177,
+    "closer_to_qwen": 132,
+    "closer_to_gemini": 179,
     "exact_tie": 2
   },
   "validity_vs_rev_adj": {
-    "n": 306,
-    "rho_qwen": -0.0733,
-    "rho_gemini": 0.1615,
-    "rho_arbiter": 0.1488,
-    "rho_2m_mean": 0.0463,
-    "rho_3m_median": 0.049
+    "n": 313,
+    "rho_qwen": -0.0657,
+    "rho_gemini": 0.1525,
+    "rho_arbiter": 0.1459,
+    "rho_2m_mean": 0.0475,
+    "rho_3m_median": 0.0497
   },
   "validity_vs_east_z": {
-    "n": 288,
-    "rho_2m_mean": 0.3947,
-    "rho_3m_median": 0.327,
-    "rho_arbiter": 0.0752
+    "n": 295,
+    "rho_2m_mean": 0.3847,
+    "rho_3m_median": 0.3203,
+    "rho_arbiter": 0.0687
   }
 }

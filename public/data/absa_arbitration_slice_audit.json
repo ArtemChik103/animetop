@@ -2,149 +2,149 @@
   "slices": [
     {
       "slice": "ALL_DISPUTES",
-      "n_arbitrated": 306,
+      "n_arbitrated": 313,
       "votes": {
-        "gemini": 177,
-        "qwen": 127,
+        "gemini": 179,
+        "qwen": 132,
         "tie": 2
       },
       "vs_rev_adj": {
-        "n": 306,
-        "rho_2m_mean": 0.0436,
-        "rho_3m_median": 0.1455,
-        "rho_arbiter": 0.1508
+        "n": 313,
+        "rho_2m_mean": 0.0473,
+        "rho_3m_median": 0.1439,
+        "rho_arbiter": 0.1459
       },
       "vs_east_z": {
-        "n": 288,
-        "rho_2m_mean": 0.3952,
-        "rho_3m_median": 0.2232,
-        "rho_arbiter": 0.0754
+        "n": 295,
+        "rho_2m_mean": 0.3851,
+        "rho_3m_median": 0.2119,
+        "rho_arbiter": 0.0688
       }
     },
     {
       "slice": "Horror",
-      "n_arbitrated": 24,
+      "n_arbitrated": 26,
       "votes": {
-        "gemini": 12,
+        "gemini": 14,
         "qwen": 11,
         "tie": 1
       },
       "vs_rev_adj": {
-        "n": 24,
-        "rho_2m_mean": 0.1229,
-        "rho_3m_median": 0.2202,
-        "rho_arbiter": 0.1385
+        "n": 26,
+        "rho_2m_mean": 0.096,
+        "rho_3m_median": 0.1489,
+        "rho_arbiter": 0.0687
       },
       "vs_east_z": {
-        "n": 23,
-        "rho_2m_mean": 0.5368,
-        "rho_3m_median": 0.3883,
-        "rho_arbiter": 0.0663
+        "n": 25,
+        "rho_2m_mean": 0.5464,
+        "rho_3m_median": 0.3464,
+        "rho_arbiter": -0.0214
       }
     },
     {
       "slice": "Ecchi",
-      "n_arbitrated": 27,
+      "n_arbitrated": 28,
       "votes": {
         "gemini": 17,
-        "qwen": 9,
+        "qwen": 10,
         "tie": 1
       },
       "vs_rev_adj": {
-        "n": 27,
-        "rho_2m_mean": -0.3449,
-        "rho_3m_median": 0.1339,
-        "rho_arbiter": 0.2766
+        "n": 28,
+        "rho_2m_mean": -0.3373,
+        "rho_3m_median": 0.1123,
+        "rho_arbiter": 0.2192
       },
       "vs_east_z": {
-        "n": 24,
-        "rho_2m_mean": 0.4965,
-        "rho_3m_median": 0.2058,
-        "rho_arbiter": -0.0416
+        "n": 25,
+        "rho_2m_mean": 0.5008,
+        "rho_3m_median": 0.1846,
+        "rho_arbiter": -0.0692
       }
     },
     {
       "slice": "Mecha",
-      "n_arbitrated": 40,
+      "n_arbitrated": 42,
       "votes": {
         "gemini": 21,
-        "qwen": 18,
+        "qwen": 20,
         "tie": 1
       },
       "vs_rev_adj": {
-        "n": 40,
-        "rho_2m_mean": 0.1829,
-        "rho_3m_median": 0.2414,
-        "rho_arbiter": 0.2715
+        "n": 42,
+        "rho_2m_mean": 0.1806,
+        "rho_3m_median": 0.236,
+        "rho_arbiter": 0.2648
       },
       "vs_east_z": {
-        "n": 37,
-        "rho_2m_mean": 0.6941,
-        "rho_3m_median": 0.4798,
-        "rho_arbiter": 0.2101
+        "n": 39,
+        "rho_2m_mean": 0.6183,
+        "rho_3m_median": 0.4191,
+        "rho_arbiter": 0.1721
       }
     },
     {
       "slice": "Action",
-      "n_arbitrated": 144,
+      "n_arbitrated": 148,
       "votes": {
-        "gemini": 76,
-        "qwen": 66,
+        "gemini": 77,
+        "qwen": 69,
         "tie": 2
       },
       "vs_rev_adj": {
-        "n": 144,
-        "rho_2m_mean": 0.0142,
-        "rho_3m_median": 0.1552,
-        "rho_arbiter": 0.1666
+        "n": 148,
+        "rho_2m_mean": 0.0125,
+        "rho_3m_median": 0.1537,
+        "rho_arbiter": 0.1651
       },
       "vs_east_z": {
-        "n": 134,
-        "rho_2m_mean": 0.437,
-        "rho_3m_median": 0.1696,
-        "rho_arbiter": 0.0039
+        "n": 138,
+        "rho_2m_mean": 0.4188,
+        "rho_3m_median": 0.1575,
+        "rho_arbiter": 0.0019
       }
     },
     {
       "slice": "2020s",
-      "n_arbitrated": 73,
+      "n_arbitrated": 74,
       "votes": {
         "gemini": 50,
-        "qwen": 22,
+        "qwen": 23,
         "tie": 1
       },
       "vs_rev_adj": {
-        "n": 73,
-        "rho_2m_mean": 0.1187,
-        "rho_3m_median": 0.2628,
-        "rho_arbiter": 0.2245
+        "n": 74,
+        "rho_2m_mean": 0.121,
+        "rho_3m_median": 0.2614,
+        "rho_arbiter": 0.2228
       },
       "vs_east_z": {
-        "n": 70,
-        "rho_2m_mean": 0.1916,
-        "rho_3m_median": 0.0183,
-        "rho_arbiter": -0.004
+        "n": 71,
+        "rho_2m_mean": 0.1951,
+        "rho_3m_median": 0.0189,
+        "rho_arbiter": -0.007
       }
     },
     {
       "slice": "Pre-2010",
-      "n_arbitrated": 164,
+      "n_arbitrated": 170,
       "votes": {
-        "gemini": 93,
-        "qwen": 70,
+        "gemini": 95,
+        "qwen": 74,
         "tie": 1
       },
       "vs_rev_adj": {
-        "n": 164,
-        "rho_2m_mean": 0.1607,
-        "rho_3m_median": 0.106,
-        "rho_arbiter": -0.0124
+        "n": 170,
+        "rho_2m_mean": 0.1586,
+        "rho_3m_median": 0.1048,
+        "rho_arbiter": -0.0156
       },
       "vs_east_z": {
-        "n": 152,
-        "rho_2m_mean": 0.4542,
-        "rho_3m_median": 0.3144,
-        "rho_arbiter": 0.1784
+        "n": 158,
+        "rho_2m_mean": 0.4437,
+        "rho_3m_median": 0.2937,
+        "rho_arbiter": 0.1593
       }
     }
   ]

@@ -1,12 +1,23 @@
 <script>
-  let { items = [], gapReport = null, lang = 'ru', basePrefix = '' } = $props();
+  import { onMount } from 'svelte';
+  import { loadReadingLite } from '../utils/readingLiteLoader.js';
+
+  let { items = null, gapReport = null, lang = 'ru', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
+  let loadedItems = $state(/** @type {any[]} */ ([]));
+  const activeItems = $derived(Array.isArray(items) && items.length ? items : loadedItems);
+
+  onMount(async () => {
+    if (!Array.isArray(items) || !items.length) {
+      loadedItems = await loadReadingLite(basePrefix);
+    }
+  });
 
   let catFilter = $state('all');
   let hovered = $state(null);
 
   const pairs = $derived.by(() => {
-    return (items || [])
+    return activeItems
       .filter((it) => it?.anime_adaptation?.cqi_rank != null && it?.cqi_rank != null)
       .filter((it) => catFilter === 'all' || it.reading_category === catFilter)
       .map((it) => {

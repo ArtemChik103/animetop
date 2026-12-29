@@ -3,28 +3,43 @@
   import { loadReadingList } from '../utils/readingList.js';
   import { fitText, loadPosterImage, triggerDownload } from '../utils/canvasHelpers.js';
 
-  let { items = [], lang = 'ru', basePrefix = '' } = $props();
+  import { loadReadingLite } from '../utils/readingLiteLoader.js';
+
+  let { items = null, lang = 'ru', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
+  let loadedItems = $state(/** @type {any[]} */ ([]));
+  const activeItems = $derived(Array.isArray(items) && items.length ? items : loadedItems);
 
   let leftId = $state('');
   let rightId = $state('');
   let readingCount = $state(0);
   let linkCopied = $state(false);
 
-  const sorted = $derived([...(items || [])].sort((a, b) => Number(b.cqi_rank ?? 0) - Number(a.cqi_rank ?? 0)));
+  const sorted = $derived([...activeItems].sort((a, b) => Number(b.cqi_rank ?? 0) - Number(a.cqi_rank ?? 0)));
   const left = $derived(sorted.find((x) => String(x.id) === String(leftId)) || sorted[0] || null);
   const right = $derived(sorted.find((x) => String(x.id) === String(rightId)) || sorted[1] || null);
 
-  onMount(() => {
-    const rl = loadReadingList();
-    readingCount = Object.keys(rl.entries || {}).length;
+  function syncIdsFromUrl(list) {
+    const ordered = [...list].sort((a, b) => Number(b.cqi_rank ?? 0) - Number(a.cqi_rank ?? 0));
     const params = new URLSearchParams(window.location.search);
     const pa = params.get('a');
     const pb = params.get('b');
-    if (pa && sorted.some((x) => String(x.id) === pa)) leftId = pa;
-    else if (sorted[0]) leftId = String(sorted[0].id);
-    if (pb && sorted.some((x) => String(x.id) === pb)) rightId = pb;
-    else if (sorted[1]) rightId = String(sorted[1].id);
+    if (pa && ordered.some((x) => String(x.id) === pa)) leftId = pa;
+    else if (ordered[0]) leftId = String(ordered[0].id);
+    if (pb && ordered.some((x) => String(x.id) === pb)) rightId = pb;
+    else if (ordered[1]) rightId = String(ordered[1].id);
+  }
+
+  onMount(async () => {
+    const rl = loadReadingList();
+    readingCount = Object.keys(rl.entries || {}).length;
+    if (Array.isArray(items) && items.length) {
+      syncIdsFromUrl(items);
+    } else {
+      const data = await loadReadingLite(basePrefix);
+      loadedItems = data;
+      syncIdsFromUrl(data);
+    }
   });
 
   async function copyCompareLink() {
@@ -45,7 +60,7 @@
 
   function exportReadingCsv() {
     const rl = loadReadingList();
-    const byId = new Map((items || []).map((x) => [String(x.id), x]));
+    const byId = new Map(activeItems.map((x) => [String(x.id), x]));
     const rows = [['id', 'title', 'category', 'status', 'cqi_rank', 'updated_at']];
     for (const [id, ev] of Object.entries(rl.entries || {})) {
       const it = byId.get(String(id));

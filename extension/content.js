@@ -188,7 +188,7 @@
     const confBandHtml = `<span class="pill zg" title="5-fold OOF Mondrian 90% cross-platform interval (EB-smoothed low tier)">conf90 ±${mBand.toFixed(2)}</span>`;
     const arbInfo = cachedArbLookup?.[String(detail.mal_id || detail.id || '')] || null;
     const arbHtml = arbInfo
-      ? `<span class="pill cn" title="3rd-model blind arbitration (${esc(arbInfo.m || 'gpt-oss-120b')}): Qwen ${arbInfo.q} / Gemini ${arbInfo.g} / Arb ${arbInfo.a}">3M Arb → ${arbInfo.v === 'gemini' ? 'Gemini' : arbInfo.v === 'qwen' ? 'Qwen' : 'Tie'}</span>`
+      ? `<a class="pill cn" style="text-decoration:none" href="https://artemchik103.github.io/animetop/lab/#guess-who-agreed" target="_blank" rel="noopener noreferrer" title="3rd-model blind arbitration (${esc(arbInfo.m || 'gpt-oss-120b')}): Qwen ${arbInfo.q} / Gemini ${arbInfo.g} / Arb ${arbInfo.a} — click to play quiz">3M Arb → ${arbInfo.v === 'gemini' ? 'Gemini' : arbInfo.v === 'qwen' ? 'Qwen' : 'Tie'} ↗</a>`
       : '';
     return `${zgHtml || ewHtml || revHtml || ebHtml || rxHtml || disHtml || confBandHtml || arbHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${ebHtml}${rxHtml}${disHtml}${confBandHtml}${arbHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
   }

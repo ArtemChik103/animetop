@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.13.0
-// @description  Honest CQI v2.13 overlay: 3M Arb verdict badge, Mondrian ±conf90 band, 2M disagree (>1.5), /manga/ Adaptation Δ, Sort Bias pill, 2026 Recap.
+// @version      2.14.0
+// @description  Honest CQI v2.14 overlay: popup quick search, clickable 3M Arb quiz link, Mondrian ±conf90, 2M disagree, /manga/ Δ, Sort Bias.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -238,7 +238,7 @@
     const confBandHtml = `<span class="pill zg" title="5-fold OOF Mondrian 90% cross-platform interval (EB-smoothed low tier)">conf90 ±${mBand.toFixed(2)}</span>`;
     const arbInfo = cachedArbLookup?.[String(detail.mal_id || detail.id || '')] || null;
     const arbHtml = arbInfo
-      ? `<span class="pill cn" title="3rd-model blind arbitration (${esc(arbInfo.m || 'gpt-oss-120b')}): Qwen ${arbInfo.q} / Gemini ${arbInfo.g} / Arb ${arbInfo.a}">3M Arb → ${arbInfo.v === 'gemini' ? 'Gemini' : arbInfo.v === 'qwen' ? 'Qwen' : 'Tie'}</span>`
+      ? `<a class="pill cn" style="text-decoration:none" href="https://artemchik103.github.io/animetop/lab/#guess-who-agreed" target="_blank" rel="noopener noreferrer" title="3rd-model blind arbitration (${esc(arbInfo.m || 'gpt-oss-120b')}): Qwen ${arbInfo.q} / Gemini ${arbInfo.g} / Arb ${arbInfo.a} — click to play quiz">3M Arb → ${arbInfo.v === 'gemini' ? 'Gemini' : arbInfo.v === 'qwen' ? 'Qwen' : 'Tie'} ↗</a>`
       : '';
     return `${zgHtml || ewHtml || revHtml || ebHtml || rxHtml || disHtml || confBandHtml || arbHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${ebHtml}${rxHtml}${disHtml}${confBandHtml}${arbHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
   }

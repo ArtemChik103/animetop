@@ -29,10 +29,49 @@ async function renderStatus() {
   } else {
     statsEl.textContent = 'Database not synced yet — click Refresh.';
   }
+  window.__animetopLookup = cqiLookup || {};
+}
+
+function renderQuickSearch(query) {
+  const resEl = document.getElementById('quickResults');
+  if (!resEl) return;
+  const q = String(query || '').trim().toLowerCase();
+  resEl.innerHTML = '';
+  if (q.length < 2) return;
+  const lookup = window.__animetopLookup || {};
+  const matches = [];
+  for (const [id, ent] of Object.entries(lookup)) {
+    const en = String(ent?.en || '');
+    if (id === q || en.toLowerCase().includes(q)) {
+      matches.push({ id, en, cqi: Number(ent?.cqi || 0), r: ent?.r });
+    }
+  }
+  matches.sort((a, b) => b.cqi - a.cqi);
+  for (const m of matches.slice(0, 5)) {
+    const a = document.createElement('a');
+    a.className = 'qr-item';
+    a.href = `https://artemchik103.github.io/animetop/anime/${encodeURIComponent(m.id)}/`;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    const titleSpan = document.createElement('span');
+    titleSpan.style.overflow = 'hidden';
+    titleSpan.style.textOverflow = 'ellipsis';
+    titleSpan.style.whiteSpace = 'nowrap';
+    titleSpan.textContent = m.en || `MAL ${m.id}`;
+    const scoreSpan = document.createElement('span');
+    scoreSpan.className = 'qr-score';
+    scoreSpan.textContent = m.cqi.toFixed(2);
+    a.append(titleSpan, scoreSpan);
+    resEl.append(a);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
   await renderStatus();
+  const quickEl = document.getElementById('quickSearch');
+  if (quickEl) {
+    quickEl.addEventListener('input', () => renderQuickSearch(quickEl.value));
+  }
   const toggleEl = document.getElementById('toggleEnabled');
   const presetEl = document.getElementById('presetSelect');
   const langEl = document.getElementById('langSelect');

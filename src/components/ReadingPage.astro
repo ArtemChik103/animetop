@@ -77,13 +77,15 @@ const initialItems = readingLite.slice(0, 60);
       </div>
     </div>
 
-    <ReadingRouletteWidget client:visible items={readingLite} {lang} {basePrefix} />
+    <ReadingRouletteWidget client:visible {lang} {basePrefix} />
     <ReadingCatalogView client:load {initialItems} manifest={readingManifest} {lang} {basePrefix} />
     <ReadingEraChart client:visible report={readingEraReport} {lang} />
-    <SourceVsAnimeHub client:load items={readingLite} gapReport={readingAbsaGap} {lang} {basePrefix} />
-    <SourceVsAnimeScatter client:visible items={readingLite} {lang} {basePrefix} />
+    <SourceVsAnimeHub client:load gapReport={readingAbsaGap} {lang} {basePrefix} />
+    <div id="source-vs-anime-scatter" class="scroll-mt-20">
+      <SourceVsAnimeScatter client:load {lang} {basePrefix} />
+    </div>
     <AdaptationParadoxPanel client:visible report={adaptationParadox} {lang} {basePrefix} />
     <ReadingAdaptationCohorts client:visible report={adaptCohorts} {lang} />
-    <ReadingComparePanel client:load items={readingLite} {lang} {basePrefix} />
+    <ReadingComparePanel client:load {lang} {basePrefix} />
   </main>
 </Layout>
