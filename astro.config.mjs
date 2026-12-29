@@ -459,6 +459,8 @@ function optimizeDistAssets() {
             ['studio_adaptation_index.json', 'studio-adaptation-index.json'],
             ['rating_decay_report.json', 'rating-decay-report.json'],
             ['adaptation_2027_predictions_t0.json', 'adaptation-2027-t0.json'],
+            ['adaptation_2027_eval_report.json', 'adaptation-2027-eval.json'],
+            ['reading_bangumi_absa_audit.json', 'reading-bangumi-absa-audit.json'],
             ['reaction_cqi_ablation_report.json', 'reaction-cqi-ablation.json'],
             ['reading_absa_cross_corpus_calibration.json', 'reading-cross-corpus-calibration.json'],
           ]) {

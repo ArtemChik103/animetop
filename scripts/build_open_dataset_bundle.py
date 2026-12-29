@@ -64,12 +64,48 @@ def main() -> None:
         })
         checksum_lines.append(f"{digest}  {fname}")
 
-    for extra_name, extra_src in (("README.md", BASE_DIR / "docs" / "DATASET_CARD.md"), ("CITATION.cff", BASE_DIR / "CITATION.cff")):
+    for extra_name, extra_src in (("CITATION.cff", BASE_DIR / "CITATION.cff"), (".zenodo.json", BASE_DIR / ".zenodo.json")):
         if extra_src.exists():
             dst = OUT_DIR / extra_name
             shutil.copy2(extra_src, dst)
             digest = _sha256(dst)
             checksum_lines.append(f"{digest}  {extra_name}")
+
+    card_src = BASE_DIR / "docs" / "DATASET_CARD.md"
+    if card_src.exists():
+        hf_header = (
+            "---\n"
+            "license: cc-by-4.0\n"
+            "language:\n  - en\n  - ru\n"
+            "task_categories:\n  - tabular-regression\n  - feature-extraction\n"
+            "tags:\n  - anime\n  - manga\n  - debiasing\n  - empirical-bayes\n  - llm-absa\n"
+            "configs:\n"
+            "  - config_name: anime_catalog\n"
+            "    data_files:\n      - split: train\n        path: catalog.parquet\n"
+            "  - config_name: reading_catalog\n"
+            "    data_files:\n      - split: train\n        path: reading.parquet\n"
+            "---\n\n"
+        )
+        readme_dst = OUT_DIR / "README.md"
+        body = card_src.read_text(encoding="utf-8")
+        readme_dst.write_text(body if body.startswith("---") else hf_header + body, encoding="utf-8")
+        checksum_lines.append(f"{_sha256(readme_dst)}  README.md")
+
+    # Include Reading Edition flat Parquet/CSV tables when available
+    for r_flat in ("reading.parquet", "reading.csv"):
+        src_rf = PUB / r_flat
+        if src_rf.exists():
+            dst_rf = OUT_DIR / r_flat
+            shutil.copy2(src_rf, dst_rf)
+            digest = _sha256(dst_rf)
+            resources.append({
+                "name": r_flat.replace(".", "_"),
+                "path": r_flat,
+                "description": f"Honest CQI Reading Edition flat table ({r_flat})",
+                "bytes": dst_rf.stat().st_size,
+                "sha256": digest,
+            })
+            checksum_lines.append(f"{digest}  {r_flat}")
 
     datapackage = {
         "name": "animetop-honest-cqi",

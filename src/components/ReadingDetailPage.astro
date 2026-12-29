@@ -216,6 +216,11 @@ const numLocale = isEn ? 'en-US' : 'ru-RU';
                   return `${lbl} ${suffix} (${(item.absa_models || []).join(' + ') || 'LLM'})`;
                 })()}
               </h2>
+              {item.absa_review_source === 'bangumi_comments' && (
+                <span class="rounded-lg border border-amber-700/60 bg-amber-950/40 px-2 py-0.5 text-[10px] font-mono text-amber-200">
+                  {isEn ? 'Bangumi comments (ZH)' : 'Комментарии Bangumi (ZH)'}
+                </span>
+              )}
               {item.absa_disagreement != null ? (() => {
                 const d = Number(item.absa_disagreement);
                 const cls = d < 0.5 ? 'border-emerald-700/60 bg-emerald-950/40 text-emerald-300' : (d <= 0.85 ? 'border-cyan-700/60 bg-cyan-950/40 text-cyan-300' : 'border-amber-700/60 bg-amber-950/40 text-amber-300');

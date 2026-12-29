@@ -57,3 +57,16 @@ def test_filmarks_cache_schema_no_dupes() -> None:
         if url:
             assert url not in seen_urls, f"Duplicate Filmarks URL {url}: {seen_urls[url]} vs {k}"
             seen_urls[url] = str(k)
+
+
+def test_reading_bangumi_cache_no_shared_bgm_ids() -> None:
+    raw = _load("reading_raw_cache.json")
+    bgm = raw.get("bangumi") or {}
+    assert isinstance(bgm, dict) and len(bgm) > 400
+    seen_bids: dict[int, str] = {}
+    for aid, ent in bgm.items():
+        if not isinstance(ent, dict) or not ent.get("bgm_id"):
+            continue
+        bid = int(ent["bgm_id"])
+        assert bid not in seen_bids, f"Duplicate Reading bgm_id {bid}: {seen_bids[bid]} vs {aid}"
+        seen_bids[bid] = str(aid)

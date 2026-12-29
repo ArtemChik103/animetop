@@ -199,7 +199,25 @@ def main() -> None:
             page.screenshot(path=str(p4), full_page=False)
             print(f"Saved {p4.name} ({p4.stat().st_size // 1024} KB)")
 
-            # 5) Extension v2.11 Sort Bias warning pill on MAL /reviews page
+            # 5) Tier List Maker (refreshed post-v1.44 UI overhaul, auto-filled for store preview)
+            page.goto(f"{base_url}/en/tierlist/", wait_until="networkidle")
+            page.wait_for_timeout(600)
+            fill_btn = page.get_by_role("button", name="Auto-fill (Watchlist / Top-16)")
+            if fill_btn.count() > 0:
+                fill_btn.first.click()
+                page.wait_for_timeout(500)
+            p5t = OUT_DIR / "05_tierlist_maker.png"
+            page.screenshot(path=str(p5t), full_page=False)
+            print(f"Saved {p5t.name} ({p5t.stat().st_size // 1024} KB)")
+
+            # 6) 5D Similarity Graph (refreshed post-v1.44 UI overhaul)
+            page.goto(f"{base_url}/en/explore/", wait_until="networkidle")
+            page.wait_for_timeout(900)
+            p6g = OUT_DIR / "06_5d_similarity_graph.png"
+            page.screenshot(path=str(p6g), full_page=False)
+            print(f"Saved {p6g.name} ({p6g.stat().st_size // 1024} KB)")
+
+            # 7) Extension v2.16 Sort Bias warning pill on MAL /reviews page
             reviews_url = "https://myanimelist.net/anime/820/Ginga_Eiyuu_Densetsu/reviews"
             page.unroute("**/*")
             def _rev_route(route):
@@ -219,7 +237,7 @@ def main() -> None:
             print(f"Saved {p5.name} ({p5.stat().st_size // 1024} KB)")
 
             # Also verify no accidental empty output
-            meta = {"screenshots": [p1.name, p2.name, p3.name, p4.name, p5.name], "size": [1280, 800]}
+            meta = {"screenshots": [p1.name, p2.name, p3.name, p4.name, p5t.name, p6g.name, p5.name], "size": [1280, 800]}
             (OUT_DIR / "manifest.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
             browser.close()
     finally:

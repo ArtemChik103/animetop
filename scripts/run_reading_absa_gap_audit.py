@@ -175,6 +175,8 @@ def main() -> None:
                 it["why_loved_en"] = ent["why_loved_en"]
             if ent.get("main_complaint"):
                 it["main_complaint"] = ent["main_complaint"]
+            if ent.get("review_source"):
+                it["absa_review_source"] = ent["review_source"]
             if r_mc_en.get(rid_s):
                 it["main_complaint_en"] = r_mc_en[rid_s]
             attached += 1

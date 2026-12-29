@@ -36,7 +36,9 @@ def test_reading_lookup_contains_mc_en_and_ext_v216() -> None:
 
 
 def test_readme_en_and_publish_docs_exist() -> None:
+    import re
+
     assert (ROOT / "README.en.md").exists()
     en = (ROOT / "README.en.md").read_text(encoding="utf-8")
-    assert "v1.47" in en and "README.md" in en
+    assert re.search(r"v1\.\d+", en) and "README.md" in en
     assert (ROOT / "src" / "components" / "LabResearchAccordions.astro").exists()

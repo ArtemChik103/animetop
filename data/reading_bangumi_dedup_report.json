@@ -1,0 +1,752 @@
+{
+  "collisions_audited": 31,
+  "entries_removed": 40,
+  "stopped_reason": "completed",
+  "decisions": [
+    {
+      "bgm_id": 870,
+      "subject_name": "狼と香辛料",
+      "subject_name_cn": "狼与香辛料",
+      "subject_platform": "小说",
+      "kept": {
+        "id": "39115",
+        "cat": "light_novel",
+        "en": "Spice & Wolf",
+        "score": 7.198,
+        "reason": "novel_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "33299",
+          "cat": "manga",
+          "en": "Spice & Wolf",
+          "score": 1.686,
+          "reason": "novel_vs_comic,exact_title"
+        }
+      ]
+    },
+    {
+      "bgm_id": 3510,
+      "subject_name": "ONE PIECE",
+      "subject_name_cn": "航海王",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "30013",
+        "cat": "manga",
+        "en": "One Piece",
+        "score": 7.65,
+        "reason": "comic_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "119425",
+          "cat": "light_novel",
+          "en": "One Piece: Law’s Story",
+          "score": -1.046,
+          "reason": "comic_vs_novel,substr_diff=8"
+        },
+        {
+          "id": "104664",
+          "cat": "light_novel",
+          "en": "One Piece: Ace's Story",
+          "score": -4.243,
+          "reason": "comic_vs_novel,substr_diff=6,spinoff:ace's story"
+        }
+      ]
+    },
+    {
+      "bgm_id": 4923,
+      "subject_name": "鋼の錬金術師",
+      "subject_name_cn": "钢之炼金术师",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "30025",
+        "cat": "manga",
+        "en": "Fullmetal Alchemist",
+        "score": 7.356,
+        "reason": "comic_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "34658",
+          "cat": "light_novel",
+          "en": "Fullmetal Alchemist",
+          "score": 1.656,
+          "reason": "comic_vs_novel,exact_title"
+        }
+      ]
+    },
+    {
+      "bgm_id": 8681,
+      "subject_name": "ポケットモンスターSPECIAL",
+      "subject_name_cn": "精灵宝可梦特别篇",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "30928",
+        "cat": "manga",
+        "en": "Pokémon Adventures",
+        "score": 7.193,
+        "reason": "comic_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "121054",
+          "cat": "manga",
+          "en": "Pokémon Adventures: Gold, Silver & Crystal",
+          "score": 0.807,
+          "reason": "comic_match,substr_diff=9,spinoff:gold, silver"
+        },
+        {
+          "id": "121146",
+          "cat": "manga",
+          "en": "Pokémon Adventures: Ruby & Sapphire",
+          "score": 0.807,
+          "reason": "comic_match,substr_diff=9,spinoff:ruby & sapphire"
+        }
+      ]
+    },
+    {
+      "bgm_id": 9640,
+      "subject_name": "ベルセルク",
+      "subject_name_cn": "剑风传奇",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "30002",
+        "cat": "manga",
+        "en": "Berserk",
+        "score": 7.65,
+        "reason": "comic_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "95821",
+          "cat": "manga",
+          "en": "Berserk: Shinen no Kami 2",
+          "score": 1.565,
+          "reason": "comic_match,substr_diff=4,spinoff:shinen no kami"
+        }
+      ]
+    },
+    {
+      "bgm_id": 17078,
+      "subject_name": "Another",
+      "subject_name_cn": "替身",
+      "subject_platform": "小说",
+      "kept": {
+        "id": "59699",
+        "cat": "light_novel",
+        "en": "Another",
+        "score": 7.161,
+        "reason": "novel_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "wn_29699",
+          "cat": "web_novel",
+          "en": "Another",
+          "score": 7.008,
+          "reason": "novel_match,exact_title"
+        }
+      ]
+    },
+    {
+      "bgm_id": 22468,
+      "subject_name": "NO.6",
+      "subject_name_cn": "未来都市NO.6",
+      "subject_platform": "小说",
+      "kept": {
+        "id": "wn_26728",
+        "cat": "web_novel",
+        "en": "No.6",
+        "score": 7.006,
+        "reason": "novel_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "wn_45885",
+          "cat": "web_novel",
+          "en": "No.6 Beyond",
+          "score": -0.498,
+          "reason": "novel_match,spinoff:beyond"
+        }
+      ]
+    },
+    {
+      "bgm_id": 32435,
+      "subject_name": "バガボンド",
+      "subject_name_cn": "浪客行",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "30656",
+        "cat": "manga",
+        "en": "Vagabond",
+        "score": 7.57,
+        "reason": "comic_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "135129",
+          "cat": "manga",
+          "en": "Vagabond: Saigo no Manga-ten",
+          "score": 1.122,
+          "reason": "comic_match,substr_diff=7,spinoff:saigo no manga"
+        }
+      ]
+    },
+    {
+      "bgm_id": 55538,
+      "subject_name": "ダイヤのA",
+      "subject_name_cn": "钻石王牌",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "40884",
+        "cat": "manga",
+        "en": "Ace of the Diamond",
+        "score": 7.178,
+        "reason": "comic_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "86569",
+          "cat": "manga",
+          "en": "Ace of the Diamond Act II",
+          "score": 1.42,
+          "reason": "comic_match,substr_diff=5,spinoff:act ii"
+        }
+      ]
+    },
+    {
+      "bgm_id": 55911,
+      "subject_name": "ワンパンマン",
+      "subject_name_cn": "一拳超人",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "74347",
+        "cat": "manga",
+        "en": "One-Punch Man",
+        "score": 7.594,
+        "reason": "comic_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "85364",
+          "cat": "manga",
+          "en": "One Punch Man",
+          "score": 7.184,
+          "reason": "comic_match,exact_title"
+        }
+      ]
+    },
+    {
+      "bgm_id": 69649,
+      "subject_name": "文豪ストレイドッグス",
+      "subject_name_cn": "文豪野犬",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "85307",
+        "cat": "manga",
+        "en": "Bungo Stray Dogs",
+        "score": 7.269,
+        "reason": "comic_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "114998",
+          "cat": "manga",
+          "en": "Bungo Stray Dogs Beast",
+          "score": 3.674,
+          "reason": "comic_match,exact_title,spinoff:beast"
+        },
+        {
+          "id": "123121",
+          "cat": "light_novel",
+          "en": "Bungo Stray Dogs: 55 Minutes",
+          "score": -1.845,
+          "reason": "comic_vs_novel,exact_title,spinoff:55 minutes"
+        },
+        {
+          "id": "123125",
+          "cat": "light_novel",
+          "en": "Bungo Stray Dogs: BEAST",
+          "score": -4.092,
+          "reason": "comic_vs_novel,substr_diff=5,spinoff:beast"
+        }
+      ]
+    },
+    {
+      "bgm_id": 84106,
+      "subject_name": "全职高手",
+      "subject_name_cn": "",
+      "subject_platform": "小说",
+      "kept": {
+        "id": "wn_120455",
+        "cat": "web_novel",
+        "en": "Quanzhi Gaoshou",
+        "score": 7.001,
+        "reason": "novel_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "97662",
+          "cat": "manhua",
+          "en": "The King's Avatar",
+          "score": 1.66,
+          "reason": "novel_vs_comic,exact_title"
+        },
+        {
+          "id": "124618",
+          "cat": "manhua",
+          "en": "The King's Avatar",
+          "score": 1.657,
+          "reason": "novel_vs_comic,exact_title"
+        }
+      ]
+    },
+    {
+      "bgm_id": 118878,
+      "subject_name": "斗罗大陆",
+      "subject_name_cn": "",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "85446",
+        "cat": "manhua",
+        "en": "Soul Land",
+        "score": 7.173,
+        "reason": "comic_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "108799",
+          "cat": "manhua",
+          "en": "Soul Land 4: Ultimate Fighting",
+          "score": 1.408,
+          "reason": "comic_match,substr_diff=5,spinoff:soul land 4"
+        },
+        {
+          "id": "101566",
+          "cat": "manhua",
+          "en": "Soul Land 3: Legend of the Dragon King",
+          "score": 1.407,
+          "reason": "comic_match,substr_diff=5,spinoff:soul land 3"
+        }
+      ]
+    },
+    {
+      "bgm_id": 124785,
+      "subject_name": "転生したらスライムだった件",
+      "subject_name_cn": "关于我转生变成史莱姆这档事",
+      "subject_platform": "小说",
+      "kept": {
+        "id": "86355",
+        "cat": "light_novel",
+        "en": "That Time I Got Reincarnated as a Slime",
+        "score": 7.197,
+        "reason": "novel_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "86399",
+          "cat": "manga",
+          "en": "That Time I Got Reincarnated as a Slime",
+          "score": 1.81,
+          "reason": "novel_vs_comic,exact_title"
+        }
+      ]
+    },
+    {
+      "bgm_id": 141797,
+      "subject_name": "君の膵臓をたべたい",
+      "subject_name_cn": "我想吃掉你的胰脏",
+      "subject_platform": "小说",
+      "kept": {
+        "id": "wn_117077",
+        "cat": "web_novel",
+        "en": "Kimi no Suizou wo Tabetai",
+        "score": 7.003,
+        "reason": "novel_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "99609",
+          "cat": "manga",
+          "en": "I Want to Eat Your Pancreas",
+          "score": 1.709,
+          "reason": "novel_vs_comic,exact_title"
+        }
+      ]
+    },
+    {
+      "bgm_id": 145130,
+      "subject_name": "斗破苍穹",
+      "subject_name_cn": "",
+      "subject_platform": "小说",
+      "kept": {
+        "id": "wn_119167",
+        "cat": "web_novel",
+        "en": "Doupo Cangqiong",
+        "score": 7.0,
+        "reason": "novel_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "85453",
+          "cat": "manhua",
+          "en": "Battle Through the Heavens",
+          "score": -2.323,
+          "reason": "novel_vs_comic"
+        }
+      ]
+    },
+    {
+      "bgm_id": 156126,
+      "subject_name": "薬屋のひとりごと",
+      "subject_name_cn": "药屋少女的呢喃",
+      "subject_platform": "小说",
+      "kept": {
+        "id": "99026",
+        "cat": "light_novel",
+        "en": "The Apothecary Diaries",
+        "score": 7.188,
+        "reason": "novel_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "99022",
+          "cat": "manga",
+          "en": "The Apothecary Diaries",
+          "score": 1.773,
+          "reason": "novel_vs_comic,exact_title"
+        }
+      ]
+    },
+    {
+      "bgm_id": 185053,
+      "subject_name": "また、同じ夢を見ていた",
+      "subject_name_cn": "又做了，相同的梦",
+      "subject_platform": "小说",
+      "kept": {
+        "id": "wn_134997",
+        "cat": "web_novel",
+        "en": "Mata, Onaji Yume wo Miteita",
+        "score": 7.002,
+        "reason": "novel_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "105747",
+          "cat": "manga",
+          "en": "I Had That Same Dream Again",
+          "score": 1.692,
+          "reason": "novel_vs_comic,exact_title"
+        }
+      ]
+    },
+    {
+      "bgm_id": 203023,
+      "subject_name": "恋する寄生虫",
+      "subject_name_cn": "恋爱寄生虫",
+      "subject_platform": "小说",
+      "kept": {
+        "id": "98360",
+        "cat": "light_novel",
+        "en": "Koisuru Kiseichuu",
+        "score": 7.161,
+        "reason": "novel_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "wn_125842",
+          "cat": "unknown",
+          "en": "wn_125842",
+          "score": -10.0,
+          "reason": "not_in_catalog"
+        }
+      ]
+    },
+    {
+      "bgm_id": 211226,
+      "subject_name": "君は月夜に光り輝く",
+      "subject_name_cn": "你在月夜里闪耀光辉",
+      "subject_platform": "小说",
+      "kept": {
+        "id": "102308",
+        "cat": "light_novel",
+        "en": "Kimi wa Tsukiyo ni Hikarikagayaku",
+        "score": 7.154,
+        "reason": "novel_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "wn_122531",
+          "cat": "unknown",
+          "en": "wn_122531",
+          "score": -10.0,
+          "reason": "not_in_catalog"
+        }
+      ]
+    },
+    {
+      "bgm_id": 235009,
+      "subject_name": "化物語",
+      "subject_name_cn": "化物语",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "101311",
+        "cat": "manga",
+        "en": "Bakemonogatari",
+        "score": 7.207,
+        "reason": "comic_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "44893",
+          "cat": "light_novel",
+          "en": "Bakemonogatari: Monster Tale",
+          "score": 1.7,
+          "reason": "comic_vs_novel,exact_title"
+        }
+      ]
+    },
+    {
+      "bgm_id": 270432,
+      "subject_name": "그녀가 공작저로 가야 했던 사정",
+      "subject_name_cn": "公爵的契约未婚妻",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "104973",
+        "cat": "manhwa",
+        "en": "The Reason Why Raeliana Ended Up at the Duke's Mansion",
+        "score": 3.226,
+        "reason": "comic_match"
+      },
+      "removed": [
+        {
+          "id": "wn_156801",
+          "cat": "web_novel",
+          "en": "The Reason Why Raeliana Ended up at the Duke's Mansion",
+          "score": -2.5,
+          "reason": "comic_vs_novel"
+        }
+      ]
+    },
+    {
+      "bgm_id": 271010,
+      "subject_name": "어느 날 공주가 되어버렸다",
+      "subject_name_cn": "某天成为公主",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "107521",
+        "cat": "manhwa",
+        "en": "Who Made Me a Princess",
+        "score": 3.254,
+        "reason": "comic_match"
+      },
+      "removed": [
+        {
+          "id": "wn_156839",
+          "cat": "web_novel",
+          "en": "Who Made Me a Princess?",
+          "score": -2.5,
+          "reason": "comic_vs_novel"
+        }
+      ]
+    },
+    {
+      "bgm_id": 271702,
+      "subject_name": "わたしの幸せな結婚",
+      "subject_name_cn": "我的美好婚事",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "125444",
+        "cat": "light_novel",
+        "en": "My Happy Marriage",
+        "score": 1.659,
+        "reason": "comic_vs_novel,exact_title"
+      },
+      "removed": [
+        {
+          "id": "wn_138148",
+          "cat": "unknown",
+          "en": "wn_138148",
+          "score": -10.0,
+          "reason": "not_in_catalog"
+        }
+      ]
+    },
+    {
+      "bgm_id": 290411,
+      "subject_name": "诡秘之主",
+      "subject_name_cn": "诡秘之主",
+      "subject_platform": "小说",
+      "kept": {
+        "id": "wn_162032",
+        "cat": "web_novel",
+        "en": "Guimi Zhi Zhu",
+        "score": 7.008,
+        "reason": "novel_match,exact_title"
+      },
+      "removed": [
+        {
+          "id": "125291",
+          "cat": "manhua",
+          "en": "Lord of the Mysteries",
+          "score": 1.671,
+          "reason": "novel_vs_comic,exact_title"
+        },
+        {
+          "id": "188249",
+          "cat": "manhua",
+          "en": "Lord of Mysteries",
+          "score": 1.663,
+          "reason": "novel_vs_comic,exact_title"
+        }
+      ]
+    },
+    {
+      "bgm_id": 302561,
+      "subject_name": "나 혼자만 레벨업",
+      "subject_name_cn": "我独自升级",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "105398",
+        "cat": "manhwa",
+        "en": "Solo Leveling",
+        "score": 3.65,
+        "reason": "comic_match"
+      },
+      "removed": [
+        {
+          "id": "wn_119184",
+          "cat": "web_novel",
+          "en": "Solo Leveling",
+          "score": -2.495,
+          "reason": "comic_vs_novel"
+        },
+        {
+          "id": "wn_155115",
+          "cat": "web_novel",
+          "en": "Solo Leveling Side Story",
+          "score": -5.999,
+          "reason": "comic_vs_novel,spinoff:side story"
+        }
+      ]
+    },
+    {
+      "bgm_id": 307618,
+      "subject_name": "악역의 엔딩은 죽음뿐",
+      "subject_name_cn": "反派角色只有死亡结局",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "118408",
+        "cat": "manhwa",
+        "en": "Villains Are Destined to Die",
+        "score": 3.265,
+        "reason": "comic_match"
+      },
+      "removed": [
+        {
+          "id": "wn_150413",
+          "cat": "web_novel",
+          "en": "Villains Are Destined to Die",
+          "score": -2.498,
+          "reason": "comic_vs_novel"
+        },
+        {
+          "id": "wn_156672",
+          "cat": "web_novel",
+          "en": "Villains Are Destined to Die Side Story",
+          "score": -6.0,
+          "reason": "comic_vs_novel,spinoff:side story"
+        }
+      ]
+    },
+    {
+      "bgm_id": 314398,
+      "subject_name": "전지적 독자 시점",
+      "subject_name_cn": "全知读者视角",
+      "subject_platform": "小说",
+      "kept": {
+        "id": "wn_143441",
+        "cat": "web_novel",
+        "en": "Omniscient Reader's Viewpoint",
+        "score": 3.007,
+        "reason": "novel_match"
+      },
+      "removed": [
+        {
+          "id": "119257",
+          "cat": "manhwa",
+          "en": "Omniscient Reader",
+          "score": -2.004,
+          "reason": "novel_vs_comic"
+        }
+      ]
+    },
+    {
+      "bgm_id": 337211,
+      "subject_name": "화산귀환",
+      "subject_name_cn": "剑尊归来",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "132144",
+        "cat": "manhwa",
+        "en": "Return of the Blossoming Blade",
+        "score": 3.271,
+        "reason": "comic_match"
+      },
+      "removed": [
+        {
+          "id": "wn_161366",
+          "cat": "web_novel",
+          "en": "Return of the Mount Hua Sect",
+          "score": -2.5,
+          "reason": "comic_vs_novel"
+        }
+      ]
+    },
+    {
+      "bgm_id": 389735,
+      "subject_name": "빌어먹을 환생",
+      "subject_name_cn": "糟糕的重生",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "151512",
+        "cat": "manhwa",
+        "en": "My Blasted Reincarnated Life",
+        "score": 3.248,
+        "reason": "comic_match"
+      },
+      "removed": [
+        {
+          "id": "220112",
+          "cat": "manhwa",
+          "en": "Bireomeogeul Hwansaeng 2",
+          "score": 3.156,
+          "reason": "comic_match"
+        }
+      ]
+    },
+    {
+      "bgm_id": 417934,
+      "subject_name": "무한의 마법사",
+      "subject_name_cn": "无限魔法师",
+      "subject_platform": "漫画",
+      "kept": {
+        "id": "159930",
+        "cat": "manhwa",
+        "en": "The Infinite Mage",
+        "score": 3.262,
+        "reason": "comic_match"
+      },
+      "removed": [
+        {
+          "id": "wn_157636",
+          "cat": "web_novel",
+          "en": "The Infinite Mage",
+          "score": -2.5,
+          "reason": "comic_vs_novel"
+        }
+      ]
+    }
+  ]
+}

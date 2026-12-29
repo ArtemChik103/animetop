@@ -1,0 +1,32 @@
+{
+  "schema": "reading_bangumi_absa_audit_v1",
+  "bangumi_entries_total": 70,
+  "bangumi_with_numeric_axes": 70,
+  "bangumi_paired_2m": 70,
+  "by_category": {
+    "light_novel": 27,
+    "manga": 1,
+    "web_novel": 20,
+    "manhwa": 2,
+    "manhua": 20
+  },
+  "mean_aspect_score": {
+    "mal_anilist_baseline": 8.215,
+    "bangumi_comments": 7.334,
+    "raw_shift_bgm_minus_base": -0.881,
+    "baseline_n": 754
+  },
+  "inter_model_2m": {
+    "n": 70,
+    "spearman_rho": 0.8811,
+    "mae": 0.543,
+    "bias_gemini_minus_qwen": 0.421
+  },
+  "external_validity": {
+    "n_vs_bgm_score": 70,
+    "spearman_vs_bgm_score": 0.8147,
+    "n_vs_ref_score": 70,
+    "spearman_vs_ref_score": 0.4215
+  },
+  "note": "Blind Chinese Bangumi reader-comment ABSA (zero rating anchoring). Audit isolates domain shift vs MAL/AniList reviews."
+}

@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **131** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **135** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (67)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (68)
 
 | Script | Purpose |
 | --- | --- |
@@ -37,6 +37,7 @@ Auto-generated index of **131** top-level Python scripts. Regenerate with `pytho
 | `check_dist_links.py` | Fast internal link & asset integrity auditor across all built HTML pages in dist/. |
 | `dedup_filmarks_cache.py` | Deduplicate Filmarks cache entries sharing the exact same Filmarks URL (OVA/Special/Cour-2 collisions). |
 | `enrich_web_novels_deep.py` | Deep enrichment for Reading Edition web novels & prose novels via Shikimori /api/ranobe/{id} |
+| `evaluate_adaptation_2027_predictions.py` | Companion evaluator for SHA-256 frozen `public/data/adaptation_2027_predictions_t0.json`. |
 | `evaluate_winter_2027_predictions.py` | Freeze and evaluate Winter 2027 pre-season predictions (t0 AND v2_t0 -> actual Honest CQI). |
 | `export_dataset_tables.py` | Exports flat CSV and Parquet tables from public/data/catalog_index.json for |
 | `export_reading_tables.py` | Exports flat researcher-friendly tables for Reading Edition (`1,019` rows): |
@@ -74,11 +75,12 @@ Auto-generated index of **131** top-level Python scripts. Regenerate with `pytho
 | `update_rank_snapshot.py` | Maintains data/rank_snapshot.json and emits public/data/rank_diff.json |
 | `verify_all_requirements.py` | — |
 
-## Audits, Reports & Charts (9)
+## Audits, Reports & Charts (11)
 
 | Script | Purpose |
 | --- | --- |
 | `audit_absa_inter_model.py` | Inter-model blind ABSA reliability audit: Qwen (balanced_v2) vs Gemini 3.5 Flash Lite. |
+| `audit_dedup_reading_bangumi.py` | Audit and deduplicate shared `bgm_id` collisions in `data/reading_raw_cache.json["bangumi"]`. |
 | `audit_mobile.py` | Headless Chrome mobile (390x844) layout & overflow audit against dist/. |
 | `audit_perf.py` | Performance & asset-weight audit against built Astro dist/ using headless Chrome. |
 | `audit_seasons_deep.py` | — |
@@ -86,9 +88,10 @@ Auto-generated index of **131** top-level Python scripts. Regenerate with `pytho
 | `run_absa_arbitration.py` | Blind 3rd-model arbitration for high-disagreement ABSA titles (\|Qwen - Gemini\| > 1.5). |
 | `run_affine_absa_cv.py` | Honest 5-fold out-of-fold validation comparing Qwen-only vs raw mean vs mean-shift |
 | `run_all_audits.py` | Parallel DAG runner for the AnimeTop post-build audit & export suite. |
+| `run_reading_bangumi_absa.py` | Blind 2-model ABSA scorer for Reading Edition titles backed by real Bangumi reader comments |
 | `verify_winter_2027_readiness.py` | Pre-flight readiness guard for Winter 2027 (starts 2027-01-15) and Spring 2027 pre-registered baselines. |
 
-## Backfill, Scraping & LLM Pipelines (31)
+## Backfill, Scraping & LLM Pipelines (32)
 
 | Script | Purpose |
 | --- | --- |
@@ -113,6 +116,7 @@ Auto-generated index of **131** top-level Python scripts. Regenerate with `pytho
 | `fetch_missing_reviews_anilist.py` | Polite AniList GraphQL review fetcher targeting ONLY active catalog titles currently |
 | `fetch_reading_authors_anilist.py` | Polite AniList GraphQL author/artist fetcher for Reading Edition (type: MANGA). |
 | `fetch_reading_authors_multi.py` | Polite multi-source author/artist backfill for Reading Edition titles missing from |
+| `fetch_reading_bangumi_reviews.py` | Polite, resumable fetcher for real Bangumi reader comments (and review titles) |
 | `fetch_reading_mal_newest_capped.py` | Polite direct fetcher for MAL `sort=newest` reviews strictly on the capped (==20) |
 | `fetch_reading_reviews_anilist.py` | Polite AniList GraphQL review fetcher for Reading Edition (type: MANGA). |
 | `fetch_spring_2027_radar.py` | Fetch Spring 2027 upcoming anime slate from live AniList GraphQL (read-only, single polite batch) |

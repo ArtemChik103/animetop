@@ -1,95 +1,95 @@
 {
-  "n_paired_titles": 723,
-  "n_axis_pairs": 2174,
-  "overall_spearman": 0.8362,
-  "overall_bias_gemini_minus_qwen": 0.01,
+  "n_paired_titles": 793,
+  "n_axis_pairs": 2448,
+  "overall_spearman": 0.8537,
+  "overall_bias_gemini_minus_qwen": 0.0564,
   "oof_mae": {
-    "raw": 0.3977,
-    "mean_shift": 0.4152,
-    "affine": 0.4191,
-    "gain_affine_vs_raw": -0.0214
+    "raw": 0.4239,
+    "mean_shift": 0.4393,
+    "affine": 0.4443,
+    "gain_affine_vs_raw": -0.0204
   },
   "oof_rmse": {
-    "raw": 0.5902,
-    "affine": 0.5873
+    "raw": 0.628,
+    "affine": 0.6176
   },
   "per_axis": {
     "plot": {
-      "n": 685,
-      "spearman_rho": 0.8473,
-      "raw_mae": 0.3866,
-      "mean_shift_mae": 0.4065,
-      "affine_mae": 0.4083,
-      "mean_slope": 1.066,
-      "bias_gemini_minus_qwen": -0.076
+      "n": 754,
+      "spearman_rho": 0.8651,
+      "raw_mae": 0.413,
+      "mean_shift_mae": 0.4197,
+      "affine_mae": 0.4342,
+      "mean_slope": 1.124,
+      "bias_gemini_minus_qwen": -0.02
     },
     "art": {
-      "n": 248,
-      "spearman_rho": 0.7369,
-      "raw_mae": 0.4367,
-      "mean_shift_mae": 0.4442,
-      "affine_mae": 0.449,
-      "mean_slope": 1.029,
-      "bias_gemini_minus_qwen": -0.017
+      "n": 276,
+      "spearman_rho": 0.7555,
+      "raw_mae": 0.442,
+      "mean_shift_mae": 0.4516,
+      "affine_mae": 0.4573,
+      "mean_slope": 1.058,
+      "bias_gemini_minus_qwen": -0.002
     },
     "worldbuilding": {
-      "n": 299,
-      "spearman_rho": 0.7328,
-      "raw_mae": 0.3853,
-      "mean_shift_mae": 0.4234,
-      "affine_mae": 0.4269,
-      "mean_slope": 0.984,
-      "bias_gemini_minus_qwen": 0.129
+      "n": 341,
+      "spearman_rho": 0.7664,
+      "raw_mae": 0.4111,
+      "mean_shift_mae": 0.4476,
+      "affine_mae": 0.4479,
+      "mean_slope": 1.041,
+      "bias_gemini_minus_qwen": 0.166
     },
     "characters": {
-      "n": 627,
-      "spearman_rho": 0.8278,
-      "raw_mae": 0.3692,
-      "mean_shift_mae": 0.3734,
-      "affine_mae": 0.3788,
-      "mean_slope": 1.037,
-      "bias_gemini_minus_qwen": 0.007
+      "n": 697,
+      "spearman_rho": 0.8451,
+      "raw_mae": 0.3908,
+      "mean_shift_mae": 0.4052,
+      "affine_mae": 0.4046,
+      "mean_slope": 1.046,
+      "bias_gemini_minus_qwen": 0.033
     },
     "pacing": {
-      "n": 315,
-      "spearman_rho": 0.8496,
-      "raw_mae": 0.4597,
-      "mean_shift_mae": 0.487,
-      "affine_mae": 0.4921,
-      "mean_slope": 0.971,
-      "bias_gemini_minus_qwen": 0.112
+      "n": 380,
+      "spearman_rho": 0.8574,
+      "raw_mae": 0.5045,
+      "mean_shift_mae": 0.5243,
+      "affine_mae": 0.5244,
+      "mean_slope": 1.005,
+      "bias_gemini_minus_qwen": 0.196
     }
   },
   "by_category": {
     "light_novel": {
-      "n_axis_pairs": 393,
-      "raw_mae": 0.3715,
-      "mean_shift_mae": 0.3924,
-      "affine_mae": 0.3952
+      "n_axis_pairs": 493,
+      "raw_mae": 0.3988,
+      "mean_shift_mae": 0.4145,
+      "affine_mae": 0.421
     },
     "manga": {
-      "n_axis_pairs": 1011,
-      "raw_mae": 0.3992,
-      "mean_shift_mae": 0.4145,
-      "affine_mae": 0.4173
+      "n_axis_pairs": 1015,
+      "raw_mae": 0.3991,
+      "mean_shift_mae": 0.4209,
+      "affine_mae": 0.425
     },
     "manhua": {
-      "n_axis_pairs": 152,
-      "raw_mae": 0.5447,
-      "mean_shift_mae": 0.5617,
-      "affine_mae": 0.5631
+      "n_axis_pairs": 234,
+      "raw_mae": 0.5782,
+      "mean_shift_mae": 0.5759,
+      "affine_mae": 0.5616
     },
     "manhwa": {
-      "n_axis_pairs": 494,
-      "raw_mae": 0.3607,
-      "mean_shift_mae": 0.3781,
-      "affine_mae": 0.3837
+      "n_axis_pairs": 502,
+      "raw_mae": 0.3677,
+      "mean_shift_mae": 0.3802,
+      "affine_mae": 0.3946
     },
     "web_novel": {
-      "n_axis_pairs": 124,
-      "raw_mae": 0.4355,
-      "mean_shift_mae": 0.4623,
-      "affine_mae": 0.4743
+      "n_axis_pairs": 204,
+      "raw_mae": 0.5691,
+      "mean_shift_mae": 0.5794,
+      "affine_mae": 0.5842
     }
   }
 }
