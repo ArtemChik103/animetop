@@ -48,5 +48,5 @@ def test_v139_asset_compression_config_and_release_post() -> None:
     assert "(960, 504)" in og_src and '"q": 52' in og_src
     opt_src = (BASE_DIR / "scripts" / "optimize_dist_posters.py").read_text(encoding="utf-8")
     assert "w320q72" in opt_src and "320" in opt_src
-    post = (BASE_DIR / "docs" / "RELEASE_POST_V139.md").read_text(encoding="utf-8")
+    post = (BASE_DIR / "docs" / "RELEASE_POST_V140.md").read_text(encoding="utf-8")
     assert "17.8%" in post and "32.2%" in post and "KEEP_BALANCED_50_50" in post

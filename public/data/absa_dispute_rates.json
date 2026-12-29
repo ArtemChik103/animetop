@@ -1,0 +1,259 @@
+{
+  "paired_titles": 3627,
+  "disputes_in_paired": 306,
+  "baseline_rate_pct": 8.44,
+  "by_genre": [
+    {
+      "bucket": "Horror",
+      "disputes": 24,
+      "total": 170,
+      "rate_pct": 14.12,
+      "odds_ratio": 1.88,
+      "ci95_low": 1.205,
+      "ci95_high": 2.933,
+      "p_value": 0.0103
+    },
+    {
+      "bucket": "Ecchi",
+      "disputes": 27,
+      "total": 211,
+      "rate_pct": 12.8,
+      "odds_ratio": 1.673,
+      "ci95_low": 1.101,
+      "ci95_high": 2.544,
+      "p_value": 0.0288
+    },
+    {
+      "bucket": "Mecha",
+      "disputes": 40,
+      "total": 353,
+      "rate_pct": 11.33,
+      "odds_ratio": 1.458,
+      "ci95_low": 1.027,
+      "ci95_high": 2.07,
+      "p_value": 0.0437
+    },
+    {
+      "bucket": "Psychological",
+      "disputes": 31,
+      "total": 275,
+      "rate_pct": 11.27,
+      "odds_ratio": 1.439,
+      "ci95_low": 0.973,
+      "ci95_high": 2.128,
+      "p_value": 0.0895
+    },
+    {
+      "bucket": "Action",
+      "disputes": 144,
+      "total": 1508,
+      "rate_pct": 9.55,
+      "odds_ratio": 1.276,
+      "ci95_low": 1.009,
+      "ci95_high": 1.613,
+      "p_value": 0.0454
+    },
+    {
+      "bucket": "Sci-Fi",
+      "disputes": 92,
+      "total": 958,
+      "rate_pct": 9.6,
+      "odds_ratio": 1.222,
+      "ci95_low": 0.946,
+      "ci95_high": 1.578,
+      "p_value": 0.1361
+    },
+    {
+      "bucket": "Supernatural",
+      "disputes": 61,
+      "total": 627,
+      "rate_pct": 9.73,
+      "odds_ratio": 1.218,
+      "ci95_low": 0.908,
+      "ci95_high": 1.635,
+      "p_value": 0.2062
+    },
+    {
+      "bucket": "Thriller",
+      "disputes": 9,
+      "total": 99,
+      "rate_pct": 9.09,
+      "odds_ratio": 1.14,
+      "ci95_low": 0.578,
+      "ci95_high": 2.248,
+      "p_value": 0.7163
+    },
+    {
+      "bucket": "Drama",
+      "disputes": 123,
+      "total": 1378,
+      "rate_pct": 8.93,
+      "odds_ratio": 1.108,
+      "ci95_low": 0.873,
+      "ci95_high": 1.406,
+      "p_value": 0.4238
+    },
+    {
+      "bucket": "Romance",
+      "disputes": 77,
+      "total": 863,
+      "rate_pct": 8.92,
+      "odds_ratio": 1.089,
+      "ci95_low": 0.831,
+      "ci95_high": 1.426,
+      "p_value": 0.5747
+    },
+    {
+      "bucket": "Music",
+      "disputes": 16,
+      "total": 181,
+      "rate_pct": 8.84,
+      "odds_ratio": 1.083,
+      "ci95_low": 0.644,
+      "ci95_high": 1.822,
+      "p_value": 0.7845
+    },
+    {
+      "bucket": "Fantasy",
+      "disputes": 81,
+      "total": 940,
+      "rate_pct": 8.62,
+      "odds_ratio": 1.035,
+      "ci95_low": 0.794,
+      "ci95_high": 1.35,
+      "p_value": 0.838
+    },
+    {
+      "bucket": "Adventure",
+      "disputes": 89,
+      "total": 1098,
+      "rate_pct": 8.11,
+      "odds_ratio": 0.943,
+      "ci95_low": 0.729,
+      "ci95_high": 1.219,
+      "p_value": 0.6965
+    },
+    {
+      "bucket": "Slice of Life",
+      "disputes": 57,
+      "total": 746,
+      "rate_pct": 7.64,
+      "odds_ratio": 0.88,
+      "ci95_low": 0.653,
+      "ci95_high": 1.186,
+      "p_value": 0.4164
+    },
+    {
+      "bucket": "Sports",
+      "disputes": 18,
+      "total": 256,
+      "rate_pct": 7.03,
+      "odds_ratio": 0.829,
+      "ci95_low": 0.509,
+      "ci95_high": 1.351,
+      "p_value": 0.4836
+    },
+    {
+      "bucket": "Mystery",
+      "disputes": 27,
+      "total": 389,
+      "rate_pct": 6.94,
+      "odds_ratio": 0.803,
+      "ci95_low": 0.535,
+      "ci95_high": 1.206,
+      "p_value": 0.2889
+    },
+    {
+      "bucket": "Comedy",
+      "disputes": 124,
+      "total": 1654,
+      "rate_pct": 7.5,
+      "odds_ratio": 0.799,
+      "ci95_low": 0.63,
+      "ci95_high": 1.013,
+      "p_value": 0.0632
+    },
+    {
+      "bucket": "Mahou Shoujo",
+      "disputes": 6,
+      "total": 142,
+      "rate_pct": 4.23,
+      "odds_ratio": 0.505,
+      "ci95_low": 0.228,
+      "ci95_high": 1.119,
+      "p_value": 0.0649
+    }
+  ],
+  "by_decade": [
+    {
+      "bucket": "1960s",
+      "disputes": 2,
+      "total": 44,
+      "rate_pct": 4.55,
+      "odds_ratio": 0.634,
+      "ci95_low": 0.176,
+      "ci95_high": 2.281,
+      "p_value": 0.581
+    },
+    {
+      "bucket": "1970s",
+      "disputes": 3,
+      "total": 71,
+      "rate_pct": 4.23,
+      "odds_ratio": 0.548,
+      "ci95_low": 0.186,
+      "ci95_high": 1.614,
+      "p_value": 0.2782
+    },
+    {
+      "bucket": "1980s",
+      "disputes": 32,
+      "total": 323,
+      "rate_pct": 9.91,
+      "odds_ratio": 1.231,
+      "ci95_low": 0.839,
+      "ci95_high": 1.805,
+      "p_value": 0.3443
+    },
+    {
+      "bucket": "1990s",
+      "disputes": 53,
+      "total": 606,
+      "rate_pct": 8.75,
+      "odds_ratio": 1.056,
+      "ci95_low": 0.775,
+      "ci95_high": 1.437,
+      "p_value": 0.7491
+    },
+    {
+      "bucket": "2000s",
+      "disputes": 74,
+      "total": 950,
+      "rate_pct": 7.79,
+      "odds_ratio": 0.894,
+      "ci95_low": 0.681,
+      "ci95_high": 1.174,
+      "p_value": 0.4548
+    },
+    {
+      "bucket": "2010s",
+      "disputes": 69,
+      "total": 976,
+      "rate_pct": 7.07,
+      "odds_ratio": 0.779,
+      "ci95_low": 0.59,
+      "ci95_high": 1.028,
+      "p_value": 0.0797
+    },
+    {
+      "bucket": "2020s",
+      "disputes": 73,
+      "total": 657,
+      "rate_pct": 11.11,
+      "odds_ratio": 1.474,
+      "ci95_low": 1.118,
+      "ci95_high": 1.945,
+      "p_value": 0.0082
+    }
+  ]
+}

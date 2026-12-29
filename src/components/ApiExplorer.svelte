@@ -27,6 +27,9 @@
     { id: 'arbitration', label: '3M ABSA arbitration', ds: 'arbitration', cqi: 0, yr: 1960, g: 'all' },
     { id: 'cross_corpus', label: 'Cross-corpus ABSA shift', ds: 'cross_corpus', cqi: 0, yr: 1960, g: 'all' },
     { id: 'spring_audit', label: 'Spring 2027 audit', ds: 'spring_audit', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'ranking_sens', label: 'Top-100 sensitivity', ds: 'ranking_sens', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'dispute_or', label: 'Dispute odds ratios', ds: 'dispute_or', cqi: 0, yr: 1960, g: 'all' },
+    { id: 'arb_list', label: '308 Arbitration list', ds: 'arb_list', cqi: 0, yr: 1960, g: 'all' },
   ];
 
   const DATA_PATHS = {
@@ -44,6 +47,9 @@
     arbitration: '/data/absa_arbitration_report.json',
     cross_corpus: '/data/reading_absa_cross_corpus_calibration.json',
     spring_audit: '/data/spring_2027_audit.json',
+    ranking_sens: '/data/ranking_sensitivity_matrix.json',
+    dispute_or: '/data/absa_dispute_rates.json',
+    arb_list: '/data/absa_arbitration_list.json',
   };
 
   /** @param {any} p */
@@ -102,6 +108,10 @@
           rows = Object.entries(d?.per_axis || {}).map(([k, v]) => ({ id: k, ...(v || {}) }));
         } else if (dataset === 'spring_audit') {
           rows = d?.studio_overrides || [];
+        } else if (dataset === 'ranking_sens') {
+          rows = d?.matrix || [];
+        } else if (dataset === 'dispute_or') {
+          rows = [...(d?.by_genre || []), ...(d?.by_decade || [])];
         } else {
           rows = [];
         }

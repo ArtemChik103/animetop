@@ -176,6 +176,32 @@ def main() -> None:
                 "low_count": sum(1 for x in sub if str(x.get("confidence_tier") or "") == "low"),
             })
 
+    # Top-50 highest-impact obs=2 / low-confidence titles so weekly refreshes aim at visible gaps first
+    top_priority_gaps: List[Dict[str, Any]] = []
+    cat_path = os.path.join(BASE_DIR, "public", "data", "catalog_index.json")
+    if os.path.exists(cat_path):
+        cat_items: List[Dict[str, Any]] = json.load(open(cat_path, encoding="utf-8"))
+        gap_cands = []
+        for x in cat_items:
+            cult = x.get("cultural") or {}
+            obs = cult.get("observed_platforms") or []
+            conf = str(x.get("confidence_tier") or "")
+            if len(obs) <= 2 or conf == "low":
+                missing = [p for p in ("bangumi", "filmarks", "anidb") if p not in obs]
+                gap_cands.append({
+                    "mal_id": str(x.get("mal_id") or x.get("id") or ""),
+                    "en": x.get("en") or "",
+                    "year": x.get("year"),
+                    "obs_count": len(obs),
+                    "conf": conf,
+                    "members": int(x.get("members") or x.get("mal_members") or x.get("popularity") or 0),
+                    "missing_east": missing,
+                    "missing_tags": not bool(x.get("tags_top")),
+                    "missing_rx": not bool(x.get("mal_reactions")),
+                })
+        gap_cands.sort(key=lambda r: (r["obs_count"], 0 if r["conf"] == "low" else 1, -r["members"]))
+        top_priority_gaps = gap_cands[:50]
+
     modern_under_3x = [u for u in under_3x if not u.get("universe_capped")]
     bt_rows = [
         {
@@ -195,6 +221,7 @@ def main() -> None:
         "under_3x_collections": under_3x,
         "boundary_truncated_count": len(bt_rows),
         "boundary_truncated_collections": bt_rows,
+        "top_priority_gaps": top_priority_gaps,
         "rows": rows,
         "reading_rows": reading_rows,
     }

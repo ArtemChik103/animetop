@@ -1,15 +1,15 @@
 {
   "total_cache_entries": 3816,
-  "v2_matched_in_catalog": 3643,
-  "ref_mal_omitted_count": 3643,
+  "v2_matched_in_catalog": 3642,
+  "ref_mal_omitted_count": 3642,
   "correlations": {
     "spearman_absa_vs_mal": 0.5139,
-    "spearman_absa_vs_cqi_rank": 0.5169,
-    "spearman_absa_vs_rev_adj": 0.2486
+    "spearman_absa_vs_cqi_rank": 0.5174,
+    "spearman_absa_vs_rev_adj": 0.2484
   },
   "axis_stats": {
     "plot": {
-      "count": 3589,
+      "count": 3588,
       "null_pct": 1.5,
       "mean": 7.256,
       "std": 1.423,
@@ -23,24 +23,24 @@
       "median": 8.0
     },
     "sound": {
-      "count": 1548,
+      "count": 1549,
       "null_pct": 57.5,
       "mean": 7.953,
       "std": 1.156,
       "median": 8.0
     },
     "characters": {
-      "count": 3282,
+      "count": 3283,
       "null_pct": 9.9,
       "mean": 7.676,
       "std": 1.333,
       "median": 8.0
     },
     "pacing": {
-      "count": 2587,
-      "null_pct": 29.0,
-      "mean": 7.037,
-      "std": 1.211,
+      "count": 2588,
+      "null_pct": 28.9,
+      "mean": 7.036,
+      "std": 1.21,
       "median": 7.0
     }
   },
@@ -52,22 +52,22 @@
       "gap_absa_minus_mal": -0.035
     },
     "decade_2010s": {
-      "n": 983,
+      "n": 982,
       "mean_absa": 7.789,
-      "mean_mal": 7.758,
-      "gap_absa_minus_mal": 0.031
+      "mean_mal": 7.759,
+      "gap_absa_minus_mal": 0.03
     },
     "era_2020_2024": {
-      "n": 447,
-      "mean_absa": 7.858,
+      "n": 448,
+      "mean_absa": 7.86,
       "mean_mal": 8.0,
-      "gap_absa_minus_mal": -0.142
+      "gap_absa_minus_mal": -0.14
     },
     "recent_2025_2026": {
-      "n": 208,
-      "mean_absa": 7.743,
-      "mean_mal": 7.992,
-      "gap_absa_minus_mal": -0.249
+      "n": 207,
+      "mean_absa": 7.737,
+      "mean_mal": 7.996,
+      "gap_absa_minus_mal": -0.259
     }
   },
   "note": "Blind zero-anchoring audit: balanced_v2 prompts omit Ref MAL; correlations reflect genuine alignment between real review prose and platform consensus."

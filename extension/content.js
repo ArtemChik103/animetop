@@ -19,6 +19,7 @@
   let cachedEastLookup = { bangumi: {}, anidb: {}, filmarks: {} };
   let cachedReadingLookup = { mal: {}, anilist: {}, mangadex: {} };
   let cachedWinterLookup = { mal: {}, anilist: {} };
+  let cachedArbLookup = {};
   let activePreset = 'c';
   let activeLang = 'en';
   let hideLowConf = false;
@@ -185,7 +186,11 @@
     const ctNorm = String(detail.confidence_tier || 'medium').toLowerCase();
     const mBand = ctNorm === 'high' ? 0.43 : ctNorm === 'low' ? 0.46 : 0.52;
     const confBandHtml = `<span class="pill zg" title="5-fold OOF Mondrian 90% cross-platform interval (EB-smoothed low tier)">conf90 ±${mBand.toFixed(2)}</span>`;
-    return `${zgHtml || ewHtml || revHtml || ebHtml || rxHtml || disHtml || confBandHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${ebHtml}${rxHtml}${disHtml}${confBandHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
+    const arbInfo = cachedArbLookup?.[String(detail.mal_id || detail.id || '')] || null;
+    const arbHtml = arbInfo
+      ? `<span class="pill cn" title="3rd-model blind arbitration (${esc(arbInfo.m || 'gpt-oss-120b')}): Qwen ${arbInfo.q} / Gemini ${arbInfo.g} / Arb ${arbInfo.a}">3M Arb → ${arbInfo.v === 'gemini' ? 'Gemini' : arbInfo.v === 'qwen' ? 'Qwen' : 'Tie'}</span>`
+      : '';
+    return `${zgHtml || ewHtml || revHtml || ebHtml || rxHtml || disHtml || confBandHtml || arbHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${ebHtml}${rxHtml}${disHtml}${confBandHtml}${arbHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
   }
 
   function buildCardHtml(malId, entry, compact = false, detail = null) {
@@ -792,6 +797,7 @@
       cachedEastLookup = resp.eastLookup || { bangumi: {}, anidb: {}, filmarks: {} };
       cachedReadingLookup = resp.readingLookup || { mal: {}, anilist: {} };
       cachedWinterLookup = resp.winterLookup || { mal: {}, anilist: {} };
+      cachedArbLookup = resp.arbLookup || {};
       activePreset = resp.preset || 'c';
       activeLang = resp.lang === 'ru' ? 'ru' : 'en';
       hideLowConf = Boolean(resp.hideLowConf);

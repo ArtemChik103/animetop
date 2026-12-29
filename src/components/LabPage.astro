@@ -26,6 +26,7 @@ import disagreementRc from '../../public/data/absa_disagreement_root_cause.json'
 import absaArbitration from '../../public/data/absa_arbitration_report.json';
 import absaArbitrationList from '../../public/data/absa_arbitration_list.json';
 import rankingSensitivity from '../../public/data/ranking_sensitivity_matrix.json';
+import absaDisputeRates from '../../public/data/absa_dispute_rates.json';
 import catalogIndex from '../../public/data/catalog_index.json';
 import readingCatalog from '../../public/data/reading_catalog.json';
 import SignalDilutionLab from './SignalDilutionLab.svelte';
@@ -486,7 +487,7 @@ const ciRows = [
     </section>
 
     <ConformalReliabilityPanel client:visible conformal={conformalAudit} {disagreementRc} arbitration={absaArbitration} {lang} />
-    <ArbitrationExplorer client:visible rows={absaArbitrationList} {lang} {basePrefix} />
+    <ArbitrationExplorer client:visible rows={absaArbitrationList} disputeRates={absaDisputeRates} {lang} {basePrefix} />
     <RankingSensitivityPanel client:visible data={rankingSensitivity} {lang} {basePrefix} />
   </main>
 </Layout>

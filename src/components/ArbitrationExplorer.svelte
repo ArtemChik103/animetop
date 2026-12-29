@@ -1,5 +1,5 @@
 <script>
-  let { rows = [], lang = 'ru', basePrefix = '' } = $props();
+  let { rows = [], disputeRates = null, lang = 'ru', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
   const lp = $derived(isEn ? '/en' : '');
 
@@ -7,6 +7,24 @@
   let sortBy = $state('gap'); // 'gap' | 'cqi' | 'gemini' | 'qwen'
   let query = $state('');
   let showAll = $state(false);
+  let rateTab = $state('genre'); // 'genre' | 'decade'
+
+  // Guess Who Agreed mini-quiz (3 disputes with |Δ| >= 2.0)
+  let quizSeed = $state(0);
+  let quizAnswers = $state(/** @type {Record<string, string>} */ ({}));
+  const quizPool = $derived(rows.filter((/** @type {any} */ r) => (r.v === 'gemini' || r.v === 'qwen') && Number(r.gap) >= 2.0));
+  const quizItems = $derived.by(() => {
+    if (quizPool.length === 0) return [];
+    const out = [];
+    const step = Math.max(1, Math.floor(quizPool.length / 3));
+    const start = (quizSeed * 7) % quizPool.length;
+    for (let i = 0; i < Math.min(3, quizPool.length); i++) {
+      out.push(quizPool[(start + i * step) % quizPool.length]);
+    }
+    return out;
+  });
+  const quizScore = $derived(quizItems.filter((it) => quizAnswers[String(it.id)] === it.v).length);
+  const quizAnswered = $derived(quizItems.filter((it) => Boolean(quizAnswers[String(it.id)])).length);
 
   const counts = $derived.by(() => {
     let g = 0, q = 0, t = 0;
@@ -135,6 +153,67 @@
         >
           {showAll ? (isEn ? 'Collapse to 24' : 'Свернуть до 24') : (isEn ? `Show all ${filtered.length}` : `Показать все ${filtered.length}`)}
         </button>
+      </div>
+    {/if}
+
+    {#if disputeRates}
+      {@const rateRows = rateTab === 'decade' ? (disputeRates.by_decade || []) : (disputeRates.by_genre || []).slice(0, 10)}
+      <div class="border-t border-slate-800 pt-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-black uppercase tracking-wider text-amber-300">
+            {isEn ? `Normalized Dispute Odds Ratios (base ${disputeRates.baseline_rate_pct}%)` : `Нормированные odds ratio споров (база ${disputeRates.baseline_rate_pct}%)`}
+          </div>
+          <div class="flex gap-1 text-[10px] font-mono">
+            <button type="button" onclick={() => { rateTab = 'genre'; }} class={`rounded border px-2 py-0.5 cursor-pointer ${rateTab === 'genre' ? 'border-amber-400 bg-amber-950/50 text-amber-200 font-bold' : 'border-slate-700 text-slate-400'}`}>{isEn ? 'Genres' : 'Жанры'}</button>
+            <button type="button" onclick={() => { rateTab = 'decade'; }} class={`rounded border px-2 py-0.5 cursor-pointer ${rateTab === 'decade' ? 'border-amber-400 bg-amber-950/50 text-amber-200 font-bold' : 'border-slate-700 text-slate-400'}`}>{isEn ? 'Decades' : 'Эпохи'}</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-[11px] font-mono">
+          {#each rateRows as rr}
+            <div class={`rounded-xl border p-2.5 ${rr.p_value < 0.05 && rr.odds_ratio > 1 ? 'border-rose-500/50 bg-rose-950/25' : 'border-slate-800 bg-slate-950/70'}`}>
+              <div class="font-sans font-bold text-slate-100 truncate">{rr.bucket}{rr.p_value < 0.05 ? ' ★' : ''}</div>
+              <div class="text-slate-300 mt-0.5">{rr.rate_pct}% ({rr.disputes}/{rr.total})</div>
+              <div class="text-[10px] text-slate-400">OR {rr.odds_ratio} [{rr.ci95_low}–{rr.ci95_high}] p={rr.p_value}</div>
+            </div>
+          {/each}
+        </div>
+      </div>
+    {/if}
+
+    {#if quizItems.length > 0}
+      <div id="guess-who-agreed" class="border-t border-slate-800 pt-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-black uppercase tracking-wider text-cyan-300">
+            {isEn ? `Mini-Quiz: Who did gpt-oss-120b agree with? (${quizScore}/${quizAnswered})` : `Мини-квиз: с кем согласилась gpt-oss-120b? (${quizScore}/${quizAnswered})`}
+          </div>
+          <button type="button" onclick={() => { quizSeed += 1; quizAnswers = {}; }} class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-2.5 py-1 text-[10px] font-mono text-cyan-300 cursor-pointer">
+            {isEn ? 'Next 3 disputes' : 'Другие 3 спора'}
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+          {#each quizItems as qit}
+            {@const picked = quizAnswers[String(qit.id)]}
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-2">
+              <a href={`${basePrefix}${lp}/anime/${qit.id}/`} class="font-bold text-slate-100 hover:text-cyan-300 line-clamp-1">{isEn ? qit.en : (qit.ru || qit.en)}</a>
+              <div class="font-mono text-[10px] text-slate-400">Qwen {Number(qit.q).toFixed(2)} vs Gemini {Number(qit.g).toFixed(2)} (|Δ|={Number(qit.gap).toFixed(2)})</div>
+              <div class="flex gap-1.5 font-mono text-[11px]">
+                {#each ['gemini', 'qwen'] as choice}
+                  <button
+                    type="button"
+                    disabled={Boolean(picked)}
+                    onclick={() => { quizAnswers = { ...quizAnswers, [String(qit.id)]: choice }; }}
+                    class={`flex-1 rounded-lg border py-1 cursor-pointer transition ${picked ? (qit.v === choice ? 'border-emerald-500 bg-emerald-950/60 text-emerald-200 font-bold' : picked === choice ? 'border-rose-500 bg-rose-950/60 text-rose-200' : 'border-slate-800 text-slate-500') : 'border-slate-700 bg-slate-900 hover:border-cyan-500 text-slate-200'}`}
+                  >
+                    {choice === 'gemini' ? 'Gemini' : 'Qwen'}
+                  </button>
+                {/each}
+              </div>
+              {#if picked}
+                <div class="text-[10px] font-mono text-cyan-300">Arb: {Number(qit.a).toFixed(2)} → {picked === qit.v ? (isEn ? 'Correct!' : 'Верно!') : (isEn ? `Closer to ${qit.v}` : `Ближе к ${qit.v}`)}</div>
+              {/if}
+            </div>
+          {/each}
+        </div>
       </div>
     {/if}
   </section>

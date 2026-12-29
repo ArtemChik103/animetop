@@ -32,11 +32,11 @@ test('Reading Edition pages use per-title OG cards and ?action=plan hook', () =>
   assert.equal(occurrences, 1, 'ReadingDetailPage.astro must handle ?action=plan exactly once');
 });
 
-test('extension v2.12.0 supports MangaDex, RanobeDB, NovelUpdates, DNA Sync, inline R-CQI chips, Reading Hover, Winter 2027, Copy MD Badge, EB w_rev, MAL reactions, Reading RX, ABSA MAE, Sort Bias pill, 2M disagree, conf90, and + Reading List', () => {
+test('extension v2.13.0 supports MangaDex, RanobeDB, NovelUpdates, DNA Sync, inline R-CQI chips, Reading Hover, Winter 2027, Copy MD Badge, EB w_rev, MAL reactions, Reading RX, ABSA MAE, Sort Bias pill, 2M disagree, conf90, and + Reading List', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension', 'manifest.json'), 'utf-8'));
   const contentJs = fs.readFileSync(path.join(ROOT, 'extension', 'content.js'), 'utf-8');
   const swJs = fs.readFileSync(path.join(ROOT, 'extension', 'service-worker.js'), 'utf-8');
-  assert.equal(manifest.version, '2.12.0');
+  assert.equal(manifest.version, '2.13.0');
   assert.match(contentJs, /resolveReadingRow/);
   assert.match(contentJs, /rev_shrink_w/);
   assert.match(contentJs, /mal_reactions/);
@@ -51,7 +51,7 @@ test('extension v2.12.0 supports MangaDex, RanobeDB, NovelUpdates, DNA Sync, inl
   assert.match(contentJs, /cachedReadingLookup\?\.by_anime/);
   assert.match(contentJs, /cachedWinterLookup/);
   assert.match(contentJs, /\/dna\/\?sync=/);
-  assert.match(swJs, /SCHEMA_VERSION\s*=\s*14/);
+  assert.match(swJs, /SCHEMA_VERSION\s*=\s*1[5-9]/);
   assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'package_extension.py')));
 });
 

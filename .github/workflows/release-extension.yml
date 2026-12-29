@@ -44,10 +44,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REL_TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
+          NOTES_FILE="$(mktemp)"
+          python - <<'PY' > "$NOTES_FILE"
+          import re, pathlib
+          rd = pathlib.Path("README.md").read_text(encoding="utf-8")
+          m = re.search(r"^- \*\*v\d+\.\d+\.\d+:\*\*.*$", rd, re.M)
+          if m:
+              print(m.group(0))
+              print()
+          print("Installable Chrome/Edge MV3 ZIP, Firefox MV3 ZIP, and single-source Tampermonkey userscript attached below.")
+          PY
           if gh release view "$REL_TAG" >/dev/null 2>&1; then
             gh release upload "$REL_TAG" animetop-extension*.zip extension/animetop-honest-cqi.user.js --clobber
           else
             gh release create "$REL_TAG" animetop-extension*.zip extension/animetop-honest-cqi.user.js \
               --title "AnimeTop $REL_TAG" \
+              --notes-file "$NOTES_FILE" \
               --generate-notes
           fi

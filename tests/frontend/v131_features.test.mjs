@@ -49,6 +49,6 @@ test('v1.31.0 ships /methodology/ RU+EN, Reading hover tooltip v2.9.0, and fresh
 
   const zips = fs.readdirSync(ROOT).filter((n) => n.endsWith('.zip')).sort();
   if (zips.length > 0) {
-    assert.deepEqual(zips, ['animetop-extension-firefox-v2.12.0.zip', 'animetop-extension-v2.12.0.zip']);
+    assert.deepEqual(zips, ['animetop-extension-firefox-v2.13.0.zip', 'animetop-extension-v2.13.0.zip']);
   }
 });

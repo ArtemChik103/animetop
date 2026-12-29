@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.12.0
-// @description  Honest CQI v2.12 overlay: Mondrian ±conf90 band, 2M disagree badge (>1.5), /manga/ Source vs Anime Adaptation Δ, MAL /reviews Sort Bias pill, Winter 2027 t0/v2.
+// @version      2.13.0
+// @description  Honest CQI v2.13 overlay: 3M Arb verdict badge, Mondrian ±conf90 band, 2M disagree (>1.5), /manga/ Adaptation Δ, Sort Bias pill, 2026 Recap.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -69,6 +69,7 @@
   let cachedEastLookup = { bangumi: {}, anidb: {}, filmarks: {} };
   let cachedReadingLookup = { mal: {}, anilist: {}, mangadex: {} };
   let cachedWinterLookup = { mal: {}, anilist: {} };
+  let cachedArbLookup = {};
   let activePreset = GM_getValue('cqi_preset', 'c') || 'c';
   let activeLang = GM_getValue('cqi_lang', 'en') === 'ru' ? 'ru' : 'en';
   let hideLowConf = Boolean(GM_getValue('cqi_hide_low', false));
@@ -235,7 +236,11 @@
     const ctNorm = String(detail.confidence_tier || 'medium').toLowerCase();
     const mBand = ctNorm === 'high' ? 0.43 : ctNorm === 'low' ? 0.46 : 0.52;
     const confBandHtml = `<span class="pill zg" title="5-fold OOF Mondrian 90% cross-platform interval (EB-smoothed low tier)">conf90 ±${mBand.toFixed(2)}</span>`;
-    return `${zgHtml || ewHtml || revHtml || ebHtml || rxHtml || disHtml || confBandHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${ebHtml}${rxHtml}${disHtml}${confBandHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
+    const arbInfo = cachedArbLookup?.[String(detail.mal_id || detail.id || '')] || null;
+    const arbHtml = arbInfo
+      ? `<span class="pill cn" title="3rd-model blind arbitration (${esc(arbInfo.m || 'gpt-oss-120b')}): Qwen ${arbInfo.q} / Gemini ${arbInfo.g} / Arb ${arbInfo.a}">3M Arb → ${arbInfo.v === 'gemini' ? 'Gemini' : arbInfo.v === 'qwen' ? 'Qwen' : 'Tie'}</span>`
+      : '';
+    return `${zgHtml || ewHtml || revHtml || ebHtml || rxHtml || disHtml || confBandHtml || arbHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${ebHtml}${rxHtml}${disHtml}${confBandHtml}${arbHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
   }
 
   function buildCardHtml(malId, entry, compact = false, detail = null) {
@@ -837,6 +842,7 @@
           cachedEastLookup = JSON.parse(GM_getValue('cqi_east_lookup', '{"bangumi":{},"anidb":{},"filmarks":{}}') || '{}');
           cachedReadingLookup = JSON.parse(GM_getValue('cqi_reading_lookup', '{"mal":{},"anilist":{},"mangadex":{}}') || '{}');
           cachedWinterLookup = JSON.parse(GM_getValue('cqi_winter_lookup', '{"mal":{},"anilist":{}}') || '{}');
+          cachedArbLookup = JSON.parse(GM_getValue('cqi_arb_lookup', '{}') || '{}');
           isEnabled = true;
           return true;
         }
@@ -845,22 +851,25 @@
       }
     }
     try {
-      const [l, al, east, read, win] = await Promise.all([
+      const [l, al, east, read, win, arb] = await Promise.all([
         gmFetchJson(`${API_BASE}/lookup.json`),
         gmFetchJson(`${API_BASE}/anilist-lookup.json`).catch(() => ({})),
         gmFetchJson(`${API_BASE}/east-lookup.json`).catch(() => ({ bangumi: {}, anidb: {}, filmarks: {} })),
         gmFetchJson(`${SITE_BASE}/data/reading_lookup.json`).catch(() => ({ mal: {}, anilist: {}, mangadex: {} })),
         gmFetchJson(`${API_BASE}/winter-2027-lookup.json`).catch(() => ({ mal: {}, anilist: {} })),
+        gmFetchJson(`${API_BASE}/absa-arbitration-lookup.json`).catch(() => ({})),
       ]);
       cachedLookup = l || {};
       cachedAlLookup = al || {};
       cachedEastLookup = east || { bangumi: {}, anidb: {}, filmarks: {} };
       cachedReadingLookup = read || { mal: {}, anilist: {}, mangadex: {} };
       cachedWinterLookup = win || { mal: {}, anilist: {} };
+      cachedArbLookup = arb || {};
       GM_setValue('cqi_lookup', JSON.stringify(cachedLookup));
       GM_setValue('cqi_al_lookup', JSON.stringify(cachedAlLookup));
       GM_setValue('cqi_east_lookup', JSON.stringify(cachedEastLookup));
       GM_setValue('cqi_reading_lookup', JSON.stringify(cachedReadingLookup));
+      GM_setValue('cqi_arb_lookup', JSON.stringify(cachedArbLookup));
       GM_setValue('cqi_winter_lookup', JSON.stringify(cachedWinterLookup));
       GM_setValue('cqi_cached_at', Date.now());
       isEnabled = true;
