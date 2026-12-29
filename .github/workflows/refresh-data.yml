@@ -132,6 +132,8 @@ jobs:
           python scripts/run_eb_vs_curator_audit.py || true
           python scripts/build_v127_science_reports.py || true
           python scripts/generate_svg_badges.py || true
+          python scripts/build_2026_retro_report.py || true
+          python scripts/build_decade_inflation_report.py || true
           python scripts/build_disagreement_explorer_data.py || true
           python scripts/run_arbitration_slice_audit.py || true
           python scripts/run_arbitration_routing_oof.py || true

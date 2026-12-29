@@ -1,13 +1,13 @@
 <script>
-  import { FORMULA_SPECS, FORMULA_TABS, MODULE_GRID_TABS } from '../data/formulaSpecs.js';
+  import { FORMULA_SPECS, FORMULA_SPECS_EN, FORMULA_TABS, MODULE_GRID_TABS, MODULE_GRID_TABS_EN } from '../data/formulaSpecs.js';
   import FormulaTabContent from './modal/FormulaTabContent.svelte';
   import { tr } from '../utils/i18n.js';
 
   let { isOpen = false, lang = 'ru', onClose = () => {} } = $props();
   let activeTab = $state('core');
 
-  const activeSpec = $derived(FORMULA_SPECS[activeTab] || null);
-  const activeGrid = $derived(MODULE_GRID_TABS[activeTab] || null);
+  const activeSpec = $derived((lang === 'en' ? FORMULA_SPECS_EN : FORMULA_SPECS)[activeTab] || null);
+  const activeGrid = $derived((lang === 'en' ? MODULE_GRID_TABS_EN : MODULE_GRID_TABS)[activeTab] || null);
 
   function handleKeydown(e) {
     if (isOpen && e.key === 'Escape') {
@@ -71,7 +71,7 @@
             onclick={() => activeTab = tab.id}
             class="py-1.5 px-2.5 rounded-lg border transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer {activeTab === tab.id ? tab.activeClass : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/80'}"
           >
-            <span>{tab.label}</span>
+            <span>{lang === 'en' ? (tab.labelEn || tab.label) : tab.label}</span>
           </button>
         {/each}
       </div>
@@ -83,8 +83,8 @@
       <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/90 px-6 py-3.5">
         <div class="text-[11px] text-slate-400 font-mono">
           {lang === 'en'
-            ? 'v1.29: eb_log_members (k=3.0) + analysis_2x_no_meme (Student-t & Moulin) • OOT 2019–2022 → 2026'
-            : 'v1.29: eb_log_members (k=3.0) + analysis_2x_no_meme (Student-t и Мулен) • OOT 2019–2022 → 2026'}
+            ? 'Honest CQI • Empirical Bayes + Exogenous Weights • OOT 2019–2022 → 2026'
+            : 'Honest CQI • Empirical Bayes + экзогенные веса • OOT 2019–2022 → 2026'}
         </div>
         <button
           onclick={onClose}

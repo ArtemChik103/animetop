@@ -54,7 +54,7 @@
             <div class="rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2">
               <div class="text-[10px] text-slate-400">{era} (n={st.n})</div>
               <div class="{Number(st.delta_rho) >= 0 ? 'text-emerald-300' : 'text-rose-400'} font-bold">Δρ {Number(st.delta_rho) >= 0 ? '+' : ''}{Number(st.delta_rho).toFixed(4)}</div>
-              <div class="text-[9px] text-slate-400">P={st.p_gt_zero}</div>
+              <div class="text-[10px] text-slate-400">P={st.p_gt_zero}</div>
             </div>
           {/if}
         {/each}
@@ -93,7 +93,7 @@
             {#each readingValidation.platform_correlations || [] as pc (pc.pair)}
               <div class="rounded-lg border border-slate-800 bg-slate-900/70 px-2.5 py-1.5">
                 <div class="text-[10px] text-slate-400">{pc.pair}</div>
-                <div class="font-bold text-emerald-300">ρ = {pc.spearman_rho} <span class="text-[9px] text-slate-400">(n={pc.n})</span></div>
+                <div class="font-bold text-emerald-300">ρ = {pc.spearman_rho} <span class="text-[10px] text-slate-400">(n={pc.n})</span></div>
               </div>
             {/each}
           </div>

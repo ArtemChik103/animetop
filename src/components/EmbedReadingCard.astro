@@ -23,7 +23,9 @@ const dims = [
   ['Cast', item.aspects?.characters],
   ['Pace', item.aspects?.pacing],
 ];
-const fullUrl = `${(import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '')}${basePrefix}${lp}/reading/${rid}/`;
+const siteOrigin = (import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '');
+const publicBase = basePrefix || (siteOrigin.includes('github.io') ? '/animetop' : '');
+const fullUrl = `${siteOrigin}${publicBase}${lp}/reading/${rid}/`;
 ---
 <!doctype html>
 <html lang={lang} class="dark">
@@ -53,8 +55,8 @@ const fullUrl = `${(import.meta.env.SITE || 'https://artemchik103.github.io').re
       )}
       <div class="flex-1 min-w-0 space-y-1.5">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[9px] font-mono font-bold uppercase tracking-wider text-amber-400">Reading Edition • {item.reading_category}</span>
-          {item.global_rank && <span class="text-[9px] font-mono text-cyan-300">#{item.global_rank}</span>}
+          <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-400">Reading Edition • {item.reading_category}</span>
+          {item.global_rank && <span class="text-[10px] font-mono text-cyan-300">#{item.global_rank}</span>}
         </div>
         <div class="text-sm font-black text-white truncate">{title}</div>
         <div class="flex items-baseline gap-2.5 font-mono">
@@ -72,7 +74,7 @@ const fullUrl = `${(import.meta.env.SITE || 'https://artemchik103.github.io').re
                 <div class="h-1 rounded-full bg-slate-800 overflow-hidden">
                   {fv != null && <div class="h-full rounded-full bg-gradient-to-r from-amber-500 to-emerald-400" style={`width:${pct}%`} />}
                 </div>
-                <div class="text-[8px] font-mono text-slate-400 text-center">{lbl}</div>
+                <div class="text-[10px] font-mono text-slate-400 text-center">{lbl}</div>
               </div>
             );
           })}

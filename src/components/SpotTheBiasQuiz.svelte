@@ -128,9 +128,9 @@
       {:else}
         <div class="rounded-xl border border-emerald-800/50 bg-emerald-950/25 p-4 space-y-2 text-xs font-mono">
           <div class="grid grid-cols-3 gap-2 text-center">
-            <div><div class="text-[9px] text-slate-400 uppercase">suggested</div><div class="text-lg font-bold text-rose-400">{cur.suggested_mean.toFixed(2)}</div></div>
-            <div><div class="text-[9px] text-slate-400 uppercase">newest</div><div class="text-lg font-black text-emerald-400">{cur.newest_mean.toFixed(2)}</div></div>
-            <div><div class="text-[9px] text-slate-400 uppercase">MAL score</div><div class="text-lg font-bold text-slate-200">{cur.mal_score.toFixed(2)}</div></div>
+            <div><div class="text-[10px] text-slate-400 uppercase">suggested</div><div class="text-lg font-bold text-rose-400">{cur.suggested_mean.toFixed(2)}</div></div>
+            <div><div class="text-[10px] text-slate-400 uppercase">newest</div><div class="text-lg font-black text-emerald-400">{cur.newest_mean.toFixed(2)}</div></div>
+            <div><div class="text-[10px] text-slate-400 uppercase">MAL score</div><div class="text-lg font-bold text-slate-200">{cur.mal_score.toFixed(2)}</div></div>
           </div>
           <div class="text-center text-slate-300">
             {isEn ? 'Bias gap (newest − suggested):' : 'Смещение (newest − suggested):'}{' '}

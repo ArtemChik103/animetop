@@ -1,5 +1,5 @@
 <script>
-  import { cleanBadgeText } from '../../utils/formatters.js';
+  import { formatEdtBadge } from '../../utils/formatters.js';
 
   let { anime, animeList = [], lang = 'ru', onSelectAnime = null } = $props();
   const isEn = $derived(lang === 'en');
@@ -64,8 +64,8 @@
       </div>
       <p class="text-xs text-slate-300">
         {isEn
-          ? 'Robust Student-t mean (ν=4) with Moulin generalized median (analysis_2x_no_meme exogenous weights) and Kish effective sample size.'
-          : 'Робастное среднее Стьюдента (ν=4) с экзогенной медианой Мулена (веса analysis_2x_no_meme не зависят от самой оценки) и эффективным объёмом Киша.'}
+          ? 'Robust Student-t mean (ν=4) with Moulin generalized median (exogenous non-meme reaction weights) and Kish effective sample size.'
+          : 'Робастное среднее Стьюдента (ν=4) с экзогенной медианой Мулена (веса реакций без мемов не зависят от самой оценки) и эффективным объёмом Киша.'}
       </p>
       <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800 text-xs font-mono space-y-1.5">
         <div class="flex justify-between">
@@ -97,7 +97,7 @@
         </span>
       </div>
       <p class="text-xs text-slate-300">
-        {cleanBadgeText(anime.edt?.status_badge || (isEn ? 'Meets expectations' : 'Соответствует ожиданиям'))}
+        {formatEdtBadge(anime.edt?.status_badge || (isEn ? 'Meets expectations' : 'Соответствует ожиданиям'), lang)}
       </p>
       <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800 text-xs font-mono space-y-1.5">
         <div class="flex justify-between">
@@ -151,9 +151,9 @@
     <div class="rounded-xl border border-indigo-700/50 bg-slate-950/60 p-5 space-y-3">
       <div class="flex items-center justify-between gap-2">
         <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-300">
-          Воронка франшизы в коллекции ({franchiseSiblings.length})
+          {isEn ? `Franchise Funnel in Collection (${franchiseSiblings.length})` : `Воронка франшизы в коллекции (${franchiseSiblings.length})`}
         </h4>
-        <span class="text-[10px] font-mono text-slate-400">Аудитория относительно S₁</span>
+        <span class="text-[10px] font-mono text-slate-400">{isEn ? 'Audience vs S₁' : 'Аудитория относительно S₁'}</span>
       </div>
       <div class="space-y-2">
         {#each franchiseSiblings as sib (sib.id)}

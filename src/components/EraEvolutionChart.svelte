@@ -84,7 +84,7 @@
     </div>
 
     <div class="rounded-2xl border border-slate-800 bg-slate-950/90 p-3 overflow-x-auto">
-      <svg viewBox="0 0 {W} {H}" class="w-full min-w-[560px] h-auto" role="img" aria-label={isEn ? 'Multi-decade anime evolution chart' : 'График эволюции аниме по десятилетиям'}>
+      <svg viewBox="0 0 {W} {H}" class="w-full h-auto" role="img" aria-label={isEn ? 'Multi-decade anime evolution chart' : 'График эволюции аниме по десятилетиям'}>
         {#each [0, 0.25, 0.5, 0.75, 1] as t (t)}
           {@const yv = bounds.min + (bounds.max - bounds.min) * t}
           <line x1={PL} x2={W - PR} y1={sy(yv)} y2={sy(yv)} stroke="#1e293b" stroke-width="1" />

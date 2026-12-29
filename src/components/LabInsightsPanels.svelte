@@ -48,10 +48,10 @@
     </h2>
     <div class="flex flex-wrap gap-1.5 text-xs">
       {#each [
-        { id: 'shrinkage', ru: 'EB-сжатие rev_adj', en: 'EB Shrinkage' },
-        { id: 'absa', ru: 'Qwen vs Gemini', en: 'ABSA 2M Audit' },
+        { id: 'shrinkage', ru: 'EB-сжатие отзывов', en: 'EB Shrinkage' },
+        { id: 'absa', ru: 'Сравнение Qwen / Gemini', en: 'ABSA 2-Model Audit' },
         { id: 'health', ru: 'Матрица покрытия', en: 'Coverage Matrix' },
-        { id: 'forecast', ru: 'Winter 2027 t0 vs v2', en: 'Winter 2027 t0/v2' },
+        { id: 'forecast', ru: 'Зима 2027 (t0 vs v2)', en: 'Winter 2027 t0/v2' },
       ] as tab (tab.id)}
         <button
           type="button"
@@ -162,17 +162,17 @@
   {:else if activeTab === 'absa' && absaDisagree}
     <div class="space-y-4 text-xs">
       <div class="flex flex-wrap gap-3 font-mono text-[11px] text-slate-300">
-        <span>Pairs: <strong class="text-white">{absaDisagree.n_pairs}</strong></span>
+        <span>{lang === 'en' ? 'Pairs' : 'Пар'}: <strong class="text-white">{absaDisagree.n_pairs}</strong></span>
         <span>ρ: <strong class="text-emerald-300">{absaDisagree.overall_spearman}</strong></span>
-        <span>Raw MAE: <strong class="text-slate-200">{absaDisagree.overall_raw_mae}</strong></span>
-        <span>Aligned MAE: <strong class="text-cyan-300">{absaDisagree.overall_aligned_mae}</strong></span>
-        <span>Bias (Gem−Qwen): <strong class="text-amber-300">{absaDisagree.overall_bias_gemini_minus_qwen >= 0 ? '+' : ''}{absaDisagree.overall_bias_gemini_minus_qwen}</strong></span>
+        <span>{lang === 'en' ? 'Raw MAE' : 'Сырой MAE'}: <strong class="text-slate-200">{absaDisagree.overall_raw_mae}</strong></span>
+        <span>{lang === 'en' ? 'Aligned MAE' : 'Выровн. MAE'}: <strong class="text-cyan-300">{absaDisagree.overall_aligned_mae}</strong></span>
+        <span>{lang === 'en' ? 'Bias' : 'Смещение'} (Gem−Qwen): <strong class="text-amber-300">{absaDisagree.overall_bias_gemini_minus_qwen >= 0 ? '+' : ''}{absaDisagree.overall_bias_gemini_minus_qwen}</strong></span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse font-mono text-[11px]">
           <thead>
             <tr class="border-b border-slate-800 text-slate-400 font-sans">
-              <th class="py-1.5 pr-3">Axis</th><th class="py-1.5 px-2">n</th><th class="py-1.5 px-2">ρ</th><th class="py-1.5 px-2">Bias</th><th class="py-1.5 px-2">Raw MAE</th><th class="py-1.5 px-2">CV Shift</th><th class="py-1.5 px-2">CV Affine</th>
+              <th class="py-1.5 pr-3">{lang === 'en' ? 'Axis' : 'Ось'}</th><th class="py-1.5 px-2">n</th><th class="py-1.5 px-2">ρ</th><th class="py-1.5 px-2">{lang === 'en' ? 'Bias' : 'Сдвиг'}</th><th class="py-1.5 px-2">Raw MAE</th><th class="py-1.5 px-2">CV Shift</th><th class="py-1.5 px-2">CV Affine</th>
             </tr>
           </thead>
           <tbody>
@@ -369,8 +369,8 @@
   {:else if activeTab === 'forecast' && winterV2}
     <div class="space-y-3 text-xs">
       <div class="rounded-xl border border-cyan-800/50 bg-cyan-950/25 p-3 font-mono text-[11px] text-cyan-200 flex flex-wrap gap-3 justify-between">
-        <span>t0 frozen: {winterV2.t0_frozen_at} • SHA-256: {String(winterV2.t0_sha256 || '').slice(0, 12)}…</span>
-        <span>v2 prior μ₀={winterV2.prior_mu0} • status: {winterEval?.status || 'pending_airing'}</span>
+        <span>t0 {lang === 'en' ? 'frozen' : 'заморожен'}: {winterV2.t0_frozen_at} • SHA-256: {String(winterV2.t0_sha256 || '').slice(0, 12)}…</span>
+        <span>v2 μ₀={winterV2.prior_mu0} • {lang === 'en' ? 'status' : 'статус'}: {winterEval?.status === 'pending_airing' ? (lang === 'en' ? 'awaiting premiere' : 'ожидание эфира') : (winterEval?.status || (lang === 'en' ? 'awaiting premiere' : 'ожидание эфира'))}</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse font-mono text-[11px]">

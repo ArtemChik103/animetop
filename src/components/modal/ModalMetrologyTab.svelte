@@ -3,6 +3,21 @@
   import conformalReport from '../../../public/data/conformal_calibration_report.json';
   let { anime, lang = 'ru' } = $props();
   const isEn = $derived(lang === 'en');
+
+  function formatBimodalityStatus(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return isEn ? 'Stable consensus' : 'Устойчивый консенсус';
+    if (!isEn) return s;
+    const exact = {
+      'Устойчивый консенсус': 'Stable consensus',
+      'Умеренный разброс': 'Moderate spread',
+      'Недостаточно данных': 'Insufficient data',
+    };
+    if (exact[s]) return exact[s];
+    const m = s.match(/^Поляризация\s*\/\s*атака 1\/10\s*\((.+)\)$/i);
+    if (m) return `Polarized / 1/10 spike (${m[1]})`;
+    return s;
+  }
   const conformalBand = $derived(
     getMondrianConformalBand(anime.cqi_rank ?? anime.cqi, anime.confidence_tier, conformalReport)
   );
@@ -91,10 +106,12 @@
         {anime.retention?.note || (isEn ? 'Completion ratio derived from real AniList status distributions, length-adjusted.' : 'Доля завершивших просмотр по реальным статусам AniList с поправкой на длину тайтла.')}
       </p>
       <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800 text-xs font-mono space-y-1.5">
-        <div class="flex justify-between">
-          <span class="text-slate-400 font-sans">{isEn ? 'Completed / Dropped:' : 'Завершили / Бросили:'}</span>
-          <strong class="text-slate-200">{(anime.retention?.completed ?? 0).toLocaleString()} / {(anime.retention?.dropped ?? 0).toLocaleString()}</strong>
-        </div>
+        {#if (anime.retention?.completed ?? 0) > 0 || (anime.retention?.dropped ?? 0) > 0}
+          <div class="flex justify-between">
+            <span class="text-slate-400 font-sans">{isEn ? 'Completed / Dropped:' : 'Завершили / Бросили:'}</span>
+            <strong class="text-slate-200">{Number(anime.retention.completed).toLocaleString()} / {Number(anime.retention.dropped).toLocaleString()}</strong>
+          </div>
+        {/if}
         <div class="flex justify-between">
           <span class="text-slate-400 font-sans">{isEn ? `Smooth baseline (${anime.episodes_total ?? 12} ep.):` : `Гладкая норма кривой (${anime.episodes_total ?? 12} эп.):`}</span>
           <strong class="text-slate-300">{((anime.retention?.expected_baseline ?? 0.90) * 100).toFixed(1)}%</strong>
@@ -121,7 +138,7 @@
         </p>
       </div>
       <span class="rounded px-2.5 py-1 text-xs font-mono font-bold border {anime.is_review_bombed ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'}">
-        {anime.bimodality?.status || (isEn ? 'Stable consensus' : 'Устойчивый консенсус')}
+        {formatBimodalityStatus(anime.bimodality?.status)}
       </span>
     </div>
 
@@ -129,12 +146,12 @@
       <div class="grid grid-cols-10 gap-1.5 items-end pt-2">
         {#each histEntries as bar}
           <div class="text-center font-mono">
-            <div class="text-[9px] text-slate-400 mb-1">{bar.pct >= 1 ? `${bar.pct.toFixed(0)}%` : ''}</div>
+            <div class="text-[10px] text-slate-400 mb-1">{bar.pct >= 1 ? `${bar.pct.toFixed(0)}%` : ''}</div>
             <div class="h-24 bg-slate-900 rounded-t border border-slate-800/80 flex items-end justify-center p-1">
               <div
                 class="w-full rounded-t {Number(bar.label) <= 3 ? 'bg-rose-500/80' : Number(bar.label) >= 8 ? 'bg-emerald-500/80' : 'bg-indigo-500/70'}"
                 style="height: {Math.max(2, bar.heightPct)}%"
-                title="Оценка {bar.label}: {bar.count} ({bar.pct.toFixed(1)}%)"
+                title={isEn ? `Score ${bar.label}: ${bar.count} (${bar.pct.toFixed(1)}%)` : `Оценка ${bar.label}: ${bar.count} ({bar.pct.toFixed(1)}%)`}
               ></div>
             </div>
             <div class="text-[11px] font-bold text-slate-300 mt-1">{bar.label}</div>

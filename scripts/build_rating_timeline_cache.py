@@ -87,9 +87,19 @@ def main() -> None:
                 buckets[mid][yr].append(fv)
 
     # 3. Merge real dated AniList supplement reviews (deduplicated by prefix)
-    if os.path.exists(SUPP_PATH):
-        with open(SUPP_PATH, encoding="utf-8") as sf:
-            supp = json.load(sf)
+    def _load_opt(path: str) -> Any:
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        if os.path.exists(path + ".gz"):
+            import gzip
+
+            with gzip.open(path + ".gz", "rt", encoding="utf-8") as gf:
+                return json.load(gf)
+        return None
+
+    supp = _load_opt(SUPP_PATH)
+    if isinstance(supp, dict):
         for mid, revs in (supp.get("reviews_by_mal") or {}).items():
             mid_s = str(mid)
             if not mid_s.isdigit():
@@ -116,17 +126,6 @@ def main() -> None:
                 buckets[mid_s][yr].append(fv)
 
     # 4. Merge unbiased direct-MAL / Jikan supplement reviews (deduplicated by prefix)
-    def _load_opt(path: str) -> Any:
-        if os.path.exists(path):
-            with open(path, encoding="utf-8") as f:
-                return json.load(f)
-        if os.path.exists(path + ".gz"):
-            import gzip
-
-            with gzip.open(path + ".gz", "rt", encoding="utf-8") as gf:
-                return json.load(gf)
-        return None
-
     j_supp = _load_opt(JIKAN_SUPP_PATH)
     m_newest = _load_opt(MAL_NEWEST_PATH)
     quant_mal: Dict[str, List[Dict[str, Any]]] = {}

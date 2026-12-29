@@ -37,7 +37,7 @@ def _base_canvas(tag: str, title: str, subtitle: str, accent: tuple[int, int, in
         t_font = _font(t_size, True)
     draw.text((64, 98), title, font=t_font, fill=(248, 250, 252))
     draw.text((64, 152), subtitle, font=_font(22), fill=(148, 163, 184))
-    draw.text((64, 608), "AnimeTop Honest CQI v1.42  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
+    draw.text((64, 608), "AnimeTop Honest CQI v1.44  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
     return img, draw
 
 
@@ -207,13 +207,98 @@ def build_dispute_odds_chart() -> None:
     img.save(OUT_DIR / "04_dispute_odds_ratios.png", optimize=True)
 
 
+def build_oof_routing_chart() -> None:
+    oof = json.loads((BASE_DIR / "public" / "data" / "absa_arbitration_routing_oof.json").read_text(encoding="utf-8"))
+    sp_rev = next(s for s in oof["splits"] if s["cutoff_year"] == 2010 and s["target"] == "rev_adj")
+    ce = oof["cross_target_hybrid_on_east_z"]
+    img, draw = _base_canvas(
+        "5-FOLD OOF REGIME ROUTING  •  BIAS-VARIANCE AUDIT",
+        f"Routing 2M/3M Helps Prose (+{sp_rev['oof_vs_2m']['delta_rho']:.4f}) But Hurts East ({ce['delta_rho']:+.4f})",
+        f"Pre-2010 → 2M mean, 2010+ → 3M median (n={oof['n_arbitrated_total']} disputed)  •  Decision: {oof['decision']}",
+        (16, 185, 129),
+    )
+    cards = [
+        (
+            "Prose Sentiment (rev_adj, 5-fold OOF)",
+            f"n={sp_rev['n']}",
+            [("2M Mean", sp_rev["rho_2m_mean"], (148, 163, 184)), ("3M Median", sp_rev["rho_3m_median"], (129, 140, 248)), ("OOF Routed", sp_rev["rho_oof_routed"], (52, 211, 153))],
+            f"Δ vs 2M: {sp_rev['oof_vs_2m']['delta_rho']:+.4f} [{sp_rev['oof_vs_2m']['ci95_low']:+.3f}, {sp_rev['oof_vs_2m']['ci95_high']:+.3f}]  P={sp_rev['oof_vs_2m']['p_greater_than_zero']:.3f}",
+            (52, 211, 153),
+            64,
+        ),
+        (
+            "Eastern Consensus (east_z, Cross-Target)",
+            f"n={ce['n']}",
+            [("2M Mean", ce["rho_baseline"], (52, 211, 153)), ("3M Median", ce["rho_3m_all"], (129, 140, 248)), ("Hybrid Policy", ce["rho_candidate"], (251, 113, 133))],
+            f"Δ vs 2M: {ce['delta_rho']:+.4f} [{ce['ci95_low']:+.3f}, {ce['ci95_high']:+.3f}]  (trade-off!)",
+            (251, 113, 133),
+            618,
+        ),
+    ]
+    for title, n_lbl, bars, footer, fcol, ox in cards:
+        draw.rounded_rectangle([ox, 224, ox + 518, 560], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+        draw.text((ox + 24, 248), f"{title} ({n_lbl})", font=_font(18, True), fill=(226, 232, 240))
+        for i, (lbl, val, col) in enumerate(bars):
+            y = 308 + i * 56
+            draw.text((ox + 24, y), lbl, font=_font(18, True), fill=(203, 213, 225))
+            bw = max(8, int((max(0.0, float(val)) / 0.45) * 235))
+            draw.rounded_rectangle([ox + 170, y + 2, ox + 170 + bw, y + 28], radius=6, fill=col)
+            draw.text((ox + 418, y + 1), f"{val:+.3f}", font=_font(18, True), fill=col)
+        draw.text((ox + 24, 512), footer, font=_font(15, True), fill=fcol)
+    img.save(OUT_DIR / "05_oof_routing_tradeoff.png", optimize=True)
+
+
+def build_decade_inflation_chart() -> None:
+    rep = json.loads((BASE_DIR / "public" / "data" / "decade_inflation_report.json").read_text(encoding="utf-8"))
+    rows = rep["rows"]
+    img, draw = _base_canvas(
+        "CROSS-ERA SCORE AUDIT  •  1960–2026",
+        f"Decade Score Trends Across {rep['total_titles']:,} Anime (Observed Platforms)",
+        f"MAL spread: {rep['mal_spread_decades']:.3f}  •  Honest CQI spread: {rep['cqi_spread_decades']:.3f}  •  Zero synthetic backfill",
+        (251, 191, 36),
+    )
+    x0, x1, y0, y1 = 110, 1110, 225, 515
+    vmin, vmax = 5.9, 8.3
+    sy = lambda v: int(y1 - ((max(vmin, min(vmax, v)) - vmin) / (vmax - vmin)) * (y1 - y0))
+    sx = lambda i: int(x0 + (i / max(1, len(rows) - 1)) * (x1 - x0))
+    for tick in (6.0, 6.5, 7.0, 7.5, 8.0):
+        ty = sy(tick)
+        draw.line([(x0, ty), (x1, ty)], fill=(30, 41, 59), width=1)
+        draw.text((58, ty - 9), f"{tick:.1f}", font=_font(15), fill=(100, 116, 139))
+    for i, r in enumerate(rows):
+        tx = sx(i)
+        draw.line([(tx, y0), (tx, y1)], fill=(20, 30, 48), width=1)
+        draw.text((tx - 24, y1 + 12), r["decade"], font=_font(16, True), fill=(203, 213, 225))
+        draw.text((tx - 22, y1 + 34), f"n={r['n']}", font=_font(13), fill=(100, 116, 139))
+    series = [
+        ("mal_mean", "MAL", (251, 191, 36)),
+        ("anilist_mean", "AniList", (56, 189, 248)),
+        ("bangumi_mean", "Bangumi", (244, 63, 94)),
+        ("cqi_mean", "Honest CQI", (52, 211, 153)),
+    ]
+    for key, _lbl, col in series:
+        pts = [(sx(i), sy(float(r[key]))) for i, r in enumerate(rows) if r.get(key) is not None]
+        if len(pts) >= 2:
+            draw.line(pts, fill=col, width=4 if key == "cqi_mean" else 3)
+        for px, py in pts:
+            draw.ellipse([px - 5, py - 5, px + 5, py + 5], fill=col)
+    lx = 690
+    for _k, lbl, col in series:
+        draw.rectangle([lx, 608, lx + 16, 622], fill=col)
+        draw.text((lx + 22, 605), lbl, font=_font(15, True), fill=col)
+        lx += 118
+    img.save(OUT_DIR / "06_decade_inflation.png", optimize=True)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     build_mal_sort_bias_chart()
     build_arbitration_chart()
     build_cross_corpus_chart()
     build_dispute_odds_chart()
-    print(f"[OK] Generated 4 release PNG charts in {OUT_DIR}")
+    build_oof_routing_chart()
+    build_decade_inflation_chart()
+    print(f"[OK] Generated 6 release PNG charts in {OUT_DIR}")
 
 
 if __name__ == "__main__":

@@ -168,7 +168,8 @@
   }
 
   onMount(async () => {
-    lang = initialLang === 'en' ? 'en' : loadLang();
+    const qLang = new URLSearchParams(window.location.search).get('lang');
+    lang = initialLang === 'en' || qLang === 'en' ? 'en' : 'ru';
     const onLang = (e) => { if (e?.detail === 'en' || e?.detail === 'ru') lang = e.detail; };
     window.addEventListener('animetop-lang-change', onLang);
     if (!totalCount || allItems.length < totalCount) {
@@ -230,7 +231,7 @@
       <div class="flex items-stretch rounded-2xl border border-slate-800 bg-slate-900/90 overflow-hidden min-h-[104px]">
         <div style={`background:${t.bg}`} class="w-20 shrink-0 flex flex-col items-center justify-center text-white font-black">
           <span class="text-2xl">{t.label}</span>
-          <span class="text-[9px] font-semibold">{lang === 'en' ? t.descEn : t.descRu}</span>
+          <span class="text-[10px] font-semibold">{lang === 'en' ? t.descEn : t.descRu}</span>
         </div>
         <div class="flex-1 flex flex-wrap gap-2 p-2.5 items-center">
           {#each tiers[t.id] || [] as id (id)}
@@ -243,7 +244,7 @@
                 class="group relative w-[58px] h-[84px] rounded-lg overflow-hidden border border-slate-700 hover:border-rose-500 cursor-pointer shrink-0 bg-slate-950 p-0"
               >
                 <img src={resolvePosterUrl(it.poster, basePrefix)} alt={it.en} width="58" height="84" referrerpolicy="no-referrer" onerror={(e) => handleImageError(e, it.en, it.primary_genre, it.studio)} class="w-full h-full object-cover" />
-                <span class="absolute inset-x-0 bottom-0 bg-black/75 text-[8px] font-mono text-white px-0.5 truncate">{Number(it.cqi_rank ?? 0).toFixed(1)}</span>
+                <span class="absolute inset-x-0 bottom-0 bg-black/75 text-[10px] font-mono text-white px-0.5 truncate">{Number(it.cqi_rank ?? 0).toFixed(1)}</span>
               </button>
             {/if}
           {:else}
@@ -257,7 +258,14 @@
   <!-- Pool -->
   <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h2 class="text-sm font-black text-white">{lang === 'en' ? 'Archive Posters' : 'Постеры архива'} ({pool.length})</h2>
+      <div>
+        <h2 class="text-sm font-black text-white">{lang === 'en' ? 'Archive Posters' : 'Постеры архива'} ({pool.length})</h2>
+        <p class="text-[11px] text-slate-400 mt-0.5">
+          {lang === 'en'
+            ? `Click a poster to add it to tier ${activeTier}. Showing top 48 — search by title or studio across all ${allItems.length} titles.`
+            : `Нажмите на постер, чтобы добавить его в тир ${activeTier}. Показаны первые 48 — поиск работает по всем ${allItems.length} тайтлам.`}
+        </p>
+      </div>
       <input type="text" bind:value={query} placeholder={lang === 'en' ? 'Filter title or studio...' : 'Фильтр по названию или студии...'} class="w-full sm:w-72 rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:border-indigo-500 focus:outline-none" />
     </div>
     <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-12 gap-2">
@@ -270,7 +278,7 @@
           class="group relative aspect-[2/3] rounded-lg overflow-hidden border border-slate-700 hover:border-emerald-400 cursor-pointer bg-slate-950 p-0"
         >
           <img src={resolvePosterUrl(it.poster, basePrefix)} alt={it.en} width="76" height="114" loading="lazy" referrerpolicy="no-referrer" onerror={(e) => handleImageError(e, it.en, it.primary_genre, it.studio)} class="w-full h-full object-cover" />
-          <span class="absolute inset-x-0 bottom-0 bg-slate-950/85 text-[8px] font-mono text-emerald-300 px-1 truncate">{Number(it.cqi_rank ?? 0).toFixed(2)}</span>
+          <span class="absolute inset-x-0 bottom-0 bg-slate-950/85 text-[10px] font-mono text-emerald-300 px-1 truncate">{Number(it.cqi_rank ?? 0).toFixed(2)}</span>
         </button>
       {/each}
     </div>

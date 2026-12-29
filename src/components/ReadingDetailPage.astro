@@ -26,7 +26,22 @@ const adapt = item.anime_adaptation;
 const adaptHasLocalPage = Boolean(adapt?.mal_id && ACTIVE_ANIME_IDS.has(String(adapt.mal_id)));
 const platEntries = Object.entries(item.platforms || {}).filter(([, v]: [string, any]) => v && Number(v.score) > 0);
 const primaryTitle = isEn ? item.en : (item.ru || item.en);
-const secondaryTitle = isEn ? (item.ru && item.ru !== item.en ? item.ru : '') : (item.ru && item.ru !== item.en ? item.en : '');
+const secondaryTitle = isEn ? '' : (item.ru && item.ru !== item.en ? item.en : '');
+const statusText = (s: string) => {
+  const up = String(s || '').toUpperCase();
+  if (up === 'FINISHED') return isEn ? 'Finished' : 'Завершено';
+  if (up === 'RELEASING') return isEn ? 'Releasing' : 'Выходит';
+  if (up === 'HIATUS') return isEn ? 'Hiatus' : 'Пауза';
+  if (up === 'CANCELLED') return isEn ? 'Cancelled' : 'Отменено';
+  return s;
+};
+const confText = (c: string) => {
+  const lo = String(c || '').toLowerCase();
+  if (lo === 'high') return isEn ? 'High confidence' : 'Надёжность: выс.';
+  if (lo === 'medium') return isEn ? 'Medium confidence' : 'Надёжность: сред.';
+  if (lo === 'low') return isEn ? 'Low confidence' : 'Надёжность: низ.';
+  return c;
+};
 const numLocale = isEn ? 'en-US' : 'ru-RU';
 ---
 
@@ -72,8 +87,8 @@ const numLocale = isEn ? 'en-US' : 'ru-RU';
           <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
             <span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-amber-300 font-bold uppercase">{item.reading_category}</span>
             <span class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-slate-300">#{item.global_rank}</span>
-            <span class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-slate-300">{item.country} • {item.status}</span>
-            <span class={`rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 ${item.confidence_tier === 'high' ? 'text-emerald-300' : item.confidence_tier === 'medium' ? 'text-cyan-300' : 'text-amber-300'}`}>conf: {item.confidence_tier}</span>
+            <span class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-slate-300">{item.country} • {statusText(item.status)}</span>
+            <span class={`rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 ${item.confidence_tier === 'high' ? 'text-emerald-300' : item.confidence_tier === 'medium' ? 'text-cyan-300' : 'text-amber-300'}`}>{confText(item.confidence_tier)}</span>
             <span class={`rounded-full border px-2.5 py-0.5 ${item.aspects || item.why_loved ? 'border-emerald-700/60 bg-emerald-950/40 text-emerald-300' : 'border-slate-700 bg-slate-950 text-slate-400'}`}>
               {item.aspects || item.why_loved ? (isEn ? 'review-backed' : 'с отзывами') : (isEn ? 'rating-only' : 'только оценки')}
             </span>
@@ -87,25 +102,25 @@ const numLocale = isEn ? 'en-US' : 'ru-RU';
           <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
             <div class="text-[10px] text-slate-400">CQI Rank</div>
             <div class="text-2xl font-black text-emerald-400">{Number(item.cqi_rank || item.cqi || 0).toFixed(2)}</div>
-            <div class="text-[9px] text-slate-400">95% CI [{item.ci_95?.[0]}, {item.ci_95?.[1]}]</div>
+            <div class="text-[10px] text-slate-400">95% CI [{item.ci_95?.[0]}, {item.ci_95?.[1]}]</div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
             <div class="text-[10px] text-slate-400">Ref Score</div>
             <div class="text-2xl font-black text-white">{Number(item.ref_score || 0).toFixed(2)}</div>
-            <div class={`text-[9px] ${Number(item.delta_vs_ref || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>Δ {Number(item.delta_vs_ref || 0) >= 0 ? '+' : ''}{Number(item.delta_vs_ref || 0).toFixed(2)}</div>
+            <div class={`text-[10px] ${Number(item.delta_vs_ref || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>Δ {Number(item.delta_vs_ref || 0) >= 0 ? '+' : ''}{Number(item.delta_vs_ref || 0).toFixed(2)}</div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
             <div class="text-[10px] text-slate-400">Drop Rate</div>
             <div class="text-lg font-black text-slate-200">{item.drop_rate != null ? `${(item.drop_rate * 100).toFixed(1)}%` : '—'}</div>
-            <div class="text-[9px] text-slate-400">ret_adj {item.ret_adj >= 0 ? '+' : ''}{item.ret_adj}</div>
+            <div class="text-[10px] text-slate-400">{isEn ? 'audience dropped' : 'бросили чтение'}</div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
-            <div class="text-[10px] text-slate-400">{isEn ? 'Length' : 'Объём'}</div>
+            <div class="text-[10px] text-slate-400">{!item.volumes && !item.chapters ? (isEn ? 'Year' : 'Год') : (isEn ? 'Length' : 'Объём')}</div>
             <div class="text-sm font-bold text-slate-200 mt-1">
               {item.volumes ? `${item.volumes} ${isEn ? 'vol' : 'т.'}` : ''} {item.chapters ? `${item.chapters} ${isEn ? 'ch' : 'гл.'}` : ''}
               {!item.volumes && !item.chapters ? (item.year || '—') : ''}
             </div>
-            <div class="text-[9px] text-slate-400">status_adj {item.status_adj >= 0 ? '+' : ''}{item.status_adj}</div>
+            <div class="text-[10px] text-slate-400">{statusText(item.status)}</div>
           </div>
         </div>
 
@@ -118,7 +133,7 @@ const numLocale = isEn ? 'en-US' : 'ru-RU';
               <div class="rounded-lg border border-slate-800 bg-slate-900/90 p-2.5">
                 <div class="text-[10px] uppercase text-slate-400">{pk}</div>
                 <div class="text-lg font-black text-white">{Number(pv.score).toFixed(2)}</div>
-                <div class="text-[9px] text-cyan-300">z={item.z_scores?.[pk] ?? '—'} {pv.votes ? `• ${Number(pv.votes).toLocaleString('en-US')}` : ''}</div>
+                <div class="text-[10px] text-cyan-300">z={item.z_scores?.[pk] ?? '—'} {pv.votes ? `• ${Number(pv.votes).toLocaleString('en-US')}` : ''}</div>
               </div>
             ))}
           </div>
@@ -186,7 +201,7 @@ const numLocale = isEn ? 'en-US' : 'ru-RU';
             {(isEn ? (item.why_loved_en || item.why_loved) : item.why_loved) && (
               <p class="text-slate-200"><strong class="text-emerald-300">{isEn ? 'Why loved:' : 'За что любят:'}</strong> {isEn ? (item.why_loved_en || item.why_loved) : item.why_loved}</p>
             )}
-            {item.main_complaint && (
+            {item.main_complaint && (!isEn || !/[А-Яа-яЁё]/.test(String(item.main_complaint))) && (
               <p class="text-slate-300"><strong class="text-rose-300">{isEn ? 'Main complaint:' : 'Главная претензия:'}</strong> {item.main_complaint}</p>
             )}
           </div>

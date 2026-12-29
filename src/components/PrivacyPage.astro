@@ -12,50 +12,85 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 ---
 
 <Layout
-  title="Privacy Policy — AnimeTop & Browser Extension"
-  description="Zero-tracking privacy policy for AnimeTop Honest CQI website, API v1, and Chrome/Firefox browser extensions."
+  title={isEn ? 'Privacy Policy — AnimeTop & Browser Extension' : 'Политика приватности — AnimeTop и расширение'}
+  description={isEn
+    ? 'Zero-tracking privacy policy for AnimeTop Honest CQI website, API v1, and Chrome/Firefox browser extensions.'
+    : 'Политика приватности AnimeTop Honest CQI: без трекеров, аккаунтов и сбора данных. Всё хранится локально в браузере.'}
   ogImage={`${basePrefix}/og/home.jpg`}
-  lang={isEn ? 'en' : undefined}
+  lang={isEn ? 'en' : 'ru'}
   alternates={{ ru: `${basePrefix}/privacy/`, en: `${basePrefix}/en/privacy/` }}
 >
   <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-6">
     <div class="flex flex-wrap items-center gap-2">
       <a href={`${basePrefix}${lp}/`} data-i18n={isEn ? undefined : 'backToDashboard'} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">{isEn ? '← Dashboard' : '← В дашборд'}</a>
-      <a href={`${basePrefix}${lp}/developers/`} class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition">API &amp; Embed</a>
+      <a href={`${basePrefix}${lp}/developers/`} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">{isEn ? 'API & Embed' : 'API и виджеты'}</a>
       <a href={`${basePrefix}${isEn ? '' : '/en'}/privacy/`} class="ml-auto rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">{isEn ? 'RU' : 'EN'}</a>
     </div>
 
     <article class="rounded-3xl border border-slate-800 bg-slate-900/85 p-6 sm:p-8 space-y-5 shadow-2xl text-sm text-slate-300 leading-relaxed">
       <header class="border-b border-slate-800 pb-4">
-        <span class="inline-flex items-center rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300 mb-2">Zero Tracking • Local-First</span>
-        <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">Privacy Policy — AnimeTop (Honest CQI)</h1>
-        <p class="text-xs text-slate-400 mt-1">Effective date: December 22, 2026 • Applies to the website and Chrome/Edge/Firefox extensions (v1.5+)</p>
+        <span class="inline-flex items-center rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300 mb-2">
+          {isEn ? 'Zero Tracking • Local-First' : 'Без трекеров • 100% локально'}
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+          {isEn ? 'Privacy Policy — AnimeTop (Honest CQI)' : 'Политика приватности — AnimeTop (Honest CQI)'}
+        </h1>
+        <p class="text-xs text-slate-400 mt-1">
+          {isEn
+            ? 'Effective date: December 22, 2026 • Applies to the website and Chrome/Edge/Firefox extensions (v2+)'
+            : 'Действует с 22 декабря 2026 г. • Применимо к сайту и расширениям Chrome/Edge/Firefox (v2+)'}
+        </p>
       </header>
 
       <section class="space-y-2">
-        <h2 class="text-base font-extrabold text-white">1. No Personal Data Collection</h2>
-        <p>AnimeTop has <strong>no user accounts, no backend database, no advertising SDKs, and no analytics trackers</strong>. We do not collect, sell, rent, or transmit your browsing history, personal identity, or watchlists to any AnimeTop server.</p>
+        <h2 class="text-base font-extrabold text-white">{isEn ? '1. No Personal Data Collection' : '1. Без сбора персональных данных'}</h2>
+        <p>
+          {isEn ? (
+            <>AnimeTop has <strong>no user accounts, no backend database, no advertising SDKs, and no analytics trackers</strong>. We do not collect, sell, rent, or transmit your browsing history, personal identity, or watchlists to any AnimeTop server.</>
+          ) : (
+            <>У AnimeTop <strong>нет аккаунтов, серверной базы данных, рекламных SDK и аналитических трекеров</strong>. Сайт не собирает, не хранит и не передаёт вашу историю браузера, личные данные или списки просмотра на сторонние серверы проекта.</>
+          )}
+        </p>
       </section>
 
       <section class="space-y-2">
-        <h2 class="text-base font-extrabold text-white">2. Local Browser Storage</h2>
-        <p>All preferences and user-supplied data remain strictly inside your browser's local storage (<code>localStorage</code> / <code>chrome.storage.local</code>):</p>
+        <h2 class="text-base font-extrabold text-white">{isEn ? '2. Local Browser Storage' : '2. Локальное хранилище браузера'}</h2>
+        <p>
+          {isEn
+            ? 'All preferences and user-supplied data remain strictly inside your browser\'s local storage (localStorage / chrome.storage.local):'
+            : 'Все настройки и импортированные списки хранятся только локально в вашем браузере (localStorage / chrome.storage.local):'}
+        </p>
         <ul class="list-disc pl-5 space-y-1 text-slate-300">
-          <li>Imported watchlists (MyAnimeList XML, Shikimori JSON, or pasted IDs)</li>
-          <li>Bookmarks, language preference (<code>RU / EN</code>), quiz high scores, and custom tier lists</li>
-          <li>Extension toggle state and selected scoring preset (<code>Curator / Critics / Reviews / HoF</code>)</li>
+          <li>{isEn ? 'Imported watchlists (MyAnimeList XML, Shikimori JSON, or pasted IDs)' : 'Импортированные списки просмотра (MyAnimeList XML, Shikimori JSON или список ID)'}</li>
+          <li>{isEn ? 'Bookmarks, language preference (RU / EN), quiz high scores, and custom tier lists' : 'Закладки, выбранный язык (RU / EN), рекорды квизов и тир-листы'}</li>
+          <li>{isEn ? 'Extension toggle state and selected scoring preset (Curator / Critics / Reviews / HoF)' : 'Состояние расширения и выбранный пресет рейтинга (Curator / Critics / Reviews / HoF)'}</li>
         </ul>
       </section>
 
       <section class="space-y-2">
-        <h2 class="text-base font-extrabold text-white">3. Network Requests Made by the Extension</h2>
-        <p>The browser extension runs only on supported anime &amp; reading hosts (<code>myanimelist.net</code>, <code>anilist.co</code>, <code>shikimori.one</code>, <code>bangumi.tv</code> / <code>bgm.tv</code>, <code>anidb.net</code>, <code>filmarks.com</code>, <code>mangadex.org</code>, <code>ranobedb.org</code>, <code>novelupdates.com</code>) and fetches <strong>read-only static JSON files</strong> from <code>https://artemchik103.github.io/animetop/api/v1/</code> and <code>/data/reading_lookup.json</code>.</p>
-        <p>If you voluntarily enter a public Shikimori or AniList username inside the Watchlist Drawer on the website, your browser queries that platform's public API directly without passing through any AnimeTop server.</p>
+        <h2 class="text-base font-extrabold text-white">{isEn ? '3. Network Requests Made by the Extension' : '3. Сетевые запросы расширения'}</h2>
+        <p class="break-words">
+          {isEn ? (
+            <>The browser extension runs only on supported anime &amp; reading hosts (<code>myanimelist.net</code>, <code>anilist.co</code>, <code>shikimori.one</code>, <code>bangumi.tv</code> / <code>bgm.tv</code>, <code>anidb.net</code>, <code>filmarks.com</code>, <code>mangadex.org</code>, <code>ranobedb.org</code>, <code>novelupdates.com</code>) and fetches <strong>read-only static JSON files</strong> from <code class="break-all">https://artemchik103.github.io/animetop/api/v1/</code> and <code class="break-all">/data/reading_lookup.json</code>.</>
+          ) : (
+            <>Расширение работает только на поддерживаемых сайтах аниме и манги (<code>myanimelist.net</code>, <code>anilist.co</code>, <code>shikimori.one</code>, <code>bangumi.tv</code> / <code>bgm.tv</code>, <code>anidb.net</code>, <code>filmarks.com</code>, <code>mangadex.org</code>, <code>ranobedb.org</code>, <code>novelupdates.com</code>) и загружает только <strong>статические JSON-файлы в режиме чтения</strong> с <code class="break-all">https://artemchik103.github.io/animetop/api/v1/</code> и <code class="break-all">/data/reading_lookup.json</code>.</>
+          )}
+        </p>
+        <p>
+          {isEn
+            ? 'If you voluntarily enter a public Shikimori or AniList username inside the Watchlist Drawer on the website, your browser queries that platform\'s public API directly without passing through any AnimeTop server.'
+            : 'Если вы укажете публичный никнейм Shikimori или AniList в панели «Мои просмотры», браузер обратится к публичному API выбранной платформы напрямую, минуя какие-либо серверы AnimeTop.'}
+        </p>
       </section>
 
       <section class="space-y-2">
-        <h2 class="text-base font-extrabold text-white">4. Source Code &amp; Contact</h2>
-        <p>AnimeTop is open-source (MIT license): <a href="https://github.com/ArtemChik103/animetop" target="_blank" rel="noopener noreferrer" class="text-indigo-300 underline hover:text-indigo-200">github.com/ArtemChik103/animetop</a>. Report privacy or security questions via <a href="https://github.com/ArtemChik103/animetop/issues" target="_blank" rel="noopener noreferrer" class="text-indigo-300 underline hover:text-indigo-200">GitHub Issues</a>.</p>
+        <h2 class="text-base font-extrabold text-white">{isEn ? '4. Source Code & Contact' : '4. Исходный код и контакты'}</h2>
+        <p>
+          {isEn ? 'AnimeTop is open-source (MIT license): ' : 'Исходный код AnimeTop открыт под лицензией MIT: '}
+          <a href="https://github.com/ArtemChik103/animetop" target="_blank" rel="noopener noreferrer" class="text-indigo-300 underline hover:text-indigo-200">github.com/ArtemChik103/animetop</a>.
+          {isEn ? ' Report privacy or security questions via ' : ' По вопросам приватности или безопасности пишите в '}
+          <a href="https://github.com/ArtemChik103/animetop/issues" target="_blank" rel="noopener noreferrer" class="text-indigo-300 underline hover:text-indigo-200">GitHub Issues</a>.
+        </p>
       </section>
     </article>
   </main>

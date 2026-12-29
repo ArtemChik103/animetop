@@ -130,13 +130,13 @@ const ciRows = [
       </div>
       <div class="flex items-center gap-2">
         <a href={`${basePrefix}${isEn ? '' : '/en'}/lab/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">{isEn ? 'RU' : 'EN'}</a>
-        <span class="text-xs font-mono text-emerald-400">Open Lab • Zero-Leakage Validation</span>
+        <span class="text-xs font-mono text-emerald-400">{isEn ? 'Validation Lab' : 'Лаборатория валидации'}</span>
       </div>
     </div>
 
     <div class="rounded-3xl border border-slate-800/80 bg-gradient-to-r from-emerald-950/40 via-indigo-950/30 to-slate-900/80 p-6 sm:p-8 shadow-2xl">
       <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300 border border-emerald-500/30 mb-3">
-        2000x Paired Bootstrap • Zero Eastern Leakage
+        {isEn ? '2000× Paired Bootstrap • Holdout Audits' : '2000× парный bootstrap • независимые проверки'}
       </span>
       <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
         {isEn ? 'Open Validation Lab — Honest CQI' : 'Открытая лаборатория Honest CQI'}
@@ -157,22 +157,94 @@ const ciRows = [
         <span class="rounded-full bg-amber-500/20 border border-amber-500/40 px-2.5 py-0.5 font-mono font-bold text-amber-200">
           {daysToWinter2027 > 0 ? (isEn ? `T−${daysToWinter2027}d` : `T−${daysToWinter2027} дн.`) : 'LIVE'}
         </span>
-        <span class="font-bold text-white">{isEn ? 'Winter 2027 • Pre-registered t0 vs v2_t0 experiment' : 'Winter 2027 • Пререгистрированный эксперимент t0 vs v2_t0'}</span>
-        <span class="text-slate-300 font-mono text-[11px]">{isEn ? 'Frozen' : 'Заморожено'}: {winterEval?.frozen_at || winterV2?.t0_frozen_at || '2026-12-22'} • {winterV2?.items?.length || 0} {isEn ? 'titles' : 'тайтлов'}</span>
+        <span class="font-bold text-white">{isEn ? 'Winter 2027 • Pre-registered t0 vs v2 experiment' : 'Зима 2027 • Пререгистрированный эксперимент t0 vs v2'}</span>
+        <span class="text-slate-300 font-mono text-[11px]">{isEn ? 'Frozen' : 'Заморожено'}: {winterEval?.frozen_at || winterV2?.t0_frozen_at || '2026-12-22'} • {winterEval.predicted_titles} t0 / {winterEval.v2_predicted_titles || winterV2?.items?.length || 0} v2</span>
       </div>
       <span class="font-bold text-indigo-300">{isEn ? 'Open Tracker →' : 'Открыть трекер →'}</span>
     </a>
 
     <SignalDilutionLab client:load report={dilutionReport} {lang} />
 
-    <LabInsightsPanels client:load shrinkage={shrinkageAudit} {reactionWeights} {absaDisagree} {absaAffine} {absaSweep} {agreementRows} {healthMatrix} {winterV2} {winterEval} kSweep={ebDiff.k_sweep || []} {lang} {basePrefix} />
+    <div id="rank-trajectory" class="scroll-mt-20">
+      <RankTrajectoryChart client:load {rankHist} {lang} {basePrefix} />
+    </div>
 
-    <DisagreementExplorer client:visible {lang} {basePrefix} />
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-emerald-900/50 bg-slate-900/85 p-5 shadow-xl space-y-3">
+        <h2 class="text-base font-black text-emerald-300">{isEn ? 'Underrated on MAL (max +Δ)' : 'Недооценённые на MAL (макс. +Δ)'}</h2>
+        <ul class="space-y-1.5 text-xs">
+          {biggestLifts.map((it) => (
+            <li class="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 px-3 py-1.5">
+              <a href={`${basePrefix}${lp}/anime/${it.mal_id || it.id}/`} class="text-slate-200 hover:text-emerald-300 truncate">{it.en}</a>
+              <span class="font-mono shrink-0"><span class="text-slate-400">MAL {Number(it.mal_score).toFixed(2)}</span> → <strong class="text-emerald-400">{Number(it.cqi_rank ?? it.cqi).toFixed(2)}</strong></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-rose-900/50 bg-slate-900/85 p-5 shadow-xl space-y-3">
+        <h2 class="text-base font-black text-rose-300">{isEn ? 'Overrated on MAL (max −Δ)' : 'Переоценённые на MAL (макс. −Δ)'}</h2>
+        <ul class="space-y-1.5 text-xs">
+          {biggestDrops.map((it) => (
+            <li class="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 px-3 py-1.5">
+              <a href={`${basePrefix}${lp}/anime/${it.mal_id || it.id}/`} class="text-slate-200 hover:text-rose-300 truncate">{it.en}</a>
+              <span class="font-mono shrink-0"><span class="text-slate-400">MAL {Number(it.mal_score).toFixed(2)}</span> → <strong class="text-rose-400">{Number(it.cqi_rank ?? it.cqi).toFixed(2)}</strong></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
 
-    <ReadingValidationLab client:load {readingValidation} {ebVsCurator} {lang} {basePrefix} />
+    <div class="space-y-3">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">
+        {isEn ? 'Detailed Research Audits (expand to inspect)' : 'Подробные исследовательские аудиты (раскройте нужный блок)'}
+      </div>
 
-    <V127ScienceLab client:visible {ebDiff} {bombing} {lang} {basePrefix} />
+      <details class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? 'EB Shrinkage, ABSA 2-Model Audit & Coverage Matrix' : 'EB-сжатие отзывов, аудит ABSA и матрица покрытия'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1">
+          <LabInsightsPanels client:visible shrinkage={shrinkageAudit} {reactionWeights} {absaDisagree} {absaAffine} {absaSweep} {agreementRows} {healthMatrix} {winterV2} {winterEval} kSweep={ebDiff.k_sweep || []} {lang} {basePrefix} />
+        </div>
+      </details>
 
+      <details class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? 'Disagreement Explorer (Qwen vs Gemini pairs)' : 'Исследователь расхождений (пары Qwen vs Gemini)'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1">
+          <DisagreementExplorer client:visible {lang} {basePrefix} />
+        </div>
+      </details>
+
+      <details class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? 'Reading Edition Validation & EB-Shrink Stress-Test' : 'Валидация Reading Edition и стресс-тест EB-Shrink'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1">
+          <ReadingValidationLab client:visible {readingValidation} {ebVsCurator} {lang} {basePrefix} />
+        </div>
+      </details>
+
+      <details class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? 'Flat vs Empirical Bayes Diff & Review Bombing Test' : 'Сравнение Flat vs EB и стресс-тест review bombing'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1">
+          <V127ScienceLab client:visible {ebDiff} {bombing} {lang} {basePrefix} />
+        </div>
+      </details>
+
+      <details class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? 'Reading Reaction Weights & MAL Sort Bias' : 'Веса реакций Reading и смещение сортировки MAL'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1 space-y-6">
     <!-- Reading Reaction Weights & Sort Bias Audits -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="v133-reading-audits">
       <div class="rounded-2xl border border-cyan-800/50 bg-slate-900/90 p-5 shadow-xl space-y-3">
@@ -197,7 +269,7 @@ const ciRows = [
         </div>
         <div class="rounded-lg border border-slate-800 bg-slate-950/80 px-3 py-2 font-mono text-[10px] text-slate-300 space-y-0.5">
           <div class="text-slate-400">
-            {isEn ? 'Reading rev_adj ablation (2000x boot, EB k=10):' : 'Ablation rev_adj для Reading (2000x boot, EB k=10):'}{' '}
+            {isEn ? 'Reading review-lift check (2000× boot, EB k=10):' : 'Проверка вклада рецензий Reading (2000× boot, EB k=10):'}{' '}
             <strong class="text-amber-300">{readingRevAbl.decision}</strong>
           </div>
           <div>
@@ -219,9 +291,9 @@ const ciRows = [
             : `В отличие от аниме (bias −0.47), на Reading Edition модели Qwen и Gemini уже почти выровнены (bias ${readingAffine.overall_bias_gemini_minus_qwen >= 0 ? '+' : ''}${readingAffine.overall_bias_gemini_minus_qwen}).`}
         </p>
         <div class="grid grid-cols-3 gap-2 font-mono text-center text-xs">
-          <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5"><div class="text-[9px] text-slate-400">Raw MAE</div><div class="text-emerald-400 font-black">{readingAffine.oof_mae.raw}</div></div>
-          <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5"><div class="text-[9px] text-slate-400">Shift MAE</div><div class="text-amber-300 font-bold">{readingAffine.oof_mae.mean_shift}</div></div>
-          <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5"><div class="text-[9px] text-slate-400">Affine MAE</div><div class="text-rose-300 font-bold">{readingAffine.oof_mae.affine}</div></div>
+          <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5"><div class="text-[10px] text-slate-400">Raw MAE</div><div class="text-emerald-400 font-black">{readingAffine.oof_mae.raw}</div></div>
+          <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5"><div class="text-[10px] text-slate-400">Shift MAE</div><div class="text-amber-300 font-bold">{readingAffine.oof_mae.mean_shift}</div></div>
+          <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5"><div class="text-[10px] text-slate-400">Affine MAE</div><div class="text-rose-300 font-bold">{readingAffine.oof_mae.affine}</div></div>
         </div>
         {readingBias && (
           <div class="rounded-lg border border-amber-800/40 bg-amber-950/20 px-3 py-2 font-mono text-[11px] text-amber-200">
@@ -231,7 +303,7 @@ const ciRows = [
       </div>
     </section>
 
-    <!-- MAL Sort Bias & Pareto -->
+    <!-- MAL Sort Bias -->
     <section class="rounded-2xl border border-amber-800/50 bg-slate-900/90 p-5 shadow-xl space-y-3" id="v130-audits">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-base font-black text-amber-300">
@@ -251,7 +323,15 @@ const ciRows = [
         ))}
       </div>
     </section>
+        </div>
+      </details>
 
+      <details class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? 'Pareto Curves, 95% Bootstrap CIs & 5-Year Survival' : 'Pareto-графики, 95% bootstrap ДИ и 5-летняя выживаемость'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1 space-y-6">
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 shadow-xl space-y-3">
         <h2 class="text-base font-black text-indigo-300">{isEn ? 'Pareto: review multiplier' : 'Pareto: множитель рецензий'} (<code class="font-mono text-emerald-300">rev_multiplier</code>)</h2>
@@ -282,7 +362,7 @@ const ciRows = [
     </section>
 
     <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
-      <h2 class="text-lg font-black text-white">{isEn ? '95% Confidence Intervals Δρ (2000x Paired Bootstrap)' : '95% доверительные интервалы Δρ (2000x paired bootstrap)'}</h2>
+      <h2 class="text-lg font-black text-white">{isEn ? '95% Confidence Intervals Δρ (2000× Paired Bootstrap)' : '95% доверительные интервалы Δρ (2000× парный bootstrap)'}</h2>
       <div class="space-y-3">
         {ciRows.map((row) => {
           const b = row.b!;
@@ -330,26 +410,34 @@ const ciRows = [
         </div>
       </section>
     )}
+        </div>
+      </details>
 
+      <details class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? 'Blind ABSA Audit & Inter-Model Agreement Summary' : 'Сводка слепого аудита ABSA и согласия моделей'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1 space-y-6">
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="rounded-2xl border border-cyan-800/50 bg-slate-900/85 p-5 shadow-xl space-y-3">
-        <h2 class="text-base font-black text-cyan-300">ABSA balanced_v2 Blind Audit (N = {absaAudit.v2_matched_in_catalog})</h2>
+        <h2 class="text-base font-black text-cyan-300">{isEn ? `Blind ABSA Audit (N = ${absaAudit.v2_matched_in_catalog})` : `Слепой аудит ABSA (N = ${absaAudit.v2_matched_in_catalog})`}</h2>
         <div class="grid grid-cols-3 gap-2 text-center font-mono text-xs">
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5"><div class="text-[9px] text-slate-400 uppercase">vs rev_adj</div><div class="text-lg font-black text-emerald-400">+{absaAudit.correlations.spearman_absa_vs_rev_adj}</div></div>
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5"><div class="text-[9px] text-slate-400 uppercase">vs CQI_rank</div><div class="text-lg font-black text-indigo-300">+{absaAudit.correlations.spearman_absa_vs_cqi_rank}</div></div>
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5"><div class="text-[9px] text-slate-400 uppercase">vs MAL</div><div class="text-lg font-black text-slate-300">+{absaAudit.correlations.spearman_absa_vs_mal}</div></div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5"><div class="text-[10px] text-slate-400 uppercase">{isEn ? 'vs reviews' : 'к отзывам'}</div><div class="text-lg font-black text-emerald-400">+{absaAudit.correlations.spearman_absa_vs_rev_adj}</div></div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5"><div class="text-[10px] text-slate-400 uppercase">vs CQI</div><div class="text-lg font-black text-indigo-300">+{absaAudit.correlations.spearman_absa_vs_cqi_rank}</div></div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5"><div class="text-[10px] text-slate-400 uppercase">vs MAL</div><div class="text-lg font-black text-slate-300">+{absaAudit.correlations.spearman_absa_vs_mal}</div></div>
         </div>
       </div>
 
       <div class="rounded-2xl border border-amber-800/50 bg-slate-900/85 p-5 shadow-xl space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-base font-black text-amber-300">Winter 2027 Forecast Tracker (t = 0)</h2>
-          <span class="rounded bg-amber-500/20 border border-amber-500/30 px-2 py-0.5 text-[10px] font-mono font-bold text-amber-200">{winterEval.status}</span>
+          <h2 class="text-base font-black text-amber-300">{isEn ? 'Winter 2027 Forecast Tracker (t0)' : 'Трекер прогнозов Зимы 2027 (t0)'}</h2>
+          <span class="rounded bg-amber-500/20 border border-amber-500/30 px-2 py-0.5 text-[10px] font-mono font-bold text-amber-200">{winterEval.status === 'pending_airing' ? (isEn ? 'awaiting premiere' : 'ожидание эфира') : winterEval.status}</span>
         </div>
         <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 font-mono text-[11px] space-y-1">
-          <div class="flex justify-between"><span class="text-slate-400">Frozen date:</span><span class="text-white">{winterEval.frozen_at}</span></div>
-          <div class="flex justify-between"><span class="text-slate-400">Predictions locked:</span><span class="text-emerald-400 font-bold">{winterEval.predicted_titles} titles</span></div>
-          <div class="flex justify-between"><span class="text-slate-400">History snapshots:</span><span class="text-cyan-300">{rankHist.weeks_count} week(s)</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">{isEn ? 'Frozen date:' : 'Дата заморозки:'}</span><span class="text-white">{winterEval.frozen_at}</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">{isEn ? 'Predictions locked:' : 'Зафиксировано:'}</span><span class="text-emerald-400 font-bold">{winterEval.predicted_titles} t0 / {winterEval.v2_predicted_titles || winterV2?.items?.length || 0} v2</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">{isEn ? 'History snapshots:' : 'Снимков истории:'}</span><span class="text-cyan-300">{rankHist.weeks_count} {isEn ? 'week(s)' : 'нед.'}</span></div>
         </div>
       </div>
     </section>
@@ -375,38 +463,56 @@ const ciRows = [
         ))}
       </div>
     </section>
+        </div>
+      </details>
 
-    <div id="rank-trajectory" class="scroll-mt-20">
-      <RankTrajectoryChart client:visible {rankHist} {lang} {basePrefix} />
+      <details id="conformal-audit" class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden scroll-mt-20">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? 'Conformal Calibration & LLM Disagreement Root-Cause' : 'Калибровка Conformal CI и причины расхождений LLM'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1">
+          <ConformalReliabilityPanel client:visible conformal={conformalAudit} {disagreementRc} arbitration={absaArbitration} {lang} />
+        </div>
+      </details>
+
+      <details class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? '3-Model Arbitration Explorer' : 'Арбитраж трёх моделей ABSA'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1">
+          <ArbitrationExplorer client:visible disputeRates={absaDisputeRates} sliceAudit={absaArbitrationSlice} routingOof={absaRoutingOof} {lang} {basePrefix} />
+        </div>
+      </details>
+
+      <details class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? 'Ranking Sensitivity Matrix (Top-100)' : 'Матрица устойчивости рейтингов (Top-100)'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1">
+          <RankingSensitivityPanel client:visible data={rankingSensitivity} {lang} {basePrefix} />
+        </div>
+      </details>
     </div>
-
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="rounded-2xl border border-emerald-900/50 bg-slate-900/85 p-5 shadow-xl space-y-3">
-        <h2 class="text-base font-black text-emerald-300">{isEn ? 'Underrated on MAL (max +Δ)' : 'Недооценённые на MAL (макс. +Δ)'}</h2>
-        <ul class="space-y-1.5 text-xs">
-          {biggestLifts.map((it) => (
-            <li class="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 px-3 py-1.5">
-              <a href={`${basePrefix}${lp}/anime/${it.mal_id || it.id}/`} class="text-slate-200 hover:text-emerald-300 truncate">{it.en}</a>
-              <span class="font-mono shrink-0"><span class="text-slate-400">MAL {Number(it.mal_score).toFixed(2)}</span> → <strong class="text-emerald-400">{Number(it.cqi_rank ?? it.cqi).toFixed(2)}</strong></span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="rounded-2xl border border-rose-900/50 bg-slate-900/85 p-5 shadow-xl space-y-3">
-        <h2 class="text-base font-black text-rose-300">{isEn ? 'Overrated on MAL (max −Δ)' : 'Переоценённые на MAL (макс. −Δ)'}</h2>
-        <ul class="space-y-1.5 text-xs">
-          {biggestDrops.map((it) => (
-            <li class="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 px-3 py-1.5">
-              <a href={`${basePrefix}${lp}/anime/${it.mal_id || it.id}/`} class="text-slate-200 hover:text-rose-300 truncate">{it.en}</a>
-              <span class="font-mono shrink-0"><span class="text-slate-400">MAL {Number(it.mal_score).toFixed(2)}</span> → <strong class="text-rose-400">{Number(it.cqi_rank ?? it.cqi).toFixed(2)}</strong></span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <ConformalReliabilityPanel client:visible conformal={conformalAudit} {disagreementRc} arbitration={absaArbitration} {lang} />
-    <ArbitrationExplorer client:visible disputeRates={absaDisputeRates} sliceAudit={absaArbitrationSlice} routingOof={absaRoutingOof} {lang} {basePrefix} />
-    <RankingSensitivityPanel client:visible data={rankingSensitivity} {lang} {basePrefix} />
   </main>
+
+  <script is:inline>
+    (function () {
+      function openHashDetails() {
+        const h = (location.hash || '').slice(1);
+        if (!h) return;
+        const el = document.getElementById(h);
+        if (!el) return;
+        let cur = el;
+        while (cur) {
+          if (cur.tagName === 'DETAILS') cur.open = true;
+          cur = cur.parentElement;
+        }
+      }
+      openHashDetails();
+      window.addEventListener('hashchange', openHashDetails);
+    })();
+  </script>
 </Layout>

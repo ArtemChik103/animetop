@@ -61,9 +61,9 @@
         <h2 class="text-xl font-black text-white tracking-tight">{tr(lang, 'timeTestHeading')}</h2>
         <p class="text-xs text-slate-300 mt-1 max-w-2xl">
           {#if lang === 'en'}
-            Dynamics of dated MAL reviews (<code class="font-mono text-cyan-200">real_mal_reviews.parquet</code> + recent reviews). Trend is the difference between later and early year means.
+            Dynamics of dated MAL reviews over time. Trend equals the difference between later and early year averages.
           {:else}
-            Динамика реальных датированных рецензий MAL (<code class="font-mono text-cyan-200">real_mal_reviews.parquet</code> + свежие отзывы). Тренд считается как разница средних последних и ранних лет.
+            Динамика реальных датированных рецензий MAL во времени. Тренд считается как разница средних последних и ранних лет.
           {/if}
         </p>
       </div>
@@ -127,7 +127,7 @@
                 type="button"
                 onclick={() => onSelectAnime && onSelectAnime(it)}
                 class="shrink-0 bg-transparent border-0 p-0 cursor-pointer rounded-lg overflow-hidden"
-                aria-label={`Открыть ${it.en}`}
+                aria-label={`${lang === 'en' ? 'Open' : 'Открыть'} ${it.en}`}
               >
                 <img
                   src={it.poster || it.image}
@@ -149,10 +149,10 @@
                   {it.en}
                 </button>
                 <div class="text-[10px] font-mono text-slate-400 mt-0.5">
-                  {row.tl[0].year}–{row.tl[row.tl.length - 1].year} • {row.totalReviews} рец. • CQI {(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)}
+                  {row.tl[0].year}–{row.tl[row.tl.length - 1].year} • {row.totalReviews} {lang === 'en' ? 'rev.' : 'рец.'} • CQI {(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)}
                 </div>
                 <span class="inline-block mt-1 rounded bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-mono font-bold text-emerald-300">
-                  +{row.trend.toFixed(2)} за {row.span} лет
+                  +{row.trend.toFixed(2)} {lang === 'en' ? `over ${row.span} yrs` : `за ${row.span} лет`}
                 </span>
               </div>
               <svg viewBox="0 0 120 36" class="w-28 h-9 shrink-0" aria-hidden="true">
@@ -176,7 +176,7 @@
                 type="button"
                 onclick={() => onSelectAnime && onSelectAnime(it)}
                 class="shrink-0 bg-transparent border-0 p-0 cursor-pointer rounded-lg overflow-hidden"
-                aria-label={`Открыть ${it.en}`}
+                aria-label={`${lang === 'en' ? 'Open' : 'Открыть'} ${it.en}`}
               >
                 <img
                   src={it.poster || it.image}
@@ -198,10 +198,10 @@
                   {it.en}
                 </button>
                 <div class="text-[10px] font-mono text-slate-400 mt-0.5">
-                  {row.tl[0].year}–{row.tl[row.tl.length - 1].year} • {row.totalReviews} рец. • CQI {(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)}
+                  {row.tl[0].year}–{row.tl[row.tl.length - 1].year} • {row.totalReviews} {lang === 'en' ? 'rev.' : 'рец.'} • CQI {(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)}
                 </div>
                 <span class="inline-block mt-1 rounded bg-rose-500/15 border border-rose-500/30 px-1.5 py-0.5 text-[10px] font-mono font-bold text-rose-300">
-                  {row.trend.toFixed(2)} за {row.span} лет
+                  {row.trend.toFixed(2)} {lang === 'en' ? `over ${row.span} yrs` : `за ${row.span} лет`}
                 </span>
               </div>
               <svg viewBox="0 0 120 36" class="w-28 h-9 shrink-0" aria-hidden="true">

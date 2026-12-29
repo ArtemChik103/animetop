@@ -1,10 +1,11 @@
 <script>
   import { handleImageError } from '../utils/imageFallback.js';
-  import { cleanBadgeText } from '../utils/formatters.js';
+  import { formatReleaseType } from '../utils/formatters.js';
   import { downloadComparePng } from '../utils/exportCard.js';
   import { tr } from '../utils/i18n.js';
 
   let { animeList = [], globalCatalog = [], compareIds = [], lang = 'ru', onChangeCompare = null, onClose = null, onShareCompare = null } = $props();
+  const isEn = $derived(lang === 'en');
 
   let poolList = $derived(globalCatalog?.length > animeList.length ? globalCatalog : animeList);
   let animeA = $derived(poolList.find(a => String(a.id) === String(compareIds[0])) || animeList[0] || poolList[0]);
@@ -25,13 +26,19 @@
     return Number(score);
   }
 
-  const ASPECT_ROWS = [
+  const ASPECT_ROWS = $derived(isEn ? [
+    { key: 'plot', label: 'Plot' },
+    { key: 'animation', label: 'Animation' },
+    { key: 'sound', label: 'Sound' },
+    { key: 'characters', label: 'Characters' },
+    { key: 'pacing', label: 'Pacing' },
+  ] : [
     { key: 'plot', label: 'Сюжет' },
     { key: 'animation', label: 'Анимация' },
     { key: 'sound', label: 'Звук' },
     { key: 'characters', label: 'Персонажи' },
     { key: 'pacing', label: 'Темп' },
-  ];
+  ]);
 
   function handleSelectSlot(idx, event) {
     const rawVal = event.currentTarget.value;
@@ -78,9 +85,9 @@
             type="button"
             onclick={onShareCompare}
             class="rounded-full border border-indigo-600/50 bg-indigo-950/80 px-3 py-1.5 text-[11px] font-semibold text-indigo-200 hover:bg-indigo-900 cursor-pointer transition"
-            title="Скопировать ссылку на сравнение 1v1"
+            title={isEn ? 'Copy 1v1 comparison link' : 'Скопировать ссылку на сравнение 1v1'}
           >
-            Ссылка 1v1
+            {isEn ? 'Copy link' : 'Ссылка 1v1'}
           </button>
         {/if}
       </div>
@@ -117,9 +124,9 @@
           <div class="flex items-start gap-3.5 text-left">
             <img src={animeA.poster || animeA.image} alt={animeA.en} class="h-28 w-20 shrink-0 rounded-xl object-cover border border-slate-700 shadow-md bg-slate-900" referrerpolicy="no-referrer" onerror={(e) => handleImageError(e, animeA.en, animeA.primary_genre, animeA.studio)} />
             <div class="min-w-0 flex-1">
-              <span class="rounded bg-indigo-500/20 text-indigo-300 text-xs font-mono font-bold px-2 py-0.5 border border-indigo-500/30">#{animeA.rank}</span>
+              <span class="rounded bg-indigo-500/20 text-indigo-300 text-xs font-mono font-bold px-2 py-0.5 border border-indigo-500/30">#{animeA.rank ?? animeA.global_rank ?? '—'}</span>
               <h3 class="text-sm sm:text-base font-bold text-white mt-1.5 line-clamp-2">{animeA.en}</h3>
-              <div class="text-xs text-slate-400 mt-0.5 truncate">{animeA.studio} • {animeA.format_type || animeA.category || 'TV'}</div>
+              <div class="text-xs text-slate-400 mt-0.5 truncate">{animeA.studio} • {formatReleaseType(animeA.format_type || animeA.category, lang)}</div>
             </div>
           </div>
         </div>
@@ -141,9 +148,9 @@
           <div class="flex items-start gap-3.5 text-left">
             <img src={animeB.poster || animeB.image} alt={animeB.en} class="h-28 w-20 shrink-0 rounded-xl object-cover border border-slate-700 shadow-md bg-slate-900" referrerpolicy="no-referrer" onerror={(e) => handleImageError(e, animeB.en, animeB.primary_genre, animeB.studio)} />
             <div class="min-w-0 flex-1">
-              <span class="rounded bg-purple-500/20 text-purple-300 text-xs font-mono font-bold px-2 py-0.5 border border-purple-500/30">#{animeB.rank}</span>
+              <span class="rounded bg-purple-500/20 text-purple-300 text-xs font-mono font-bold px-2 py-0.5 border border-purple-500/30">#{animeB.rank ?? animeB.global_rank ?? '—'}</span>
               <h3 class="text-sm sm:text-base font-bold text-white mt-1.5 line-clamp-2">{animeB.en}</h3>
-              <div class="text-xs text-slate-400 mt-0.5 truncate">{animeB.studio} • {animeB.format_type || animeB.category || 'TV'}</div>
+              <div class="text-xs text-slate-400 mt-0.5 truncate">{animeB.studio} • {formatReleaseType(animeB.format_type || animeB.category, lang)}</div>
             </div>
           </div>
         </div>
@@ -179,24 +186,24 @@
 
         <!-- Retention Rate -->
         <div class="grid grid-cols-5 items-center rounded-xl bg-slate-950/60 p-3 border border-slate-800">
-          <div class="col-span-2 text-left font-mono font-bold {getWinner(animeA.retention?.retention_rate || 90, animeB.retention?.retention_rate || 90, true) === 1 ? 'text-emerald-400' : 'text-slate-300'}">
-            {animeA.retention?.retention_rate || 90}%
+          <div class="col-span-2 text-left font-mono font-bold {getWinner(animeA.retention?.retention_rate ?? null, animeB.retention?.retention_rate ?? null, true) === 1 ? 'text-emerald-400' : 'text-slate-300'}">
+            {animeA.retention?.retention_rate != null ? `${animeA.retention.retention_rate}%` : '—'}
           </div>
           <div class="col-span-1 text-center text-xs font-semibold text-slate-400">
-            Удержание
+            {isEn ? 'Retention' : 'Удержание'}
           </div>
-          <div class="col-span-2 text-right font-mono font-bold {getWinner(animeA.retention?.retention_rate || 90, animeB.retention?.retention_rate || 90, true) === 2 ? 'text-emerald-400' : 'text-slate-300'}">
-            {animeB.retention?.retention_rate || 90}%
+          <div class="col-span-2 text-right font-mono font-bold {getWinner(animeA.retention?.retention_rate ?? null, animeB.retention?.retention_rate ?? null, true) === 2 ? 'text-emerald-400' : 'text-slate-300'}">
+            {animeB.retention?.retention_rate != null ? `${animeB.retention.retention_rate}%` : '—'}
           </div>
         </div>
 
         <!-- Cultural CRI -->
         <div class="grid grid-cols-5 items-center rounded-xl bg-slate-950/60 p-3 border border-slate-800">
-          <div class="col-span-2 text-left font-mono font-bold {getWinner(animeA.cultural?.cri || 1.0, animeB.cultural?.cri || 1.0, true) === 1 ? 'text-emerald-400' : 'text-slate-300'}">
-            {(animeA.cultural?.cri || 1.0).toFixed(2)}
+          <div class="col-span-2 text-left font-mono font-bold {getWinner(animeA.cultural?.cri ?? null, animeB.cultural?.cri ?? null, true) === 1 ? 'text-emerald-400' : 'text-slate-300'}">
+            {animeA.cultural?.cri != null ? Number(animeA.cultural.cri).toFixed(2) : '—'}
           </div>
           <div class="col-span-1 text-center text-xs font-semibold text-slate-400">
-            Резонанс CRI
+            {isEn ? 'CRI Resonance' : 'Резонанс CRI'}
           </div>
           <div class="col-span-2 text-right font-mono font-bold {getWinner(animeA.cultural?.cri || 1.0, animeB.cultural?.cri || 1.0, true) === 2 ? 'text-emerald-400' : 'text-slate-300'}">
             {(animeB.cultural?.cri || 1.0).toFixed(2)}

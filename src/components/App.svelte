@@ -56,6 +56,11 @@
   function toggleLang() {
     lang = lang === 'en' ? 'ru' : 'en';
     saveLang(lang);
+    if (typeof document !== 'undefined') {
+      document.title = lang === 'en'
+        ? 'AnimeTop | Honest CQI — Season Audit & Top-500'
+        : 'AnimeTop | Аудит сезонов аниме и индекс Honest CQI';
+    }
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('animetop-lang-change', { detail: lang }));
     }
@@ -183,7 +188,13 @@
         if (!detail || !inspectedAnime) return;
         const curMid = String(inspectedAnime.mal_id || inspectedAnime.id || '');
         if (curMid !== mid) return;
-        const merged = { ...inspectedAnime, ...detail };
+        const merged = {
+          ...inspectedAnime,
+          ...detail,
+          // Preserve collection-scoped rank and Kemeny rank so seasonal audits don't get overwritten by global values
+          rank: inspectedAnime.rank ?? detail.rank,
+          kemeny_rank: inspectedAnime.kemeny_rank ?? detail.kemeny_rank,
+        };
         const ps = merged.preset_scores?.[activePreset];
         inspectedAnime = ps && activePreset !== 'curator' && activePreset !== 'curator_eb' && activePreset !== 'safe_lcb'
           ? {
@@ -542,6 +553,7 @@
     {hydratedCollections}
     {animeList}
     {presetRankedList}
+    leaderItem={filteredList[0] || presetRankedList[0] || null}
     {isLoadingCollection}
     {dppCount}
     {activeAvgCqi}
@@ -654,7 +666,7 @@
               >
                 <div class="min-w-0">
                   <div class="text-xs font-bold text-slate-100 truncate">{lr.en}</div>
-                  <div class="text-[10px] text-slate-400 truncate">{lr.studio || 'Unknown'} • {lr.age_months ? `${Math.round(lr.age_months)} мес.` : 'онгоинг'}</div>
+                  <div class="text-[10px] text-slate-400 truncate">{lr.studio || 'Unknown'} • {lr.age_months ? `${Math.round(lr.age_months)} ${lang === 'en' ? 'mo.' : 'мес.'}` : (lang === 'en' ? 'airing' : 'онгоинг')}</div>
                 </div>
                 <span class="shrink-0 font-mono text-xs font-extrabold text-cyan-300">{(lr.cqi_rank ?? lr.cqi ?? 0).toFixed(2)}</span>
               </button>
@@ -677,7 +689,7 @@
         />
       {:catch}
         <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          Не удалось загрузить модуль карточек. Проверьте соединение и обновите страницу.
+          {lang === 'en' ? 'Failed to load grid view. Check your connection and reload.' : 'Не удалось загрузить модуль карточек. Проверьте соединение и обновите страницу.'}
         </div>
       {/await}
     {:else if viewMode === 'gems'}
@@ -685,12 +697,13 @@
         <GemRadarView
           animeList={filteredList}
           {compareIds}
+          {lang}
           onSelectAnime={openAnimeDetail}
           onToggleCompare={toggleCompare}
         />
       {:catch}
         <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          Не удалось загрузить «Радар находок». Обновите страницу.
+          {lang === 'en' ? 'Failed to load Gem Radar. Reload the page.' : 'Не удалось загрузить «Радар находок». Обновите страницу.'}
         </div>
       {/await}
     {:else if viewMode === 'clash'}
@@ -705,7 +718,7 @@
         />
       {:catch}
         <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          Не удалось загрузить витрину «Восток vs Запад». Обновите страницу.
+          {lang === 'en' ? 'Failed to load East vs West view. Reload the page.' : 'Не удалось загрузить витрину «Восток vs Запад». Обновите страницу.'}
         </div>
       {/await}
     {:else if viewMode === 'timetest'}
@@ -718,7 +731,7 @@
         />
       {:catch}
         <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          Не удалось загрузить витрину «Проверка временем». Обновите страницу.
+          {lang === 'en' ? 'Failed to load Time Test view. Reload the page.' : 'Не удалось загрузить витрину «Проверка временем». Обновите страницу.'}
         </div>
       {/await}
     {:else if viewMode === 'hyperadar'}
@@ -731,18 +744,19 @@
         />
       {:catch}
         <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          Не удалось загрузить «Радар хайпа». Обновите страницу.
+          {lang === 'en' ? 'Failed to load Hype Radar. Reload the page.' : 'Не удалось загрузить «Радар хайпа». Обновите страницу.'}
         </div>
       {/await}
     {:else if viewMode === 'topology'}
       {#await import('./TopologicalMap.svelte') then { default: TopologicalMap }}
         <TopologicalMap
           animeList={presetRankedList}
+          {lang}
           onSelectAnime={openAnimeDetail}
         />
       {:catch}
         <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          Не удалось загрузить топологическую карту. Обновите страницу.
+          {lang === 'en' ? 'Failed to load topological map. Reload the page.' : 'Не удалось загрузить топологическую карту. Обновите страницу.'}
         </div>
       {/await}
     {:else if viewMode === 'whatif'}
@@ -761,18 +775,19 @@
         />
       {:catch}
         <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          Не удалось загрузить симулятор What-If. Обновите страницу.
+          {lang === 'en' ? 'Failed to load What-If simulator. Reload the page.' : 'Не удалось загрузить симулятор What-If. Обновите страницу.'}
         </div>
       {/await}
     {:else if viewMode === 'analytics'}
       {#await import('./StudioDecadeAnalytics.svelte') then { default: StudioDecadeAnalytics }}
         <StudioDecadeAnalytics
           animeList={presetRankedList}
+          {lang}
           onSelectAnime={openAnimeDetail}
         />
       {:catch}
         <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          Не удалось загрузить вкладку аналитики. Обновите страницу.
+          {lang === 'en' ? 'Failed to load Analytics view. Reload the page.' : 'Не удалось загрузить вкладку аналитики. Обновите страницу.'}
         </div>
       {/await}
     {/if}
@@ -808,14 +823,18 @@
   />
 
  <!-- Footer -->
- <footer class="mt-16 border-t border-slate-800/80 bg-slate-950 py-8 text-center text-xs text-slate-500">
- <div class="max-w-7xl mx-auto px-4 space-y-2">
- <p class="font-medium text-slate-400">
-        {lang === 'en' ? 'AnimeTop • Honest CQI • Stack: Astro + Svelte 5 + Tailwind CSS • Python & Pytest' : 'AnimeTop • Honest CQI • Стек: Astro + Svelte 5 + Tailwind CSS • Python & Pytest'}
- </p>
- <p class="text-[11px] text-slate-400">
-        {lang === 'en' ? 'Built for objective seasonal anime auditing. All poster and title rights belong to their respective owners.' : 'Разработано для объективного аудита аниме-сезонов. Все права на постеры и названия принадлежат их правообладателям.'}
- </p>
- </div>
+ <footer class="mt-12 border-t border-slate-800/80 bg-slate-950 py-6 text-center text-xs text-slate-500">
+   <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+     <p class="text-[11px] text-slate-400">
+       {lang === 'en' ? 'AnimeTop • Honest CQI. Poster rights belong to their respective owners.' : 'AnimeTop • Honest CQI. Права на постеры и названия принадлежат правообладателям.'}
+     </p>
+     <nav aria-label={lang === 'en' ? 'Footer links' : 'Ссылки в подвале'} class="flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-400">
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/methodology/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'Methodology' : 'Методология'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/lab/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'Lab' : 'Лаборатория'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/developers/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'API' : 'API'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/privacy/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'Privacy' : 'Приватность'}</a>
+       <a href="https://github.com/ArtemChik103/animetop" target="_blank" rel="noopener noreferrer" class="hover:text-slate-200 transition">GitHub</a>
+     </nav>
+   </div>
  </footer>
 </div>

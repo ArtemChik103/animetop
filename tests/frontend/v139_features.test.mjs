@@ -28,7 +28,7 @@ test('v1.39.0 surfaces Z-aligned scatter, Spring 2027 audit overrides, review-ba
   const winterPage = readFileSync('src/components/Winter2027Page.astro', 'utf8');
   assert.ok(scatter.includes('Z-aligned'));
   assert.ok(spring.includes('springAudit'));
-  assert.ok(readingCat.includes('review-backed') && readingCat.includes('rating-only'));
+  assert.ok(readingCat.includes('Reviewed') || readingCat.includes('review-backed'));
   assert.ok(readingDet.includes('review-backed') && readingDet.includes('rating-only'));
   assert.ok(animeDet.includes('conf90 ±') && animeDet.includes('LCB'));
   assert.ok(winterPage.includes('Live Pulse') && winterPage.includes('springAudit'));

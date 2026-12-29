@@ -52,6 +52,7 @@
       isOpen={true}
       {animeList}
       {bookmarks}
+      {lang}
       onClose={() => (isBookmarksOpen = false)}
       onSelectAnime={(item) => (inspectedAnime = item)}
       {onToggleBookmark}
@@ -72,6 +73,7 @@
     <FranchiseDagViewer
       animeList={filteredList}
       selectedAnime={inspectedAnime}
+      {lang}
       onClose={() => (isDagOpen = false)}
       onSelectAnime={(item) => {
         inspectedAnime = item;
@@ -85,6 +87,7 @@
   {#await import('./RadarCompatibilityOverlay.svelte') then { default: RadarCompatibilityOverlay }}
     <RadarCompatibilityOverlay
       anime={inspectedAnime || animeList[0]}
+      {lang}
       onClose={() => (isRadarOpen = false)}
     />
   {/await}
@@ -95,6 +98,7 @@
   {#await import('./TasteBanditQuiz.svelte') then { default: TasteBanditQuiz }}
     <TasteBanditQuiz
       {animeList}
+      {lang}
       onClose={() => (isQuizOpen = false)}
       {onApplyRanking}
     />
@@ -108,6 +112,7 @@
       isOpen={true}
       animeList={filteredList}
       selectedAnime={inspectedAnime}
+      {lang}
       onClose={() => (isBingeOpen = false)}
       onSelectAnime={(item) => (inspectedAnime = item)}
     />

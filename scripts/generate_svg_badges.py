@@ -211,12 +211,20 @@ def main() -> None:
                 "cqi": it.get("cqi"),
                 "ref_score": it.get("ref_score"),
                 "east_z": it.get("east_z"),
+                "west_z": it.get("west_z"),
+                "year": it.get("year"),
+                "chapters": it.get("chapters"),
+                "volumes": it.get("volumes"),
                 "popularity": it.get("popularity"),
                 "poster": it.get("poster"),
                 "genres": (it.get("genres") or [])[:4],
                 "tags_top": (it.get("tags_top") or [])[:4],
                 "observed_platforms": it.get("observed_platforms") or [],
-                "platform_scores": it.get("platform_scores") or {},
+                "platform_scores": {
+                    str(pk): round(float(pv["score"]), 2)
+                    for pk, pv in (it.get("platforms") or {}).items()
+                    if isinstance(pv, dict) and pv.get("score") is not None
+                },
                 "drop_rate": it.get("drop_rate"),
                 "adaptation_delta": it.get("adaptation_delta"),
             }

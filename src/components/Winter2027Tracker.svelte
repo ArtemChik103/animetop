@@ -74,6 +74,34 @@
     if (r === 'sequel_watch') return 'border-amber-500/40 bg-amber-950/50 text-amber-300';
     return 'border-slate-700 bg-slate-900 text-slate-300';
   }
+
+  /** @param {string} r */
+  function riskLabel(r) {
+    const mapRu = {
+      sequel_proven: 'Проверенный сиквел',
+      pedigree_verified: 'Опытная команда',
+      sequel_watch: 'Сиквел (риск)',
+      studio_backed: 'Сильная студия',
+      low_data: 'Мало данных',
+      unproven_original: 'Новый оригинал',
+    };
+    const mapEn = {
+      sequel_proven: 'Proven sequel',
+      pedigree_verified: 'Verified staff',
+      sequel_watch: 'Sequel watch',
+      studio_backed: 'Studio backed',
+      low_data: 'Low data',
+      unproven_original: 'New original',
+    };
+    return (isEn ? mapEn[r] : mapRu[r]) || r;
+  }
+
+  /** @param {string} st */
+  function cpStatusLabel(st) {
+    if (st === 'pending') return isEn ? 'pending' : 'ожидание';
+    if (st === 'done' || st === 'completed') return isEn ? 'done' : 'готово';
+    return st;
+  }
 </script>
 
 <div class="space-y-6">
@@ -144,11 +172,17 @@
       {/if}
       <p class="text-xs text-slate-400">
         {#if isEn}
-          <code>winter_2027_predictions_t0.json</code> stays strictly untouched for honest evaluation. Model <strong>v2 (Empirical Bayes)</strong> runs in parallel with studio/creator shrinkage to suppress small-sample hype spikes.
+          The frozen <strong>t0</strong> baseline ({winterEval?.predicted_titles || 37} titles) stays strictly untouched for honest evaluation. Model <strong>v2 (Empirical Bayes)</strong> ({winterEval?.v2_predicted_titles || items.length} titles) runs in parallel with studio/creator shrinkage to suppress small-sample hype spikes.
         {:else}
-          <code>winter_2027_predictions_t0.json</code> не редактируется — это честная фиксация до старта эфира. Параллельная модель <strong>v2 (Empirical Bayes)</strong> сжимает оценки малых студий и авторов к базовому среднему μ₀.
+          Замороженный базовый прогноз <strong>t0</strong> ({winterEval?.predicted_titles || 37} тайтлов) не редактируется — это честная фиксация до старта эфира. Параллельная модель <strong>v2 (Empirical Bayes)</strong> ({winterEval?.v2_predicted_titles || items.length} тайтлов) сжимает оценки малых студий и авторов к базовому среднему μ₀.
         {/if}
       </p>
+      <details class="text-[11px] text-slate-400">
+        <summary class="cursor-pointer hover:text-slate-200 select-none">{isEn ? 'Reproducibility artifacts' : 'Файлы для воспроизводимости'}</summary>
+        <p class="pt-1 font-mono text-[10px] text-slate-400">
+          t0: <code>winter_2027_predictions_t0.json</code> · v2: <code>winter_2027_predictions_v2.json</code> · live: <code>winter_2027_live_snapshot.json</code>
+        </p>
+      </details>
     </div>
 
     <div class="rounded-2xl border border-emerald-500/35 bg-slate-900/90 p-5 space-y-2.5">
@@ -161,7 +195,7 @@
         <div class="flex items-center justify-between gap-2 text-xs border-b border-slate-800/70 pb-1.5 last:border-b-0 last:pb-0">
           <span class="text-slate-200">{cp.label}</span>
           <span class="font-mono text-[10px] px-2 py-0.5 rounded border {done ? 'border-emerald-500/40 bg-emerald-950/60 text-emerald-300' : 'border-slate-700 bg-slate-950 text-slate-400'}">
-            {done && cpRho != null ? `t0 ρ=${cpRho}${cp.v2_spearman_rho != null ? ` • v2=${cp.v2_spearman_rho}` : ''}` : cp.status}
+            {done && cpRho != null ? `t0 ρ=${cpRho}${cp.v2_spearman_rho != null ? ` • v2=${cp.v2_spearman_rho}` : ''}` : cpStatusLabel(cp.status)}
           </span>
         </div>
       {/each}
@@ -194,8 +228,8 @@
     {:else}
       <p class="text-xs text-slate-400">
         {isEn
-          ? 'No live Winter 2027 broadcast scores exist yet. Once refresh-data.yml captures winter_2027_live_snapshot.json after 2027-01-15, the largest surprises and misses vs frozen t0 appear here automatically.'
-          : 'Оценки эфира Зимы 2027 ещё не начались. Как только refresh-data.yml соберёт winter_2027_live_snapshot.json после 15.01.2027, здесь автоматически появятся главные сюрпризы и провалы относительно t0.'}
+          ? 'No live Winter 2027 broadcast scores exist yet. Once the weekly pipeline collects live ratings after 2027-01-15, the largest surprises and misses vs frozen t0 appear here automatically.'
+          : 'Оценки эфира Зимы 2027 ещё не начались. Как только еженедельное обновление соберёт живые оценки после 15.01.2027, здесь автоматически появятся главные сюрпризы и провалы относительно t0.'}
       </p>
     {/if}
   </section>
@@ -229,8 +263,8 @@
               <title>{p.en}: t0={Number(p.t0_expectation).toFixed(2)} → v2={Number(p.v2_expectation).toFixed(2)} ({d >= 0 ? '+' : ''}{d.toFixed(2)})</title>
             </circle>
           {/each}
-          <text x="268" y="175" text-anchor="middle" fill="#cbd5e1" font-size="8.5">Naive t0 Expectation</text>
-          <text x="11" y="88" text-anchor="middle" fill="#cbd5e1" font-size="8.5" transform="rotate(-90 11 88)">EB v2_t0</text>
+          <text x="268" y="175" text-anchor="middle" fill="#cbd5e1" font-size="8.5">{isEn ? 'Naive t0 Expectation' : 'Базовый прогноз t0'}</text>
+          <text x="11" y="88" text-anchor="middle" fill="#cbd5e1" font-size="8.5" transform="rotate(-90 11 88)">{isEn ? 'EB v2 Forecast' : 'Прогноз v2 (EB)'}</text>
         </svg>
       </div>
     {/if}
@@ -259,12 +293,12 @@
         class="w-full sm:w-72 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
       />
       <div class="flex flex-wrap items-center gap-2 text-xs">
-        <select bind:value={riskFilter} aria-label="Risk tier" class="rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-200">
+        <select bind:value={riskFilter} aria-label={isEn ? 'Risk tier' : 'Уровень риска'} class="rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-200">
           <option value="all">{isEn ? 'All tiers' : 'Все уровни'}</option>
-          <option value="sequel_proven">sequel_proven</option>
-          <option value="pedigree_verified">pedigree_verified</option>
-          <option value="sequel_watch">sequel_watch</option>
-          <option value="low_data">low_data</option>
+          <option value="sequel_proven">{riskLabel('sequel_proven')}</option>
+          <option value="pedigree_verified">{riskLabel('pedigree_verified')}</option>
+          <option value="sequel_watch">{riskLabel('sequel_watch')}</option>
+          <option value="low_data">{riskLabel('low_data')}</option>
         </select>
         <div class="inline-flex rounded-xl border border-slate-700 bg-slate-950 p-0.5 text-[11px]">
           <button type="button" onclick={() => (sortBy = 'v2')} class="px-2.5 py-1 rounded-lg cursor-pointer {sortBy === 'v2' ? 'bg-indigo-600 text-white font-bold' : 'text-slate-400'}">v2 (EB)</button>
@@ -274,6 +308,9 @@
       </div>
     </div>
 
+    <div class="text-[10px] font-mono text-slate-400 sm:hidden text-right">
+      {isEn ? '← scroll table →' : '← прокрутите таблицу →'}
+    </div>
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse text-xs">
         <thead>
@@ -315,7 +352,7 @@
                 {d != null ? `${d >= 0 ? '+' : ''}${d.toFixed(2)}` : '—'}
               </td>
               <td class="py-2.5 pl-2">
-                <span class="rounded-md border px-2 py-0.5 text-[10px] font-mono whitespace-nowrap {riskClass(it.risk_v2)}">{it.risk_v2}</span>
+                <span class="rounded-md border px-2 py-0.5 text-[10px] font-medium whitespace-nowrap {riskClass(it.risk_v2)}">{riskLabel(it.risk_v2)}</span>
               </td>
             </tr>
           {/each}

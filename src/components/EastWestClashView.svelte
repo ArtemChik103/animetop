@@ -172,7 +172,7 @@
                   </button>
                   <div class="shrink-0 flex items-center gap-1">
                     {#if row.eastCount === 1}
-                      <span class="rounded bg-slate-800 border border-slate-700 px-1 py-0.5 text-[9px] font-mono text-slate-400" title={lang === 'en' ? 'Single eastern platform observed' : 'Наблюдается 1 восточная площадка'}>1/3</span>
+                      <span class="rounded bg-slate-800 border border-slate-700 px-1 py-0.5 text-[10px] font-mono text-slate-400" title={lang === 'en' ? 'Single eastern platform observed' : 'Наблюдается 1 восточная площадка'}>1/3</span>
                     {/if}
                     <span class="rounded bg-amber-500/20 border border-amber-500/40 px-2 py-0.5 text-[11px] font-mono font-bold text-amber-300">+{row.diff.toFixed(2)}σ</span>
                   </div>
@@ -227,7 +227,7 @@
                   </button>
                   <div class="shrink-0 flex items-center gap-1">
                     {#if row.eastCount === 1}
-                      <span class="rounded bg-slate-800 border border-slate-700 px-1 py-0.5 text-[9px] font-mono text-slate-400">1/3</span>
+                      <span class="rounded bg-slate-800 border border-slate-700 px-1 py-0.5 text-[10px] font-mono text-slate-400">1/3</span>
                     {/if}
                     <span class="rounded bg-indigo-500/20 border border-indigo-500/40 px-2 py-0.5 text-[11px] font-mono font-bold text-indigo-300">{row.diff.toFixed(2)}σ</span>
                   </div>

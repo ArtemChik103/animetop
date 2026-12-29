@@ -74,6 +74,7 @@ const cqi = Number(anime.cqi ?? cqiRank);
 const mal = Number(anime.mal_score ?? 0);
 const delta = Number(anime.delta ?? (cqiRank - mal));
 const siteOrigin = (import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '');
+const publicBase = basePrefix || (siteOrigin.includes('github.io') ? '/animetop' : '');
 const poster = String(anime.poster || '');
 const resolvedPoster = resolvePosterUrl(poster, basePrefix, import.meta.env.PROD);
 const absolutePoster = resolvedPoster
@@ -83,13 +84,44 @@ if (!_globalAny.__staffCache) {
   const sp = path.resolve('data/anilist_staff_cache.json');
   _globalAny.__staffCache = fs.existsSync(sp) ? JSON.parse(fs.readFileSync(sp, 'utf-8')) : {};
 }
+if (!_globalAny.__creatorSlugs) {
+  const catP = path.resolve('public/data/catalog_index.json');
+  const catArr = fs.existsSync(catP) ? JSON.parse(fs.readFileSync(catP, 'utf-8')) : [];
+  const sMap = _globalAny.__staffCache as Record<string, { directors?: string[]; composers?: string[]; writers?: string[] }>;
+  const valid = new Set<string>();
+  for (const role of ['directors', 'composers', 'writers'] as const) {
+    const counts = new Map<string, number[]>();
+    for (const it of catArr) {
+      const st = sMap[String(it.mal_id || it.id || '')] || sMap[String(it.id || '')];
+      if (!st) continue;
+      for (const nm of st[role] || []) {
+        if (!counts.has(nm)) counts.set(nm, []);
+        counts.get(nm)!.push(Number(it.cqi_rank ?? it.cqi ?? 0));
+      }
+    }
+    Array.from(counts.entries())
+      .filter(([, arr]) => arr.length >= 2)
+      .map(([nm, arr]) => [nm, arr.reduce((a, b) => a + b, 0) / arr.length] as const)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 48)
+      .forEach(([nm]) => valid.add(slugifyCreator(nm)));
+  }
+  _globalAny.__creatorSlugs = valid;
+}
+const validCreatorSlugs = _globalAny.__creatorSlugs as Set<string>;
 const staffMap = _globalAny.__staffCache as Record<string, { directors?: string[]; composers?: string[]; writers?: string[] }>;
 const staffInfo = staffMap[mid] || staffMap[String(anime.id || '')] || {};
 const franchiseKey = String(anime.sequel_info?.franchise_id || anime.sequel_info?.root_title || '').trim().toLowerCase();
 const comparePartner = similarTitles[0] ? String(similarTitles[0].mal_id || similarTitles[0].id || '') : '';
 const hasStaticEmbed = Number(anime.global_rank || 999999) <= 500 || mid === '820';
-const embedUrl = `${siteOrigin}${basePrefix}/embed/${mid}/`;
-const badgeUrl = `${siteOrigin}${basePrefix}/badge/${mid}.svg`;
+const embedUrl = `${siteOrigin}${publicBase}/embed/${mid}/`;
+const badgeUrl = `${siteOrigin}${publicBase}/badge/${mid}.svg`;
+const srcCatLabels: Record<string, string> = isEn
+  ? { manga: 'Manga', light_novel: 'Light Novel', web_novel: 'Web Novel', manhwa: 'Manhwa', manhua: 'Manhua' }
+  : { manga: 'Манга', light_novel: 'Ранобэ', web_novel: 'Веб-новелла', manhwa: 'Манхва', manhua: 'Маньхуа' };
+const srcStatusLabels: Record<string, string> = isEn
+  ? { FINISHED: 'finished', RELEASING: 'ongoing', HIATUS: 'hiatus', CANCELLED: 'cancelled' }
+  : { FINISHED: 'завершено', RELEASING: 'выходит', HIATUS: 'пауза', CANCELLED: 'отменено' };
 const svgFallbackDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='224' viewBox='0 0 160 224'><rect width='160' height='224' fill='%230f172a'/><text x='80' y='112' fill='%23818cf8' font-family='sans-serif' font-size='22' font-weight='700' text-anchor='middle'>AT</text><text x='80' y='138' fill='%2364748b' font-family='monospace' font-size='9' text-anchor='middle'>NO POSTER</text></svg>`)}`;
 const ogDesc = isEn
   ? `Honest CQI_rank ${cqiRank.toFixed(2)} vs MAL ${mal.toFixed(2)} (Δ ${delta >= 0 ? '+' : ''}${delta.toFixed(2)}). ${anime.studio || ''} • ${(anime.genres || []).slice(0, 3).join(', ')}.`
@@ -158,7 +190,7 @@ const jsonLd = {
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <a href={`${basePrefix}${isEn ? '' : '/en'}/anime/${mid}/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">{isEn ? 'RU' : 'EN'}</a>
-        <a href={`${basePrefix}${lp}/`} class="whitespace-nowrap text-xs font-mono text-indigo-400 hover:text-indigo-300">Honest CQI {verLabel}</a>
+        <a href={`${basePrefix}${lp}/`} class="whitespace-nowrap text-xs font-mono text-indigo-400 hover:text-indigo-300">Honest CQI</a>
       </div>
     </div>
 
@@ -176,7 +208,7 @@ const jsonLd = {
           </div>
 
           <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">{enTitle}</h1>
-          {showRu && <div class="text-base text-slate-300 font-medium">{ruTitle}</div>}
+          {!isEn && showRu && <div class="text-base text-slate-300 font-medium">{ruTitle}</div>}
           {Array.isArray(anime.genres) && anime.genres.length > 0 && (
             <div class="flex flex-wrap gap-1.5">
               {anime.genres.map((g: string) => <span class="rounded-full bg-slate-800 border border-slate-700 px-2.5 py-0.5 text-[11px] text-slate-300">{g}</span>)}
@@ -184,17 +216,23 @@ const jsonLd = {
           )}
           {((staffInfo.directors?.length || 0) > 0 || (staffInfo.composers?.length || 0) > 0) && (
             <div class="flex flex-wrap gap-1.5 text-[11px]">
-              {(staffInfo.directors || []).slice(0, 2).map((nm) => (
-                <a href={`${basePrefix}${lp}/creators/#${slugifyCreator(nm)}`} class="rounded-lg border border-amber-700/50 bg-amber-950/40 hover:bg-amber-900/50 px-2 py-0.5 text-amber-200 transition">Director: {nm}</a>
-              ))}
-              {(staffInfo.composers || []).slice(0, 2).map((nm) => (
-                <a href={`${basePrefix}${lp}/creators/#${slugifyCreator(nm)}`} class="rounded-lg border border-cyan-700/50 bg-cyan-950/40 hover:bg-cyan-900/50 px-2 py-0.5 text-cyan-200 transition">Music: {nm}</a>
-              ))}
+              {(staffInfo.directors || []).slice(0, 2).map((nm) => {
+                const sl = slugifyCreator(nm);
+                return validCreatorSlugs.has(sl)
+                  ? <a href={`${basePrefix}${lp}/creators/#${sl}`} class="rounded-lg border border-amber-700/50 bg-amber-950/40 hover:bg-amber-900/50 px-2 py-0.5 text-amber-200 transition">{isEn ? 'Director' : 'Режиссёр'}: {nm}</a>
+                  : <span class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">{isEn ? 'Director' : 'Режиссёр'}: {nm}</span>;
+              })}
+              {(staffInfo.composers || []).slice(0, 2).map((nm) => {
+                const sl = slugifyCreator(nm);
+                return validCreatorSlugs.has(sl)
+                  ? <a href={`${basePrefix}${lp}/creators/#${sl}`} class="rounded-lg border border-cyan-700/50 bg-cyan-950/40 hover:bg-cyan-900/50 px-2 py-0.5 text-cyan-200 transition">{isEn ? 'Music' : 'Музыка'}: {nm}</a>
+                  : <span class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">{isEn ? 'Music' : 'Музыка'}: {nm}</span>;
+              })}
             </div>
           )}
           {sourceWork && (
             <a href={`${basePrefix}${lp}/reading/${sourceWork.id}/`} class="inline-flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-950/35 hover:bg-amber-900/40 px-3 py-1.5 text-xs transition">
-              <span class="font-bold text-amber-300">{isEn ? `Source (${sourceWork.reading_category}):` : `Первоисточник (${sourceWork.reading_category}):`}</span>
+              <span class="font-bold text-amber-300">{isEn ? `Source (${srcCatLabels[sourceWork.reading_category] || sourceWork.reading_category}):` : `Первоисточник (${srcCatLabels[sourceWork.reading_category] || sourceWork.reading_category}):`}</span>
               <span class="text-white font-semibold">{isEn ? sourceWork.en : (sourceWork.ru || sourceWork.en)}</span>
               <span class="font-mono text-emerald-300">CQI {Number(sourceWork.cqi_rank ?? sourceWork.cqi ?? 0).toFixed(2)}</span>
               {sourceWork.adaptation_delta != null && (
@@ -204,53 +242,64 @@ const jsonLd = {
                     : (isEn ? `↓ Source +${Math.abs(Number(sourceWork.adaptation_delta)).toFixed(2)}` : `↓ Оригинал +${Math.abs(Number(sourceWork.adaptation_delta)).toFixed(2)}`)}
                 </span>
               )}
-              {anime.studio && anime.studio !== 'Unknown' && <span class="text-slate-400 font-mono">· {anime.studio}</span>}
               {(sourceWork.chapters || sourceWork.volumes || sourceWork.status) && (
                 <span class="text-amber-200/90 font-mono">
                   · {isEn ? 'Continue:' : 'Дальше:'}
                   {sourceWork.volumes ? ` ${sourceWork.volumes} ${isEn ? 'vol.' : 'т.'}` : ''}
                   {sourceWork.chapters ? ` ${sourceWork.chapters} ${isEn ? 'ch.' : 'гл.'}` : ''}
-                  {sourceWork.status ? ` (${String(sourceWork.status).toLowerCase()})` : ''}
+                  {sourceWork.status ? ` (${srcStatusLabels[String(sourceWork.status).toUpperCase()] || String(sourceWork.status).toLowerCase()})` : ''}
                 </span>
               )}
             </a>
           )}
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
             <div class="rounded-xl bg-emerald-950/60 border border-emerald-700/50 p-3 text-center">
-              <div class="text-[10px] uppercase font-bold text-emerald-300">CQI_rank</div>
+              <div class="text-[10px] uppercase font-bold text-emerald-300">Honest CQI</div>
               <div class="text-2xl font-black text-emerald-400 font-mono">{cqiRank.toFixed(2)}</div>
-            </div>
-            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-center">
-              <div class="text-[10px] uppercase font-bold text-slate-400">{isEn ? 'Forecast CQI' : 'Прогноз CQI'}</div>
-              <div class="text-2xl font-black text-indigo-300 font-mono">{cqi.toFixed(2)}</div>
+              {Math.abs(cqi - cqiRank) >= 0.03 && (
+                <div class="text-[10px] font-mono text-emerald-200/75 mt-0.5">{isEn ? `est. ${cqi.toFixed(2)}` : `прогноз ${cqi.toFixed(2)}`}</div>
+              )}
             </div>
             <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-center">
               <div class="text-[10px] uppercase font-bold text-slate-400">MAL</div>
               <div class="text-2xl font-bold text-slate-200 font-mono">{mal.toFixed(2)}</div>
             </div>
-            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-center">
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-center col-span-2 sm:col-span-1">
               <div class="text-[10px] uppercase font-bold text-slate-400">{isEn ? 'Delta Δ' : 'Дельта Δ'}</div>
               <div class={`text-2xl font-bold font-mono ${delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>{delta >= 0 ? '+' : ''}{delta.toFixed(2)}</div>
             </div>
           </div>
-          {(anime.rev_shrink_w != null && Number(anime.rev_shrink_w) < 0.999) && (
-            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400 pt-1">
-              <a href={`${basePrefix}${lp}/methodology/#eb-survival`} class="rounded-lg border border-cyan-800/50 bg-cyan-950/40 hover:border-cyan-500/70 px-2 py-0.5 text-cyan-300 transition" title={isEn ? 'EB shrinkage weight for rev_adj (eb_log_members, k=3.0)' : 'Вес EB-сжатия rev_adj (eb_log_members, k=3.0)'}>
-                EB w_rev: {Math.round(Number(anime.rev_shrink_w) * 100)}% ?
-              </a>
+          <details class="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2 text-[11px] font-mono text-slate-400">
+            <summary class="cursor-pointer font-sans font-semibold text-slate-300 hover:text-white select-none">
+              {isEn ? 'Model diagnostics' : 'Технические метрики модели'}
+            </summary>
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              <span class="rounded border border-slate-700 bg-slate-900 px-2 py-0.5 text-slate-300">CQI_rank: {cqiRank.toFixed(3)} · est.: {cqi.toFixed(3)}</span>
+              {(() => {
+                const ct = String(anime.confidence_tier || 'medium').toLowerCase();
+                const hw = ct === 'high' ? 0.43 : (ct === 'low' ? 0.46 : 0.52);
+                const lcb = Math.max(1.0, cqiRank - hw);
+                return <span class="rounded border border-sky-800/60 bg-sky-950/40 px-2 py-0.5 text-sky-200">conf90 ±{hw.toFixed(2)} · LCB {lcb.toFixed(2)}</span>;
+              })()}
+              {(anime.rev_shrink_w != null && Number(anime.rev_shrink_w) < 0.999) && (
+                <a href={`${basePrefix}${lp}/methodology/#eb-survival`} class="rounded border border-cyan-800/50 bg-cyan-950/40 px-2 py-0.5 text-cyan-300">EB w_rev: {Math.round(Number(anime.rev_shrink_w) * 100)}%</a>
+              )}
               {anime.rev_adj_raw != null && anime.rev_adj != null && (
-                <a href={`${basePrefix}${lp}/methodology/#sort-bias`} class="hover:text-cyan-300 transition">
-                  rev_adj: {Number(anime.rev_adj_raw) >= 0 ? '+' : ''}{Number(anime.rev_adj_raw).toFixed(3)} → <strong class="text-slate-200">{Number(anime.rev_adj) >= 0 ? '+' : ''}{Number(anime.rev_adj).toFixed(3)}</strong> ?
-                </a>
+                <a href={`${basePrefix}${lp}/methodology/#sort-bias`} class="hover:text-cyan-300">rev_adj: {Number(anime.rev_adj_raw) >= 0 ? '+' : ''}{Number(anime.rev_adj_raw).toFixed(3)} → {Number(anime.rev_adj) >= 0 ? '+' : ''}{Number(anime.rev_adj).toFixed(3)}</a>
+              )}
+              {anime.absa_disagreement != null && (
+                <span class="rounded border border-slate-700 bg-slate-900 px-2 py-0.5 text-slate-300">
+                  Qwen↔Gemini MAE: {Number(anime.absa_disagreement).toFixed(2)}{Number(anime.absa_disagreement) > 1.5 ? (isEn ? ' (2M disagree)' : ' (спор моделей)') : ''}
+                </span>
               )}
             </div>
-          )}
+          </details>
         </div>
       </div>
 
       <section class="ad-sec">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">{isEn ? 'Scores Across 5 Platforms (Observed-Only)' : 'Оценки на 5 платформах (Observed-Only)'}</h2>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">{isEn ? 'Scores Across Platforms' : 'Оценки на платформах'}</h2>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
           {platforms.map(([lbl, val]) => (
             <div class="ad-plat">
@@ -264,63 +313,53 @@ const jsonLd = {
       <section class="ad-sec">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">
-            {isEn ? `5-Axis Profile (${anime.absa_is_llm ? 'LLM-ABSA' : 'Lexicon'})` : `5-осевой профиль (${anime.absa_is_llm ? 'LLM-ABSA' : 'Лексикон'})`}
+            {isEn ? 'Review Aspects (5 axes)' : 'Оценки по аспектам'}
           </h2>
-          {(() => {
-            const ct = String(anime.confidence_tier || 'medium').toLowerCase();
-            const hw = ct === 'high' ? 0.43 : (ct === 'low' ? 0.46 : 0.52);
-            const lcb = Math.max(1.0, cqiRank - hw);
-            return (
-              <span class="rounded-lg border border-sky-700/60 bg-sky-950/40 px-2 py-0.5 text-[11px] font-mono text-sky-200" title={isEn ? 'EB-smoothed Mondrian 90% cross-platform corridor' : 'EB-сглаженный кросс-платформенный коридор Mondrian 90%'}>
-                conf90 ±{hw.toFixed(2)} · LCB {lcb.toFixed(2)}
-              </span>
-            );
-          })()}
-          {anime.absa_disagreement != null && (() => {
-            const d = Number(anime.absa_disagreement);
-            const cls = d < 0.5 ? 'border-emerald-700/60 bg-emerald-950/40 text-emerald-300' : (d <= 0.85 ? 'border-cyan-700/60 bg-cyan-950/40 text-cyan-300' : (d > 1.5 ? 'border-rose-600/70 bg-rose-950/50 text-rose-200 font-bold' : 'border-amber-700/60 bg-amber-950/40 text-amber-300'));
-            const note = isEn ? (d < 0.5 ? 'high agreement' : d <= 0.85 ? 'moderate' : d > 1.5 ? '2M disagree' : 'divergent') : (d < 0.5 ? 'высокое согласие' : d <= 0.85 ? 'умеренное' : d > 1.5 ? 'спор моделей' : 'расхождение');
-            return <span class={`rounded-lg border px-2 py-0.5 text-[11px] font-mono ${cls}`}>Qwen↔Gemini MAE: {d.toFixed(2)} ({note})</span>;
-          })()}
         </div>
         <div class="space-y-2">
-          {aspectRows.map(([lbl, val]) => (
+          {aspectRows.filter(([, val]) => val != null).map(([lbl, val]) => (
             <div class="flex items-center gap-3 text-xs">
-              <span class="w-28 text-slate-400 font-medium">{lbl}</span>
+              <span class="w-28 text-slate-400 font-medium whitespace-nowrap">{lbl}</span>
               <div class="flex-1 h-2.5 rounded-full bg-slate-800 overflow-hidden">
-                {val != null && <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400" style={`width: ${Math.max(5, Math.min(100, Number(val) * 10))}%`} />}
+                <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400" style={`width: ${Math.max(5, Math.min(100, Number(val) * 10))}%`} />
               </div>
-              <span class="w-12 text-right font-mono font-bold text-slate-200">{val != null ? Number(val).toFixed(1) : nd}</span>
+              <span class="w-12 text-right font-mono font-bold text-slate-200">{Number(val).toFixed(1)}</span>
             </div>
           ))}
         </div>
       </section>
 
       <section class="border-t border-slate-800 pt-5 space-y-4">
-        {(anime.why_loved_en || anime.why_loved || anime.main_complaint) && (
+        {(anime.why_loved_en || anime.why_loved || (anime.main_complaint && (!isEn || !/[А-Яа-яЁё]/.test(String(anime.main_complaint))))) && (
           <div class="rounded-xl border border-indigo-900/50 bg-indigo-950/20 p-4 space-y-2 text-xs">
             {(isEn ? (anime.why_loved_en || anime.why_loved) : anime.why_loved) && (
               <p class="text-slate-200"><strong class="text-emerald-300">{isEn ? 'Why loved:' : 'За что любят:'}</strong> {isEn ? (anime.why_loved_en || anime.why_loved) : anime.why_loved}</p>
             )}
-            {anime.main_complaint && (
+            {anime.main_complaint && (!isEn || !/[А-Яа-яЁё]/.test(String(anime.main_complaint))) && (
               <p class="text-slate-200"><strong class="text-rose-300">{isEn ? 'Main complaint:' : 'Главная претензия:'}</strong> {anime.main_complaint}</p>
             )}
           </div>
         )}
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="rounded-xl border border-emerald-900/40 bg-emerald-950/20 p-4">
-            <div class="text-xs font-bold uppercase text-emerald-400 mb-2">{isEn ? 'Strengths' : 'Сильные стороны'}</div>
-            <ul class="space-y-1 text-xs text-slate-300 list-disc pl-4">
-              {(anime.pros || [nd]).map((p: string) => <li>{p}</li>)}
-            </ul>
+        {((Array.isArray(anime.pros) && anime.pros.length > 0) || (Array.isArray(anime.cons) && anime.cons.length > 0)) && (
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {Array.isArray(anime.pros) && anime.pros.length > 0 && (
+              <div class="rounded-xl border border-emerald-900/40 bg-emerald-950/20 p-4">
+                <div class="text-xs font-bold uppercase text-emerald-400 mb-2">{isEn ? 'Strengths' : 'Сильные стороны'}</div>
+                <ul class="space-y-1 text-xs text-slate-300 list-disc pl-4">
+                  {anime.pros.map((p: string) => <li>{p}</li>)}
+                </ul>
+              </div>
+            )}
+            {Array.isArray(anime.cons) && anime.cons.length > 0 && (
+              <div class="rounded-xl border border-rose-900/40 bg-rose-950/20 p-4">
+                <div class="text-xs font-bold uppercase text-rose-400 mb-2">{isEn ? 'Noted Flaws' : 'Замеченные недостатки'}</div>
+                <ul class="space-y-1 text-xs text-slate-300 list-disc pl-4">
+                  {anime.cons.map((c: string) => <li>{c}</li>)}
+                </ul>
+              </div>
+            )}
           </div>
-          <div class="rounded-xl border border-rose-900/40 bg-rose-950/20 p-4">
-            <div class="text-xs font-bold uppercase text-rose-400 mb-2">{isEn ? 'Noted Flaws' : 'Замеченные недостатки'}</div>
-            <ul class="space-y-1 text-xs text-slate-300 list-disc pl-4">
-              {(anime.cons || [nd]).map((c: string) => <li>{c}</li>)}
-            </ul>
-          </div>
-        </div>
+        )}
       </section>
 
       {anime.mal_reactions && Number(anime.mal_reactions.overall || 0) > 0 && (() => {
@@ -376,7 +415,7 @@ const jsonLd = {
               <div class="ad-tl">
                 <div class="text-slate-400">{pt.year}</div>
                 <div class="text-cyan-300 font-bold">{Number(pt.mean).toFixed(2)}</div>
-                <div class="text-[9px] text-slate-400">n={pt.count}</div>
+                <div class="text-[10px] text-slate-400">n={pt.count}</div>
               </div>
             ))}
           </div>

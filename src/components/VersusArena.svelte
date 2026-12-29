@@ -78,16 +78,22 @@
   }
 
   const studioProfiles = $derived.by(() => {
-    /** @type {Map<string, any[]>} */
+    /** @type {Map<string, { display: string, items: any[] }>} */
     const groups = new Map();
     for (const it of allItems) {
       const st = String(it.studio || '').trim();
-      if (!st || st === 'Unknown') continue;
-      if (!groups.has(st)) groups.set(st, []);
-      groups.get(st).push(it);
+      const key = st.toLowerCase();
+      if (!st || key === 'unknown' || key === 'unknown studio' || key === 'n/a') continue;
+      if (!groups.has(key)) groups.set(key, { display: st, items: [] });
+      const entry = groups.get(key);
+      // Prefer capitalized canonical casing over lowercase (e.g. "Bones" over "bones")
+      if (entry.display === entry.display.toLowerCase() && st !== st.toLowerCase()) {
+        entry.display = st;
+      }
+      entry.items.push(it);
     }
     const list = [];
-    for (const [name, arr] of groups.entries()) {
+    for (const { display: name, items: arr } of groups.values()) {
       if (arr.length < 3) continue;
       const cqis = arr.map((x) => Number(x.cqi_rank ?? x.cqi ?? 0)).filter((v) => v > 0);
       if (!cqis.length) continue;
@@ -340,7 +346,8 @@
   }
 
   onMount(async () => {
-    lang = initialLang === 'en' ? 'en' : loadLang();
+    const qLang = new URLSearchParams(window.location.search).get('lang');
+    lang = initialLang === 'en' || qLang === 'en' ? 'en' : 'ru';
     const onLang = (e) => { if (e?.detail === 'en' || e?.detail === 'ru') lang = e.detail; };
     window.addEventListener('animetop-lang-change', onLang);
     if (!totalCount || allItems.length < totalCount) {
@@ -454,7 +461,7 @@
           <div class="flex gap-4 items-start">
             <img src={resolvePosterUrl(s.item.poster, basePrefix)} alt={s.item.en} width="96" height="138" referrerpolicy="no-referrer" onerror={(e) => handleImageError(e, s.item.en, s.item.primary_genre, s.item.studio)} class="w-24 h-[138px] rounded-xl object-cover border border-slate-700 shrink-0 bg-slate-950" />
             <div class="min-w-0 flex-1 space-y-2">
-              <a href={`${basePrefix}/anime/${s.item.mal_id || s.item.id}/`} class="text-lg font-black text-white hover:text-indigo-300 line-clamp-2 leading-tight block">{s.item.en}</a>
+              <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${s.item.mal_id || s.item.id}/`} class="text-lg font-black text-white hover:text-indigo-300 line-clamp-2 leading-tight block">{s.item.en}</a>
               <div class="text-xs text-slate-400">{s.item.studio} • {s.item.year || '—'}</div>
               <div class="flex flex-wrap gap-2 font-mono">
                 <span class="rounded-lg bg-emerald-950/70 border border-emerald-700/50 px-2.5 py-1 text-base font-black text-emerald-400">{Number(s.item.cqi_rank ?? 0).toFixed(2)}</span>

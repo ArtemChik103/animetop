@@ -53,8 +53,8 @@
     {#if (springAudit?.unknown_studios_resolved_non_destructively || 0) > 0}
       <p class="text-[10px] font-mono text-slate-400">
         {lang === 'en'
-          ? '* Studio verified post-freeze via official announcement (companion spring_2027_audit.json); frozen t0 SHA-256 baseline remains untouched.'
-          : '* Студия подтверждена после заморозки по официальному анонсу (spring_2027_audit.json); замороженный t0 SHA-256 не изменён.'}
+          ? '* Studio verified post-freeze via official announcement (recorded separately); frozen t0 SHA-256 baseline remains untouched.'
+          : '* Студия подтверждена после заморозки по официальному анонсу (отдельный журнал аудита); замороженный t0 SHA-256 не изменён.'}
       </p>
     {/if}
   </section>

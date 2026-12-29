@@ -23,7 +23,7 @@ test('v1.21.0 modular specs_data, Pareto report, and reading_search exist', () =
 });
 
 test('v1.21.0 Reading ABSA UI, Lab Pareto curves, Ctrl+K Reading search, and anime What-to-Read are wired', () => {
-  assert.match(fs.readFileSync(path.join(ROOT, 'src', 'components', 'ReadingCatalogView.svelte'), 'utf-8'), /Has ABSA/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'src', 'components', 'ReadingCatalogView.svelte'), 'utf-8'), /With reviews|Has ABSA/);
   assert.match(fs.readFileSync(path.join(ROOT, 'src', 'components', 'SourceVsAnimeHub.svelte'), 'utf-8'), /relative_vs_corpus_shift/);
   assert.match(fs.readFileSync(path.join(ROOT, 'src', 'components', 'ReadingComparePanel.svelte'), 'utf-8'), /worldbuilding/);
   assert.match(fs.readFileSync(path.join(ROOT, 'src', 'components', 'LabInsightsPanels.svelte'), 'utf-8'), /absaSweep/);

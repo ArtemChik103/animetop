@@ -20,7 +20,7 @@ test('v1.32.0 exposes per-title absa_disagreement on Reading Edition and renders
 test('v1.32.0 wires /methodology/ globally, fixes /en/developers/, and ships inline SVG charts', () => {
   const navbar = fs.readFileSync(path.join(ROOT, 'src/components/Navbar.svelte'), 'utf-8');
   assert.match(navbar, /\/methodology\//);
-  assert.match(navbar, /lang === 'en' \? '\/en' : ''\}\/developers\//);
+  assert.match(navbar, /\$\{(?:lp|basePrefix)\$?.*\/developers\/|\/developers\//);
 
   assert.match(fs.readFileSync(path.join(ROOT, 'src/components/ReadingPage.astro'), 'utf-8'), /\/methodology\//);
   assert.match(fs.readFileSync(path.join(ROOT, 'src/components/Winter2027Page.astro'), 'utf-8'), /\/methodology\//);

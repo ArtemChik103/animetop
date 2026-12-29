@@ -74,14 +74,14 @@ def test_e2e_dashboard_modals_switching_and_images(static_site_url):
         dialog = page.locator("[role='dialog']").first
         dialog.wait_for(state="visible")
 
-        dialog.get_by_role("button", name="5-Осевой профиль (ABSA)").click()
+        dialog.get_by_role("tab", name="Аспекты 5D").click()
         assert "Честный ABSA" in dialog.inner_text()
         assert "PNG 1200×630" in dialog.inner_text()
 
-        dialog.get_by_role("button", name="Гистограмма 1–10 и Удержание").click()
+        dialog.get_by_role("tab", name="Гистограмма 1–10").click()
         assert "Гистограмма" in dialog.inner_text()
 
-        dialog.get_by_role("button", name="Кросс-платформа и Отзывы").click()
+        dialog.get_by_role("tab", name="Платформы и отзывы").click()
         cultural_text = dialog.inner_text()
         assert "Observed-Only" in cultural_text
         assert "MAL" in cultural_text
@@ -104,7 +104,8 @@ def test_e2e_dashboard_modals_switching_and_images(static_site_url):
         page.get_by_role("button", name="Топ-500 всех времён").click()
         page.wait_for_function("() => document.body.innerText.includes('500 тайтлов') && document.body.innerText.includes('Legend of the Galactic Heroes')")
 
-        # Verify 3-preset lens switcher works on All-Time Top 100
+        # Verify 4-preset lens switcher works on All-Time Top 500 (inside expandable Filters & Formula panel)
+        page.get_by_role("button", name="Фильтры и формула").click()
         page.get_by_role("button", name="Выбор критиков").click()
         assert page.get_by_role("button", name="Выбор критиков").get_attribute("aria-pressed") == "true"
         page.get_by_role("button", name="Зал славы").click()
@@ -125,13 +126,16 @@ def test_e2e_dashboard_modals_switching_and_images(static_site_url):
         page.get_by_role("button", name="Карточки").click()
         page.wait_for_function("() => document.querySelectorAll('main img').length >= 20", timeout=10000)
 
+        page.get_by_role("button", name="Ещё виды").click()
         page.get_by_role("button", name="Топология 2D/3D").click()
         page.wait_for_function("() => document.querySelectorAll('main svg').length >= 1", timeout=10000)
 
+        page.get_by_role("button", name="Топология 2D/3D").click()
         page.get_by_role("button", name="What-If").click()
         page.get_by_text("What-If").first.wait_for(state="visible", timeout=10000)
         assert "What-If" in page.locator("main").inner_text()
 
+        page.get_by_role("button", name="What-If").click()
         page.get_by_role("button", name="Аналитика").click()
         page.get_by_text("Сравнение эпох").wait_for(state="visible")
         analytics_text = page.locator("main").inner_text()
@@ -205,12 +209,14 @@ def test_e2e_dashboard_modals_switching_and_images(static_site_url):
         apply_btn.click()
         quiz_dialog.wait_for(state="hidden")
 
-        # Verify JSON & XML export downloads trigger cleanly
+        # Verify JSON & XML export downloads trigger cleanly (inside Export popover)
         with page.expect_download() as dl_json:
+            page.get_by_role("button", name="Экспорт коллекции").click()
             page.locator("button[title='Скачать данные текущей коллекции в JSON']").click()
         assert dl_json.value.suggested_filename.endswith(".json")
 
         with page.expect_download() as dl_xml:
+            page.get_by_role("button", name="Экспорт коллекции").click()
             page.locator("button[title='Скачать XML экспорт текущей коллекции для MyAnimeList']").click()
         assert dl_xml.value.suggested_filename.endswith(".xml")
 
@@ -324,6 +330,7 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         page.evaluate("() => localStorage.setItem('animetop_custom_preset_v1', JSON.stringify({wRev:1.8,wCur:1.0,wSeq:0.5}))")
         page.goto(f"{static_site_url}?lang=en", wait_until="networkidle")
         assert "What-If custom weights" in page.locator("body").inner_text()
+        page.get_by_role("button", name=re.compile(r"^(?:Views|Ещё виды)\b")).click()
         page.get_by_role("button", name=re.compile(r"Hype Radar|Радар хайпа")).click()
         page.wait_for_function("() => document.querySelectorAll('main svg circle').length >= 5", timeout=10000)
         page.goto(f"{static_site_url}en/catalog/", wait_until="networkidle")
@@ -351,7 +358,9 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         assert "Tier-List Maker" in page.locator("body").inner_text()
         page.goto(f"{static_site_url}explore/?lang=en", wait_until="networkidle")
         page.wait_for_function("() => document.querySelectorAll('main svg circle').length >= 5", timeout=10000)
-        page.goto(f"{static_site_url}privacy/?lang=en", wait_until="networkidle")
+        page.goto(f"{static_site_url}privacy/", wait_until="networkidle")
+        assert "Без трекеров" in page.locator("body").inner_text()
+        page.goto(f"{static_site_url}en/privacy/", wait_until="networkidle")
         assert "Zero Tracking" in page.locator("body").inner_text()
 
         # v1.35 SpotTheBiasQuiz on /methodology/#spot-the-bias + Top Unadapted toggle on /reading/

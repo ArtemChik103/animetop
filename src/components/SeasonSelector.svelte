@@ -46,14 +46,14 @@
     type="button"
     onclick={() => isOpen = !isOpen}
     aria-expanded={isOpen}
-    class="flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/90 hover:bg-slate-800/90 px-3.5 py-1.5 text-xs text-slate-200 transition shadow-md backdrop-blur-md group cursor-pointer"
-    title="Сменить сезон или год"
+    class="flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/90 hover:bg-slate-800/90 px-3 py-1.5 text-xs text-slate-200 transition shadow-md group cursor-pointer"
+    title={lang === 'en' ? 'Change season or year' : 'Сменить сезон или год'}
   >
     <div class="text-left">
       <div class="flex items-center gap-1.5">
         <span class="font-extrabold text-white group-hover:text-indigo-300 transition">{lang === 'en' ? (activeItem.label_en || activeItem.label) : activeItem.label}</span>
         {#if activeItem.id === '2026-fall'}
-          <span class="inline-block h-2 w-2 rounded-full bg-emerald-400" title="Онгоинг"></span>
+          <span class="inline-block h-2 w-2 rounded-full bg-emerald-400" title={lang === 'en' ? 'Airing' : 'Онгоинг'}></span>
         {/if}
       </div>
       <div class="text-[10px] text-slate-400 font-mono whitespace-nowrap">
@@ -71,11 +71,11 @@
       type="button"
       class="fixed inset-0 z-40 w-full h-full cursor-default bg-black/50 backdrop-blur-xs border-0"
       onclick={() => isOpen = false}
-      aria-label="Закрыть меню"
+      aria-label={lang === 'en' ? 'Close menu' : 'Закрыть меню'}
     ></button>
 
     <div
-      class="absolute left-0 sm:left-auto sm:right-0 mt-2 w-[min(24rem,calc(100vw-2rem))] rounded-2xl border border-slate-700/90 bg-[#0c1220] shadow-2xl p-3 z-50 text-slate-200 space-y-3"
+      class="absolute left-0 lg:left-auto lg:right-0 mt-2 w-[min(24rem,calc(100vw-1.5rem))] rounded-2xl border border-slate-700/90 bg-[#0c1220] shadow-2xl p-3 z-50 text-slate-200 space-y-3 max-h-[80vh] overflow-y-auto"
       role="menu"
     >
       <!-- Section 1: All-Time Hall of Fame -->
@@ -94,17 +94,17 @@
           >
             <div class="min-w-0">
               <div class="font-bold text-xs text-white flex items-center gap-1.5">
-                {col.label}
-                <span class="text-[9px] bg-amber-400/20 text-amber-300 font-mono font-bold px-1.5 py-0.5 rounded border border-amber-400/30">
-                  {col.items_count} {pluralizeTitles(col.items_count)}
+                {lang === 'en' ? (col.label_en || col.label) : col.label}
+                <span class="text-[10px] bg-amber-400/20 text-amber-300 font-mono font-bold px-1.5 py-0.5 rounded border border-amber-400/30">
+                  {col.items_count} {lang === 'en' ? 'titles' : pluralizeTitles(col.items_count)}
                 </span>
               </div>
               <div class="text-[10px] text-slate-400 mt-0.5 truncate" title={col.top_title}>
-                #1: {col.top_title} • Средний CQI: {col.avg_cqi}
+                #1: {col.top_title} • {lang === 'en' ? 'Avg CQI' : 'Средний CQI'}: {col.avg_cqi}
               </div>
             </div>
             {#if isActive}
-              <span class="text-amber-400 font-bold text-xs shrink-0">Выбрано</span>
+              <span class="text-amber-400 font-bold text-xs shrink-0">{lang === 'en' ? 'Active' : 'Выбрано'}</span>
             {/if}
           </button>
         {/each}
@@ -126,14 +126,14 @@
               class="flex flex-col p-2 rounded-xl border transition text-left min-w-0 cursor-pointer {isActive ? 'bg-indigo-600/30 border-indigo-500 text-white shadow-sm' : 'bg-slate-900/60 border-slate-800 hover:bg-slate-800/80 text-slate-300'}"
             >
               <div class="flex items-center justify-between gap-1">
-                <span class="font-bold text-xs text-slate-100 truncate">{col.label}</span>
+                <span class="font-bold text-xs text-slate-100 truncate">{lang === 'en' ? (col.label_en || col.label) : col.label}</span>
                 {#if col.id === '2026-fall'}
-                  <span class="text-[9px] bg-emerald-950 text-emerald-400 font-bold px-1 rounded border border-emerald-800/50 shrink-0">Онгоинг</span>
+                  <span class="text-[10px] bg-emerald-950 text-emerald-400 font-bold px-1 rounded border border-emerald-800/50 shrink-0">{lang === 'en' ? 'Airing' : 'Онгоинг'}</span>
                 {:else}
-                  <span class="text-[9px] text-slate-500 font-mono shrink-0">{col.items_count}</span>
+                  <span class="text-[10px] text-slate-500 font-mono shrink-0">{col.items_count}</span>
                 {/if}
               </div>
-              <div class="text-[9px] text-slate-400 truncate mt-1" title={col.top_title}>#1: {col.top_title}</div>
+              <div class="text-[10px] text-slate-400 truncate mt-1" title={col.top_title}>#1: {col.top_title}</div>
             </button>
           {/each}
         </div>
@@ -153,10 +153,10 @@
               onmouseenter={() => onPrefetchCollection(col.id)}
               onfocus={() => onPrefetchCollection(col.id)}
               class="p-1.5 rounded-lg border text-center transition cursor-pointer {isActive ? 'bg-purple-600/30 border-purple-500 text-purple-200 font-bold shadow-sm' : 'bg-slate-900/50 border-slate-800 hover:bg-slate-800 text-slate-300'}"
-              title="Топ-{col.items_count} {col.year} года (#1: {col.top_title})"
+              title={lang === 'en' ? `Top-${col.items_count} ${col.year} (#1: ${col.top_title})` : `Топ-${col.items_count} ${col.year} года (#1: ${col.top_title})`}
             >
               <div class="text-xs font-bold text-slate-100">{col.year}</div>
-              <div class="text-[9px] text-slate-400 font-mono">Топ-{col.items_count}</div>
+              <div class="text-[10px] text-slate-400 font-mono">{lang === 'en' ? `Top-${col.items_count}` : `Топ-${col.items_count}`}</div>
             </button>
           {/each}
         </div>
@@ -176,10 +176,10 @@
                 onmouseenter={() => onPrefetchCollection(col.id)}
                 onfocus={() => onPrefetchCollection(col.id)}
                 class="p-1.5 rounded-lg border text-center transition cursor-pointer {isActive ? 'bg-cyan-600/30 border-cyan-500 text-cyan-200 font-bold shadow-sm' : 'bg-slate-900/50 border-slate-800 hover:bg-slate-800 text-slate-300'}"
-                title="{col.label} (#1: {col.top_title})"
+                title="{lang === 'en' ? (col.label_en || col.label) : col.label} (#1: {col.top_title})"
               >
                 <div class="text-[11px] font-bold text-slate-100 leading-tight">{col.year}</div>
-                <div class="text-[9px] text-slate-400 font-mono">Топ-{col.items_count}</div>
+                <div class="text-[10px] text-slate-400 font-mono">{lang === 'en' ? `Top-${col.items_count}` : `Топ-${col.items_count}`}</div>
               </button>
             {/each}
           </div>
@@ -200,10 +200,10 @@
                 onmouseenter={() => onPrefetchCollection(col.id)}
                 onfocus={() => onPrefetchCollection(col.id)}
                 class="p-1.5 rounded-lg border text-center transition cursor-pointer {isActive ? 'bg-emerald-600/30 border-emerald-500 text-emerald-200 font-bold shadow-sm' : 'bg-slate-900/50 border-slate-800 hover:bg-slate-800 text-slate-300'}"
-                title="{col.label} (#1: {col.top_title})"
+                title="{lang === 'en' ? (col.label_en || col.label) : col.label} (#1: {col.top_title})"
               >
                 <div class="text-[10px] font-bold text-slate-100 leading-tight truncate">{(lang === 'en' ? (col.label_en || col.label) : col.label).replace(/^(?:Топ-\d+|Top-\d+)\s+/i, '')}</div>
-                <div class="text-[9px] text-slate-400 font-mono">Топ-{col.items_count}</div>
+                <div class="text-[10px] text-slate-400 font-mono">{lang === 'en' ? `Top-${col.items_count}` : `Топ-${col.items_count}`}</div>
               </button>
             {/each}
           </div>

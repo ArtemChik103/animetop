@@ -78,7 +78,15 @@ def main() -> None:
         missing = missing[: args.limit]
     print(f"Found {len(missing)} active titles missing why_loved (years {args.year_min}-{args.year_max}). Querying AniList GraphQL reviews...")
 
-    supp = json.load(open(SUPP_PATH, encoding="utf-8")) if os.path.exists(SUPP_PATH) else {}
+    if os.path.exists(SUPP_PATH):
+        supp = json.load(open(SUPP_PATH, encoding="utf-8"))
+    elif os.path.exists(SUPP_PATH + ".gz"):
+        import gzip
+
+        with gzip.open(SUPP_PATH + ".gz", "rt", encoding="utf-8") as gf:
+            supp = json.load(gf)
+    else:
+        supp = {}
     revs_by_mal: Dict[str, List[Dict[str, Any]]] = supp.setdefault("reviews_by_mal", {})
     author_means: Dict[str, float] = supp.setdefault("author_means", {})
     timeline: Dict[str, List[Dict[str, Any]]] = json.load(open(TIMELINE_PATH, encoding="utf-8")) if os.path.exists(TIMELINE_PATH) else {}

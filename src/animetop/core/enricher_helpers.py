@@ -53,6 +53,8 @@ def _load_first_existing_json(rel_path: str) -> Any:
         os.path.join(os.getcwd(), rel_path),
         rel_path.replace(os.sep, "/"),
     ]
+    if not rel_path.endswith(".gz"):
+        candidates += [f"{c}.gz" for c in list(candidates)]
     for path in candidates:
         if os.path.exists(path):
             try:

@@ -20,7 +20,7 @@ export function downloadPlanToWatchXml(items, filename = 'animetop_plan_to_watch
     <my_watched_episodes>0</my_watched_episodes>
     <my_score>0</my_score>
     <my_status>Plan to Watch</my_status>
-    <my_comments><![CDATA[Honest CQI v1.18: ${(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)} (MAL ${(it.mal_score ?? 0).toFixed(2)})]]></my_comments>
+    <my_comments><![CDATA[Honest CQI: ${(it.cqi_rank ?? it.cqi ?? 0).toFixed(2)} (MAL ${(it.mal_score ?? 0).toFixed(2)})]]></my_comments>
     <update_on_import>1</update_on_import>
   </anime>`).join('\n');
 
@@ -172,7 +172,7 @@ export async function downloadComparePng(a, b) {
   ctx.fillStyle = '#94a3b8';
   ctx.font = 'bold 15px monospace';
   ctx.fillText('VS', 589, 325);
-  ctx.fillText('animetop • honest-cqi v1.17 • artemchik103.github.io/animetop/versus/', 56, 594);
+  ctx.fillText('animetop • honest-cqi • artemchik103.github.io/animetop/versus/', 56, 594);
 
   canvas.toBlob((blob) => {
     if (blob) triggerDownload(blob, `animetop_1v1_${a.id}_vs_${b.id}.png`);
@@ -213,7 +213,7 @@ export function downloadTasteCardPng(stats, topUnwatched, extra = {}) {
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('v1.16 • 100% local', 1140, 56);
+  ctx.fillText('100% local', 1140, 56);
   ctx.textAlign = 'left';
 
   const best = stats.alignments?.[0];
@@ -353,7 +353,7 @@ export async function downloadAnimeCardPng(item, lang = 'ru') {
 
   ctx.fillStyle = '#818cf8';
   ctx.font = 'bold 18px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText('ANIMETOP • HONEST CQI v1.16', 56, 54);
+  ctx.fillText('ANIMETOP • HONEST CQI', 56, 54);
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
@@ -542,7 +542,7 @@ export function downloadChecklistCardPng(allItems, watchedSet, lang = 'ru') {
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('v1.16 • 100% local', 1140, 56);
+  ctx.fillText('100% local', 1140, 56);
   ctx.textAlign = 'left';
 
   ctx.fillStyle = '#ffffff';
@@ -640,7 +640,7 @@ export function downloadBacklogCardPng(backlogItems, lang = 'ru') {
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('v1.16 • 100% local', 1140, 56);
+  ctx.fillText('100% local', 1140, 56);
   ctx.textAlign = 'left';
 
   ctx.fillStyle = '#ffffff';
@@ -736,7 +736,7 @@ export function downloadAnimeDnaCardPng(dna, lang = 'ru', readingDna = null) {
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('v1.26 • 100% local', 1140, 58);
+  ctx.fillText('100% local', 1140, 58);
   ctx.textAlign = 'left';
 
   ctx.fillStyle = '#ffffff';
@@ -839,7 +839,7 @@ export function downloadFriendCompareCardPng(myDna, cmp, lang = 'ru') {
   ctx.fillStyle = '#94a3b8';
   ctx.font = '15px monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('Honest CQI v1.27 • 100% local', 1140, 56);
+  ctx.fillText('Honest CQI • 100% local', 1140, 56);
   ctx.textAlign = 'left';
 
   ctx.fillStyle = '#ffffff';

@@ -133,13 +133,13 @@
         <div>
           <h2 class="text-lg font-black text-emerald-300">
             {isEn
-              ? 'Where the Sequel Truly Beat the Original (after B_seq)'
-              : 'Где сиквел реально превзошёл оригинал (после B_seq)'}
+              ? 'Where the Sequel Truly Beat the Original'
+              : 'Где сиквел действительно превзошёл оригинал'}
           </h2>
           <p class="text-xs text-slate-400 mt-0.5">
             {isEn
-              ? 'Net uplift CQI_rank(sequel) − CQI_rank(root) after funnel-attrition discount, alongside raw MAL delta.'
-              : 'Чистый прирост CQI_rank(сиквел) − CQI_rank(корень) после штрафа воронки выживших зрителей рядом с сырой дельтой MAL.'}
+              ? 'Net Honest CQI uplift after accounting for sequel survivorship bias, alongside raw MAL delta.'
+              : 'Чистый прирост рейтинга после поправки на отсев зрителей в сиквелах (рядом с сырой дельтой MAL).'}
           </p>
         </div>
         <button
@@ -154,9 +154,9 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
           {#each sequelUplifts as u, idx (`${u.key}-${u.sequel.id}`)}
             <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3 space-y-1.5">
-              <div class="flex items-center justify-between font-mono text-[10px]">
-                <span class="text-slate-400">#{idx + 1} • {String(u.franchise || '').slice(0, 22)}</span>
-                <span class="font-black text-emerald-400">+{Number(u.cqiUplift).toFixed(2)} CQI</span>
+              <div class="flex items-center justify-between gap-2 font-mono text-[10px] min-w-0">
+                <span class="text-slate-400 truncate min-w-0" title={u.franchise}>#{idx + 1} • {u.franchise}</span>
+                <span class="font-black text-emerald-400 shrink-0">+{Number(u.cqiUplift).toFixed(2)} CQI</span>
               </div>
               <a href={`${basePrefix}${isEn ? '/en' : ''}/anime/${u.sequel.id}/`} class="block font-bold text-white hover:text-emerald-300 truncate">{u.sequel.en}</a>
               <div class="text-[11px] text-slate-400 truncate">vs {u.root.en}</div>
@@ -271,7 +271,7 @@
                 <span class="font-mono text-[10px] text-slate-400 w-5 shrink-0">{idx + 1}.</span>
                 <a href={`${basePrefix}${isEn ? '/en' : ''}/anime/${e.id}/`} class="font-medium {isSeen ? 'text-emerald-200' : 'text-slate-200'} hover:text-indigo-300 truncate">{e.en}</a>
                 {#if e.year}<span class="text-[10px] font-mono text-slate-400 shrink-0">({e.year})</span>{/if}
-                {#if isNext}<span class="rounded bg-amber-500/20 border border-amber-400/40 px-1 py-0.5 text-[9px] font-mono font-bold text-amber-200 shrink-0">{isEn ? 'NEXT' : 'ДАЛЕЕ'}</span>{/if}
+                {#if isNext}<span class="rounded bg-amber-500/20 border border-amber-400/40 px-1 py-0.5 text-[10px] font-mono font-bold text-amber-200 shrink-0">{isEn ? 'NEXT' : 'ДАЛЕЕ'}</span>{/if}
               </div>
               <div class="flex items-center gap-2 font-mono text-[11px] shrink-0">
                 {#if Number(e.discount || 0) < -0.005}<span class="text-rose-400 text-[10px]">{Number(e.discount).toFixed(2)}</span>{/if}

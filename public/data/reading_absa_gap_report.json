@@ -1,40 +1,40 @@
 {
   "reading_titles_with_absa": 761,
   "reading_titles_with_mal_reactions": 717,
-  "paired_source_vs_anime_absa": 285,
-  "global_cross_corpus_shift": -1.157,
+  "paired_source_vs_anime_absa": 299,
+  "global_cross_corpus_shift": -1.121,
   "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift or mean_z_anime_minus_source (within-corpus z-scored) to isolate true axis-level adaptation differences.",
   "inter_model_agreement": {
     "n_paired_titles": 761,
-    "n_axis_pairs": 2123,
-    "spearman_rho": 0.8337,
-    "raw_mae": 0.3938,
-    "bias_gemini_minus_qwen": 0.0143,
+    "n_axis_pairs": 2166,
+    "spearman_rho": 0.8354,
+    "raw_mae": 0.3969,
+    "bias_gemini_minus_qwen": 0.0119,
     "per_axis": {
       "plot": {
-        "n": 670,
-        "mae": 0.385,
-        "bias_gemini_minus_qwen": -0.078
+        "n": 682,
+        "mae": 0.387,
+        "bias_gemini_minus_qwen": -0.076
       },
       "art": {
-        "n": 242,
-        "mae": 0.429,
-        "bias_gemini_minus_qwen": -0.012
+        "n": 248,
+        "mae": 0.437,
+        "bias_gemini_minus_qwen": -0.017
       },
       "worldbuilding": {
-        "n": 290,
-        "mae": 0.382,
-        "bias_gemini_minus_qwen": 0.138
+        "n": 297,
+        "mae": 0.388,
+        "bias_gemini_minus_qwen": 0.129
       },
       "characters": {
-        "n": 614,
-        "mae": 0.362,
-        "bias_gemini_minus_qwen": 0.019
+        "n": 624,
+        "mae": 0.365,
+        "bias_gemini_minus_qwen": 0.014
       },
       "pacing": {
-        "n": 307,
+        "n": 315,
         "mae": 0.46,
-        "bias_gemini_minus_qwen": 0.11
+        "bias_gemini_minus_qwen": 0.112
       }
     }
   },
@@ -43,53 +43,53 @@
       "pair": "plot_vs_plot",
       "source_axis": "plot",
       "anime_axis": "plot",
-      "n_pairs": 279,
-      "mean_anime_minus_source": -1.129,
-      "relative_vs_corpus_shift": 0.028,
-      "mean_z_anime_minus_source": 0.321,
-      "z_anime_wins": 169,
-      "z_source_wins": 89,
-      "anime_wins": 26,
-      "source_wins": 252
+      "n_pairs": 293,
+      "mean_anime_minus_source": -1.076,
+      "relative_vs_corpus_shift": 0.044,
+      "mean_z_anime_minus_source": 0.358,
+      "z_anime_wins": 179,
+      "z_source_wins": 92,
+      "anime_wins": 31,
+      "source_wins": 260
     },
     {
       "pair": "characters_vs_characters",
       "source_axis": "characters",
       "anime_axis": "characters",
-      "n_pairs": 266,
-      "mean_anime_minus_source": -1.448,
-      "relative_vs_corpus_shift": -0.291,
-      "mean_z_anime_minus_source": 0.222,
-      "z_anime_wins": 162,
-      "z_source_wins": 86,
-      "anime_wins": 14,
-      "source_wins": 249
+      "n_pairs": 279,
+      "mean_anime_minus_source": -1.416,
+      "relative_vs_corpus_shift": -0.295,
+      "mean_z_anime_minus_source": 0.261,
+      "z_anime_wins": 172,
+      "z_source_wins": 87,
+      "anime_wins": 15,
+      "source_wins": 261
     },
     {
       "pair": "pacing_vs_pacing",
       "source_axis": "pacing",
       "anime_axis": "pacing",
-      "n_pairs": 195,
-      "mean_anime_minus_source": -0.655,
-      "relative_vs_corpus_shift": 0.502,
-      "mean_z_anime_minus_source": 0.115,
-      "z_anime_wins": 107,
-      "z_source_wins": 80,
-      "anime_wins": 36,
-      "source_wins": 148
+      "n_pairs": 205,
+      "mean_anime_minus_source": -0.618,
+      "relative_vs_corpus_shift": 0.503,
+      "mean_z_anime_minus_source": 0.152,
+      "z_anime_wins": 114,
+      "z_source_wins": 82,
+      "anime_wins": 43,
+      "source_wins": 151
     },
     {
       "pair": "animation_vs_art",
       "source_axis": "art",
       "anime_axis": "animation",
-      "n_pairs": 129,
-      "mean_anime_minus_source": -1.376,
-      "relative_vs_corpus_shift": -0.219,
-      "mean_z_anime_minus_source": 0.251,
-      "z_anime_wins": 79,
-      "z_source_wins": 41,
-      "anime_wins": 5,
-      "source_wins": 123
+      "n_pairs": 135,
+      "mean_anime_minus_source": -1.372,
+      "relative_vs_corpus_shift": -0.251,
+      "mean_z_anime_minus_source": 0.245,
+      "z_anime_wins": 81,
+      "z_source_wins": 45,
+      "anime_wins": 6,
+      "source_wins": 127
     }
   ],
   "biggest_source_wins": [
@@ -102,10 +102,10 @@
         "plot_vs_plot": -3.54
       },
       "z_deltas": {
-        "plot_vs_plot": -3.028
+        "plot_vs_plot": -3.022
       },
       "mean_delta": -3.54,
-      "mean_z_delta": -3.028
+      "mean_z_delta": -3.022
     },
     {
       "id": 30658,
@@ -116,10 +116,10 @@
         "animation_vs_art": -2.81
       },
       "z_deltas": {
-        "animation_vs_art": -1.848
+        "animation_vs_art": -1.85
       },
       "mean_delta": -2.81,
-      "mean_z_delta": -1.848
+      "mean_z_delta": -1.85
     },
     {
       "id": 50006,
@@ -132,12 +132,12 @@
         "animation_vs_art": -2.94
       },
       "z_deltas": {
-        "plot_vs_plot": -2.482,
-        "pacing_vs_pacing": -2.929,
-        "animation_vs_art": -2.06
+        "plot_vs_plot": -2.486,
+        "pacing_vs_pacing": -2.936,
+        "animation_vs_art": -2.061
       },
       "mean_delta": -2.737,
-      "mean_z_delta": -2.49
+      "mean_z_delta": -2.494
     },
     {
       "id": "wn_162032",
@@ -150,9 +150,9 @@
         "pacing_vs_pacing": -2.71
       },
       "z_deltas": {
-        "plot_vs_plot": -1.599,
-        "characters_vs_characters": -1.007,
-        "pacing_vs_pacing": -2.514
+        "plot_vs_plot": -1.596,
+        "characters_vs_characters": -1.003,
+        "pacing_vs_pacing": -2.521
       },
       "mean_delta": -2.717,
       "mean_z_delta": -1.707
@@ -168,12 +168,12 @@
         "pacing_vs_pacing": -2.38
       },
       "z_deltas": {
-        "plot_vs_plot": -1.958,
-        "characters_vs_characters": -2.403,
-        "pacing_vs_pacing": -2.463
+        "plot_vs_plot": -1.961,
+        "characters_vs_characters": -2.398,
+        "pacing_vs_pacing": -2.47
       },
       "mean_delta": -2.697,
-      "mean_z_delta": -2.275
+      "mean_z_delta": -2.276
     },
     {
       "id": 30736,
@@ -185,14 +185,30 @@
         "characters_vs_characters": -2.64
       },
       "z_deltas": {
-        "plot_vs_plot": -2.34,
-        "characters_vs_characters": -2.1
+        "plot_vs_plot": -2.347,
+        "characters_vs_characters": -2.097
       },
       "mean_delta": -2.645,
-      "mean_z_delta": -2.22
+      "mean_z_delta": -2.222
     }
   ],
   "biggest_anime_upgrades": [
+    {
+      "id": 60051,
+      "en": "Sakurasou no Pet na Kanojo",
+      "cat": "light_novel",
+      "anime_mal_id": 13759,
+      "deltas": {
+        "plot_vs_plot": 3.83,
+        "characters_vs_characters": 2.96
+      },
+      "z_deltas": {
+        "plot_vs_plot": 5.513,
+        "characters_vs_characters": 4.823
+      },
+      "mean_delta": 3.395,
+      "mean_z_delta": 5.168
+    },
     {
       "id": 97298,
       "en": "Violet Evergarden",
@@ -204,12 +220,12 @@
         "pacing_vs_pacing": 3.43
       },
       "z_deltas": {
-        "plot_vs_plot": 4.721,
-        "characters_vs_characters": 5.119,
-        "pacing_vs_pacing": 4.379
+        "plot_vs_plot": 4.658,
+        "characters_vs_characters": 5.1,
+        "pacing_vs_pacing": 4.372
       },
       "mean_delta": 3.377,
-      "mean_z_delta": 4.74
+      "mean_z_delta": 4.71
     },
     {
       "id": 40892,
@@ -221,11 +237,11 @@
         "pacing_vs_pacing": 3.1
       },
       "z_deltas": {
-        "plot_vs_plot": 3.434,
-        "pacing_vs_pacing": 3.547
+        "plot_vs_plot": 3.37,
+        "pacing_vs_pacing": 3.54
       },
       "mean_delta": 2.94,
-      "mean_z_delta": 3.49
+      "mean_z_delta": 3.455
     },
     {
       "id": 93313,
@@ -237,11 +253,11 @@
         "characters_vs_characters": 2.04
       },
       "z_deltas": {
-        "plot_vs_plot": 3.534,
-        "characters_vs_characters": 3.716
+        "plot_vs_plot": 3.485,
+        "characters_vs_characters": 3.702
       },
       "mean_delta": 2.055,
-      "mean_z_delta": 3.625
+      "mean_z_delta": 3.593
     },
     {
       "id": 98544,
@@ -252,10 +268,10 @@
         "characters_vs_characters": 1.92
       },
       "z_deltas": {
-        "characters_vs_characters": 3.052
+        "characters_vs_characters": 3.037
       },
       "mean_delta": 1.92,
-      "mean_z_delta": 3.052
+      "mean_z_delta": 3.037
     },
     {
       "id": "wn_134999",
@@ -267,27 +283,11 @@
         "characters_vs_characters": 0.55
       },
       "z_deltas": {
-        "plot_vs_plot": 4.296,
-        "characters_vs_characters": 2.693
+        "plot_vs_plot": 4.244,
+        "characters_vs_characters": 2.685
       },
       "mean_delta": 1.545,
-      "mean_z_delta": 3.495
-    },
-    {
-      "id": 97789,
-      "en": "your name. Another Side: Earthbound",
-      "cat": "light_novel",
-      "anime_mal_id": 32281,
-      "deltas": {
-        "plot_vs_plot": 1.82,
-        "characters_vs_characters": 1.1
-      },
-      "z_deltas": {
-        "plot_vs_plot": 3.297,
-        "characters_vs_characters": 2.543
-      },
-      "mean_delta": 1.46,
-      "mean_z_delta": 2.92
+      "mean_z_delta": 3.465
     }
   ]
 }

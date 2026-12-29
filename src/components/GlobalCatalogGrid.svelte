@@ -18,33 +18,39 @@
   {#each items.slice(0, visibleLimit) as it, idx (it.mal_id || it.id)}
     {@const mid = String(it.mal_id || it.id)}
     {@const isSeen = watchedSet.has(mid)}
-    <a
-      href={`${basePrefix}/anime/${mid}/`}
-      class="perf-card group flex gap-3 rounded-2xl border {isSeen ? 'border-emerald-700/60 bg-emerald-950/15' : 'border-slate-800/90 bg-slate-900/80'} hover:border-indigo-500/60 p-3 transition shadow-lg"
+    <div
+      class="perf-card group relative flex gap-3 rounded-2xl border {isSeen ? 'border-emerald-700/60 bg-emerald-950/15' : 'border-slate-800/90 bg-slate-900/80'} hover:border-indigo-500/60 p-3 transition shadow-lg"
     >
-      <img
-        src={resolvePosterUrl(it.poster, basePrefix)}
-        alt={it.en}
-        width="64"
-        height="92"
-        loading="lazy"
-        decoding="async"
-        referrerpolicy="no-referrer"
-        onerror={(e) => handleImageError(e, it.en, it.primary_genre, it.studio)}
-        class="w-16 h-[92px] shrink-0 object-cover rounded-xl border border-slate-700 bg-slate-950"
-      />
+      <a
+        href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${mid}/`}
+        class="shrink-0 block rounded-xl overflow-hidden"
+      >
+        <img
+          src={resolvePosterUrl(it.poster, basePrefix)}
+          alt={it.en}
+          width="64"
+          height="92"
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+          onerror={(e) => handleImageError(e, it.en, it.primary_genre, it.studio)}
+          class="w-16 h-[92px] object-cover border border-slate-700 bg-slate-950 rounded-xl"
+        />
+      </a>
       <div class="flex-1 min-w-0 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
             <span class="text-slate-400">#{idx + 1} • {it.year || '—'}</span>
             <span class="font-bold text-indigo-300">CQI {Number(it._cqiRank ?? it.cqi_rank ?? it.cqi ?? 0).toFixed(2)}</span>
           </div>
-          <h2 class="font-bold text-sm text-white group-hover:text-indigo-300 truncate mt-0.5">{it.en}</h2>
-          {#if it.ru && it.ru !== it.en}
+          <h2 class="font-bold text-sm text-white group-hover:text-indigo-300 mt-0.5 min-w-0">
+            <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${mid}/`} class="block truncate hover:text-indigo-300 transition">{it.en}</a>
+          </h2>
+          {#if it.ru && it.ru !== it.en && lang !== 'en'}
             <div class="text-[11px] text-slate-400 truncate">{it.ru}</div>
           {/if}
           <div class="text-[10px] text-slate-400 truncate mt-0.5">
-            {it.studio || 'Unknown'} • {formatReleaseType(it.format_type)}
+            {it.studio || 'Unknown'} • {formatReleaseType(it.format_type, lang)}
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[10px] font-mono">
@@ -58,6 +64,7 @@
           <button
             type="button"
             onclick={(e) => onToggleWatched(mid, e)}
+            aria-label={isSeen ? (lang === 'en' ? 'Marked watched' : 'Отмечено просмотренным') : (lang === 'en' ? 'Mark watched' : 'Отметить просмотренным')}
             title={isSeen ? (lang === 'en' ? 'Marked watched' : 'Отмечено просмотренным') : (lang === 'en' ? 'Mark watched' : 'Отметить просмотренным')}
             class="ml-auto inline-flex items-center justify-center min-w-[24px] min-h-[24px] rounded border px-2 py-0.5 cursor-pointer transition {isSeen ? 'border-emerald-500 bg-emerald-600/30 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
           >
@@ -65,7 +72,7 @@
           </button>
         </div>
       </div>
-    </a>
+    </div>
   {/each}
 </div>
 

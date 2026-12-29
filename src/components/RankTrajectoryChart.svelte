@@ -18,17 +18,20 @@
         </h2>
         <p class="text-xs text-slate-400 mt-0.5">
           {isEn
-            ? 'Weekly archived snapshots from rank_history_summary.json. Hover any series to highlight its trajectory once ≥ 2 weeks exist.'
-            : 'Еженедельные архивные снимки из rank_history_summary.json. Наведите на серию для подсветки траектории (при ≥ 2 неделях).'}
+            ? 'Weekly archived snapshots. Hover any series to highlight its trajectory once ≥ 2 weeks exist.'
+            : 'Еженедельные архивные снимки. Наведите на серию для подсветки траектории (при ≥ 2 неделях).'}
         </p>
       </div>
       <div class="flex items-center gap-2">
         <a href={`${basePrefix}${lp}/movers/`} class="text-xs font-mono text-purple-300 hover:underline">{isEn ? 'Weekly Movers →' : 'Сдвиги недели →'}</a>
-        <span class="rounded-lg border border-purple-500/40 bg-purple-950/50 px-2.5 py-1 font-mono text-xs text-purple-200">{rankHist.weeks_count} week(s)</span>
+        <span class="rounded-lg border border-purple-500/40 bg-purple-950/50 px-2.5 py-1 font-mono text-xs text-purple-200">{rankHist.weeks_count} {isEn ? 'week(s)' : 'нед.'}</span>
       </div>
     </div>
 
     {#if rankHist.weeks_count >= 2}
+      <div class="text-[10px] font-mono text-slate-400 sm:hidden text-right">
+        {isEn ? '← scroll chart →' : '← прокрутите график →'}
+      </div>
       <div class="overflow-x-auto">
         <svg viewBox="0 0 760 360" class="w-full min-w-[600px] h-auto" role="img" aria-label="Top-15 Honest CQI rank trajectory bump chart">
           {#each weeks as wk, wi}

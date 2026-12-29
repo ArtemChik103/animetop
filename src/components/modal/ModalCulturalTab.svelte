@@ -47,7 +47,7 @@
         {/if}
         {#if anime.peak_excess != null && anime.peak_excess !== 0}
           <span class="rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 px-2 py-0.5">
-            Excess 10s: {(anime.peak_excess * 100 >= 0 ? '+' : '')}{(anime.peak_excess * 100).toFixed(1)} п.п.
+            Excess 10s: {(anime.peak_excess * 100 >= 0 ? '+' : '')}{(anime.peak_excess * 100).toFixed(1)} {isEn ? 'pp' : 'п.п.'}
           </span>
         {/if}
         {#if anime.niche_adj != null && anime.niche_adj > 0}
@@ -98,16 +98,16 @@
     </div>
   </div>
 
-  <RatingTimelineChart timeline={anime.rating_timeline || []} trend={anime.timeline_trend ?? null} />
+  <RatingTimelineChart timeline={anime.rating_timeline || []} trend={anime.timeline_trend ?? null} {lang} />
 
   {#if anime.multicultural_quotes?.western}
     <div class="space-y-3">
-      <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Фрагмент реальной рецензии (MAL)</h4>
+      <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">{isEn ? 'Real Review Excerpt (MAL)' : 'Фрагмент реальной рецензии (MAL)'}</h4>
       <div class="rounded-xl bg-slate-950/60 p-4 border border-slate-800">
         <div class="text-[10px] text-indigo-400 font-bold uppercase mb-1">
           {anime.multicultural_quotes.western_user || 'MAL Reviewer'}
           {#if anime.multicultural_quotes.mal_score}
-            • Оценка {anime.multicultural_quotes.mal_score}/10
+            • {isEn ? `Score ${anime.multicultural_quotes.mal_score}/10` : `Оценка ${anime.multicultural_quotes.mal_score}/10`}
           {/if}
         </div>
         <div class="text-xs text-slate-200 italic leading-relaxed">"{cleanQuote(anime.multicultural_quotes.western)}"</div>

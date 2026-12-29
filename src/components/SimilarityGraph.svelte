@@ -89,7 +89,8 @@
   });
 
   onMount(async () => {
-    lang = initialLang === 'en' ? 'en' : loadLang();
+    const qLang = new URLSearchParams(window.location.search).get('lang');
+    lang = initialLang === 'en' || qLang === 'en' ? 'en' : 'ru';
     const onLang = (e) => { if (e?.detail === 'en' || e?.detail === 'ru') lang = e.detail; };
     window.addEventListener('animetop-lang-change', onLang);
     if (!totalCount || allItems.length < totalCount) {
@@ -131,34 +132,39 @@
       {/each}
     </select>
     {#if center}
-      <a href={`${basePrefix}/anime/${center.mal_id || center.id}/`} class="rounded-xl border border-indigo-500/50 bg-indigo-950/60 hover:bg-indigo-900/60 px-3.5 py-2 text-xs font-semibold text-indigo-200 whitespace-nowrap">
-        {lang === 'en' ? 'Open audit →' : 'Открыть карточку →'}
+      <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${center.mal_id || center.id}/`} class="rounded-xl border border-indigo-500/50 bg-indigo-950/60 hover:bg-indigo-900/60 px-3.5 py-2 text-xs font-semibold text-indigo-200 whitespace-nowrap">
+        {lang === 'en' ? 'Open title page' : 'Открыть карточку'}
       </a>
     {/if}
   </div>
 
   {#if center}
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <div class="lg:col-span-8 rounded-2xl border border-slate-800 bg-slate-950/90 p-3 shadow-2xl overflow-hidden">
-        <svg viewBox="0 0 720 540" class="w-full h-auto select-none">
+      <div class="hidden sm:block lg:col-span-8 rounded-2xl border border-slate-800 bg-slate-950/90 p-3 shadow-2xl overflow-hidden">
+        <svg viewBox="0 0 720 560" class="w-full h-auto select-none">
           {#each nodes as n (n.item.mal_id || n.item.id)}
-            <line x1="360" y1="270" x2={n.x} y2={n.y} stroke={n.score > 0.72 ? '#10b981' : '#6366f1'} stroke-opacity={Math.max(0.2, n.score - 0.15)} stroke-width={1 + n.score * 2} />
+            <line x1="360" y1="280" x2={n.x} y2={n.y + 10} stroke={n.score > 0.72 ? '#10b981' : '#6366f1'} stroke-opacity={Math.max(0.2, n.score - 0.15)} stroke-width={1 + n.score * 2} />
           {/each}
           <!-- Neighbor nodes -->
           {#each nodes as n (n.item.mal_id || n.item.id)}
+            {@const cy = n.y + 10}
+            {@const isAbove = cy < 270}
+            {@const rawName = String(n.item.en || '')}
+            {@const shortName = rawName.length > 22 ? `${rawName.slice(0, 12).trimEnd()}…${rawName.slice(-7).trimStart()}` : rawName}
             <g class="cursor-pointer" onclick={() => (centerId = String(n.item.mal_id || n.item.id))} role="button" tabindex="0" onkeydown={(e) => e.key === 'Enter' && (centerId = String(n.item.mal_id || n.item.id))}>
-              <circle cx={n.x} cy={n.y} r="28" fill="#0f172a" stroke="#6366f1" stroke-width="2" />
-              <text x={n.x} y={n.y - 2} text-anchor="middle" fill="#6ee7b7" font-size="11" font-family="monospace" font-weight="700">{Number(n.item.cqi_rank ?? 0).toFixed(2)}</text>
-              <text x={n.x} y={n.y + 11} text-anchor="middle" fill="#94a3b8" font-size="8" font-family="monospace">{Math.round(n.score * 100)}%</text>
-              <text x={n.x} y={n.y + 42} text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">{String(n.item.en || '').slice(0, 18)}</text>
+              <title>{rawName} ({Math.round(n.score * 100)}% • CQI {Number(n.item.cqi_rank ?? 0).toFixed(2)})</title>
+              <circle cx={n.x} cy={cy} r="27" fill="#0f172a" stroke="#6366f1" stroke-width="2" />
+              <text x={n.x} y={cy - 2} text-anchor="middle" fill="#6ee7b7" font-size="11" font-family="monospace" font-weight="700">{Number(n.item.cqi_rank ?? 0).toFixed(2)}</text>
+              <text x={n.x} y={cy + 11} text-anchor="middle" fill="#94a3b8" font-size="8" font-family="monospace">{Math.round(n.score * 100)}%</text>
+              <text x={n.x} y={isAbove ? cy - 35 : cy + 41} text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">{shortName}</text>
             </g>
           {/each}
           <!-- Center node -->
           <g>
-            <circle cx="360" cy="270" r="46" fill="#312e81" stroke="#34d399" stroke-width="3" />
-            <text x="360" y="264" text-anchor="middle" fill="#ffffff" font-size="13" font-family="monospace" font-weight="800">{Number(center.cqi_rank ?? 0).toFixed(2)}</text>
-            <text x="360" y="280" text-anchor="middle" fill="#a7f3d0" font-size="9" font-family="monospace">CENTER</text>
-            <text x="360" y="334" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">{String(center.en || '').slice(0, 28)}</text>
+            <circle cx="360" cy="280" r="44" fill="#312e81" stroke="#34d399" stroke-width="3" />
+            <text x="360" y="274" text-anchor="middle" fill="#ffffff" font-size="13" font-family="monospace" font-weight="800">{Number(center.cqi_rank ?? 0).toFixed(2)}</text>
+            <text x="360" y="290" text-anchor="middle" fill="#a7f3d0" font-size="9" font-family="monospace">{lang === 'en' ? 'CENTER' : 'ЦЕНТР'}</text>
+            <text x="360" y="340" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">{String(center.en || '').length > 28 ? `${String(center.en).slice(0, 26).trimEnd()}…` : String(center.en || '')}</text>
           </g>
         </svg>
       </div>
@@ -175,7 +181,7 @@
             </div>
             <div class="text-right font-mono shrink-0">
               <div class="text-xs font-bold text-emerald-400">{Number(n.item.cqi_rank ?? 0).toFixed(2)}</div>
-              <div class="text-[9px] text-purple-300">{Math.round(n.score * 100)}% sim</div>
+              <div class="text-[10px] text-purple-300">{Math.round(n.score * 100)}% sim</div>
             </div>
           </button>
         {/each}

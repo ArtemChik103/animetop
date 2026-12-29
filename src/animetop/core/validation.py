@@ -58,7 +58,13 @@ def build_oot_cohort(
     else:
         with gzip.open(agg_gz_path, "rt", encoding="utf-8") as gf:
             agg_list = json.load(gf)
-    hist_cache = _load_json_fast(hist_path) if os.path.exists(hist_path) else {}
+    if os.path.exists(hist_path):
+        hist_cache = _load_json_fast(hist_path)
+    elif os.path.exists(hist_path + ".gz"):
+        with gzip.open(hist_path + ".gz", "rt", encoding="utf-8") as gf:
+            hist_cache = json.load(gf)
+    else:
+        hist_cache = {}
 
     agg_by_mal = {e["mal_id"]: e.get("reviews", []) for e in agg_list if e.get("mal_id")}
     seen_cands: Dict[int, Dict[str, Any]] = {}

@@ -17,6 +17,7 @@
     onClose = () => {},
   } = $props();
 
+  let isEn = $derived(lang === 'en');
   let pasteText = $state('');
   let syncSource = $state('shikimori'); // 'shikimori' | 'anilist'
   let syncUsername = $state('');
@@ -92,7 +93,7 @@
         onUpdateWatchlist({ entries: parsed.entries, updatedAt: parsed.updatedAt });
         statusMsg = lang === 'en' ? `Imported ${parsed.count} titles from ${file.name}.` : `Импортировано ${parsed.count} тайтлов из ${file.name}.`;
       } catch (err) {
-        errorMsg = err?.message || 'Ошибка чтения файла экспорта.';
+        errorMsg = err?.message || (isEn ? 'Failed to read export file.' : 'Ошибка чтения файла экспорта.');
       }
     };
     reader.readAsText(file, 'utf-8');
@@ -103,7 +104,7 @@
     statusMsg = '';
     const nick = syncUsername.trim();
     if (!nick) {
-      errorMsg = 'Введите публичный никнейм.';
+      errorMsg = isEn ? 'Enter a public username.' : 'Введите публичный никнейм.';
       return;
     }
     isSyncing = true;
@@ -112,13 +113,17 @@
         ? await fetchShikimoriWatchlist(nick)
         : await fetchAniListWatchlist(nick);
       if (parsed.count === 0) {
-        errorMsg = `Список пользователя «${nick}» пуст или скрыт настройками приватности.`;
+        errorMsg = isEn
+          ? `User "${nick}" list is empty or private.`
+          : `Список пользователя «${nick}» пуст или скрыт настройками приватности.`;
         return;
       }
       onUpdateWatchlist({ entries: parsed.entries, updatedAt: parsed.updatedAt });
-      statusMsg = `Загружено ${parsed.count} тайтлов из ${syncSource === 'shikimori' ? 'Shikimori' : 'AniList'} (${nick}).`;
+      statusMsg = isEn
+        ? `Loaded ${parsed.count} titles from ${syncSource === 'shikimori' ? 'Shikimori' : 'AniList'} (${nick}).`
+        : `Загружено ${parsed.count} тайтлов из ${syncSource === 'shikimori' ? 'Shikimori' : 'AniList'} (${nick}).`;
     } catch (err) {
-      errorMsg = err?.message || 'Не удалось загрузить список.';
+      errorMsg = err?.message || (isEn ? 'Failed to fetch list.' : 'Не удалось загрузить список.');
     } finally {
       isSyncing = false;
     }
@@ -130,15 +135,19 @@
     try {
       const parsed = parseQuickIds(pasteText);
       if (parsed.count === 0) {
-        errorMsg = 'Вставьте MAL ID через запятую или JSON-массив.';
+        errorMsg = isEn ? 'Paste comma-separated MAL IDs or a JSON array.' : 'Вставьте MAL ID через запятую или JSON-массив.';
         return;
       }
       const merged = { ...(watchlist?.entries || {}), ...parsed.entries };
       onUpdateWatchlist({ entries: merged, updatedAt: parsed.updatedAt });
       pasteText = '';
-      statusMsg = `Добавлено ${parsed.count} тайтлов (всего: ${Object.keys(merged).length}).`;
+      statusMsg = isEn
+        ? `Added ${parsed.count} titles (total: ${Object.keys(merged).length}).`
+        : `Добавлено ${parsed.count} тайтлов (всего: ${Object.keys(merged).length}).`;
     } catch {
-      errorMsg = 'Не удалось разобрать ввод. Используйте ID через запятую или валидный JSON.';
+      errorMsg = isEn
+        ? 'Could not parse input. Use comma-separated IDs or valid JSON.'
+        : 'Не удалось разобрать ввод. Используйте ID через запятую или валидный JSON.';
     }
   }
 
@@ -197,14 +206,18 @@
 <svelte:window onkeydown={handleKeydown} />
 
 {#if isOpen}
-  <div class="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-label="Мои просмотры (MAL XML)">
-    <button type="button" class="flex-1 cursor-default border-0 bg-transparent" aria-label="Закрыть панель" onclick={onClose}></button>
+  <div class="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-label={tr(lang, 'watchlistTitle')}>
+    <button type="button" class="flex-1 cursor-default border-0 bg-transparent" aria-label={isEn ? 'Close drawer' : 'Закрыть панель'} onclick={onClose}></button>
     <div class="w-full max-w-lg bg-[#0b1120] border-l border-slate-700/80 shadow-2xl h-full overflow-y-auto p-5 space-y-5 text-slate-200">
       <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
           <h2 class="text-lg font-extrabold text-white">{tr(lang, 'watchlistTitle')}</h2>
           <p class="text-xs text-slate-400 mt-1">
-            Импорт экспорта <strong>MyAnimeList XML</strong> или списка ID. Данные хранятся только в вашем браузере (<code>localStorage</code>).
+            {#if isEn}
+              Import <strong>MyAnimeList XML</strong> or a list of IDs. Stored strictly in your browser (<code>localStorage</code>).
+            {:else}
+              Импорт экспорта <strong>MyAnimeList XML</strong> или списка ID. Данные хранятся только в вашем браузере (<code>localStorage</code>).
+            {/if}
           </p>
         </div>
         <button
@@ -212,22 +225,22 @@
           onclick={onClose}
           class="rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 cursor-pointer shrink-0"
         >
-          Закрыть
+          {tr(lang, 'closeLabel')}
         </button>
       </div>
 
       <!-- Upload MAL XML -->
       <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-3">
-        <div class="text-xs font-bold uppercase tracking-wider text-indigo-300">Импорт списка</div>
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-300">{isEn ? 'Import list' : 'Импорт списка'}</div>
         <label class="block w-full rounded-xl border border-dashed border-indigo-500/50 bg-indigo-950/20 hover:bg-indigo-950/40 p-4 text-center cursor-pointer transition">
-          <span class="block text-xs font-semibold text-indigo-200">Загрузить MAL XML (.xml) или Shikimori JSON (.json)</span>
-          <span class="block text-[10px] text-slate-400 mt-1">MAL → Export (&lt;myanimelist&gt;) или Shikimori → anime_rates.json</span>
+          <span class="block text-xs font-semibold text-indigo-200">{isEn ? 'Upload MAL XML (.xml) or Shikimori JSON (.json)' : 'Загрузить MAL XML (.xml) или Shikimori JSON (.json)'}</span>
+          <span class="block text-[10px] text-slate-400 mt-1">{isEn ? 'MAL → Export (<myanimelist>) or Shikimori → anime_rates.json' : 'MAL → Export (<myanimelist>) или Shikimori → anime_rates.json'}</span>
           <input type="file" accept=".xml,text/xml,.json,application/json" onchange={handleFile} class="sr-only" />
         </label>
 
         <div class="rounded-lg border border-slate-800 bg-slate-900/60 p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-slate-200">Прямой импорт по нику (Shikimori / AniList)</span>
+            <span class="text-[11px] font-bold text-slate-200">{isEn ? 'Direct sync by username (Shikimori / AniList)' : 'Прямой импорт по нику (Shikimori / AniList)'}</span>
             <div class="inline-flex rounded-md border border-slate-700 bg-slate-950 p-0.5 text-[10px]">
               <button type="button" onclick={() => (syncSource = 'shikimori')} class="px-2 py-0.5 rounded font-semibold cursor-pointer {syncSource === 'shikimori' ? 'bg-indigo-600 text-white' : 'text-slate-400'}">Shikimori</button>
               <button type="button" onclick={() => (syncSource = 'anilist')} class="px-2 py-0.5 rounded font-semibold cursor-pointer {syncSource === 'anilist' ? 'bg-cyan-600 text-white' : 'text-slate-400'}">AniList</button>
@@ -237,7 +250,7 @@
             <input
               type="text"
               bind:value={syncUsername}
-              placeholder={syncSource === 'shikimori' ? 'Ник на shikimori.one...' : 'Username на anilist.co...'}
+              placeholder={syncSource === 'shikimori' ? (isEn ? 'shikimori.one username...' : 'Ник на shikimori.one...') : (isEn ? 'anilist.co username...' : 'Username на anilist.co...')}
               class="flex-1 min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
             />
             <button
@@ -246,7 +259,7 @@
               onclick={handleRemoteSync}
               class="rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 px-3 py-1.5 text-xs font-bold text-white cursor-pointer shrink-0"
             >
-              {isSyncing ? 'Загрузка...' : 'Импорт'}
+              {isSyncing ? (isEn ? 'Loading...' : 'Загрузка...') : (isEn ? 'Import' : 'Импорт')}
             </button>
           </div>
         </div>
@@ -255,7 +268,7 @@
           <input
             type="text"
             bind:value={pasteText}
-            placeholder="Или MAL ID через запятую (5114, 9253, 820)..."
+            placeholder={isEn ? 'Or comma-separated MAL IDs (5114, 9253, 820)...' : 'Или MAL ID через запятую (5114, 9253, 820)...'}
             class="flex-1 min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
           />
           <button
@@ -263,7 +276,7 @@
             onclick={handlePasteImport}
             class="rounded-lg bg-indigo-600 hover:bg-indigo-500 px-3 py-2 text-xs font-bold text-white cursor-pointer shrink-0"
           >
-            Добавить
+            {isEn ? 'Add' : 'Добавить'}
           </button>
         </div>
 
@@ -276,7 +289,7 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
           <span class="text-xs font-mono text-slate-400">
-            В базе: <strong class="text-white">{entryCount}</strong> (совпало в коллекции: <strong class="text-emerald-400">{stats.matchedWatched}</strong>)
+            {isEn ? 'Saved:' : 'В базе:'} <strong class="text-white">{entryCount}</strong> ({isEn ? 'matched:' : 'совпало в коллекции:'} <strong class="text-emerald-400">{stats.matchedWatched}</strong>)
           </span>
           <div class="flex items-center gap-2">
             {#if entryCount > 0}
@@ -286,14 +299,14 @@
                 onclick={() => (hideWatched = !hideWatched)}
                 class="rounded-lg border px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition {hideWatched ? 'border-emerald-500 bg-emerald-600/30 text-emerald-200' : 'border-slate-700 bg-slate-900 text-slate-300'}"
               >
-                {hideWatched ? 'Просмотренное скрыто' : 'Скрыть просмотренное'}
+                {hideWatched ? (isEn ? 'Watched hidden' : 'Просмотренное скрыто') : (isEn ? 'Hide watched' : 'Скрыть просмотренное')}
               </button>
               <button
                 type="button"
                 onclick={clearWatchlist}
                 class="rounded-lg border border-rose-800/60 bg-rose-950/40 hover:bg-rose-900/50 px-2.5 py-1 text-[11px] font-semibold text-rose-300 cursor-pointer"
               >
-                Очистить
+                {isEn ? 'Clear' : 'Очистить'}
               </button>
             {/if}
           </div>
@@ -304,21 +317,25 @@
       {#if friendTaste.length > 0 && tasteMatch}
         <div class="rounded-xl border border-cyan-700/60 bg-cyan-950/25 p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">Совпадение вкусов с другом</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">{isEn ? 'Taste Compatibility with Friend' : 'Совпадение вкусов с другом'}</div>
             {#if tasteMatch.pct != null}
               <span class="rounded-full bg-cyan-500/20 border border-cyan-400/40 px-2.5 py-0.5 text-xs font-mono font-black text-cyan-200">
-                {tasteMatch.pct}% ({tasteMatch.overlapCount} общих)
+                {tasteMatch.pct}% ({tasteMatch.overlapCount} {isEn ? 'shared' : 'общих'})
               </span>
             {/if}
           </div>
           {#if tasteMatch.overlapCount === 0}
-            <p class="text-[11px] text-slate-400">Импортируйте свой список с оценками, чтобы сравнить себя с профилем из ссылки ({friendTaste.length} тайтлов).</p>
+            <p class="text-[11px] text-slate-400">
+              {isEn
+                ? `Import your rated list to compare against the shared profile (${friendTaste.length} titles).`
+                : `Импортируйте свой список с оценками, чтобы сравнить себя с профилем из ссылки (${friendTaste.length} тайтлов).`}
+            </p>
           {:else}
             {#if tasteMatch.sharedGems.length > 0}
-              <div class="text-[11px] text-emerald-300 font-semibold">Общие фавориты: {tasteMatch.sharedGems.map((g) => `${g.en} (${g.myScore}/${g.friendScore})`).join(', ')}</div>
+              <div class="text-[11px] text-emerald-300 font-semibold">{isEn ? 'Shared favorites:' : 'Общие фавориты:'} {tasteMatch.sharedGems.map((g) => `${g.en} (${g.myScore}/${g.friendScore})`).join(', ')}</div>
             {/if}
             {#if tasteMatch.disputes.length > 0}
-              <div class="text-[11px] text-rose-300 font-semibold">Главные споры: {tasteMatch.disputes.map((d) => `${d.en} (${d.myScore} vs ${d.friendScore})`).join(', ')}</div>
+              <div class="text-[11px] text-rose-300 font-semibold">{isEn ? 'Biggest disagreements:' : 'Главные споры:'} {tasteMatch.disputes.map((d) => `${d.en} (${d.myScore} vs ${d.friendScore})`).join(', ')}</div>
             {/if}
           {/if}
         </div>
@@ -328,8 +345,8 @@
       {#if stats.alignments.length > 0}
         <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <div class="text-xs font-bold uppercase tracking-wider text-amber-300">К какому рейтингу ты ближе?</div>
-            <span class="text-[10px] font-mono text-slate-400">оценок: {stats.matchedRated}</span>
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-300">{isEn ? 'Closest Ranking Preset' : 'К какому рейтингу ты ближе?'}</div>
+            <span class="text-[10px] font-mono text-slate-400">{isEn ? 'rated:' : 'оценок:'} {stats.matchedRated}</span>
           </div>
           <div class="space-y-2">
             {#each stats.alignments as al, idx}
@@ -354,9 +371,11 @@
       {#if fiveDimRecs.recs.length > 0 && fiveDimRecs.profile}
         <div class="rounded-xl border border-indigo-800/60 bg-indigo-950/25 p-4 space-y-2.5">
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-indigo-300">По моему 5D-вкусу</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-300">{isEn ? 'Matched to My 5D Taste' : 'По моему 5D-вкусу'}</div>
             <p class="text-[10px] text-slate-400 mt-0.5">
-              Профиль построен по {fiveDimRecs.favCount} вашим фаворитам (9–10/10), подбор по косинусному сходству аспектов:
+              {isEn
+                ? `Profile built from your ${fiveDimRecs.favCount} favorites (9–10/10), ranked by cosine aspect similarity:`
+                : `Профиль построен по ${fiveDimRecs.favCount} вашим фаворитам (9–10/10), подбор по косинусному сходству аспектов:`}
             </p>
             <div class="flex flex-wrap gap-1.5 mt-2 font-mono text-[10px]">
               {#each Object.entries(fiveDimRecs.profile) as [dim, val]}
@@ -431,7 +450,7 @@
       <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">
-            Топ-10 непросмотренных ({analysisPool.length} в пуле)
+            {isEn ? `Top-10 Unwatched (${analysisPool.length} in pool)` : `Топ-10 непросмотренных (${analysisPool.length} в пуле)`}
           </div>
           <div class="flex flex-wrap gap-1.5">
             <button
@@ -451,14 +470,14 @@
                 onclick={handleShareMyTaste}
                 class="rounded-lg border border-cyan-600/50 bg-cyan-950/60 hover:bg-cyan-900/70 px-2.5 py-1 text-[10px] font-bold text-cyan-200 cursor-pointer"
               >
-                Ссылка на мой вкус
+                {tr(lang, 'copyTasteLink')}
               </button>
               <button
                 type="button"
                 onclick={() => downloadTasteCardPng(stats, unwatchedTop, tasteExtra)}
                 class="rounded-lg border border-indigo-600/50 bg-indigo-950/60 hover:bg-indigo-900/70 px-2.5 py-1 text-[10px] font-bold text-indigo-200 cursor-pointer"
               >
-                {lang === 'en' ? 'Taste Card PNG' : 'Мой вкус PNG (1200×630)'}
+                {isEn ? 'Taste Card PNG' : 'Мой вкус PNG (1200×630)'}
               </button>
             {/if}
             {#if unwatchedTop.length > 0}
@@ -467,7 +486,7 @@
                 onclick={() => downloadPlanToWatchXml(unwatchedTop)}
                 class="rounded-lg border border-amber-600/50 bg-amber-950/50 hover:bg-amber-900/60 px-2.5 py-1 text-[10px] font-bold text-amber-200 cursor-pointer"
               >
-                Экспорт в PTW XML
+                {isEn ? 'Export PTW XML' : 'Экспорт в PTW XML'}
               </button>
             {/if}
           </div>

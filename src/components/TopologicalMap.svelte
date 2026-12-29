@@ -1,20 +1,21 @@
 <script>
   import { cleanBadgeText } from '../utils/formatters.js';
 
-  let { animeList = [], onSelectAnime = null } = $props();
+  let { animeList = [], lang = 'ru', onSelectAnime = null } = $props();
+  const isEn = $derived(lang === 'en');
 
   let activeCluster = $state('all');
   let hoveredNode = $state(null);
   let show3dDepth = $state(true);
 
-  const clusters = [
-    { id: 'all', name: 'Все кластеры', color: '#cbd5e1' },
-    { id: 'auteur_classics', name: 'Авторские хиты', color: '#8b5cf6' },
-    { id: 'hype_blockbusters', name: 'Мейнстрим-блокбастеры', color: '#f97316' },
-    { id: 'hidden_gems', name: 'Нишевые самородки', color: '#10b981' },
-    { id: 'polarized_battleground', name: 'Поляризованные тайтлы', color: '#ef4444' },
-    { id: 'evergreen_comfort', name: 'Стабильная классика', color: '#06b6d4' }
-  ];
+  const clusters = $derived([
+    { id: 'all', name: isEn ? 'All clusters' : 'Все кластеры', color: '#cbd5e1' },
+    { id: 'auteur_classics', name: isEn ? 'Auteur hits' : 'Авторские хиты', color: '#8b5cf6' },
+    { id: 'hype_blockbusters', name: isEn ? 'Mainstream hits' : 'Мейнстрим-блокбастеры', color: '#f97316' },
+    { id: 'hidden_gems', name: isEn ? 'Hidden gems' : 'Нишевые самородки', color: '#10b981' },
+    { id: 'polarized_battleground', name: isEn ? 'Polarized' : 'Поляризованные тайтлы', color: '#ef4444' },
+    { id: 'evergreen_comfort', name: isEn ? 'Evergreen' : 'Стабильная классика', color: '#06b6d4' }
+  ]);
 
   let bounds = $derived.by(() => {
     if (!animeList.length) return { xMin: -80, xMax: 80, yMin: -80, yMax: 80 };
@@ -39,6 +40,19 @@
       yMax: yMax + padY,
     };
   });
+
+  const CLUSTER_LABELS_EN = {
+    auteur_classics: 'Auteur Masterpieces',
+    hype_blockbusters: 'Mainstream Blockbusters',
+    hidden_gems: 'Hidden Gems',
+    polarized_battleground: 'Polarized Titles',
+    evergreen_comfort: 'Evergreen Classics',
+  };
+
+  function clusterLabel(cid, fallback) {
+    if (isEn) return CLUSTER_LABELS_EN[cid] || 'Evergreen Classics';
+    return cleanBadgeText(fallback || 'Классика');
+  }
 
   let nodes = $derived.by(() => {
     const { xMin, xMax, yMin, yMax } = bounds;
@@ -68,7 +82,7 @@
         r,
         z: topo.z,
         cluster_id: topo.cluster_id || 'evergreen_comfort',
-        cluster_name: cleanBadgeText(topo.cluster_name || 'Классика'),
+        cluster_name: clusterLabel(topo.cluster_id || 'evergreen_comfort', topo.cluster_name),
         cluster_color: topo.cluster_color || '#06b6d4'
       };
     });
@@ -86,10 +100,10 @@
         <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/20 text-purple-400 border border-purple-500/30">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">2D/3D Топологическая карта сезона (Латентное пространство)</h2>
+        <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">{isEn ? '2D/3D Topological Season Map (Latent Space)' : '2D/3D Топологическая карта сезона (Латентное пространство)'}</h2>
       </div>
       <p class="text-xs text-slate-400 mt-1">
-        Проекция MDS / UMAP по аспектам, удержанию, CRI, сигме и дрейфу. Автоматическое масштабирование осей.
+        {isEn ? 'MDS / UMAP projection across aspects, retention, CRI, dispersion, and drift.' : 'Проекция MDS / UMAP по аспектам, удержанию, CRI, сигме и дрейфу. Автоматическое масштабирование осей.'}
       </p>
     </div>
 
@@ -100,7 +114,7 @@
         onclick={() => show3dDepth = !show3dDepth}
         class="flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition cursor-pointer {show3dDepth ? 'border-purple-500 bg-purple-500/20 text-purple-300' : 'border-slate-700 bg-slate-800 text-slate-400'}"
       >
-        <span>3D глубина (Z-ось)</span>
+        <span>{isEn ? '3D depth (Z-axis)' : '3D глубина (Z-ось)'}</span>
         <span class="inline-block h-2 w-2 rounded-full {show3dDepth ? 'bg-purple-400' : 'bg-slate-500'}"></span>
       </button>
     </div>
@@ -141,10 +155,10 @@
       </g>
 
       <!-- Quadrant Labels -->
-      <text x="735" y="292" text-anchor="end" fill="#64748b" font-size="10" font-family="monospace">Шедевры →</text>
-      <text x="408" y="68" fill="#64748b" font-size="10" font-family="monospace">↑ Хлыст хайпа</text>
-      <text x="65" y="292" fill="#64748b" font-size="10" font-family="monospace">← Поляризация</text>
-      <text x="408" y="542" fill="#64748b" font-size="10" font-family="monospace">↓ Ниша / Самородки</text>
+      <text x="735" y="292" text-anchor="end" fill="#64748b" font-size="10" font-family="monospace">{isEn ? 'Masterpieces →' : 'Шедевры →'}</text>
+      <text x="408" y="68" fill="#64748b" font-size="10" font-family="monospace">{isEn ? '↑ Hype backlash' : '↑ Хлыст хайпа'}</text>
+      <text x="65" y="292" fill="#64748b" font-size="10" font-family="monospace">{isEn ? '← Polarized' : '← Поляризация'}</text>
+      <text x="408" y="542" fill="#64748b" font-size="10" font-family="monospace">{isEn ? '↓ Niche / Gems' : '↓ Ниша / Самородки'}</text>
 
       <!-- Nodes -->
       {#each filteredNodes as node (node.id)}
@@ -224,7 +238,7 @@
             <span class="font-bold text-slate-300 ml-1 font-mono">{hoveredNode.mal_score}</span>
           </div>
         </div>
-        <div class="mt-1 text-[10px] text-indigo-300/80 italic">Нажмите для открытия аудита тайтла</div>
+        <div class="mt-1 text-[10px] text-indigo-300/80 italic">{isEn ? 'Click to open title details' : 'Нажмите для открытия аудита тайтла'}</div>
       </div>
     {/if}
   </div>
@@ -233,23 +247,23 @@
   <div class="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-3 text-[11px] text-slate-400 border-t border-slate-800/80 pt-3">
     <div class="flex items-center gap-2">
       <span class="h-2.5 w-2.5 rounded-full bg-purple-500 shrink-0"></span>
-      <span>Авторские шедевры (CQI &gt; 8.65)</span>
+      <span>{isEn ? 'Auteur hits (CQI > 8.65)' : 'Авторские шедевры (CQI > 8.65)'}</span>
     </div>
     <div class="flex items-center gap-2">
       <span class="h-2.5 w-2.5 rounded-full bg-orange-500 shrink-0"></span>
-      <span>Мейнстрим-блокбастеры (Hype)</span>
+      <span>{isEn ? 'Mainstream blockbusters' : 'Мейнстрим-блокбастеры (Hype)'}</span>
     </div>
     <div class="flex items-center gap-2">
       <span class="h-2.5 w-2.5 rounded-full bg-emerald-500 shrink-0"></span>
-      <span>Нишевые самородки (Approval &gt; 90%)</span>
+      <span>{isEn ? 'Hidden gems (Approval > 90%)' : 'Нишевые самородки (Approval > 90%)'}</span>
     </div>
     <div class="flex items-center gap-2">
       <span class="h-2.5 w-2.5 rounded-full bg-rose-500 shrink-0"></span>
-      <span>Поляризация / Войны (Sigma &gt; 1.6)</span>
+      <span>{isEn ? 'Polarized (Sigma > 1.6)' : 'Поляризация / Войны (Sigma > 1.6)'}</span>
     </div>
     <div class="flex items-center gap-2">
       <span class="h-2.5 w-2.5 rounded-full bg-cyan-500 shrink-0"></span>
-      <span>Стабильная классика (Evergreen)</span>
+      <span>{isEn ? 'Evergreen classics' : 'Стабильная классика (Evergreen)'}</span>
     </div>
   </div>
 </div>

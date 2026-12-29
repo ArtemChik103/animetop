@@ -75,7 +75,7 @@ import { resolvePosterUrl } from '../utils/imageFallback.js';
    <div class="w-full max-w-xl rounded-2xl border border-slate-700 bg-[#0b1120] shadow-2xl overflow-hidden">
      <div class="flex items-center gap-2 border-b border-slate-800 px-4 py-3">
        <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-       <input id="cmd-palette-input" type="text" placeholder="Search Honest CQI archive, pages (/versus, /developers, /lab)..." class="flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" autocomplete="off" />
+       <input id="cmd-palette-input" type="text" placeholder={lang === 'en' ? 'Search anime, manga, creators, or pages...' : 'Поиск по аниме, манге, авторам и разделам...'} class="flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" autocomplete="off" />
        <kbd class="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] font-mono text-slate-400">ESC</kbd>
      </div>
      <div id="cmd-palette-results" class="max-h-[55vh] overflow-y-auto divide-y divide-slate-800/60 p-1.5 text-xs"></div>
@@ -101,9 +101,10 @@ import { resolvePosterUrl } from '../utils/imageFallback.js';
    }
    const initBtn = document.getElementById('subpage-lang-btn');
    const isStaticEn = document.documentElement.dataset.staticLang === 'en';
+   const qLang = new URLSearchParams(window.location.search).get('lang');
    if (!isStaticEn && (initBtn || document.querySelector('[data-i18n]'))) {
-     let curLang: 'ru' | 'en' = loadLang();
-     applySubpageLang(curLang);
+     let curLang: 'ru' | 'en' = qLang === 'en' || qLang === 'ru' ? qLang : 'ru';
+     if (curLang === 'en') applySubpageLang(curLang);
      if (initBtn) {
        initBtn.addEventListener('click', () => {
          curLang = curLang === 'ru' ? 'en' : 'ru';
@@ -128,27 +129,33 @@ import { resolvePosterUrl } from '../utils/imageFallback.js';
    const cpInput = document.getElementById('cmd-palette-input') as HTMLInputElement | null;
    const cpResults = document.getElementById('cmd-palette-results');
    const base = (cpRoot?.dataset.base || '').replace(/\/+$/, '');
+   const isEnUi = () => document.documentElement.lang === 'en';
+   const lpUi = () => (isEnUi() ? `${base}/en` : base);
    let cpData: Array<any> | null = null;
    let cpStaff: Array<any> | null = null;
    let cpReading: Array<any> | null = null;
-   const quickPages = [
-     { title: 'Dashboard (Seasons & All-Time)', sub: 'Main Honest CQI ranking', href: `${base}/`, badge: 'PAGE' },
-     { title: 'Global Catalog', sub: 'Filter full archive + Winter 2027 radar', href: `${base}/catalog/`, badge: 'PAGE' },
-     { title: 'Genres & Eras Map', sub: 'Decade trends, East−West gap & studio metrics', href: `${base}/insights/`, badge: 'MAP' },
-     { title: 'Franchises Hub', sub: 'Chronological watch orders & funnel curves', href: `${base}/franchises/`, badge: 'PAGE' },
-     { title: 'Creators Hub', sub: 'Directors, composers, writers & studio duos', href: `${base}/creators/`, badge: 'PAGE' },
-     { title: 'Open Validation Lab', sub: 'Pareto curves, bootstrap CIs & ABSA v2 audit', href: `${base}/lab/`, badge: 'PAGE' },
-     { title: '1v1 Arena & Higher/Lower Quiz', sub: 'Compare titles or test your CQI intuition', href: `${base}/versus/`, badge: 'GAME' },
-     { title: 'Tier-List Maker (PNG)', sub: 'Build S/A/B/C/D tiers & export 1200x630 PNG', href: `${base}/tierlist/`, badge: 'TOOL' },
-     { title: '5D Similarity Graph Explorer', sub: 'Interactive cluster map of similar anime', href: `${base}/explore/`, badge: 'GRAPH' },
-     { title: 'Short Gems (≤13 eps)', sub: 'One-evening series shelf', href: `${base}/?col=short-gems`, badge: 'SHELF' },
-     { title: 'Psychological & Mystery', sub: 'Thrillers, detectives & mind games shelf', href: `${base}/?col=psych-mystery`, badge: 'SHELF' },
-     { title: 'Sci-Fi & Mecha', sub: 'Space opera, cyberpunk & mecha shelf', href: `${base}/?col=scifi-cyberpunk`, badge: 'SHELF' },
-     { title: 'Sports Drama', sub: 'Boxing, running, baseball & racing shelf', href: `${base}/?col=grounded-sports`, badge: 'SHELF' },
-     { title: 'Iyashikei & Comfort', sub: 'Cozy slice-of-life shelf', href: `${base}/?col=iyashikei`, badge: 'SHELF' },
-     { title: 'Privacy Policy', sub: 'Zero tracking & local-first guarantees', href: `${base}/privacy/`, badge: 'INFO' },
-     { title: 'Developers & Embed Builder', sub: 'API v1 playground, iframe widget & SVG badges', href: `${base}/developers/`, badge: 'API' },
-   ];
+   function getQuickPages() {
+     const en = isEnUi();
+     const lp = lpUi();
+     return [
+       { title: en ? 'Ranking (Seasons & All-Time)' : 'Рейтинг (сезоны и Топ-500)', sub: en ? 'Main Honest CQI table' : 'Главная таблица Honest CQI', href: `${lp}/`, badge: en ? 'HOME' : 'ГЛАВ' },
+       { title: en ? 'Global Catalog' : 'Глобальный каталог', sub: en ? 'Filter full archive across all years' : 'Фильтр по всему архиву и годам', href: `${lp}/catalog/`, badge: en ? 'PAGE' : 'КАТ' },
+       { title: en ? 'Manga & Novels (Reading)' : 'Манга и новеллы (Reading)', sub: en ? 'Independent Reading Edition rankings' : 'Отдельный рейтинг книг и манги', href: `${lp}/reading/`, badge: 'READ' },
+       { title: en ? 'Genres & Eras Map' : 'Карта жанров и эпох', sub: en ? 'Decade trends, East−West gap & studios' : 'Динамика эпох, студий и жанров', href: `${lp}/insights/`, badge: 'MAP' },
+       { title: en ? 'Franchises & Watch Order' : 'Франшизы и порядок просмотра', sub: en ? 'Chronological watch orders' : 'Хронология сезонов и фильмов', href: `${lp}/franchises/`, badge: en ? 'PAGE' : 'ФРАН' },
+       { title: en ? 'Creators Hub' : 'Создатели', sub: en ? 'Directors, composers, writers & duos' : 'Режиссёры, композиторы, сценаристы', href: `${lp}/creators/`, badge: en ? 'PAGE' : 'АВТ' },
+       { title: en ? 'My Anime DNA & Roulette' : 'Anime DNA и рулетка', sub: en ? '3-click taste card & recommendations' : 'Карточка вкуса и подбор на вечер', href: `${lp}/dna/`, badge: 'DNA' },
+       { title: en ? '1v1 Arena & Quiz' : 'Арена 1v1 и квиз', sub: en ? 'Compare titles or play Higher/Lower' : 'Сравнение тайтлов и игра Выше/Ниже', href: `${lp}/versus/`, badge: '1v1' },
+       { title: en ? 'Tier-List Maker' : 'Конструктор тир-листов', sub: en ? 'Build S/A/B/C/D tiers & save PNG' : 'Соберите тир-лист и сохраните PNG', href: `${lp}/tierlist/`, badge: 'PNG' },
+       { title: en ? '5D Similarity Graph' : 'Граф похожих аниме (5D)', sub: en ? 'Interactive cluster explorer' : 'Кластеры похожих тайтлов', href: `${lp}/explore/`, badge: '5D' },
+       { title: en ? 'Methodology & Bias Audits' : 'Методология', sub: en ? 'Why raw MAL scores mislead' : 'Почему не стоит верить сырому MAL', href: `${lp}/methodology/`, badge: 'INFO' },
+       { title: en ? 'Validation Lab' : 'Лаборатория валидации', sub: en ? 'Statistical checks & audits' : 'Графики и проверки модели', href: `${lp}/lab/`, badge: 'LAB' },
+       { title: en ? 'Weekly Movers' : 'Сдвиги недели', sub: en ? 'Latest risers & fallers digest' : 'Свежие изменения позиций', href: `${lp}/movers/`, badge: 'DIFF' },
+       { title: en ? 'Winter 2027 Forecast' : 'Прогноз Зима 2027', sub: en ? 'Pre-season tracker' : 'Предсезонный трекер', href: `${lp}/winter-2027/`, badge: '2027' },
+       { title: en ? 'API & Embeds' : 'API и виджеты', sub: en ? 'JSON API, widgets & SVG badges' : 'Статический JSON API и бейджи', href: `${lp}/developers/`, badge: 'API' },
+       { title: en ? 'Privacy Policy' : 'Приватность', sub: en ? 'Zero tracking & local-first' : 'Без трекеров, всё локально', href: `${lp}/privacy/`, badge: 'INFO' },
+     ];
+   }
    const SYNONYMS: Record<string, string[]> = {
      'таймлуп': ['time_loop', 'time manipulation', 'time'],
      'петля': ['time_loop', 'time manipulation'],
@@ -173,7 +180,7 @@ import { resolvePosterUrl } from '../utils/imageFallback.js';
    function renderCp(qRaw: string) {
      if (!cpResults) return;
      const q = qRaw.trim().toLowerCase();
-     const pages = quickPages.filter((p) => !q || `${p.title} ${p.sub}`.toLowerCase().includes(q)).slice(0, q ? 8 : 6);
+     const pages = getQuickPages().filter((p) => !q || `${p.title} ${p.sub}`.toLowerCase().includes(q)).slice(0, q ? 8 : 6);
      const likeMatch = q.match(/^(?:как|like|similar to)\s+(.{2,})$/i);
      let html = '';
      if (likeMatch && cpData?.length) {
@@ -244,9 +251,9 @@ import { resolvePosterUrl } from '../utils/imageFallback.js';
        const cqi = Number(it.c ?? it.cqi_rank ?? it.cqi ?? 0).toFixed(2);
        const yr = it.y || it.year;
        const st = it.s || it.studio;
-       html += `<a href="${base}/anime/${mid}/" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-slate-800/80 transition"><div class="min-w-0"><div class="font-semibold text-white truncate">${escHtml(it.en)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml(it.ru || '')}${st ? ` • ${escHtml(st)}` : ''}${yr ? ` (${yr})` : ''}</div></div><span class="font-mono font-bold text-emerald-400 shrink-0">CQI ${cqi}</span></a>`;
+       html += `<a href="${lpUi()}/anime/${mid}/" class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-slate-800/80 transition"><div class="min-w-0"><div class="font-semibold text-white truncate">${escHtml(it.en)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml(it.ru || '')}${st ? ` • ${escHtml(st)}` : ''}${yr ? ` (${yr})` : ''}</div></div><span class="font-mono font-bold text-emerald-400 shrink-0">CQI ${cqi}</span></a>`;
      }
-     cpResults.innerHTML = html || '<div class="py-6 text-center text-slate-500">No matches found.</div>';
+     cpResults.innerHTML = html || `<div class="py-6 text-center text-slate-500">${isEnUi() ? 'No matches found.' : 'Ничего не найдено.'}</div>`;
    }
    async function openCp() {
      if (!cpRoot || !cpInput) return;

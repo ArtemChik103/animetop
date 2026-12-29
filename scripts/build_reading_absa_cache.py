@@ -164,11 +164,15 @@ def main() -> None:
 
         with gzip.open(MAL_REV_PATH + ".gz", "rt", encoding="utf-8") as gf:
             mal_rev_cache = json.load(gf)
-    # Prefer MAL manga/LN reviews (balanced sort=suggested + reactions) when present, else AniList
+    # Prefer richer review corpus (merge MAL + AniList when both exist, MAL first for reactions)
     rev_cache: Dict[str, Any] = dict(al_rev_cache)
     for rid, m_revs in mal_rev_cache.items():
-        if isinstance(m_revs, list) and m_revs and not rev_cache.get(rid):
-            rev_cache[rid] = m_revs
+        if isinstance(m_revs, list) and m_revs:
+            existing_al = rev_cache.get(rid) or []
+            if not existing_al or len(m_revs) >= len(existing_al):
+                rev_cache[rid] = m_revs + [r for r in existing_al if isinstance(r, dict)][:3]
+            else:
+                rev_cache[rid] = existing_al + [r for r in m_revs if isinstance(r, dict)][:3]
     items = json.load(open(READING_PATH, encoding="utf-8"))
     by_id = {str(x["id"]): x for x in items}
     cache: Dict[str, Any] = json.load(open(CACHE_PATH, encoding="utf-8")) if os.path.exists(CACHE_PATH) else {}

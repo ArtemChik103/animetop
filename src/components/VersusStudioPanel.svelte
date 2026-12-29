@@ -33,22 +33,22 @@
         </select>
         <div class="grid grid-cols-3 gap-2 font-mono text-center">
           <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5">
-            <div class="text-[9px] text-slate-400 font-sans uppercase">Avg CQI</div>
+            <div class="text-[10px] text-slate-400 font-sans uppercase">Avg CQI</div>
             <div class="text-lg font-black text-emerald-400">{s.st.avgCqi.toFixed(2)}</div>
           </div>
           <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5">
-            <div class="text-[9px] text-slate-400 font-sans uppercase">Δ vs MAL</div>
+            <div class="text-[10px] text-slate-400 font-sans uppercase">Δ vs MAL</div>
             <div class="text-lg font-black {s.st.avgDelta >= 0 ? 'text-emerald-300' : 'text-rose-400'}">{s.st.avgDelta >= 0 ? '+' : ''}{s.st.avgDelta.toFixed(2)}</div>
           </div>
           <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5">
-            <div class="text-[9px] text-slate-400 font-sans uppercase">≥ 8.5</div>
+            <div class="text-[10px] text-slate-400 font-sans uppercase">≥ 8.5</div>
             <div class="text-lg font-black text-amber-300">{s.st.masterPct}%</div>
           </div>
         </div>
         <div class="space-y-1.5 text-xs">
           <div class="text-[10px] font-bold uppercase text-slate-400">{lang === 'en' ? 'Top Archived Titles' : 'Лучшие тайтлы в архиве'}</div>
           {#each s.st.best as bt (bt.mal_id || bt.id)}
-            <a href={`${basePrefix}/anime/${bt.mal_id || bt.id}/`} class="flex justify-between rounded-lg bg-slate-950/70 hover:bg-slate-800 px-2.5 py-1.5">
+            <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${bt.mal_id || bt.id}/`} class="flex justify-between rounded-lg bg-slate-950/70 hover:bg-slate-800 px-2.5 py-1.5">
               <span class="truncate text-slate-200">{bt.en}</span>
               <span class="font-mono text-emerald-400 ml-2 shrink-0">{Number(bt.cqi_rank ?? 0).toFixed(2)}</span>
             </a>

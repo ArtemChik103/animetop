@@ -16,7 +16,18 @@
   } = $props();
 
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+  const lp = $derived(lang === 'en' ? '/en' : '');
   let isMoreOpen = $state(false);
+  let isExportOpen = $state(false);
+
+  function closeMenus() {
+    isMoreOpen = false;
+    isExportOpen = false;
+  }
+
+  function handleKeydown(e) {
+    if (e.key === 'Escape') closeMenus();
+  }
 
   function triggerBlobDownload(content, mimeType, filename) {
     const blob = new Blob([content], { type: mimeType });
@@ -97,29 +108,25 @@
   }
 </script>
 
-<header class="sticky top-0 z-40 border-b border-slate-800 bg-[#090d16]/95 sm:bg-[#090d16]/90 sm:backdrop-blur-xl">
- <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-3.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 sm:gap-3">
- <!-- Brand / Title -->
- <div class="flex items-center gap-2 sm:gap-3">
- <div class="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 text-white font-black text-base sm:text-lg shadow-lg shadow-indigo-500/25 shrink-0">
-        A
- </div>
- <div>
- <div class="flex items-center gap-1.5 sm:gap-2">
- <h1 class="text-sm sm:text-lg font-black tracking-tight text-white">AnimeTop</h1>
- <span class="rounded-full bg-emerald-500/20 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold text-emerald-300 border border-emerald-500/40 whitespace-nowrap">
-            Honest CQI
- </span>
- <span class="rounded-full bg-purple-500/20 px-2 py-0.5 text-[10px] font-bold text-purple-300 border border-purple-500/40 hidden sm:inline-block">
-            Astro + Svelte 5
- </span>
- </div>
- <p class="hidden sm:block text-[11px] text-slate-400">{tr(lang, 'brandSubtitle')}</p>
- </div>
- </div>
+<svelte:window onkeydown={handleKeydown} />
 
- <!-- Season selector & Quick Stats -->
- <div class="flex items-center gap-2 sm:gap-3">
+<header class="sticky top-0 z-40 border-b border-slate-800/90 bg-[#090d16]/95 sm:bg-[#090d16]/90 sm:backdrop-blur-xl">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2">
+    <!-- Brand -->
+    <div class="flex items-center gap-2 shrink-0">
+      <a href={`${basePrefix}${lp}/`} class="flex items-center gap-2 group">
+        <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-500 text-white font-black text-base shadow-md shadow-indigo-500/20 shrink-0">
+          A
+        </span>
+        <span class="text-sm sm:text-base font-black tracking-tight text-white group-hover:text-indigo-200 transition">AnimeTop</span>
+      </a>
+      <span class="hidden md:inline-block rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+        Honest CQI
+      </span>
+    </div>
+
+    <!-- Season selector & Quick Stats -->
+    <div class="flex items-center gap-2 shrink-0 order-3 lg:order-2 w-full sm:w-auto justify-between sm:justify-start">
       <SeasonSelector
         {manifest}
         {activeCollectionId}
@@ -127,96 +134,117 @@
         {onSelectCollection}
         {onPrefetchCollection}
       />
-
-      <div class="hidden 2xl:flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-400">
+      <div class="hidden 2xl:flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/70 px-2.5 py-1 text-[11px] text-slate-400">
         <span>{tr(lang, 'auditLabel')}: <strong class="text-white font-mono">{animeList.length}</strong> {pluralizeTitles(animeList.length, lang)}</span>
       </div>
- </div>
+    </div>
 
- <!-- Action Buttons (strict single-row at 1280px via compact More dropdown) -->
- <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 shrink-0 justify-end">
- <div class="relative">
-   <button
-     type="button"
-     onclick={() => (isMoreOpen = !isMoreOpen)}
-     aria-expanded={isMoreOpen}
-     class="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/90 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition whitespace-nowrap cursor-pointer"
-   >
-     <span>{lang === 'en' ? 'Explore' : 'Разделы'}</span>
-     <span class="text-[9px] opacity-75">▾</span>
-   </button>
-   {#if isMoreOpen}
-     <button type="button" aria-label="Close menu" class="fixed inset-0 z-40 cursor-default bg-transparent border-0" onclick={() => (isMoreOpen = false)}></button>
-     <div class="absolute right-0 mt-1.5 z-50 w-52 rounded-2xl border border-slate-700 bg-[#0b1120] p-1.5 shadow-2xl text-xs space-y-0.5">
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/catalog/`} class="block rounded-xl px-3 py-2 text-cyan-200 hover:bg-slate-800 font-semibold">{tr(lang, 'catalog')}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/reading/`} class="block rounded-xl px-3 py-2 text-amber-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Manga & Novels' : 'Манга и новеллы'}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/dna/`} class="block rounded-xl px-3 py-2 text-fuchsia-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Anime DNA & Roulette' : 'Anime DNA и рулетка'}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/winter-2027/`} class="block rounded-xl px-3 py-2 text-indigo-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Winter 2027 Forecast' : 'Прогноз Зима 2027'}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/franchises/`} class="block rounded-xl px-3 py-2 text-purple-200 hover:bg-slate-800 font-semibold">{tr(lang, 'franchises')}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/creators/`} class="block rounded-xl px-3 py-2 text-amber-200 hover:bg-slate-800 font-semibold">{tr(lang, 'creators')}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/lab/`} class="block rounded-xl px-3 py-2 text-emerald-200 hover:bg-slate-800 font-semibold">{tr(lang, 'lab')}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/movers/`} class="block rounded-xl px-3 py-2 text-purple-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Weekly Movers' : 'Сдвиги недели'}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/methodology/`} class="block rounded-xl px-3 py-2 text-amber-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Why Not Raw MAL?' : 'Почему не MAL?'}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/versus/`} class="block rounded-xl px-3 py-2 text-rose-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? '1v1 Arena & Quiz' : '1v1 Арена и Квиз'}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/tierlist/`} class="block rounded-xl px-3 py-2 text-amber-100 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Tier-List Maker' : 'Тир-лист (PNG)'}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/explore/`} class="block rounded-xl px-3 py-2 text-indigo-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? '5D Similarity Graph' : 'Граф 5D-сходства'}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/insights/`} class="block rounded-xl px-3 py-2 text-teal-200 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'Genres & Eras Map' : 'Карта жанров и эпох'}</a>
-       <div class="my-1 border-t border-slate-800"></div>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/developers/`} class="block rounded-xl px-3 py-2 text-cyan-300 hover:bg-slate-800 font-semibold">{lang === 'en' ? 'API & Embeds' : 'API и виджеты'}</a>
-       <a href={`${basePrefix}/privacy/`} class="block rounded-xl px-3 py-2 text-slate-400 hover:bg-slate-800">{lang === 'en' ? 'Privacy Policy' : 'Приватность'}</a>
-     </div>
-   {/if}
- </div>
- <button
-        type="button"
-        onclick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))}
-        class="hidden sm:inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/90 hover:bg-slate-800 px-2 py-1.5 text-[10px] font-mono text-slate-300 transition cursor-pointer whitespace-nowrap"
-        title={lang === 'en' ? 'Quick search across archive (Ctrl+K)' : 'Быстрый поиск по всем тайтлам (Ctrl+K)'}
-      >
-        <span>{tr(lang, 'quickSearch')}</span>
-        <kbd class="rounded bg-slate-800 px-1 py-0.2 text-[9px] text-slate-400 border border-slate-700">^K</kbd>
-      </button>
- <button
+    <!-- Action Buttons -->
+    <div class="flex items-center gap-1.5 shrink-0 justify-end order-2 lg:order-3">
+      <!-- Explore Dropdown -->
+      <div class="relative">
+        <button
+          type="button"
+          onclick={() => { isExportOpen = false; isMoreOpen = !isMoreOpen; }}
+          aria-expanded={isMoreOpen}
+          class="relative z-50 inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/90 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition whitespace-nowrap cursor-pointer"
+        >
+          <span>{lang === 'en' ? 'Explore' : 'Разделы'}</span>
+          <span class="text-[10px] opacity-75">▾</span>
+        </button>
+        {#if isMoreOpen}
+          <button type="button" aria-label={lang === 'en' ? 'Close menu' : 'Закрыть меню'} class="fixed inset-0 z-40 cursor-default bg-transparent border-0" onclick={closeMenus}></button>
+          <nav aria-label={lang === 'en' ? 'Sections' : 'Разделы сайта'} class="absolute left-0 sm:left-auto sm:right-0 mt-1.5 z-50 w-[min(15rem,calc(100vw-1.5rem))] rounded-2xl border border-slate-700 bg-[#0b1120] p-2 shadow-2xl text-xs space-y-1 max-h-[80vh] overflow-y-auto">
+            <div class="px-2.5 pt-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">{lang === 'en' ? 'Discover' : 'Каталоги'}</div>
+            <a href={`${basePrefix}${lp}/catalog/`} class="block rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-slate-800 font-medium">{tr(lang, 'catalog')}</a>
+            <a href={`${basePrefix}${lp}/reading/`} class="block rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-slate-800 font-medium">{lang === 'en' ? 'Manga & Novels' : 'Манга и новеллы'}</a>
+            <a href={`${basePrefix}${lp}/franchises/`} class="block rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-slate-800 font-medium">{tr(lang, 'franchises')}</a>
+            <a href={`${basePrefix}${lp}/creators/`} class="block rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-slate-800 font-medium">{tr(lang, 'creators')}</a>
+            <a href={`${basePrefix}${lp}/movers/`} class="block rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-slate-800 font-medium">{lang === 'en' ? 'Weekly Movers' : 'Сдвиги недели'}</a>
+            <a href={`${basePrefix}${lp}/winter-2027/`} class="block rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-slate-800 font-medium">{lang === 'en' ? 'Winter 2027 Forecast' : 'Прогноз Зима 2027'}</a>
+
+            <div class="my-1 border-t border-slate-800"></div>
+            <div class="px-2.5 pt-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">{lang === 'en' ? 'Interactive' : 'Интерактив'}</div>
+            <a href={`${basePrefix}${lp}/dna/`} class="block rounded-lg px-2.5 py-1.5 text-slate-200 hover:bg-slate-800">{lang === 'en' ? 'Anime DNA & Roulette' : 'Anime DNA и рулетка'}</a>
+            <a href={`${basePrefix}${lp}/versus/`} class="block rounded-lg px-2.5 py-1.5 text-slate-200 hover:bg-slate-800">{lang === 'en' ? '1v1 Arena & Quiz' : 'Арена 1v1 и квиз'}</a>
+            <a href={`${basePrefix}${lp}/tierlist/`} class="block rounded-lg px-2.5 py-1.5 text-slate-200 hover:bg-slate-800">{lang === 'en' ? 'Tier-List Maker' : 'Конструктор тир-листов'}</a>
+            <a href={`${basePrefix}${lp}/explore/`} class="block rounded-lg px-2.5 py-1.5 text-slate-200 hover:bg-slate-800">{lang === 'en' ? '5D Similarity Graph' : 'Граф похожих аниме'}</a>
+
+            <div class="my-1 border-t border-slate-800"></div>
+            <div class="px-2.5 pt-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">{lang === 'en' ? 'Research' : 'Аналитика'}</div>
+            <a href={`${basePrefix}${lp}/methodology/`} class="block rounded-lg px-2.5 py-1.5 text-slate-200 hover:bg-slate-800">{lang === 'en' ? 'Why Not Raw MAL?' : 'Почему не MAL?'}</a>
+            <a href={`${basePrefix}${lp}/insights/`} class="block rounded-lg px-2.5 py-1.5 text-slate-200 hover:bg-slate-800">{lang === 'en' ? 'Genres & Eras Map' : 'Карта жанров и эпох'}</a>
+            <a href={`${basePrefix}${lp}/lab/`} class="block rounded-lg px-2.5 py-1.5 text-slate-200 hover:bg-slate-800">{tr(lang, 'lab')}</a>
+
+            <div class="my-1 border-t border-slate-800"></div>
+            <a href={`${basePrefix}${lp}/developers/`} class="block rounded-lg px-2.5 py-1.5 text-slate-300 hover:bg-slate-800">{lang === 'en' ? 'API & Embeds' : 'API и виджеты'}</a>
+            <a href={`${basePrefix}${lp}/privacy/`} class="block rounded-lg px-2.5 py-1.5 text-slate-400 hover:bg-slate-800">{lang === 'en' ? 'Privacy Policy' : 'Приватность'}</a>
+          </nav>
+        {/if}
+      </div>
+
+      <!-- Language Toggle -->
+      <button
         type="button"
         onclick={onToggleLang}
-        class="inline-flex items-center rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2 py-1 sm:py-1.5 text-[11px] font-mono font-bold text-slate-200 transition cursor-pointer"
-        title="Switch language RU / EN"
+        class="inline-flex items-center rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2 py-1.5 text-[11px] font-mono font-bold text-slate-200 transition cursor-pointer"
+        title={lang === 'en' ? 'Switch language to Russian' : 'Переключить язык на английский'}
       >
         {lang === 'ru' ? 'EN' : 'RU'}
       </button>
- <!-- Formula Button -->
- <button
+
+      <!-- Formula Button -->
+      <button
         id="openFormulaBtn"
         type="button"
         onclick={onOpenFormula}
-        class="flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold text-amber-300 transition shadow-sm whitespace-nowrap cursor-pointer"
+        class="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-semibold text-amber-300 transition whitespace-nowrap cursor-pointer"
         title={lang === 'en' ? 'Open Honest CQI methodology & formulas' : 'Открыть методологию и формулы Honest CQI'}
       >
- <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
- <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
- </svg>
- <span>{tr(lang, 'formula')}</span>
- </button>
+        <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <span class="hidden sm:inline">{tr(lang, 'formula')}</span>
+        <span class="sm:hidden">CQI</span>
+      </button>
 
- <button
-        type="button"
-        onclick={exportJson}
-        class="flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800/80 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-slate-700 transition shadow-sm whitespace-nowrap cursor-pointer"
-        title={lang === 'en' ? 'Download current collection as JSON' : 'Скачать данные текущей коллекции в JSON'}
-      >
- <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
- <span>JSON</span>
- </button>
-
- <button
-        type="button"
-        onclick={exportXml}
-        class="flex items-center gap-1 rounded-xl border border-indigo-700/60 bg-indigo-950/60 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-indigo-300 hover:bg-indigo-900/80 transition shadow-sm whitespace-nowrap cursor-pointer"
-        title={lang === 'en' ? 'Download MyAnimeList XML export' : 'Скачать XML экспорт текущей коллекции для MyAnimeList'}
-      >
- <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
- <span>{tr(lang, 'exportXml')}</span>
- </button>
- </div>
- </div>
+      <!-- Export Popover (tucks JSON + XML away from the main navbar!) -->
+      <div class="relative">
+        <button
+          type="button"
+          onclick={() => { isMoreOpen = false; isExportOpen = !isExportOpen; }}
+          aria-expanded={isExportOpen}
+          aria-label={lang === 'en' ? 'Export collection' : 'Экспорт коллекции'}
+          title={lang === 'en' ? 'Download collection (JSON / MAL XML)' : 'Скачать коллекцию (JSON / MAL XML)'}
+          class="relative z-50 inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/90 hover:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold text-slate-300 transition whitespace-nowrap cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+          <span class="hidden sm:inline">{lang === 'en' ? 'Export' : 'Экспорт'}</span>
+        </button>
+        {#if isExportOpen}
+          <button type="button" aria-label={lang === 'en' ? 'Close export menu' : 'Закрыть меню экспорта'} class="fixed inset-0 z-40 cursor-default bg-transparent border-0" onclick={closeMenus}></button>
+          <div class="absolute right-0 mt-1.5 z-50 w-44 rounded-xl border border-slate-700 bg-[#0b1120] p-1.5 shadow-2xl text-xs space-y-1">
+            <button
+              type="button"
+              onclick={() => { exportJson(); closeMenus(); }}
+              class="w-full text-left flex items-center gap-2 rounded-lg px-2.5 py-2 text-slate-200 hover:bg-slate-800 font-medium cursor-pointer"
+              title={lang === 'en' ? 'Download current collection as JSON' : 'Скачать данные текущей коллекции в JSON'}
+            >
+              <span class="font-mono text-[10px] text-indigo-300">JSON</span>
+              <span>{lang === 'en' ? 'Collection data' : 'Данные коллекции'}</span>
+            </button>
+            <button
+              type="button"
+              onclick={() => { exportXml(); closeMenus(); }}
+              class="w-full text-left flex items-center gap-2 rounded-lg px-2.5 py-2 text-slate-200 hover:bg-slate-800 font-medium cursor-pointer"
+              title={lang === 'en' ? 'Download MyAnimeList XML export' : 'Скачать XML экспорт текущей коллекции для MyAnimeList'}
+            >
+              <span class="font-mono text-[10px] text-emerald-300">XML</span>
+              <span>{tr(lang, 'exportXml')}</span>
+            </button>
+          </div>
+        {/if}
+      </div>
+    </div>
+  </div>
 </header>

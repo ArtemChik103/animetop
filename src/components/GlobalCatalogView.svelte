@@ -42,10 +42,13 @@
   }
 
   onMount(() => {
-    if (initialLang !== 'en') {
-      lang = loadLang();
-    } else {
+    const qLang = new URLSearchParams(window.location.search).get('lang');
+    if (initialLang === 'en' || qLang === 'en') {
       lang = 'en';
+    } else if (qLang === 'ru') {
+      lang = 'ru';
+    } else {
+      lang = 'ru';
     }
     const onLang = (e) => { if (e?.detail === 'en' || e?.detail === 'ru') lang = e.detail; };
     window.addEventListener('animetop-lang-change', onLang);
@@ -175,7 +178,7 @@
   }
 
   let archiveProgress = $derived.by(() => {
-    const total = allItems.length || totalCount || 1;
+    const total = totalCount || allItems.length || 1;
     let seen = 0;
     for (const it of allItems) {
       if (watchedSet.has(String(it.mal_id || it.id))) seen++;
@@ -463,25 +466,35 @@
     onShareTop10={shareCurrentTop10}
   />
 
-  <!-- My Anime DNA & Unified Backup -->
-  <AnimeDnaPanel
-    pool={allItems}
-    entries={wlEntries}
-    {lang}
-    onProfileRestored={(parsed) => {
-      const entries = parsed?.watchlist?.entries || {};
-      wlEntries = entries;
-      const next = new Set();
-      for (const [k, v] of Object.entries(entries)) {
-        if (v && v.status !== 'Plan to Watch') next.add(String(k));
-      }
-      watchedSet = next;
-      customWeights = loadCustomWeights();
-    }}
-  />
-
-  <!-- 3-Click Hidden Gem Roulette -->
-  <GemRouletteWidget items={allItems} {watchedSet} {lang} {basePrefix} />
+  <!-- Secondary Discovery Tools (collapsed so the catalog stays front and center) -->
+  <details class="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-3">
+    <summary class="cursor-pointer text-xs font-semibold text-slate-300 hover:text-white select-none">
+      {lang === 'en' ? 'Taste profile (Anime DNA) & Hidden Gem Roulette' : 'Мой вкус (Anime DNA) и рулетка находок'}
+    </summary>
+    <div class="mt-4 space-y-4">
+      <div class="flex justify-end">
+        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/dna/`} class="text-[11px] text-indigo-300 hover:underline font-medium">
+          {lang === 'en' ? 'Open standalone page →' : 'Открыть отдельно →'}
+        </a>
+      </div>
+      <AnimeDnaPanel
+        pool={allItems}
+        entries={wlEntries}
+        {lang}
+        onProfileRestored={(parsed) => {
+          const entries = parsed?.watchlist?.entries || {};
+          wlEntries = entries;
+          const next = new Set();
+          for (const [k, v] of Object.entries(entries)) {
+            if (v && v.status !== 'Plan to Watch') next.add(String(k));
+          }
+          watchedSet = next;
+          customWeights = loadCustomWeights();
+        }}
+      />
+      <GemRouletteWidget items={allItems} {watchedSet} {lang} {basePrefix} />
+    </div>
+  </details>
 
   <GlobalCatalogWizard
     {lang}
@@ -512,7 +525,7 @@
         class="md:col-span-5 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
       />
       <select
-        aria-label="Пресет"
+        aria-label={lang === 'en' ? 'Preset' : 'Пресет'}
         bind:value={preset}
         class="md:col-span-2 rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
       >
@@ -522,7 +535,7 @@
         <option value="hall_of_fame">{tr(lang, 'presetHof')}</option>
       </select>
       <select
-        aria-label="Жанр"
+        aria-label={lang === 'en' ? 'Genre' : 'Жанр'}
         bind:value={selectedGenre}
         class="md:col-span-2 rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
       >
@@ -532,11 +545,11 @@
         {/each}
       </select>
       <select
-        aria-label="Сортировка"
+        aria-label={lang === 'en' ? 'Sort' : 'Сортировка'}
         bind:value={sortBy}
         class="md:col-span-3 rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
       >
-        <option value="cqi">{lang === 'en' ? 'Sort: Honest CQI_rank' : 'Сортировать: Honest CQI_rank'}</option>
+        <option value="cqi">{lang === 'en' ? 'Sort: Honest CQI' : 'Сортировать: Honest CQI'}</option>
         <option value="genre_z">{lang === 'en' ? 'Sort: Within Genre (z_genre)' : 'Сортировать: Внутри жанра (z_genre)'}</option>
         <option value="delta">{lang === 'en' ? 'Sort: Δ Lift vs MAL' : 'Сортировать: Лифт Δ к MAL'}</option>
         <option value="rev">{lang === 'en' ? 'Sort: Review Voice' : 'Сортировать: Сила рецензий'}</option>

@@ -40,6 +40,7 @@
 
   let sortColumn = $state('rank');
   let sortAsc = $state(true);
+  let showTechCols = $state(false);
 
   function handleSort(col) {
     if (sortColumn === col) {
@@ -98,39 +99,53 @@
 </script>
 
 <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/95 sm:bg-slate-900/80 shadow-2xl sm:backdrop-blur-md">
+  <div class="hidden sm:flex items-center justify-end px-3 py-1.5 border-b border-slate-800/70 bg-slate-950/50">
+    <button
+      type="button"
+      aria-pressed={showTechCols}
+      onclick={() => (showTechCols = !showTechCols)}
+      class="text-[11px] font-medium rounded-lg border px-2 py-0.5 transition cursor-pointer {showTechCols ? 'border-indigo-500/60 bg-indigo-500/20 text-indigo-200' : 'border-slate-800 bg-slate-900/80 text-slate-400 hover:text-slate-200'}"
+    >
+      {showTechCols ? (lang === 'en' ? 'Hide Kemeny & CRI' : 'Скрыть Kemeny и CRI') : (lang === 'en' ? 'Show Kemeny & CRI' : 'Показать Kemeny и CRI')}
+    </button>
+  </div>
   <div class="overflow-x-auto">
     <table class="w-full text-left text-xs border-collapse">
       <thead>
         <tr class="border-b border-slate-800 bg-slate-950/80 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-          <th scope="col" aria-sort={sortColumn === 'rank' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="sticky left-0 z-10 bg-slate-950/95 py-3.5 px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('rank')}>
+          <th scope="col" aria-sort={sortColumn === 'rank' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="sticky left-0 z-10 bg-slate-950/95 py-3 px-2 sm:px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('rank')}>
             {tr(lang, 'rank')} {sortColumn === 'rank' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
-          <th scope="col" aria-sort={sortColumn === 'en' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-3 cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('en')}>
+          <th scope="col" aria-sort={sortColumn === 'en' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3 px-2 sm:px-3 cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('en')}>
             {tr(lang, 'titleStudio')} {sortColumn === 'en' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
-          <th scope="col" aria-sort={sortColumn === 'cqi' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('cqi')} title={lang === 'en' ? `Conservative ranking score Honest CQI_rank (point forecast − ${kRankLabel}·SE_total)` : `Консервативный ранжирующий скор Honest CQI_rank (точечный прогноз − ${kRankLabel}·SE_total)`}>
+          <th scope="col" aria-sort={sortColumn === 'cqi' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="hidden sm:table-cell py-3 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('cqi')} title={lang === 'en' ? `Conservative ranking score Honest CQI_rank (point forecast − ${kRankLabel}·SE_total)` : `Консервативный ранжирующий скор Honest CQI_rank (точечный прогноз − ${kRankLabel}·SE_total)`}>
             CQI {sortColumn === 'cqi' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
-          <th scope="col" aria-sort={sortColumn === 'kemeny_rank' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('kemeny_rank')}>
-            Kemeny {sortColumn === 'kemeny_rank' ? (sortAsc ? '▲' : '▼') : ''}
-          </th>
-          <th scope="col" aria-sort={sortColumn === 'mal_score' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('mal_score')}>
+          {#if showTechCols}
+            <th scope="col" aria-sort={sortColumn === 'kemeny_rank' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="hidden lg:table-cell py-3 px-2 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('kemeny_rank')}>
+              Kemeny {sortColumn === 'kemeny_rank' ? (sortAsc ? '▲' : '▼') : ''}
+            </th>
+          {/if}
+          <th scope="col" aria-sort={sortColumn === 'mal_score' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="hidden sm:table-cell py-3 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('mal_score')}>
             MAL {sortColumn === 'mal_score' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
-          <th scope="col" aria-sort={sortColumn === 'delta' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('delta')}>
+          <th scope="col" aria-sort={sortColumn === 'delta' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="hidden sm:table-cell py-3 px-2.5 text-right cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('delta')}>
             {tr(lang, 'delta')} {sortColumn === 'delta' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
-          <th scope="col" aria-sort={sortColumn === 'retention' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('retention')}>
+          <th scope="col" aria-sort={sortColumn === 'retention' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="hidden md:table-cell py-3 px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('retention')}>
             {tr(lang, 'retention')} {sortColumn === 'retention' ? (sortAsc ? '▲' : '▼') : ''}
           </th>
-          <th scope="col" aria-sort={sortColumn === 'cri' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="py-3.5 px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('cri')}>
-            {tr(lang, 'cri')} {sortColumn === 'cri' ? (sortAsc ? '▲' : '▼') : ''}
+          {#if showTechCols}
+            <th scope="col" aria-sort={sortColumn === 'cri' ? (sortAsc ? 'ascending' : 'descending') : 'none'} class="hidden lg:table-cell py-3 px-2.5 text-center cursor-pointer hover:text-white whitespace-nowrap" onclick={() => handleSort('cri')}>
+              {tr(lang, 'cri')} {sortColumn === 'cri' ? (sortAsc ? '▲' : '▼') : ''}
+            </th>
+          {/if}
+          <th scope="col" class="hidden lg:table-cell py-3 px-2.5 text-center whitespace-nowrap">
+            {lang === 'en' ? 'Verdict' : 'Вердикт'}
           </th>
-          <th scope="col" class="py-3.5 px-2.5 text-center whitespace-nowrap">
-            {tr(lang, 'verdict')}
-          </th>
-          <th scope="col" class="py-3.5 px-3 text-center whitespace-nowrap">
-            {tr(lang, 'actions')}
+          <th scope="col" class="py-3 px-2 sm:px-3 text-center whitespace-nowrap">
+            <span class="hidden sm:inline">{tr(lang, 'actions')}</span>
           </th>
         </tr>
       </thead>
@@ -173,7 +188,7 @@
                     <span class="text-slate-300 font-semibold">{displayRank}</span>
                   {/if}
                   {#if mRank != null && Math.abs(shift) >= 2}
-                    <span class="text-[9px] font-bold mt-0.5 {shift > 0 ? 'text-emerald-400' : 'text-rose-400'}">
+                    <span class="text-[10px] font-bold mt-0.5 {shift > 0 ? 'text-emerald-400' : 'text-rose-400'}">
                       {shift > 0 ? `▲${shift}` : `▼${Math.abs(shift)}`}
                     </span>
                   {/if}
@@ -181,8 +196,8 @@
               </td>
 
               <!-- Title & Poster -->
-              <td class="py-3 px-3 min-w-[200px] max-w-[260px] xl:max-w-[310px]">
-                <div class="flex items-center gap-3 min-w-0">
+              <td class="py-2.5 sm:py-3 px-2 sm:px-3 min-w-0 sm:min-w-[200px] sm:max-w-[320px]">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                   <button
                     type="button"
                     onclick={() => onSelectAnime && onSelectAnime(item)}
@@ -208,13 +223,10 @@
                       <span class="text-[10px] text-slate-600">•</span>
                       <span class="text-[10px] text-slate-400">{formatReleaseType(item.format_type || item.category, lang)}</span>
                       {#if item.is_donghua || item.country === 'CN'}
-                        <span class="rounded bg-rose-500/20 px-1.5 py-0.2 text-[9px] font-bold text-rose-300 border border-rose-500/40" title={lang === 'en' ? 'Chinese animation (Donghua)' : 'Китайская анимация (Дунхуа)'}>{lang === 'en' ? 'DONGHUA' : 'ДУНХУА'}</span>
-                      {/if}
-                      {#if item.is_dpp_diverse_pick}
-                        <span class="rounded bg-indigo-500/20 px-1.5 py-0.2 text-[9px] font-bold text-indigo-300 border border-indigo-500/40" title={lang === 'en' ? 'DPP diverse pick' : 'DPP-выборка'}>DPP</span>
+                        <span class="rounded bg-rose-500/15 px-1.5 py-0.2 text-[10px] font-bold text-rose-300 border border-rose-500/30" title={lang === 'en' ? 'Chinese animation (Donghua)' : 'Китайская анимация (Дунхуа)'}>{lang === 'en' ? 'DONGHUA' : 'ДУНХУА'}</span>
                       {/if}
                       {#if item.is_hidden_gem}
-                        <span class="rounded bg-emerald-500/20 px-1.5 py-0.2 text-[9px] font-bold text-emerald-400 border border-emerald-500/40">GEM</span>
+                        <span class="rounded bg-emerald-500/15 px-1.5 py-0.2 text-[10px] font-bold text-emerald-300 border border-emerald-500/30">{lang === 'en' ? 'GEM' : 'НАХОДКА'}</span>
                       {/if}
                       {#if sourceByAnime[String(item.mal_id || '')]}
                         {@const srcHit = sourceByAnime[String(item.mal_id || '')]}
@@ -222,31 +234,23 @@
                           href={`${basePrefix}${lang === 'en' ? '/en' : ''}/reading/${srcHit.id}/`}
                           onclick={(e) => e.stopPropagation()}
                           aria-label={lang === 'en' ? `SRC: ${srcHit.en || 'Source material'}` : `КНИГА: ${srcHit.en || 'Первоисточник'}`}
-                          class="inline-flex items-center justify-center min-h-[24px] min-w-[24px] rounded bg-amber-950/90 hover:bg-amber-900 px-1.5 py-0.5 text-[10px] leading-none font-mono font-bold text-amber-200 border border-amber-500/60 transition"
+                          class="inline-flex items-center justify-center rounded bg-amber-950/80 hover:bg-amber-900 px-1.5 py-0.5 text-[10px] leading-none font-mono font-bold text-amber-200 border border-amber-500/40 transition"
                           title={lang === 'en' ? `Source material: ${srcHit.en || ''} (Reading CQI ${Number(srcHit.cqi_rank ?? 0).toFixed(2)})` : `Первоисточник: ${srcHit.en || ''} (Reading CQI ${Number(srcHit.cqi_rank ?? 0).toFixed(2)})`}
                         >{lang === 'en' ? 'SRC' : 'КНИГА'}</a>
                       {/if}
                       {#if item.is_review_bombed}
-                        <span class="rounded bg-rose-500/20 px-1.5 py-0.2 text-[9px] font-bold text-rose-400 border border-rose-500/40" title={lang === 'en' ? 'High score polarization' : 'Аномальная поляризация оценок'}>WAR</span>
-                      {/if}
-                      {#if item.confidence_tier}
-                        {@const ct = item.confidence_tier}
-                        {@const cs = item.confidence_score ?? 0}
-                        <span
-                          class="rounded px-1 py-0.2 text-[9px] font-mono font-bold border {ct === 'high' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35' : ct === 'medium' ? 'bg-amber-500/15 text-amber-300 border-amber-500/35' : 'bg-slate-800 text-slate-300 border-slate-600'}"
-                          title={lang === 'en' ? `Data confidence: ${cs}/100 (${ct}) • ${(item.cultural?.observed_platforms || []).length}/5 platforms • ${(item.absa_models || []).length >= 2 ? '2-model ABSA' : (item.absa_is_llm ? '1-model ABSA' : 'Lexicon/none')}` : `Надёжность данных: ${cs}/100 (${ct === 'high' ? 'высокая' : ct === 'medium' ? 'средняя' : 'предварительная'}) • ${(item.cultural?.observed_platforms || []).length}/5 платформ • ${(item.absa_models || []).length >= 2 ? '2-мод. ABSA' : (item.absa_is_llm ? '1-мод. ABSA' : 'без LLM-ABSA')}`}
-                        >{ct === 'high' ? '●H' : ct === 'medium' ? '◐M' : '○L'}</span>
+                        <span class="rounded bg-rose-500/15 px-1.5 py-0.2 text-[10px] font-bold text-rose-300 border border-rose-500/30" title={lang === 'en' ? 'High score polarization' : 'Аномальная поляризация оценок'}>WAR</span>
                       {/if}
                     </div>
                     <button
                       type="button"
-                      class="block max-w-full font-bold text-slate-100 group-hover:text-indigo-300 transition truncate cursor-pointer text-sm text-left bg-transparent border-0 p-0"
+                      class="block max-w-full font-bold text-slate-100 group-hover:text-indigo-300 transition truncate cursor-pointer text-xs sm:text-sm text-left bg-transparent border-0 p-0"
                       onclick={() => onSelectAnime && onSelectAnime(item)}
                       title={item.en}
                     >
                       {item.en}
                     </button>
-                    {#if item.ru && item.ru.trim().toLowerCase() !== String(item.en || '').trim().toLowerCase()}
+                    {#if lang !== 'en' && item.ru && item.ru.trim().toLowerCase() !== String(item.en || '').trim().toLowerCase()}
                       <div class="text-[11px] text-slate-400 truncate mt-0.5" title={item.ru}>{item.ru}</div>
                     {/if}
                     <div class="sm:hidden mt-1 flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
@@ -263,11 +267,8 @@
               </td>
 
               <!-- Honest CQI_rank + Point Forecast & 95% CI (2-decimal consistent precision) -->
-              <td class="py-3 px-2.5 text-right whitespace-nowrap">
+              <td class="hidden sm:table-cell py-3 px-2.5 text-right whitespace-nowrap">
                 <div class="inline-flex items-center justify-end gap-1 font-mono text-base font-extrabold text-indigo-400" title={item.ci_95 ? (lang === 'en' ? `CQI rank: ${(item.cqi_rank ?? item.cqi)?.toFixed(2)} | Forecast: ${item.cqi?.toFixed(2)} (95% CI: [${item.ci_95[0]?.toFixed(2)}, ${item.ci_95[1]?.toFixed(2)}], age: ${item.age_months ?? '—'} mo.)` : `Ранг CQI: ${(item.cqi_rank ?? item.cqi)?.toFixed(2)} | Прогноз: ${item.cqi?.toFixed(2)} (95% ДИ: [${item.ci_95[0]?.toFixed(2)}, ${item.ci_95[1]?.toFixed(2)}], возраст: ${item.age_months ?? '—'} мес.)`) : (lang === 'en' ? 'Conservative ranking score CQI_rank' : 'Консервативный ранжирующий скор CQI_rank')}>
-                  {#if showForecastRow(item)}
-                    <span class="text-xs text-amber-400" title={lang === 'en' ? `Higher score uncertainty (age: ${item.age_months ?? '—'} mo.)` : `Повышенная неопределённость оценки (возраст: ${item.age_months ?? '—'} мес.)`}>⏳</span>
-                  {/if}
                   <span>{(item.cqi_rank ?? item.cqi)?.toFixed(2)}</span>
                 </div>
                 {#if showForecastRow(item)}
@@ -278,50 +279,54 @@
                 {/if}
               </td>
 
-              <!-- Kemeny-Young Condorcet Rank -->
-              <td class="py-3 px-2 text-center font-mono whitespace-nowrap">
-                {#if item.kemeny_rank}
-                  {@const rankDiff = item.rank - item.kemeny_rank}
-                  <div class="inline-flex items-center gap-1">
-                    <span class="font-bold text-slate-200">#{item.kemeny_rank}</span>
-                    {#if rankDiff !== 0}
-                      <span class="text-[9px] font-bold px-1 rounded {rankDiff > 0 ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/40' : 'bg-rose-950 text-rose-400 border border-rose-800/40'}" title={lang === 'en' ? 'Kemeny vs CQI diff' : 'Разница Kemeny vs CQI'}>
-                        {rankDiff > 0 ? '▲' : '▼'}{Math.abs(rankDiff)}
-                      </span>
-                    {/if}
-                  </div>
-                {:else}
-                  <span class="text-slate-400 text-xs">—</span>
-                {/if}
-              </td>
+              <!-- Kemeny-Young Condorcet Rank (optional tech column) -->
+              {#if showTechCols}
+                <td class="hidden lg:table-cell py-3 px-2 text-center font-mono whitespace-nowrap">
+                  {#if item.kemeny_rank}
+                    {@const rankDiff = item.rank - item.kemeny_rank}
+                    <div class="inline-flex items-center gap-1">
+                      <span class="font-bold text-slate-200">#{item.kemeny_rank}</span>
+                      {#if rankDiff !== 0}
+                        <span class="text-[10px] font-bold px-1 rounded {rankDiff > 0 ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/40' : 'bg-rose-950 text-rose-400 border border-rose-800/40'}" title={lang === 'en' ? 'Kemeny vs CQI diff' : 'Разница Kemeny vs CQI'}>
+                          {rankDiff > 0 ? '▲' : '▼'}{Math.abs(rankDiff)}
+                        </span>
+                      {/if}
+                    </div>
+                  {:else}
+                    <span class="text-slate-400 text-xs">—</span>
+                  {/if}
+                </td>
+              {/if}
 
               <!-- MAL Score -->
-              <td class="py-3 px-2.5 text-right font-mono font-medium text-slate-200 whitespace-nowrap">
+              <td class="hidden sm:table-cell py-3 px-2.5 text-right font-mono font-medium text-slate-200 whitespace-nowrap">
                 {item.mal_score?.toFixed(2)}
               </td>
 
               <!-- Delta (synced with displayed score to eliminate 0.01 rounding mismatch) -->
-              <td class="py-3 px-2.5 text-right font-mono font-semibold whitespace-nowrap" title={lang === 'en' ? `Forecast delta vs MAL: ${(item.delta ?? 0) > 0 ? '+' : ''}${(item.delta ?? 0).toFixed(3)}` : `Дельта прогноза к MAL: ${(item.delta ?? 0) > 0 ? '+' : ''}${(item.delta ?? 0).toFixed(3)}`}>
+              <td class="hidden sm:table-cell py-3 px-2.5 text-right font-mono font-semibold whitespace-nowrap" title={lang === 'en' ? `Forecast delta vs MAL: ${(item.delta ?? 0) > 0 ? '+' : ''}${(item.delta ?? 0).toFixed(3)}` : `Дельта прогноза к MAL: ${(item.delta ?? 0) > 0 ? '+' : ''}${(item.delta ?? 0).toFixed(3)}`}>
                 <span class={displayDelta(item) > 0.001 ? 'text-emerald-400' : displayDelta(item) < -0.001 ? 'text-rose-400' : 'text-slate-400'}>
                   {displayDelta(item) > 0.001 ? '+' : ''}{displayDelta(item).toFixed(2)}
                 </span>
               </td>
 
               <!-- Retention -->
-              <td class="py-3 px-2.5 text-center font-mono whitespace-nowrap">
+              <td class="hidden md:table-cell py-3 px-2.5 text-center font-mono whitespace-nowrap">
                 <div class="font-semibold text-slate-200">{item.retention?.retention_rate}%</div>
                 <div class="text-[10px] text-slate-400">drop {item.retention?.drop_rate}%</div>
               </td>
 
-              <!-- Cultural CRI -->
-              <td class="py-3 px-2.5 text-center whitespace-nowrap">
-                <span class="inline-block rounded-md bg-slate-800/80 px-2 py-0.5 font-mono text-[10px] text-slate-300 border border-slate-700/60 whitespace-nowrap">
-                  {formatCulturalBadge(item.cultural?.badge, lang) || 'CRI 1.00'}
-                </span>
-              </td>
+              <!-- Cultural CRI (optional tech column) -->
+              {#if showTechCols}
+                <td class="hidden lg:table-cell py-3 px-2.5 text-center whitespace-nowrap">
+                  <span class="inline-block rounded-md bg-slate-800/80 px-2 py-0.5 font-mono text-[10px] text-slate-300 border border-slate-700/60 whitespace-nowrap">
+                    {formatCulturalBadge(item.cultural?.badge, lang) || 'CRI 1.00'}
+                  </span>
+                </td>
+              {/if}
 
               <!-- EDT Status -->
-              <td class="py-3 px-2.5 text-center max-w-[160px]">
+              <td class="hidden lg:table-cell py-3 px-2.5 text-center max-w-[150px]">
                 {#if item.edt}
                   <span class="inline-block rounded-md px-2 py-1 text-[10px] leading-snug font-medium {item.edt.edt_regime === 'POSITIVE_DISCONFIRMATION' ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-800/60' : item.edt.edt_regime === 'NEGATIVE_DISCONFIRMATION' ? 'bg-rose-950/60 text-rose-300 border border-rose-800/60' : 'bg-slate-800 text-slate-300 border border-slate-700'}">
                     {formatEdtBadge(item.edt.status_badge, lang)}
@@ -332,8 +337,8 @@
               </td>
 
               <!-- Actions -->
-              <td class="py-3 px-3 text-center whitespace-nowrap">
-                <div class="flex items-center justify-center gap-1.5">
+              <td class="py-2.5 sm:py-3 px-1.5 sm:px-3 text-center whitespace-nowrap">
+                <div class="flex items-center justify-center gap-1 sm:gap-1.5">
                   <!-- Bookmark -->
                   <button
                     type="button"

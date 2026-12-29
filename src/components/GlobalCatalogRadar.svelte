@@ -103,12 +103,12 @@
             <div class="text-xs font-bold text-white line-clamp-2">{wr.en}</div>
             <div class="text-[10px] text-slate-400 truncate">{wr.studio}{wr.studio_avg_cqi ? ` (${wr.studio_avg_cqi.toFixed(2)})` : ''}</div>
             {#if wr.prequel}
-              <a href={`${basePrefix}/anime/${wr.prequel.mal_id}/`} class="block text-[10px] text-indigo-300 hover:underline truncate">
+              <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${wr.prequel.mal_id}/`} class="block text-[10px] text-indigo-300 hover:underline truncate">
                 ↳ {wr.prequel.en} (CQI {wr.prequel.cqi_rank.toFixed(2)})
               </a>
             {/if}
             {#if wr.matched_creators?.length}
-              <div class="text-[9px] text-slate-400 truncate">Staff: {wr.matched_creators.map((c) => `${c.name} (${c.avg_cqi})`).join(', ')}</div>
+              <div class="text-[10px] text-slate-400 truncate">Staff: {wr.matched_creators.map((c) => `${c.name} (${c.avg_cqi})`).join(', ')}</div>
             {/if}
           </div>
         {/each}

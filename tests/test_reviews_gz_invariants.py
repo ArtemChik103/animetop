@@ -92,3 +92,13 @@ def test_capped_supplement_keys_backed_by_newest_cache() -> None:
     capped = {k for k, v in supp.items() if isinstance(v, list) and len(v) == 20}
     missing = sorted(capped - set(newest.keys()))
     assert not missing, f"{len(missing)} capped (==20) supplement keys missing sort=newest backup: {missing[:10]}"
+
+
+def test_compressed_historical_and_anilist_review_caches() -> None:
+    for fn, min_k in (("historical_reviews_cache.json.gz", 100), ("anilist_reviews_supplement.json.gz", 1)):
+        gz_p = os.path.join(BASE_DIR, "data", fn)
+        raw_p = gz_p[:-3]
+        assert os.path.exists(gz_p), f"Missing compressed archive: {fn}"
+        assert not os.path.exists(raw_p), f"Duplicate uncompressed cache should be removed: {raw_p}"
+        data = _load_gz(gz_p)
+        assert isinstance(data, dict) and len(data) >= min_k

@@ -25,6 +25,21 @@ def _mal_val(x: Dict[str, Any]) -> float:
     return float(x.get("mal_score") or 0.0)
 
 
+def _is_season_newcomer(x: Dict[str, Any]) -> bool:
+    if (x.get("sequel_info") or {}).get("is_sequel"):
+        return False
+    fmt = str(x.get("format_type") or "").lower()
+    if fmt == "long_running":
+        return False
+    age = x.get("age_months")
+    if age is not None and float(age) > 15:
+        return False
+    yr = x.get("year")
+    if yr is not None and int(yr) < 2025:
+        return False
+    return True
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -54,8 +69,8 @@ def main() -> None:
         avg_mal = sum(_mal_val(x) for x in items) / n
         high_pct = round(100.0 * sum(1 for x in items if x.get("confidence_tier") == "high") / n, 1)
         top_new = next(
-            (x for x in items if not (x.get("sequel_info") or {}).get("is_sequel")),
-            items[0],
+            (x for x in items if _is_season_newcomer(x)),
+            next((x for x in items if not (x.get("sequel_info") or {}).get("is_sequel")), items[0]),
         )
         seasons_out.append({
             "id": sid,
@@ -101,7 +116,7 @@ def main() -> None:
     overhyped = sorted(slim_yr, key=lambda r: r["delta"])[:8]
     east_favs = sorted([r for r in slim_yr if r["east_minus_west"] is not None], key=lambda r: -(r["east_minus_west"] or 0))[:6]
     west_favs = sorted([r for r in slim_yr if r["east_minus_west"] is not None], key=lambda r: (r["east_minus_west"] or 0))[:6]
-    top_newcomers = [r for r in slim_yr if not r["is_sequel"]][:10]
+    top_newcomers = [_slim_row(x, by_mal_season.get(str(x.get("mal_id") or x.get("id")), "2026")) for x in yr_items if _is_season_newcomer(x)][:10]
 
     avg_yr_cqi = round(sum(r["cqi_rank"] for r in slim_yr) / max(1, len(slim_yr)), 3)
     avg_yr_mal = round(sum(r["mal_score"] for r in slim_yr) / max(1, len(slim_yr)), 3)

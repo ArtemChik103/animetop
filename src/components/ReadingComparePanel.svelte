@@ -210,7 +210,7 @@
                         <div class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400" style="width:{Math.max(8, Math.min(100, ((fv - 4) / 6) * 100))}%"></div>
                       {/if}
                     </div>
-                    <div class="text-[8px] text-center text-slate-400">{lbl}{fv != null ? ` ${fv.toFixed(1)}` : ''}</div>
+                    <div class="text-[10px] text-center text-slate-400">{lbl}{fv != null ? ` ${fv.toFixed(1)}` : ''}</div>
                   </div>
                 {/each}
               </div>

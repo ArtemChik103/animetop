@@ -3,11 +3,30 @@
   import { computeSimilarTitles } from '../../utils/watchlist.js';
   import { handleImageError } from '../../utils/imageFallback.js';
   import arbitrationLookup from '../../../public/data/absa_arbitration_lookup.json';
+  import prosConsEnMap from '../../../data/pros_cons_en_cache.json';
 
   let { anime, animeList = [], lang = 'ru', onSelectAnime = null } = $props();
   let similarTitles = $derived.by(() => computeSimilarTitles(anime, animeList, 6));
   let whyLovedText = $derived(lang === 'en' ? (anime.why_loved_en || anime.why_loved) : anime.why_loved);
   let complaintText = $derived(lang === 'en' ? (anime.main_complaint_en || anime.main_complaint) : anime.main_complaint);
+  let prosList = $derived.by(() => {
+    if (lang === 'en') {
+      const mid = String(anime?.mal_id || anime?.id || '');
+      const cached = /** @type {Record<string, any>} */ (prosConsEnMap)[mid]?.pros_en;
+      if (Array.isArray(anime.pros_en) && anime.pros_en.length) return anime.pros_en;
+      if (Array.isArray(cached) && cached.length) return cached;
+    }
+    return anime.pros?.length ? anime.pros : [lang === 'en' ? 'No structured pros extracted yet' : 'Нет выделенных плюсов'];
+  });
+  let consList = $derived.by(() => {
+    if (lang === 'en') {
+      const mid = String(anime?.mal_id || anime?.id || '');
+      const cached = /** @type {Record<string, any>} */ (prosConsEnMap)[mid]?.cons_en;
+      if (Array.isArray(anime.cons_en) && anime.cons_en.length) return anime.cons_en;
+      if (Array.isArray(cached) && cached.length) return cached;
+    }
+    return anime.cons?.length ? anime.cons : [lang === 'en' ? 'No structured flaws extracted yet' : 'Нет выделенных минусов'];
+  });
   let arbEntry = $derived.by(() => {
     const mid = String(anime?.mal_id || anime?.id || '');
     return /** @type {Record<string, any>} */ (arbitrationLookup)[mid] || null;
@@ -15,7 +34,7 @@
 </script>
 
 <div class="space-y-6">
-  <ShapWaterfall shapData={anime.shap} />
+  <ShapWaterfall shapData={anime.shap} {lang} />
 
   {#if whyLovedText || complaintText || (anime.similar_to && anime.similar_to.length > 0)}
     <div class="rounded-xl border border-indigo-900/40 bg-indigo-950/20 p-4 space-y-2.5 text-xs">
@@ -59,10 +78,10 @@
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
     <div class="rounded-xl border border-emerald-900/40 bg-emerald-950/20 p-4">
       <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">
-        Сильные стороны (Критики)
+        {lang === 'en' ? 'Strengths (Reviews)' : 'Сильные стороны (Критики)'}
       </div>
       <ul class="space-y-1.5 text-xs text-slate-300">
-        {#each (anime.pros || ['Высокий режиссерский уровень', 'Сбалансированный темп']) as pro}
+        {#each prosList as pro}
           <li class="flex items-start gap-2">
             <span class="text-emerald-400 mt-0.5">•</span>
             <span>{pro}</span>
@@ -73,10 +92,10 @@
 
     <div class="rounded-xl border border-rose-900/40 bg-rose-950/20 p-4">
       <div class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-2">
-        Замеченные недостатки
+        {lang === 'en' ? 'Noted Flaws' : 'Замеченные недостатки'}
       </div>
       <ul class="space-y-1.5 text-xs text-slate-300">
-        {#each (anime.cons || ['Нишевая специфика жанра']) as con}
+        {#each consList as con}
           <li class="flex items-start gap-2">
             <span class="text-rose-400 mt-0.5">•</span>
             <span>{con}</span>
@@ -89,7 +108,7 @@
   {#if similarTitles.length > 0}
     <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-3">
       <div class="text-xs font-bold uppercase tracking-wider text-indigo-300">
-        Похоже по 5D-профилю и жанрам
+        {lang === 'en' ? 'Similar by 5D profile & genres' : 'Похоже по 5D-профилю и жанрам'}
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
         {#each similarTitles as sim (sim.id)}

@@ -101,7 +101,7 @@
     </div>
 
     <div class="mt-4 overflow-x-auto">
-      <svg viewBox="0 0 720 310" class="w-full min-w-[540px] h-auto rounded-xl bg-slate-950/80 border border-slate-800" role="img" aria-label="Hype and overrating 2x2 scatter map">
+      <svg viewBox="0 0 720 310" class="w-full h-auto rounded-xl bg-slate-950/80 border border-slate-800" role="img" aria-label="Hype and overrating 2x2 scatter map">
         <line x1={toSx(0)} y1="30" x2={toSx(0)} y2="280" stroke="#334155" stroke-dasharray="4 4" />
         <line x1="50" y1={toSy(0)} x2="690" y2={toSy(0)} stroke="#334155" stroke-dasharray="4 4" />
         <text x="64" y="48" fill="#fbbf24" font-size="10" font-family="monospace">{isEn ? 'WEST-FAVORED / RISING' : 'ЗАПАД / РОСТ'}</text>

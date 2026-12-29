@@ -1,5 +1,6 @@
 <script>
-  let { anime = null, onClose = null } = $props();
+  let { anime = null, lang = 'ru', onClose = null } = $props();
+  const isEn = $derived(lang === 'en');
 
   // User interactive taste priorities (1 to 10 scale)
   let userPlot = $state(9.0);
@@ -98,7 +99,7 @@
     type="button"
     class="fixed inset-0 w-full h-full cursor-default -z-10 bg-transparent border-0"
     onclick={() => onClose?.()}
-    aria-label="Закрыть радар совместимости"
+    aria-label={isEn ? 'Close compatibility radar' : 'Закрыть радар совместимости'}
   ></button>
  <div
     role="dialog"
@@ -109,7 +110,7 @@
  <button
       type="button"
       onclick={onClose}
-      aria-label="Закрыть"
+      aria-label={isEn ? 'Close' : 'Закрыть'}
       class="absolute top-5 right-5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-white transition"
     >
  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -119,22 +120,24 @@
  <div class="border-b border-slate-800 pb-4 mb-6">
  <div class="flex items-center gap-2">
  <span class="rounded bg-indigo-500/20 text-indigo-400 font-mono text-xs font-bold px-2 py-0.5 border border-indigo-500/30">
-          5D MIRT RADAR OVERLAY
+          5D RADAR
  </span>
- <span class="text-xs text-slate-400">Индивидуальная калибровка совпадения</span>
+ <span class="text-xs text-slate-400">{isEn ? 'Personal taste calibration' : 'Индивидуальная калибровка совпадения'}</span>
  </div>
  <h2 class="text-2xl font-black text-white mt-1">
-        Совместимость вкуса: {anime?.en || 'Выбранный тайтл'}
+        {isEn ? `Taste Match: ${anime?.en || 'Selected Title'}` : `Совместимость вкуса: ${anime?.en || 'Выбранный тайтл'}`}
  </h2>
  <p class="text-xs text-slate-400 mt-1">
-        Сравните ваш профиль вкуса (синий) с 5-осевым профилем тайтла (зеленый).
+        {isEn
+          ? 'Compare your preference profile (purple) against the title’s 5-axis aspect profile (green).'
+          : 'Сравните ваш профиль вкуса (синий) с 5-осевым профилем тайтла (зеленый).'}
  </p>
  </div>
 
  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
  <!-- Radar SVG Chart -->
- <div class="flex flex-col items-center justify-center bg-slate-950 p-6 rounded-2xl border border-slate-800 relative">
- <svg width={size} height={size} viewBox="0 0 {size} {size}" class="overflow-visible">
+ <div class="flex flex-col items-center justify-center bg-slate-950 p-4 sm:p-6 rounded-2xl border border-slate-800 relative overflow-hidden">
+ <svg viewBox="-40 -12 380 324" class="w-full max-w-[330px] h-auto">
  <!-- Background Concentric Circles -->
           {#each [2, 4, 6, 8, 10] as level}
  <polygon
@@ -177,26 +180,26 @@
           />
 
  <!-- Axis Labels -->
- <text x={center} y={center - radius - 12} fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">Сюжет (Plot)</text>
- <text x={center + radius + 15} y={center - 35} fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="start">Сакуга (Anim)</text>
- <text x={center + radius - 20} y={center + radius + 15} fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="start">Звук (Sound)</text>
- <text x={center - radius + 20} y={center + radius + 15} fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="end">Герои (Chars)</text>
- <text x={center - radius - 15} y={center - 35} fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="end">Темп (Pacing)</text>
+ <text x={center} y={center - radius - 12} fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">{isEn ? 'Plot' : 'Сюжет'}</text>
+ <text x={center + radius + 15} y={center - 35} fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="start">{isEn ? 'Animation' : 'Анимация'}</text>
+ <text x={center + radius - 20} y={center + radius + 15} fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="start">{isEn ? 'Sound' : 'Звук'}</text>
+ <text x={center - radius + 20} y={center + radius + 15} fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="end">{isEn ? 'Characters' : 'Персонажи'}</text>
+ <text x={center - radius - 15} y={center - 35} fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="end">{isEn ? 'Pacing' : 'Темп'}</text>
  </svg>
 
  <!-- Dynamic Match Badge -->
  <div class="mt-4 flex items-center gap-3">
  <div class="rounded-xl bg-indigo-950/80 border border-indigo-700 px-4 py-2 text-center">
- <div class="text-[10px] uppercase font-bold text-indigo-300">Индекс совпадения (Match)</div>
+ <div class="text-[10px] uppercase font-bold text-indigo-300">{isEn ? 'Match Score' : 'Индекс совпадения'}</div>
  <div class="text-2xl font-black text-indigo-400 font-mono mt-0.5">{matchScore}%</div>
  </div>
  <div class="text-xs text-slate-300 leading-tight">
             {#if matchScore >= 90}
- <strong class="text-emerald-400">Идеальный выбор </strong><br>Тайтл безупречно попадает в ваши приоритеты!
+ <strong class="text-emerald-400">{isEn ? 'Ideal pick' : 'Идеальный выбор'}</strong><br>{isEn ? 'Closely aligns with your priorities.' : 'Тайтл безупречно попадает в ваши приоритеты!'}
             {:else if matchScore >= 80}
- <strong class="text-indigo-300">Высокая совместимость </strong><br>Отличный баланс ключевых для вас качеств.
+ <strong class="text-indigo-300">{isEn ? 'Strong match' : 'Высокая совместимость'}</strong><br>{isEn ? 'Great balance across your key axes.' : 'Отличный баланс ключевых для вас качеств.'}
             {:else}
- <strong class="text-amber-400">Специфический баланс </strong><br>Тайтл может удивить в непривычных аспектах.
+ <strong class="text-amber-400">{isEn ? 'Distinct profile' : 'Специфический баланс'}</strong><br>{isEn ? 'May surprise you in less expected areas.' : 'Тайтл может удивить в непривычных аспектах.'}
             {/if}
  </div>
  </div>
@@ -204,12 +207,12 @@
 
  <!-- User Priority Sliders -->
  <div class="space-y-4 bg-slate-950/60 p-5 rounded-2xl border border-slate-800">
- <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-2">Настройте свои приоритеты:</h3>
+ <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-2">{isEn ? 'Tune your priorities:' : 'Настройте свои приоритеты:'}</h3>
 
  <div class="space-y-3">
  <div>
  <div class="flex justify-between text-xs font-semibold mb-1">
- <span class="text-slate-300">Сюжет и сценарий</span>
+ <span class="text-slate-300">{isEn ? 'Plot & writing' : 'Сюжет и сценарий'}</span>
  <span class="font-mono text-indigo-400 font-bold">{userPlot.toFixed(1)}</span>
  </div>
  <input type="range" min="5" max="10" step="0.5" bind:value={userPlot} class="w-full accent-indigo-500 cursor-pointer" />
@@ -217,7 +220,7 @@
 
  <div>
  <div class="flex justify-between text-xs font-semibold mb-1">
- <span class="text-slate-300">Анимация и сакуга</span>
+ <span class="text-slate-300">{isEn ? 'Animation & sakuga' : 'Анимация и сакуга'}</span>
  <span class="font-mono text-indigo-400 font-bold">{userAnimation.toFixed(1)}</span>
  </div>
  <input type="range" min="5" max="10" step="0.5" bind:value={userAnimation} class="w-full accent-indigo-500 cursor-pointer" />
@@ -225,7 +228,7 @@
 
  <div>
  <div class="flex justify-between text-xs font-semibold mb-1">
- <span class="text-slate-300">Звуковой дизайн и OST</span>
+ <span class="text-slate-300">{isEn ? 'Sound design & OST' : 'Звуковой дизайн и OST'}</span>
  <span class="font-mono text-indigo-400 font-bold">{userSound.toFixed(1)}</span>
  </div>
  <input type="range" min="5" max="10" step="0.5" bind:value={userSound} class="w-full accent-indigo-500 cursor-pointer" />
@@ -233,7 +236,7 @@
 
  <div>
  <div class="flex justify-between text-xs font-semibold mb-1">
- <span class="text-slate-300">Глубина персонажей</span>
+ <span class="text-slate-300">{isEn ? 'Character depth' : 'Глубина персонажей'}</span>
  <span class="font-mono text-indigo-400 font-bold">{userCharacters.toFixed(1)}</span>
  </div>
  <input type="range" min="5" max="10" step="0.5" bind:value={userCharacters} class="w-full accent-indigo-500 cursor-pointer" />
@@ -241,7 +244,7 @@
 
  <div>
  <div class="flex justify-between text-xs font-semibold mb-1">
- <span class="text-slate-300">Ритм и темп (Пейсинг)</span>
+ <span class="text-slate-300">{isEn ? 'Rhythm & pacing' : 'Ритм и темп (Пейсинг)'}</span>
  <span class="font-mono text-indigo-400 font-bold">{userPacing.toFixed(1)}</span>
  </div>
  <input type="range" min="5" max="10" step="0.5" bind:value={userPacing} class="w-full accent-indigo-500 cursor-pointer" />

@@ -3,6 +3,7 @@
   const isEn = $derived(lang === 'en');
   let query = $state('');
   let sortBy = $state('works'); // 'works' | 'cqi' | 'delta'
+  let showCount = $state(24);
 
   const filtered = $derived.by(() => {
     const q = query.trim().toLowerCase();
@@ -13,6 +14,12 @@
         if (sortBy === 'delta') return Number(b.mean_adaptation_delta ?? -99) - Number(a.mean_adaptation_delta ?? -99);
         return Number(b.works_count ?? 0) - Number(a.works_count ?? 0) || Number(b.avg_cqi ?? 0) - Number(a.avg_cqi ?? 0);
       });
+  });
+
+  $effect(() => {
+    void query;
+    void sortBy;
+    showCount = 24;
   });
 </script>
 
@@ -32,7 +39,7 @@
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-    {#each filtered.slice(0, 120) as c (c.name)}
+    {#each filtered.slice(0, showCount) as c (c.name)}
       <article class="rounded-2xl border border-slate-800 bg-slate-900/85 p-4 space-y-2.5 shadow-lg">
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
@@ -55,8 +62,13 @@
         {/if}
         <ul class="space-y-1 text-xs">
           {#each (c.works || []).slice(0, 4) as w (w.id)}
-            <li class="flex items-center justify-between gap-2">
-              <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${w.id}/`} class="text-slate-200 hover:text-amber-300 truncate">{isEn ? w.en : (w.ru || w.en)}</a>
+            {@const wc = w.cat || w.reading_category || ''}
+            {@const fmt = wc === 'light_novel' ? 'LN' : wc === 'web_novel' || String(w.id).startsWith('wn_') ? 'WN' : wc === 'manhwa' ? 'KR' : wc === 'manhua' ? 'CN' : 'MG'}
+            <li class="flex items-center justify-between gap-2 min-w-0">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="shrink-0 rounded bg-slate-800 border border-slate-700 px-1 py-0.2 text-[10px] font-mono text-slate-300">{fmt}</span>
+                <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${w.id}/`} class="text-slate-200 hover:text-amber-300 truncate">{isEn ? w.en : (w.ru || w.en)}</a>
+              </div>
               <span class="font-mono text-[10px] text-slate-400 shrink-0">{Number(w.cqi_rank).toFixed(2)}</span>
             </li>
           {/each}
@@ -64,4 +76,16 @@
       </article>
     {/each}
   </div>
+
+  {#if filtered.length > showCount}
+    <div class="text-center pt-2">
+      <button
+        type="button"
+        onclick={() => (showCount += 24)}
+        class="rounded-xl border border-amber-500/50 bg-amber-950/50 hover:bg-amber-900/60 px-5 py-2 text-xs font-bold text-amber-200 cursor-pointer transition"
+      >
+        {isEn ? `Show more (${filtered.length - showCount} left)` : `Показать ещё (${filtered.length - showCount} осталось)`}
+      </button>
+    </div>
+  {/if}
 </div>

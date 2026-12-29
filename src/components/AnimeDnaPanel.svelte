@@ -108,25 +108,25 @@
 
   <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center font-mono text-xs">
     <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-2.5">
-      <div class="text-[9px] font-sans uppercase text-slate-400">{lang === 'en' ? 'Watched' : 'Просмотрено'}</div>
+      <div class="text-[10px] font-sans uppercase text-slate-400">{lang === 'en' ? 'Watched' : 'Просмотрено'}</div>
       <div class="text-lg font-black text-white">{dna.watchedCount}</div>
     </div>
     <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-2.5">
-      <div class="text-[9px] font-sans uppercase text-slate-400">{lang === 'en' ? 'Hidden Gems' : 'Скрытые гемы'}</div>
+      <div class="text-[10px] font-sans uppercase text-slate-400">{lang === 'en' ? 'Hidden Gems' : 'Скрытые гемы'}</div>
       <div class="text-lg font-black text-emerald-400">{dna.gemsPct}%</div>
     </div>
     <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-2.5">
-      <div class="text-[9px] font-sans uppercase text-slate-400">{lang === 'en' ? 'Sweet Spot' : 'Эпоха'}</div>
+      <div class="text-[10px] font-sans uppercase text-slate-400">{lang === 'en' ? 'Sweet Spot' : 'Эпоха'}</div>
       <div class="text-lg font-black text-amber-300">{dna.topEra}</div>
     </div>
     <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-2.5">
-      <div class="text-[9px] font-sans uppercase text-slate-400">{lang === 'en' ? 'vs MAL' : 'Δ к MAL'}</div>
+      <div class="text-[10px] font-sans uppercase text-slate-400">{lang === 'en' ? 'vs MAL' : 'Δ к MAL'}</div>
       <div class="text-lg font-black {(dna.avgDeltaVsMal ?? 0) >= 0 ? 'text-cyan-300' : 'text-rose-400'}">
         {dna.avgDeltaVsMal != null ? `${dna.avgDeltaVsMal >= 0 ? '+' : ''}${dna.avgDeltaVsMal.toFixed(2)}` : '—'}
       </div>
     </div>
     <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-2.5 col-span-2 sm:col-span-1">
-      <div class="text-[9px] font-sans uppercase text-slate-400">{lang === 'en' ? 'Top Studio' : 'Топ-студия'}</div>
+      <div class="text-[10px] font-sans uppercase text-slate-400">{lang === 'en' ? 'Top Studio' : 'Топ-студия'}</div>
       <div class="text-xs font-sans font-bold text-indigo-200 truncate mt-1.5">{dna.topStudio || '—'}</div>
     </div>
   </div>

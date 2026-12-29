@@ -42,21 +42,21 @@
         <label class="block space-y-1">
           <span class="sr-only">Gemini weight slider</span>
           <input type="range" min="0" max={Math.max(0, sweepRows.length - 1)} step="1" bind:value={wIdx} class="w-full accent-indigo-400 cursor-pointer" />
-          <div class="flex justify-between text-[9px] font-mono text-slate-400">
+          <div class="flex justify-between text-[10px] font-mono text-slate-400">
             <span>0.0 Qwen</span><span>0.5 Balanced (Prod)</span><span>1.0 Gemini</span>
           </div>
         </label>
         <div class="grid grid-cols-3 gap-2 font-mono text-center">
           <div class="rounded-lg bg-slate-900 border border-slate-800 p-2">
-            <div class="text-[9px] text-slate-400">ρ(rev_adj)</div>
+            <div class="text-[10px] text-slate-400">ρ(rev_adj)</div>
             <div class="text-emerald-300 font-bold">{activeSweep.rho_rev_adj}</div>
           </div>
           <div class="rounded-lg bg-slate-900 border border-slate-800 p-2">
-            <div class="text-[9px] text-slate-400">ρ(z_east)</div>
+            <div class="text-[10px] text-slate-400">ρ(z_east)</div>
             <div class="text-sky-300 font-bold">{activeSweep.rho_z_east}</div>
           </div>
           <div class="rounded-lg bg-slate-900 border border-slate-800 p-2">
-            <div class="text-[9px] text-slate-400">MAL leak</div>
+            <div class="text-[10px] text-slate-400">MAL leak</div>
             <div class="{base50 && activeSweep.rho_mal_leakage > base50.rho_mal_leakage + 0.025 ? 'text-rose-400' : 'text-amber-300'} font-bold">{activeSweep.rho_mal_leakage}</div>
           </div>
         </div>
@@ -66,18 +66,18 @@
     <div class="rounded-xl border border-emerald-700/40 bg-slate-950/85 p-3.5 space-y-2.5 text-[11px]">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
-          {isEn ? 'Flat rev_adj vs EB Shrinkage (eb_log_members)' : 'Плоский rev_adj ↔ EB-сжатие (eb_log_members)'}
+          {isEn ? 'Flat rev_adj vs EB Shrinkage by Audience' : 'Плоский rev_adj ↔ EB-сжатие по аудитории'}
         </span>
         <div class="flex gap-1 text-[10px] font-mono">
           <button type="button" onclick={() => { ebMode = 'flat'; }} class="rounded px-2 py-0.5 border cursor-pointer {ebMode === 'flat' ? 'border-amber-500 bg-amber-500/20 text-amber-200 font-bold' : 'border-slate-700 bg-slate-900 text-slate-400'}">Flat</button>
-          <button type="button" onclick={() => { ebMode = 'eb'; ebK = 3.0; }} class="rounded px-2 py-0.5 border cursor-pointer {ebMode === 'eb' ? 'border-emerald-500 bg-emerald-500/20 text-emerald-200 font-bold' : 'border-slate-700 bg-slate-900 text-slate-400'}">EB (v1.28)</button>
+          <button type="button" onclick={() => { ebMode = 'eb'; ebK = 3.0; }} class="rounded px-2 py-0.5 border cursor-pointer {ebMode === 'eb' ? 'border-emerald-500 bg-emerald-500/20 text-emerald-200 font-bold' : 'border-slate-700 bg-slate-900 text-slate-400'}">EB (prod)</button>
         </div>
       </div>
       {#if ebMode === 'eb'}
         <label class="block space-y-1">
           <span class="sr-only">Empirical Bayes shrinkage exponent k slider</span>
           <input type="range" min="0.5" max="4.0" step="0.5" bind:value={ebK} class="w-full accent-emerald-400 cursor-pointer" />
-          <div class="flex justify-between text-[9px] font-mono text-slate-400">
+          <div class="flex justify-between text-[10px] font-mono text-slate-400">
             <span>k=0.5 (light)</span><span>k={ebK.toFixed(1)}{ebK === 3.0 ? ' (prod)' : ''}</span><span>k=4.0 (heavy)</span>
           </div>
         </label>
@@ -105,7 +105,7 @@
         </div>
       </div>
       {#if activeKRow}
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-[9.5px] text-center pt-1">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-[10px] text-center pt-1">
           <div class="rounded bg-slate-900 border border-slate-800 p-1.5">
             <div class="text-slate-400">East Δρ</div>
             <div class="{Number(activeKRow.east_delta_all) >= 0 ? 'text-emerald-300' : 'text-rose-400'} font-bold">{Number(activeKRow.east_delta_all) >= 0 ? '+' : ''}{Number(activeKRow.east_delta_all).toFixed(4)}</div>

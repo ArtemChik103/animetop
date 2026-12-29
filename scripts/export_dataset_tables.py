@@ -159,7 +159,15 @@ def main() -> None:
     # Emit liveFormulaStats.js so FormulaModal never carries stale hardcoded numbers
     def _rj(rel: str) -> Dict[str, Any]:
         fp = os.path.join(BASE_DIR, rel)
-        return json.load(open(fp, encoding="utf-8")) if os.path.exists(fp) else {}
+        if os.path.exists(fp):
+            return json.load(open(fp, encoding="utf-8"))
+        gz = fp + ".gz"
+        if os.path.exists(gz):
+            import gzip
+
+            with gzip.open(gz, "rt", encoding="utf-8") as gf:
+                return json.load(gf)
+        return {}
 
     oot = _rj("data/oot_ablation_report.json")
     absa_r = _rj("data/absa_calibration_report.json")

@@ -62,8 +62,8 @@
             </div>
             <div class="text-xs font-bold text-white line-clamp-1">{isEn ? it.en : (it.ru || it.en)}</div>
             <div class="text-[10px] text-slate-400 font-mono line-clamp-1">
-              CQI {Number(it.cqi_rank ?? 0).toFixed(2)}
-              {#if it._reasons?.length} • {it._reasons.slice(0, 2).join(', ')}{/if}
+              {#if it._matchPct != null}CQI {Number(it.cqi_rank ?? 0).toFixed(2)}{/if}
+              {#if it._reasons?.length}{it._matchPct != null ? ' • ' : ''}{it._reasons.slice(0, 2).join(', ')}{/if}
               {#if it._watchedAdaptation} • {isEn ? 'liked anime' : 'смотрели аниме'}{/if}
             </div>
           </div>

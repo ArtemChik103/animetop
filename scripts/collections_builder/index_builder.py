@@ -99,6 +99,8 @@ def build_catalog_indices(
 
     en_absa_path = os.path.join(base_dir, "data", "absa_en_cache.json")
     en_absa_map: Dict[str, Dict[str, str]] = load_json_fast(en_absa_path) if os.path.exists(en_absa_path) else {}
+    pc_en_path = os.path.join(base_dir, "data", "pros_cons_en_cache.json")
+    pc_en_map: Dict[str, Dict[str, List[str]]] = load_json_fast(pc_en_path) if os.path.exists(pc_en_path) else {}
 
     pub_posters_dir = os.path.join(base_dir, "public", "posters")
     arc_posters_dir = os.path.join(base_dir, "data", "posters_archive")
@@ -130,6 +132,11 @@ def build_catalog_indices(
             row["why_loved_en"] = en_ent["why_loved_en"]
         if en_ent.get("main_complaint_en"):
             row["main_complaint_en"] = en_ent["main_complaint_en"]
+        pc_ent = pc_en_map.get(mid_k) or {}
+        if pc_ent.get("pros_en"):
+            row["pros_en"] = pc_ent["pros_en"]
+        if pc_ent.get("cons_en"):
+            row["cons_en"] = pc_ent["cons_en"]
         g = str(row.get("primary_genre") or (row.get("genres") or ["Other"])[0])
         mu_g, sd_g, n_g = genre_stats[g]
         val = float(row["cqi_rank"]) if row.get("cqi_rank") is not None else float(row.get("cqi") or 0.0)

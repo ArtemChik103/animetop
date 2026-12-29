@@ -24,11 +24,11 @@
 </script>
 
 {#if conformal || disagreementRc}
-  <section id="conformal-audit" class="space-y-4">
+  <section class="space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div>
         <h2 class="text-xl font-black text-white tracking-tight">
-          {isEn ? 'Conformal Calibration & Disagreement Root-Cause (v1.39)' : 'Калибровка Conformal CI и причины расхождений LLM (v1.39)'}
+          {isEn ? 'Conformal Calibration & Disagreement Root-Cause' : 'Калибровка Conformal CI и причины расхождений LLM'}
         </h2>
         <p class="text-xs text-slate-400 mt-0.5">
           {isEn

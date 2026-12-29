@@ -131,9 +131,9 @@
       </div>
       <p class="text-xs text-slate-400 mt-1">
         {#if lang === 'en'}
-          Live re-ranking over exact Honest CQI components: reviewer voice, curatorial lift, sequel funnel, retention, and conservatism k_rank.
+          Live re-ranking over exact Honest CQI components: reviewer voice, curatorial lift, sequel funnel, retention, and uncertainty conservatism.
         {:else}
-          Живой пересчёт позиции по реальным компонентам формулы: голос рецензий, кураторский лифт, воронка сиквелов, удержание и консервативность ранжирования.
+          Живой пересчёт позиции по реальным компонентам формулы: голос рецензий, кураторский лифт, воронка сиквелов, удержание и поправка на неопределённость.
         {/if}
       </p>
     </div>
@@ -192,33 +192,33 @@
       <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
         <div class="flex items-center justify-between mb-1.5">
           <label for="sequel-scale" class="text-xs font-semibold text-slate-200">
-            Сила штрафа воронки сиквелов (B_seq):
+            {lang === 'en' ? 'Sequel funnel penalty strength:' : 'Сила штрафа воронки сиквелов:'}
           </label>
           <span class="font-mono text-xs font-bold text-amber-400 bg-amber-950/60 border border-amber-800/60 px-2 py-0.5 rounded">
             {Math.round(sequelScale * 100)}%
           </span>
         </div>
         <input id="sequel-scale" type="range" min="0" max="1.5" step="0.05" bind:value={sequelScale} class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500" />
-        <div class="flex justify-between text-[10px] text-slate-500 mt-1 font-mono">
-          <span>0% (без штрафа)</span>
-          <span>100% (база)</span>
-          <span>150% (жёсткая воронка)</span>
+        <div class="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
+          <span>{lang === 'en' ? '0% (no penalty)' : '0% (без штрафа)'}</span>
+          <span>{lang === 'en' ? '100% (baseline)' : '100% (база)'}</span>
+          <span>{lang === 'en' ? '150% (strict funnel)' : '150% (жёсткая воронка)'}</span>
         </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
           <div class="flex items-center justify-between mb-1.5">
-            <label for="ret-delta" class="text-xs font-semibold text-slate-200">Сдвиг удержания:</label>
-            <span class="font-mono text-xs font-bold text-indigo-400">{retentionDelta >= 0 ? '+' : ''}{retentionDelta.toFixed(1)} п.п.</span>
+            <label for="ret-delta" class="text-xs font-semibold text-slate-200">{lang === 'en' ? 'Retention shift:' : 'Сдвиг удержания:'}</label>
+            <span class="font-mono text-xs font-bold text-indigo-400">{retentionDelta >= 0 ? '+' : ''}{retentionDelta.toFixed(1)} {lang === 'en' ? 'pp' : 'п.п.'}</span>
           </div>
           <input id="ret-delta" type="range" min="-15" max="10" step="0.5" bind:value={retentionDelta} class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500" />
         </div>
 
         <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
           <div class="flex items-center justify-between mb-1.5">
-            <label for="k-rank-mult" class="text-xs font-semibold text-slate-200">Коэф. k_rank (SE):</label>
-            <span class="font-mono text-xs font-bold text-purple-400">{kRankMult.toFixed(2)}·SE</span>
+            <label for="k-rank-mult" class="text-xs font-semibold text-slate-200">{lang === 'en' ? 'Uncertainty penalty:' : 'Штраф за разброс:'}</label>
+            <span class="font-mono text-xs font-bold text-purple-400">{kRankMult.toFixed(2)}× SE</span>
           </div>
           <input id="k-rank-mult" type="range" min="0" max="1.5" step="0.05" bind:value={kRankMult} class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-purple-500" />
         </div>
@@ -262,15 +262,15 @@
 
         <div class="grid grid-cols-2 gap-3 my-4">
           <div class="rounded-lg border border-slate-800 bg-slate-900/60 p-3 text-center">
-            <div class="text-[11px] text-slate-400 font-medium">Исходный CQI_rank</div>
+            <div class="text-[11px] text-slate-400 font-medium">{lang === 'en' ? 'Baseline CQI' : 'Исходный CQI'}</div>
             <div class="text-2xl font-black text-slate-200 mt-1 font-mono">{originalRankScore.toFixed(3)}</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">прогноз {originalCqi.toFixed(3)} • #{originalRank}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">{lang === 'en' ? 'est.' : 'прогноз'} {originalCqi.toFixed(3)} • #{originalRank}</div>
           </div>
 
           <div class="rounded-lg border border-indigo-700/60 bg-indigo-950/40 p-3 text-center">
-            <div class="text-[11px] text-indigo-300 font-medium">Симуляция</div>
+            <div class="text-[11px] text-indigo-300 font-medium">{lang === 'en' ? 'Simulated' : 'Симуляция'}</div>
             <div class="text-2xl font-black text-indigo-400 mt-1 font-mono">{simulatedRankScore.toFixed(3)}</div>
-            <div class="text-[11px] font-semibold text-indigo-300 mt-0.5">прогноз {simulatedCqi.toFixed(3)} • #{simulatedRank}</div>
+            <div class="text-[11px] font-semibold text-indigo-300 mt-0.5">{lang === 'en' ? 'est.' : 'прогноз'} {simulatedCqi.toFixed(3)} • #{simulatedRank}</div>
           </div>
         </div>
 
@@ -278,25 +278,25 @@
           <div class="text-sm font-bold flex flex-wrap items-center justify-center gap-2 font-mono">
             <span>Δ {cqiDelta >= 0 ? '+' : ''}{cqiDelta.toFixed(3)}</span>
             <span>•</span>
-            <span>{rankDiff > 0 ? `▲ +${rankDiff} мест` : rankDiff < 0 ? `▼ ${rankDiff} мест` : 'без изменений'}</span>
+            <span>{rankDiff > 0 ? (lang === 'en' ? `▲ +${rankDiff} ranks` : `▲ +${rankDiff} мест`) : rankDiff < 0 ? (lang === 'en' ? `▼ ${rankDiff} ranks` : `▼ ${rankDiff} мест`) : (lang === 'en' ? 'unchanged' : 'без изменений')}</span>
           </div>
         </div>
 
         <div class="mt-4 rounded-lg border border-slate-800/80 bg-slate-900/40 p-3 text-[11px] text-slate-400 space-y-1">
-          <div><strong class="text-slate-300">База (5 платформ):</strong> {Number(selectedAnime.calibrated_base ?? selectedAnime.mal_score ?? 0).toFixed(3)}</div>
-          <div><strong class="text-slate-300">Штраф воронки B_seq:</strong> −{Number(selectedAnime.sequel_info?.discount ?? 0).toFixed(3)} • <strong class="text-slate-300">SE_total:</strong> {Number(selectedAnime.se_total ?? 0).toFixed(3)}</div>
-          <div><strong class="text-slate-300">Удержание:</strong> {selectedAnime.retention?.retention_rate ?? '—'}% (норма {Math.round(Number(selectedAnime.retention?.expected_baseline ?? 0.9) * 100)}%)</div>
+          <div><strong class="text-slate-300">{lang === 'en' ? 'Base (5 platforms):' : 'База (5 платформ):'}</strong> {Number(selectedAnime.calibrated_base ?? selectedAnime.mal_score ?? 0).toFixed(3)}</div>
+          <div><strong class="text-slate-300">{lang === 'en' ? 'Sequel penalty:' : 'Штраф сиквела:'}</strong> −{Number(selectedAnime.sequel_info?.discount ?? 0).toFixed(3)} • <strong class="text-slate-300">{lang === 'en' ? 'Std error:' : 'Погрешность:'}</strong> {Number(selectedAnime.se_total ?? 0).toFixed(3)}</div>
+          <div><strong class="text-slate-300">{lang === 'en' ? 'Retention:' : 'Удержание:'}</strong> {selectedAnime.retention?.retention_rate ?? '—'}% ({lang === 'en' ? 'norm' : 'норма'} {Math.round(Number(selectedAnime.retention?.expected_baseline ?? 0.9) * 100)}%)</div>
         </div>
       </div>
 
       <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 flex items-center justify-between">
-        <span>{lang === 'en' ? 'Core: Honest CQI v1.16' : 'Ядро: Honest CQI v1.16'}</span>
+        <span>{lang === 'en' ? 'Core: Honest CQI' : 'Ядро: Honest CQI'}</span>
         <button
           type="button"
           onclick={() => onSelectAnime && onSelectAnime(selectedAnime)}
-          class="text-indigo-400 hover:text-indigo-300 font-medium underline cursor-pointer"
+          class="text-indigo-400 hover:text-indigo-300 font-medium cursor-pointer"
         >
-          Открыть карточку тайтла →
+          {lang === 'en' ? 'Open title details' : 'Открыть карточку тайтла'}
         </button>
       </div>
     </div>

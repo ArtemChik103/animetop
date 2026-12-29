@@ -79,6 +79,19 @@
     });
   });
 
+  const STATUS_LABELS = $derived({
+    FINISHED: isEn ? 'Finished' : 'Завершено',
+    RELEASING: isEn ? 'Releasing' : 'Выходит',
+    HIATUS: isEn ? 'Hiatus' : 'Пауза',
+    CANCELLED: isEn ? 'Cancelled' : 'Отменено',
+  });
+
+  function getPlatScore(it, pk) {
+    const val = it.platform_scores?.[pk] ?? it.platforms?.[pk]?.score;
+    const num = Number(val);
+    return Number.isFinite(num) && num > 0 ? num : null;
+  }
+
   /** @param {string} rel */
   function resolvePoster(rel) {
     if (!rel) return '';
@@ -158,7 +171,7 @@
         onclick={() => (absaOnly = !absaOnly)}
         class="rounded-xl border px-3 py-2 font-semibold cursor-pointer {absaOnly ? 'border-fuchsia-400 bg-fuchsia-600/25 text-fuchsia-200' : 'border-slate-700 bg-slate-950 text-slate-300'}"
       >
-        {isEn ? 'Has ABSA' : 'С ABSA'}
+        {isEn ? 'With reviews' : 'С отзывами'}
       </button>
     </div>
 
@@ -203,7 +216,7 @@
             <div class="space-y-1">
               <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
                 <span class="text-slate-400">#{idx + 1}</span>
-                <span class="rounded border px-1.5 py-0.5 text-[9px] uppercase font-bold {CAT_COLORS[it.reading_category] || 'border-slate-700 text-slate-300'}">
+                <span class="rounded border px-1.5 py-0.5 text-[10px] uppercase font-bold {CAT_COLORS[it.reading_category] || 'border-slate-700 text-slate-300'}">
                   {CAT_LABELS[it.reading_category] || it.reading_category}
                 </span>
               </div>
@@ -225,20 +238,25 @@
 
             <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
               {#each it.observed_platforms || [] as pk (pk)}
-                <span class="rounded bg-slate-950 border border-slate-700/80 px-1.5 py-0.5 text-slate-300">
-                  {pk === 'anilist' ? 'AL' : pk === 'shikimori' ? 'Shiki' : pk === 'bangumi' ? 'BGM' : 'MD'} {Number(it.platforms?.[pk]?.score ?? 0).toFixed(2)}
-                </span>
+                {@const pScore = getPlatScore(it, pk)}
+                {#if pScore !== null}
+                  <span class="rounded bg-slate-950 border border-slate-700/80 px-1.5 py-0.5 text-slate-300">
+                    {pk === 'anilist' ? 'AL' : pk === 'shikimori' ? 'Shiki' : pk === 'bangumi' ? 'BGM' : 'MD'} {pScore.toFixed(2)}
+                  </span>
+                {/if}
               {/each}
-              <span class={`rounded border px-1.5 py-0.5 text-[9px] font-bold ${it.aspects || it.why_loved ? 'border-emerald-700/50 bg-emerald-950/40 text-emerald-300' : 'border-slate-700 bg-slate-950 text-slate-400'}`}>
-                {it.aspects || it.why_loved ? (isEn ? 'review-backed' : 'с отзывами') : (isEn ? 'rating-only' : 'только оценки')}
-              </span>
+              {#if it.aspects || it.why_loved}
+                <span class="rounded border border-emerald-700/50 bg-emerald-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
+                  {isEn ? 'Reviewed' : 'С отзывами'}
+                </span>
+              {/if}
             </div>
 
             {#if it.why_loved_en || it.why_loved}
               <p class="text-[10px] leading-snug text-emerald-200/85 line-clamp-2">{isEn ? (it.why_loved_en || it.why_loved) : (it.why_loved || it.why_loved_en)}</p>
             {/if}
             {#if it.aspects}
-              <div class="flex flex-wrap gap-1 text-[9px] font-mono text-slate-300">
+              <div class="flex flex-wrap gap-1 text-[10px] font-mono text-slate-300">
                 {#each [['plot', 'P'], ['art', 'Art'], ['worldbuilding', 'W'], ['characters', 'Ch'], ['pacing', 'Pa']] as [ak, lbl] (ak)}
                   {#if it.aspects[ak] != null}
                     <span class="rounded bg-indigo-950/60 border border-indigo-800/40 px-1 py-0.5">{lbl} {Number(it.aspects[ak]).toFixed(1)}</span>
@@ -249,8 +267,8 @@
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/70 text-[10px] text-slate-400 font-mono">
               <span>
-                {it.year || '—'} • {it.status}
-                {#if it.chapters} • {it.chapters}ch{:else if it.volumes} • {it.volumes}v{/if}
+                {it.year || '—'} • {STATUS_LABELS[it.status] || it.status}
+                {#if it.chapters} • {it.chapters}{isEn ? ' ch.' : ' гл.'}{:else if it.volumes} • {it.volumes}{isEn ? ' vol.' : ' т.'}{/if}
               </span>
               {#if it.anime_adaptation?.mal_id}
                 {@const ad = Number(it.adaptation_delta ?? 0)}

@@ -70,7 +70,7 @@
               {#if r.ci95_low != null && r.ci95_high != null}
                 [{lo.toFixed(3)}, {hi.toFixed(3)}] • P(&gt;0)={Number(r.p_gt_zero).toFixed(3)}
               {/if}
-              {#if r.sig95}<span class="ml-1 rounded bg-emerald-500/20 border border-emerald-500/40 px-1 text-[9px]">p&lt;0.05</span>{/if}
+              {#if r.sig95}<span class="ml-1 rounded bg-emerald-500/20 border border-emerald-500/40 px-1 text-[10px]">p&lt;0.05</span>{/if}
             </span>
           </div>
           <div class="relative h-5 rounded bg-slate-950 border border-slate-800">

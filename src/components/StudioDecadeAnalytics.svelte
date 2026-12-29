@@ -1,12 +1,13 @@
 <script>
-  let { animeList = [], onSelectAnime = () => {} } = $props();
+  let { animeList = [], lang = 'ru', onSelectAnime = () => {} } = $props();
+  const isEn = $derived(lang === 'en');
 
-  const DECADES = [
-    { key: 'pre2000', label: 'До 2000', match: (y) => y > 0 && y < 2000 },
-    { key: '2000s', label: '2000-е', match: (y) => y >= 2000 && y < 2010 },
-    { key: '2010s', label: '2010-е', match: (y) => y >= 2010 && y < 2020 },
-    { key: '2020s', label: '2020-е', match: (y) => y >= 2020 },
-  ];
+  const DECADES = $derived([
+    { key: 'pre2000', label: isEn ? 'Pre-2000' : 'До 2000', match: (y) => y > 0 && y < 2000 },
+    { key: '2000s', label: isEn ? '2000s' : '2000-е', match: (y) => y >= 2000 && y < 2010 },
+    { key: '2010s', label: isEn ? '2010s' : '2010-е', match: (y) => y >= 2010 && y < 2020 },
+    { key: '2020s', label: isEn ? '2020s' : '2020-е', match: (y) => y >= 2020 },
+  ]);
 
   let decadeStats = $derived.by(() => {
     return DECADES.map((d) => {
@@ -70,12 +71,12 @@
   <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-xl">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
       <div>
-        <h3 class="text-base font-extrabold text-white">Сравнение эпох (Кураторский vs Зал славы vs MAL)</h3>
-        <p class="text-xs text-slate-400 mt-0.5">Показывает, как пресеты смещают баланс между проверенной классикой и свежими релизами.</p>
+        <h3 class="text-base font-extrabold text-white">{isEn ? 'Era Comparison (Curator vs Hall of Fame vs MAL)' : 'Сравнение эпох (Кураторский vs Зал славы vs MAL)'}</h3>
+        <p class="text-xs text-slate-400 mt-0.5">{isEn ? 'How presets shift the balance between proven classics and recent releases.' : 'Показывает, как пресеты смещают баланс между проверенной классикой и свежими релизами.'}</p>
       </div>
       <div class="flex items-center gap-3 text-[11px] font-mono">
-        <span class="flex items-center gap-1 text-emerald-300"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span>Кураторский</span>
-        <span class="flex items-center gap-1 text-amber-300"><span class="w-2.5 h-2.5 rounded-xs bg-amber-500"></span>Зал славы</span>
+        <span class="flex items-center gap-1 text-emerald-300"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span>{isEn ? 'Curator' : 'Кураторский'}</span>
+        <span class="flex items-center gap-1 text-amber-300"><span class="w-2.5 h-2.5 rounded-xs bg-amber-500"></span>{isEn ? 'Hall of Fame' : 'Зал славы'}</span>
         <span class="flex items-center gap-1 text-slate-300"><span class="w-2.5 h-2.5 rounded-xs bg-slate-500"></span>MAL</span>
       </div>
     </div>
@@ -85,17 +86,17 @@
         <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="font-bold text-sm text-white">{d.label}</span>
-            <span class="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-mono text-slate-300">{d.count} шт.</span>
+            <span class="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-mono text-slate-300">{d.count} {isEn ? 'titles' : 'шт.'}</span>
           </div>
           <div class="space-y-1.5 text-[11px] font-mono">
             <div>
-              <div class="flex justify-between text-emerald-300"><span>Кураторский</span><span>{d.curator.toFixed(2)}</span></div>
+              <div class="flex justify-between text-emerald-300"><span>{isEn ? 'Curator' : 'Кураторский'}</span><span>{d.curator.toFixed(2)}</span></div>
               <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden mt-0.5">
                 <div class="h-full bg-emerald-500 rounded-full" style="width: {Math.max(8, ((d.curator - barScale.minV) / barScale.span) * 100)}%"></div>
               </div>
             </div>
             <div>
-              <div class="flex justify-between text-amber-300"><span>Зал славы</span><span>{d.hof.toFixed(2)}</span></div>
+              <div class="flex justify-between text-amber-300"><span>{isEn ? 'Hall of Fame' : 'Зал славы'}</span><span>{d.hof.toFixed(2)}</span></div>
               <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden mt-0.5">
                 <div class="h-full bg-amber-500 rounded-full" style="width: {Math.max(8, ((d.hof - barScale.minV) / barScale.span) * 100)}%"></div>
               </div>
@@ -108,7 +109,7 @@
             </div>
           </div>
           <div class="text-[11px] font-mono pt-1 border-t border-slate-800/80 flex justify-between">
-            <span class="text-slate-500">Средняя Δ к MAL</span>
+            <span class="text-slate-400">{isEn ? 'Avg Δ vs MAL' : 'Средняя Δ к MAL'}</span>
             <span class={d.delta >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
               {d.delta >= 0 ? '+' : ''}{d.delta.toFixed(2)}
             </span>
@@ -121,19 +122,19 @@
   <!-- Row 2: Top Studios Leaderboard -->
   {#if studioStats.length > 0}
     <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-xl">
-      <h3 class="text-base font-extrabold text-white mb-1">Рейтинг студий (≥ 2 тайтлов в коллекции)</h3>
-      <p class="text-xs text-slate-400 mb-4">Кто сильнее всего выигрывает или проигрывает от кураторской калибровки по сравнению с MAL.</p>
+      <h3 class="text-base font-extrabold text-white mb-1">{isEn ? 'Studio Ranking (≥ 2 titles in collection)' : 'Рейтинг студий (≥ 2 тайтлов в коллекции)'}</h3>
+      <p class="text-xs text-slate-400 mb-4">{isEn ? 'Which studios gain or lose most from Honest CQI calibration vs MAL.' : 'Кто сильнее всего выигрывает или проигрывает от кураторской калибровки по сравнению с MAL.'}</p>
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
           <thead class="text-[10px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
             <tr>
               <th class="py-2 pr-3">#</th>
-              <th class="py-2 px-3">Студия</th>
-              <th class="py-2 px-3 text-right">Тайтлов</th>
-              <th class="py-2 px-3 text-right">Ср. CQI</th>
-              <th class="py-2 px-3 text-right">Ср. MAL</th>
-              <th class="py-2 px-3 text-right">Δ к MAL</th>
-              <th class="py-2 pl-3">Лучший релиз</th>
+              <th class="py-2 px-3">{isEn ? 'Studio' : 'Студия'}</th>
+              <th class="py-2 px-3 text-right">{isEn ? 'Titles' : 'Тайтлов'}</th>
+              <th class="py-2 px-3 text-right">{isEn ? 'Avg CQI' : 'Ср. CQI'}</th>
+              <th class="py-2 px-3 text-right">{isEn ? 'Avg MAL' : 'Ср. MAL'}</th>
+              <th class="py-2 px-3 text-right">{isEn ? 'Δ vs MAL' : 'Δ к MAL'}</th>
+              <th class="py-2 pl-3">{isEn ? 'Best Release' : 'Лучший релиз'}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800/70">
@@ -167,7 +168,7 @@
   <!-- Row 3: Biggest Movers vs MAL -->
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
     <div class="rounded-2xl border border-emerald-800/40 bg-slate-900/80 p-5 shadow-xl space-y-2.5">
-      <h3 class="text-sm font-extrabold text-emerald-300">▲ Главные открытия (выше MAL)</h3>
+      <h3 class="text-sm font-extrabold text-emerald-300">{isEn ? '▲ Top Discoveries (above MAL)' : '▲ Главные открытия (выше MAL)'}</h3>
       {#each movers.gainers as m (m.item.id)}
         <button
           type="button"
@@ -183,7 +184,7 @@
     </div>
 
     <div class="rounded-2xl border border-rose-800/40 bg-slate-900/80 p-5 shadow-xl space-y-2.5">
-      <h3 class="text-sm font-extrabold text-rose-300">▼ Главные переоценки (ниже MAL)</h3>
+      <h3 class="text-sm font-extrabold text-rose-300">{isEn ? '▼ Biggest Overrates (below MAL)' : '▼ Главные переоценки (ниже MAL)'}</h3>
       {#each movers.droppers as m (m.item.id)}
         <button
           type="button"
