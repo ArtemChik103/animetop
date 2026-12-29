@@ -196,7 +196,9 @@ def main() -> None:
             r_search.append(sr)
         anime_map_out = os.path.join(BASE_DIR, "public", "data", "anime_to_reading.json")
         lite_out = os.path.join(BASE_DIR, "public", "data", "reading_lite.json")
+        text_out = os.path.join(BASE_DIR, "public", "data", "reading_text.json")
         r_lite: List[Dict[str, Any]] = []
+        r_text: Dict[str, Dict[str, str]] = {}
         for it in r_items:
             adapt = it.get("anime_adaptation") if isinstance(it.get("anime_adaptation"), dict) else None
             lite_row: Dict[str, Any] = {
@@ -221,7 +223,6 @@ def main() -> None:
                 "poster": it.get("poster"),
                 "genres": (it.get("genres") or [])[:4],
                 "tags_top": (it.get("tags_top") or [])[:4],
-                "observed_platforms": it.get("observed_platforms") or [],
                 "platform_scores": {
                     str(pk): round(float(pv["score"]), 2)
                     for pk, pv in (it.get("platforms") or {}).items()
@@ -239,10 +240,15 @@ def main() -> None:
                 }
             if it.get("aspects"):
                 lite_row["aspects"] = it["aspects"]
-            if it.get("why_loved"):
-                lite_row["why_loved"] = it["why_loved"]
-            if it.get("why_loved_en"):
-                lite_row["why_loved_en"] = it["why_loved_en"]
+            if it.get("absa_review_source") == "bangumi_comments":
+                lite_row["ars"] = "bgm"
+            if it.get("why_loved") or it.get("why_loved_en"):
+                tx: Dict[str, str] = {}
+                if it.get("why_loved"):
+                    tx["w"] = str(it["why_loved"])
+                if it.get("why_loved_en"):
+                    tx["we"] = str(it["why_loved_en"])
+                r_text[str(it["id"])] = tx
             if it.get("absa_models"):
                 lite_row["absa_models"] = it["absa_models"]
             r_lite.append(lite_row)
@@ -254,8 +260,10 @@ def main() -> None:
             json.dump(r_search, sf, ensure_ascii=False, separators=(",", ":"))
         with open(lite_out, "w", encoding="utf-8") as rlf:
             json.dump(r_lite, rlf, ensure_ascii=False, separators=(",", ":"))
+        with open(text_out, "w", encoding="utf-8") as rtf:
+            json.dump(r_text, rtf, ensure_ascii=False, separators=(",", ":"))
 
-    print(f"[OK] Generated {anime_count} anime + {reading_count} reading SVG badges in public/badge/ + reading_lookup.json + anime_to_reading.json + reading_lite.json")
+    print(f"[OK] Generated {anime_count} anime + {reading_count} reading SVG badges in public/badge/ + reading_lookup.json + anime_to_reading.json + reading_lite.json + reading_text.json")
 
 
 if __name__ == "__main__":

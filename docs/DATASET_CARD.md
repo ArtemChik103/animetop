@@ -19,27 +19,37 @@ size_categories:
 pretty_name: AnimeTop Honest CQI Dataset
 ---
 
-# AnimeTop — Honest CQI Dataset Card
+# AnimeTop — Honest CQI Dataset Card (v1.49.0)
 
-Open, reproducible cross-platform quality audit for **Anime (1960–2026)** and **Reading Edition** (manga, light novels, manhwa, manhua, web novels). **Zero synthetic ratings or reviews** — every platform score, vote count, review snippet, and timestamp comes strictly from observed public sources.
+Open, reproducible cross-platform quality audit for **Anime (1960–2026: `3,835` unique titles, `83` collections, `5,222` ranked slots)** and **Reading Edition (`1,024` titles**: manga `340`, light novels `200`, manhwa `200`, manhua `200`, web novels `84`). **Zero synthetic ratings or reviews** — every platform score, vote count, review snippet, comment, and timestamp comes strictly from observed public sources.
+
+## Coverage Highlights (`v1.49.0`)
+- **Anime (`3,835` titles):** `0` unknown studios, `2,002` `high` confidence, `3,629` dual-model blind `Qwen + Gemini` ABSA ensembles (`3,682` `why_loved_en`, `3,650` `main_complaint_en`, **`3,835/3,835` `pros_en`/`cons_en`**).
+- **Reading Edition (`1,024` titles):** `944` multi-platform, `626` Bangumi, `590` MangaDex, `714` Shikimori/MAL, `752` RU titles, `332` anime adaptations linked; **`877/1,024` (`85.6%`) blind 2-model ABSA** (`834` active 2M pairs, **`ρ(Q,G) = 0.8609`**, **`MAE = 0.4355`**, `2,562` shared axes, **`323` source↔anime pairs**, **`877` `why_loved_en`**, **`860` `main_complaint_en`**), including **`113` deduplicated Bangumi ZH comment threads** (`manhua: 51, light_novel: 34, web_novel: 23, manhwa: 3, manga: 2`; `111` paired 2M, `ρ(Q,G) = 0.8267`, external validity vs real `bgm_score` **`ρ = 0.741`**).
+- **Within-Title Bangumi ZH Calibration (`n = 40`, stratified `8/category`):** naive cross-set shift was `−1.113` (`MAL/AL 8.215 vs BGM 7.102`), whereas true within-title shift on the exact same 40 works is **`−0.584` (`95% CI [−0.826, −0.332]`)** — isolating `47.5%` catalog-composition bias from `52.5%` genuine ZH reviewer harshness. 5-fold OOF MAE drops `0.802 (raw) → 0.646 (mean shift) → 0.626 (affine)` (`APPLY_SHIFT_ALIGNMENT`).
 
 ## Included Files (built via `python scripts/build_open_dataset_bundle.py`)
 | File | Description |
 | --- | --- |
-| `catalog.parquet` / `catalog.csv` | Deduplicated Anime catalog (1960–2026) with observed MAL, AniList, Bangumi, AniDB, Filmarks scores, robust Z-scores, `cqi_rank`, 95% CIs, sequel funnel adjustment, and 2-model blind ABSA aspects. |
-| `reading_catalog.json` | Reading Edition (manga, light novels, manhwa, manhua, web novels) with observed AniList, Shikimori (MAL mirror — explicitly not double-counted), Bangumi, and MangaDex scores plus anime adaptation links. |
+| `catalog.parquet` / `catalog.csv` | Deduplicated Anime catalog (1960–2026, `3,835` rows) with observed MAL, AniList, Bangumi, AniDB, Filmarks scores, robust Z-scores, `cqi_rank`, 95% CIs, sequel funnel adjustment, and 2-model blind ABSA aspects. |
+| `reading.parquet` / `reading.csv` | Flat Reading Edition table (`1,024 × 47`). |
+| `reading_catalog.json` | Full Reading Edition JSON with observed AniList, Shikimori/MAL (single axis — never double-counted), Bangumi, and MangaDex scores plus anime adaptation links and `absa_review_source` tags. |
 | `decade_inflation_report.json` | Cross-platform rating inflation summary across 7 decades (1960s–2020s). |
-| `studio_adaptation_index.json` | Paired source→anime `Δ CQI` and within-corpus Z-scored axis shifts grouped by studio and director with Empirical Bayes shrinkage and 95% bootstrap CIs. |
-| `rating_decay_report.json` | Out-of-time (OOT) validated 2-year rating aging / recency hype decay Ridge model trained on real review timelines. |
+| `studio_adaptation_index.json` | Paired source→anime `Δ CQI` (`314` works, **`292` franchise-deduplicated `(studio, franchise)` pairs**) and per-axis Z-shifts (`plot`, `characters`, `pacing`, `visuals`) with EB shrinkage and 95% bootstrap CIs. |
+| `rating_decay_report.json` | Deconfounded chronological **`2006–2019`** **`2–4Y` Rating Decay** Ridge model (`N = 826, OOT = 230: RMSE = 0.8842 vs zero = 0.9895 / const = 1.0176, ρ = 0.3905, centered ρ = 0.4063, metadata-only ρ = 0.0366`). Post-2020 `sort=suggested` vs `sort=newest` confounding is isolated explicitly. |
 | `retro_2026_report.json` | Aggregate 2026 Year in Review report (overall, newcomers, seasonal snapshots). |
 | `oot_ablation_report.json` | Zero-leakage holdout validation & paired bootstrap CIs. |
 | `absa_disagreement_report.json` | Blind Qwen vs Gemini 5D ABSA inter-rater agreement audit. |
-| `adaptation_2027_predictions_t0.json` | SHA-256 frozen pre-airing Winter/Spring 2027 source→anime adaptation forecast. |
+| `reading_bangumi_absa_audit.json` | Blind 2-model ABSA audit of `113` Reading entries backed by real Bangumi ZH comments. |
+| `reading_bangumi_within_title_audit.json` | Stratified `40`-title within-title shift calibration (Bangumi ZH vs MAL/AniList ABSA, 95% bootstrap CI & 5-fold CV). |
+| `conformal_calibration_report.json` | 5-fold OOF split-conformal prediction interval calibration. |
+| `adaptation_2027_predictions_t0.json` | SHA-256 frozen pre-airing Winter/Spring 2027 source→anime adaptation forecast (`12` pairs). |
 | `datapackage.json` / `SHA256SUMS.txt` | Frictionless Data descriptor and SHA-256 integrity checksums. |
 
 ## Methodology & Limitations
-- **Zero anchoring:** Blind LLM-ABSA prompts omit external MAL/AniList scores (`ref_mal_omitted=true`).
+- **Zero anchoring:** Blind LLM-ABSA prompts omit external MAL/AniList/Bangumi scores (`ref_mal_omitted=true` / `ref_score_omitted=true`).
 - **Shikimori & MAL in Reading Edition:** Shikimori mirrors MyAnimeList manga/novel votes, so Reading Edition intentionally includes **Shikimori only** (never both MAL + Shikimori) to prevent double-counting.
+- **Bangumi ZH raw preservation:** Blind Bangumi ZH aspect scores remain raw and tagged (`absa_review_source="bangumi_comments"`) in `reading_absa_cache.json` and `reading_catalog.json`; the validated `−0.584` within-title shift is published separately in `reading_bangumi_within_title_audit.json`.
 - **Missing platforms stay missing:** Titles absent from Filmarks, AniDB, or Bangumi are never imputed with synthetic scores; Empirical Bayes uncertainty intervals widen accordingly.
 
 ## Publishing to Hugging Face / Zenodo
@@ -48,4 +58,4 @@ Open, reproducible cross-platform quality audit for **Anime (1960–2026)** and 
 3. Add the resulting DOI badge to `README.md` and `CITATION.cff`.
 
 ## License & Citation
-Code is MIT-licensed; derived tabular dataset files are published under CC-BY-4.0 (respecting upstream platforms' attribution). See `CITATION.cff`.
+Code is MIT-licensed; derived tabular dataset files are published under CC-BY-4.0 (respecting upstream platforms' attribution). See `CITATION.cff` and `.zenodo.json`.

@@ -1,40 +1,40 @@
 {
-  "reading_titles_with_absa": 834,
+  "reading_titles_with_absa": 877,
   "reading_titles_with_mal_reactions": 719,
-  "paired_source_vs_anime_absa": 321,
-  "global_cross_corpus_shift": -1.071,
+  "paired_source_vs_anime_absa": 323,
+  "global_cross_corpus_shift": -1.065,
   "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift or mean_z_anime_minus_source (within-corpus z-scored) to isolate true axis-level adaptation differences.",
   "inter_model_agreement": {
-    "n_paired_titles": 834,
-    "n_axis_pairs": 2448,
-    "spearman_rho": 0.8537,
-    "raw_mae": 0.4239,
-    "bias_gemini_minus_qwen": 0.0564,
+    "n_paired_titles": 877,
+    "n_axis_pairs": 2562,
+    "spearman_rho": 0.8609,
+    "raw_mae": 0.4355,
+    "bias_gemini_minus_qwen": 0.066,
     "per_axis": {
       "plot": {
-        "n": 754,
-        "mae": 0.413,
-        "bias_gemini_minus_qwen": -0.02
+        "n": 792,
+        "mae": 0.429,
+        "bias_gemini_minus_qwen": -0.009
       },
       "art": {
-        "n": 276,
-        "mae": 0.442,
-        "bias_gemini_minus_qwen": -0.002
+        "n": 295,
+        "mae": 0.456,
+        "bias_gemini_minus_qwen": 0.023
       },
       "worldbuilding": {
-        "n": 341,
-        "mae": 0.411,
-        "bias_gemini_minus_qwen": 0.166
+        "n": 355,
+        "mae": 0.427,
+        "bias_gemini_minus_qwen": 0.172
       },
       "characters": {
-        "n": 697,
-        "mae": 0.391,
-        "bias_gemini_minus_qwen": 0.033
+        "n": 723,
+        "mae": 0.393,
+        "bias_gemini_minus_qwen": 0.03
       },
       "pacing": {
-        "n": 380,
-        "mae": 0.504,
-        "bias_gemini_minus_qwen": 0.196
+        "n": 397,
+        "mae": 0.52,
+        "bias_gemini_minus_qwen": 0.219
       }
     }
   },
@@ -43,53 +43,53 @@
       "pair": "plot_vs_plot",
       "source_axis": "plot",
       "anime_axis": "plot",
-      "n_pairs": 315,
-      "mean_anime_minus_source": -1.033,
-      "relative_vs_corpus_shift": 0.037,
-      "mean_z_anime_minus_source": 0.291,
-      "z_anime_wins": 188,
-      "z_source_wins": 104,
-      "anime_wins": 39,
-      "source_wins": 274
+      "n_pairs": 317,
+      "mean_anime_minus_source": -1.029,
+      "relative_vs_corpus_shift": 0.036,
+      "mean_z_anime_minus_source": 0.237,
+      "z_anime_wins": 170,
+      "z_source_wins": 122,
+      "anime_wins": 40,
+      "source_wins": 275
     },
     {
       "pair": "characters_vs_characters",
       "source_axis": "characters",
       "anime_axis": "characters",
-      "n_pairs": 300,
-      "mean_anime_minus_source": -1.38,
-      "relative_vs_corpus_shift": -0.309,
-      "mean_z_anime_minus_source": 0.23,
-      "z_anime_wins": 171,
-      "z_source_wins": 108,
-      "anime_wins": 18,
-      "source_wins": 278
+      "n_pairs": 302,
+      "mean_anime_minus_source": -1.375,
+      "relative_vs_corpus_shift": -0.31,
+      "mean_z_anime_minus_source": 0.182,
+      "z_anime_wins": 151,
+      "z_source_wins": 111,
+      "anime_wins": 19,
+      "source_wins": 279
     },
     {
       "pair": "pacing_vs_pacing",
       "source_axis": "pacing",
       "anime_axis": "pacing",
-      "n_pairs": 226,
-      "mean_anime_minus_source": -0.556,
-      "relative_vs_corpus_shift": 0.515,
-      "mean_z_anime_minus_source": 0.117,
+      "n_pairs": 228,
+      "mean_anime_minus_source": -0.548,
+      "relative_vs_corpus_shift": 0.517,
+      "mean_z_anime_minus_source": 0.063,
       "z_anime_wins": 113,
-      "z_source_wins": 91,
-      "anime_wins": 53,
-      "source_wins": 160
+      "z_source_wins": 92,
+      "anime_wins": 54,
+      "source_wins": 161
     },
     {
       "pair": "animation_vs_art",
       "source_axis": "art",
       "anime_axis": "animation",
-      "n_pairs": 139,
-      "mean_anime_minus_source": -1.325,
+      "n_pairs": 140,
+      "mean_anime_minus_source": -1.32,
       "relative_vs_corpus_shift": -0.255,
-      "mean_z_anime_minus_source": 0.25,
-      "z_anime_wins": 79,
-      "z_source_wins": 47,
+      "mean_z_anime_minus_source": 0.182,
+      "z_anime_wins": 73,
+      "z_source_wins": 52,
       "anime_wins": 9,
-      "source_wins": 128
+      "source_wins": 129
     }
   ],
   "biggest_source_wins": [
@@ -102,10 +102,10 @@
         "plot_vs_plot": -3.54
       },
       "z_deltas": {
-        "plot_vs_plot": -3.023
+        "plot_vs_plot": -3.011
       },
       "mean_delta": -3.54,
-      "mean_z_delta": -3.023
+      "mean_z_delta": -3.011
     },
     {
       "id": 30658,
@@ -116,10 +116,10 @@
         "animation_vs_art": -2.81
       },
       "z_deltas": {
-        "animation_vs_art": -1.896
+        "animation_vs_art": -1.931
       },
       "mean_delta": -2.81,
-      "mean_z_delta": -1.896
+      "mean_z_delta": -1.931
     },
     {
       "id": 50006,
@@ -132,12 +132,12 @@
         "animation_vs_art": -2.94
       },
       "z_deltas": {
-        "plot_vs_plot": -2.527,
-        "pacing_vs_pacing": -3.001,
-        "animation_vs_art": -2.107
+        "plot_vs_plot": -2.543,
+        "pacing_vs_pacing": -3.022,
+        "animation_vs_art": -2.142
       },
       "mean_delta": -2.737,
-      "mean_z_delta": -2.545
+      "mean_z_delta": -2.569
     },
     {
       "id": "wn_162032",
@@ -150,12 +150,12 @@
         "pacing_vs_pacing": -2.71
       },
       "z_deltas": {
-        "plot_vs_plot": -1.61,
-        "characters_vs_characters": -1.043,
-        "pacing_vs_pacing": -2.561
+        "plot_vs_plot": -1.607,
+        "characters_vs_characters": -1.047,
+        "pacing_vs_pacing": -2.554
       },
       "mean_delta": -2.717,
-      "mean_z_delta": -1.738
+      "mean_z_delta": -1.736
     },
     {
       "id": 75143,
@@ -168,12 +168,12 @@
         "pacing_vs_pacing": -2.38
       },
       "z_deltas": {
-        "plot_vs_plot": -2.002,
-        "characters_vs_characters": -2.443,
-        "pacing_vs_pacing": -2.527
+        "plot_vs_plot": -2.019,
+        "characters_vs_characters": -2.456,
+        "pacing_vs_pacing": -2.538
       },
       "mean_delta": -2.697,
-      "mean_z_delta": -2.324
+      "mean_z_delta": -2.338
     },
     {
       "id": 30736,
@@ -185,11 +185,11 @@
         "characters_vs_characters": -2.64
       },
       "z_deltas": {
-        "plot_vs_plot": -2.401,
-        "characters_vs_characters": -2.154
+        "plot_vs_plot": -2.427,
+        "characters_vs_characters": -2.186
       },
       "mean_delta": -2.645,
-      "mean_z_delta": -2.277
+      "mean_z_delta": -2.306
     }
   ],
   "biggest_anime_upgrades": [
@@ -203,11 +203,11 @@
         "characters_vs_characters": 2.96
       },
       "z_deltas": {
-        "plot_vs_plot": 5.173,
-        "characters_vs_characters": 4.66
+        "plot_vs_plot": 4.945,
+        "characters_vs_characters": 4.46
       },
       "mean_delta": 3.395,
-      "mean_z_delta": 4.917
+      "mean_z_delta": 4.703
     },
     {
       "id": 97298,
@@ -220,12 +220,12 @@
         "pacing_vs_pacing": 3.43
       },
       "z_deltas": {
-        "plot_vs_plot": 4.332,
-        "characters_vs_characters": 4.925,
-        "pacing_vs_pacing": 4.147
+        "plot_vs_plot": 4.113,
+        "characters_vs_characters": 4.707,
+        "pacing_vs_pacing": 3.945
       },
       "mean_delta": 3.377,
-      "mean_z_delta": 4.468
+      "mean_z_delta": 4.255
     },
     {
       "id": 40892,
@@ -237,11 +237,11 @@
         "pacing_vs_pacing": 3.1
       },
       "z_deltas": {
-        "plot_vs_plot": 3.045,
-        "pacing_vs_pacing": 3.315
+        "plot_vs_plot": 2.826,
+        "pacing_vs_pacing": 3.113
       },
       "mean_delta": 2.94,
-      "mean_z_delta": 3.18
+      "mean_z_delta": 2.97
     },
     {
       "id": 93313,
@@ -253,11 +253,11 @@
         "characters_vs_characters": 2.04
       },
       "z_deltas": {
-        "plot_vs_plot": 3.227,
-        "characters_vs_characters": 3.556
+        "plot_vs_plot": 3.056,
+        "characters_vs_characters": 3.385
       },
       "mean_delta": 2.055,
-      "mean_z_delta": 3.391
+      "mean_z_delta": 3.22
     },
     {
       "id": 98544,
@@ -268,10 +268,10 @@
         "characters_vs_characters": 1.92
       },
       "z_deltas": {
-        "characters_vs_characters": 2.886
+        "characters_vs_characters": 2.705
       },
       "mean_delta": 1.92,
-      "mean_z_delta": 2.886
+      "mean_z_delta": 2.705
     },
     {
       "id": "wn_134999",
@@ -283,11 +283,11 @@
         "characters_vs_characters": 0.55
       },
       "z_deltas": {
-        "plot_vs_plot": 3.972,
-        "characters_vs_characters": 2.58
+        "plot_vs_plot": 3.792,
+        "characters_vs_characters": 2.474
       },
       "mean_delta": 1.545,
-      "mean_z_delta": 3.276
+      "mean_z_delta": 3.133
     }
   ]
 }

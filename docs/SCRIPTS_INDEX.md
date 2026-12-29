@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **135** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **137** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (68)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (70)
 
 | Script | Purpose |
 | --- | --- |
@@ -25,6 +25,7 @@ Auto-generated index of **135** top-level Python scripts. Regenerate with `pytho
 | `build_decade_inflation_report.py` | Compute decade-level score inflation across MAL, AniList, Bangumi, AniDB, Filmarks vs Honest CQI. |
 | `build_disagreement_explorer_data.py` | Build compact JSON payload for lazy-loaded DisagreementExplorer.svelte (cuts ~1.29 MB inline HTML from /lab/). |
 | `build_mal_sort_bias_report.py` | Deterministic bias audit comparing MAL page-1 `sort=suggested` vs `sort=newest` |
+| `build_open_dataset_bundle.py` | Prepare an Open Dataset release bundle (`dist_dataset/`) ready for 1-click upload |
 | `build_ranking_sensitivity_matrix.py` | Build Ranking Sensitivity Matrix across Honest CQI lenses (Curator, EB-Shrink, LCB -90%, Critics, Hall of Fame |
 | `build_rating_decay_model.py` | Out-of-Time (OOT) Recency Hype Decay / 2-Year Rating Aging Model (`public/data/rating_decay_report.json`). |
 | `build_rating_timeline_cache.py` | Builds data/rating_timeline_cache.json ('Time Machine') from real timestamped reviews: |
@@ -66,6 +67,7 @@ Auto-generated index of **135** top-level Python scripts. Regenerate with `pytho
 | `run_reaction_cqi_ablation.py` | Full CQI pipeline out-of-fold ablation for MAL 7-bucket reaction weighting schemes. |
 | `run_reading_absa_affine_audit.py` | 5-fold cross-validated affine vs mean-shift calibration audit for Reading Edition |
 | `run_reading_absa_gap_audit.py` | Aspect-level Source vs Anime gap audit (Item 4): |
+| `run_reading_bangumi_absa.py` | Blind 2-model ABSA scorer for Reading Edition titles backed by real Bangumi reader comments |
 | `run_reading_cross_corpus_calibration.py` | Honest cross-corpus calibration audit between Reading Edition 5D ABSA and Anime 5D ABSA |
 | `run_reading_rev_adj_ablation.py` | Zero-leakage empirical ablation testing whether EB-shrunk `rev_adj` (computed strictly |
 | `run_reading_validation_audit.py` | Statistical Validation Audit for Honest CQI — Reading Edition. |
@@ -88,15 +90,16 @@ Auto-generated index of **135** top-level Python scripts. Regenerate with `pytho
 | `run_absa_arbitration.py` | Blind 3rd-model arbitration for high-disagreement ABSA titles (\|Qwen - Gemini\| > 1.5). |
 | `run_affine_absa_cv.py` | Honest 5-fold out-of-fold validation comparing Qwen-only vs raw mean vs mean-shift |
 | `run_all_audits.py` | Parallel DAG runner for the AnimeTop post-build audit & export suite. |
-| `run_reading_bangumi_absa.py` | Blind 2-model ABSA scorer for Reading Edition titles backed by real Bangumi reader comments |
+| `run_bangumi_within_title_audit.py` | True WITHIN-TITLE calibration audit: Bangumi ZH comments ABSA vs MAL/AniList ABSA |
 | `verify_winter_2027_readiness.py` | Pre-flight readiness guard for Winter 2027 (starts 2027-01-15) and Spring 2027 pre-registered baselines. |
 
-## Backfill, Scraping & LLM Pipelines (32)
+## Backfill, Scraping & LLM Pipelines (33)
 
 | Script | Purpose |
 | --- | --- |
 | `backfill_2020s_low_conf.py` | Targeted safe backfill for 2020s low-confidence anime (71 titles = 35% of all low-conf items). |
 | `backfill_reading_bangumi_multi.py` | Polite Bangumi type=1 backfill targeting ALL Reading Edition `manhua` and `manhwa` |
+| `backfill_reading_bangumi_search.py` | Strict, polite Bangumi subject-search backfill (`api.bgm.tv/v0/search/subjects`) |
 | `backfill_reading_gaps.py` | Targeted polite backfill for Reading Edition coverage gaps: |
 | `backfill_reading_mal_ids.py` | Polite Shikimori title-search backfill for Reading Edition entries missing `mal_id` |
 | `backfill_reading_pairs_absa.py` | High-ROI backfill for the 41 adapted Reading↔Anime pairs missing active 5D ABSA |
@@ -128,7 +131,7 @@ Auto-generated index of **135** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (24)
+## Build, Packaging, Export & Utilities (23)
 
 | Script | Purpose |
 | --- | --- |
@@ -138,7 +141,6 @@ Auto-generated index of **135** top-level Python scripts. Regenerate with `pytho
 | `build_clean_candidate_pools.py` | — |
 | `build_era_evolution_report.py` | Build multi-decade historical anime evolution dataset (1970–2026) from catalog_index.json. |
 | `build_historical_reviews_cache.py` | Extract compact per-title MAL historical reviews cache from data/real_mal_reviews.parquet for active candidate |
-| `build_open_dataset_bundle.py` | Prepare an Open Dataset release bundle (`dist_dataset/`) ready for 1-click upload |
 | `build_reading_absa_cache.py` | Blind 2-model ABSA pipeline for Reading Edition (manga, light novels, manhwa, manhua, web novels). |
 | `build_real_reviews_database.py` | Builds authentic data/full_aggregated_reviews.json using STRICTLY REAL MyAnimeList data. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |

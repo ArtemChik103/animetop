@@ -25922,5 +25922,1405 @@
       "characters": 7.0,
       "pacing": null
     }
+  },
+  "110800": {
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 8.5,
+      "pacing": null
+    },
+    "why_loved": "Глубокий сюжет и развитие мира",
+    "main_complaint": "",
+    "why_loved_en": "Deepening plot and world development",
+    "aspects": {
+      "plot": 8.75,
+      "art": null,
+      "worldbuilding": 8.25,
+      "characters": 8.5,
+      "pacing": 8.0
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.5,
+      "pacing": 8.0
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "85364": {
+    "qwen": {
+      "plot": 9.5,
+      "art": 4.0,
+      "worldbuilding": 8.5,
+      "characters": 9.0,
+      "pacing": 3.0
+    },
+    "why_loved": "Отличный сюжет и глубокий разбор героев",
+    "main_complaint": "Качество рисунка оставляет желать лучшего",
+    "why_loved_en": "Excellent plot and deep hero analysis",
+    "aspects": {
+      "plot": 9.5,
+      "art": 5.5,
+      "worldbuilding": 8.5,
+      "characters": 9.0,
+      "pacing": 5.75
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 9.5,
+      "art": 7.0,
+      "worldbuilding": null,
+      "characters": 9.0,
+      "pacing": 8.5
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "130080": {
+    "qwen": {
+      "plot": 6.5,
+      "art": 8.5,
+      "worldbuilding": 7.5,
+      "characters": 8.0,
+      "pacing": null
+    },
+    "why_loved": "Красивые иллюстрации и интересные персонажи",
+    "main_complaint": "Сюжет перегружен искусственными поворотами",
+    "why_loved_en": "Beautiful illustrations and interesting characters",
+    "aspects": {
+      "plot": 6.75,
+      "art": 8.25,
+      "worldbuilding": 7.25,
+      "characters": 7.75,
+      "pacing": 6.5
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 7.0,
+      "art": 8.0,
+      "worldbuilding": 7.0,
+      "characters": 7.5,
+      "pacing": 6.5
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "100755": {
+    "qwen": {
+      "plot": 4.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 5.0,
+      "pacing": 3.5
+    },
+    "why_loved": "Трогательная романтика",
+    "main_complaint": "Слишком медленный и поверхностный сюжет",
+    "why_loved_en": "Touching romance",
+    "aspects": {
+      "plot": 5.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 5.5,
+      "pacing": 4.25
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 5.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 6.0,
+      "pacing": 5.0
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "wn_4639": {
+    "qwen": {
+      "plot": null,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "why_loved": "Комментарии содержат только цитаты из финала, не раскрывая суть произведения.",
+    "main_complaint": "",
+    "why_loved_en": "Comments consist solely of closing quotes without revealing the work's substance.",
+    "aspects": {
+      "plot": null,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": null,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "wn_122943": {
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 6.0,
+      "pacing": null
+    },
+    "why_loved": "Лёгкий юмор и ностальгия",
+    "main_complaint": "Отсутствие ярких персонажей и оригинальности",
+    "why_loved_en": "Light humor and nostalgia",
+    "aspects": {
+      "plot": 6.25,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 6.25,
+      "pacing": 6.0
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 6.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 6.5,
+      "pacing": 6.0
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "wn_156839": {
+    "qwen": {
+      "plot": null,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "why_loved": "Анимация кажется интересной, что побудило читателей искать оригинал.",
+    "main_complaint": "Плагиат оригинального произведения",
+    "why_loved_en": "The anime adaptation is considered interesting, prompting readers to seek the original.",
+    "aspects": {
+      "plot": 4.0,
+      "art": null,
+      "worldbuilding": 4.0,
+      "characters": 4.5,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 4.0,
+      "art": null,
+      "worldbuilding": 4.0,
+      "characters": 4.5,
+      "pacing": null
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "87285": {
+    "qwen": {
+      "plot": 5.5,
+      "art": 8.5,
+      "worldbuilding": 7.5,
+      "characters": 7.0,
+      "pacing": 4.5
+    },
+    "why_loved": "Эпичная развязка и красивое оформление",
+    "main_complaint": "Слишком растянутый сюжет и неудачная новая линия",
+    "why_loved_en": "Epic climax and beautiful artwork",
+    "aspects": {
+      "plot": 6.5,
+      "art": 8.25,
+      "worldbuilding": 7.75,
+      "characters": 7.0,
+      "pacing": 5.5
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 7.5,
+      "art": 8.0,
+      "worldbuilding": 8.0,
+      "characters": 7.0,
+      "pacing": 6.5
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "73605": {
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 8.5,
+      "pacing": 7.0
+    },
+    "why_loved": "小说很好地填补了原作的设定漏洞，故事和勇气主题甚至比漫画更出彩。",
+    "main_complaint": "两卷塞两个敌人体量稍显拥挤，部分战力设定略显勉强。",
+    "why_loved_en": "The novel skillfully fixes original plot holes, with themes of courage that surpass the manga.",
+    "aspects": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 8.25,
+      "characters": 8.25,
+      "pacing": 7.0
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.0,
+      "pacing": 7.0
+    }
+  },
+  "123125": {
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.5,
+      "pacing": null
+    },
+    "why_loved": "精彩的IF线和阵营互换设定，带来了比正片更带感的全新体验。",
+    "main_complaint": "",
+    "why_loved_en": "The fascinating IF storyline and faction swap provide a fresher experience than the main series.",
+    "aspects": {
+      "plot": 8.75,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.5,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": 8.5,
+      "characters": 8.5,
+      "pacing": null
+    }
+  },
+  "80117": {
+    "qwen": {
+      "plot": 5.5,
+      "art": 8.5,
+      "worldbuilding": 6.0,
+      "characters": 6.5,
+      "pacing": 5.0
+    },
+    "why_loved": "拥有有趣的设定和精美的插画，多亏了动画制作才让内容得以升华。",
+    "main_complaint": "原作底子较弱且文笔略显稚嫩，剧情相对平淡如水。",
+    "why_loved_en": "It features interesting concepts and great illustrations, elevated heavily by the anime adaptation.",
+    "aspects": {
+      "plot": 5.75,
+      "art": 8.0,
+      "worldbuilding": 6.5,
+      "characters": 6.5,
+      "pacing": 5.5
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 6.0,
+      "art": 7.5,
+      "worldbuilding": 7.0,
+      "characters": 6.5,
+      "pacing": 6.0
+    }
+  },
+  "102751": {
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": 7.5,
+      "characters": null,
+      "pacing": 6.0
+    },
+    "why_loved": "成功拓展了宏大的世界观，整体写作质量在线。",
+    "main_complaint": "后期剧情有战力崩坏和越来越水的倾向。",
+    "why_loved_en": "It successfully expands the grand world-building with solid writing quality.",
+    "aspects": {
+      "plot": 6.75,
+      "art": null,
+      "worldbuilding": 7.75,
+      "characters": 7.5,
+      "pacing": 6.25
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 7.5,
+      "pacing": 6.5
+    }
+  },
+  "177373": {
+    "qwen": {
+      "plot": null,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "why_loved": "画风超级棒，对画师的喜爱为作品加分不少。",
+    "main_complaint": "Сюжет критикуют за банальность, сводя его к клише «доминирующий президент влюбляется в меня».",
+    "why_loved_en": "The art style is superb, and affection for the artist adds major points to the work.",
+    "aspects": {
+      "plot": 7.0,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 7.5,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 7.0,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 7.5,
+      "pacing": null
+    }
+  },
+  "114427": {
+    "qwen": {
+      "plot": 8.0,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    },
+    "why_loved": "画风绝美且故事温馨治愈，登场人物非常可爱。",
+    "main_complaint": "",
+    "why_loved_en": "The art is breathtaking, the story is warm and cozy, and the characters are adorable.",
+    "aspects": {
+      "plot": 8.0,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 8.25,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 8.0,
+      "art": 9.0,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": null
+    }
+  },
+  "155574": {
+    "qwen": {
+      "plot": 6.5,
+      "art": 5.5,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": 6.0
+    },
+    "why_loved": "作为百合作品设定很甜，互动让人直呼上头。",
+    "main_complaint": "后期剧情处理草率，感情发展拖沓且分镜一般。",
+    "why_loved_en": "As a yuri work, the romance is very sweet and appealing.",
+    "aspects": {
+      "plot": 6.5,
+      "art": 6.25,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": 6.0
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 6.5,
+      "art": 7.0,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": 6.0
+    }
+  },
+  "123606": {
+    "qwen": {
+      "plot": 6.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "why_loved": "在国产漫画中表现亮眼，整体质量相当不错。",
+    "main_complaint": "",
+    "why_loved_en": "It stands out among domestic manhua with quite solid overall quality.",
+    "aspects": {
+      "plot": 6.75,
+      "art": 7.5,
+      "worldbuilding": null,
+      "characters": 7.5,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 7.5,
+      "art": 7.5,
+      "worldbuilding": null,
+      "characters": 7.5,
+      "pacing": null
+    }
+  },
+  "164633": {
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": 5.5,
+      "characters": 8.0,
+      "pacing": null
+    },
+    "why_loved": "Милая и уютная история двойного попадания с прекрасной концовкой.",
+    "main_complaint": "Сеттинг немного хаотичный, а логика порой хромает.",
+    "why_loved_en": "A sweet and cozy double-isekai story with a heartwarming conclusion.",
+    "aspects": {
+      "plot": 6.85,
+      "art": null,
+      "worldbuilding": 6.15,
+      "characters": 7.75,
+      "pacing": 7.0
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 7.2,
+      "art": null,
+      "worldbuilding": 6.8,
+      "characters": 7.5,
+      "pacing": 7.0
+    }
+  },
+  "143956": {
+    "qwen": {
+      "plot": 6.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "why_loved": "Увлекательный и динамичный сюжет, доставляющий чистое удовольствие.",
+    "main_complaint": "Со временем рисунок становится более поверхностным и ленивым.",
+    "why_loved_en": "An engaging and dynamic plot that delivers pure guilty-pleasure fun.",
+    "aspects": {
+      "plot": 6.75,
+      "art": 7.2,
+      "worldbuilding": 7.5,
+      "characters": 7.0,
+      "pacing": 7.0
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 7.5,
+      "art": 7.2,
+      "worldbuilding": 7.5,
+      "characters": 7.0,
+      "pacing": 7.0
+    }
+  },
+  "142161": {
+    "qwen": {
+      "plot": 6.5,
+      "art": 6.0,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": 6.0
+    },
+    "why_loved": "Начало было весьма интересным и забавным с интригующей системой.",
+    "main_complaint": "В дальнейшем сюжет скатывается в однообразные клише и формулы.",
+    "why_loved_en": "The beginning was quite interesting and fun with an intriguing system.",
+    "aspects": {
+      "plot": 6.5,
+      "art": 6.25,
+      "worldbuilding": 6.5,
+      "characters": 6.8,
+      "pacing": 6.1
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 6.5,
+      "art": 6.5,
+      "worldbuilding": 6.5,
+      "characters": 6.8,
+      "pacing": 6.2
+    }
+  },
+  "136499": {
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": 6.0
+    },
+    "why_loved": "Поначалу очень забавный и комичный сюжет с интересной задумкой.",
+    "main_complaint": "К концу повторяющиеся шаблоны и проблемы с балансом сил утомляют.",
+    "why_loved_en": "Initially a very funny and comedic story with an entertaining premise.",
+    "aspects": {
+      "plot": 6.65,
+      "art": 7.0,
+      "worldbuilding": 7.0,
+      "characters": 7.0,
+      "pacing": 6.25
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 6.8,
+      "art": 7.0,
+      "worldbuilding": 7.0,
+      "characters": 7.0,
+      "pacing": 6.5
+    }
+  },
+  "145689": {
+    "qwen": {
+      "plot": 4.5,
+      "art": 6.0,
+      "worldbuilding": null,
+      "characters": 5.0,
+      "pacing": 5.5
+    },
+    "why_loved": "Неплохая рисовка в удачные моменты и быстрый выход глав.",
+    "main_complaint": "Слишком много пустой воды в сюжете и однообразного хвастовства.",
+    "why_loved_en": "Decent art style during its good moments and fast update schedule.",
+    "aspects": {
+      "plot": 5.25,
+      "art": 6.4,
+      "worldbuilding": 6.2,
+      "characters": 5.75,
+      "pacing": 5.75
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 6.0,
+      "art": 6.8,
+      "worldbuilding": 6.2,
+      "characters": 6.5,
+      "pacing": 6.0
+    }
+  },
+  "167372": {
+    "qwen": {
+      "plot": 4.0,
+      "art": 5.0,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "why_loved": "Некоторым читателям кажется динамичным и захватывающим.",
+    "main_complaint": "Слабый сюжет и средняя рисовка, сильное уступает аналогам.",
+    "why_loved_en": "Some readers find it action-packed and entertaining.",
+    "aspects": {
+      "plot": 5.0,
+      "art": 5.6,
+      "worldbuilding": 6.0,
+      "characters": 6.0,
+      "pacing": 6.2
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 6.0,
+      "art": 6.2,
+      "worldbuilding": 6.0,
+      "characters": 6.0,
+      "pacing": 6.2
+    }
+  },
+  "129343": {
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    },
+    "why_loved": "Глубокая и эмоциональная детективная юри-драма, способная растрогать до слез.",
+    "main_complaint": "Криминальная составляющая теряет элемент интриги и скатывается в банальность.",
+    "why_loved_en": "A deep and emotional detective yuri drama capable of bringing readers to tears.",
+    "aspects": {
+      "plot": 7.85,
+      "art": 7.5,
+      "worldbuilding": 7.5,
+      "characters": 8.0,
+      "pacing": 7.5
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 8.2,
+      "art": 7.5,
+      "worldbuilding": 7.5,
+      "characters": 8.0,
+      "pacing": 7.5
+    }
+  },
+  "154526": {
+    "qwen": {
+      "plot": 8.5,
+      "art": 8.5,
+      "worldbuilding": 8.0,
+      "characters": 8.5,
+      "pacing": null
+    },
+    "why_loved": "Выдающийся шедевр отечественной юри-манги с уникальной атмосферой и душой.",
+    "main_complaint": "Некоторые элементы сюжетного построения кажутся не до конца идеальными.",
+    "why_loved_en": "An outstanding masterpiece of domestic yuri manhua with unique atmosphere and soul.",
+    "aspects": {
+      "plot": 8.65,
+      "art": 8.75,
+      "worldbuilding": 8.5,
+      "characters": 8.75,
+      "pacing": 8.5
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 8.8,
+      "art": 9.0,
+      "worldbuilding": 9.0,
+      "characters": 9.0,
+      "pacing": 8.5
+    }
+  },
+  "181982": {
+    "qwen": {
+      "plot": 6.5,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "why_loved": "Отличный корейский стиль рисунка.",
+    "main_complaint": "Сюжет скучен и затянут.",
+    "why_loved_en": "Great Korean-style artwork.",
+    "aspects": {
+      "plot": 5.25,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": 5.0
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 4.0,
+      "art": 8.5,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": 5.0
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "108854": {
+    "qwen": {
+      "plot": 5.5,
+      "art": 8.0,
+      "worldbuilding": 6.0,
+      "characters": 7.0,
+      "pacing": 5.5
+    },
+    "why_loved": "Хороший рисунок и интересный дизайн персонажей.",
+    "main_complaint": "Сюжет плохой, а темп рассказа неудачен.",
+    "why_loved_en": "Nice art and interesting character designs.",
+    "aspects": {
+      "plot": 4.75,
+      "art": 8.0,
+      "worldbuilding": 5.25,
+      "characters": 6.5,
+      "pacing": 5.25
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 4.0,
+      "art": 8.0,
+      "worldbuilding": 4.5,
+      "characters": 6.0,
+      "pacing": 5.0
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "104729": {
+    "qwen": {
+      "plot": null,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.5,
+      "pacing": null
+    },
+    "why_loved": "Милый и очаровательный стиль.",
+    "main_complaint": "Не хватает дальнейшего развития отношений.",
+    "why_loved_en": "Cute and charming art style.",
+    "aspects": {
+      "plot": 5.0,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 8.25,
+      "pacing": 5.5
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 5.0,
+      "art": 8.0,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": 5.5
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "120285": {
+    "qwen": {
+      "plot": 7.5,
+      "art": 7.0,
+      "worldbuilding": 7.5,
+      "characters": 8.0,
+      "pacing": null
+    },
+    "why_loved": "Интересный мир и запоминающиеся персонажи.",
+    "main_complaint": "Качество рисунка иногда падает.",
+    "why_loved_en": "Interesting world and memorable characters.",
+    "aspects": {
+      "plot": 7.25,
+      "art": 7.25,
+      "worldbuilding": 7.75,
+      "characters": 7.75,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 7.0,
+      "art": 7.5,
+      "worldbuilding": 8.0,
+      "characters": 7.5,
+      "pacing": null
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "135257": {
+    "qwen": {
+      "plot": 5.5,
+      "art": null,
+      "worldbuilding": 7.5,
+      "characters": 5.0,
+      "pacing": 6.0
+    },
+    "why_loved": "Подробные медицинские детали.",
+    "main_complaint": "Сюжет скучен, персонажи без особенностей.",
+    "why_loved_en": "Detailed medical knowledge.",
+    "aspects": {
+      "plot": 5.25,
+      "art": null,
+      "worldbuilding": 7.5,
+      "characters": 5.0,
+      "pacing": 6.0
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 5.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 5.0,
+      "pacing": null
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "160564": {
+    "qwen": {
+      "plot": 6.0,
+      "art": 4.5,
+      "worldbuilding": null,
+      "characters": 5.5,
+      "pacing": 4.0
+    },
+    "why_loved": "Иногда сюжет бывает интересным.",
+    "main_complaint": "Слишком медленный темп и плохой стиль рисунка.",
+    "why_loved_en": "Occasionally the story is entertaining.",
+    "aspects": {
+      "plot": 5.5,
+      "art": 4.25,
+      "worldbuilding": null,
+      "characters": 4.75,
+      "pacing": 4.25
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 5.0,
+      "art": 4.0,
+      "worldbuilding": null,
+      "characters": 4.0,
+      "pacing": 4.5
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "145205": {
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": 6.0,
+      "characters": null,
+      "pacing": null
+    },
+    "why_loved": "Увлекательный爽文.",
+    "main_complaint": "Мир слишком полон сверхсил и убийц.",
+    "why_loved_en": "An engaging爽文 (爽快) story.",
+    "aspects": {
+      "plot": 7.25,
+      "art": null,
+      "worldbuilding": 5.25,
+      "characters": null,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": 4.5,
+      "characters": null,
+      "pacing": null
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "145269": {
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "why_loved": "В начале было весело.",
+    "main_complaint": "Позже сюжет стал однообразным.",
+    "why_loved_en": "It was fun at the start.",
+    "aspects": {
+      "plot": 6.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 5.0,
+      "pacing": 5.0
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 5.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 5.0,
+      "pacing": 5.0
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "141581": {
+    "qwen": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "why_loved": "Отлично закрыты все завязки, сюжет завершён на высоте.",
+    "main_complaint": "",
+    "why_loved_en": "All foreshadowed threads are neatly resolved, delivering a strong conclusion.",
+    "aspects": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 9.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "120688": {
+    "qwen": {
+      "plot": 6.5,
+      "art": null,
+      "worldbuilding": 6.0,
+      "characters": 7.0,
+      "pacing": null
+    },
+    "why_loved": "Эпические схватки между культиваторами и супергероями захватывают.",
+    "main_complaint": "Смешанные настройки делают историю несколько запутанной.",
+    "why_loved_en": "Epic battles between cultivators and superheroes are thrilling.",
+    "aspects": {
+      "plot": 6.75,
+      "art": null,
+      "worldbuilding": 6.5,
+      "characters": 7.5,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": 7.0,
+      "characters": 8.0,
+      "pacing": null
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "120313": {
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 7.0,
+      "pacing": 7.0
+    },
+    "why_loved": "Смешные моменты и постоянный драйв делают чтение приятным.",
+    "main_complaint": "Финал оставил большую незавершённость и слабую прощальную сцену.",
+    "why_loved_en": "Humor and constant excitement keep the reading enjoyable.",
+    "aspects": {
+      "plot": 7.75,
+      "art": null,
+      "worldbuilding": 7.5,
+      "characters": 7.0,
+      "pacing": 6.75
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 7.5,
+      "characters": 7.0,
+      "pacing": 6.5
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "160500": {
+    "qwen": {
+      "plot": 5.5,
+      "art": 7.5,
+      "worldbuilding": null,
+      "characters": 5.0,
+      "pacing": 4.5
+    },
+    "why_loved": "Хороший визуальный стиль мехов радует глаз.",
+    "main_complaint": "Сюжет тянет слишком медленно, теряя интерес.",
+    "why_loved_en": "The mecha artwork is visually appealing.",
+    "aspects": {
+      "plot": 5.5,
+      "art": 7.75,
+      "worldbuilding": 6.0,
+      "characters": 5.0,
+      "pacing": 4.75
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 5.5,
+      "art": 8.0,
+      "worldbuilding": 6.0,
+      "characters": null,
+      "pacing": 5.0
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "165063": {
+    "qwen": {
+      "plot": 6.5,
+      "art": 7.5,
+      "worldbuilding": null,
+      "characters": 5.5,
+      "pacing": 6.0
+    },
+    "why_loved": "Умные интриги и красивый арт делают историю интересной.",
+    "main_complaint": "Персонажи плоские, а сюжет предсказуем и скучен.",
+    "why_loved_en": "Smart intrigue and beautiful art make the story engaging.",
+    "aspects": {
+      "plot": 6.75,
+      "art": 7.75,
+      "worldbuilding": 6.0,
+      "characters": 5.5,
+      "pacing": 6.25
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 7.0,
+      "art": 8.0,
+      "worldbuilding": 6.0,
+      "characters": 5.5,
+      "pacing": 6.5
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "119428": {
+    "qwen": {
+      "plot": 5.0,
+      "art": 6.0,
+      "worldbuilding": 7.0,
+      "characters": 5.5,
+      "pacing": 5.0
+    },
+    "why_loved": "Глубокая социальная тематика делает произведение значимым.",
+    "main_complaint": "Качество падает к концу, сюжет и персонажи разочаровывают.",
+    "why_loved_en": "Deep social commentary gives the work significance.",
+    "aspects": {
+      "plot": 6.0,
+      "art": 6.0,
+      "worldbuilding": 7.5,
+      "characters": 5.25,
+      "pacing": 5.0
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 5.0,
+      "pacing": 5.0
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "169585": {
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 8.0,
+      "pacing": null
+    },
+    "why_loved": "Тёплая повседневная романтика создаёт уютную атмосферу.",
+    "main_complaint": "Вторая половина не так сильна, как начало.",
+    "why_loved_en": "Warm everyday romance creates a cozy atmosphere.",
+    "aspects": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": 7.0,
+      "characters": 7.5,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": 7.0,
+      "characters": 7.0,
+      "pacing": null
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "143355": {
+    "qwen": {
+      "plot": 6.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "why_loved": "Лёгкое чтение подходит для проведения времени.",
+    "main_complaint": "Повторяющиеся приёмы делают мангу надоедливой.",
+    "why_loved_en": "Easy reading fits well for passing time.",
+    "aspects": {
+      "plot": 6.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": 6.0
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 6.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": 6.0
+    },
+    "second_model_provider": "openai/gpt-oss-120b"
+  },
+  "145325": {
+    "qwen": {
+      "plot": 4.5,
+      "art": 4.0,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "why_loved": "Комментарии не содержат выраженных положительных оценок.",
+    "main_complaint": "后期剧情逐渐幼稚且设定尴尬，画风也变得丑陋。",
+    "why_loved_en": "The comments do not contain significant positive praise.",
+    "aspects": {
+      "plot": 5.0,
+      "art": 4.5,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 5.5,
+      "art": 5.0,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
+  },
+  "111573": {
+    "qwen": {
+      "plot": null,
+      "art": 5.5,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "why_loved": "Отмечается сильная поддержка или популярность произведения («жёсткий бэкграунд»).",
+    "main_complaint": "画面质量不高且经常崩坏。",
+    "why_loved_en": "The work is noted for having strong backing or popularity.",
+    "aspects": {
+      "plot": null,
+      "art": 5.5,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": null,
+      "art": 5.5,
+      "worldbuilding": null,
+      "characters": null,
+      "pacing": null
+    }
+  },
+  "105674": {
+    "qwen": {
+      "plot": 8.5,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 7.5,
+      "pacing": 8.0
+    },
+    "why_loved": "脑洞大开搞笑又解压，男主装逼打脸剧情看得很爽。",
+    "main_complaint": "后期受和谐与删减影响导致内容平庸。",
+    "why_loved_en": "Highly imaginative, funny, and satisfying, with entertaining face-slapping tropes.",
+    "aspects": {
+      "plot": 8.25,
+      "art": null,
+      "worldbuilding": 7.5,
+      "characters": 7.5,
+      "pacing": 8.25
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "review_source": "bangumi_comments",
+    "gemini": {
+      "plot": 8.0,
+      "art": null,
+      "worldbuilding": 7.5,
+      "characters": 7.5,
+      "pacing": 8.5
+    }
   }
 }

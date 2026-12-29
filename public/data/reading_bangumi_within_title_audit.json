@@ -1,0 +1,424 @@
+{
+  "schema": "reading_bangumi_within_title_audit_v1",
+  "n_pairs": 40,
+  "stopped_reason": "completed",
+  "within_title_shift_bgm_minus_mal_al": -0.584,
+  "ci95_shift": [
+    -0.826,
+    -0.332
+  ],
+  "spearman_bgm_vs_mal_al_absa": 0.5414,
+  "spearman_bgm_absa_vs_bgm_score": 0.6034,
+  "oof_mae": {
+    "raw": 0.802,
+    "mean_shift": 0.646,
+    "affine": 0.626
+  },
+  "by_axis_shift": {
+    "plot": {
+      "n": 40,
+      "mean_shift": -0.624
+    },
+    "art": {
+      "n": 17,
+      "mean_shift": -0.6
+    },
+    "worldbuilding": {
+      "n": 28,
+      "mean_shift": -0.559
+    },
+    "characters": {
+      "n": 40,
+      "mean_shift": -0.539
+    },
+    "pacing": {
+      "n": 34,
+      "mean_shift": -0.501
+    }
+  },
+  "by_category_shift": {
+    "manga": {
+      "n": 8,
+      "mean_shift": -0.707
+    },
+    "light_novel": {
+      "n": 8,
+      "mean_shift": -0.75
+    },
+    "manhwa": {
+      "n": 8,
+      "mean_shift": -0.281
+    },
+    "manhua": {
+      "n": 8,
+      "mean_shift": -0.745
+    },
+    "web_novel": {
+      "n": 8,
+      "mean_shift": -0.435
+    }
+  },
+  "recommendation": "APPLY_SHIFT_ALIGNMENT",
+  "pairs": [
+    {
+      "id": "105778",
+      "cat": "manga",
+      "en": "Chainsaw Man",
+      "bgm_absa": 7.75,
+      "mal_al_absa": 7.87,
+      "diff_bgm_minus_mal": -0.12,
+      "bgm_score": 7.9
+    },
+    {
+      "id": "146983",
+      "cat": "manga",
+      "en": "Goodbye, Eri",
+      "bgm_absa": 8.5,
+      "mal_al_absa": 8.713,
+      "diff_bgm_minus_mal": -0.213,
+      "bgm_score": 8.1
+    },
+    {
+      "id": "136807",
+      "cat": "manga",
+      "en": "Look Back",
+      "bgm_absa": 8.5,
+      "mal_al_absa": 9.312,
+      "diff_bgm_minus_mal": -0.812,
+      "bgm_score": 8.1
+    },
+    {
+      "id": "53390",
+      "cat": "manga",
+      "en": "Attack on Titan",
+      "bgm_absa": 7.4,
+      "mal_al_absa": 8.3,
+      "diff_bgm_minus_mal": -0.9,
+      "bgm_score": 7.4
+    },
+    {
+      "id": "31706",
+      "cat": "manga",
+      "en": "JoJo's Bizarre Adventure: Part 7–Steel Ball Run",
+      "bgm_absa": 8.4,
+      "mal_al_absa": 9.25,
+      "diff_bgm_minus_mal": -0.85,
+      "bgm_score": 9.1
+    },
+    {
+      "id": "30002",
+      "cat": "manga",
+      "en": "Berserk",
+      "bgm_absa": 9.0,
+      "mal_al_absa": 9.06,
+      "diff_bgm_minus_mal": -0.06,
+      "bgm_score": 9.3
+    },
+    {
+      "id": "118586",
+      "cat": "manga",
+      "en": "Frieren: Beyond Journey’s End",
+      "bgm_absa": 6.9,
+      "mal_al_absa": 8.85,
+      "diff_bgm_minus_mal": -1.95,
+      "bgm_score": 8.0
+    },
+    {
+      "id": "124139",
+      "cat": "manga",
+      "en": "Orb: On the Movements of the Earth",
+      "bgm_absa": 8.5,
+      "mal_al_absa": 9.25,
+      "diff_bgm_minus_mal": -0.75,
+      "bgm_score": 8.2
+    },
+    {
+      "id": "85470",
+      "cat": "light_novel",
+      "en": "Mushoku Tensei: Jobless Reincarnation",
+      "bgm_absa": 8.062,
+      "mal_al_absa": 8.312,
+      "diff_bgm_minus_mal": -0.25,
+      "bgm_score": 8.2
+    },
+    {
+      "id": "70171",
+      "cat": "light_novel",
+      "en": "My Youth Romantic Comedy Is Wrong, As I Expected",
+      "bgm_absa": 7.917,
+      "mal_al_absa": 8.167,
+      "diff_bgm_minus_mal": -0.25,
+      "bgm_score": 8.2
+    },
+    {
+      "id": "135276",
+      "cat": "light_novel",
+      "en": "Too Many Losing Heroines!",
+      "bgm_absa": 7.5,
+      "mal_al_absa": 7.75,
+      "diff_bgm_minus_mal": -0.25,
+      "bgm_score": 7.9
+    },
+    {
+      "id": "98361",
+      "cat": "light_novel",
+      "en": "Three Days of Happiness",
+      "bgm_absa": 7.833,
+      "mal_al_absa": 8.938,
+      "diff_bgm_minus_mal": -1.104,
+      "bgm_score": 7.6
+    },
+    {
+      "id": "113533",
+      "cat": "light_novel",
+      "en": "The Angel Next Door Spoils Me Rotten",
+      "bgm_absa": 6.833,
+      "mal_al_absa": 8.25,
+      "diff_bgm_minus_mal": -1.417,
+      "bgm_score": 7.0
+    },
+    {
+      "id": "42854",
+      "cat": "light_novel",
+      "en": "A Certain Magical Index",
+      "bgm_absa": 8.125,
+      "mal_al_absa": 8.812,
+      "diff_bgm_minus_mal": -0.688,
+      "bgm_score": 7.6
+    },
+    {
+      "id": "39115",
+      "cat": "light_novel",
+      "en": "Spice & Wolf",
+      "bgm_absa": 8.312,
+      "mal_al_absa": 8.8,
+      "diff_bgm_minus_mal": -0.488,
+      "bgm_score": 8.4
+    },
+    {
+      "id": "117853",
+      "cat": "light_novel",
+      "en": "The Tunnel to Summer, the Exit of Goodbyes",
+      "bgm_absa": 7.2,
+      "mal_al_absa": 8.75,
+      "diff_bgm_minus_mal": -1.55,
+      "bgm_score": 6.9
+    },
+    {
+      "id": "105398",
+      "cat": "manhwa",
+      "en": "Solo Leveling",
+      "bgm_absa": 6.77,
+      "mal_al_absa": 6.85,
+      "diff_bgm_minus_mal": -0.08,
+      "bgm_score": 6.5
+    },
+    {
+      "id": "172619",
+      "cat": "manhwa",
+      "en": "The Extra’s Academy Survival Guide",
+      "bgm_absa": 7.61,
+      "mal_al_absa": 7.45,
+      "diff_bgm_minus_mal": 0.16,
+      "bgm_score": 7.8
+    },
+    {
+      "id": "104677",
+      "cat": "manhwa",
+      "en": "Her Tale of Shim Chong",
+      "bgm_absa": 7.44,
+      "mal_al_absa": 8.4,
+      "diff_bgm_minus_mal": -0.96,
+      "bgm_score": 7.8
+    },
+    {
+      "id": "155471",
+      "cat": "manhwa",
+      "en": "I Love Amy",
+      "bgm_absa": 7.7,
+      "mal_al_absa": 7.75,
+      "diff_bgm_minus_mal": -0.05,
+      "bgm_score": 7.6
+    },
+    {
+      "id": "140407",
+      "cat": "manhwa",
+      "en": "The Greatest Estate Developer",
+      "bgm_absa": 8.1,
+      "mal_al_absa": 8.85,
+      "diff_bgm_minus_mal": -0.75,
+      "bgm_score": 7.9
+    },
+    {
+      "id": "110720",
+      "cat": "manhwa",
+      "en": "Getting to Know Grace",
+      "bgm_absa": 7.39,
+      "mal_al_absa": 8.562,
+      "diff_bgm_minus_mal": -1.172,
+      "bgm_score": 7.1
+    },
+    {
+      "id": "128067",
+      "cat": "manhwa",
+      "en": "SSS-Class Revival Hunter",
+      "bgm_absa": 8.22,
+      "mal_al_absa": 8.5,
+      "diff_bgm_minus_mal": -0.28,
+      "bgm_score": 7.2
+    },
+    {
+      "id": "85143",
+      "cat": "manhwa",
+      "en": "Tower of God",
+      "bgm_absa": 7.38,
+      "mal_al_absa": 6.5,
+      "diff_bgm_minus_mal": 0.88,
+      "bgm_score": 6.8
+    },
+    {
+      "id": "102796",
+      "cat": "manhua",
+      "en": "Blades of the Guardians",
+      "bgm_absa": 8.5,
+      "mal_al_absa": 8.2,
+      "diff_bgm_minus_mal": 0.3,
+      "bgm_score": 7.7
+    },
+    {
+      "id": "31320",
+      "cat": "manhua",
+      "en": "The Ravages of Time",
+      "bgm_absa": 7.75,
+      "mal_al_absa": 10.0,
+      "diff_bgm_minus_mal": -2.25,
+      "bgm_score": 8.2
+    },
+    {
+      "id": "85446",
+      "cat": "manhua",
+      "en": "Soul Land",
+      "bgm_absa": 7.25,
+      "mal_al_absa": 7.05,
+      "diff_bgm_minus_mal": 0.2,
+      "bgm_score": 6.0
+    },
+    {
+      "id": "146267",
+      "cat": "manhua",
+      "en": "My Wife Is from a thousand Years ago",
+      "bgm_absa": 7.167,
+      "mal_al_absa": 8.438,
+      "diff_bgm_minus_mal": -1.271,
+      "bgm_score": 7.3
+    },
+    {
+      "id": "98808",
+      "cat": "manhua",
+      "en": "Kuai Ba Wo Ge Dai Zou",
+      "bgm_absa": 7.062,
+      "mal_al_absa": 8.125,
+      "diff_bgm_minus_mal": -1.062,
+      "bgm_score": 6.8
+    },
+    {
+      "id": "108050",
+      "cat": "manhua",
+      "en": "Reverend Insanity",
+      "bgm_absa": 8.562,
+      "mal_al_absa": 8.5,
+      "diff_bgm_minus_mal": 0.062,
+      "bgm_score": 7.4
+    },
+    {
+      "id": "108152",
+      "cat": "manhua",
+      "en": "Release that Witch",
+      "bgm_absa": 6.812,
+      "mal_al_absa": 7.438,
+      "diff_bgm_minus_mal": -0.625,
+      "bgm_score": 7.0
+    },
+    {
+      "id": "101563",
+      "cat": "manhua",
+      "en": "Grandmaster of Demonic Cultivation: Mo Dao Zu Shi",
+      "bgm_absa": 8.188,
+      "mal_al_absa": 9.5,
+      "diff_bgm_minus_mal": -1.312,
+      "bgm_score": 6.7
+    },
+    {
+      "id": "wn_116479",
+      "cat": "web_novel",
+      "en": "Shinsekai yori",
+      "bgm_absa": 8.3,
+      "mal_al_absa": 8.938,
+      "diff_bgm_minus_mal": -0.637,
+      "bgm_score": 9.0
+    },
+    {
+      "id": "wn_6978",
+      "cat": "web_novel",
+      "en": "Ginga Eiyuu Densetsu",
+      "bgm_absa": 8.113,
+      "mal_al_absa": 9.25,
+      "diff_bgm_minus_mal": -1.137,
+      "bgm_score": 9.0
+    },
+    {
+      "id": "wn_117077",
+      "cat": "web_novel",
+      "en": "Kimi no Suizou wo Tabetai",
+      "bgm_absa": 6.75,
+      "mal_al_absa": 8.25,
+      "diff_bgm_minus_mal": -1.5,
+      "bgm_score": 7.5
+    },
+    {
+      "id": "wn_134181",
+      "cat": "web_novel",
+      "en": "Yojouhan Shinwa Taikei",
+      "bgm_absa": 7.812,
+      "mal_al_absa": 8.0,
+      "diff_bgm_minus_mal": -0.188,
+      "bgm_score": 8.0
+    },
+    {
+      "id": "wn_162032",
+      "cat": "web_novel",
+      "en": "Guimi Zhi Zhu",
+      "bgm_absa": 8.238,
+      "mal_al_absa": 9.75,
+      "diff_bgm_minus_mal": -1.512,
+      "bgm_score": 8.0
+    },
+    {
+      "id": "wn_120455",
+      "cat": "web_novel",
+      "en": "Quanzhi Gaoshou",
+      "bgm_absa": 7.912,
+      "mal_al_absa": 9.188,
+      "diff_bgm_minus_mal": -1.275,
+      "bgm_score": 7.8
+    },
+    {
+      "id": "wn_121781",
+      "cat": "web_novel",
+      "en": "Shousetsu Kimi no Na wa.",
+      "bgm_absa": 8.05,
+      "mal_al_absa": 6.188,
+      "diff_bgm_minus_mal": 1.862,
+      "bgm_score": 7.3
+    },
+    {
+      "id": "wn_119991",
+      "cat": "web_novel",
+      "en": "Goth: Wristcut Jiken",
+      "bgm_absa": 7.467,
+      "mal_al_absa": 6.562,
+      "diff_bgm_minus_mal": 0.904,
+      "bgm_score": 7.7
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 <script>
   import { onMount, untrack } from 'svelte';
   import { handleImageError } from '../utils/imageFallback.js';
+  import { loadReadingText, mergeReadingText } from '../utils/readingLiteLoader.js';
 
   let { initialItems = [], manifest = null, lang = 'ru', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
@@ -35,6 +36,7 @@
 
   onMount(async () => {
     const total = Number(manifest?.total_titles || 0);
+    const textPromise = loadReadingText(basePrefix);
     if (items.length < total) {
       try {
         const res = await fetch(`${basePrefix}/data/reading_lite.json`);
@@ -45,6 +47,10 @@
       } catch {
         // ignore fetch error
       }
+    }
+    const textMap = await textPromise;
+    if (textMap && Object.keys(textMap).length > 0) {
+      items = mergeReadingText(items, textMap);
     }
   });
 
@@ -237,7 +243,7 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
-              {#each it.observed_platforms || [] as pk (pk)}
+              {#each it.observed_platforms || Object.keys(it.platform_scores || {}) as pk (pk)}
                 {@const pScore = getPlatScore(it, pk)}
                 {#if pScore !== null}
                   <span class="rounded bg-slate-950 border border-slate-700/80 px-1.5 py-0.5 text-slate-300">
@@ -249,6 +255,12 @@
                 <span class="rounded border border-emerald-700/50 bg-emerald-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
                   {isEn ? 'Reviewed' : 'С отзывами'}
                 </span>
+                {#if it.ars === 'bgm' || it.absa_review_source === 'bangumi_comments'}
+                  <span
+                    class="rounded border border-amber-700/60 bg-amber-950/45 px-1.5 py-0.5 text-[10px] font-bold text-amber-300"
+                    title={isEn ? 'Scored from real Bangumi ZH reader comments' : 'Оценка по реальным комментариям Bangumi (ZH)'}
+                  >ZH</span>
+                {/if}
               {/if}
             </div>
 

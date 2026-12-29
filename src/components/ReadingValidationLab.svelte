@@ -1,5 +1,5 @@
 <script>
-  let { readingValidation = null, ebVsCurator = null, lang = 'ru', basePrefix = '' } = $props();
+  let { readingValidation = null, ebVsCurator = null, bangumiAudit = null, bangumiWithinTitle = null, lang = 'ru', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
 </script>
 
@@ -116,6 +116,70 @@
           </div>
         </div>
       </div>
+
+      {#if bangumiAudit || bangumiWithinTitle}
+        {@const bgmN = bangumiAudit?.bangumi_entries_total ?? 0}
+        {@const bgmRhoQg = bangumiAudit?.inter_model_2m?.spearman_rho ?? null}
+        {@const bgmMae = bangumiAudit?.inter_model_2m?.mae ?? null}
+        {@const bgmRhoScore = bangumiAudit?.external_validity?.spearman_vs_bgm_score ?? null}
+        {@const rawShift = bangumiAudit?.mean_aspect_score?.raw_shift_bgm_minus_base ?? null}
+        <div id="bangumi-zh-audit" class="rounded-xl border border-amber-700/50 bg-amber-950/20 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                {isEn ? 'Bangumi Comments (ZH) Blind 2-Model ABSA & Within-Title Shift' : 'Bangumi (ZH): слепой 2-модельный ABSA и внутритайтловый сдвиг'}
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">
+                {isEn
+                  ? 'Zero score anchoring. Separates true ZH reviewer harshness from catalog-composition differences on the exact same titles.'
+                  : 'Без передачи оценок в LLM. Отделяет реальную строгость ZH-читателей от разницы состава каталогов на одних и тех же тайтлах.'}
+              </p>
+            </div>
+            {#if bangumiWithinTitle?.recommendation}
+              <span class="rounded-lg border px-2.5 py-1 font-mono text-[10px] font-bold {bangumiWithinTitle.recommendation === 'APPLY_SHIFT_ALIGNMENT' ? 'border-emerald-500/50 bg-emerald-950/60 text-emerald-300' : 'border-amber-500/50 bg-amber-950/60 text-amber-200'}">
+                {bangumiWithinTitle.recommendation === 'APPLY_SHIFT_ALIGNMENT'
+                  ? (isEn ? 'SHIFT ALIGN RECOMMENDED' : 'РЕКОМЕНДОВАН СДВИГ')
+                  : (isEn ? 'KEEP ZH DOMAIN TAG' : 'ОСТАВИТЬ МЕТКУ ZH')}
+              </span>
+            {/if}
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 font-mono text-xs">
+            {#if bangumiAudit}
+              <div class="rounded-lg border border-slate-800 bg-slate-950/80 p-2.5">
+                <div class="text-[10px] text-slate-400">{isEn ? 'Bangumi ZH ABSA' : 'Тайтлов Bangumi ZH'}</div>
+                <div class="text-base font-black text-amber-300">{bgmN}</div>
+                <div class="text-[10px] text-slate-400">{bgmRhoQg != null ? `ρ(Q,G)=${bgmRhoQg}` : '—'}{bgmMae != null ? ` • MAE=${bgmMae}` : ''}</div>
+              </div>
+              <div class="rounded-lg border border-slate-800 bg-slate-950/80 p-2.5">
+                <div class="text-[10px] text-slate-400">{isEn ? 'External ρ vs BGM' : 'Валидность ρ vs BGM'}</div>
+                <div class="text-base font-black text-emerald-300">{bgmRhoScore != null ? bgmRhoScore : '—'}</div>
+                <div class="text-[10px] text-slate-400">{rawShift != null ? `${isEn ? 'Cross-set Δ' : 'Межвыб. Δ'}=${rawShift}` : 'ZH comments'}</div>
+              </div>
+            {/if}
+            {#if bangumiWithinTitle?.n_pairs > 0}
+              <div class="rounded-lg border border-slate-800 bg-slate-950/80 p-2.5">
+                <div class="text-[10px] text-slate-400">{isEn ? 'Within-Title Shift' : 'Внутритайтл. сдвиг'}</div>
+                <div class="text-base font-black text-cyan-300">
+                  {bangumiWithinTitle.within_title_shift_bgm_minus_mal_al > 0 ? '+' : ''}{bangumiWithinTitle.within_title_shift_bgm_minus_mal_al}
+                </div>
+                <div class="text-[10px] text-slate-400">
+                  CI95 [{bangumiWithinTitle.ci95_shift?.[0]}, {bangumiWithinTitle.ci95_shift?.[1]}] • n={bangumiWithinTitle.n_pairs}
+                </div>
+              </div>
+              <div class="rounded-lg border border-slate-800 bg-slate-950/80 p-2.5">
+                <div class="text-[10px] text-slate-400">{isEn ? '5-Fold OOF MAE' : '5-Fold OOF MAE'}</div>
+                <div class="text-[11px] font-bold text-white leading-snug pt-0.5">
+                  raw {bangumiWithinTitle.oof_mae?.raw ?? '—'} → shift {bangumiWithinTitle.oof_mae?.mean_shift ?? '—'} → aff {bangumiWithinTitle.oof_mae?.affine ?? '—'}
+                </div>
+                <div class="text-[10px] text-slate-400">
+                  ρ(BGM,MAL)={bangumiWithinTitle.spearman_bgm_vs_mal_al_absa ?? '—'}
+                </div>
+              </div>
+            {/if}
+          </div>
+        </div>
+      {/if}
     </section>
   {/if}
 </div>

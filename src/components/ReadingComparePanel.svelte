@@ -197,7 +197,7 @@
               {/if}
             </div>
             <div class="text-[10px] text-slate-400">
-              {(it.observed_platforms || []).join(' + ')}
+              {(it.observed_platforms || Object.keys(it.platform_scores || {})).join(' + ')}
               {#if it.anime_adaptation?.cqi_rank != null} • {isEn ? 'Anime' : 'Аниме'} {Number(it.anime_adaptation.cqi_rank).toFixed(2)}{/if}
             </div>
             {#if it.aspects}

@@ -172,7 +172,7 @@ def main() -> None:
             bgm.pop(k, None)
         raw["bangumi"] = bgm
         tmp = RAW_PATH.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         tmp.replace(RAW_PATH)
 
     report = {

@@ -1,0 +1,96 @@
+---
+import { resolvePosterUrl } from '../utils/imageFallback.js';
+
+interface Props {
+  mid: string;
+  enTitle: string;
+  cqiRank: number;
+  basePrefix: string;
+  lp: string;
+  isEn: boolean;
+  hasStaticEmbed: boolean;
+  embedUrl: string;
+  badgeUrl: string;
+  siteOrigin: string;
+  similarTitles: Array<any>;
+  readNextPicks: Array<any>;
+  svgFallbackDataUri: string;
+}
+
+const {
+  mid,
+  cqiRank,
+  basePrefix,
+  lp,
+  isEn,
+  hasStaticEmbed,
+  embedUrl,
+  badgeUrl,
+  siteOrigin,
+  similarTitles,
+  readNextPicks,
+  svgFallbackDataUri,
+} = Astro.props;
+---
+
+<section class="border-t border-slate-800 pt-5 space-y-2.5">
+  <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">{isEn ? (hasStaticEmbed ? 'Embed Card / SVG Badge' : 'SVG Badge for README') : (hasStaticEmbed ? 'Встроить карточку / SVG-бейдж' : 'SVG-бейдж для README')}</h2>
+  <div class={`grid grid-cols-1 ${hasStaticEmbed ? 'md:grid-cols-2' : ''} gap-3 text-[11px] font-mono`}>
+    {hasStaticEmbed && (
+      <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5 overflow-x-auto">
+        <div class="text-slate-400 font-sans text-[10px] uppercase font-bold">HTML Embed (iframe)</div>
+        <code class="block text-indigo-300 whitespace-nowrap">{`<iframe src="${embedUrl}" width="460" height="128" style="border:0;border-radius:16px" loading="lazy"></iframe>`}</code>
+      </div>
+    )}
+    <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5 overflow-x-auto">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-slate-400 font-sans text-[10px] uppercase font-bold">Markdown SVG Badge</span>
+        <img src={`${basePrefix}/badge/${mid}.svg`} alt={`Honest CQI ${cqiRank.toFixed(2)}`} height="20" class="h-5" />
+      </div>
+      <code class="block text-emerald-300 whitespace-nowrap">{`[![Honest CQI](${badgeUrl})](${siteOrigin}${basePrefix}${lp}/anime/${mid}/)`}</code>
+    </div>
+  </div>
+</section>
+
+{similarTitles.length > 0 && (
+  <section class="ad-sec">
+    <h2 class="text-sm font-bold uppercase tracking-wider text-indigo-300">{isEn ? 'Similar by 5D Profile & Genres' : 'Похожие по 5D-профилю и жанрам'}</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+      {similarTitles.map((sim: any) => {
+        const sResPoster = resolvePosterUrl(String(sim.poster || ''), basePrefix, import.meta.env.PROD);
+        return (
+          <a href={`${basePrefix}${lp}/anime/${sim.mal_id || sim.id}/`} class="ad-sim">
+            {sResPoster && <img src={sResPoster} alt={sim.en} width="44" height="62" loading="lazy" class="ad-thumb" referrerpolicy="no-referrer" onerror={`this.onerror=null;this.src="${svgFallbackDataUri}"`} />}
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-slate-100 truncate">{sim.en}</div>
+              <div class="flex items-center gap-1.5 text-[10px] font-mono mt-0.5">
+                <span class="text-emerald-300 font-bold">{sim._matchPct}%</span>
+                <span class="text-indigo-300">CQI {Number(sim.cqi_rank ?? sim.cqi ?? 0).toFixed(2)}</span>
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+)}
+
+{readNextPicks.length > 0 && (
+  <section class="ad-sec">
+    <h2 class="text-sm font-bold uppercase tracking-wider text-amber-300">{isEn ? 'What to Read Next (Reading Edition)' : 'Если понравилось это аниме — что почитать (Reading Edition)'}</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      {readNextPicks.map((rd: any) => (
+        <a href={`${basePrefix}${lp}/reading/${rd.id}/`} class="ad-rd">
+          {rd.poster && <img src={`${basePrefix}${rd.poster}`} alt={rd.en} width="44" height="62" loading="lazy" class="ad-thumb" />}
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-slate-100 truncate">{isEn ? rd.en : (rd.ru || rd.en)}</div>
+            <div class="flex items-center gap-1.5 text-[10px] font-mono mt-0.5">
+              <span class="text-amber-300 uppercase">{rd.reading_category}</span>
+              <span class="text-emerald-300 font-bold">CQI {Number(rd.cqi_rank ?? rd.cqi ?? 0).toFixed(2)}</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
