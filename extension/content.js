@@ -440,11 +440,13 @@
       : '';
     const rawWhy = activeLang === 'en' ? (row.why_en || row.why || '') : (row.why || row.why_en || '');
     const whyHtml = rawWhy ? `<div class="why">${esc(String(rawWhy).slice(0, 140))}</div>` : '';
+    const rawMc = activeLang === 'en' ? (row.mc_en || '') : (row.mc_en || '');
+    const mcHtml = rawMc ? `<div class="why" style="border-left-color:#fb7185;color:#fecdd3;margin-top:4px">${esc(activeLang === 'en' ? 'Flaw: ' : 'Минус: ')}${esc(String(rawMc).slice(0, 140))}</div>` : '';
     return `
       <div class="top"><span class="brand" style="color:#fbbf24">Reading CQI · ${esc(row.cat || 'manga')}</span>${methLink}</div>
       <div class="row"><span class="score" style="color:#34d399">${cqi}</span></div>
       <div class="meta">${meta.join(' • ')}</div>
-      ${rxHtml}${aspHtml}${whyHtml}
+      ${rxHtml}${aspHtml}${whyHtml}${mcHtml}
     `;
   }
 

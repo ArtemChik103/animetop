@@ -39,6 +39,7 @@ import ArbitrationExplorer from './ArbitrationExplorer.svelte';
 import RankingSensitivityPanel from './RankingSensitivityPanel.svelte';
 import RankTrajectoryChart from './RankTrajectoryChart.svelte';
 import ResearchExportBar from './ResearchExportBar.svelte';
+import LabResearchAccordions from './LabResearchAccordions.astro';
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -84,17 +85,6 @@ try {
 }
 
 const daysToWinter2027 = Math.max(0, Math.ceil((Date.UTC(2027, 0, 15) - Date.now()) / 86_400_000));
-
-function chartPoints(rows: Array<any>, yKey: string, minY: number, maxY: number, w = 420, h = 150): string {
-  if (!rows.length) return '';
-  return rows
-    .map((r, i) => {
-      const x = rows.length === 1 ? w / 2 : 34 + (i / (rows.length - 1)) * (w - 58);
-      const y = h - 24 - ((Number(r[yKey]) - minY) / Math.max(0.01, maxY - minY)) * (h - 44);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(' ');
-}
 
 const ciRows = [
   { label: `All (n=${fullAll.sample_size || '?'}) • West+Rev vs West avg`, b: fullAll.bootstrap_2000?.west_plus_rev_vs_west_avg },
@@ -239,232 +229,24 @@ const ciRows = [
         </div>
       </details>
 
-      <details class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden">
-        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
-          <span>{isEn ? 'Reading Reaction Weights & MAL Sort Bias' : 'Веса реакций Reading и смещение сортировки MAL'}</span>
-          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
-        </summary>
-        <div class="px-4 pb-5 pt-1 space-y-6">
-    <!-- Reading Reaction Weights & Sort Bias Audits -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="v133-reading-audits">
-      <div class="rounded-2xl border border-cyan-800/50 bg-slate-900/90 p-5 shadow-xl space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-black text-cyan-300">
-            {isEn ? `Reading Reaction Weights (n=${readingRx.n_titles_evaluated})` : `Веса реакций MAL на Reading (n=${readingRx.n_titles_evaluated})`}
-          </h2>
-          <a href={`${basePrefix}${lp}/methodology/#reactions`} class="text-[11px] font-mono text-cyan-300 hover:underline">?</a>
-        </div>
-        <p class="text-xs text-slate-400">
-          {isEn
-            ? `${readingRx.n_reviews_with_reactions} reviews with reactions (${readingRx.n_funny_dominated_reviews} funny-dominated). Independent Eastern consensus check (Bangumi / MangaDex):`
-            : `${readingRx.n_reviews_with_reactions} рецензий с реакциями (${readingRx.n_funny_dominated_reviews} мем-доминирующих). Проверка к Bangumi / MangaDex:`}
-        </p>
-        <div class="space-y-1.5 font-mono text-[11px]">
-          {(readingRx.schemes || []).map((s: any) => (
-            <div class="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/75 px-3 py-1.5">
-              <span class={s.id === readingRx.best_scheme_east ? 'text-emerald-300 font-bold' : s.id === 'funny_only' ? 'text-rose-300' : 'text-slate-200'}>{s.id}</span>
-              <span class="shrink-0">ρ_east <strong>{Number(s.spearman_vs_east_z).toFixed(4)}</strong> · ρ_mal {Number(s.spearman_vs_mal).toFixed(4)}</span>
-            </div>
-          ))}
-        </div>
-        <div class="rounded-lg border border-slate-800 bg-slate-950/80 px-3 py-2 font-mono text-[10px] text-slate-300 space-y-0.5">
-          <div class="text-slate-400">
-            {isEn ? 'Reading review-lift check (2000× boot, EB k=10):' : 'Проверка вклада рецензий Reading (2000× boot, EB k=10):'}{' '}
-            <strong class="text-amber-300">{readingRevAbl.decision}</strong>
-          </div>
-          <div>
-            EB Δρ = {readingRevAbl.mal_plus_rev_eb_vs_mal.delta_rho >= 0 ? '+' : ''}{readingRevAbl.mal_plus_rev_eb_vs_mal.delta_rho} [{readingRevAbl.mal_plus_rev_eb_vs_mal.ci95_low}, {readingRevAbl.mal_plus_rev_eb_vs_mal.ci95_high}] · P={readingRevAbl.mal_plus_rev_eb_vs_mal.p_greater_than_zero}
-          </div>
-        </div>
-      </div>
-
-      <div class="rounded-2xl border border-indigo-800/50 bg-slate-900/90 p-5 shadow-xl space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-black text-indigo-300">
-            {isEn ? `Reading ABSA: 5-Fold Affine CV (n=${readingAffine.n_paired_titles})` : `Reading ABSA: 5-fold Affine CV (n=${readingAffine.n_paired_titles})`}
-          </h2>
-          <span class="rounded border border-emerald-700/60 bg-emerald-950/40 px-2 py-0.5 font-mono text-[11px] text-emerald-300">ρ = {readingAffine.overall_spearman}</span>
-        </div>
-        <p class="text-xs text-slate-400">
-          {isEn
-            ? `Unlike anime (bias −0.47), Qwen and Gemini on Reading Edition are already aligned (bias ${readingAffine.overall_bias_gemini_minus_qwen >= 0 ? '+' : ''}${readingAffine.overall_bias_gemini_minus_qwen}).`
-            : `В отличие от аниме (bias −0.47), на Reading Edition модели Qwen и Gemini уже почти выровнены (bias ${readingAffine.overall_bias_gemini_minus_qwen >= 0 ? '+' : ''}${readingAffine.overall_bias_gemini_minus_qwen}).`}
-        </p>
-        <div class="grid grid-cols-3 gap-2 font-mono text-center text-xs">
-          <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5"><div class="text-[10px] text-slate-400">Raw MAE</div><div class="text-emerald-400 font-black">{readingAffine.oof_mae.raw}</div></div>
-          <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5"><div class="text-[10px] text-slate-400">Shift MAE</div><div class="text-amber-300 font-bold">{readingAffine.oof_mae.mean_shift}</div></div>
-          <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5"><div class="text-[10px] text-slate-400">Affine MAE</div><div class="text-rose-300 font-bold">{readingAffine.oof_mae.affine}</div></div>
-        </div>
-        {readingBias && (
-          <div class="rounded-lg border border-amber-800/40 bg-amber-950/20 px-3 py-2 font-mono text-[11px] text-amber-200">
-            {isEn ? 'Reading sort=suggested vs newest' : 'Reading sort=suggested vs newest'} (n={readingBias.n_paired_capped_titles}): std {readingBias.suggested.std_vs_mal} → {readingBias.newest.std_vs_mal} ({readingBias.std_reduction_pct}%)
-          </div>
-        )}
-      </div>
-    </section>
-
-    <!-- MAL Sort Bias -->
-    <section class="rounded-2xl border border-amber-800/50 bg-slate-900/90 p-5 shadow-xl space-y-3" id="v130-audits">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-black text-amber-300">
-          {isEn ? `MAL Sort Bias: suggested vs newest (n=${malSortBias.n_paired_capped_titles})` : `Смещение MAL: suggested vs newest (n=${malSortBias.n_paired_capped_titles})`}
-        </h2>
-        <div class="flex items-center gap-2">
-          <span class="rounded border border-emerald-700/60 bg-emerald-950/40 px-2 py-0.5 font-mono text-[11px] text-emerald-300">std {malSortBias.std_reduction_pct}%</span>
-          <a href={`${basePrefix}${lp}/methodology/#sort-bias`} class="text-[11px] font-mono text-amber-300 hover:underline">{isEn ? 'Explainer →' : 'Разбор →'}</a>
-        </div>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 font-mono text-[11px]">
-        {(malSortBias.spotlight_examples || []).map((ex: any) => (
-          <div class="flex flex-col gap-0.5 rounded-lg border border-slate-800 bg-slate-950/75 px-3 py-2">
-            <span class="font-sans text-slate-200 truncate font-semibold">{ex.en}</span>
-            <span class="text-[10px]">MAL {ex.mal_score} · <span class="text-rose-400">sug {ex.suggested_mean}</span> → <span class="text-emerald-300">new {ex.newest_mean}</span></span>
-          </div>
-        ))}
-      </div>
-    </section>
-        </div>
-      </details>
-
-      <details class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden">
-        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
-          <span>{isEn ? 'Pareto Curves, 95% Bootstrap CIs & 5-Year Survival' : 'Pareto-графики, 95% bootstrap ДИ и 5-летняя выживаемость'}</span>
-          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
-        </summary>
-        <div class="px-4 pb-5 pt-1 space-y-6">
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 shadow-xl space-y-3">
-        <h2 class="text-base font-black text-indigo-300">{isEn ? 'Pareto: review multiplier' : 'Pareto: множитель рецензий'} (<code class="font-mono text-emerald-300">rev_multiplier</code>)</h2>
-        <svg viewBox="0 0 420 150" class="w-full h-40 overflow-visible" role="img" aria-label="Pareto curve for review multiplier">
-          <line x1="34" y1="126" x2="400" y2="126" stroke="#334155" stroke-width="1" />
-          <polyline fill="none" stroke="#34d399" stroke-width="3" stroke-linejoin="round" points={chartPoints(revSweep, 'holdout_spearman_west_plus_rev', 0.45, 0.55)} />
-          {revSweep.map((r: any, i: number) => {
-            const x = 34 + (i / Math.max(1, revSweep.length - 1)) * 362;
-            const y = 126 - ((r.holdout_spearman_west_plus_rev - 0.45) / 0.10) * 106;
-            const isPeak = r.rev_multiplier === 1.0;
-            return (<g><circle cx={x} cy={y} r={isPeak ? 6 : 4} fill={isPeak ? '#fbbf24' : '#34d399'} stroke="#0f172a" stroke-width="2" /><text x={x} y={y - 10} text-anchor="middle" fill={isPeak ? '#fbbf24' : '#cbd5e1'} font-size="10" font-family="monospace">{Number(r.holdout_spearman_west_plus_rev).toFixed(3)}</text><text x={x} y="142" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">{r.rev_multiplier}×</text></g>);
-          })}
-        </svg>
-      </div>
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 shadow-xl space-y-3">
-        <h2 class="text-base font-black text-purple-300">{isEn ? 'Pareto: editorial cap' : 'Pareto: потолок редакционных добавок'} (<code class="font-mono text-purple-200">C_max</code>)</h2>
-        <svg viewBox="0 0 420 150" class="w-full h-40 overflow-visible" role="img" aria-label="Pareto curve for C_max">
-          <line x1="34" y1="126" x2="400" y2="126" stroke="#334155" stroke-width="1" />
-          <polyline fill="none" stroke="#818cf8" stroke-width="3" stroke-linejoin="round" points={chartPoints(cmaxSweep, 'holdout_spearman_no_east_leakage', 0.42, 0.52)} />
-          {cmaxSweep.map((r: any, i: number) => {
-            const x = 34 + (i / Math.max(1, cmaxSweep.length - 1)) * 362;
-            const y = 126 - ((r.holdout_spearman_no_east_leakage - 0.42) / 0.10) * 106;
-            const isCur = r.c_max === 0.36;
-            return (<g><circle cx={x} cy={y} r={isCur ? 6 : 4} fill={isCur ? '#fbbf24' : '#818cf8'} stroke="#0f172a" stroke-width="2" /><text x={x} y={y - 10} text-anchor="middle" fill={isCur ? '#fbbf24' : '#cbd5e1'} font-size="10" font-family="monospace">{Number(r.holdout_spearman_no_east_leakage).toFixed(3)}</text><text x={x} y="142" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">{r.c_max}</text></g>);
-          })}
-        </svg>
-      </div>
-    </section>
-
-    <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
-      <h2 class="text-lg font-black text-white">{isEn ? '95% Confidence Intervals Δρ (2000× Paired Bootstrap)' : '95% доверительные интервалы Δρ (2000× парный bootstrap)'}</h2>
-      <div class="space-y-3">
-        {ciRows.map((row) => {
-          const b = row.b!;
-          const minX = -0.18;
-          const maxX = 0.08;
-          const toPct = (v: number) => Math.max(0, Math.min(100, ((v - minX) / (maxX - minX)) * 100));
-          const barColor = b.delta_rho >= 0 ? (b.significant_at_95 ? 'bg-emerald-400' : 'bg-cyan-400') : 'bg-rose-400';
-          return (
-            <div class="space-y-1">
-              <div class="flex flex-wrap justify-between gap-2 text-xs">
-                <span class="font-semibold text-slate-200">{row.label}</span>
-                <span class="font-mono text-slate-300">{b.delta_rho >= 0 ? '+' : ''}{b.delta_rho.toFixed(4)} [{b.ci95_low.toFixed(3)}, {b.ci95_high.toFixed(3)}] • P(&gt;0)={b.p_greater_than_zero.toFixed(3)}</span>
-              </div>
-              <div class="relative h-5 rounded bg-slate-950 border border-slate-800">
-                <div class="absolute top-0 bottom-0 w-px bg-slate-500" style={`left:${toPct(0)}%`} />
-                <div class={`absolute top-2 h-1 rounded ${barColor}`} style={`left:${toPct(b.ci95_low)}%;width:${Math.max(0.6, toPct(b.ci95_high) - toPct(b.ci95_low))}%`} />
-                <div class={`absolute top-1 w-3 h-3 rounded-full -ml-1.5 border border-slate-950 ${barColor}`} style={`left:${toPct(b.delta_rho)}%`} />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </section>
-
-    {surv.sample_size && (
-      <section class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-lg font-black text-white">{isEn ? `5-Year Rating Survival (non-Eastern axis, N = ${surv.sample_size})` : `5-летняя выживаемость оценок (не-восточная ось, N = ${surv.sample_size})`}</h2>
-          <a href={`${basePrefix}${lp}/methodology/#eb-survival`} class="text-xs font-mono text-emerald-300 hover:underline">{isEn ? 'Why EB? →' : 'Почему EB? →'}</a>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-center">
-          {[
-            ['mal + rev_adj', surv.spearman_vs_late_mean?.mal_plus_rev_adj, 'text-emerald-400'],
-            ['rev_adj_raw', surv.spearman_vs_late_mean?.rev_adj_raw, 'text-teal-300'],
-            ['mal_score', surv.spearman_vs_late_mean?.mal_score, 'text-slate-300'],
-            ['rev_adj (EB)', surv.spearman_vs_late_mean?.rev_adj, 'text-amber-300'],
-            ['passion_adj', surv.spearman_vs_late_mean?.passion_adj, 'text-cyan-400'],
-            ['peak_adj', surv.spearman_vs_late_mean?.peak_adj, 'text-rose-400'],
-          ].filter(([, val]) => val != null).map(([lbl, val, cls]) => (
-            <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
-              <div class="text-[10px] uppercase text-slate-400">{lbl}</div>
-              <div class={`text-2xl font-black mt-1 ${cls}`}>{Number(val ?? 0) >= 0 ? '+' : ''}{Number(val ?? 0).toFixed(3)}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-    )}
-        </div>
-      </details>
-
-      <details class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden">
-        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
-          <span>{isEn ? 'Blind ABSA Audit & Inter-Model Agreement Summary' : 'Сводка слепого аудита ABSA и согласия моделей'}</span>
-          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
-        </summary>
-        <div class="px-4 pb-5 pt-1 space-y-6">
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="rounded-2xl border border-cyan-800/50 bg-slate-900/85 p-5 shadow-xl space-y-3">
-        <h2 class="text-base font-black text-cyan-300">{isEn ? `Blind ABSA Audit (N = ${absaAudit.v2_matched_in_catalog})` : `Слепой аудит ABSA (N = ${absaAudit.v2_matched_in_catalog})`}</h2>
-        <div class="grid grid-cols-3 gap-2 text-center font-mono text-xs">
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5"><div class="text-[10px] text-slate-400 uppercase">{isEn ? 'vs reviews' : 'к отзывам'}</div><div class="text-lg font-black text-emerald-400">+{absaAudit.correlations.spearman_absa_vs_rev_adj}</div></div>
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5"><div class="text-[10px] text-slate-400 uppercase">vs CQI</div><div class="text-lg font-black text-indigo-300">+{absaAudit.correlations.spearman_absa_vs_cqi_rank}</div></div>
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5"><div class="text-[10px] text-slate-400 uppercase">vs MAL</div><div class="text-lg font-black text-slate-300">+{absaAudit.correlations.spearman_absa_vs_mal}</div></div>
-        </div>
-      </div>
-
-      <div class="rounded-2xl border border-amber-800/50 bg-slate-900/85 p-5 shadow-xl space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-base font-black text-amber-300">{isEn ? 'Winter 2027 Forecast Tracker (t0)' : 'Трекер прогнозов Зимы 2027 (t0)'}</h2>
-          <span class="rounded bg-amber-500/20 border border-amber-500/30 px-2 py-0.5 text-[10px] font-mono font-bold text-amber-200">{winterEval.status === 'pending_airing' ? (isEn ? 'awaiting premiere' : 'ожидание эфира') : winterEval.status}</span>
-        </div>
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 font-mono text-[11px] space-y-1">
-          <div class="flex justify-between"><span class="text-slate-400">{isEn ? 'Frozen date:' : 'Дата заморозки:'}</span><span class="text-white">{winterEval.frozen_at}</span></div>
-          <div class="flex justify-between"><span class="text-slate-400">{isEn ? 'Predictions locked:' : 'Зафиксировано:'}</span><span class="text-emerald-400 font-bold">{winterEval.predicted_titles} t0 / {winterEval.v2_predicted_titles || winterV2?.items?.length || 0} v2</span></div>
-          <div class="flex justify-between"><span class="text-slate-400">{isEn ? 'History snapshots:' : 'Снимков истории:'}</span><span class="text-cyan-300">{rankHist.weeks_count} {isEn ? 'week(s)' : 'нед.'}</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="rounded-2xl border border-indigo-800/50 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base sm:text-lg font-black text-indigo-300">
-          {isEn ? `Inter-Model Blind ABSA: Qwen vs Gemini (N = ${interModel.sample_matched})` : `Межмодельная проверка ABSA: Qwen vs Gemini (N = ${interModel.sample_matched})`}
-        </h2>
-        <div class="flex gap-2 font-mono text-xs shrink-0">
-          <span class="rounded-lg bg-emerald-950/70 border border-emerald-700/50 px-2.5 py-1 text-emerald-300 font-bold">ρ = {interModel.composite.spearman_rho}</span>
-          <span class="rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1 text-slate-200">ICC = {interModel.composite.icc_2_1}</span>
-          <span class="rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1 text-amber-300">MAE = {interModel.composite.mae}</span>
-        </div>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-[11px] font-mono text-center">
-        {Object.entries(interModel.axes || {}).map(([ax, st]: [string, any]) => (
-          <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 space-y-1">
-            <div class="text-[10px] uppercase text-slate-400 font-bold">{ax} (n={st.n})</div>
-            <div class="text-lg font-black text-emerald-400">ρ {st.spearman_rho.toFixed(3)}</div>
-            <div class="text-[10px] text-cyan-300">ICC {st.icc_2_1.toFixed(3)} • MAE {st.mae.toFixed(2)}</div>
-          </div>
-        ))}
-      </div>
-    </section>
-        </div>
-      </details>
+      <LabResearchAccordions
+        {readingRx}
+        {readingRevAbl}
+        {readingAffine}
+        {readingBias}
+        {malSortBias}
+        {revSweep}
+        {cmaxSweep}
+        {ciRows}
+        {surv}
+        {absaAudit}
+        {winterEval}
+        {winterV2}
+        {rankHist}
+        {interModel}
+        {lang}
+        {basePrefix}
+      />
 
       <details id="conformal-audit" class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden scroll-mt-20">
         <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">

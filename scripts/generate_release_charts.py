@@ -37,7 +37,7 @@ def _base_canvas(tag: str, title: str, subtitle: str, accent: tuple[int, int, in
         t_font = _font(t_size, True)
     draw.text((64, 98), title, font=t_font, fill=(248, 250, 252))
     draw.text((64, 152), subtitle, font=_font(22), fill=(148, 163, 184))
-    draw.text((64, 608), "AnimeTop Honest CQI v1.46  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
+    draw.text((64, 608), "AnimeTop Honest CQI v1.47  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
     return img, draw
 
 

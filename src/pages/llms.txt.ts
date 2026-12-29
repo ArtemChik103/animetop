@@ -39,8 +39,8 @@ export async function GET() {
   - West+Rev vs West avg: delta_rho=${westBoot.delta_rho}, 95% CI [${westBoot.ci95_low}, ${westBoot.ci95_high}], P(>0)=${westBoot.p_greater_than_zero}
   - MAL+Rev vs MAL: delta_rho=${malBoot.delta_rho}, 95% CI [${malBoot.ci95_low}, ${malBoot.ci95_high}], P(>0)=${malBoot.p_greater_than_zero}
 - 5-year rating survival: N=${oot.five_year_survival_validation?.sample_size}, rev_adj rho=${oot.five_year_survival_validation?.spearman_vs_late_mean?.rev_adj} vs mal rho=${oot.five_year_survival_validation?.spearman_vs_late_mean?.mal_score}
-- Studio Adaptation Index: ${(adaptIdx as any).total_paired_works ?? 0} paired Reading->Anime works, global mean ΔCQI=${(adaptIdx as any).global_mean_delta_cqi ?? 'n/a'}
-- OOT 2-Year Rating Decay Model: N=${(decayReport as any).total_eligible_titles ?? 0} (OOT=${(decayReport as any).oot_test_size ?? 0}), RMSE=${decayM.ridge_rmse ?? 'n/a'} vs zero=${decayM.zero_baseline_rmse ?? 'n/a'}, rho=${decayM.ridge_spearman_rho ?? 'n/a'}
+- Studio Adaptation Index: ${(adaptIdx as any).total_paired_works ?? 0} paired Reading->Anime works (${(adaptIdx as any).franchise_dedup_pairs ?? 0} franchise-dedup), global mean ΔCQI=${(adaptIdx as any).global_mean_delta_cqi ?? 'n/a'}
+- OOT 2–4Y Rating Decay Model (clean 2006–2019): N=${(decayReport as any).total_eligible_titles ?? 0} (OOT=${(decayReport as any).oot_test_size ?? 0}), RMSE=${decayM.ridge_rmse ?? 'n/a'} vs zero=${decayM.zero_baseline_rmse ?? 'n/a'}, rho=${decayM.ridge_spearman_rho ?? 'n/a'} (centered rho=${decayM.centered_spearman_rho ?? 'n/a'})
 - Decade Score Inflation report: ${(decadeInf as any).decades?.length ?? 7} decades (1960s–2020s)
 
 ## Key Pages & Machine-Readable Endpoints

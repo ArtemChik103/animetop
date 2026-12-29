@@ -10,9 +10,11 @@ test('v1.39.0 ships 3M arbitration lookup and UI integration in modal & Lab', ()
     assert.ok(key in first, `Missing key ${key} in absa_arbitration_lookup entry`);
   }
   const modal = readFileSync('src/components/modal/ModalOverviewTab.svelte', 'utf8');
+  const astroCfg = readFileSync('astro.config.mjs', 'utf8');
   const panel = readFileSync('src/components/ConformalReliabilityPanel.svelte', 'utf8');
   const lab = readFileSync('src/components/LabPage.astro', 'utf8');
-  assert.ok(modal.includes('absa_arbitration_lookup.json'));
+  assert.ok(astroCfg.includes('absa_arbitration_lookup.json'));
+  assert.ok(modal.includes('arb_3m'));
   assert.ok(modal.includes('3M Arbitration:'));
   assert.ok(lab.includes('absa_arbitration_report.json'));
   assert.ok(panel.includes('selectedNominal'));

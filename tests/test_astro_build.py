@@ -78,8 +78,15 @@ def test_astro_dist_contains_formula_modal():
     all_js_content = "\n".join(open(p, encoding="utf-8", errors="ignore").read() for p in js_files)
     assert "Honest CQI" in all_js_content
     assert "onOpenFormula" in all_js_content
-    # Ensure secondary views/modals are code-split out of the monolithic entry
+    # Ensure secondary views/modals are code-split out of the monolithic entry and stay slim
     assert len(js_files) >= 5, f"Expected lazy code-split chunks in dist/_astro, found {len(js_files)}"
+    modal_chunks = [p for p in js_files if os.path.basename(p).startswith("AnimeModal")]
+    assert modal_chunks, "AnimeModal*.js chunk missing in dist/_astro"
+    for mp in modal_chunks:
+        sz = os.path.getsize(mp)
+        assert sz < 180_000, f"AnimeModal chunk bloated to {sz} bytes (expected < 180 KB after lazy API split)"
+    oversized = [(os.path.basename(p), os.path.getsize(p)) for p in js_files if os.path.getsize(p) >= 180_000]
+    assert not oversized, f"Oversized JS chunks in dist/_astro (>=180 KB): {oversized}"
 
 
 def test_astro_dist_contains_honest_cqi_features():
@@ -255,7 +262,7 @@ def test_static_seo_anime_pages_generated():
     home_html = open(os.path.join(dist_dir, "index.html"), encoding="utf-8").read()
     assert 'rel="canonical"' in home_html and 'property="og:url"' in home_html and 'hreflang="en"' in home_html
     sm = open(os.path.join(dist_dir, "sitemap.xml"), encoding="utf-8").read()
-    for path_seg in ("/en/", "/catalog/", "/en/catalog/", "/reading/", "/en/reading/", "/dna/", "/en/dna/", "/winter-2027/", "/en/winter-2027/", "/insights/", "/en/insights/", "/franchises/", "/creators/", "/lab/", "/versus/", "/tierlist/", "/explore/", "/developers/", "/privacy/", "/en/privacy/", "/llms.txt", "/anime/820/", "/en/anime/820/"):
+    for path_seg in ("/en/", "/catalog/", "/en/catalog/", "/reading/", "/en/reading/", "/reading/30002/", "/retro-2026/", "/en/retro-2026/", "/dna/", "/en/dna/", "/winter-2027/", "/en/winter-2027/", "/insights/", "/en/insights/", "/franchises/", "/creators/", "/lab/", "/versus/", "/tierlist/", "/explore/", "/developers/", "/privacy/", "/en/privacy/", "/anime/820/", "/en/anime/820/"):
         assert path_seg in sm, f"{path_seg} missing from sitemap.xml"
     # Ensure zero dead .jpg poster refs and zero double base prefixes in built HTML/JS/JSON
     import re

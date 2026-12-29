@@ -116,6 +116,9 @@ def main() -> None:
     east_obj = json.loads((api_dir / "east-lookup.json").read_text(encoding="utf-8"))
     d820_obj = json.loads((api_dir / "anime" / "820.json").read_text(encoding="utf-8"))
     d9253_obj = json.loads((api_dir / "anime" / "9253.json").read_text(encoding="utf-8"))
+    arb_obj = json.loads((api_dir / "absa-arbitration-lookup.json").read_text(encoding="utf-8")) if (api_dir / "absa-arbitration-lookup.json").exists() else {}
+    decay_obj = (json.loads((api_dir / "rating-decay-report.json").read_text(encoding="utf-8")).get("by_mal_id") or {}) if (api_dir / "rating-decay-report.json").exists() else {}
+    read_obj = json.loads((DIST_DIR / "data" / "reading_lookup.json").read_text(encoding="utf-8")) if (DIST_DIR / "data" / "reading_lookup.json").exists() else {"mal": {}, "anilist": {}, "mangadex": {}}
     poster_b64 = base64.b64encode((DIST_DIR / "posters" / "820.webp").read_bytes()).decode("ascii")
     ext_js = EXT_SCRIPT.read_text(encoding="utf-8")
     mal_html = _build_mal_mock_html().replace("__POSTER_URL__", f"data:image/webp;base64,{poster_b64}")
@@ -125,7 +128,7 @@ def main() -> None:
       runtime: {{
         sendMessage: async (msg) => {{
           if (msg.type === 'GET_CQI_DATA') {{
-            return {{ ok: true, enabled: true, preset: 'c', lookup: {json.dumps(lookup_obj)}, alLookup: {json.dumps(al_obj)}, eastLookup: {json.dumps(east_obj)} }};
+            return {{ ok: true, enabled: true, preset: 'c', lang: 'en', lookup: {json.dumps(lookup_obj)}, alLookup: {json.dumps(al_obj)}, eastLookup: {json.dumps(east_obj)}, readingLookup: {json.dumps(read_obj)}, arbLookup: {json.dumps(arb_obj)}, decayLookup: {json.dumps(decay_obj)} }};
           }}
           if (msg.type === 'GET_DETAIL') {{
             const det = _details[String(msg.malId)] || _details["820"];

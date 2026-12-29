@@ -35,9 +35,9 @@ test('v1.31.0 ships /methodology/ RU+EN, Reading hover tooltip v2.9.0, and fresh
   assert.match(mp, /malSortBias/);
   assert.match(mp, /reactionWeights/);
   assert.match(mp, /bombing/);
-  const astroCfg = fs.readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf-8');
-  assert.match(astroCfg, /\/methodology\//);
-  assert.match(astroCfg, /\/en\/methodology\//);
+  const sitemapSrc = fs.readFileSync(path.join(ROOT, 'src/pages/sitemap.xml.ts'), 'utf-8');
+  assert.match(sitemapSrc, /\/methodology\//);
+  assert.match(sitemapSrc, /\/en\/methodology\//);
 
   for (const rel of ['extension/content.js', 'extension/animetop-honest-cqi.user.js']) {
     assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf-8'), /buildReadingTooltipHtml/);
@@ -49,6 +49,6 @@ test('v1.31.0 ships /methodology/ RU+EN, Reading hover tooltip v2.9.0, and fresh
 
   const zips = fs.readdirSync(ROOT).filter((n) => n.endsWith('.zip')).sort();
   if (zips.length > 0) {
-    assert.deepEqual(zips, ['animetop-extension-firefox-v2.15.0.zip', 'animetop-extension-v2.15.0.zip']);
+    assert.deepEqual(zips, ['animetop-extension-firefox-v2.16.0.zip', 'animetop-extension-v2.16.0.zip']);
   }
 });

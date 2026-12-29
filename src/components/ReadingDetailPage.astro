@@ -17,13 +17,32 @@ if (!_gR.__animetopActiveIds) {
   const lpPath = path.resolve('public/data/catalog_lite.json');
   const arr = fs.existsSync(lpPath) ? JSON.parse(fs.readFileSync(lpPath, 'utf-8')) : [];
   _gR.__animetopActiveIds = new Set((arr as any[]).map((x) => String(x.mal_id || x.id)));
+  const sMap: Record<string, string> = {};
+  for (const x of arr as any[]) {
+    if (x.studio) sMap[String(x.mal_id || x.id)] = String(x.studio);
+  }
+  _gR.__animetopStudioByMal = sMap;
+  const idxPath = path.resolve('public/data/studio_adaptation_index.json');
+  const aMap: Record<string, { name: string; n: number; uplift: number }> = {};
+  if (fs.existsSync(idxPath)) {
+    const sDoc = JSON.parse(fs.readFileSync(idxPath, 'utf-8'));
+    for (const row of (sDoc.studios_franchise_dedup || sDoc.studios || [])) {
+      const k = String(row.name || '').trim().toLowerCase();
+      if (k) aMap[k] = { name: String(row.name), n: Number(row.n || 0), uplift: Number(row.eb_uplift_vs_avg || 0) };
+    }
+  }
+  _gR.__animetopStudioAdaptDedup = aMap;
 }
 const ACTIVE_ANIME_IDS = _gR.__animetopActiveIds as Set<string>;
+const STUDIO_BY_MAL = _gR.__animetopStudioByMal as Record<string, string>;
+const STUDIO_ADAPT_MAP = _gR.__animetopStudioAdaptDedup as Record<string, { name: string; n: number; uplift: number }>;
 
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 const posterSrc = item.poster ? `${basePrefix}${item.poster}` : '';
 const adapt = item.anime_adaptation;
 const adaptHasLocalPage = Boolean(adapt?.mal_id && ACTIVE_ANIME_IDS.has(String(adapt.mal_id)));
+const adaptStudioName = adapt?.mal_id ? (STUDIO_BY_MAL[String(adapt.mal_id)] || '') : '';
+const adaptStudioStat = adaptStudioName ? (STUDIO_ADAPT_MAP[adaptStudioName.trim().toLowerCase()] || null) : null;
 const platEntries = Object.entries(item.platforms || {}).filter(([, v]: [string, any]) => v && Number(v.score) > 0);
 const primaryTitle = isEn ? item.en : (item.ru || item.en);
 const secondaryTitle = isEn ? '' : (item.ru && item.ru !== item.en ? item.en : '');
@@ -169,6 +188,18 @@ const numLocale = isEn ? 'en-US' : 'ru-RU';
                 </div>
               </div>
             </div>
+          </a>
+        )}
+        {adapt && adaptStudioStat && (
+          <a
+            href={`${basePrefix}${lp}/retro-2026/#studio-adaptation-index`}
+            class="inline-flex flex-wrap items-center gap-2 rounded-xl border border-purple-700/50 bg-purple-950/35 hover:bg-purple-900/45 px-3 py-1.5 text-[11px] font-mono text-purple-200 transition"
+          >
+            <span>{isEn ? 'Studio Adaptation Index:' : 'Индекс экранизаций студии:'} <strong>{adaptStudioStat.name}</strong></span>
+            <span class={adaptStudioStat.uplift >= 0 ? 'text-emerald-300 font-bold' : 'text-rose-300 font-bold'}>
+              {adaptStudioStat.uplift >= 0 ? '+' : ''}{adaptStudioStat.uplift.toFixed(3)} EB (n={adaptStudioStat.n})
+            </span>
+            <span class="text-purple-300">→</span>
           </a>
         )}
 

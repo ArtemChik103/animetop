@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.15.0
-// @description  Honest CQI v2.15 overlay: 2–4Y decay forecast, main_complaint_en hover, 2026 Retro link, popup quick search, 3M Arb quiz, conf90 & Sort Bias.
+// @version      2.16.0
+// @description  Honest CQI v2.16 overlay: Reading main_complaint_en hover, 2–4Y decay forecast, 2026 Retro link, popup quick search, 3M Arb quiz, conf90 & Sort Bias.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -490,11 +490,13 @@
       : '';
     const rawWhy = activeLang === 'en' ? (row.why_en || row.why || '') : (row.why || row.why_en || '');
     const whyHtml = rawWhy ? `<div class="why">${esc(String(rawWhy).slice(0, 140))}</div>` : '';
+    const rawMc = activeLang === 'en' ? (row.mc_en || '') : (row.mc_en || '');
+    const mcHtml = rawMc ? `<div class="why" style="border-left-color:#fb7185;color:#fecdd3;margin-top:4px">${esc(activeLang === 'en' ? 'Flaw: ' : 'Минус: ')}${esc(String(rawMc).slice(0, 140))}</div>` : '';
     return `
       <div class="top"><span class="brand" style="color:#fbbf24">Reading CQI · ${esc(row.cat || 'manga')}</span>${methLink}</div>
       <div class="row"><span class="score" style="color:#34d399">${cqi}</span></div>
       <div class="meta">${meta.join(' • ')}</div>
-      ${rxHtml}${aspHtml}${whyHtml}
+      ${rxHtml}${aspHtml}${whyHtml}${mcHtml}
     `;
   }
 

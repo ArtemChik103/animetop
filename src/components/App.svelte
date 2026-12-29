@@ -181,7 +181,7 @@
 
   function hydrateModalDetail(item) {
     const mid = String(item?.mal_id || item?.id || '');
-    if (!mid || (item?.shap && item?.multicultural_quotes)) return;
+    if (!mid || item?._detailHydrated) return;
     fetch(`${basePrefix}/api/v1/anime/${mid}.json`)
       .then((r) => (r.ok ? r.json() : null))
       .then((detail) => {
@@ -191,6 +191,7 @@
         const merged = {
           ...inspectedAnime,
           ...detail,
+          _detailHydrated: true,
           // Preserve collection-scoped rank and Kemeny rank so seasonal audits don't get overwritten by global values
           rank: inspectedAnime.rank ?? detail.rank,
           kemeny_rank: inspectedAnime.kemeny_rank ?? detail.kemeny_rank,

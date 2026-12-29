@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Retro2026Panel from './Retro2026Panel.svelte';
+import Retro2026ShareBar from './Retro2026ShareBar.svelte';
 import RatingDecayPanel from './RatingDecayPanel.svelte';
 import StudioAdaptationPanel from './StudioAdaptationPanel.svelte';
 import retro2026 from '../../public/data/retro_2026_report.json';
@@ -51,6 +52,7 @@ const dec1990 = (decadeInf.rows || []).find((r: any) => r.decade === '1990s');
           ? 'Everything observed across all four 2026 seasons before Winter 2027 opens — calibrated with five platforms, review retention, and blind two-model ABSA.'
           : 'Сводка всех четырёх сезонов 2026 года перед стартом Зимы 2027 — по пяти платформам, честным отзывам и слепому ансамблю из двух LLM.'}
       </p>
+      <Retro2026ShareBar client:load report={retro2026} {dec2020} {dec1990} {lang} {basePrefix} />
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 font-mono">
         <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-3">
           <div class="text-[10px] text-slate-400 uppercase">{isEn ? 'Ranked 2026' : 'Тайтлов 2026'}</div>

@@ -2,47 +2,26 @@
   import ShapWaterfall from '../ShapWaterfall.svelte';
   import { computeSimilarTitles } from '../../utils/watchlist.js';
   import { handleImageError } from '../../utils/imageFallback.js';
-  import arbitrationLookup from '../../../public/data/absa_arbitration_lookup.json';
-  import prosConsEnMap from '../../../data/pros_cons_en_cache.json';
-  import ratingDecay from '../../../public/data/rating_decay_report.json';
-  import studioAdaptDoc from '../../../public/data/studio_adaptation_index.json';
 
   let { anime, animeList = [], lang = 'ru', onSelectAnime = null } = $props();
   let similarTitles = $derived.by(() => computeSimilarTitles(anime, animeList, 6));
   let whyLovedText = $derived(lang === 'en' ? (anime.why_loved_en || anime.why_loved) : anime.why_loved);
   let complaintText = $derived(lang === 'en' ? (anime.main_complaint_en || anime.main_complaint) : anime.main_complaint);
   let prosList = $derived.by(() => {
-    if (lang === 'en') {
-      const mid = String(anime?.mal_id || anime?.id || '');
-      const cached = /** @type {Record<string, any>} */ (prosConsEnMap)[mid]?.pros_en;
-      if (Array.isArray(anime.pros_en) && anime.pros_en.length) return anime.pros_en;
-      if (Array.isArray(cached) && cached.length) return cached;
+    if (lang === 'en' && Array.isArray(anime.pros_en) && anime.pros_en.length) {
+      return anime.pros_en;
     }
     return anime.pros?.length ? anime.pros : [lang === 'en' ? 'No structured pros extracted yet' : 'Нет выделенных плюсов'];
   });
   let consList = $derived.by(() => {
-    if (lang === 'en') {
-      const mid = String(anime?.mal_id || anime?.id || '');
-      const cached = /** @type {Record<string, any>} */ (prosConsEnMap)[mid]?.cons_en;
-      if (Array.isArray(anime.cons_en) && anime.cons_en.length) return anime.cons_en;
-      if (Array.isArray(cached) && cached.length) return cached;
+    if (lang === 'en' && Array.isArray(anime.cons_en) && anime.cons_en.length) {
+      return anime.cons_en;
     }
     return anime.cons?.length ? anime.cons : [lang === 'en' ? 'No structured flaws extracted yet' : 'Нет выделенных минусов'];
   });
-  let arbEntry = $derived.by(() => {
-    const mid = String(anime?.mal_id || anime?.id || '');
-    return /** @type {Record<string, any>} */ (arbitrationLookup)[mid] || null;
-  });
-  let decayEntry = $derived.by(() => {
-    const mid = String(anime?.mal_id || anime?.id || '');
-    return /** @type {Record<string, any>} */ (ratingDecay?.by_mal_id || {})[mid] || null;
-  });
-  let studioAdaptEntry = $derived.by(() => {
-    const st = String(anime?.studio || '').trim().toLowerCase();
-    if (!st) return null;
-    const rows = studioAdaptDoc?.studios_franchise_dedup || studioAdaptDoc?.studios || [];
-    return rows.find((r) => String(r.name || '').toLowerCase() === st) || null;
-  });
+  let arbEntry = $derived(anime?.arb_3m || null);
+  let decayEntry = $derived(anime?.decay_2_4y || null);
+  let studioAdaptEntry = $derived(anime?.studio_adapt || null);
 </script>
 
 <div class="space-y-6">

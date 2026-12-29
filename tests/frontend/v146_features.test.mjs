@@ -8,8 +8,11 @@ test('v1.46.0: 2-4Y decay & Studio Adaptation wired in detail/modal/ext, sitemap
   assert.match(ad, /studio_adaptation_index\.json/);
 
   const mo = fs.readFileSync('src/components/modal/ModalOverviewTab.svelte', 'utf-8');
-  assert.match(mo, /rating_decay_report\.json/);
-  assert.match(mo, /studio_adaptation_index\.json/);
+  const astroCfg = fs.readFileSync('astro.config.mjs', 'utf-8');
+  assert.match(mo, /decay_2_4y/);
+  assert.match(mo, /studio_adapt/);
+  assert.match(astroCfg, /rating_decay_report\.json/);
+  assert.match(astroCfg, /studio_adaptation_index\.json/);
 
   const ext = fs.readFileSync('extension/content.js', 'utf-8');
   assert.match(ext, /cachedDecayLookup/);

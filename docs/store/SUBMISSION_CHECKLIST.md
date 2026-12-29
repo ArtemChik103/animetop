@@ -1,4 +1,4 @@
-# Browser Extension Submission Checklist — AnimeTop Honest CQI (v2.13.0)
+# Browser Extension Submission Checklist — AnimeTop Honest CQI (v2.16.0)
 
 Ready-to-submit checklist for **Chrome Web Store**, **Edge Add-ons**, and **Firefox AMO**.
 
@@ -9,8 +9,8 @@ python scripts/build_userscript.py
 python scripts/package_extension.py
 ```
 Expected local files (also published automatically on every GitHub tag `v*`):
-- `animetop-extension-v2.13.0.zip` (Chrome / Edge / Brave / Opera MV3)
-- `animetop-extension-firefox-v2.13.0.zip` (Firefox MV3, Gecko ID `animetop-honest-cqi@artemchik103.github.io`, `strict_min_version: 121.0`)
+- `animetop-extension-v2.16.0.zip` (Chrome / Edge / Brave / Opera MV3)
+- `animetop-extension-firefox-v2.16.0.zip` (Firefox MV3, Gecko ID `animetop-honest-cqi@artemchik103.github.io`, `strict_min_version: 121.0`)
 - `extension/animetop-honest-cqi.user.js` (Tampermonkey / Violentmonkey userscript, generated from `extension/content.js`)
 
 ## 2. Store Graphics (`docs/store/`) — Chrome Web Store top-5 upload order

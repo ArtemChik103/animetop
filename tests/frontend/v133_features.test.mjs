@@ -37,8 +37,9 @@ test('v1.33.0 unifies RU/EN Methodology and Lab templates with anchors and Disag
 
 test('v1.33.0 adds /movers/ digest, API v1 mirrors, honest absa_active_models, and syncs refresh-data.yml', () => {
   assert.match(fs.readFileSync(path.join(ROOT, 'src/components/Navbar.svelte'), 'utf-8'), /\/movers\//);
+  const sitemapSrc = fs.readFileSync(path.join(ROOT, 'src/pages/sitemap.xml.ts'), 'utf-8');
+  assert.match(sitemapSrc, /\/movers\//);
   const astroCfg = fs.readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf-8');
-  assert.match(astroCfg, /\/movers\//);
   assert.match(astroCfg, /reading-reaction-weights\.json/);
   assert.match(astroCfg, /reading-mal-sort-bias\.json/);
 

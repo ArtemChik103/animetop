@@ -1,6 +1,6 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **130** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **131** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
 ## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (67)
 
@@ -124,7 +124,7 @@ Auto-generated index of **130** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (23)
+## Build, Packaging, Export & Utilities (24)
 
 | Script | Purpose |
 | --- | --- |
@@ -145,6 +145,7 @@ Auto-generated index of **130** top-level Python scripts. Regenerate with `pytho
 | `generate_scripts_index.py` | Generate docs/SCRIPTS_INDEX.md categorizing every script in scripts/. |
 | `generate_store_assets.py` | Generate Chrome Web Store / Firefox AMO branding assets into docs/store/: |
 | `optimize_dist_posters.py` | Link active dist/posters/*.webp straight from committed public/posters/*.webp (zero re-encoding). |
+| `pilot_reading_bangumi_reviews.py` | Polite, bounded pilot probing Bangumi (api.bgm.tv / bgm.tv) for real reader comments |
 | `prepare_fall_posters.py` | — |
 | `rebuild_and_sanitize_candidate_pools.py` | Full Candidate Pool Sanitizer and Backfill Engine for AnimeTop. |
 | `refresh_fall_2026_metadata.py` | Polite AniList metadata refresher for the active Fall 2026 season (and 2026 carryovers). |

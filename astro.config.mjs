@@ -154,7 +154,7 @@ function optimizeDistAssets() {
           // Collect lazy modal-only fields from public/data/collections/ so /api/v1/anime/{mid}.json
           // serves the complete profile after full dist/data/collections/ is stripped from Pages.
           const modalExtraByMal = {};
-          const MODAL_EXTRA_KEYS = ['shap', 'multicultural_quotes', 'score_histogram', 'bimodality', 'conformal_prediction', 'strategy_proof', 'pros', 'cons'];
+          const MODAL_EXTRA_KEYS = ['shap', 'multicultural_quotes', 'score_histogram', 'bimodality', 'conformal_prediction', 'strategy_proof', 'pros', 'cons', 'pros_en', 'cons_en'];
           for (const fname of fs.readdirSync(publicCollDir)) {
             if (!fname.endsWith('.json')) continue;
             const cArr = JSON.parse(fs.readFileSync(path.join(publicCollDir, fname), 'utf-8'));
@@ -167,6 +167,27 @@ function optimizeDistAssets() {
                 if (row?.[k] !== undefined) extra[k] = row[k];
               }
               if (Object.keys(extra).length > 0) modalExtraByMal[rm] = extra;
+            }
+          }
+          // Lazy per-title enrichments served solely via /api/v1/anime/{mid}.json (keeps AnimeModal.js tiny)
+          const readJsonOpt = (rel) => {
+            const fp = path.resolve(rel);
+            if (!fs.existsSync(fp)) return {};
+            try { return JSON.parse(fs.readFileSync(fp, 'utf-8')); } catch { return {}; }
+          };
+          const prosConsEnMap = readJsonOpt('data/pros_cons_en_cache.json');
+          const arbLookupMap = readJsonOpt('public/data/absa_arbitration_lookup.json');
+          const decayByMal = readJsonOpt('public/data/rating_decay_report.json').by_mal_id || {};
+          const studioAdaptDoc = readJsonOpt('public/data/studio_adaptation_index.json');
+          const studioAdaptByName = {};
+          for (const row of (studioAdaptDoc.studios_franchise_dedup || studioAdaptDoc.studios || [])) {
+            const key = String(row?.name || '').trim().toLowerCase();
+            if (key) {
+              studioAdaptByName[key] = {
+                name: row.name,
+                n: row.n,
+                eb_uplift_vs_avg: row.eb_uplift_vs_avg,
+              };
             }
           }
           for (const it of catalog) {
@@ -216,11 +237,20 @@ function optimizeDistAssets() {
               url: `${urlBase}/anime/${mid}/`,
               api_url: `${urlBase}/api/v1/anime/${mid}.json`,
             });
+            const pcEn = prosConsEnMap[mid];
+            const arb3m = arbLookupMap[mid] || null;
+            const decay24 = decayByMal[mid] || null;
+            const stAdapt = studioAdaptByName[String(it.studio || '').trim().toLowerCase()] || null;
             fs.writeFileSync(
               path.join(apiAnimeDir, `${mid}.json`),
               JSON.stringify({
                 ...(modalExtraByMal[mid] || {}),
                 ...it,
+                ...(pcEn?.pros_en?.length ? { pros_en: pcEn.pros_en } : {}),
+                ...(pcEn?.cons_en?.length ? { cons_en: pcEn.cons_en } : {}),
+                ...(arb3m ? { arb_3m: arb3m } : {}),
+                ...(decay24 ? { decay_2_4y: decay24 } : {}),
+                ...(stAdapt ? { studio_adapt: stAdapt } : {}),
                 url: `${urlBase}/anime/${mid}/`,
                 og_image: `${urlBase}/og/${mid}.jpg`,
               }),
@@ -662,64 +692,7 @@ function optimizeDistAssets() {
           }
         }
 
-        // Generate sitemap.xml for all hubs and static /anime/[id]/ pages
-        const urls = [
-          `${urlBase}/`,
-          `${urlBase}/en/`,
-          `${urlBase}/catalog/`,
-          `${urlBase}/en/catalog/`,
-          `${urlBase}/reading/`,
-          `${urlBase}/en/reading/`,
-          `${urlBase}/reading/creators/`,
-          `${urlBase}/en/reading/creators/`,
-          `${urlBase}/dna/`,
-          `${urlBase}/en/dna/`,
-          `${urlBase}/winter-2027/`,
-          `${urlBase}/en/winter-2027/`,
-          `${urlBase}/insights/`,
-          `${urlBase}/en/insights/`,
-          `${urlBase}/franchises/`,
-          `${urlBase}/en/franchises/`,
-          `${urlBase}/creators/`,
-          `${urlBase}/en/creators/`,
-          `${urlBase}/lab/`,
-          `${urlBase}/en/lab/`,
-          `${urlBase}/methodology/`,
-          `${urlBase}/en/methodology/`,
-          `${urlBase}/movers/`,
-          `${urlBase}/en/movers/`,
-          `${urlBase}/versus/`,
-          `${urlBase}/en/versus/`,
-          `${urlBase}/tierlist/`,
-          `${urlBase}/en/tierlist/`,
-          `${urlBase}/explore/`,
-          `${urlBase}/en/explore/`,
-          `${urlBase}/developers/`,
-          `${urlBase}/en/developers/`,
-          `${urlBase}/privacy/`,
-          `${urlBase}/en/privacy/`,
-          `${urlBase}/llms.txt`,
-        ];
-        const animeOutDir = path.join(distDir, 'anime');
-        if (fs.existsSync(animeOutDir)) {
-          for (const d of fs.readdirSync(animeOutDir).sort()) {
-            if (fs.existsSync(path.join(animeOutDir, d, 'index.html'))) {
-              urls.push(`${urlBase}/anime/${d}/`);
-            }
-          }
-        }
-        const enAnimeOutDir = path.join(distDir, 'en', 'anime');
-        if (fs.existsSync(enAnimeOutDir)) {
-          for (const d of fs.readdirSync(enAnimeOutDir).sort()) {
-            if (fs.existsSync(path.join(enAnimeOutDir, d, 'index.html'))) {
-              urls.push(`${urlBase}/en/anime/${d}/`);
-            }
-          }
-        }
-        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-          .map((u) => `  <url><loc>${u}</loc></url>`)
-          .join('\n')}\n</urlset>\n`;
-        fs.writeFileSync(path.join(distDir, 'sitemap.xml'), xml, 'utf-8');
+        // Note: sitemap.xml is generated dynamically by src/pages/sitemap.xml.ts (includes /retro-2026/ & /reading/[id]/).
       },
     },
   };
