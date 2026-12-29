@@ -558,9 +558,28 @@ def main() -> None:
                 json.dump(r_new_idx, cf, separators=(",", ":"))
             os.replace(r_idx_path + ".tmp", r_idx_path)
 
+    retro_path = os.path.join(BASE_DIR, "public", "data", "retro_2026_report.json")
+    if os.path.exists(retro_path):
+        try:
+            r26 = json.load(open(retro_path, encoding="utf-8"))
+            _draw_banner_card(
+                "2026 Anime Year in Review",
+                "Hype vs Honest CQI Across All Four 2026 Seasons",
+                f"ANIMETOP ANNUAL AUDIT  •  v{pkg_ver}",
+                [
+                    ("TITLES", str(r26.get("total_year_titles", 100))),
+                    ("AVG CQI", f"{float(r26.get('avg_cqi', 0)):.2f}"),
+                    ("AVG MAL", f"{float(r26.get('avg_mal', 0)):.2f}"),
+                    ("MEAN Δ", f"{float(r26.get('avg_delta', 0)):+.2f}"),
+                ],
+                os.path.join(og_dir, "retro-2026.jpg"),
+            )
+        except Exception:
+            pass
+
     print(
         f"Generated {generated} anime OG cards ({reused} cached) + "
-        f"{r_generated} reading OG cards ({r_reused} cached) + 4 section banners in dist/og/"
+        f"{r_generated} reading OG cards ({r_reused} cached) + 5 section banners in dist/og/"
     )
 
 

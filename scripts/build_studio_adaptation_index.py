@@ -143,12 +143,15 @@ def main() -> None:
 
         a_models = a.get("absa_models")
         a_dual = (len(a_models) == 2) if isinstance(a_models, list) else (a_models == 2)
+        seq = a.get("sequel_info") or {}
+        fid = str((seq.get("franchise_id") if isinstance(seq, dict) else "") or (seq.get("root_title") if isinstance(seq, dict) else "") or a.get("mal_id") or a.get("id"))
         cand_pair = {
             "reading_id": str(r.get("id")),
             "reading_en": str(r.get("en") or ""),
             "reading_ru": str(r.get("ru") or ""),
             "reading_category": str(r.get("reading_category") or ""),
             "anime_mal_id": str(a.get("mal_id") or a.get("id")),
+            "franchise_id": fid.strip().lower(),
             "anime_en": str(a.get("en") or ""),
             "anime_ru": str(a.get("ru") or ""),
             "anime_year": a.get("year"),
@@ -191,9 +194,14 @@ def main() -> None:
         for idx, (cat, vals) in enumerate(sorted(by_cat_raw.items(), key=lambda kv: -len(kv[1])))
     ]
 
-    def _aggregate(key_fn: str, min_n: int = 3, shrink_k: float = 3.0) -> List[Dict[str, Any]]:
+    def _aggregate(
+        key_fn: str,
+        min_n: int = 3,
+        shrink_k: float = 3.0,
+        source_pairs: List[Dict[str, Any]] | None = None,
+    ) -> List[Dict[str, Any]]:
         buckets: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
-        for p in pairs:
+        for p in (source_pairs if source_pairs is not None else pairs):
             name = str(p.get(key_fn) or "").strip()
             if name:
                 buckets[name].append(p)
@@ -243,12 +251,25 @@ def main() -> None:
     studios = _aggregate("studio", min_n=3, shrink_k=3.0)
     directors = _aggregate("director", min_n=2, shrink_k=3.0)
 
+    # Franchise-deduplicated sensitivity: 1 representative pair per (studio, franchise_id)
+    dedup_sf: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    for p in pairs:
+        st_k = str(p.get("studio") or "").strip()
+        fr_k = str(p.get("franchise_id") or p["anime_mal_id"]).strip().lower()
+        if not st_k:
+            continue
+        prev_sf = dedup_sf.get((st_k, fr_k))
+        if prev_sf is None or (p["dual_absa"], p["anime_cqi"]) > (prev_sf["dual_absa"], prev_sf["anime_cqi"]):
+            dedup_sf[(st_k, fr_k)] = p
+    studios_dedup = _aggregate("studio", min_n=2, shrink_k=3.0, source_pairs=list(dedup_sf.values()))
+
     top_elevated = sorted(pairs, key=lambda p: -p["delta_cqi"])[:12]
     top_dropped = sorted(pairs, key=lambda p: p["delta_cqi"])[:12]
 
     out = {
         "generated_at": datetime.date.today().isoformat(),
         "total_paired_works": len(pairs),
+        "franchise_dedup_pairs": len(dedup_sf),
         "global_mean_delta_cqi": round(global_mean_delta, 3),
         "global_median_delta_cqi": round(global_med_delta, 3),
         "global_delta_ci95": list(_bootstrap_ci(global_deltas, seed=7)),
@@ -263,6 +284,7 @@ def main() -> None:
         },
         "category_summary": category_summary,
         "studios": studios,
+        "studios_franchise_dedup": studios_dedup,
         "directors": directors,
         "top_elevated_adaptations": top_elevated,
         "top_dropped_adaptations": top_dropped,

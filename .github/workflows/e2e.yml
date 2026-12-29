@@ -1,6 +1,9 @@
 name: E2E & Subpath QA
 
 on:
+  push:
+    tags:
+      - 'v*'
   pull_request:
   schedule:
     - cron: '30 5 * * 1' # Mondays 05:30 UTC (after weekly data refresh)

@@ -9,7 +9,7 @@
       "multi_platform": 340,
       "with_ru": 312,
       "with_anime": 207,
-      "mean_cqi_rank": 8.3344,
+      "mean_cqi_rank": 8.3352,
       "median_cqi_rank": 8.295
     },
     "light_novel": {
@@ -25,14 +25,14 @@
     },
     "manhwa": {
       "count": 200,
-      "high": 130,
-      "medium": 43,
+      "high": 131,
+      "medium": 42,
       "low": 27,
       "multi_platform": 173,
-      "with_ru": 132,
+      "with_ru": 133,
       "with_anime": 4,
-      "mean_cqi_rank": 8.0649,
-      "median_cqi_rank": 8.055
+      "mean_cqi_rank": 8.0643,
+      "median_cqi_rank": 8.0545
     },
     "manhua": {
       "count": 200,
@@ -40,10 +40,10 @@
       "medium": 115,
       "low": 26,
       "multi_platform": 174,
-      "with_ru": 68,
+      "with_ru": 69,
       "with_anime": 2,
-      "mean_cqi_rank": 7.3614,
-      "median_cqi_rank": 7.3215
+      "mean_cqi_rank": 7.3595,
+      "median_cqi_rank": 7.319
     },
     "web_novel": {
       "count": 84,
@@ -60,8 +60,8 @@
   "platform_correlations": [
     {
       "pair": "anilist vs shikimori",
-      "n": 628,
-      "spearman_rho": 0.9003
+      "n": 630,
+      "spearman_rho": 0.8979
     },
     {
       "pair": "anilist vs mangadex",
@@ -75,13 +75,13 @@
     },
     {
       "pair": "shikimori vs mangadex",
-      "n": 391,
-      "spearman_rho": 0.6569
+      "n": 392,
+      "spearman_rho": 0.6587
     },
     {
       "pair": "shikimori vs bangumi",
-      "n": 522,
-      "spearman_rho": 0.4644
+      "n": 524,
+      "spearman_rho": 0.4641
     },
     {
       "pair": "mangadex vs bangumi",
@@ -91,14 +91,14 @@
   ],
   "east_vs_west": {
     "n_paired": 626,
-    "mean_east_minus_west_z": -0.2133,
-    "median_east_minus_west_z": -0.196,
+    "mean_east_minus_west_z": -0.2119,
+    "median_east_minus_west_z": -0.1955,
     "largest_divergences": [
       {
         "id": "wn_168586",
         "en": "Suming Zhi Huan",
         "cat": "web_novel",
-        "east_minus_west_z": -3.75
+        "east_minus_west_z": -3.745
       },
       {
         "id": 129574,
@@ -110,49 +110,49 @@
         "id": 86099,
         "en": "Wind Breaker",
         "cat": "manhwa",
-        "east_minus_west_z": -3.591
+        "east_minus_west_z": -3.586
       },
       {
         "id": "wn_136319",
         "en": "Kijin Gentoushou",
         "cat": "web_novel",
-        "east_minus_west_z": 3.487
+        "east_minus_west_z": 3.446
       },
       {
         "id": "wn_157636",
         "en": "The Infinite Mage",
         "cat": "web_novel",
-        "east_minus_west_z": -3.047
+        "east_minus_west_z": -3.029
       },
       {
         "id": "wn_119991",
         "en": "Goth: Wristcut Jiken",
         "cat": "web_novel",
-        "east_minus_west_z": 3.043
+        "east_minus_west_z": 2.993
       },
       {
         "id": 97298,
         "en": "Violet Evergarden",
         "cat": "light_novel",
-        "east_minus_west_z": -2.926
+        "east_minus_west_z": -2.915
       },
       {
         "id": 114998,
         "en": "Bungo Stray Dogs Beast",
         "cat": "manga",
-        "east_minus_west_z": -2.891
+        "east_minus_west_z": -2.88
       },
       {
         "id": 31032,
         "en": "Doraemon",
         "cat": "manga",
-        "east_minus_west_z": 2.83
+        "east_minus_west_z": 2.834
       },
       {
         "id": 154060,
         "en": "Playing Death Games to Put Food on the Table",
         "cat": "light_novel",
-        "east_minus_west_z": -2.813
+        "east_minus_west_z": -2.821
       }
     ]
   },
@@ -160,32 +160,32 @@
     "n_with_drop_rate": 960,
     "mean_drop_rate": 0.0562,
     "median_drop_rate": 0.0491,
-    "spearman_drop_vs_score": -0.4155
+    "spearman_drop_vs_score": -0.4154
   },
   "adaptation_gap": {
     "n_linked": 332,
-    "spearman_source_vs_anime": 0.4912,
-    "mean_anime_minus_source": -0.1751,
+    "spearman_source_vs_anime": 0.4914,
+    "mean_anime_minus_source": -0.1757,
     "median_anime_minus_source": -0.157,
     "anime_better_count": 112,
     "source_better_count": 220,
     "by_category": {
       "manga": {
         "n": 207,
-        "mean_anime_minus_source": -0.2063,
-        "median_anime_minus_source": -0.14,
+        "mean_anime_minus_source": -0.2071,
+        "median_anime_minus_source": -0.142,
         "anime_better_pct": 33.3
       },
       "light_novel": {
         "n": 106,
-        "mean_anime_minus_source": -0.1239,
-        "median_anime_minus_source": -0.169,
+        "mean_anime_minus_source": -0.1241,
+        "median_anime_minus_source": -0.1685,
         "anime_better_pct": 34.0
       },
       "manhwa": {
         "n": 4,
-        "mean_anime_minus_source": -0.4423,
-        "median_anime_minus_source": -0.463,
+        "mean_anime_minus_source": -0.442,
+        "median_anime_minus_source": -0.4625,
         "anime_better_pct": 0.0
       },
       "manhua": {
@@ -196,8 +196,8 @@
       },
       "web_novel": {
         "n": 13,
-        "mean_anime_minus_source": -0.0661,
-        "median_anime_minus_source": -0.124,
+        "mean_anime_minus_source": -0.066,
+        "median_anime_minus_source": -0.123,
         "anime_better_pct": 38.5
       }
     },
@@ -248,9 +248,9 @@
         "cat": "light_novel",
         "anime_mal_id": "35247",
         "anime_en": "Owarimonogatari Second Season",
-        "source_cqi": 8.28,
+        "source_cqi": 8.282,
         "anime_cqi": 8.843,
-        "anime_minus_source": 0.563,
+        "anime_minus_source": 0.561,
         "status": "FINISHED",
         "confidence": "medium"
       },
@@ -287,9 +287,9 @@
         "cat": "light_novel",
         "anime_mal_id": "17074",
         "anime_en": "Monogatari Series Second Season",
-        "source_cqi": 8.171,
+        "source_cqi": 8.172,
         "anime_cqi": 8.676,
-        "anime_minus_source": 0.505,
+        "anime_minus_source": 0.504,
         "status": "FINISHED",
         "confidence": "medium"
       },
@@ -300,9 +300,9 @@
         "cat": "light_novel",
         "anime_mal_id": "17074",
         "anime_en": "Monogatari Series Second Season",
-        "source_cqi": 8.184,
+        "source_cqi": 8.185,
         "anime_cqi": 8.676,
-        "anime_minus_source": 0.492,
+        "anime_minus_source": 0.491,
         "status": "FINISHED",
         "confidence": "medium"
       }
@@ -328,9 +328,9 @@
         "cat": "manga",
         "anime_mal_id": "1055",
         "anime_en": "BLAME! Ver.0.11",
-        "source_cqi": 8.422,
+        "source_cqi": 8.424,
         "anime_cqi": 6.893,
-        "anime_minus_source": -1.529,
+        "anime_minus_source": -1.531,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -380,9 +380,9 @@
         "cat": "light_novel",
         "anime_mal_id": "4654",
         "anime_en": "A Certain Magical Index",
-        "source_cqi": 8.268,
+        "source_cqi": 8.269,
         "anime_cqi": 7.17,
-        "anime_minus_source": -1.098,
+        "anime_minus_source": -1.099,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -393,9 +393,9 @@
         "cat": "manga",
         "anime_mal_id": "2252",
         "anime_en": "Devilman",
-        "source_cqi": 8.29,
+        "source_cqi": 8.292,
         "anime_cqi": 7.197,
-        "anime_minus_source": -1.093,
+        "anime_minus_source": -1.095,
         "status": "FINISHED",
         "confidence": "high"
       },

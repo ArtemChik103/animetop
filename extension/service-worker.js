@@ -1,7 +1,7 @@
 const API_BASE = 'https://artemchik103.github.io/animetop/api/v1';
 const READING_LOOKUP_URL = 'https://artemchik103.github.io/animetop/data/reading_lookup.json';
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
-const SCHEMA_VERSION = 15;
+const SCHEMA_VERSION = 16;
 
 async function fetchAndCacheData(force = false) {
   const stored = await chrome.storage.local.get([
@@ -11,6 +11,7 @@ async function fetchAndCacheData(force = false) {
     'readingLookup',
     'winterLookup',
     'arbLookup',
+    'decayLookup',
     'updatedAt',
     'schemaVersion',
     'preset',
@@ -37,6 +38,7 @@ async function fetchAndCacheData(force = false) {
     hasValidReading &&
     stored.winterLookup &&
     stored.arbLookup &&
+    stored.decayLookup &&
     stored.updatedAt &&
     now - stored.updatedAt < CACHE_TTL_MS
   ) {
@@ -47,6 +49,7 @@ async function fetchAndCacheData(force = false) {
       readingLookup: stored.readingLookup,
       winterLookup: stored.winterLookup,
       arbLookup: stored.arbLookup,
+      decayLookup: stored.decayLookup,
       updatedAt: stored.updatedAt,
       preset,
       lang,
@@ -57,13 +60,14 @@ async function fetchAndCacheData(force = false) {
     };
   }
 
-  const [lookupRes, alRes, eastRes, readingRes, winterRes, arbRes] = await Promise.all([
+  const [lookupRes, alRes, eastRes, readingRes, winterRes, arbRes, decayRes] = await Promise.all([
     fetch(`${API_BASE}/lookup.json`, { cache: 'no-store' }),
     fetch(`${API_BASE}/anilist-lookup.json`, { cache: 'no-store' }),
     fetch(`${API_BASE}/east-lookup.json`, { cache: 'no-store' }),
     fetch(READING_LOOKUP_URL, { cache: 'no-store' }),
     fetch(`${API_BASE}/winter-2027-lookup.json`, { cache: 'no-store' }).catch(() => ({ ok: false })),
     fetch(`${API_BASE}/absa-arbitration-lookup.json`, { cache: 'no-store' }).catch(() => ({ ok: false })),
+    fetch(`${API_BASE}/rating-decay-report.json`, { cache: 'no-store' }).catch(() => ({ ok: false })),
   ]);
   if (!lookupRes.ok) {
     throw new Error(`API HTTP ${lookupRes.status}`);
@@ -74,6 +78,8 @@ async function fetchAndCacheData(force = false) {
   const readingLookup = readingRes.ok ? await readingRes.json() : { mal: {}, anilist: {}, mangadex: {}, by_slug: {} };
   const winterLookup = winterRes.ok ? await winterRes.json() : { mal: {}, anilist: {} };
   const arbLookup = arbRes.ok ? await arbRes.json() : {};
+  const decayJson = decayRes.ok ? await decayRes.json() : {};
+  const decayLookup = decayJson && decayJson.by_mal_id ? decayJson.by_mal_id : {};
   await chrome.storage.local.set({
     cqiLookup: lookup,
     alLookup,
@@ -81,6 +87,7 @@ async function fetchAndCacheData(force = false) {
     readingLookup,
     winterLookup,
     arbLookup,
+    decayLookup,
     updatedAt: now,
     schemaVersion: SCHEMA_VERSION,
   });
@@ -91,6 +98,7 @@ async function fetchAndCacheData(force = false) {
     readingLookup,
     winterLookup,
     arbLookup,
+    decayLookup,
     updatedAt: now,
     preset,
     lang,

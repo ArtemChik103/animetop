@@ -63,6 +63,7 @@ LOAD_DATA_SRC = """  async function loadData() {
       cachedReadingLookup = resp.readingLookup || { mal: {}, anilist: {} };
       cachedWinterLookup = resp.winterLookup || { mal: {}, anilist: {} };
       cachedArbLookup = resp.arbLookup || {};
+      cachedDecayLookup = resp.decayLookup || {};
       activePreset = resp.preset || 'c';
       activeLang = resp.lang === 'ru' ? 'ru' : 'en';
       hideLowConf = Boolean(resp.hideLowConf);
@@ -86,6 +87,7 @@ LOAD_DATA_GM = """  async function loadData(force = false) {
           cachedReadingLookup = JSON.parse(GM_getValue('cqi_reading_lookup', '{"mal":{},"anilist":{},"mangadex":{}}') || '{}');
           cachedWinterLookup = JSON.parse(GM_getValue('cqi_winter_lookup', '{"mal":{},"anilist":{}}') || '{}');
           cachedArbLookup = JSON.parse(GM_getValue('cqi_arb_lookup', '{}') || '{}');
+          cachedDecayLookup = JSON.parse(GM_getValue('cqi_decay_lookup', '{}') || '{}');
           isEnabled = true;
           return true;
         }
@@ -94,13 +96,14 @@ LOAD_DATA_GM = """  async function loadData(force = false) {
       }
     }
     try {
-      const [l, al, east, read, win, arb] = await Promise.all([
+      const [l, al, east, read, win, arb, dec] = await Promise.all([
         gmFetchJson(`${API_BASE}/lookup.json`),
         gmFetchJson(`${API_BASE}/anilist-lookup.json`).catch(() => ({})),
         gmFetchJson(`${API_BASE}/east-lookup.json`).catch(() => ({ bangumi: {}, anidb: {}, filmarks: {} })),
         gmFetchJson(`${SITE_BASE}/data/reading_lookup.json`).catch(() => ({ mal: {}, anilist: {}, mangadex: {} })),
         gmFetchJson(`${API_BASE}/winter-2027-lookup.json`).catch(() => ({ mal: {}, anilist: {} })),
         gmFetchJson(`${API_BASE}/absa-arbitration-lookup.json`).catch(() => ({})),
+        gmFetchJson(`${API_BASE}/rating-decay-report.json`).catch(() => ({})),
       ]);
       cachedLookup = l || {};
       cachedAlLookup = al || {};
@@ -108,11 +111,13 @@ LOAD_DATA_GM = """  async function loadData(force = false) {
       cachedReadingLookup = read || { mal: {}, anilist: {}, mangadex: {} };
       cachedWinterLookup = win || { mal: {}, anilist: {} };
       cachedArbLookup = arb || {};
+      cachedDecayLookup = (dec && dec.by_mal_id) ? dec.by_mal_id : {};
       GM_setValue('cqi_lookup', JSON.stringify(cachedLookup));
       GM_setValue('cqi_al_lookup', JSON.stringify(cachedAlLookup));
       GM_setValue('cqi_east_lookup', JSON.stringify(cachedEastLookup));
       GM_setValue('cqi_reading_lookup', JSON.stringify(cachedReadingLookup));
       GM_setValue('cqi_arb_lookup', JSON.stringify(cachedArbLookup));
+      GM_setValue('cqi_decay_lookup', JSON.stringify(cachedDecayLookup));
       GM_setValue('cqi_winter_lookup', JSON.stringify(cachedWinterLookup));
       GM_setValue('cqi_cached_at', Date.now());
       isEnabled = true;

@@ -4,6 +4,8 @@
   import { handleImageError } from '../../utils/imageFallback.js';
   import arbitrationLookup from '../../../public/data/absa_arbitration_lookup.json';
   import prosConsEnMap from '../../../data/pros_cons_en_cache.json';
+  import ratingDecay from '../../../public/data/rating_decay_report.json';
+  import studioAdaptDoc from '../../../public/data/studio_adaptation_index.json';
 
   let { anime, animeList = [], lang = 'ru', onSelectAnime = null } = $props();
   let similarTitles = $derived.by(() => computeSimilarTitles(anime, animeList, 6));
@@ -31,6 +33,16 @@
     const mid = String(anime?.mal_id || anime?.id || '');
     return /** @type {Record<string, any>} */ (arbitrationLookup)[mid] || null;
   });
+  let decayEntry = $derived.by(() => {
+    const mid = String(anime?.mal_id || anime?.id || '');
+    return /** @type {Record<string, any>} */ (ratingDecay?.by_mal_id || {})[mid] || null;
+  });
+  let studioAdaptEntry = $derived.by(() => {
+    const st = String(anime?.studio || '').trim().toLowerCase();
+    if (!st) return null;
+    const rows = studioAdaptDoc?.studios_franchise_dedup || studioAdaptDoc?.studios || [];
+    return rows.find((r) => String(r.name || '').toLowerCase() === st) || null;
+  });
 </script>
 
 <div class="space-y-6">
@@ -54,6 +66,20 @@
       {/if}
       {#if complaintText}
         <p class="text-slate-200"><strong class="text-rose-300">{lang === 'en' ? 'Main complaint:' : 'Главная претензия:'}</strong> {complaintText}</p>
+      {/if}
+      {#if decayEntry || studioAdaptEntry}
+        <div class="flex flex-wrap gap-1.5 pt-0.5 font-mono text-[10px]">
+          {#if decayEntry}
+            <span class="rounded border px-2 py-0.5 {decayEntry.band === 'decay_risk' ? 'border-amber-600/60 bg-amber-950/40 text-amber-200' : decayEntry.band === 'sleeper_rise' ? 'border-emerald-600/60 bg-emerald-950/40 text-emerald-200' : 'border-slate-700 bg-slate-900 text-slate-300'}">
+              {lang === 'en' ? '2–4Y forecast:' : 'Прогноз 2–4г:'} {decayEntry.drift >= 0 ? '+' : ''}{Number(decayEntry.drift).toFixed(2)}
+            </span>
+          {/if}
+          {#if studioAdaptEntry}
+            <span class="rounded border px-2 py-0.5 {studioAdaptEntry.eb_uplift_vs_avg >= 0 ? 'border-purple-600/60 bg-purple-950/40 text-purple-200' : 'border-rose-600/60 bg-rose-950/40 text-rose-200'}">
+              {lang === 'en' ? 'Studio adapt:' : 'Студия адапт.:'} {studioAdaptEntry.eb_uplift_vs_avg >= 0 ? '+' : ''}{Number(studioAdaptEntry.eb_uplift_vs_avg).toFixed(2)} (n={studioAdaptEntry.n})
+            </span>
+          {/if}
+        </div>
       {/if}
       {#if arbEntry}
         <div class="rounded-lg border border-rose-500/35 bg-rose-950/25 px-2.5 py-1.5 text-[11px] font-mono text-rose-100 flex flex-wrap items-center gap-x-3 gap-y-0.5">

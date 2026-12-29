@@ -58,6 +58,23 @@ if (!_globalAny.__readingSourceByMal) {
 }
 const sourceWork = _globalAny.__readingSourceByMal.get(mid) || null;
 const _aGenres = new Set<string>(Array.isArray(anime.genres) ? anime.genres : []);
+if (!_globalAny.__decayByMal) {
+  const dp = path.resolve('public/data/rating_decay_report.json');
+  _globalAny.__decayByMal = fs.existsSync(dp) ? (JSON.parse(fs.readFileSync(dp, 'utf-8')).by_mal_id || {}) : {};
+}
+const decayInfo = (_globalAny.__decayByMal as Record<string, { drift: number; band: string }>)[mid] || null;
+if (!_globalAny.__studioAdaptByKey) {
+  const sp2 = path.resolve('public/data/studio_adaptation_index.json');
+  const sMap: Record<string, { n: number; uplift: number; name: string }> = {};
+  if (fs.existsSync(sp2)) {
+    const sDoc = JSON.parse(fs.readFileSync(sp2, 'utf-8'));
+    for (const row of (sDoc.studios_franchise_dedup || sDoc.studios || [])) {
+      sMap[String(row.name || '').toLowerCase()] = { n: Number(row.n || 0), uplift: Number(row.eb_uplift_vs_avg || 0), name: String(row.name || '') };
+    }
+  }
+  _globalAny.__studioAdaptByKey = sMap;
+}
+const studioAdapt = (_globalAny.__studioAdaptByKey as Record<string, { n: number; uplift: number; name: string }>)[String(anime.studio || '').trim().toLowerCase()] || null;
 const readNextPicks: Array<any> = ((_globalAny.__readingAllItems as Array<any>) || [])
   .filter((r) => (!sourceWork || String(r.id) !== String(sourceWork.id)) && (r.genres || []).some((g: string) => _aGenres.has(g)))
   .map((r) => ({ r, sc: (r.genres || []).filter((g: string) => _aGenres.has(g)).length * 2 + Number(r.cqi_rank ?? 0) * 0.25 + (r.anime_adaptation ? 0 : 0.4) }))
@@ -203,6 +220,16 @@ const jsonLd = {
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-indigo-500/20 text-indigo-300 font-mono font-bold px-2.5 py-1 border border-indigo-500/30">MAL ID #{mid}</span>
             <span class="text-slate-400 font-semibold uppercase">{anime.studio || 'Unknown'}</span>
+            {studioAdapt && (
+              <a href={`${basePrefix}${lp}/insights/#studio-adaptation-index`} class={`rounded-lg border px-2 py-0.5 text-[10px] font-mono font-bold transition ${studioAdapt.uplift >= 0 ? 'border-purple-500/40 bg-purple-950/40 text-purple-200 hover:border-purple-400' : 'border-rose-500/40 bg-rose-950/40 text-rose-200 hover:border-rose-400'}`} title={isEn ? 'Studio Adaptation Index (franchise-dedup EB uplift)' : 'Индекс экранизаций студии (EB, 1 на франшизу)'}>
+                {isEn ? 'Adapt' : 'Адапт.'} {studioAdapt.uplift >= 0 ? '+' : ''}{studioAdapt.uplift.toFixed(2)} (n={studioAdapt.n})
+              </a>
+            )}
+            {decayInfo && (
+              <a href={`${basePrefix}${lp}/insights/#rating-decay-model`} class={`rounded-lg border px-2 py-0.5 text-[10px] font-mono font-bold transition ${decayInfo.band === 'decay_risk' ? 'border-amber-500/50 bg-amber-950/40 text-amber-200' : decayInfo.band === 'sleeper_rise' ? 'border-emerald-500/50 bg-emerald-950/40 text-emerald-200' : 'border-slate-700 bg-slate-900 text-slate-300'}`} title={isEn ? 'OOT 2–4y aging / mean-reversion forecast (2006–2019 Ridge)' : 'OOT-прогноз дрейфа за 2–4 года (Ridge 2006–2019)'}>
+                {isEn ? '2–4Y' : '2–4г'} {decayInfo.drift >= 0 ? '+' : ''}{decayInfo.drift.toFixed(2)}
+              </a>
+            )}
             {anime.year && <span class="text-slate-400">• {anime.year}</span>}
             {anime.is_hidden_gem && <span class="rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 border border-emerald-500/40">GEM</span>}
           </div>

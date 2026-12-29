@@ -20,6 +20,7 @@
   let cachedReadingLookup = { mal: {}, anilist: {}, mangadex: {} };
   let cachedWinterLookup = { mal: {}, anilist: {} };
   let cachedArbLookup = {};
+  let cachedDecayLookup = {};
   let activePreset = 'c';
   let activeLang = 'en';
   let hideLowConf = false;
@@ -154,7 +155,11 @@
     const rawWhy = activeLang === 'en'
       ? (detail.why_loved_en || detail.why_loved || '')
       : (detail.why_loved || detail.why_loved_en || '');
+    const rawMc = activeLang === 'en'
+      ? (detail.main_complaint_en || '')
+      : (detail.main_complaint || detail.main_complaint_en || '');
     const whyHtml = rawWhy ? `<div class="why">${esc(rawWhy)}</div>` : '';
+    const mcHtml = rawMc ? `<div class="why" style="border-left-color:#fb7185;color:#fecdd3;margin-top:4px">${esc(activeLang === 'en' ? 'Flaw: ' : 'Минус: ')}${esc(rawMc)}</div>` : '';
     const zgVal = detail.genre_z ?? null;
     const zgHtml = zgVal != null ? `<span class="pill zg">z_genre ${Number(zgVal) >= 0 ? '+' : ''}${Number(zgVal).toFixed(2)}</span>` : '';
     const ewVal = (cult.z_east != null && cult.z_west != null) ? (Number(cult.z_east) - Number(cult.z_west)) : null;
@@ -190,7 +195,11 @@
     const arbHtml = arbInfo
       ? `<a class="pill cn" style="text-decoration:none" href="https://artemchik103.github.io/animetop/lab/#guess-who-agreed" target="_blank" rel="noopener noreferrer" title="3rd-model blind arbitration (${esc(arbInfo.m || 'gpt-oss-120b')}): Qwen ${arbInfo.q} / Gemini ${arbInfo.g} / Arb ${arbInfo.a} — click to play quiz">3M Arb → ${arbInfo.v === 'gemini' ? 'Gemini' : arbInfo.v === 'qwen' ? 'Qwen' : 'Tie'} ↗</a>`
       : '';
-    return `${zgHtml || ewHtml || revHtml || ebHtml || rxHtml || disHtml || confBandHtml || arbHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${ebHtml}${rxHtml}${disHtml}${confBandHtml}${arbHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
+    const decInfo = cachedDecayLookup?.[String(detail.mal_id || detail.id || '')] || null;
+    const decHtml = decInfo && decInfo.drift != null
+      ? `<span class="pill ${decInfo.band === 'decay_risk' ? 'dis' : decInfo.band === 'sleeper_rise' ? 'gem' : 'zg'}" title="OOT 2–4y aging / mean-reversion forecast (clean 2006–2019 Ridge)">2–4Y ${Number(decInfo.drift) >= 0 ? '+' : ''}${Number(decInfo.drift).toFixed(2)}</span>`
+      : '';
+    return `${zgHtml || ewHtml || revHtml || ebHtml || rxHtml || disHtml || confBandHtml || arbHtml || decHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${ebHtml}${rxHtml}${disHtml}${confBandHtml}${decHtml}${arbHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}${mcHtml}`;
   }
 
   function buildCardHtml(malId, entry, compact = false, detail = null) {
@@ -798,6 +807,7 @@
       cachedReadingLookup = resp.readingLookup || { mal: {}, anilist: {} };
       cachedWinterLookup = resp.winterLookup || { mal: {}, anilist: {} };
       cachedArbLookup = resp.arbLookup || {};
+      cachedDecayLookup = resp.decayLookup || {};
       activePreset = resp.preset || 'c';
       activeLang = resp.lang === 'ru' ? 'ru' : 'en';
       hideLowConf = Boolean(resp.hideLowConf);

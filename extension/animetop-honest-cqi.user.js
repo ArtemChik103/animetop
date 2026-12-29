@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.14.0
-// @description  Honest CQI v2.14 overlay: popup quick search, clickable 3M Arb quiz link, Mondrian ±conf90, 2M disagree, /manga/ Δ, Sort Bias.
+// @version      2.15.0
+// @description  Honest CQI v2.15 overlay: 2–4Y decay forecast, main_complaint_en hover, 2026 Retro link, popup quick search, 3M Arb quiz, conf90 & Sort Bias.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -70,6 +70,7 @@
   let cachedReadingLookup = { mal: {}, anilist: {}, mangadex: {} };
   let cachedWinterLookup = { mal: {}, anilist: {} };
   let cachedArbLookup = {};
+  let cachedDecayLookup = {};
   let activePreset = GM_getValue('cqi_preset', 'c') || 'c';
   let activeLang = GM_getValue('cqi_lang', 'en') === 'ru' ? 'ru' : 'en';
   let hideLowConf = Boolean(GM_getValue('cqi_hide_low', false));
@@ -204,7 +205,11 @@
     const rawWhy = activeLang === 'en'
       ? (detail.why_loved_en || detail.why_loved || '')
       : (detail.why_loved || detail.why_loved_en || '');
+    const rawMc = activeLang === 'en'
+      ? (detail.main_complaint_en || '')
+      : (detail.main_complaint || detail.main_complaint_en || '');
     const whyHtml = rawWhy ? `<div class="why">${esc(rawWhy)}</div>` : '';
+    const mcHtml = rawMc ? `<div class="why" style="border-left-color:#fb7185;color:#fecdd3;margin-top:4px">${esc(activeLang === 'en' ? 'Flaw: ' : 'Минус: ')}${esc(rawMc)}</div>` : '';
     const zgVal = detail.genre_z ?? null;
     const zgHtml = zgVal != null ? `<span class="pill zg">z_genre ${Number(zgVal) >= 0 ? '+' : ''}${Number(zgVal).toFixed(2)}</span>` : '';
     const ewVal = (cult.z_east != null && cult.z_west != null) ? (Number(cult.z_east) - Number(cult.z_west)) : null;
@@ -240,7 +245,11 @@
     const arbHtml = arbInfo
       ? `<a class="pill cn" style="text-decoration:none" href="https://artemchik103.github.io/animetop/lab/#guess-who-agreed" target="_blank" rel="noopener noreferrer" title="3rd-model blind arbitration (${esc(arbInfo.m || 'gpt-oss-120b')}): Qwen ${arbInfo.q} / Gemini ${arbInfo.g} / Arb ${arbInfo.a} — click to play quiz">3M Arb → ${arbInfo.v === 'gemini' ? 'Gemini' : arbInfo.v === 'qwen' ? 'Qwen' : 'Tie'} ↗</a>`
       : '';
-    return `${zgHtml || ewHtml || revHtml || ebHtml || rxHtml || disHtml || confBandHtml || arbHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${ebHtml}${rxHtml}${disHtml}${confBandHtml}${arbHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}`;
+    const decInfo = cachedDecayLookup?.[String(detail.mal_id || detail.id || '')] || null;
+    const decHtml = decInfo && decInfo.drift != null
+      ? `<span class="pill ${decInfo.band === 'decay_risk' ? 'dis' : decInfo.band === 'sleeper_rise' ? 'gem' : 'zg'}" title="OOT 2–4y aging / mean-reversion forecast (clean 2006–2019 Ridge)">2–4Y ${Number(decInfo.drift) >= 0 ? '+' : ''}${Number(decInfo.drift).toFixed(2)}</span>`
+      : '';
+    return `${zgHtml || ewHtml || revHtml || ebHtml || rxHtml || disHtml || confBandHtml || arbHtml || decHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${ebHtml}${rxHtml}${disHtml}${confBandHtml}${decHtml}${arbHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}${mcHtml}`;
   }
 
   function buildCardHtml(malId, entry, compact = false, detail = null) {
@@ -843,6 +852,7 @@
           cachedReadingLookup = JSON.parse(GM_getValue('cqi_reading_lookup', '{"mal":{},"anilist":{},"mangadex":{}}') || '{}');
           cachedWinterLookup = JSON.parse(GM_getValue('cqi_winter_lookup', '{"mal":{},"anilist":{}}') || '{}');
           cachedArbLookup = JSON.parse(GM_getValue('cqi_arb_lookup', '{}') || '{}');
+          cachedDecayLookup = JSON.parse(GM_getValue('cqi_decay_lookup', '{}') || '{}');
           isEnabled = true;
           return true;
         }
@@ -851,13 +861,14 @@
       }
     }
     try {
-      const [l, al, east, read, win, arb] = await Promise.all([
+      const [l, al, east, read, win, arb, dec] = await Promise.all([
         gmFetchJson(`${API_BASE}/lookup.json`),
         gmFetchJson(`${API_BASE}/anilist-lookup.json`).catch(() => ({})),
         gmFetchJson(`${API_BASE}/east-lookup.json`).catch(() => ({ bangumi: {}, anidb: {}, filmarks: {} })),
         gmFetchJson(`${SITE_BASE}/data/reading_lookup.json`).catch(() => ({ mal: {}, anilist: {}, mangadex: {} })),
         gmFetchJson(`${API_BASE}/winter-2027-lookup.json`).catch(() => ({ mal: {}, anilist: {} })),
         gmFetchJson(`${API_BASE}/absa-arbitration-lookup.json`).catch(() => ({})),
+        gmFetchJson(`${API_BASE}/rating-decay-report.json`).catch(() => ({})),
       ]);
       cachedLookup = l || {};
       cachedAlLookup = al || {};
@@ -865,11 +876,13 @@
       cachedReadingLookup = read || { mal: {}, anilist: {}, mangadex: {} };
       cachedWinterLookup = win || { mal: {}, anilist: {} };
       cachedArbLookup = arb || {};
+      cachedDecayLookup = (dec && dec.by_mal_id) ? dec.by_mal_id : {};
       GM_setValue('cqi_lookup', JSON.stringify(cachedLookup));
       GM_setValue('cqi_al_lookup', JSON.stringify(cachedAlLookup));
       GM_setValue('cqi_east_lookup', JSON.stringify(cachedEastLookup));
       GM_setValue('cqi_reading_lookup', JSON.stringify(cachedReadingLookup));
       GM_setValue('cqi_arb_lookup', JSON.stringify(cachedArbLookup));
+      GM_setValue('cqi_decay_lookup', JSON.stringify(cachedDecayLookup));
       GM_setValue('cqi_winter_lookup', JSON.stringify(cachedWinterLookup));
       GM_setValue('cqi_cached_at', Date.now());
       isEnabled = true;

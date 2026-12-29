@@ -37,7 +37,7 @@ def _base_canvas(tag: str, title: str, subtitle: str, accent: tuple[int, int, in
         t_font = _font(t_size, True)
     draw.text((64, 98), title, font=t_font, fill=(248, 250, 252))
     draw.text((64, 152), subtitle, font=_font(22), fill=(148, 163, 184))
-    draw.text((64, 608), "AnimeTop Honest CQI v1.45  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
+    draw.text((64, 608), "AnimeTop Honest CQI v1.46  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
     return img, draw
 
 
@@ -292,13 +292,13 @@ def build_decade_inflation_chart() -> None:
 
 def build_studio_adaptation_chart() -> None:
     rep = json.loads((BASE_DIR / "public" / "data" / "studio_adaptation_index.json").read_text(encoding="utf-8"))
-    studios = rep["studios"]
+    studios = rep.get("studios_franchise_dedup") or rep["studios"]
     top = studios[:6]
     bot = studios[-6:][::-1]
     img, draw = _base_canvas(
-        "SOURCE -> ANIME ADAPTATION AUDIT",
-        f"Studio Adaptation Index (n={rep['total_paired_works']} Paired Works)",
-        f"EB uplift vs global baseline (mean Δ CQI = {rep['global_mean_delta_cqi']:+.3f}, k=3.0 shrinkage)",
+        "SOURCE -> ANIME ADAPTATION AUDIT (FRANCHISE-DEDUP)",
+        f"Studio Adaptation Index ({rep.get('franchise_dedup_pairs', rep['total_paired_works'])} Unique Franchises)",
+        f"EB uplift vs global baseline (mean Δ={rep['global_mean_delta_cqi']:+.3f}, k=3.0) • 1 entry/franchise",
         (192, 132, 252),
     )
     panels = [
@@ -323,29 +323,37 @@ def build_studio_adaptation_chart() -> None:
 def build_rating_decay_chart() -> None:
     rep = json.loads((BASE_DIR / "public" / "data" / "rating_decay_report.json").read_text(encoding="utf-8"))
     m = rep["oot_metrics"]
-    decs = rep["decade_drift"]
+    decs = list(rep["decade_drift"])
+    p20 = rep.get("post_2020_mixed_sort_diagnostic") or {}
     img, draw = _base_canvas(
-        "OUT-OF-TIME AGING FORECAST  •  RIDGE MODEL",
-        f"2-Year Rating Decay (N={rep['total_eligible_titles']}, OOT={rep['oot_test_size']})",
-        f"RMSE: Ridge {m['ridge_rmse']} vs zero {m['zero_baseline_rmse']} (ρ={m['ridge_spearman_rho']})  •  Metadata-only ρ={m.get('no_mean_rev_rho', 0):.3f}",
+        "DE-CONFOUNDED OOT FORECAST  •  FIXED +2..4Y HORIZON (2006–2019)",
+        f"Rating Aging & Mean Reversion (N={rep['total_eligible_titles']}, OOT={rep['oot_test_size']})",
+        f"RMSE {m['ridge_rmse']} vs 0={m['zero_baseline_rmse']} (ρ={m['ridge_spearman_rho']}, centered ρ={m.get('centered_spearman_rho', 0):.3f}, meta-only ρ={m.get('no_mean_rev_rho', 0):.3f})",
         (251, 191, 36),
     )
-    x0, x1, y0, y1 = 120, 1100, 230, 505
+    all_bars = decs + ([{"decade": "2020s*", "n": p20["n"], "mean_drift": p20["mean_drift_raw"], "confounded": True}] if p20.get("n") else [])
+    x0, x1, y0, y1 = 110, 1110, 230, 495
     zero_y = int(0.5 * (y0 + y1))
     draw.line([(x0, zero_y), (x1, zero_y)], fill=(100, 116, 139), width=2)
-    step = (x1 - x0) / max(1, len(decs))
-    for i, d in enumerate(decs):
+    step = (x1 - x0) / max(1, len(all_bars))
+    for i, d in enumerate(all_bars):
         cx = int(x0 + step * i + step * 0.5)
         bw = int(step * 0.55)
         val = float(d["mean_drift"])
-        col = (52, 211, 153) if val >= 0 else (251, 113, 133)
-        h = max(4, int(min(1.0, abs(val) / 0.65) * 115))
+        is_conf = bool(d.get("confounded"))
+        col = (148, 163, 184) if is_conf else ((52, 211, 153) if val >= 0 else (251, 113, 133))
+        h = max(4, int(min(1.0, abs(val) / 0.85) * 110))
         top_y = zero_y - h if val >= 0 else zero_y
-        draw.rounded_rectangle([cx - bw // 2, top_y, cx + bw // 2, top_y + h], radius=6, fill=col)
+        if is_conf:
+            draw.rounded_rectangle([cx - bw // 2, top_y, cx + bw // 2, top_y + h], radius=6, outline=(251, 191, 36), width=3)
+        else:
+            draw.rounded_rectangle([cx - bw // 2, top_y, cx + bw // 2, top_y + h], radius=6, fill=col)
         ly = top_y - 24 if val >= 0 else top_y + h + 6
-        draw.text((cx - 24, ly), f"{val:+.2f}", font=_font(15, True), fill=col)
-        draw.text((cx - 26, y1 + 14), d["decade"], font=_font(16, True), fill=(203, 213, 225))
-        draw.text((cx - 22, y1 + 36), f"n={d['n']}", font=_font(13), fill=(100, 116, 139))
+        draw.text((cx - 24, ly), f"{val:+.2f}", font=_font(15, True), fill=(251, 191, 36) if is_conf else col)
+        draw.text((cx - 28, y1 + 12), d["decade"], font=_font(16, True), fill=(251, 191, 36) if is_conf else (203, 213, 225))
+        draw.text((cx - 22, y1 + 34), f"n={d['n']}", font=_font(13), fill=(100, 116, 139))
+    if p20.get("n"):
+        draw.text((64, 566), "*2020s excluded from fit: full_aggregated_reviews mixes early sort=suggested (~5.2–6.0) with 2026 sort=newest (~7.3–8.5).", font=_font(15), fill=(251, 191, 36))
     img.save(OUT_DIR / "08_recency_decay_forecast.png", optimize=True)
 
 

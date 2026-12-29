@@ -27,10 +27,10 @@ test('v1.41.0 ships dispute odds ratios, Guess-Who-Agreed quiz, API v1 mirrors, 
   const content = readFileSync('extension/content.js', 'utf8');
   const us = readFileSync('extension/animetop-honest-cqi.user.js', 'utf8');
   const popup = readFileSync('extension/popup/popup.html', 'utf8');
-  assert.equal(manifest.version, '2.14.0');
+  assert.equal(manifest.version, '2.15.0');
   assert.ok(content.includes('3M Arb →') && us.includes('3M Arb →'));
   assert.ok(us.includes('absa-arbitration-lookup.json'));
-  assert.ok(popup.includes('v2.14') && popup.includes('2026 Recap'));
+  assert.ok(popup.includes('v2.15') && popup.includes('2026 Retro'));
 });
 
 test('v1.41.0 feed.xml emits Winter 2027 checkpoint DONE item when head_to_head exists', () => {

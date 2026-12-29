@@ -284,6 +284,7 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
             ("en/privacy/", "Zero Tracking"),
             ("en/movers/", "Weekly Movers"),
             ("en/winter-2027/", "Winter 2027"),
+            ("en/retro-2026/", "2026 Anime Year in Review"),
             ("en/reading/", "Reading Edition"),
             ("en/reading/30002/", "CQI Rank"),
             ("en/dna/", "DNA"),
@@ -296,6 +297,7 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         for ru_hub, expected_txt in (
             ("movers/", "Сдвиги недели"),
             ("winter-2027/", "Winter 2027"),
+            ("retro-2026/", "Итоги аниме-года 2026"),
             ("reading/", "Reading Edition"),
             ("reading/30002/", "CQI Rank"),
             ("dna/", "DNA"),

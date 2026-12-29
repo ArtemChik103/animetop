@@ -32,6 +32,8 @@ ROUTES = [
     "/en/reading/31706/",
     "/dna/",
     "/en/dna/",
+    "/retro-2026/",
+    "/en/retro-2026/",
     "/winter-2027/",
     "/en/winter-2027/",
     "/insights/",

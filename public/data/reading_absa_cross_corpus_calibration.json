@@ -2,12 +2,12 @@
   "n_paired_titles": 300,
   "n_axis_observations": 913,
   "global_raw_offset_anime_minus_source": -1.121,
-  "global_mean_cqi_adaptation_delta": -0.177,
-  "residual_unexplained_scale_bias": -0.943,
+  "global_mean_cqi_adaptation_delta": -0.178,
+  "residual_unexplained_scale_bias": -0.942,
   "validity_vs_cqi_delta": {
-    "rho_raw_axis_delta": 0.1649,
-    "rho_mean_shift_axis_delta": 0.1648,
-    "rho_within_corpus_z_delta": 0.3358,
+    "rho_raw_axis_delta": 0.1661,
+    "rho_mean_shift_axis_delta": 0.166,
+    "rho_within_corpus_z_delta": 0.3363,
     "mean_abs_error_raw_vs_cqi_delta": 1.159,
     "mean_abs_error_shifted_vs_cqi_delta": 0.661
   },
@@ -19,12 +19,12 @@
       "corpus_offset_anime_minus_source": -1.189,
       "paired_mean_anime_minus_source": -1.076,
       "raw_mae": 1.276,
-      "oof_mean_shift_mae": 0.7133,
-      "oof_affine_mae": 0.298,
+      "oof_mean_shift_mae": 0.7152,
+      "oof_affine_mae": 0.2966,
       "affine_slope": 0.076,
       "affine_intercept": 6.568,
-      "rho_raw_delta_vs_cqi_delta": 0.1553,
-      "rho_z_delta_vs_cqi_delta": 0.3495
+      "rho_raw_delta_vs_cqi_delta": 0.1562,
+      "rho_z_delta_vs_cqi_delta": 0.3498
     },
     "characters_vs_characters": {
       "n_pairs": 279,
@@ -33,12 +33,12 @@
       "corpus_offset_anime_minus_source": -1.425,
       "paired_mean_anime_minus_source": -1.416,
       "raw_mae": 1.5446,
-      "oof_mean_shift_mae": 0.6205,
-      "oof_affine_mae": 0.2844,
+      "oof_mean_shift_mae": 0.62,
+      "oof_affine_mae": 0.2845,
       "affine_slope": 0.112,
       "affine_intercept": 6.21,
-      "rho_raw_delta_vs_cqi_delta": 0.1329,
-      "rho_z_delta_vs_cqi_delta": 0.3343
+      "rho_raw_delta_vs_cqi_delta": 0.1342,
+      "rho_z_delta_vs_cqi_delta": 0.3348
     },
     "pacing_vs_pacing": {
       "n_pairs": 205,
@@ -47,12 +47,12 @@
       "corpus_offset_anime_minus_source": -0.615,
       "paired_mean_anime_minus_source": -0.618,
       "raw_mae": 0.948,
-      "oof_mean_shift_mae": 0.7353,
-      "oof_affine_mae": 0.2834,
+      "oof_mean_shift_mae": 0.7374,
+      "oof_affine_mae": 0.2845,
       "affine_slope": 0.05,
       "affine_intercept": 6.827,
-      "rho_raw_delta_vs_cqi_delta": 0.0914,
-      "rho_z_delta_vs_cqi_delta": 0.1878
+      "rho_raw_delta_vs_cqi_delta": 0.0925,
+      "rho_z_delta_vs_cqi_delta": 0.1882
     },
     "animation_vs_art": {
       "n_pairs": 135,
@@ -61,12 +61,12 @@
       "corpus_offset_anime_minus_source": -1.508,
       "paired_mean_anime_minus_source": -1.372,
       "raw_mae": 1.4447,
-      "oof_mean_shift_mae": 0.6304,
-      "oof_affine_mae": 0.4607,
+      "oof_mean_shift_mae": 0.6344,
+      "oof_affine_mae": 0.4633,
       "affine_slope": 0.223,
       "affine_intercept": 5.279,
-      "rho_raw_delta_vs_cqi_delta": 0.1166,
-      "rho_z_delta_vs_cqi_delta": 0.1499
+      "rho_raw_delta_vs_cqi_delta": 0.1162,
+      "rho_z_delta_vs_cqi_delta": 0.1494
     }
   },
   "verdict": "Raw Reading-vs-Anime ABSA scores contain a systematic rubric/corpus shift (~-1.12 vs CQI Δ -0.18). Always interpret SourceVsAnime comparisons using within-corpus z-scores or mean-shifted deltas."
