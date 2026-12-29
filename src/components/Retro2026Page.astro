@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Retro2026Panel from './Retro2026Panel.svelte';
+import RatingDecayPanel from './RatingDecayPanel.svelte';
+import StudioAdaptationPanel from './StudioAdaptationPanel.svelte';
+import retro2026 from '../../public/data/retro_2026_report.json';
+import decadeInf from '../../public/data/decade_inflation_report.json';
+import decayReport from '../../public/data/rating_decay_report.json';
+import adaptIdx from '../../public/data/studio_adaptation_index.json';
+
+interface Props {
+  lang?: 'ru' | 'en';
+}
+
+const { lang = 'ru' } = Astro.props;
+const isEn = lang === 'en';
+const lp = isEn ? '/en' : '';
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const dec2020 = (decadeInf.rows || []).find((r: any) => r.decade === '2020s');
+const dec1990 = (decadeInf.rows || []).find((r: any) => r.decade === '1990s');
+---
+
+<Layout
+  title={isEn ? '2026 Year in Review — AnimeTop Honest CQI' : 'Итоги 2026 года — AnimeTop Honest CQI'}
+  description={isEn
+    ? 'Full 2026 anime retrospective: top overall titles, best newcomers, hype vs Honest CQI, decade inflation context, and 2-year rating decay forecast.'
+    : 'Полные итоги аниме-года 2026: лучшие тайтлы и новинки, хайп vs Honest CQI, контекст инфляции оценок и прогноз старения рейтингов.'}
+  ogImage={`${basePrefix}/og/home.jpg`}
+  lang={isEn ? 'en' : 'ru'}
+  alternates={{ ru: `${basePrefix}/retro-2026/`, en: `${basePrefix}/en/retro-2026/` }}
+>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href={`${basePrefix}${lp}/`} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition">{isEn ? '← Dashboard' : '← Дашборд'}</a>
+        <a href={`${basePrefix}${lp}/insights/`} class="inline-flex items-center gap-1.5 rounded-xl border border-teal-700/60 bg-teal-950/40 hover:bg-teal-900/50 px-3.5 py-2 text-xs font-semibold text-teal-200 transition">{isEn ? 'Insights' : 'Инсайты'}</a>
+        <a href={`${basePrefix}${lp}/winter-2027/`} class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-700/60 bg-indigo-950/40 hover:bg-indigo-900/50 px-3.5 py-2 text-xs font-semibold text-indigo-200 transition">{isEn ? 'Winter 2027 Forecast →' : 'Прогноз Зима 2027 →'}</a>
+      </div>
+      <a href={`${basePrefix}${isEn ? '' : '/en'}/retro-2026/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">{isEn ? 'RU' : 'EN'}</a>
+    </div>
+
+    <header class="rounded-3xl border border-indigo-500/35 bg-gradient-to-r from-indigo-950/50 via-slate-900/90 to-emerald-950/35 p-6 sm:p-8 shadow-2xl space-y-3">
+      <span class="inline-flex items-center rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+        {isEn ? `Annual Audit • ${retro2026.snapshot_date}` : `Годовой аудит • срез ${retro2026.snapshot_date}`}
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+        {isEn ? '2026 Anime Year in Review' : 'Итоги аниме-года 2026'}
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 max-w-3xl">
+        {isEn
+          ? 'Everything observed across all four 2026 seasons before Winter 2027 opens — calibrated with five platforms, review retention, and blind two-model ABSA.'
+          : 'Сводка всех четырёх сезонов 2026 года перед стартом Зимы 2027 — по пяти платформам, честным отзывам и слепому ансамблю из двух LLM.'}
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 font-mono">
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-3">
+          <div class="text-[10px] text-slate-400 uppercase">{isEn ? 'Ranked 2026' : 'Тайтлов 2026'}</div>
+          <div class="text-xl font-black text-white">{retro2026.total_year_titles}</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-3">
+          <div class="text-[10px] text-slate-400 uppercase">{isEn ? 'Avg Honest CQI' : 'Средний CQI'}</div>
+          <div class="text-xl font-black text-emerald-400">{Number(retro2026.avg_cqi).toFixed(2)}</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-3">
+          <div class="text-[10px] text-slate-400 uppercase">{isEn ? '2020s vs 1990s MAL' : 'MAL 2020-е vs 1990-е'}</div>
+          <div class="text-xl font-black text-amber-300">
+            {dec2020 && dec1990 ? `+${(Number(dec2020.mal_mean) - Number(dec1990.mal_mean)).toFixed(2)}` : '—'}
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-3">
+          <div class="text-[10px] text-slate-400 uppercase">{isEn ? 'Mean Δ vs MAL' : 'Средний Δ к MAL'}</div>
+          <div class={`text-xl font-black ${Number(retro2026.avg_delta) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+            {Number(retro2026.avg_delta) >= 0 ? '+' : ''}{Number(retro2026.avg_delta).toFixed(2)}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <Retro2026Panel client:load report={retro2026} {lang} {basePrefix} />
+    <RatingDecayPanel client:visible report={decayReport} {lang} {basePrefix} />
+    <StudioAdaptationPanel client:visible report={adaptIdx} {lang} {basePrefix} />
+  </main>
+</Layout>

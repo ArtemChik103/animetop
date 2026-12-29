@@ -37,7 +37,7 @@ def _base_canvas(tag: str, title: str, subtitle: str, accent: tuple[int, int, in
         t_font = _font(t_size, True)
     draw.text((64, 98), title, font=t_font, fill=(248, 250, 252))
     draw.text((64, 152), subtitle, font=_font(22), fill=(148, 163, 184))
-    draw.text((64, 608), "AnimeTop Honest CQI v1.44  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
+    draw.text((64, 608), "AnimeTop Honest CQI v1.45  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
     return img, draw
 
 
@@ -290,6 +290,65 @@ def build_decade_inflation_chart() -> None:
     img.save(OUT_DIR / "06_decade_inflation.png", optimize=True)
 
 
+def build_studio_adaptation_chart() -> None:
+    rep = json.loads((BASE_DIR / "public" / "data" / "studio_adaptation_index.json").read_text(encoding="utf-8"))
+    studios = rep["studios"]
+    top = studios[:6]
+    bot = studios[-6:][::-1]
+    img, draw = _base_canvas(
+        "SOURCE -> ANIME ADAPTATION AUDIT",
+        f"Studio Adaptation Index (n={rep['total_paired_works']} Paired Works)",
+        f"EB uplift vs global baseline (mean Δ CQI = {rep['global_mean_delta_cqi']:+.3f}, k=3.0 shrinkage)",
+        (192, 132, 252),
+    )
+    panels = [
+        ("Top Elevating Studios (EB ↑)", top, (52, 211, 153), 64),
+        ("Below-Baseline Studios (EB ↓)", bot, (251, 113, 133), 618),
+    ]
+    for title, rows, col, ox in panels:
+        draw.rounded_rectangle([ox, 218, ox + 518, 566], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+        draw.text((ox + 24, 240), title, font=_font(20, True), fill=col)
+        for i, st in enumerate(rows):
+            y = 290 + i * 44
+            nm = f"{st['name']} (n={st['n']})"
+            draw.text((ox + 24, y), nm[:26], font=_font(16, True), fill=(226, 232, 240))
+            val = float(st["eb_uplift_vs_avg"])
+            bw = max(6, int(min(1.0, abs(val) / 0.28) * 140))
+            bx = ox + 300
+            draw.rounded_rectangle([bx, y + 3, bx + bw, y + 21], radius=5, fill=col)
+            draw.text((bx + bw + 8, y), f"{val:+.3f}", font=_font(15, True), fill=col)
+    img.save(OUT_DIR / "07_studio_adaptation_index.png", optimize=True)
+
+
+def build_rating_decay_chart() -> None:
+    rep = json.loads((BASE_DIR / "public" / "data" / "rating_decay_report.json").read_text(encoding="utf-8"))
+    m = rep["oot_metrics"]
+    decs = rep["decade_drift"]
+    img, draw = _base_canvas(
+        "OUT-OF-TIME AGING FORECAST  •  RIDGE MODEL",
+        f"2-Year Rating Decay (N={rep['total_eligible_titles']}, OOT={rep['oot_test_size']})",
+        f"RMSE: Ridge {m['ridge_rmse']} vs zero {m['zero_baseline_rmse']} (ρ={m['ridge_spearman_rho']})  •  Metadata-only ρ={m.get('no_mean_rev_rho', 0):.3f}",
+        (251, 191, 36),
+    )
+    x0, x1, y0, y1 = 120, 1100, 230, 505
+    zero_y = int(0.5 * (y0 + y1))
+    draw.line([(x0, zero_y), (x1, zero_y)], fill=(100, 116, 139), width=2)
+    step = (x1 - x0) / max(1, len(decs))
+    for i, d in enumerate(decs):
+        cx = int(x0 + step * i + step * 0.5)
+        bw = int(step * 0.55)
+        val = float(d["mean_drift"])
+        col = (52, 211, 153) if val >= 0 else (251, 113, 133)
+        h = max(4, int(min(1.0, abs(val) / 0.65) * 115))
+        top_y = zero_y - h if val >= 0 else zero_y
+        draw.rounded_rectangle([cx - bw // 2, top_y, cx + bw // 2, top_y + h], radius=6, fill=col)
+        ly = top_y - 24 if val >= 0 else top_y + h + 6
+        draw.text((cx - 24, ly), f"{val:+.2f}", font=_font(15, True), fill=col)
+        draw.text((cx - 26, y1 + 14), d["decade"], font=_font(16, True), fill=(203, 213, 225))
+        draw.text((cx - 22, y1 + 36), f"n={d['n']}", font=_font(13), fill=(100, 116, 139))
+    img.save(OUT_DIR / "08_recency_decay_forecast.png", optimize=True)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     build_mal_sort_bias_chart()
@@ -298,7 +357,9 @@ def main() -> None:
     build_dispute_odds_chart()
     build_oof_routing_chart()
     build_decade_inflation_chart()
-    print(f"[OK] Generated 6 release PNG charts in {OUT_DIR}")
+    build_studio_adaptation_chart()
+    build_rating_decay_chart()
+    print(f"[OK] Generated 8 release PNG charts in {OUT_DIR}")
 
 
 if __name__ == "__main__":

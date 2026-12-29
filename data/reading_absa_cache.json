@@ -23589,5 +23589,98 @@
       "characters": 8.5,
       "pacing": 7.5
     }
+  },
+  "wn_157636": {
+    "qwen": {
+      "plot": 4.5,
+      "art": null,
+      "worldbuilding": 4.0,
+      "characters": 7.5,
+      "pacing": null
+    },
+    "why_loved": "Динамичные сцены магии и химия между главными героями вызывают эмоции.",
+    "main_complaint": "Сюжет страдает от нелогичной логики и ленивых причинно-следственных связей.",
+    "why_loved_en": "The raw interactions between the main trio and the cool magic sequencing are entertaining.",
+    "aspects": {
+      "plot": 4.75,
+      "art": null,
+      "worldbuilding": 4.0,
+      "characters": 6.75,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 5.0,
+      "art": null,
+      "worldbuilding": 4.0,
+      "characters": 6.0,
+      "pacing": null
+    }
+  },
+  "wn_119167": {
+    "qwen": {
+      "plot": 7.5,
+      "art": null,
+      "worldbuilding": 7.0,
+      "characters": 7.0,
+      "pacing": null
+    },
+    "why_loved": "Это отличная классическая точка входа в жанр сянься с культовыми тропами.",
+    "main_complaint": "Новичкам может быть трудно привыкнуть к обилию специфического жаргона.",
+    "why_loved_en": "It establishes many classic wuxia tropes well as a great starter novel.",
+    "aspects": {
+      "plot": 7.25,
+      "art": null,
+      "worldbuilding": 7.0,
+      "characters": 7.0,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": 7.0,
+      "characters": 7.0,
+      "pacing": null
+    }
+  },
+  "wn_139413": {
+    "qwen": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 8.5,
+      "pacing": null
+    },
+    "why_loved": "Глубокая и эмоциональная история о реинкарнации, искуплении и человеческой грусти.",
+    "main_complaint": "Неуместные пошлые моменты оттолкнули некоторых читателей с первых глав.",
+    "why_loved_en": "The beautiful exploration of reincarnation, samsara, and sorrow makes it deeply touching.",
+    "aspects": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": 8.0,
+      "characters": 7.25,
+      "pacing": null
+    },
+    "models": [
+      "gemini",
+      "qwen"
+    ],
+    "ref_score_omitted": true,
+    "gemini": {
+      "plot": 7.0,
+      "art": null,
+      "worldbuilding": null,
+      "characters": 6.0,
+      "pacing": null
+    }
   }
 }

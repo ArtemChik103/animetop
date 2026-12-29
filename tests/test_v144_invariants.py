@@ -22,7 +22,7 @@ def test_v144_decade_inflation_and_charts() -> None:
 
 
 def test_v144_llms_txt_scripts_index_and_ci_hooks() -> None:
-    llms = (BASE_DIR / "public" / "llms.txt").read_text(encoding="utf-8")
+    llms = (BASE_DIR / "src" / "pages" / "llms.txt.ts").read_text(encoding="utf-8")
     assert "api/v1/" in llms and "catalog.parquet" in llms and "Zero synthetic" in llms
     idx_md = (BASE_DIR / "docs" / "SCRIPTS_INDEX.md").read_text(encoding="utf-8")
     assert "# Scripts Inventory" in idx_md and "build_decade_inflation_report.py" in idx_md

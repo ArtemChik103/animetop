@@ -19,6 +19,6 @@ test('v1.44.0 wires pros_en/cons_en in ModalOverviewTab and ships llms.txt + pub
   assert.ok(ov.includes('pros_en') && ov.includes('cons_en'));
   const pub = readFileSync('docs/PUBLISH_PACK_V144.md', 'utf8');
   assert.ok(pub.includes('05_oof_routing_tradeoff.png') && pub.includes('06_decade_inflation.png'));
-  const llms = readFileSync('public/llms.txt', 'utf8');
-  assert.ok(llms.includes('v2.14.0') && llms.includes('KEEP_2M_MEAN_IN_CATALOG'));
+  const llmsTs = readFileSync('src/pages/llms.txt.ts', 'utf8');
+  assert.ok(llmsTs.includes('api/v1/summary.json') && llmsTs.includes('Zero synthetic'));
 });

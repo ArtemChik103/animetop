@@ -1,0 +1,1663 @@
+{
+  "generated_at": "2026-12-29",
+  "total_eligible_titles": 1176,
+  "train_size": 1035,
+  "oot_test_size": 141,
+  "split_rule": "train t0_year<=2019, OOT test t0_year>=2020",
+  "ridge_lambda": 40.0,
+  "ref_launch_mean": 7.907,
+  "train_mean_drift": -0.423,
+  "oot_metrics": {
+    "ridge_rmse": 0.9542,
+    "ridge_mae": 0.7702,
+    "ridge_spearman_rho": 0.6961,
+    "zero_baseline_rmse": 1.3476,
+    "const_mean_rmse": 1.4967,
+    "rmse_gain_vs_zero": 0.3934,
+    "no_mean_rev_rmse": 1.3974,
+    "no_mean_rev_rho": 0.3926
+  },
+  "coefficients": {
+    "intercept": -0.2057,
+    "launch_minus_mean": -0.5209,
+    "log_members": 0.1976,
+    "east_minus_west_z": -0.3412,
+    "is_movie": 0.0,
+    "is_sequel": 0.191,
+    "is_high_hype_genre": -0.1737,
+    "early_count_log": 0.1139
+  },
+  "decade_drift": [
+    {
+      "decade": "1970s",
+      "n": 3,
+      "mean_drift": -1.533,
+      "pct_dropped": 1.0
+    },
+    {
+      "decade": "1980s",
+      "n": 22,
+      "mean_drift": -0.404,
+      "pct_dropped": 0.591
+    },
+    {
+      "decade": "1990s",
+      "n": 32,
+      "mean_drift": -0.617,
+      "pct_dropped": 0.75
+    },
+    {
+      "decade": "2000s",
+      "n": 341,
+      "mean_drift": -0.699,
+      "pct_dropped": 0.771
+    },
+    {
+      "decade": "2010s",
+      "n": 683,
+      "mean_drift": -0.253,
+      "pct_dropped": 0.628
+    },
+    {
+      "decade": "2020s",
+      "n": 95,
+      "mean_drift": 0.492,
+      "pct_dropped": 0.326
+    }
+  ],
+  "recent_forecasts_count": 337,
+  "top_decay_risk": [
+    {
+      "mal_id": "10217628",
+      "en": "Wanmei Shijie 7",
+      "ru": "Безупречный мир 7",
+      "year": 2026,
+      "current_mal": 8.5,
+      "cqi_rank": 8.001,
+      "predicted_2y_drift": -0.825,
+      "band": "decay_risk"
+    },
+    {
+      "mal_id": "59389",
+      "en": "Sword of Coming",
+      "ru": "Меч грядущего",
+      "year": 2024,
+      "current_mal": 7.7,
+      "cqi_rank": 7.809,
+      "predicted_2y_drift": -0.808,
+      "band": "decay_risk"
+    },
+    {
+      "mal_id": "64382",
+      "en": "All Wishes Come True!",
+      "ru": "Восемь небожителей!",
+      "year": 2026,
+      "current_mal": 7.84,
+      "cqi_rank": 7.685,
+      "predicted_2y_drift": -0.78,
+      "band": "decay_risk"
+    },
+    {
+      "mal_id": "60557",
+      "en": "A Record of Mortal's Journey to Immortality Season 4",
+      "ru": "Путешествие к бессмертию 4",
+      "year": 2025,
+      "current_mal": 8.51,
+      "cqi_rank": 8.292,
+      "predicted_2y_drift": -0.762,
+      "band": "decay_risk"
+    },
+    {
+      "mal_id": "61562",
+      "en": "Way of Choices",
+      "ru": "Воин судьбы (2026)",
+      "year": 2026,
+      "current_mal": 7.93,
+      "cqi_rank": 7.81,
+      "predicted_2y_drift": -0.735,
+      "band": "decay_risk"
+    },
+    {
+      "mal_id": "62340",
+      "en": "Beyond Time's Gaze",
+      "ru": "За гранью времени",
+      "year": 2026,
+      "current_mal": 8.46,
+      "cqi_rank": 8.122,
+      "predicted_2y_drift": -0.715,
+      "band": "decay_risk"
+    },
+    {
+      "mal_id": "10220079",
+      "en": "Shixiong A Shixiong Final",
+      "ru": "Мой старший брат — слишком сильный: Финал",
+      "year": 2026,
+      "current_mal": 8.6,
+      "cqi_rank": 7.456,
+      "predicted_2y_drift": -0.671,
+      "band": "decay_risk"
+    },
+    {
+      "mal_id": "60726",
+      "en": "My Melody & Kuromi",
+      "ru": "Май Мелоди и Куроми",
+      "year": 2025,
+      "current_mal": 7.92,
+      "cqi_rank": 8.149,
+      "predicted_2y_drift": -0.659,
+      "band": "decay_risk"
+    },
+    {
+      "mal_id": "52684",
+      "en": "Throne of Seal 2nd Season",
+      "ru": "Трон, отмеченный богом 2",
+      "year": 2025,
+      "current_mal": 8.26,
+      "cqi_rank": 7.64,
+      "predicted_2y_drift": -0.642,
+      "band": "decay_risk"
+    },
+    {
+      "mal_id": "59306",
+      "en": "Slay The Gods",
+      "ru": "Палач богов: Между смертным и божественным царством",
+      "year": 2024,
+      "current_mal": 8.1,
+      "cqi_rank": 8.009,
+      "predicted_2y_drift": -0.633,
+      "band": "decay_risk"
+    },
+    {
+      "mal_id": "63606",
+      "en": "Zhe Tian Movie: Bei Guan Zhan Wang Teng",
+      "ru": "Окутывая небеса: Сражение против Тэн Вана с медным гробом",
+      "year": 2026,
+      "current_mal": 7.72,
+      "cqi_rank": 7.351,
+      "predicted_2y_drift": -0.624,
+      "band": "decay_risk"
+    },
+    {
+      "mal_id": "62973",
+      "en": "Wareware wa Uchuujin",
+      "ru": "Мы пришельцы",
+      "year": 2026,
+      "current_mal": 7.69,
+      "cqi_rank": 7.66,
+      "predicted_2y_drift": -0.621,
+      "band": "decay_risk"
+    }
+  ],
+  "top_sleeper_rise": [
+    {
+      "mal_id": "59708",
+      "en": "Classroom of the Elite 4th Season: Second Year, First Semester",
+      "ru": "Добро пожаловать в класс превосходства 4: Второй год — Первый семестр",
+      "year": 2026,
+      "current_mal": 7.81,
+      "cqi_rank": 7.293,
+      "predicted_2y_drift": 0.331,
+      "band": "sleeper_rise"
+    },
+    {
+      "mal_id": "56734",
+      "en": "I Made Friends with the Second Prettiest Girl in My Class",
+      "ru": "Я подружился со второй самой симпатичной девушкой в классе",
+      "year": 2026,
+      "current_mal": 7.74,
+      "cqi_rank": 7.443,
+      "predicted_2y_drift": 0.262,
+      "band": "sleeper_rise"
+    },
+    {
+      "mal_id": "61211",
+      "en": "Tune In to the Midnight Heart",
+      "ru": "Полуночный мотив сердца",
+      "year": 2026,
+      "current_mal": 7.34,
+      "cqi_rank": 7.229,
+      "predicted_2y_drift": 0.208,
+      "band": "sleeper_rise"
+    },
+    {
+      "mal_id": "62844",
+      "en": "The Apothecary Diaries Movie",
+      "ru": "Монолог фармацевта: Фильм",
+      "year": 2026,
+      "current_mal": 7.5,
+      "cqi_rank": 7.291,
+      "predicted_2y_drift": 0.206,
+      "band": "sleeper_rise"
+    },
+    {
+      "mal_id": "62604",
+      "en": "Gals Can't Be Kind to Otaku!?",
+      "ru": "Где те девушки, что были бы добры к отаку?",
+      "year": 2026,
+      "current_mal": 7.43,
+      "cqi_rank": 7.364,
+      "predicted_2y_drift": 0.175,
+      "band": "stable"
+    },
+    {
+      "mal_id": "51180",
+      "en": "Classroom of the Elite Season 3",
+      "ru": "Класс превосходства 3",
+      "year": 2024,
+      "current_mal": 7.95,
+      "cqi_rank": 7.623,
+      "predicted_2y_drift": 0.151,
+      "band": "stable"
+    },
+    {
+      "mal_id": "56752",
+      "en": "Link Click: Bridon Arc",
+      "ru": "Агент времени: Лондонская арка",
+      "year": 2024,
+      "current_mal": 8.29,
+      "cqi_rank": 7.605,
+      "predicted_2y_drift": 0.14,
+      "band": "stable"
+    },
+    {
+      "mal_id": "58505",
+      "en": "Chained Soldier Season 2",
+      "ru": "Раб спецотряда демонического города 2",
+      "year": 2026,
+      "current_mal": 7.45,
+      "cqi_rank": 7.4,
+      "predicted_2y_drift": 0.14,
+      "band": "stable"
+    },
+    {
+      "mal_id": "59160",
+      "en": "WIND BREAKER Season 2",
+      "ru": "Ветролом 2",
+      "year": 2025,
+      "current_mal": 7.65,
+      "cqi_rank": 7.425,
+      "predicted_2y_drift": 0.117,
+      "band": "stable"
+    },
+    {
+      "mal_id": "49889",
+      "en": "TSUKIMICHI -Moonlit Fantasy- Season 2",
+      "ru": "Лунное путешествие 2",
+      "year": 2024,
+      "current_mal": 7.84,
+      "cqi_rank": 7.529,
+      "predicted_2y_drift": 0.109,
+      "band": "stable"
+    },
+    {
+      "mal_id": "57810",
+      "en": "SHOSHIMIN: How to Become Ordinary",
+      "ru": "Маленький гражданин",
+      "year": 2024,
+      "current_mal": 7.34,
+      "cqi_rank": 7.41,
+      "predicted_2y_drift": 0.099,
+      "band": "stable"
+    },
+    {
+      "mal_id": "57616",
+      "en": "The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You Season 2",
+      "ru": "Сто девушек, которые очень-очень-очень-очень-очень сильно тебя любят 2",
+      "year": 2025,
+      "current_mal": 7.86,
+      "cqi_rank": 8.001,
+      "predicted_2y_drift": 0.095,
+      "band": "stable"
+    }
+  ],
+  "by_mal_id": {
+    "10217628": {
+      "drift": -0.825,
+      "band": "decay_risk"
+    },
+    "59389": {
+      "drift": -0.808,
+      "band": "decay_risk"
+    },
+    "64382": {
+      "drift": -0.78,
+      "band": "decay_risk"
+    },
+    "60557": {
+      "drift": -0.762,
+      "band": "decay_risk"
+    },
+    "61562": {
+      "drift": -0.735,
+      "band": "decay_risk"
+    },
+    "62340": {
+      "drift": -0.715,
+      "band": "decay_risk"
+    },
+    "10220079": {
+      "drift": -0.671,
+      "band": "decay_risk"
+    },
+    "60726": {
+      "drift": -0.659,
+      "band": "decay_risk"
+    },
+    "52684": {
+      "drift": -0.642,
+      "band": "decay_risk"
+    },
+    "59306": {
+      "drift": -0.633,
+      "band": "decay_risk"
+    },
+    "63606": {
+      "drift": -0.624,
+      "band": "decay_risk"
+    },
+    "62973": {
+      "drift": -0.621,
+      "band": "decay_risk"
+    },
+    "52107": {
+      "drift": -0.62,
+      "band": "decay_risk"
+    },
+    "62728": {
+      "drift": -0.617,
+      "band": "decay_risk"
+    },
+    "61483": {
+      "drift": -0.609,
+      "band": "decay_risk"
+    },
+    "58517": {
+      "drift": -0.609,
+      "band": "decay_risk"
+    },
+    "61967": {
+      "drift": -0.607,
+      "band": "decay_risk"
+    },
+    "56215": {
+      "drift": -0.595,
+      "band": "decay_risk"
+    },
+    "58509": {
+      "drift": -0.575,
+      "band": "decay_risk"
+    },
+    "57390": {
+      "drift": -0.574,
+      "band": "decay_risk"
+    },
+    "61274": {
+      "drift": -0.571,
+      "band": "decay_risk"
+    },
+    "62927": {
+      "drift": -0.567,
+      "band": "decay_risk"
+    },
+    "57160": {
+      "drift": -0.567,
+      "band": "decay_risk"
+    },
+    "59807": {
+      "drift": -0.567,
+      "band": "decay_risk"
+    },
+    "63396": {
+      "drift": -0.532,
+      "band": "decay_risk"
+    },
+    "60191": {
+      "drift": -0.523,
+      "band": "decay_risk"
+    },
+    "59791": {
+      "drift": -0.52,
+      "band": "decay_risk"
+    },
+    "10187225": {
+      "drift": -0.519,
+      "band": "decay_risk"
+    },
+    "64398": {
+      "drift": -0.518,
+      "band": "decay_risk"
+    },
+    "60420": {
+      "drift": -0.517,
+      "band": "decay_risk"
+    },
+    "61607": {
+      "drift": -0.513,
+      "band": "decay_risk"
+    },
+    "62896": {
+      "drift": -0.51,
+      "band": "decay_risk"
+    },
+    "55772": {
+      "drift": -0.504,
+      "band": "decay_risk"
+    },
+    "10203953": {
+      "drift": -0.504,
+      "band": "decay_risk"
+    },
+    "55823": {
+      "drift": -0.502,
+      "band": "decay_risk"
+    },
+    "56980": {
+      "drift": -0.5,
+      "band": "decay_risk"
+    },
+    "61240": {
+      "drift": -0.499,
+      "band": "decay_risk"
+    },
+    "62955": {
+      "drift": -0.485,
+      "band": "decay_risk"
+    },
+    "8687": {
+      "drift": -0.482,
+      "band": "decay_risk"
+    },
+    "55911": {
+      "drift": -0.48,
+      "band": "decay_risk"
+    },
+    "61557": {
+      "drift": -0.475,
+      "band": "decay_risk"
+    },
+    "59612": {
+      "drift": -0.472,
+      "band": "decay_risk"
+    },
+    "60946": {
+      "drift": -0.468,
+      "band": "decay_risk"
+    },
+    "62518": {
+      "drift": -0.466,
+      "band": "decay_risk"
+    },
+    "62789": {
+      "drift": -0.464,
+      "band": "decay_risk"
+    },
+    "63151": {
+      "drift": -0.46,
+      "band": "decay_risk"
+    },
+    "59001": {
+      "drift": -0.458,
+      "band": "decay_risk"
+    },
+    "58929": {
+      "drift": -0.457,
+      "band": "decay_risk"
+    },
+    "61517": {
+      "drift": -0.454,
+      "band": "decay_risk"
+    },
+    "62405": {
+      "drift": -0.452,
+      "band": "decay_risk"
+    },
+    "60020": {
+      "drift": -0.452,
+      "band": "decay_risk"
+    },
+    "62051": {
+      "drift": -0.444,
+      "band": "decay_risk"
+    },
+    "56165": {
+      "drift": -0.426,
+      "band": "decay_risk"
+    },
+    "62248": {
+      "drift": -0.417,
+      "band": "decay_risk"
+    },
+    "61280": {
+      "drift": -0.416,
+      "band": "decay_risk"
+    },
+    "56609": {
+      "drift": -0.416,
+      "band": "decay_risk"
+    },
+    "63042": {
+      "drift": -0.411,
+      "band": "decay_risk"
+    },
+    "57663": {
+      "drift": -0.411,
+      "band": "decay_risk"
+    },
+    "60568": {
+      "drift": -0.409,
+      "band": "decay_risk"
+    },
+    "55318": {
+      "drift": -0.407,
+      "band": "decay_risk"
+    },
+    "60131": {
+      "drift": -0.402,
+      "band": "decay_risk"
+    },
+    "52701": {
+      "drift": -0.4,
+      "band": "decay_risk"
+    },
+    "57993": {
+      "drift": -0.399,
+      "band": "decay_risk"
+    },
+    "62249": {
+      "drift": -0.398,
+      "band": "decay_risk"
+    },
+    "60597": {
+      "drift": -0.392,
+      "band": "decay_risk"
+    },
+    "59980": {
+      "drift": -0.391,
+      "band": "decay_risk"
+    },
+    "59833": {
+      "drift": -0.388,
+      "band": "decay_risk"
+    },
+    "55528": {
+      "drift": -0.387,
+      "band": "decay_risk"
+    },
+    "53223": {
+      "drift": -0.386,
+      "band": "decay_risk"
+    },
+    "61469": {
+      "drift": -0.386,
+      "band": "decay_risk"
+    },
+    "63375": {
+      "drift": -0.386,
+      "band": "decay_risk"
+    },
+    "64205": {
+      "drift": -0.385,
+      "band": "decay_risk"
+    },
+    "64683": {
+      "drift": -0.383,
+      "band": "decay_risk"
+    },
+    "58883": {
+      "drift": -0.378,
+      "band": "decay_risk"
+    },
+    "61558": {
+      "drift": -0.376,
+      "band": "decay_risk"
+    },
+    "57217": {
+      "drift": -0.375,
+      "band": "decay_risk"
+    },
+    "63100": {
+      "drift": -0.371,
+      "band": "decay_risk"
+    },
+    "56175": {
+      "drift": -0.367,
+      "band": "decay_risk"
+    },
+    "62419": {
+      "drift": -0.367,
+      "band": "decay_risk"
+    },
+    "57779": {
+      "drift": -0.366,
+      "band": "decay_risk"
+    },
+    "51122": {
+      "drift": -0.361,
+      "band": "decay_risk"
+    },
+    "60022": {
+      "drift": -0.359,
+      "band": "decay_risk"
+    },
+    "58788": {
+      "drift": -0.358,
+      "band": "decay_risk"
+    },
+    "61186": {
+      "drift": -0.358,
+      "band": "decay_risk"
+    },
+    "63240": {
+      "drift": -0.358,
+      "band": "decay_risk"
+    },
+    "59145": {
+      "drift": -0.354,
+      "band": "decay_risk"
+    },
+    "63392": {
+      "drift": -0.348,
+      "band": "decay_risk"
+    },
+    "63011": {
+      "drift": -0.347,
+      "band": "decay_risk"
+    },
+    "54724": {
+      "drift": -0.347,
+      "band": "decay_risk"
+    },
+    "61159": {
+      "drift": -0.344,
+      "band": "decay_risk"
+    },
+    "59186": {
+      "drift": -0.341,
+      "band": "decay_risk"
+    },
+    "60159": {
+      "drift": -0.338,
+      "band": "decay_risk"
+    },
+    "63409": {
+      "drift": -0.336,
+      "band": "decay_risk"
+    },
+    "57353": {
+      "drift": -0.323,
+      "band": "decay_risk"
+    },
+    "59205": {
+      "drift": -0.321,
+      "band": "decay_risk"
+    },
+    "62277": {
+      "drift": -0.317,
+      "band": "decay_risk"
+    },
+    "61616": {
+      "drift": -0.317,
+      "band": "decay_risk"
+    },
+    "60658": {
+      "drift": -0.313,
+      "band": "decay_risk"
+    },
+    "64445": {
+      "drift": -0.312,
+      "band": "decay_risk"
+    },
+    "56704": {
+      "drift": -0.31,
+      "band": "decay_risk"
+    },
+    "59675": {
+      "drift": -0.308,
+      "band": "decay_risk"
+    },
+    "62276": {
+      "drift": -0.307,
+      "band": "decay_risk"
+    },
+    "59408": {
+      "drift": -0.306,
+      "band": "decay_risk"
+    },
+    "60570": {
+      "drift": -0.306,
+      "band": "decay_risk"
+    },
+    "61339": {
+      "drift": -0.303,
+      "band": "decay_risk"
+    },
+    "60544": {
+      "drift": -0.3,
+      "band": "decay_risk"
+    },
+    "61603": {
+      "drift": -0.299,
+      "band": "decay_risk"
+    },
+    "38716": {
+      "drift": -0.298,
+      "band": "decay_risk"
+    },
+    "59688": {
+      "drift": -0.298,
+      "band": "decay_risk"
+    },
+    "59217": {
+      "drift": -0.298,
+      "band": "decay_risk"
+    },
+    "53876": {
+      "drift": -0.292,
+      "band": "decay_risk"
+    },
+    "59710": {
+      "drift": -0.291,
+      "band": "decay_risk"
+    },
+    "61511": {
+      "drift": -0.289,
+      "band": "decay_risk"
+    },
+    "55102": {
+      "drift": -0.288,
+      "band": "decay_risk"
+    },
+    "61335": {
+      "drift": -0.286,
+      "band": "decay_risk"
+    },
+    "61048": {
+      "drift": -0.286,
+      "band": "decay_risk"
+    },
+    "10191980": {
+      "drift": -0.285,
+      "band": "decay_risk"
+    },
+    "10182241": {
+      "drift": -0.285,
+      "band": "decay_risk"
+    },
+    "59953": {
+      "drift": -0.283,
+      "band": "decay_risk"
+    },
+    "60371": {
+      "drift": -0.28,
+      "band": "decay_risk"
+    },
+    "62234": {
+      "drift": -0.28,
+      "band": "decay_risk"
+    },
+    "55748": {
+      "drift": -0.28,
+      "band": "decay_risk"
+    },
+    "59459": {
+      "drift": -0.279,
+      "band": "decay_risk"
+    },
+    "57334": {
+      "drift": -0.278,
+      "band": "decay_risk"
+    },
+    "10171099": {
+      "drift": -0.276,
+      "band": "decay_risk"
+    },
+    "63125": {
+      "drift": -0.276,
+      "band": "decay_risk"
+    },
+    "59841": {
+      "drift": -0.275,
+      "band": "decay_risk"
+    },
+    "49818": {
+      "drift": -0.274,
+      "band": "decay_risk"
+    },
+    "61202": {
+      "drift": -0.274,
+      "band": "decay_risk"
+    },
+    "60334": {
+      "drift": -0.274,
+      "band": "decay_risk"
+    },
+    "63801": {
+      "drift": -0.273,
+      "band": "decay_risk"
+    },
+    "59898": {
+      "drift": -0.27,
+      "band": "decay_risk"
+    },
+    "58222": {
+      "drift": -0.265,
+      "band": "decay_risk"
+    },
+    "58877": {
+      "drift": -0.262,
+      "band": "decay_risk"
+    },
+    "59228": {
+      "drift": -0.262,
+      "band": "decay_risk"
+    },
+    "59193": {
+      "drift": -0.26,
+      "band": "decay_risk"
+    },
+    "60508": {
+      "drift": -0.26,
+      "band": "decay_risk"
+    },
+    "966": {
+      "drift": -0.259,
+      "band": "decay_risk"
+    },
+    "50159": {
+      "drift": -0.255,
+      "band": "decay_risk"
+    },
+    "64459": {
+      "drift": -0.254,
+      "band": "decay_risk"
+    },
+    "59654": {
+      "drift": -0.253,
+      "band": "decay_risk"
+    },
+    "58125": {
+      "drift": -0.25,
+      "band": "decay_risk"
+    },
+    "57559": {
+      "drift": -0.246,
+      "band": "stable"
+    },
+    "63019": {
+      "drift": -0.241,
+      "band": "stable"
+    },
+    "58524": {
+      "drift": -0.235,
+      "band": "stable"
+    },
+    "62634": {
+      "drift": -0.235,
+      "band": "stable"
+    },
+    "58535": {
+      "drift": -0.229,
+      "band": "stable"
+    },
+    "62164": {
+      "drift": -0.227,
+      "band": "stable"
+    },
+    "58919": {
+      "drift": -0.226,
+      "band": "stable"
+    },
+    "60572": {
+      "drift": -0.226,
+      "band": "stable"
+    },
+    "61806": {
+      "drift": -0.224,
+      "band": "stable"
+    },
+    "58820": {
+      "drift": -0.223,
+      "band": "stable"
+    },
+    "57864": {
+      "drift": -0.221,
+      "band": "stable"
+    },
+    "60852": {
+      "drift": -0.22,
+      "band": "stable"
+    },
+    "62001": {
+      "drift": -0.219,
+      "band": "stable"
+    },
+    "58878": {
+      "drift": -0.215,
+      "band": "stable"
+    },
+    "50668": {
+      "drift": -0.214,
+      "band": "stable"
+    },
+    "58143": {
+      "drift": -0.214,
+      "band": "stable"
+    },
+    "63367": {
+      "drift": -0.213,
+      "band": "stable"
+    },
+    "59551": {
+      "drift": -0.212,
+      "band": "stable"
+    },
+    "57524": {
+      "drift": -0.211,
+      "band": "stable"
+    },
+    "57066": {
+      "drift": -0.211,
+      "band": "stable"
+    },
+    "58749": {
+      "drift": -0.211,
+      "band": "stable"
+    },
+    "59817": {
+      "drift": -0.206,
+      "band": "stable"
+    },
+    "58492": {
+      "drift": -0.205,
+      "band": "stable"
+    },
+    "64534": {
+      "drift": -0.204,
+      "band": "stable"
+    },
+    "61903": {
+      "drift": -0.203,
+      "band": "stable"
+    },
+    "58725": {
+      "drift": -0.203,
+      "band": "stable"
+    },
+    "52293": {
+      "drift": -0.2,
+      "band": "stable"
+    },
+    "55357": {
+      "drift": -0.198,
+      "band": "stable"
+    },
+    "49458": {
+      "drift": -0.197,
+      "band": "stable"
+    },
+    "59662": {
+      "drift": -0.195,
+      "band": "stable"
+    },
+    "56009": {
+      "drift": -0.194,
+      "band": "stable"
+    },
+    "63832": {
+      "drift": -0.193,
+      "band": "stable"
+    },
+    "53747": {
+      "drift": -0.189,
+      "band": "stable"
+    },
+    "61230": {
+      "drift": -0.186,
+      "band": "stable"
+    },
+    "55830": {
+      "drift": -0.184,
+      "band": "stable"
+    },
+    "62421": {
+      "drift": -0.183,
+      "band": "stable"
+    },
+    "61322": {
+      "drift": -0.181,
+      "band": "stable"
+    },
+    "61578": {
+      "drift": -0.181,
+      "band": "stable"
+    },
+    "53924": {
+      "drift": -0.181,
+      "band": "stable"
+    },
+    "59619": {
+      "drift": -0.178,
+      "band": "stable"
+    },
+    "61952": {
+      "drift": -0.177,
+      "band": "stable"
+    },
+    "61687": {
+      "drift": -0.177,
+      "band": "stable"
+    },
+    "60108": {
+      "drift": -0.176,
+      "band": "stable"
+    },
+    "57592": {
+      "drift": -0.174,
+      "band": "stable"
+    },
+    "59360": {
+      "drift": -0.174,
+      "band": "stable"
+    },
+    "63403": {
+      "drift": -0.171,
+      "band": "stable"
+    },
+    "57859": {
+      "drift": -0.17,
+      "band": "stable"
+    },
+    "62582": {
+      "drift": -0.167,
+      "band": "stable"
+    },
+    "64266": {
+      "drift": -0.166,
+      "band": "stable"
+    },
+    "60427": {
+      "drift": -0.164,
+      "band": "stable"
+    },
+    "59027": {
+      "drift": -0.164,
+      "band": "stable"
+    },
+    "62936": {
+      "drift": -0.163,
+      "band": "stable"
+    },
+    "56784": {
+      "drift": -0.16,
+      "band": "stable"
+    },
+    "60310": {
+      "drift": -0.159,
+      "band": "stable"
+    },
+    "53516": {
+      "drift": -0.159,
+      "band": "stable"
+    },
+    "49233": {
+      "drift": -0.157,
+      "band": "stable"
+    },
+    "57025": {
+      "drift": -0.157,
+      "band": "stable"
+    },
+    "61126": {
+      "drift": -0.157,
+      "band": "stable"
+    },
+    "59150": {
+      "drift": -0.157,
+      "band": "stable"
+    },
+    "59897": {
+      "drift": -0.156,
+      "band": "stable"
+    },
+    "58502": {
+      "drift": -0.154,
+      "band": "stable"
+    },
+    "54829": {
+      "drift": -0.152,
+      "band": "stable"
+    },
+    "53590": {
+      "drift": -0.152,
+      "band": "stable"
+    },
+    "53865": {
+      "drift": -0.152,
+      "band": "stable"
+    },
+    "64505": {
+      "drift": -0.149,
+      "band": "stable"
+    },
+    "62543": {
+      "drift": -0.148,
+      "band": "stable"
+    },
+    "54722": {
+      "drift": -0.145,
+      "band": "stable"
+    },
+    "62568": {
+      "drift": -0.144,
+      "band": "stable"
+    },
+    "51553": {
+      "drift": -0.143,
+      "band": "stable"
+    },
+    "58572": {
+      "drift": -0.143,
+      "band": "stable"
+    },
+    "57466": {
+      "drift": -0.141,
+      "band": "stable"
+    },
+    "55888": {
+      "drift": -0.14,
+      "band": "stable"
+    },
+    "57181": {
+      "drift": -0.139,
+      "band": "stable"
+    },
+    "52588": {
+      "drift": -0.139,
+      "band": "stable"
+    },
+    "54791": {
+      "drift": -0.138,
+      "band": "stable"
+    },
+    "59226": {
+      "drift": -0.136,
+      "band": "stable"
+    },
+    "63130": {
+      "drift": -0.135,
+      "band": "stable"
+    },
+    "60326": {
+      "drift": -0.134,
+      "band": "stable"
+    },
+    "55690": {
+      "drift": -0.133,
+      "band": "stable"
+    },
+    "57647": {
+      "drift": -0.132,
+      "band": "stable"
+    },
+    "58915": {
+      "drift": -0.132,
+      "band": "stable"
+    },
+    "10211181": {
+      "drift": -0.132,
+      "band": "stable"
+    },
+    "53447": {
+      "drift": -0.131,
+      "band": "stable"
+    },
+    "56746": {
+      "drift": -0.13,
+      "band": "stable"
+    },
+    "59978": {
+      "drift": -0.129,
+      "band": "stable"
+    },
+    "63082": {
+      "drift": -0.126,
+      "band": "stable"
+    },
+    "61595": {
+      "drift": -0.125,
+      "band": "stable"
+    },
+    "56063": {
+      "drift": -0.124,
+      "band": "stable"
+    },
+    "49613": {
+      "drift": -0.122,
+      "band": "stable"
+    },
+    "57555": {
+      "drift": -0.121,
+      "band": "stable"
+    },
+    "49363": {
+      "drift": -0.119,
+      "band": "stable"
+    },
+    "58059": {
+      "drift": -0.118,
+      "band": "stable"
+    },
+    "59192": {
+      "drift": -0.117,
+      "band": "stable"
+    },
+    "61987": {
+      "drift": -0.115,
+      "band": "stable"
+    },
+    "57554": {
+      "drift": -0.114,
+      "band": "stable"
+    },
+    "56738": {
+      "drift": -0.112,
+      "band": "stable"
+    },
+    "58567": {
+      "drift": -0.111,
+      "band": "stable"
+    },
+    "59828": {
+      "drift": -0.111,
+      "band": "stable"
+    },
+    "59174": {
+      "drift": -0.111,
+      "band": "stable"
+    },
+    "56538": {
+      "drift": -0.11,
+      "band": "stable"
+    },
+    "62076": {
+      "drift": -0.11,
+      "band": "stable"
+    },
+    "57658": {
+      "drift": -0.109,
+      "band": "stable"
+    },
+    "59497": {
+      "drift": -0.102,
+      "band": "stable"
+    },
+    "48820": {
+      "drift": -0.1,
+      "band": "stable"
+    },
+    "52299": {
+      "drift": -0.1,
+      "band": "stable"
+    },
+    "60564": {
+      "drift": -0.099,
+      "band": "stable"
+    },
+    "60285": {
+      "drift": -0.098,
+      "band": "stable"
+    },
+    "56352": {
+      "drift": -0.096,
+      "band": "stable"
+    },
+    "60543": {
+      "drift": -0.094,
+      "band": "stable"
+    },
+    "60059": {
+      "drift": -0.094,
+      "band": "stable"
+    },
+    "10168164": {
+      "drift": -0.092,
+      "band": "stable"
+    },
+    "59845": {
+      "drift": -0.091,
+      "band": "stable"
+    },
+    "56877": {
+      "drift": -0.087,
+      "band": "stable"
+    },
+    "61227": {
+      "drift": -0.083,
+      "band": "stable"
+    },
+    "57487": {
+      "drift": -0.079,
+      "band": "stable"
+    },
+    "60636": {
+      "drift": -0.076,
+      "band": "stable"
+    },
+    "39894": {
+      "drift": -0.074,
+      "band": "stable"
+    },
+    "52196": {
+      "drift": -0.069,
+      "band": "stable"
+    },
+    "61425": {
+      "drift": -0.068,
+      "band": "stable"
+    },
+    "59419": {
+      "drift": -0.067,
+      "band": "stable"
+    },
+    "53287": {
+      "drift": -0.064,
+      "band": "stable"
+    },
+    "62542": {
+      "drift": -0.063,
+      "band": "stable"
+    },
+    "59636": {
+      "drift": -0.062,
+      "band": "stable"
+    },
+    "54857": {
+      "drift": -0.061,
+      "band": "stable"
+    },
+    "60489": {
+      "drift": -0.058,
+      "band": "stable"
+    },
+    "61990": {
+      "drift": -0.058,
+      "band": "stable"
+    },
+    "59047": {
+      "drift": -0.056,
+      "band": "stable"
+    },
+    "52215": {
+      "drift": -0.055,
+      "band": "stable"
+    },
+    "62513": {
+      "drift": -0.055,
+      "band": "stable"
+    },
+    "46488": {
+      "drift": -0.053,
+      "band": "stable"
+    },
+    "55866": {
+      "drift": -0.052,
+      "band": "stable"
+    },
+    "61930": {
+      "drift": -0.051,
+      "band": "stable"
+    },
+    "53410": {
+      "drift": -0.045,
+      "band": "stable"
+    },
+    "61316": {
+      "drift": -0.041,
+      "band": "stable"
+    },
+    "59986": {
+      "drift": -0.041,
+      "band": "stable"
+    },
+    "52742": {
+      "drift": -0.041,
+      "band": "stable"
+    },
+    "59207": {
+      "drift": -0.04,
+      "band": "stable"
+    },
+    "55825": {
+      "drift": -0.038,
+      "band": "stable"
+    },
+    "62811": {
+      "drift": -0.037,
+      "band": "stable"
+    },
+    "59088": {
+      "drift": -0.037,
+      "band": "stable"
+    },
+    "51836": {
+      "drift": -0.035,
+      "band": "stable"
+    },
+    "59369": {
+      "drift": -0.033,
+      "band": "stable"
+    },
+    "54250": {
+      "drift": -0.028,
+      "band": "stable"
+    },
+    "58913": {
+      "drift": -0.026,
+      "band": "stable"
+    },
+    "59062": {
+      "drift": -0.026,
+      "band": "stable"
+    },
+    "60098": {
+      "drift": -0.023,
+      "band": "stable"
+    },
+    "52481": {
+      "drift": -0.017,
+      "band": "stable"
+    },
+    "59970": {
+      "drift": -0.016,
+      "band": "stable"
+    },
+    "60602": {
+      "drift": -0.014,
+      "band": "stable"
+    },
+    "63140": {
+      "drift": -0.013,
+      "band": "stable"
+    },
+    "63431": {
+      "drift": -0.012,
+      "band": "stable"
+    },
+    "60058": {
+      "drift": -0.011,
+      "band": "stable"
+    },
+    "58390": {
+      "drift": -0.011,
+      "band": "stable"
+    },
+    "49469": {
+      "drift": -0.009,
+      "band": "stable"
+    },
+    "59361": {
+      "drift": -0.004,
+      "band": "stable"
+    },
+    "54789": {
+      "drift": -0.002,
+      "band": "stable"
+    },
+    "60395": {
+      "drift": 0.002,
+      "band": "stable"
+    },
+    "51039": {
+      "drift": 0.007,
+      "band": "stable"
+    },
+    "62601": {
+      "drift": 0.009,
+      "band": "stable"
+    },
+    "59983": {
+      "drift": 0.013,
+      "band": "stable"
+    },
+    "58939": {
+      "drift": 0.018,
+      "band": "stable"
+    },
+    "59177": {
+      "drift": 0.02,
+      "band": "stable"
+    },
+    "54968": {
+      "drift": 0.026,
+      "band": "stable"
+    },
+    "55701": {
+      "drift": 0.027,
+      "band": "stable"
+    },
+    "54900": {
+      "drift": 0.03,
+      "band": "stable"
+    },
+    "61323": {
+      "drift": 0.035,
+      "band": "stable"
+    },
+    "53065": {
+      "drift": 0.037,
+      "band": "stable"
+    },
+    "55973": {
+      "drift": 0.037,
+      "band": "stable"
+    },
+    "61440": {
+      "drift": 0.039,
+      "band": "stable"
+    },
+    "59095": {
+      "drift": 0.044,
+      "band": "stable"
+    },
+    "59985": {
+      "drift": 0.046,
+      "band": "stable"
+    },
+    "59466": {
+      "drift": 0.048,
+      "band": "stable"
+    },
+    "53580": {
+      "drift": 0.052,
+      "band": "stable"
+    },
+    "60055": {
+      "drift": 0.053,
+      "band": "stable"
+    },
+    "55791": {
+      "drift": 0.054,
+      "band": "stable"
+    },
+    "59229": {
+      "drift": 0.054,
+      "band": "stable"
+    },
+    "58514": {
+      "drift": 0.058,
+      "band": "stable"
+    },
+    "60168": {
+      "drift": 0.058,
+      "band": "stable"
+    },
+    "60223": {
+      "drift": 0.062,
+      "band": "stable"
+    },
+    "57433": {
+      "drift": 0.078,
+      "band": "stable"
+    },
+    "63150": {
+      "drift": 0.079,
+      "band": "stable"
+    },
+    "53913": {
+      "drift": 0.079,
+      "band": "stable"
+    },
+    "64340": {
+      "drift": 0.094,
+      "band": "stable"
+    },
+    "57616": {
+      "drift": 0.095,
+      "band": "stable"
+    },
+    "57810": {
+      "drift": 0.099,
+      "band": "stable"
+    },
+    "49889": {
+      "drift": 0.109,
+      "band": "stable"
+    },
+    "59160": {
+      "drift": 0.117,
+      "band": "stable"
+    },
+    "56752": {
+      "drift": 0.14,
+      "band": "stable"
+    },
+    "58505": {
+      "drift": 0.14,
+      "band": "stable"
+    },
+    "51180": {
+      "drift": 0.151,
+      "band": "stable"
+    },
+    "62604": {
+      "drift": 0.175,
+      "band": "stable"
+    },
+    "62844": {
+      "drift": 0.206,
+      "band": "sleeper_rise"
+    },
+    "61211": {
+      "drift": 0.208,
+      "band": "sleeper_rise"
+    },
+    "56734": {
+      "drift": 0.262,
+      "band": "sleeper_rise"
+    },
+    "59708": {
+      "drift": 0.331,
+      "band": "sleeper_rise"
+    }
+  }
+}

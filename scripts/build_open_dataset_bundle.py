@@ -1,0 +1,91 @@
+"""
+Prepare an Open Dataset release bundle (`dist_dataset/`) ready for 1-click upload
+to Hugging Face Datasets or Zenodo (with Frictionless `datapackage.json` and SHA-256 checksums).
+Never uploads externally and writes only to `dist_dataset/` (gitignored).
+"""
+
+from __future__ import annotations
+
+import datetime
+import hashlib
+import json
+import shutil
+from pathlib import Path
+from typing import Any, Dict, List
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+PUB = BASE_DIR / "public" / "data"
+PKG_JSON = BASE_DIR / "package.json"
+OUT_DIR = BASE_DIR / "dist_dataset"
+
+ARTIFACTS = [
+    ("catalog.parquet", "Honest CQI Anime catalog (1960-2026) — Parquet (Snappy)"),
+    ("catalog.csv", "Honest CQI Anime catalog (1960-2026) — UTF-8 CSV"),
+    ("reading_catalog.json", "Honest CQI Reading Edition (Manga/LN/Manhwa/Manhua/Web Novel)"),
+    ("decade_inflation_report.json", "Cross-platform score inflation by decade (1960-2026)"),
+    ("studio_adaptation_index.json", "Paired Reading->Anime studio & director adaptation index"),
+    ("rating_decay_report.json", "OOT-validated 2-year rating aging / hype decay model"),
+    ("retro_2026_report.json", "2026 Year in Review aggregate report"),
+    ("oot_ablation_report.json", "Out-of-time zero-leakage validation & bootstrap CIs"),
+    ("absa_disagreement_report.json", "Blind Qwen vs Gemini 5D ABSA disagreement audit"),
+    ("conformal_calibration_report.json", "Conformal prediction interval calibration"),
+    ("adaptation_2027_predictions_t0.json", "SHA-256 frozen Winter/Spring 2027 adaptation forecast"),
+]
+
+
+def _sha256(p: Path) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def main() -> None:
+    pkg = json.loads(PKG_JSON.read_text(encoding="utf-8"))
+    ver = str(pkg.get("version") or "1.45.0")
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    resources: List[Dict[str, Any]] = []
+    checksum_lines: List[str] = []
+
+    for fname, desc in ARTIFACTS:
+        src = PUB / fname
+        if not src.exists():
+            continue
+        dst = OUT_DIR / fname
+        shutil.copy2(src, dst)
+        digest = _sha256(dst)
+        resources.append({
+            "name": fname.replace(".", "_"),
+            "path": fname,
+            "description": desc,
+            "bytes": dst.stat().st_size,
+            "sha256": digest,
+        })
+        checksum_lines.append(f"{digest}  {fname}")
+
+    for extra_name, extra_src in (("README.md", BASE_DIR / "docs" / "DATASET_CARD.md"), ("CITATION.cff", BASE_DIR / "CITATION.cff")):
+        if extra_src.exists():
+            dst = OUT_DIR / extra_name
+            shutil.copy2(extra_src, dst)
+            digest = _sha256(dst)
+            checksum_lines.append(f"{digest}  {extra_name}")
+
+    datapackage = {
+        "name": "animetop-honest-cqi",
+        "title": "AnimeTop — Honest CQI Cross-Platform Audit Dataset",
+        "version": ver,
+        "created": datetime.date.today().isoformat(),
+        "homepage": "https://artemchik103.github.io/animetop/",
+        "repository": "https://github.com/ArtemChik103/animetop",
+        "license": [{"name": "CC-BY-4.0", "title": "Creative Commons Attribution 4.0"}],
+        "resources": resources,
+    }
+    (OUT_DIR / "datapackage.json").write_text(json.dumps(datapackage, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT_DIR / "SHA256SUMS.txt").write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
+    tot_mb = sum(p.stat().st_size for p in OUT_DIR.iterdir() if p.is_file()) / (1024 * 1024)
+    print(f"[OK] Open dataset bundle ready at {OUT_DIR.relative_to(BASE_DIR)}/ ({len(resources)} resources, {tot_mb:.2f} MB)")
+
+
+if __name__ == "__main__":
+    main()

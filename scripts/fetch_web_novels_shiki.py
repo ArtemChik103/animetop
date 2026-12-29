@@ -11,6 +11,7 @@ public/data/catalog_index.json, and re-scores public/data/reading_catalog.json +
 
 from __future__ import annotations
 
+import argparse
 import io
 import json
 import os
@@ -51,12 +52,18 @@ def _norm_title(s: str) -> str:
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pages", type=int, default=3, help="Pages per sort order (50 rows/page)")
+    ap.add_argument("--max-new", type=int, default=0, help="Optional cap on newly added web novels (0 = all found)")
+    ap.add_argument("--min-score", type=float, default=6.5, help="Minimum Shikimori score for newly added entries")
+    args = ap.parse_args()
     os.makedirs(POSTERS_DIR, exist_ok=True)
 
     raw_cache: Dict[str, Any] = json.load(open(RAW_CACHE_PATH, encoding="utf-8")) if os.path.exists(RAW_CACHE_PATH) else {}
     rows_by_id: Dict[str, Dict[str, Any]] = dict(raw_cache.get("shiki_web_novels") or {})
+    max_pages = max(1, min(12, int(args.pages)))
     for order in ("ranked", "popularity"):
-        for page in (1, 2, 3):
+        for page in range(1, max_pages + 1):
             url = f"https://shikimori.one/api/ranobe?kind=novel&order={order}&limit=50&page={page}"
             try:
                 rows = _get_json(url)
@@ -67,11 +74,11 @@ def main() -> None:
                     sc = float(r.get("score") or 0)
                     if rid.isdigit() and sc > 0 and rid not in rows_by_id:
                         rows_by_id[rid] = r
-                print(f"Shikimori /api/ranobe ({order} p{page}): total unique={len(rows_by_id)}")
+                print(f"Shikimori /api/ranobe ({order} p{page}): total unique={len(rows_by_id)}", flush=True)
                 if len(rows) < 50:
                     break
             except Exception as exc:
-                print(f"WARN {order} p{page}: {exc}")
+                print(f"WARN {order} p{page}: {exc}", flush=True)
                 break
             time.sleep(0.9)
 
@@ -81,11 +88,11 @@ def main() -> None:
         json.dump(raw_cache, f, ensure_ascii=False)
     os.replace(RAW_CACHE_PATH + ".tmp", RAW_CACHE_PATH)
 
-    # Load existing reading catalog (AniList-backed manga/LN/manhwa/manhua)
+    # Preserve ALL existing entries (including already enriched wn_* rows!) for idempotency
     existing: List[Dict[str, Any]] = json.load(open(OUT_PUB_PATH, encoding="utf-8")) if os.path.exists(OUT_PUB_PATH) else []
-    # Keep non-shiki-wn items first so script is 100% idempotent
-    base_items = [x for x in existing if not str(x.get("id")).startswith("wn_")]
+    base_items = list(existing)
     existing_mal = {str(x.get("mal_id")) for x in base_items if x.get("mal_id")}
+    existing_ids = {str(x.get("id")) for x in base_items if x.get("id")}
 
     # Build anime adaptation matcher by normalized EN / JP / RU title
     anime_cat = json.load(open(ANIME_CATALOG_PATH, encoding="utf-8")) if os.path.exists(ANIME_CATALOG_PATH) else []
@@ -108,11 +115,14 @@ def main() -> None:
 
     added = 0
     covers_ok = 0
-    for rid, r in rows_by_id.items():
-        if rid in existing_mal:
+    sorted_rows = sorted(rows_by_id.items(), key=lambda kv: -float(kv[1].get("score") or 0.0))
+    for rid, r in sorted_rows:
+        if rid in existing_mal or f"wn_{rid}" in existing_ids:
             continue
+        if args.max_new > 0 and added >= args.max_new:
+            break
         sc = float(r.get("score") or 0)
-        if sc <= 0:
+        if sc < float(args.min_score):
             continue
         name = str(r.get("name") or "").strip()
         ru_raw = str(r.get("russian") or "").strip()

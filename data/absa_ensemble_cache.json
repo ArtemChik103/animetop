@@ -6,7 +6,7 @@
     "animation": -0.2419,
     "sound": -0.1534,
     "characters": -0.5227,
-    "pacing": -0.3042
+    "pacing": -0.3044
   },
   "axis_calibrators": {
     "plot": {
@@ -14,8 +14,8 @@
       "bias": -0.2224,
       "a": 1.0,
       "b": 0.2224,
-      "cv_ms_mae": 0.7213,
-      "cv_aff_mae": 0.6931,
+      "cv_ms_mae": 0.7209,
+      "cv_aff_mae": 0.6928,
       "affine_slope_diagnostic": 0.771
     },
     "animation": {
@@ -41,21 +41,21 @@
       "bias": -0.5227,
       "a": 1.0,
       "b": 0.5227,
-      "cv_ms_mae": 0.7737,
-      "cv_aff_mae": 0.7146,
+      "cv_ms_mae": 0.7731,
+      "cv_aff_mae": 0.7134,
       "affine_slope_diagnostic": 0.6398
     },
     "pacing": {
       "mode": "mean_shift",
-      "bias": -0.3042,
+      "bias": -0.3044,
       "a": 1.0,
-      "b": 0.3042,
-      "cv_ms_mae": 0.7509,
-      "cv_aff_mae": 0.6931,
+      "b": 0.3044,
+      "cv_ms_mae": 0.7507,
+      "cv_aff_mae": 0.6926,
       "affine_slope_diagnostic": 0.7099
     }
   },
-  "dual_model_titles": 3749,
+  "dual_model_titles": 3751,
   "mean_aligned_disagreement_mae": 0.725,
   "titles": {
     "4181": {
@@ -342,7 +342,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.185,
+      "absa_disagreement": 0.184,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -902,7 +902,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.284,
+      "absa_disagreement": 0.283,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -998,7 +998,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.116,
+      "absa_disagreement": 0.117,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -1446,7 +1446,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.784,
+      "absa_disagreement": 0.783,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -1654,7 +1654,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.484,
+      "absa_disagreement": 0.483,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -1750,7 +1750,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.589,
+      "absa_disagreement": 0.59,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -1846,7 +1846,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.984,
+      "absa_disagreement": 1.983,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -1942,7 +1942,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.984,
+      "absa_disagreement": 0.983,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -1990,7 +1990,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.516,
+      "absa_disagreement": 0.517,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -2342,7 +2342,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.384,
+      "absa_disagreement": 1.383,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -3478,7 +3478,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.589,
+      "absa_disagreement": 0.59,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -3750,7 +3750,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.201,
+      "absa_disagreement": 0.202,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -4502,7 +4502,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.516,
+      "absa_disagreement": 0.517,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -4678,7 +4678,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.982,
+      "absa_disagreement": 0.981,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -4826,6 +4826,22 @@
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
+    "63150": {
+      "aspects": {
+        "plot": 7.36,
+        "animation": 9.0,
+        "sound": null,
+        "characters": 7.51,
+        "pacing": 5.9
+      },
+      "absa_models": [
+        "qwen/qwen3.8-27b",
+        "gemini-3.5-flash-lite"
+      ],
+      "absa_disagreement": 0.165,
+      "bias_aligned": true,
+      "calibration_mode": "mean_shift_variance_preserving"
+    },
     "39894": {
       "aspects": {
         "plot": 7.5,
@@ -4870,7 +4886,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.516,
+      "absa_disagreement": 0.517,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -5158,7 +5174,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.516,
+      "absa_disagreement": 0.517,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -5398,7 +5414,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.984,
+      "absa_disagreement": 0.983,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -5574,7 +5590,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.299,
+      "absa_disagreement": 0.298,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -6198,7 +6214,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.984,
+      "absa_disagreement": 0.983,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -6454,7 +6470,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.484,
+      "absa_disagreement": 1.483,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -6950,7 +6966,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.984,
+      "absa_disagreement": 0.983,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -7798,7 +7814,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.616,
+      "absa_disagreement": 0.617,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -9350,7 +9366,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.484,
+      "absa_disagreement": 0.483,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -9446,7 +9462,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.116,
+      "absa_disagreement": 0.117,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -9462,7 +9478,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.939,
+      "absa_disagreement": 0.938,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -9606,7 +9622,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.299,
+      "absa_disagreement": 0.298,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -9862,7 +9878,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.516,
+      "absa_disagreement": 0.517,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -10838,7 +10854,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.484,
+      "absa_disagreement": 0.483,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -12150,7 +12166,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 2.911,
+      "absa_disagreement": 2.91,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -12246,7 +12262,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.016,
+      "absa_disagreement": 1.017,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -13638,7 +13654,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.355,
+      "absa_disagreement": 0.356,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -13670,7 +13686,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.299,
+      "absa_disagreement": 0.298,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -13942,7 +13958,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.516,
+      "absa_disagreement": 0.517,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -14230,7 +14246,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.689,
+      "absa_disagreement": 0.688,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -16054,7 +16070,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.616,
+      "absa_disagreement": 0.617,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -16102,7 +16118,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.064,
+      "absa_disagreement": 1.063,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -16534,7 +16550,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.299,
+      "absa_disagreement": 0.298,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -17302,7 +17318,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.27,
+      "absa_disagreement": 0.269,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -17574,7 +17590,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.884,
+      "absa_disagreement": 0.883,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -19414,7 +19430,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.984,
+      "absa_disagreement": 0.983,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -20326,7 +20342,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.482,
+      "absa_disagreement": 0.481,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -21462,7 +21478,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.016,
+      "absa_disagreement": 1.017,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -21910,7 +21926,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.984,
+      "absa_disagreement": 1.983,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -22550,7 +22566,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.484,
+      "absa_disagreement": 0.483,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -24774,7 +24790,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.163,
+      "absa_disagreement": 1.164,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -25350,7 +25366,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.384,
+      "absa_disagreement": 1.383,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -25526,7 +25542,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.93,
+      "absa_disagreement": 0.931,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -26134,7 +26150,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.384,
+      "absa_disagreement": 1.383,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -27814,7 +27830,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.589,
+      "absa_disagreement": 0.59,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -27926,7 +27942,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.911,
+      "absa_disagreement": 1.91,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -28118,7 +28134,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 3.016,
+      "absa_disagreement": 3.017,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -28630,7 +28646,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.895,
+      "absa_disagreement": 0.894,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -30790,7 +30806,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.016,
+      "absa_disagreement": 1.017,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -31558,7 +31574,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.516,
+      "absa_disagreement": 0.517,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -32326,7 +32342,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.339,
+      "absa_disagreement": 0.338,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -32374,7 +32390,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.482,
+      "absa_disagreement": 0.481,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -32486,7 +32502,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.31,
+      "absa_disagreement": 0.309,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -33350,7 +33366,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.26,
+      "absa_disagreement": 0.259,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -35606,7 +35622,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.016,
+      "absa_disagreement": 1.017,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -36006,7 +36022,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.73,
+      "absa_disagreement": 0.731,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -37814,7 +37830,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.565,
+      "absa_disagreement": 0.566,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -37878,7 +37894,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.201,
+      "absa_disagreement": 0.202,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -38822,7 +38838,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.089,
+      "absa_disagreement": 1.09,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -38934,7 +38950,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.182,
+      "absa_disagreement": 0.181,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -38950,7 +38966,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.21,
+      "absa_disagreement": 0.209,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -38966,7 +38982,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.201,
+      "absa_disagreement": 0.202,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -39174,7 +39190,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.31,
+      "absa_disagreement": 0.309,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -39463,6 +39479,22 @@
         "gemini-3.5-flash-lite"
       ],
       "absa_disagreement": 0.638,
+      "bias_aligned": true,
+      "calibration_mode": "mean_shift_variance_preserving"
+    },
+    "2055": {
+      "aspects": {
+        "plot": 7.11,
+        "animation": null,
+        "sound": null,
+        "characters": null,
+        "pacing": null
+      },
+      "absa_models": [
+        "qwen/qwen3.8-27b",
+        "gemini-3.5-flash-lite"
+      ],
+      "absa_disagreement": 0.222,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -39862,7 +39894,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.26,
+      "absa_disagreement": 0.259,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -39990,7 +40022,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.395,
+      "absa_disagreement": 0.394,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -40022,7 +40054,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.355,
+      "absa_disagreement": 0.356,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -40118,7 +40150,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.816,
+      "absa_disagreement": 0.817,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -40406,7 +40438,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.314,
+      "absa_disagreement": 0.313,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -40518,7 +40550,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.811,
+      "absa_disagreement": 0.812,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -40934,7 +40966,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.439,
+      "absa_disagreement": 0.44,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -41430,7 +41462,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.299,
+      "absa_disagreement": 0.298,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -41574,7 +41606,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.016,
+      "absa_disagreement": 1.017,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -42630,7 +42662,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.016,
+      "absa_disagreement": 1.017,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -42646,7 +42678,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.439,
+      "absa_disagreement": 0.438,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -43750,7 +43782,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.31,
+      "absa_disagreement": 0.309,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -44278,7 +44310,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.685,
+      "absa_disagreement": 0.684,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -45510,7 +45542,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.516,
+      "absa_disagreement": 0.517,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -45574,7 +45606,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.584,
+      "absa_disagreement": 0.583,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -45830,7 +45862,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.97,
+      "absa_disagreement": 0.969,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -45894,7 +45926,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.636,
+      "absa_disagreement": 0.637,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -46102,7 +46134,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.516,
+      "absa_disagreement": 0.517,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -47798,7 +47830,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.415,
+      "absa_disagreement": 0.416,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -48294,7 +48326,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.799,
+      "absa_disagreement": 0.798,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -48774,7 +48806,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.222,
+      "absa_disagreement": 0.221,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -49062,7 +49094,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.765,
+      "absa_disagreement": 0.766,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -49334,7 +49366,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.701,
+      "absa_disagreement": 0.702,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -49894,7 +49926,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.686,
+      "absa_disagreement": 0.687,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -50214,7 +50246,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.589,
+      "absa_disagreement": 0.59,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -50278,7 +50310,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.516,
+      "absa_disagreement": 0.517,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -51702,7 +51734,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.516,
+      "absa_disagreement": 0.517,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -52006,7 +52038,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.565,
+      "absa_disagreement": 0.566,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -52262,7 +52294,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.185,
+      "absa_disagreement": 0.184,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -52278,7 +52310,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.718,
+      "absa_disagreement": 0.719,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -53750,7 +53782,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 2.484,
+      "absa_disagreement": 2.483,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -54150,7 +54182,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.082,
+      "absa_disagreement": 1.081,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -55142,7 +55174,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.682,
+      "absa_disagreement": 0.681,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -56150,7 +56182,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.784,
+      "absa_disagreement": 0.783,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -56422,7 +56454,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.163,
+      "absa_disagreement": 0.164,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -57014,7 +57046,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.484,
+      "absa_disagreement": 0.483,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -57062,7 +57094,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.518,
+      "absa_disagreement": 0.519,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -58918,7 +58950,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.516,
+      "absa_disagreement": 0.517,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -59334,7 +59366,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 0.814,
+      "absa_disagreement": 0.813,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -59590,7 +59622,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.484,
+      "absa_disagreement": 1.483,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },
@@ -59894,7 +59926,7 @@
         "qwen/qwen3.8-27b",
         "gemini-3.5-flash-lite"
       ],
-      "absa_disagreement": 1.984,
+      "absa_disagreement": 1.983,
       "bias_aligned": true,
       "calibration_mode": "mean_shift_variance_preserving"
     },

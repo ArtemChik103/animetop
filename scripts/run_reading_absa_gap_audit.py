@@ -24,6 +24,7 @@ ANIME_PATH = os.path.join(BASE_DIR, "public", "data", "catalog_index.json")
 READING_PATH = os.path.join(BASE_DIR, "public", "data", "reading_catalog.json")
 READING_DATA_PATH = os.path.join(BASE_DIR, "data", "reading_catalog.json")
 READING_ABSA_PATH = os.path.join(BASE_DIR, "data", "reading_absa_cache.json")
+READING_MC_EN_PATH = os.path.join(BASE_DIR, "data", "reading_complaints_en_cache.json")
 READING_MAL_REV_PATH = os.path.join(BASE_DIR, "data", "reading_mal_reviews.json")
 READING_MAL_NEWEST_PATH = os.path.join(BASE_DIR, "data", "reading_mal_reviews_newest.json")
 OUT_REPORT = os.path.join(BASE_DIR, "public", "data", "reading_absa_gap_report.json")
@@ -124,6 +125,7 @@ def main() -> None:
         print(f"Missing {READING_ABSA_PATH}; run build_reading_absa_cache.py first.")
         return
     r_absa = json.load(open(READING_ABSA_PATH, encoding="utf-8"))
+    r_mc_en: Dict[str, str] = json.load(open(READING_MC_EN_PATH, encoding="utf-8")) if os.path.exists(READING_MC_EN_PATH) else {}
     reading = json.load(open(READING_PATH, encoding="utf-8"))
     anime = json.load(open(ANIME_PATH, encoding="utf-8"))
     anime_by_mal = {str(x.get("mal_id") or x.get("id")): x for x in anime}
@@ -173,6 +175,8 @@ def main() -> None:
                 it["why_loved_en"] = ent["why_loved_en"]
             if ent.get("main_complaint"):
                 it["main_complaint"] = ent["main_complaint"]
+            if r_mc_en.get(rid_s):
+                it["main_complaint_en"] = r_mc_en[rid_s]
             attached += 1
         m_revs = mal_rev_map.get(rid_s)
         if isinstance(m_revs, list) and m_revs:

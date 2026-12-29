@@ -1,9 +1,13 @@
 import pkg from '../../package.json';
 import catalogIndex from '../../public/data/catalog_index.json';
 import manifest from '../../public/data/collections_manifest.json';
+import readingManifest from '../../public/data/reading_manifest.json';
 import oot from '../../data/oot_ablation_report.json';
 import absaAudit from '../../data/absa_calibration_report.json';
 import interModel from '../../data/absa_inter_model_report.json';
+import decadeInf from '../../public/data/decade_inflation_report.json';
+import adaptIdx from '../../public/data/studio_adaptation_index.json';
+import decayReport from '../../public/data/rating_decay_report.json';
 
 export async function GET() {
   const siteOrigin = (import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '');
@@ -12,39 +16,55 @@ export async function GET() {
   const fullNiche = oot.full_catalog_holdout_benchmark?.niche_under_400k || {};
   const westBoot = fullNiche.bootstrap_2000?.west_plus_rev_vs_west_avg || {};
   const malBoot = fullNiche.bootstrap_2000?.mal_plus_rev_vs_mal || {};
-  const top5 = catalogIndex.slice(0, 5).map((x: any) => `#${x.global_rank} ${x.en} (${Number(x.cqi_rank ?? 0).toFixed(2)}, MAL ${Number(x.mal_score ?? 0).toFixed(2)})`);
+  const top5 = catalogIndex
+    .slice(0, 5)
+    .map((x: any) => `#${x.global_rank} ${x.en} (${Number(x.cqi_rank ?? 0).toFixed(2)}, MAL ${Number(x.mal_score ?? 0).toFixed(2)})`);
+  const dualAnime = catalogIndex.filter((x: any) => x.absa_source === 'llm:ensemble(qwen+gemini_aligned)').length;
+  const highConf = catalogIndex.filter((x: any) => x.confidence_tier === 'high').length;
+  const decayM = (decayReport as any).oot_metrics || {};
 
   const text = `# AnimeTop — Honest CQI (v${pkg.version})
 
-> Open-source, zero-backend statistical anime audit aggregating 5 platforms (MyAnimeList, AniList, Bangumi, AniDB, Filmarks), author-centered reviews, franchise funnel attrition, and two-model blind 5D LLM-ABSA.
+> Open-source, zero-backend statistical audit for Anime (1960–2026) and Reading Edition (manga, light novels, manhwa, manhua, web novels). Aggregates real observed ratings across MyAnimeList, AniList, Bangumi, AniDB, Filmarks, Shikimori, and MangaDex, plus author-centered reviews, franchise funnel attrition, and two-model blind 5D LLM-ABSA. Zero synthetic scores or reviews.
 
+## Key Verified Metrics
 - Site (RU): ${urlBase}/
 - Site (EN): ${urlBase}/en/
-- Unique catalog titles: ${catalogIndex.length} across ${manifest.length} collections
-- Top-5 All-Time: ${top5.join('; ')}
+- Anime catalog: ${catalogIndex.length} unique titles across ${manifest.length} collections (${highConf} high-confidence, ${dualAnime} dual-model blind ABSA)
+- Reading Edition: ${readingManifest.total_titles} titles (${readingManifest.multi_platform_titles} multi-platform, ${readingManifest.linked_anime_adaptations} linked anime adaptations; Shikimori mirrors MAL so MAL is intentionally not double-counted)
+- Top-5 All-Time Anime: ${top5.join('; ')}
 - Blind LLM-ABSA balanced_v2 (ref_mal_omitted=true): N=${absaAudit.v2_matched_in_catalog}, rho(ABSA, rev_adj)=${absaAudit.correlations?.spearman_absa_vs_rev_adj} vs rho(ABSA, MAL)=${absaAudit.correlations?.spearman_absa_vs_mal}
 - Two-model blind agreement (Qwen vs Gemini): N=${interModel.sample_matched}, rho=${interModel.composite?.spearman_rho}, ICC=${interModel.composite?.icc_2_1}, MAE=${interModel.composite?.mae}
 - Zero-leakage holdout (niche <400K, N=${fullNiche.sample_size}):
   - West+Rev vs West avg: delta_rho=${westBoot.delta_rho}, 95% CI [${westBoot.ci95_low}, ${westBoot.ci95_high}], P(>0)=${westBoot.p_greater_than_zero}
   - MAL+Rev vs MAL: delta_rho=${malBoot.delta_rho}, 95% CI [${malBoot.ci95_low}, ${malBoot.ci95_high}], P(>0)=${malBoot.p_greater_than_zero}
 - 5-year rating survival: N=${oot.five_year_survival_validation?.sample_size}, rev_adj rho=${oot.five_year_survival_validation?.spearman_vs_late_mean?.rev_adj} vs mal rho=${oot.five_year_survival_validation?.spearman_vs_late_mean?.mal_score}
+- Studio Adaptation Index: ${(adaptIdx as any).total_paired_works ?? 0} paired Reading->Anime works, global mean ΔCQI=${(adaptIdx as any).global_mean_delta_cqi ?? 'n/a'}
+- OOT 2-Year Rating Decay Model: N=${(decayReport as any).total_eligible_titles ?? 0} (OOT=${(decayReport as any).oot_test_size ?? 0}), RMSE=${decayM.ridge_rmse ?? 'n/a'} vs zero=${decayM.zero_baseline_rmse ?? 'n/a'}, rho=${decayM.ridge_spearman_rho ?? 'n/a'}
+- Decade Score Inflation report: ${(decadeInf as any).decades?.length ?? 7} decades (1960s–2020s)
 
-## Machine-Readable Endpoints
+## Key Pages & Machine-Readable Endpoints
 - Summary JSON: ${urlBase}/api/v1/summary.json
 - OpenAPI 3.1 Spec: ${urlBase}/api/v1/openapi.json
 - Catalog Parquet (Snappy): ${urlBase}/api/v1/catalog.parquet
 - Catalog CSV (UTF-8): ${urlBase}/api/v1/catalog.csv
 - Lookup JSON (MAL ID -> CQI & 4 presets): ${urlBase}/api/v1/lookup.json
 - Per-title JSON: ${urlBase}/api/v1/anime/{mal_id}.json
-- RSS (weekly movers): ${urlBase}/feed.xml
-- RSS (niche gems <200K): ${urlBase}/feed-gems.xml
-- Reproducibility Notebook: https://github.com/ArtemChik103/animetop/blob/master/notebooks/reproduce_honest_cqi.ipynb
-- Open Validation Lab: ${urlBase}/en/lab/
-- Forecast vs Reality (Winter 2027): ${urlBase}/en/winter-2027/
-- My Anime DNA & Gem Roulette: ${urlBase}/en/dna/
-- Reading Edition (Manga / Light Novels / Manhwa / Manhua / Web Novels): ${urlBase}/en/reading/
+- Reading Edition: ${urlBase}/en/reading/
 - Reading API JSON: ${urlBase}/api/v1/reading.json
 - Reading Summary JSON: ${urlBase}/api/v1/reading-summary.json
+- Studio Adaptation Index JSON: ${urlBase}/data/studio_adaptation_index.json
+- Rating Decay Model JSON: ${urlBase}/data/rating_decay_report.json
+- Decade Inflation JSON: ${urlBase}/data/decade_inflation_report.json
+- 2026 Year in Review: ${urlBase}/en/retro-2026/
+- Forecast vs Reality (Winter 2027): ${urlBase}/en/winter-2027/
+- Adaptation 2027 Frozen t0 JSON: ${urlBase}/data/adaptation_2027_predictions_t0.json
+- Open Validation Lab: ${urlBase}/en/lab/
+- My Anime DNA & Gem Roulette: ${urlBase}/en/dna/
+- RSS (weekly movers & checkpoints): ${urlBase}/feed.xml
+- RSS (niche gems <200K): ${urlBase}/feed-gems.xml
+- Reproducibility Notebook: https://github.com/ArtemChik103/animetop/blob/master/notebooks/reproduce_honest_cqi.ipynb
+- Dataset Card & Citation: https://github.com/ArtemChik103/animetop/blob/master/docs/DATASET_CARD.md
 `;
   return new Response(text, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },

@@ -47,6 +47,7 @@ const initialItems = readingLite.slice(0, 60);
         <a href={`${basePrefix}${lp}/winter-2027/`} class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-700/60 bg-indigo-950/40 hover:bg-indigo-900/50 px-3.5 py-2 text-xs font-semibold text-indigo-200 transition">{isEn ? 'Winter 2027' : 'Зима 2027'}</a>
         <a href={`${basePrefix}${lp}/lab/`} class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-700/60 bg-emerald-950/40 hover:bg-emerald-900/50 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition">{isEn ? 'Open Lab' : 'Лаборатория'}</a>
         <a href={`${basePrefix}${lp}/methodology/`} class="inline-flex items-center gap-1.5 rounded-xl border border-amber-700/60 bg-amber-950/40 hover:bg-amber-900/50 px-3.5 py-2 text-xs font-semibold text-amber-200 transition">{isEn ? 'Methodology' : 'Методология'}</a>
+        <a href={`${basePrefix}${lp}/insights/#studio-adaptation-index`} class="inline-flex items-center gap-1.5 rounded-xl border border-purple-700/60 bg-purple-950/40 hover:bg-purple-900/50 px-3.5 py-2 text-xs font-semibold text-purple-200 transition">{isEn ? 'Studio Adaptation Index' : 'Индекс студий'}</a>
       </div>
       <a href={`${basePrefix}${isEn ? '' : '/en'}/reading/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">{isEn ? 'RU' : 'EN'}</a>
     </div>
@@ -60,9 +61,9 @@ const initialItems = readingLite.slice(0, 60);
       </h1>
       <p class="text-xs sm:text-sm text-slate-300 max-w-3xl">
         {isEn ? (
-          <>Separately calibrated across <strong>AniList</strong>, <strong>Shikimori / MAL</strong>, <strong>MangaDex</strong>, and <strong>Bangumi</strong> with drop-rate adjustments, release status handling, and direct Source vs Anime adaptation deltas.</>
+          <>Separately calibrated across <strong>AniList</strong>, <strong>Shikimori / MAL</strong> (one combined axis — Shikimori mirrors MAL votes, never double-counted), <strong>MangaDex</strong>, and <strong>Bangumi</strong> with drop-rate adjustments, release status handling, and direct Source vs Anime adaptation deltas.</>
         ) : (
-          <>Отдельная калибровка шкал (без смешивания с аниме) по реальным данным <strong>AniList</strong>, <strong>Shikimori / MAL</strong>, <strong>MangaDex</strong> и <strong>Bangumi</strong>, с учётом процента бросивших, статуса выпуска и прямым сравнением «первоисточник vs аниме-адаптация».</>
+          <>Отдельная калибровка шкал (без смешивания с аниме) по реальным данным <strong>AniList</strong>, <strong>Shikimori / MAL</strong> (одна объединённая ось: Shikimori зеркалит оценки MAL без двойного счёта), <strong>MangaDex</strong> и <strong>Bangumi</strong>, с учётом процента бросивших, статуса выпуска и прямым сравнением «первоисточник vs аниме-адаптация».</>
         )}
       </p>
       <div class="flex flex-wrap gap-3 pt-2 font-mono text-[11px] text-slate-300">

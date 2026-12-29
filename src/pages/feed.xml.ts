@@ -66,6 +66,13 @@ export async function GET() {
     desc: `Subscribe to Winter 2027 Week 2 / Week 6 / Finale evaluation checkpoints (frozen t0 vs Empirical Bayes v2).`,
     pubDate: updatedDate,
   });
+  items.push({
+    title: `2026 Anime Year in Review — Hype vs Honest CQI`,
+    link: `${urlBase}/retro-2026/`,
+    guid: `animetop-retro-2026-${rankDiff.updated_at}`,
+    desc: `Full retrospective across all four 2026 seasons, top newcomers, Studio Adaptation Index, and OOT 2-year rating decay forecast.`,
+    pubDate: updatedDate,
+  });
   const wEval: Record<string, any> = winterEval as Record<string, any>;
   for (const cp of wEval.checkpoints || []) {
     if (cp.status === 'done') {

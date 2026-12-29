@@ -201,8 +201,8 @@ const numLocale = isEn ? 'en-US' : 'ru-RU';
             {(isEn ? (item.why_loved_en || item.why_loved) : item.why_loved) && (
               <p class="text-slate-200"><strong class="text-emerald-300">{isEn ? 'Why loved:' : 'За что любят:'}</strong> {isEn ? (item.why_loved_en || item.why_loved) : item.why_loved}</p>
             )}
-            {item.main_complaint && (!isEn || !/[А-Яа-яЁё]/.test(String(item.main_complaint))) && (
-              <p class="text-slate-300"><strong class="text-rose-300">{isEn ? 'Main complaint:' : 'Главная претензия:'}</strong> {item.main_complaint}</p>
+            {(isEn ? (item.main_complaint_en || (item.main_complaint && !/[А-Яа-яЁё]/.test(String(item.main_complaint)) ? item.main_complaint : '')) : item.main_complaint) && (
+              <p class="text-slate-300"><strong class="text-rose-300">{isEn ? 'Main complaint:' : 'Главная претензия:'}</strong> {isEn ? (item.main_complaint_en || item.main_complaint) : item.main_complaint}</p>
             )}
           </div>
         )}

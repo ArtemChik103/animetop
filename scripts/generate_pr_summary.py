@@ -125,6 +125,21 @@ def build_summary() -> str:
                     f"`v2_t0 ρ={pm.get('v2_spearman')} (τ={pm.get('v2_kendall')})`"
                 )
 
+    adapt_t0 = _load_json(os.path.join(BASE_DIR, "public", "data", "adaptation_2027_predictions_t0.json"), {})
+    if isinstance(adapt_t0, dict) and adapt_t0.get("sha256"):
+        lines.append("")
+        lines.append(
+            f"- **Adaptation 2027 t0:** `{adapt_t0.get('matched_count', 0)}` matched • "
+            f"`{str(adapt_t0.get('sha256'))[:12]}…` • status: `{adapt_t0.get('status')}`"
+        )
+    adapt_idx = _load_json(os.path.join(BASE_DIR, "public", "data", "studio_adaptation_index.json"), {})
+    if isinstance(adapt_idx, dict) and adapt_idx.get("total_paired_works"):
+        lines.append(f"- **Studio Adaptation Index:** `{adapt_idx['total_paired_works']}` unique anime pairs, global mean `Δ={adapt_idx.get('global_mean_delta_cqi')}`")
+    decay_rep = _load_json(os.path.join(BASE_DIR, "public", "data", "rating_decay_report.json"), {})
+    if isinstance(decay_rep, dict) and isinstance(decay_rep.get("oot_metrics"), dict):
+        dm = decay_rep["oot_metrics"]
+        lines.append(f"- **2Y Rating Decay (OOT):** `RMSE={dm.get('ridge_rmse')}` vs zero `{dm.get('zero_baseline_rmse')}`, `ρ={dm.get('ridge_spearman_rho')}`, metadata-only `ρ={dm.get('no_mean_rev_rho')}`")
+
     return "\n".join(lines) + "\n"
 
 

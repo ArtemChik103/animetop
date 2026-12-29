@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **124** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **129** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (63)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (67)
 
 | Script | Purpose |
 | --- | --- |
@@ -19,14 +19,18 @@ Auto-generated index of **124** top-level Python scripts. Regenerate with `pytho
 | `build_absa_arbitration_list.py` | Export compact lookup & enriched list of all 3-model arbitrated disputes for modals, extension & /lab/. |
 | `build_absa_dispute_rates.py` | Normalized Odds-Ratio dispute rate analysis across genres & decades for the 308 3M-arbitrated disputes. |
 | `build_absa_ensemble.py` | Builds a two-model blind 5D ABSA ensemble cache (data/absa_ensemble_cache.json) |
+| `build_adaptation_2027_t0.py` | Pre-registered t0 Forecast for Winter & Spring 2027 Anime Adaptations |
 | `build_all_collections.py` | Master Build Script for AnimeTop All-Time Top-500, Multi-Season, Annual (2010-2026), |
 | `build_data_health_matrix.py` | Generates a per-collection Data Health & Coverage Matrix across all collections. |
+| `build_decade_inflation_report.py` | Compute decade-level score inflation across MAL, AniList, Bangumi, AniDB, Filmarks vs Honest CQI. |
 | `build_disagreement_explorer_data.py` | Build compact JSON payload for lazy-loaded DisagreementExplorer.svelte (cuts ~1.29 MB inline HTML from /lab/). |
 | `build_mal_sort_bias_report.py` | Deterministic bias audit comparing MAL page-1 `sort=suggested` vs `sort=newest` |
 | `build_ranking_sensitivity_matrix.py` | Build Ranking Sensitivity Matrix across Honest CQI lenses (Curator, EB-Shrink, LCB -90%, Critics, Hall of Fame |
+| `build_rating_decay_model.py` | Out-of-Time (OOT) Recency Hype Decay / 2-Year Rating Aging Model (`public/data/rating_decay_report.json`). |
 | `build_rating_timeline_cache.py` | Builds data/rating_timeline_cache.json ('Time Machine') from real timestamped reviews: |
 | `build_reading_era_evolution.py` | Build cross-media Reading vs Anime Era Evolution report from existing catalogs (0 API calls!). |
 | `build_staff_search.py` | Builds a compact public/data/staff_search.json index for the global Ctrl+K Command Palette |
+| `build_studio_adaptation_index.py` | Build Studio & Director Adaptation Index (`public/data/studio_adaptation_index.json`). |
 | `build_userscript.py` | Single-source-of-truth generator: builds extension/animetop-honest-cqi.user.js |
 | `build_v127_science_reports.py` | Generate v1.27.0 scientific & analytics datasets: |
 | `build_winter_2027_v2.py` | Build a calibrated Winter 2027 v2 pre-season expectation forecast alongside the |
@@ -70,7 +74,7 @@ Auto-generated index of **124** top-level Python scripts. Regenerate with `pytho
 | `update_rank_snapshot.py` | Maintains data/rank_snapshot.json and emits public/data/rank_diff.json |
 | `verify_all_requirements.py` | — |
 
-## Audits, Reports & Charts (10)
+## Audits, Reports & Charts (9)
 
 | Script | Purpose |
 | --- | --- |
@@ -78,14 +82,13 @@ Auto-generated index of **124** top-level Python scripts. Regenerate with `pytho
 | `audit_mobile.py` | Headless Chrome mobile (390x844) layout & overflow audit against dist/. |
 | `audit_perf.py` | Performance & asset-weight audit against built Astro dist/ using headless Chrome. |
 | `audit_seasons_deep.py` | — |
-| `build_decade_inflation_report.py` | Compute decade-level score inflation across MAL, AniList, Bangumi, AniDB, Filmarks vs Honest CQI. |
 | `generate_release_charts.py` | Generate 3 publication-ready 1200x675 dark-theme PNG charts for the v1.40 release post. |
 | `run_absa_arbitration.py` | Blind 3rd-model arbitration for high-disagreement ABSA titles (\|Qwen - Gemini\| > 1.5). |
 | `run_affine_absa_cv.py` | Honest 5-fold out-of-fold validation comparing Qwen-only vs raw mean vs mean-shift |
 | `run_all_audits.py` | Parallel DAG runner for the AnimeTop post-build audit & export suite. |
 | `verify_winter_2027_readiness.py` | Pre-flight readiness guard for Winter 2027 (starts 2027-01-15) and Spring 2027 pre-registered baselines. |
 
-## Backfill, Scraping & LLM Pipelines (29)
+## Backfill, Scraping & LLM Pipelines (30)
 
 | Script | Purpose |
 | --- | --- |
@@ -117,9 +120,10 @@ Auto-generated index of **124** top-level Python scripts. Regenerate with `pytho
 | `retry_gemini_null_absa.py` | Targeted Gemini 3.5 Flash Lite recovery for: |
 | `retry_qwen_null_absa.py` | Targeted Qwen retry for the 64 qwen_only catalog titles whose entry in |
 | `translate_absa_en.py` | Batch-translate Russian ABSA why_loved and main_complaint summaries into natural concise English |
+| `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (22)
+## Build, Packaging, Export & Utilities (23)
 
 | Script | Purpose |
 | --- | --- |
@@ -129,6 +133,7 @@ Auto-generated index of **124** top-level Python scripts. Regenerate with `pytho
 | `build_clean_candidate_pools.py` | — |
 | `build_era_evolution_report.py` | Build multi-decade historical anime evolution dataset (1970–2026) from catalog_index.json. |
 | `build_historical_reviews_cache.py` | Extract compact per-title MAL historical reviews cache from data/real_mal_reviews.parquet for active candidate |
+| `build_open_dataset_bundle.py` | Prepare an Open Dataset release bundle (`dist_dataset/`) ready for 1-click upload |
 | `build_reading_absa_cache.py` | Blind 2-model ABSA pipeline for Reading Edition (manga, light novels, manhwa, manhua, web novels). |
 | `build_real_reviews_database.py` | Builds authentic data/full_aggregated_reviews.json using STRICTLY REAL MyAnimeList data. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |

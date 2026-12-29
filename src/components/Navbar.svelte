@@ -161,6 +161,7 @@
             <a href={`${basePrefix}${lp}/franchises/`} class="block rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-slate-800 font-medium">{tr(lang, 'franchises')}</a>
             <a href={`${basePrefix}${lp}/creators/`} class="block rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-slate-800 font-medium">{tr(lang, 'creators')}</a>
             <a href={`${basePrefix}${lp}/movers/`} class="block rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-slate-800 font-medium">{lang === 'en' ? 'Weekly Movers' : 'Сдвиги недели'}</a>
+            <a href={`${basePrefix}${lp}/retro-2026/`} class="block rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-slate-800 font-medium">{lang === 'en' ? '2026 Year in Review' : 'Итоги 2026 года'}</a>
             <a href={`${basePrefix}${lp}/winter-2027/`} class="block rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-slate-800 font-medium">{lang === 'en' ? 'Winter 2027 Forecast' : 'Прогноз Зима 2027'}</a>
 
             <div class="my-1 border-t border-slate-800"></div>

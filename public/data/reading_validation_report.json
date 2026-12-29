@@ -1,5 +1,5 @@
 {
-  "total_titles": 1019,
+  "total_titles": 1024,
   "categories": {
     "manga": {
       "count": 340,
@@ -46,15 +46,15 @@
       "median_cqi_rank": 7.3215
     },
     "web_novel": {
-      "count": 79,
+      "count": 84,
       "high": 0,
-      "medium": 56,
-      "low": 23,
-      "multi_platform": 59,
-      "with_ru": 79,
-      "with_anime": 12,
-      "mean_cqi_rank": 8.0634,
-      "median_cqi_rank": 8.057
+      "medium": 59,
+      "low": 25,
+      "multi_platform": 62,
+      "with_ru": 84,
+      "with_anime": 13,
+      "mean_cqi_rank": 8.0643,
+      "median_cqi_rank": 8.0585
     }
   },
   "platform_correlations": [
@@ -80,8 +80,8 @@
     },
     {
       "pair": "shikimori vs bangumi",
-      "n": 519,
-      "spearman_rho": 0.4669
+      "n": 522,
+      "spearman_rho": 0.4644
     },
     {
       "pair": "mangadex vs bangumi",
@@ -90,9 +90,9 @@
     }
   ],
   "east_vs_west": {
-    "n_paired": 623,
-    "mean_east_minus_west_z": -0.2092,
-    "median_east_minus_west_z": -0.194,
+    "n_paired": 626,
+    "mean_east_minus_west_z": -0.2133,
+    "median_east_minus_west_z": -0.196,
     "largest_divergences": [
       {
         "id": "wn_168586",
@@ -117,6 +117,12 @@
         "en": "Kijin Gentoushou",
         "cat": "web_novel",
         "east_minus_west_z": 3.487
+      },
+      {
+        "id": "wn_157636",
+        "en": "The Infinite Mage",
+        "cat": "web_novel",
+        "east_minus_west_z": -3.047
       },
       {
         "id": "wn_119991",
@@ -147,12 +153,6 @@
         "en": "Playing Death Games to Put Food on the Table",
         "cat": "light_novel",
         "east_minus_west_z": -2.813
-      },
-      {
-        "id": 187189,
-        "en": "On the Way to Meet Mom",
-        "cat": "manhwa",
-        "east_minus_west_z": -2.761
       }
     ]
   },
@@ -163,12 +163,12 @@
     "spearman_drop_vs_score": -0.4155
   },
   "adaptation_gap": {
-    "n_linked": 331,
-    "spearman_source_vs_anime": 0.4878,
-    "mean_anime_minus_source": -0.1723,
-    "median_anime_minus_source": -0.156,
+    "n_linked": 332,
+    "spearman_source_vs_anime": 0.4912,
+    "mean_anime_minus_source": -0.1751,
+    "median_anime_minus_source": -0.157,
     "anime_better_count": 112,
-    "source_better_count": 219,
+    "source_better_count": 220,
     "by_category": {
       "manga": {
         "n": 207,
@@ -195,10 +195,10 @@
         "anime_better_pct": 100.0
       },
       "web_novel": {
-        "n": 12,
-        "mean_anime_minus_source": 0.022,
-        "median_anime_minus_source": -0.105,
-        "anime_better_pct": 41.7
+        "n": 13,
+        "mean_anime_minus_source": -0.0661,
+        "median_anime_minus_source": -0.124,
+        "anime_better_pct": 38.5
       }
     },
     "top_anime_upgrades": [
@@ -361,6 +361,19 @@
         "confidence": "high"
       },
       {
+        "id": "wn_139413",
+        "en": "Colorful",
+        "ru": "Многоцветье",
+        "cat": "web_novel",
+        "anime_mal_id": "841",
+        "anime_en": "Colorful",
+        "source_cqi": 8.058,
+        "anime_cqi": 6.935,
+        "anime_minus_source": -1.123,
+        "status": "FINISHED",
+        "confidence": "low"
+      },
+      {
         "id": 42854,
         "en": "A Certain Magical Index",
         "ru": "Индекс волшебства",
@@ -397,19 +410,6 @@
         "anime_cqi": 7.275,
         "anime_minus_source": -1.003,
         "status": "FINISHED",
-        "confidence": "high"
-      },
-      {
-        "id": 46765,
-        "en": "Kingdom",
-        "ru": "Царство",
-        "cat": "manga",
-        "anime_mal_id": "12031",
-        "anime_en": "Kingdom",
-        "source_cqi": 8.592,
-        "anime_cqi": 7.644,
-        "anime_minus_source": -0.948,
-        "status": "RELEASING",
         "confidence": "high"
       }
     ]
