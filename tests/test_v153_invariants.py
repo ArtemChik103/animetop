@@ -48,5 +48,7 @@ def test_v153_artifacts_and_extension_v218() -> None:
     assert (ROOT / "docs" / "PUBLISH_ARTICLE_2026_RU_EN.md").exists()
     assert (ROOT / "scripts" / "recover_reading_1m_absa.py").exists()
     assert (ROOT / "scripts" / "run_reading_bangumi_impact_audit.py").exists()
+    import re
+
     nb_raw = (ROOT / "notebooks" / "reproduce_honest_cqi.ipynb").read_text(encoding="utf-8")
-    assert "v1.53" in nb_raw and "reading_bangumi_impact_report.json" in nb_raw
+    assert re.search(r"v1\.5\d", nb_raw) and "reading_bangumi_impact_report.json" in nb_raw

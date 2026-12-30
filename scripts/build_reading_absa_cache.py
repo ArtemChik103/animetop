@@ -155,7 +155,14 @@ def main() -> None:
     if not os.path.exists(REV_PATH) and not os.path.exists(MAL_REV_PATH) and not os.path.exists(MAL_REV_PATH + ".gz"):
         print(f"Missing {REV_PATH} and {MAL_REV_PATH}; run review fetchers first.")
         return
-    al_rev_cache: Dict[str, Any] = json.load(open(REV_PATH, encoding="utf-8")) if os.path.exists(REV_PATH) else {}
+    al_rev_cache: Dict[str, Any] = {}
+    if os.path.exists(REV_PATH):
+        al_rev_cache = json.load(open(REV_PATH, encoding="utf-8"))
+    elif os.path.exists(REV_PATH + ".gz"):
+        import gzip
+
+        with gzip.open(REV_PATH + ".gz", "rt", encoding="utf-8") as gf:
+            al_rev_cache = json.load(gf)
     mal_rev_cache: Dict[str, Any] = {}
     if os.path.exists(MAL_REV_PATH):
         mal_rev_cache = json.load(open(MAL_REV_PATH, encoding="utf-8"))

@@ -58,7 +58,15 @@ def _select_targets(
     only_missing_reviews: bool,
 ) -> List[Tuple[str, int, str, str]]:
     items: List[Dict[str, Any]] = _load_json(READING_PATH, [])
-    al_rev: Dict[str, Any] = _load_json(os.path.join(BASE_DIR, "data", "reading_reviews_anilist.json"), {})
+    al_p = os.path.join(BASE_DIR, "data", "reading_reviews_anilist.json")
+    al_rev: Dict[str, Any] = {}
+    if os.path.exists(al_p):
+        al_rev = _load_json(al_p, {})
+    elif os.path.exists(al_p + ".gz"):
+        import gzip
+
+        with gzip.open(al_p + ".gz", "rt", encoding="utf-8") as gf:
+            al_rev = json.load(gf)
     targets: List[Tuple[str, int, str, str, float]] = []
     for x in items:
         rid = str(x.get("id") or "")

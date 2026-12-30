@@ -70,7 +70,14 @@ def main() -> None:
     args = ap.parse_args()
 
     items: List[Dict[str, Any]] = json.load(open(READING_PATH, encoding="utf-8"))
-    cache: Dict[str, List[Dict[str, Any]]] = json.load(open(OUT_PATH, encoding="utf-8")) if os.path.exists(OUT_PATH) else {}
+    cache: Dict[str, List[Dict[str, Any]]] = {}
+    if os.path.exists(OUT_PATH):
+        cache = json.load(open(OUT_PATH, encoding="utf-8"))
+    elif os.path.exists(OUT_PATH + ".gz"):
+        import gzip
+
+        with gzip.open(OUT_PATH + ".gz", "rt", encoding="utf-8") as gf:
+            cache = json.load(gf)
 
     ordered = sorted(
         (x for x in items if x.get("anilist_id")),
@@ -121,16 +128,20 @@ def main() -> None:
                 with_revs += 1
                 total_revs += len(clean)
         if (i // 4 + 1) % 10 == 0 or i + 4 >= len(al_ids):
-            with open(OUT_PATH + ".tmp", "w", encoding="utf-8") as f:
-                json.dump(cache, f, ensure_ascii=False)
-            os.replace(OUT_PATH + ".tmp", OUT_PATH)
+            import gzip
+
+            with gzip.open(OUT_PATH + ".gz.tmp", "wt", encoding="utf-8", compresslevel=6) as f:
+                json.dump(cache, f, ensure_ascii=False, separators=(",", ":"))
+            os.replace(OUT_PATH + ".gz.tmp", OUT_PATH + ".gz")
             print(f"  Progress {min(i + 4, len(al_ids))}/{len(al_ids)}: with_reviews={with_revs}, +{total_revs} reviews", flush=True)
         time.sleep(0.8)
 
-    with open(OUT_PATH + ".tmp", "w", encoding="utf-8") as f:
-        json.dump(cache, f, ensure_ascii=False)
-    os.replace(OUT_PATH + ".tmp", OUT_PATH)
-    print(f"[OK] Reading reviews saved -> {OUT_PATH} (keys={len(cache)}, +{total_revs} reviews across {with_revs} titles)", flush=True)
+    import gzip
+
+    with gzip.open(OUT_PATH + ".gz.tmp", "wt", encoding="utf-8", compresslevel=6) as f:
+        json.dump(cache, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(OUT_PATH + ".gz.tmp", OUT_PATH + ".gz")
+    print(f"[OK] Reading reviews saved -> {OUT_PATH}.gz (keys={len(cache)}, +{total_revs} reviews across {with_revs} titles)", flush=True)
 
 
 if __name__ == "__main__":

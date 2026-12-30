@@ -37,7 +37,7 @@ def _base_canvas(tag: str, title: str, subtitle: str, accent: tuple[int, int, in
         t_font = _font(t_size, True)
     draw.text((64, 98), title, font=t_font, fill=(248, 250, 252))
     draw.text((64, 152), subtitle, font=_font(22), fill=(148, 163, 184))
-    draw.text((64, 608), "AnimeTop Honest CQI v1.53  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
+    draw.text((64, 608), "AnimeTop Honest CQI v1.54  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
     return img, draw
 
 
@@ -438,6 +438,65 @@ def build_bangumi_within_title_chart() -> None:
     img.save(OUT_DIR / "09_bangumi_within_title_shift.png", optimize=True)
 
 
+def build_bangumi_plus271_impact_chart() -> None:
+    imp_path = BASE_DIR / "public" / "data" / "reading_bangumi_impact_report.json"
+    if not imp_path.exists():
+        return
+    imp = json.loads(imp_path.read_text(encoding="utf-8"))
+    cb = imp.get("confidence_before") or {}
+    ca = imp.get("confidence_after") or {}
+    img, draw = _base_canvas(
+        "READING EDITION  •  PAIRED BANGUMI IMPACT AUDIT",
+        f"+{imp['newly_scored_count']} Real Bangumi Scores ({imp['with_bangumi_before']} → {imp['with_bangumi_after']} / {imp['total_titles']})",
+        f"Global rank ρ = {imp['global_rank_spearman']}  •  High conf {cb.get('high', 0)} → {ca.get('high', 0)}  •  Low conf {cb.get('low', 0)} → {ca.get('low', 0)}",
+        (52, 211, 153),
+    )
+
+    # Left panel: Confidence tiers before vs after
+    draw.text((64, 212), "Confidence Tier Shift (1,024 titles)", font=_font(20, True), fill=(226, 232, 240))
+    tiers = [
+        ("High", int(cb.get("high", 0)), int(ca.get("high", 0)), (52, 211, 153)),
+        ("Medium", int(cb.get("medium", 0)), int(ca.get("medium", 0)), (56, 189, 248)),
+        ("Low", int(cb.get("low", 0)), int(ca.get("low", 0)), (251, 113, 133)),
+    ]
+    bar_x0 = 175
+    max_bar = 310
+    for idx, (lbl, b_val, a_val, col) in enumerate(tiers):
+        y = 264 + idx * 88
+        draw.text((64, y + 12), lbl, font=_font(19, True), fill=(226, 232, 240))
+        bw_b = max(6, int((b_val / 800.0) * max_bar))
+        bw_a = max(6, int((a_val / 800.0) * max_bar))
+        draw.rounded_rectangle([bar_x0, y, bar_x0 + bw_b, y + 24], radius=5, fill=(71, 85, 105))
+        draw.text((bar_x0 + bw_b + 10, y + 2), f"{b_val} before", font=_font(15), fill=(148, 163, 184))
+        draw.rounded_rectangle([bar_x0, y + 30, bar_x0 + bw_a, y + 54], radius=5, fill=col)
+        diff = a_val - b_val
+        draw.text((bar_x0 + bw_a + 10, y + 32), f"{a_val} ({diff:+d})", font=_font(16, True), fill=col)
+
+    # Right panel: Mean rank gain by format (diverging around zero)
+    draw.text((612, 212), "Mean Rank Shift on Newly Scored Titles", font=_font(20, True), fill=(226, 232, 240))
+    cats = imp.get("by_category") or {}
+    ordered = sorted(cats.items(), key=lambda kv: float(kv[1].get("mean_rank_gain") or 0.0))
+    zero_x = 1025
+    draw.line([(zero_x, 252), (zero_x, 540)], fill=(100, 116, 139), width=2)
+    scale_r = 1.9  # px per rank position
+    for i, (ck, ent) in enumerate(ordered):
+        gain = float(ent.get("mean_rank_gain") or 0.0)
+        n_add = int(ent.get("n_added") or 0)
+        y = 266 + i * 54
+        bw = max(6, int(abs(gain) * scale_r))
+        col = (52, 211, 153) if gain >= 0 else (251, 113, 133)
+        draw.text((612, y + 6), f"{ck.replace('_', ' ').title()} (n={n_add})", font=_font(17), fill=(226, 232, 240))
+        if gain >= 0:
+            draw.rounded_rectangle([zero_x, y, zero_x + bw, y + 32], radius=6, fill=col)
+            draw.text((zero_x + bw + 8, y + 6), f"{gain:+.1f}", font=_font(16, True), fill=col)
+        else:
+            draw.rounded_rectangle([zero_x - bw, y, zero_x, y + 32], radius=6, fill=col)
+            draw.text((zero_x - bw - 60, y + 6), f"{gain:+.1f}", font=_font(16, True), fill=col)
+
+    draw.text((64, 566), "Bangumi scores calibrate Western optimism: Manhwa −1.289 (BGM−ref) & Light Novels −1.192 drop hardest; Manga & Web Novels rise.", font=_font(15), fill=(148, 163, 184))
+    img.save(OUT_DIR / "10_bangumi_plus271_impact.png", optimize=True)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     build_mal_sort_bias_chart()
@@ -449,7 +508,8 @@ def main() -> None:
     build_studio_adaptation_chart()
     build_rating_decay_chart()
     build_bangumi_within_title_chart()
-    print(f"[OK] Generated 9 release PNG charts in {OUT_DIR}")
+    build_bangumi_plus271_impact_chart()
+    print(f"[OK] Generated 10 release PNG charts in {OUT_DIR}")
 
 
 if __name__ == "__main__":

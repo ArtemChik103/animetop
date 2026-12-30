@@ -69,9 +69,13 @@ def _fetch_anilist_manga_reviews(al_ids: List[str], al_revs: Dict[str, Any]) -> 
             print(f"  [al warn] {rid}: {exc}", flush=True)
         time.sleep(0.8)
     if added:
-        tmp = str(AL_REV_PATH) + ".tmp"
-        Path(tmp).write_text(json.dumps(al_revs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        os.replace(tmp, AL_REV_PATH)
+        import gzip
+
+        gz_p = str(AL_REV_PATH) + ".gz"
+        tmp = gz_p + ".tmp"
+        with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=6) as gf:
+            json.dump(al_revs, gf, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, gz_p)
     return added
 
 
@@ -82,7 +86,14 @@ def main() -> None:
 
     rcat = json.loads(READING_PATH.read_text(encoding="utf-8"))
     by_id = {str(x["id"]): x for x in rcat}
-    al_revs = json.loads(AL_REV_PATH.read_text(encoding="utf-8")) if AL_REV_PATH.exists() else {}
+    al_gz = Path(str(AL_REV_PATH) + ".gz")
+    if AL_REV_PATH.exists():
+        al_revs = json.loads(AL_REV_PATH.read_text(encoding="utf-8"))
+    elif al_gz.exists():
+        with gzip.open(al_gz, "rt", encoding="utf-8") as gf:
+            al_revs = json.load(gf)
+    else:
+        al_revs = {}
     mal_revs = json.loads(gzip.open(MAL_REV_GZ, "rt", encoding="utf-8").read()) if MAL_REV_GZ.exists() else {}
     cache = json.loads(CACHE_PATH.read_text(encoding="utf-8")) if CACHE_PATH.exists() else {}
 

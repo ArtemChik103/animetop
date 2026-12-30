@@ -13,6 +13,7 @@ import absaSweep from '../../public/data/absa_weight_sweep_report.json';
 import healthMatrix from '../../data/data_health_matrix.json';
 import winterV2 from '../../data/winter_2027_predictions_v2.json';
 import readingValidation from '../../data/reading_validation_report.json';
+import bangumiImpact from '../../public/data/reading_bangumi_impact_report.json';
 import ebVsCurator from '../../data/eb_vs_curator_report.json';
 import ebDiff from '../../public/data/eb_diff_explorer.json';
 import bombing from '../../public/data/review_bombing_stress.json';
@@ -239,7 +240,7 @@ const ciRows = [
           <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
         </summary>
         <div class="px-4 pb-5 pt-1">
-          <ReadingValidationLab client:visible {readingValidation} {ebVsCurator} {bangumiAudit} {bangumiWithinTitle} {bangumiAlignment} {lang} {basePrefix} />
+          <ReadingValidationLab client:visible {readingValidation} {ebVsCurator} {bangumiAudit} {bangumiWithinTitle} {bangumiAlignment} {bangumiImpact} {lang} {basePrefix} />
         </div>
       </details>
 

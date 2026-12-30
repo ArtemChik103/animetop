@@ -699,21 +699,6 @@
       "missing_rx": false
     },
     {
-      "mal_id": "10916",
-      "en": "Pokémon: Pikachu's Winter Vacation 2",
-      "year": 1999,
-      "obs_count": 2,
-      "conf": "low",
-      "members": 7884,
-      "missing_east": [
-        "bangumi",
-        "filmarks",
-        "anidb"
-      ],
-      "missing_tags": false,
-      "missing_rx": false
-    },
-    {
       "mal_id": "6460",
       "en": "Crayon Shin-chan: Pursuit of the Balls of Darkness",
       "year": 1997,
@@ -1071,6 +1056,21 @@
         "anidb"
       ],
       "missing_tags": false,
+      "missing_rx": true
+    },
+    {
+      "mal_id": "59710",
+      "en": "Inazuma Eleven: Aratanaru Eiyuutachi no Joshou",
+      "year": 2024,
+      "obs_count": 2,
+      "conf": "low",
+      "members": 4356,
+      "missing_east": [
+        "bangumi",
+        "filmarks",
+        "anidb"
+      ],
+      "missing_tags": true,
       "missing_rx": true
     }
   ],
@@ -1954,9 +1954,9 @@
       "boundary_truncated": false,
       "edge_item_type": null,
       "edge_title": null,
-      "avg_cqi": 7.285,
+      "avg_cqi": 7.392,
       "obs5_pct": 5.4,
-      "bgm_pct": 57.0,
+      "bgm_pct": 72.0,
       "adb_pct": 9.7,
       "fm_pct": 44.1,
       "absa_2m_pct": 97.8,
@@ -1964,7 +1964,7 @@
       "ru_pct": 97.8,
       "tags_pct": 97.8,
       "high_pct": 30.1,
-      "low_count": 4
+      "low_count": 3
     },
     {
       "id": "1998-year",
@@ -1981,9 +1981,9 @@
       "boundary_truncated": false,
       "edge_item_type": "movie_special",
       "edge_title": "Touch: Miss Lonely Yesterday - Are kara, Kimi wa...",
-      "avg_cqi": 7.31,
+      "avg_cqi": 7.399,
       "obs5_pct": 4.7,
-      "bgm_pct": 69.8,
+      "bgm_pct": 76.7,
       "adb_pct": 5.8,
       "fm_pct": 43.0,
       "absa_2m_pct": 94.2,
@@ -1991,7 +1991,7 @@
       "ru_pct": 97.7,
       "tags_pct": 96.5,
       "high_pct": 26.7,
-      "low_count": 5
+      "low_count": 4
     },
     {
       "id": "1997-year",
@@ -2035,9 +2035,9 @@
       "boundary_truncated": false,
       "edge_item_type": null,
       "edge_title": null,
-      "avg_cqi": 7.301,
+      "avg_cqi": 7.34,
       "obs5_pct": 6.7,
-      "bgm_pct": 85.3,
+      "bgm_pct": 88.0,
       "adb_pct": 6.7,
       "fm_pct": 37.3,
       "absa_2m_pct": 93.3,

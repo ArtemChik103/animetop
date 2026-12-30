@@ -1,5 +1,5 @@
 <script>
-  let { readingValidation = null, ebVsCurator = null, bangumiAudit = null, bangumiWithinTitle = null, bangumiAlignment = null, lang = 'ru', basePrefix = '' } = $props();
+  let { readingValidation = null, ebVsCurator = null, bangumiAudit = null, bangumiWithinTitle = null, bangumiAlignment = null, bangumiImpact = null, lang = 'ru', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
 </script>
 
@@ -193,6 +193,41 @@
                 : `Неразрушающая проверка (все n=877): сырой ρ к ref_score = ${bangumiAlignment.raw_spearman_vs_ref_all} против сдвига +${bangumiAlignment.shift_added_to_bangumi_zh} = ${bangumiAlignment.aligned_spearman_vs_ref_all}. Сырые оценки остаются основными; aspects_aligned отдан отдельно.`}
             </p>
           {/if}
+        </div>
+      {/if}
+
+      {#if bangumiImpact?.newly_scored_count > 0}
+        <div id="bangumi-plus271-impact" class="rounded-xl border border-emerald-700/50 bg-emerald-950/15 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                {isEn
+                  ? `Paired Impact of +${bangumiImpact.newly_scored_count} Bangumi Ratings (${bangumiImpact.with_bangumi_before} → ${bangumiImpact.with_bangumi_after})`
+                  : `Эффект +${bangumiImpact.newly_scored_count} новых оценок Bangumi (${bangumiImpact.with_bangumi_before} → ${bangumiImpact.with_bangumi_after})`}
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">
+                {isEn
+                  ? `Global rank stability ρ = ${bangumiImpact.global_rank_spearman} • High conf ${bangumiImpact.confidence_before?.high ?? 0} → ${bangumiImpact.confidence_after?.high ?? 0} • Low conf ${bangumiImpact.confidence_before?.low ?? 0} → ${bangumiImpact.confidence_after?.low ?? 0}`
+                  : `Стабильность рангов ρ = ${bangumiImpact.global_rank_spearman} • High ${bangumiImpact.confidence_before?.high ?? 0} → ${bangumiImpact.confidence_after?.high ?? 0} • Low ${bangumiImpact.confidence_before?.low ?? 0} → ${bangumiImpact.confidence_after?.low ?? 0}`}
+              </p>
+            </div>
+            <a href={`${basePrefix}/api/v1/reading-bangumi-impact.json`} class="rounded-lg border border-emerald-700/60 bg-emerald-950/40 px-2.5 py-1 font-mono text-[10px] font-semibold text-emerald-200 hover:bg-emerald-900/50 transition">
+              JSON ↗
+            </a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono text-[11px]">
+            {#each Object.entries(bangumiImpact.by_category || {}) as [catKey, st] (catKey)}
+              <div class="rounded-lg border border-slate-800 bg-slate-950/80 px-2.5 py-2">
+                <div class="text-[10px] text-slate-400">{catKey.replace('_', ' ')} (n={st.n_added})</div>
+                <div class="font-bold {Number(st.mean_rank_gain) >= 0 ? 'text-emerald-300' : 'text-rose-300'}">
+                  {Number(st.mean_rank_gain) >= 0 ? '+' : ''}{st.mean_rank_gain} {isEn ? 'pos' : 'поз.'}
+                </div>
+                <div class="text-[10px] text-slate-400">
+                  ΔCQI {Number(st.mean_delta_cqi) >= 0 ? '+' : ''}{st.mean_delta_cqi}
+                </div>
+              </div>
+            {/each}
+          </div>
         </div>
       {/if}
     </section>

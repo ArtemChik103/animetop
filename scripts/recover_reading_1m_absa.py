@@ -23,6 +23,7 @@ from build_reading_absa_cache import AXES, _call_gemini_batch, _call_openai_batc
 RC_PATH = ROOT / "public" / "data" / "reading_catalog.json"
 CACHE_PATH = ROOT / "data" / "reading_absa_cache.json"
 AL_REV_PATH = ROOT / "data" / "reading_reviews_anilist.json"
+AL_REV_GZ = ROOT / "data" / "reading_reviews_anilist.json.gz"
 MAL_REV_GZ = ROOT / "data" / "reading_mal_reviews.json.gz"
 BGM_REV_GZ = ROOT / "data" / "reading_bangumi_reviews.json.gz"
 
@@ -35,6 +36,9 @@ def _load_reviews() -> Dict[str, List[Dict[str, Any]]]:
     out: Dict[str, List[Dict[str, Any]]] = {}
     if AL_REV_PATH.exists():
         out.update(json.loads(AL_REV_PATH.read_text(encoding="utf-8")))
+    elif AL_REV_GZ.exists():
+        with gzip.open(AL_REV_GZ, "rt", encoding="utf-8") as gf:
+            out.update(json.load(gf))
     if MAL_REV_GZ.exists():
         with gzip.open(MAL_REV_GZ, "rt", encoding="utf-8") as gf:
             mal = json.load(gf)
@@ -87,9 +91,9 @@ def main() -> None:
         if ent.get("review_source") == "bangumi_comments":
             b_ent = bgm_revs.get(rid) or bgm_revs.get(str(it.get("anilist_id") or "")) or {}
             cmts = [
-                f"[Rating: {c.get('rate')}] {c.get('comment', '')}"
+                str(c.get("body") or c.get("comment") or "").strip()
                 for c in (b_ent.get("comments") or [])[:12]
-                if isinstance(c, dict) and c.get("comment")
+                if isinstance(c, dict) and (c.get("body") or c.get("comment"))
             ]
             txt = "\n---\n".join(cmts)[:per_title]
         else:

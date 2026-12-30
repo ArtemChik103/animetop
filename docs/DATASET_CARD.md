@@ -19,14 +19,14 @@ size_categories:
 pretty_name: AnimeTop Honest CQI Dataset
 ---
 
-# AnimeTop — Honest CQI Dataset Card (v1.53.0)
+# AnimeTop — Honest CQI Dataset Card (v1.54.0)
 
 Open, reproducible cross-platform quality audit for **Anime (1960–2026: `3,835` unique titles, `83` collections, `5,222` ranked slots)** and **Reading Edition (`1,024` titles**: manga `340`, light novels `200`, manhwa `200`, manhua `200`, web novels `84`). **Zero synthetic ratings or reviews** — every platform score, vote count, review snippet, comment, and timestamp comes strictly from observed public sources.
 
 **1-Click Archive Download (CC-BY-4.0, `.tar.gz` + `SHA256SUMS`):** [github.com/ArtemChik103/animetop/releases/latest](https://github.com/ArtemChik103/animetop/releases/latest)
 
-## Coverage Highlights (`v1.53.0`)
-- **Anime (`3,835` titles):** **`0` unknown studios** (zero `"Unknown Studio"` substring), **`2,004` `high` / `1,641` `medium` / `190` `low`**, **`861` `5/5` platforms**, **`obs=2: 418`**, **100% Filmarks checked** (`2,071` active / `2,226` valid cached), **`3,385` Bangumi cached** (`3,217` active), `3,629` dual-model blind `Qwen + Gemini` ABSA ensembles (`3,682` `why_loved_en`, `3,650` `main_complaint_en`, **`3,835/3,835` `pros_en`/`cons_en`**).
+## Coverage Highlights (`v1.54.0`)
+- **Anime (`3,835` titles):** **`0` unknown studios** (zero `"Unknown Studio"` substring), **`2,004` `high` / `1,643` `medium` / `188` `low`**, **`861` `5/5` platforms**, **`obs=2: 399`**, **100% Filmarks checked** (`2,071` active / `2,226` valid cached), **100% 7-decade Bangumi checked** (`3,407` cached / **`3,239` active, `84.5%`**), `3,629` dual-model blind `Qwen + Gemini` ABSA ensembles (`3,682` `why_loved_en`, `3,650` `main_complaint_en`, **`3,835/3,835` `pros_en`/`cons_en`**).
 - **Reading Edition (`1,024` titles):** **`986` multi-platform (`96.3%`)**, **`897` Bangumi (`87.6%`)**, **`618` MangaDex**, `714` Shikimori/MAL, `752` RU titles, `332` anime adaptations linked, **`721` MAL reactions**; **`759` `high` / `223` `medium` / `42` `low`**; **`877/1,024` (`85.6%`) blind ABSA** (**`865/877 = 98.6%` active 2M pairs**, only `1` 1-model left, **`ρ(Q,G) = 0.8496`**, **`MAE = 0.4435`**, `2,627` shared axes, **`323` source↔anime pairs `ρ(z) = 0.3312`**, **`877` `why_loved_en`**, **`860` `main_complaint_en`**), including **`113/113` uniform `Qwen + Gemini` deduplicated Bangumi ZH comment threads** (`111` paired 2M, `ρ(Q,G) = 0.8768`, `MAE = 0.553`, external validity vs real `bgm_score` **`ρ = 0.7298`**).
 - **Paired Bangumi `+271` Impact Audit (`reading_bangumi_impact_report.json`):** global rank `ρ = 0.9793`, `high: 620 → 759 (+22.4%)`, `low: 83 → 42 (−49.4%)`; `manhwa (n=74): BGM−ref = −1.289, ΔCQI = −0.0687, rank gain = −62.5`.
 - **Within-Title Bangumi ZH Calibration (`n = 60`, stratified `12/category`, uniform `Qwen + Gemini`):** naive cross-set shift is **`−1.020`** (`MAL/AL 8.220 vs BGM 7.200`), whereas true within-title shift on the exact same 60 works is **`−0.555` (`95% CI [−0.780, −0.331]`)**. **Kruskal–Wallis across 5 formats:** **`H = 2.1171, p = 0.7142`** (`GLOBAL_SHIFT_CONSISTENT`).

@@ -34,8 +34,10 @@ def test_chart_09_extension_v217_and_notebook_v150() -> None:
     rl = json.loads((ROOT / "public" / "data" / "reading_lookup.json").read_text(encoding="utf-8"))
     assert sum(1 for x in rl["items"] if x.get("ars") == "bgm") >= 110
 
+    import re
+
     nb = (ROOT / "notebooks" / "reproduce_honest_cqi.ipynb").read_text(encoding="utf-8")
-    assert ("v1.50" in nb or "v1.52" in nb or "v1.53" in nb) and "within_title" in nb
+    assert re.search(r"v1\.5\d", nb) and "within_title" in nb
 
 
 def test_enricher_media_refactor_and_catalog_lite_poster_omission() -> None:

@@ -2,11 +2,11 @@
   "generated_at": "2026-12-30",
   "total_paired_works": 313,
   "franchise_dedup_pairs": 292,
-  "global_mean_delta_cqi": -0.218,
+  "global_mean_delta_cqi": -0.215,
   "global_median_delta_cqi": -0.202,
   "global_delta_ci95": [
-    -0.259,
-    -0.181
+    -0.255,
+    -0.178
   ],
   "cross_corpus_shift_note": "Anime CQI averages slightly lower than Reading CQI across paired works; eb_uplift_vs_avg centers each studio/director relative to the global adaptation baseline with Empirical Bayes shrinkage (k=3.0).",
   "cross_corpus_absa_ref": {
@@ -17,10 +17,10 @@
     {
       "category": "manga",
       "n": 207,
-      "mean_delta_cqi": -0.235,
+      "mean_delta_cqi": -0.23,
       "ci95": [
-        -0.289,
-        -0.181
+        -0.281,
+        -0.18
       ]
     },
     {
@@ -67,8 +67,8 @@
       "mean_source_cqi": 8.308,
       "mean_anime_cqi": 8.322,
       "mean_delta_cqi": 0.013,
-      "eb_delta_cqi": -0.033,
-      "eb_uplift_vs_avg": 0.185,
+      "eb_delta_cqi": -0.032,
+      "eb_uplift_vs_avg": 0.183,
       "ci95": [
         -0.194,
         0.193
@@ -123,8 +123,8 @@
       "mean_source_cqi": 8.251,
       "mean_anime_cqi": 8.352,
       "mean_delta_cqi": 0.101,
-      "eb_delta_cqi": -0.036,
-      "eb_uplift_vs_avg": 0.182,
+      "eb_delta_cqi": -0.034,
+      "eb_uplift_vs_avg": 0.181,
       "ci95": [
         -0.07,
         0.271
@@ -179,8 +179,8 @@
       "mean_source_cqi": 8.36,
       "mean_anime_cqi": 8.425,
       "mean_delta_cqi": 0.066,
-      "eb_delta_cqi": -0.076,
-      "eb_uplift_vs_avg": 0.142,
+      "eb_delta_cqi": -0.075,
+      "eb_uplift_vs_avg": 0.14,
       "ci95": [
         -0.007,
         0.204
@@ -227,8 +227,8 @@
       "mean_source_cqi": 8.221,
       "mean_anime_cqi": 8.187,
       "mean_delta_cqi": -0.034,
-      "eb_delta_cqi": -0.08,
-      "eb_uplift_vs_avg": 0.138,
+      "eb_delta_cqi": -0.079,
+      "eb_uplift_vs_avg": 0.136,
       "ci95": [
         -0.16,
         0.079
@@ -284,7 +284,7 @@
       "mean_anime_cqi": 8.253,
       "mean_delta_cqi": -0.063,
       "eb_delta_cqi": -0.089,
-      "eb_uplift_vs_avg": 0.129,
+      "eb_uplift_vs_avg": 0.127,
       "ci95": [
         -0.186,
         0.069
@@ -339,7 +339,7 @@
       "mean_anime_cqi": 8.172,
       "mean_delta_cqi": -0.085,
       "eb_delta_cqi": -0.113,
-      "eb_uplift_vs_avg": 0.105,
+      "eb_uplift_vs_avg": 0.102,
       "ci95": [
         -0.226,
         0.07
@@ -394,8 +394,8 @@
       "mean_source_cqi": 8.457,
       "mean_anime_cqi": 8.386,
       "mean_delta_cqi": -0.07,
-      "eb_delta_cqi": -0.144,
-      "eb_uplift_vs_avg": 0.074,
+      "eb_delta_cqi": -0.143,
+      "eb_uplift_vs_avg": 0.072,
       "ci95": [
         -0.265,
         0.197
@@ -442,8 +442,8 @@
       "mean_source_cqi": 8.265,
       "mean_anime_cqi": 8.121,
       "mean_delta_cqi": -0.144,
-      "eb_delta_cqi": -0.159,
-      "eb_uplift_vs_avg": 0.059,
+      "eb_delta_cqi": -0.158,
+      "eb_uplift_vs_avg": 0.057,
       "ci95": [
         -0.272,
         -0.019
@@ -499,7 +499,7 @@
       "mean_anime_cqi": 8.177,
       "mean_delta_cqi": -0.147,
       "eb_delta_cqi": -0.163,
-      "eb_uplift_vs_avg": 0.055,
+      "eb_uplift_vs_avg": 0.053,
       "ci95": [
         -0.262,
         -0.041
@@ -554,8 +554,8 @@
       "mean_source_cqi": 8.233,
       "mean_anime_cqi": 8.081,
       "mean_delta_cqi": -0.152,
-      "eb_delta_cqi": -0.17,
-      "eb_uplift_vs_avg": 0.048,
+      "eb_delta_cqi": -0.169,
+      "eb_uplift_vs_avg": 0.046,
       "ci95": [
         -0.343,
         0.064
@@ -610,8 +610,8 @@
       "mean_source_cqi": 8.318,
       "mean_anime_cqi": 8.145,
       "mean_delta_cqi": -0.173,
-      "eb_delta_cqi": -0.188,
-      "eb_uplift_vs_avg": 0.03,
+      "eb_delta_cqi": -0.187,
+      "eb_uplift_vs_avg": 0.028,
       "ci95": [
         -0.444,
         0.095
@@ -666,7 +666,7 @@
       "mean_anime_cqi": 8.167,
       "mean_delta_cqi": -0.188,
       "eb_delta_cqi": -0.19,
-      "eb_uplift_vs_avg": 0.028,
+      "eb_uplift_vs_avg": 0.025,
       "ci95": [
         -0.294,
         -0.081
@@ -721,8 +721,8 @@
       "mean_source_cqi": 8.255,
       "mean_anime_cqi": 8.038,
       "mean_delta_cqi": -0.217,
-      "eb_delta_cqi": -0.217,
-      "eb_uplift_vs_avg": 0.0,
+      "eb_delta_cqi": -0.216,
+      "eb_uplift_vs_avg": -0.001,
       "ci95": [
         -0.365,
         -0.083
@@ -777,8 +777,8 @@
       "mean_source_cqi": 8.522,
       "mean_anime_cqi": 8.283,
       "mean_delta_cqi": -0.24,
-      "eb_delta_cqi": -0.229,
-      "eb_uplift_vs_avg": -0.011,
+      "eb_delta_cqi": -0.227,
+      "eb_uplift_vs_avg": -0.012,
       "ci95": [
         -0.466,
         0.13
@@ -825,8 +825,8 @@
       "mean_source_cqi": 8.333,
       "mean_anime_cqi": 8.084,
       "mean_delta_cqi": -0.249,
-      "eb_delta_cqi": -0.237,
-      "eb_uplift_vs_avg": -0.019,
+      "eb_delta_cqi": -0.236,
+      "eb_uplift_vs_avg": -0.021,
       "ci95": [
         -0.557,
         0.074
@@ -876,13 +876,69 @@
       ]
     },
     {
+      "name": "Sunrise",
+      "n": 7,
+      "mean_source_cqi": 8.281,
+      "mean_anime_cqi": 8.019,
+      "mean_delta_cqi": -0.262,
+      "eb_delta_cqi": -0.248,
+      "eb_uplift_vs_avg": -0.033,
+      "ci95": [
+        -0.698,
+        0.112
+      ],
+      "above_avg_rate": 0.571,
+      "axis_dz": {
+        "plot": -0.583,
+        "characters": -0.214,
+        "pacing": -0.426,
+        "visuals": -0.078
+      },
+      "best_example": "Planetes",
+      "worst_example": "Daigo of Fire Company",
+      "examples": [
+        {
+          "anime_mal_id": "329",
+          "anime_en": "Planetes",
+          "reading_id": "30481",
+          "delta_cqi": 0.338,
+          "source_cqi": 8.23,
+          "anime_cqi": 8.568
+        },
+        {
+          "anime_mal_id": "1470",
+          "anime_en": "City Hunter",
+          "reading_id": "30792",
+          "delta_cqi": 0.223,
+          "source_cqi": 8.194,
+          "anime_cqi": 8.417
+        },
+        {
+          "anime_mal_id": "6811",
+          "anime_en": "InuYasha: The Final Act",
+          "reading_id": "30676",
+          "delta_cqi": 0.032,
+          "source_cqi": 8.131,
+          "anime_cqi": 8.163
+        },
+        {
+          "anime_mal_id": "10937",
+          "anime_en": "Mobile Suit Gundam: The Origin",
+          "reading_id": "30214",
+          "delta_cqi": -0.022,
+          "source_cqi": 8.437,
+          "anime_cqi": 8.415
+        }
+      ]
+    },
+    {
       "name": "SILVER LINK.",
       "n": 5,
       "mean_source_cqi": 7.993,
       "mean_anime_cqi": 7.718,
       "mean_delta_cqi": -0.275,
-      "eb_delta_cqi": -0.253,
-      "eb_uplift_vs_avg": -0.036,
+      "eb_delta_cqi": -0.252,
+      "eb_uplift_vs_avg": -0.037,
       "ci95": [
         -0.399,
         -0.127
@@ -936,8 +992,8 @@
       "mean_source_cqi": 8.272,
       "mean_anime_cqi": 7.992,
       "mean_delta_cqi": -0.28,
-      "eb_delta_cqi": -0.259,
-      "eb_uplift_vs_avg": -0.041,
+      "eb_delta_cqi": -0.258,
+      "eb_uplift_vs_avg": -0.043,
       "ci95": [
         -0.543,
         -0.016
@@ -993,7 +1049,7 @@
       "mean_anime_cqi": 7.988,
       "mean_delta_cqi": -0.277,
       "eb_delta_cqi": -0.262,
-      "eb_uplift_vs_avg": -0.045,
+      "eb_uplift_vs_avg": -0.047,
       "ci95": [
         -0.573,
         -0.015
@@ -1048,8 +1104,8 @@
       "mean_source_cqi": 8.182,
       "mean_anime_cqi": 7.905,
       "mean_delta_cqi": -0.276,
-      "eb_delta_cqi": -0.267,
-      "eb_uplift_vs_avg": -0.049,
+      "eb_delta_cqi": -0.266,
+      "eb_uplift_vs_avg": -0.051,
       "ci95": [
         -0.535,
         -0.045
@@ -1104,8 +1160,8 @@
       "mean_source_cqi": 8.165,
       "mean_anime_cqi": 7.87,
       "mean_delta_cqi": -0.295,
-      "eb_delta_cqi": -0.27,
-      "eb_uplift_vs_avg": -0.052,
+      "eb_delta_cqi": -0.269,
+      "eb_uplift_vs_avg": -0.054,
       "ci95": [
         -0.598,
         0.015
@@ -1160,8 +1216,8 @@
       "mean_source_cqi": 8.042,
       "mean_anime_cqi": 7.663,
       "mean_delta_cqi": -0.379,
-      "eb_delta_cqi": -0.298,
-      "eb_uplift_vs_avg": -0.08,
+      "eb_delta_cqi": -0.297,
+      "eb_uplift_vs_avg": -0.082,
       "ci95": [
         -0.397,
         -0.355
@@ -1207,8 +1263,8 @@
       "mean_source_cqi": 8.239,
       "mean_anime_cqi": 7.856,
       "mean_delta_cqi": -0.383,
-      "eb_delta_cqi": -0.301,
-      "eb_uplift_vs_avg": -0.083,
+      "eb_delta_cqi": -0.299,
+      "eb_uplift_vs_avg": -0.084,
       "ci95": [
         -0.913,
         -0.007
@@ -1255,8 +1311,8 @@
       "mean_source_cqi": 8.325,
       "mean_anime_cqi": 7.894,
       "mean_delta_cqi": -0.431,
-      "eb_delta_cqi": -0.325,
-      "eb_uplift_vs_avg": -0.107,
+      "eb_delta_cqi": -0.323,
+      "eb_uplift_vs_avg": -0.108,
       "ci95": [
         -0.831,
         0.166
@@ -1303,8 +1359,8 @@
       "mean_source_cqi": 7.942,
       "mean_anime_cqi": 7.487,
       "mean_delta_cqi": -0.455,
-      "eb_delta_cqi": -0.336,
-      "eb_uplift_vs_avg": -0.118,
+      "eb_delta_cqi": -0.335,
+      "eb_uplift_vs_avg": -0.12,
       "ci95": [
         -0.536,
         -0.374
@@ -1345,69 +1401,13 @@
       ]
     },
     {
-      "name": "Sunrise",
-      "n": 7,
-      "mean_source_cqi": 8.281,
-      "mean_anime_cqi": 7.893,
-      "mean_delta_cqi": -0.388,
-      "eb_delta_cqi": -0.337,
-      "eb_uplift_vs_avg": -0.119,
-      "ci95": [
-        -1.075,
-        0.112
-      ],
-      "above_avg_rate": 0.571,
-      "axis_dz": {
-        "plot": -0.583,
-        "characters": -0.214,
-        "pacing": -0.426,
-        "visuals": -0.078
-      },
-      "best_example": "Planetes",
-      "worst_example": "Daigo of Fire Company",
-      "examples": [
-        {
-          "anime_mal_id": "329",
-          "anime_en": "Planetes",
-          "reading_id": "30481",
-          "delta_cqi": 0.338,
-          "source_cqi": 8.23,
-          "anime_cqi": 8.568
-        },
-        {
-          "anime_mal_id": "1470",
-          "anime_en": "City Hunter",
-          "reading_id": "30792",
-          "delta_cqi": 0.223,
-          "source_cqi": 8.194,
-          "anime_cqi": 8.417
-        },
-        {
-          "anime_mal_id": "6811",
-          "anime_en": "InuYasha: The Final Act",
-          "reading_id": "30676",
-          "delta_cqi": 0.032,
-          "source_cqi": 8.131,
-          "anime_cqi": 8.163
-        },
-        {
-          "anime_mal_id": "10937",
-          "anime_en": "Mobile Suit Gundam: The Origin",
-          "reading_id": "30214",
-          "delta_cqi": -0.022,
-          "source_cqi": 8.437,
-          "anime_cqi": 8.415
-        }
-      ]
-    },
-    {
       "name": "Toei Animation",
       "n": 13,
       "mean_source_cqi": 8.36,
       "mean_anime_cqi": 7.948,
       "mean_delta_cqi": -0.412,
-      "eb_delta_cqi": -0.376,
-      "eb_uplift_vs_avg": -0.158,
+      "eb_delta_cqi": -0.375,
+      "eb_uplift_vs_avg": -0.16,
       "ci95": [
         -0.626,
         -0.213
@@ -1462,8 +1462,8 @@
       "mean_source_cqi": 8.249,
       "mean_anime_cqi": 7.768,
       "mean_delta_cqi": -0.482,
-      "eb_delta_cqi": -0.383,
-      "eb_uplift_vs_avg": -0.165,
+      "eb_delta_cqi": -0.382,
+      "eb_uplift_vs_avg": -0.167,
       "ci95": [
         -0.94,
         -0.081
@@ -1519,8 +1519,8 @@
       "mean_source_cqi": 8.264,
       "mean_anime_cqi": 8.551,
       "mean_delta_cqi": 0.287,
-      "eb_delta_cqi": -0.016,
-      "eb_uplift_vs_avg": 0.202,
+      "eb_delta_cqi": -0.014,
+      "eb_uplift_vs_avg": 0.201,
       "ci95": [
         0.207,
         0.367
@@ -1557,8 +1557,8 @@
       "mean_source_cqi": 8.213,
       "mean_anime_cqi": 8.428,
       "mean_delta_cqi": 0.215,
-      "eb_delta_cqi": -0.045,
-      "eb_uplift_vs_avg": 0.173,
+      "eb_delta_cqi": -0.043,
+      "eb_uplift_vs_avg": 0.172,
       "ci95": [
         0.123,
         0.307
@@ -1592,8 +1592,8 @@
       "mean_source_cqi": 8.314,
       "mean_anime_cqi": 8.319,
       "mean_delta_cqi": 0.005,
-      "eb_delta_cqi": -0.056,
-      "eb_uplift_vs_avg": 0.162,
+      "eb_delta_cqi": -0.055,
+      "eb_uplift_vs_avg": 0.16,
       "ci95": [
         -0.16,
         0.186
@@ -1648,8 +1648,8 @@
       "mean_source_cqi": 8.342,
       "mean_anime_cqi": 8.317,
       "mean_delta_cqi": -0.025,
-      "eb_delta_cqi": -0.066,
-      "eb_uplift_vs_avg": 0.152,
+      "eb_delta_cqi": -0.065,
+      "eb_uplift_vs_avg": 0.15,
       "ci95": [
         -0.226,
         0.164
@@ -1699,13 +1699,61 @@
       ]
     },
     {
+      "name": "Hal Film Maker",
+      "n": 3,
+      "mean_source_cqi": 8.36,
+      "mean_anime_cqi": 8.425,
+      "mean_delta_cqi": 0.066,
+      "eb_delta_cqi": -0.075,
+      "eb_uplift_vs_avg": 0.14,
+      "ci95": [
+        -0.007,
+        0.204
+      ],
+      "above_avg_rate": 1.0,
+      "axis_dz": {
+        "plot": 1.211,
+        "characters": 0.334,
+        "pacing": 0.246,
+        "visuals": 0.527
+      },
+      "best_example": "ARIA The ANIMATION",
+      "worst_example": "ARIA The ORIGINATION: That Little Secret Place...",
+      "examples": [
+        {
+          "anime_mal_id": "477",
+          "anime_en": "ARIA The ANIMATION",
+          "reading_id": "30124",
+          "delta_cqi": 0.204,
+          "source_cqi": 8.177,
+          "anime_cqi": 8.381
+        },
+        {
+          "anime_mal_id": "4722",
+          "anime_en": "Skip Beat!",
+          "reading_id": "30610",
+          "delta_cqi": 0.0,
+          "source_cqi": 8.267,
+          "anime_cqi": 8.267
+        },
+        {
+          "anime_mal_id": "4772",
+          "anime_en": "ARIA The ORIGINATION: That Little Secret Place...",
+          "reading_id": "30081",
+          "delta_cqi": -0.007,
+          "source_cqi": 8.635,
+          "anime_cqi": 8.628
+        }
+      ]
+    },
+    {
       "name": "Kyoto Animation",
       "n": 8,
       "mean_source_cqi": 8.234,
       "mean_anime_cqi": 8.211,
       "mean_delta_cqi": -0.023,
       "eb_delta_cqi": -0.076,
-      "eb_uplift_vs_avg": 0.142,
+      "eb_uplift_vs_avg": 0.139,
       "ci95": [
         -0.163,
         0.101
@@ -1755,61 +1803,13 @@
       ]
     },
     {
-      "name": "Hal Film Maker",
-      "n": 3,
-      "mean_source_cqi": 8.36,
-      "mean_anime_cqi": 8.425,
-      "mean_delta_cqi": 0.066,
-      "eb_delta_cqi": -0.076,
-      "eb_uplift_vs_avg": 0.142,
-      "ci95": [
-        -0.007,
-        0.204
-      ],
-      "above_avg_rate": 1.0,
-      "axis_dz": {
-        "plot": 1.211,
-        "characters": 0.334,
-        "pacing": 0.246,
-        "visuals": 0.527
-      },
-      "best_example": "ARIA The ANIMATION",
-      "worst_example": "ARIA The ORIGINATION: That Little Secret Place...",
-      "examples": [
-        {
-          "anime_mal_id": "477",
-          "anime_en": "ARIA The ANIMATION",
-          "reading_id": "30124",
-          "delta_cqi": 0.204,
-          "source_cqi": 8.177,
-          "anime_cqi": 8.381
-        },
-        {
-          "anime_mal_id": "4722",
-          "anime_en": "Skip Beat!",
-          "reading_id": "30610",
-          "delta_cqi": 0.0,
-          "source_cqi": 8.267,
-          "anime_cqi": 8.267
-        },
-        {
-          "anime_mal_id": "4772",
-          "anime_en": "ARIA The ORIGINATION: That Little Secret Place...",
-          "reading_id": "30081",
-          "delta_cqi": -0.007,
-          "source_cqi": 8.635,
-          "anime_cqi": 8.628
-        }
-      ]
-    },
-    {
       "name": "Shaft",
       "n": 8,
       "mean_source_cqi": 8.334,
       "mean_anime_cqi": 8.261,
       "mean_delta_cqi": -0.073,
-      "eb_delta_cqi": -0.113,
-      "eb_uplift_vs_avg": 0.105,
+      "eb_delta_cqi": -0.112,
+      "eb_uplift_vs_avg": 0.103,
       "ci95": [
         -0.256,
         0.114
@@ -1863,8 +1863,8 @@
       "mean_source_cqi": 8.444,
       "mean_anime_cqi": 8.475,
       "mean_delta_cqi": 0.032,
-      "eb_delta_cqi": -0.118,
-      "eb_uplift_vs_avg": 0.1,
+      "eb_delta_cqi": -0.116,
+      "eb_uplift_vs_avg": 0.099,
       "ci95": [
         -0.283,
         0.346
@@ -1902,8 +1902,8 @@
       "mean_source_cqi": 8.242,
       "mean_anime_cqi": 8.261,
       "mean_delta_cqi": 0.018,
-      "eb_delta_cqi": -0.124,
-      "eb_uplift_vs_avg": 0.094,
+      "eb_delta_cqi": -0.122,
+      "eb_uplift_vs_avg": 0.093,
       "ci95": [
         -0.088,
         0.124
@@ -1942,8 +1942,8 @@
       "mean_source_cqi": 8.258,
       "mean_anime_cqi": 8.183,
       "mean_delta_cqi": -0.075,
-      "eb_delta_cqi": -0.129,
-      "eb_uplift_vs_avg": 0.089,
+      "eb_delta_cqi": -0.128,
+      "eb_uplift_vs_avg": 0.088,
       "ci95": [
         -0.335,
         0.188
@@ -1998,8 +1998,8 @@
       "mean_source_cqi": 8.457,
       "mean_anime_cqi": 8.386,
       "mean_delta_cqi": -0.07,
-      "eb_delta_cqi": -0.144,
-      "eb_uplift_vs_avg": 0.074,
+      "eb_delta_cqi": -0.143,
+      "eb_uplift_vs_avg": 0.072,
       "ci95": [
         -0.265,
         0.197
@@ -2046,8 +2046,8 @@
       "mean_source_cqi": 8.345,
       "mean_anime_cqi": 8.293,
       "mean_delta_cqi": -0.052,
-      "eb_delta_cqi": -0.152,
-      "eb_uplift_vs_avg": 0.066,
+      "eb_delta_cqi": -0.15,
+      "eb_uplift_vs_avg": 0.065,
       "ci95": [
         -0.554,
         0.45
@@ -2085,8 +2085,8 @@
       "mean_source_cqi": 8.265,
       "mean_anime_cqi": 8.121,
       "mean_delta_cqi": -0.144,
-      "eb_delta_cqi": -0.159,
-      "eb_uplift_vs_avg": 0.059,
+      "eb_delta_cqi": -0.158,
+      "eb_uplift_vs_avg": 0.057,
       "ci95": [
         -0.272,
         -0.019
@@ -2142,7 +2142,7 @@
       "mean_anime_cqi": 8.177,
       "mean_delta_cqi": -0.147,
       "eb_delta_cqi": -0.163,
-      "eb_uplift_vs_avg": 0.055,
+      "eb_uplift_vs_avg": 0.053,
       "ci95": [
         -0.262,
         -0.041
@@ -2197,8 +2197,8 @@
       "mean_source_cqi": 8.314,
       "mean_anime_cqi": 8.226,
       "mean_delta_cqi": -0.088,
-      "eb_delta_cqi": -0.166,
-      "eb_uplift_vs_avg": 0.052,
+      "eb_delta_cqi": -0.164,
+      "eb_uplift_vs_avg": 0.051,
       "ci95": [
         -0.194,
         0.017
@@ -2235,8 +2235,8 @@
       "mean_source_cqi": 8.242,
       "mean_anime_cqi": 8.09,
       "mean_delta_cqi": -0.152,
-      "eb_delta_cqi": -0.18,
-      "eb_uplift_vs_avg": 0.037,
+      "eb_delta_cqi": -0.179,
+      "eb_uplift_vs_avg": 0.036,
       "ci95": [
         -0.253,
         -0.052
@@ -2291,8 +2291,8 @@
       "mean_source_cqi": 8.207,
       "mean_anime_cqi": 8.066,
       "mean_delta_cqi": -0.142,
-      "eb_delta_cqi": -0.187,
-      "eb_uplift_vs_avg": 0.031,
+      "eb_delta_cqi": -0.186,
+      "eb_uplift_vs_avg": 0.029,
       "ci95": [
         -0.322,
         0.039
@@ -2328,8 +2328,8 @@
       "mean_source_cqi": 8.318,
       "mean_anime_cqi": 8.145,
       "mean_delta_cqi": -0.173,
-      "eb_delta_cqi": -0.188,
-      "eb_uplift_vs_avg": 0.03,
+      "eb_delta_cqi": -0.187,
+      "eb_uplift_vs_avg": 0.028,
       "ci95": [
         -0.444,
         0.095
@@ -2384,7 +2384,7 @@
       "mean_anime_cqi": 8.164,
       "mean_delta_cqi": -0.192,
       "eb_delta_cqi": -0.194,
-      "eb_uplift_vs_avg": 0.024,
+      "eb_uplift_vs_avg": 0.021,
       "ci95": [
         -0.302,
         -0.087
@@ -2439,8 +2439,8 @@
       "mean_source_cqi": 8.315,
       "mean_anime_cqi": 8.125,
       "mean_delta_cqi": -0.191,
-      "eb_delta_cqi": -0.201,
-      "eb_uplift_vs_avg": 0.017,
+      "eb_delta_cqi": -0.2,
+      "eb_uplift_vs_avg": 0.015,
       "ci95": [
         -0.445,
         0.049
@@ -2495,8 +2495,8 @@
       "mean_source_cqi": 8.123,
       "mean_anime_cqi": 7.91,
       "mean_delta_cqi": -0.214,
-      "eb_delta_cqi": -0.216,
-      "eb_uplift_vs_avg": 0.002,
+      "eb_delta_cqi": -0.215,
+      "eb_uplift_vs_avg": 0.0,
       "ci95": [
         -0.6,
         0.172
@@ -2534,13 +2534,13 @@
       "mean_source_cqi": 8.114,
       "mean_anime_cqi": 7.893,
       "mean_delta_cqi": -0.222,
-      "eb_delta_cqi": -0.219,
-      "eb_uplift_vs_avg": -0.001,
+      "eb_delta_cqi": -0.218,
+      "eb_uplift_vs_avg": -0.003,
       "ci95": [
         -0.227,
         -0.216
       ],
-      "above_avg_rate": 0.5,
+      "above_avg_rate": 0.0,
       "axis_dz": {
         "plot": -0.873,
         "characters": -0.814
@@ -2572,8 +2572,8 @@
       "mean_source_cqi": 8.522,
       "mean_anime_cqi": 8.283,
       "mean_delta_cqi": -0.24,
-      "eb_delta_cqi": -0.229,
-      "eb_uplift_vs_avg": -0.011,
+      "eb_delta_cqi": -0.227,
+      "eb_uplift_vs_avg": -0.012,
       "ci95": [
         -0.466,
         0.13
@@ -2620,8 +2620,8 @@
       "mean_source_cqi": 8.333,
       "mean_anime_cqi": 8.084,
       "mean_delta_cqi": -0.249,
-      "eb_delta_cqi": -0.237,
-      "eb_uplift_vs_avg": -0.019,
+      "eb_delta_cqi": -0.236,
+      "eb_uplift_vs_avg": -0.021,
       "ci95": [
         -0.557,
         0.074
@@ -2676,8 +2676,8 @@
       "mean_source_cqi": 8.241,
       "mean_anime_cqi": 7.966,
       "mean_delta_cqi": -0.275,
-      "eb_delta_cqi": -0.241,
-      "eb_uplift_vs_avg": -0.023,
+      "eb_delta_cqi": -0.239,
+      "eb_uplift_vs_avg": -0.024,
       "ci95": [
         -0.342,
         -0.207
@@ -2715,8 +2715,8 @@
       "mean_source_cqi": 8.477,
       "mean_anime_cqi": 8.181,
       "mean_delta_cqi": -0.296,
-      "eb_delta_cqi": -0.249,
-      "eb_uplift_vs_avg": -0.031,
+      "eb_delta_cqi": -0.247,
+      "eb_uplift_vs_avg": -0.032,
       "ci95": [
         -0.39,
         -0.202
@@ -2749,13 +2749,69 @@
       ]
     },
     {
+      "name": "Sunrise",
+      "n": 7,
+      "mean_source_cqi": 8.281,
+      "mean_anime_cqi": 8.019,
+      "mean_delta_cqi": -0.262,
+      "eb_delta_cqi": -0.248,
+      "eb_uplift_vs_avg": -0.033,
+      "ci95": [
+        -0.698,
+        0.112
+      ],
+      "above_avg_rate": 0.571,
+      "axis_dz": {
+        "plot": -0.583,
+        "characters": -0.214,
+        "pacing": -0.426,
+        "visuals": -0.078
+      },
+      "best_example": "Planetes",
+      "worst_example": "Daigo of Fire Company",
+      "examples": [
+        {
+          "anime_mal_id": "329",
+          "anime_en": "Planetes",
+          "reading_id": "30481",
+          "delta_cqi": 0.338,
+          "source_cqi": 8.23,
+          "anime_cqi": 8.568
+        },
+        {
+          "anime_mal_id": "1470",
+          "anime_en": "City Hunter",
+          "reading_id": "30792",
+          "delta_cqi": 0.223,
+          "source_cqi": 8.194,
+          "anime_cqi": 8.417
+        },
+        {
+          "anime_mal_id": "6811",
+          "anime_en": "InuYasha: The Final Act",
+          "reading_id": "30676",
+          "delta_cqi": 0.032,
+          "source_cqi": 8.131,
+          "anime_cqi": 8.163
+        },
+        {
+          "anime_mal_id": "10937",
+          "anime_en": "Mobile Suit Gundam: The Origin",
+          "reading_id": "30214",
+          "delta_cqi": -0.022,
+          "source_cqi": 8.437,
+          "anime_cqi": 8.415
+        }
+      ]
+    },
+    {
       "name": "SILVER LINK.",
       "n": 5,
       "mean_source_cqi": 7.993,
       "mean_anime_cqi": 7.718,
       "mean_delta_cqi": -0.275,
-      "eb_delta_cqi": -0.253,
-      "eb_uplift_vs_avg": -0.036,
+      "eb_delta_cqi": -0.252,
+      "eb_uplift_vs_avg": -0.037,
       "ci95": [
         -0.399,
         -0.127
@@ -2810,7 +2866,7 @@
       "mean_anime_cqi": 7.988,
       "mean_delta_cqi": -0.277,
       "eb_delta_cqi": -0.262,
-      "eb_uplift_vs_avg": -0.045,
+      "eb_uplift_vs_avg": -0.047,
       "ci95": [
         -0.573,
         -0.015
@@ -2865,8 +2921,8 @@
       "mean_source_cqi": 8.182,
       "mean_anime_cqi": 7.905,
       "mean_delta_cqi": -0.276,
-      "eb_delta_cqi": -0.267,
-      "eb_uplift_vs_avg": -0.049,
+      "eb_delta_cqi": -0.266,
+      "eb_uplift_vs_avg": -0.051,
       "ci95": [
         -0.535,
         -0.045
@@ -2921,8 +2977,8 @@
       "mean_source_cqi": 8.165,
       "mean_anime_cqi": 7.87,
       "mean_delta_cqi": -0.295,
-      "eb_delta_cqi": -0.27,
-      "eb_uplift_vs_avg": -0.052,
+      "eb_delta_cqi": -0.269,
+      "eb_uplift_vs_avg": -0.054,
       "ci95": [
         -0.598,
         0.015
@@ -2977,8 +3033,8 @@
       "mean_source_cqi": 8.042,
       "mean_anime_cqi": 7.663,
       "mean_delta_cqi": -0.379,
-      "eb_delta_cqi": -0.298,
-      "eb_uplift_vs_avg": -0.08,
+      "eb_delta_cqi": -0.297,
+      "eb_uplift_vs_avg": -0.082,
       "ci95": [
         -0.397,
         -0.355
@@ -3024,8 +3080,8 @@
       "mean_source_cqi": 8.239,
       "mean_anime_cqi": 7.856,
       "mean_delta_cqi": -0.383,
-      "eb_delta_cqi": -0.301,
-      "eb_uplift_vs_avg": -0.083,
+      "eb_delta_cqi": -0.299,
+      "eb_uplift_vs_avg": -0.084,
       "ci95": [
         -0.913,
         -0.007
@@ -3072,8 +3128,8 @@
       "mean_source_cqi": 8.428,
       "mean_anime_cqi": 7.986,
       "mean_delta_cqi": -0.442,
-      "eb_delta_cqi": -0.307,
-      "eb_uplift_vs_avg": -0.089,
+      "eb_delta_cqi": -0.306,
+      "eb_uplift_vs_avg": -0.091,
       "ci95": [
         -0.537,
         -0.346
@@ -3112,8 +3168,8 @@
       "mean_source_cqi": 8.325,
       "mean_anime_cqi": 7.894,
       "mean_delta_cqi": -0.431,
-      "eb_delta_cqi": -0.325,
-      "eb_uplift_vs_avg": -0.107,
+      "eb_delta_cqi": -0.323,
+      "eb_uplift_vs_avg": -0.108,
       "ci95": [
         -0.831,
         0.166
@@ -3155,13 +3211,50 @@
       ]
     },
     {
+      "name": "LIDENFILMS",
+      "n": 2,
+      "mean_source_cqi": 8.47,
+      "mean_anime_cqi": 7.958,
+      "mean_delta_cqi": -0.512,
+      "eb_delta_cqi": -0.334,
+      "eb_uplift_vs_avg": -0.119,
+      "ci95": [
+        -0.634,
+        -0.39
+      ],
+      "above_avg_rate": 0.0,
+      "axis_dz": {
+        "visuals": -1.193
+      },
+      "best_example": "Insomniacs After School",
+      "worst_example": "Blade of the Immortal (ONA)",
+      "examples": [
+        {
+          "anime_mal_id": "50796",
+          "anime_en": "Insomniacs After School",
+          "reading_id": "110473",
+          "delta_cqi": -0.39,
+          "source_cqi": 8.451,
+          "anime_cqi": 8.061
+        },
+        {
+          "anime_mal_id": "39806",
+          "anime_en": "Blade of the Immortal (ONA)",
+          "reading_id": "30658",
+          "delta_cqi": -0.634,
+          "source_cqi": 8.489,
+          "anime_cqi": 7.855
+        }
+      ]
+    },
+    {
       "name": "C2C",
       "n": 3,
       "mean_source_cqi": 7.942,
       "mean_anime_cqi": 7.487,
       "mean_delta_cqi": -0.455,
-      "eb_delta_cqi": -0.336,
-      "eb_uplift_vs_avg": -0.118,
+      "eb_delta_cqi": -0.335,
+      "eb_uplift_vs_avg": -0.12,
       "ci95": [
         -0.536,
         -0.374
@@ -3202,106 +3295,13 @@
       ]
     },
     {
-      "name": "LIDENFILMS",
-      "n": 2,
-      "mean_source_cqi": 8.47,
-      "mean_anime_cqi": 7.958,
-      "mean_delta_cqi": -0.512,
-      "eb_delta_cqi": -0.336,
-      "eb_uplift_vs_avg": -0.118,
-      "ci95": [
-        -0.634,
-        -0.39
-      ],
-      "above_avg_rate": 0.0,
-      "axis_dz": {
-        "visuals": -1.193
-      },
-      "best_example": "Insomniacs After School",
-      "worst_example": "Blade of the Immortal (ONA)",
-      "examples": [
-        {
-          "anime_mal_id": "50796",
-          "anime_en": "Insomniacs After School",
-          "reading_id": "110473",
-          "delta_cqi": -0.39,
-          "source_cqi": 8.451,
-          "anime_cqi": 8.061
-        },
-        {
-          "anime_mal_id": "39806",
-          "anime_en": "Blade of the Immortal (ONA)",
-          "reading_id": "30658",
-          "delta_cqi": -0.634,
-          "source_cqi": 8.489,
-          "anime_cqi": 7.855
-        }
-      ]
-    },
-    {
-      "name": "Sunrise",
-      "n": 7,
-      "mean_source_cqi": 8.281,
-      "mean_anime_cqi": 7.893,
-      "mean_delta_cqi": -0.388,
-      "eb_delta_cqi": -0.337,
-      "eb_uplift_vs_avg": -0.119,
-      "ci95": [
-        -1.075,
-        0.112
-      ],
-      "above_avg_rate": 0.571,
-      "axis_dz": {
-        "plot": -0.583,
-        "characters": -0.214,
-        "pacing": -0.426,
-        "visuals": -0.078
-      },
-      "best_example": "Planetes",
-      "worst_example": "Daigo of Fire Company",
-      "examples": [
-        {
-          "anime_mal_id": "329",
-          "anime_en": "Planetes",
-          "reading_id": "30481",
-          "delta_cqi": 0.338,
-          "source_cqi": 8.23,
-          "anime_cqi": 8.568
-        },
-        {
-          "anime_mal_id": "1470",
-          "anime_en": "City Hunter",
-          "reading_id": "30792",
-          "delta_cqi": 0.223,
-          "source_cqi": 8.194,
-          "anime_cqi": 8.417
-        },
-        {
-          "anime_mal_id": "6811",
-          "anime_en": "InuYasha: The Final Act",
-          "reading_id": "30676",
-          "delta_cqi": 0.032,
-          "source_cqi": 8.131,
-          "anime_cqi": 8.163
-        },
-        {
-          "anime_mal_id": "10937",
-          "anime_en": "Mobile Suit Gundam: The Origin",
-          "reading_id": "30214",
-          "delta_cqi": -0.022,
-          "source_cqi": 8.437,
-          "anime_cqi": 8.415
-        }
-      ]
-    },
-    {
       "name": "OLM",
       "n": 2,
       "mean_source_cqi": 8.62,
       "mean_anime_cqi": 8.064,
       "mean_delta_cqi": -0.555,
-      "eb_delta_cqi": -0.353,
-      "eb_uplift_vs_avg": -0.135,
+      "eb_delta_cqi": -0.351,
+      "eb_uplift_vs_avg": -0.136,
       "ci95": [
         -0.82,
         -0.291
@@ -3338,8 +3338,8 @@
       "mean_source_cqi": 8.137,
       "mean_anime_cqi": 7.539,
       "mean_delta_cqi": -0.599,
-      "eb_delta_cqi": -0.37,
-      "eb_uplift_vs_avg": -0.152,
+      "eb_delta_cqi": -0.368,
+      "eb_uplift_vs_avg": -0.153,
       "ci95": [
         -0.641,
         -0.556
@@ -3373,8 +3373,8 @@
       "mean_source_cqi": 8.36,
       "mean_anime_cqi": 7.948,
       "mean_delta_cqi": -0.412,
-      "eb_delta_cqi": -0.376,
-      "eb_uplift_vs_avg": -0.158,
+      "eb_delta_cqi": -0.375,
+      "eb_uplift_vs_avg": -0.16,
       "ci95": [
         -0.626,
         -0.213
@@ -3429,8 +3429,8 @@
       "mean_source_cqi": 8.249,
       "mean_anime_cqi": 7.768,
       "mean_delta_cqi": -0.482,
-      "eb_delta_cqi": -0.383,
-      "eb_uplift_vs_avg": -0.165,
+      "eb_delta_cqi": -0.382,
+      "eb_uplift_vs_avg": -0.167,
       "ci95": [
         -0.94,
         -0.081
@@ -3484,8 +3484,8 @@
       "mean_source_cqi": 8.137,
       "mean_anime_cqi": 7.277,
       "mean_delta_cqi": -0.86,
-      "eb_delta_cqi": -0.475,
-      "eb_uplift_vs_avg": -0.257,
+      "eb_delta_cqi": -0.473,
+      "eb_uplift_vs_avg": -0.258,
       "ci95": [
         -1.13,
         -0.591
@@ -3521,8 +3521,8 @@
       "mean_source_cqi": 8.166,
       "mean_anime_cqi": 7.281,
       "mean_delta_cqi": -0.885,
-      "eb_delta_cqi": -0.485,
-      "eb_uplift_vs_avg": -0.267,
+      "eb_delta_cqi": -0.483,
+      "eb_uplift_vs_avg": -0.268,
       "ci95": [
         -1.109,
         -0.662
@@ -3562,8 +3562,8 @@
       "mean_source_cqi": 8.201,
       "mean_anime_cqi": 8.384,
       "mean_delta_cqi": 0.184,
-      "eb_delta_cqi": -0.057,
-      "eb_uplift_vs_avg": 0.161,
+      "eb_delta_cqi": -0.055,
+      "eb_uplift_vs_avg": 0.16,
       "ci95": [
         0.145,
         0.223
@@ -3601,8 +3601,8 @@
       "mean_source_cqi": 8.272,
       "mean_anime_cqi": 8.425,
       "mean_delta_cqi": 0.153,
-      "eb_delta_cqi": -0.069,
-      "eb_uplift_vs_avg": 0.149,
+      "eb_delta_cqi": -0.068,
+      "eb_uplift_vs_avg": 0.147,
       "ci95": [
         0.102,
         0.205
@@ -3640,8 +3640,8 @@
       "mean_source_cqi": 8.486,
       "mean_anime_cqi": 8.525,
       "mean_delta_cqi": 0.039,
-      "eb_delta_cqi": -0.071,
-      "eb_uplift_vs_avg": 0.147,
+      "eb_delta_cqi": -0.07,
+      "eb_uplift_vs_avg": 0.145,
       "ci95": [
         -0.05,
         0.128
@@ -3695,8 +3695,8 @@
       "mean_source_cqi": 8.544,
       "mean_anime_cqi": 8.684,
       "mean_delta_cqi": 0.139,
-      "eb_delta_cqi": -0.075,
-      "eb_uplift_vs_avg": 0.143,
+      "eb_delta_cqi": -0.073,
+      "eb_uplift_vs_avg": 0.142,
       "ci95": [
         -0.067,
         0.346
@@ -3735,8 +3735,8 @@
       "mean_source_cqi": 8.319,
       "mean_anime_cqi": 8.34,
       "mean_delta_cqi": 0.02,
-      "eb_delta_cqi": -0.082,
-      "eb_uplift_vs_avg": 0.136,
+      "eb_delta_cqi": -0.081,
+      "eb_uplift_vs_avg": 0.134,
       "ci95": [
         -0.181,
         0.206
@@ -3791,7 +3791,7 @@
       "mean_anime_cqi": 8.253,
       "mean_delta_cqi": -0.063,
       "eb_delta_cqi": -0.089,
-      "eb_uplift_vs_avg": 0.129,
+      "eb_uplift_vs_avg": 0.127,
       "ci95": [
         -0.188,
         0.059
@@ -3845,8 +3845,8 @@
       "mean_source_cqi": 8.22,
       "mean_anime_cqi": 8.252,
       "mean_delta_cqi": 0.032,
-      "eb_delta_cqi": -0.118,
-      "eb_uplift_vs_avg": 0.1,
+      "eb_delta_cqi": -0.116,
+      "eb_uplift_vs_avg": 0.099,
       "ci95": [
         -0.292,
         0.355
@@ -3883,8 +3883,8 @@
       "mean_source_cqi": 8.358,
       "mean_anime_cqi": 8.332,
       "mean_delta_cqi": -0.026,
-      "eb_delta_cqi": -0.122,
-      "eb_uplift_vs_avg": 0.096,
+      "eb_delta_cqi": -0.121,
+      "eb_uplift_vs_avg": 0.095,
       "ci95": [
         -0.165,
         0.201
@@ -3930,8 +3930,8 @@
       "mean_source_cqi": 8.206,
       "mean_anime_cqi": 8.213,
       "mean_delta_cqi": 0.006,
-      "eb_delta_cqi": -0.128,
-      "eb_uplift_vs_avg": 0.09,
+      "eb_delta_cqi": -0.126,
+      "eb_uplift_vs_avg": 0.089,
       "ci95": [
         -0.191,
         0.204
@@ -3967,8 +3967,8 @@
       "mean_source_cqi": 8.241,
       "mean_anime_cqi": 8.173,
       "mean_delta_cqi": -0.068,
-      "eb_delta_cqi": -0.143,
-      "eb_uplift_vs_avg": 0.075,
+      "eb_delta_cqi": -0.142,
+      "eb_uplift_vs_avg": 0.074,
       "ci95": [
         -0.247,
         0.156
@@ -4014,8 +4014,8 @@
       "mean_source_cqi": 8.197,
       "mean_anime_cqi": 8.113,
       "mean_delta_cqi": -0.084,
-      "eb_delta_cqi": -0.151,
-      "eb_uplift_vs_avg": 0.067,
+      "eb_delta_cqi": -0.149,
+      "eb_uplift_vs_avg": 0.066,
       "ci95": [
         -0.358,
         0.157
@@ -4060,8 +4060,8 @@
       "mean_source_cqi": 8.378,
       "mean_anime_cqi": 8.305,
       "mean_delta_cqi": -0.073,
-      "eb_delta_cqi": -0.16,
-      "eb_uplift_vs_avg": 0.058,
+      "eb_delta_cqi": -0.158,
+      "eb_uplift_vs_avg": 0.057,
       "ci95": [
         -0.126,
         -0.021
@@ -4100,8 +4100,8 @@
       "mean_source_cqi": 8.325,
       "mean_anime_cqi": 8.198,
       "mean_delta_cqi": -0.127,
-      "eb_delta_cqi": -0.161,
-      "eb_uplift_vs_avg": 0.057,
+      "eb_delta_cqi": -0.16,
+      "eb_uplift_vs_avg": 0.055,
       "ci95": [
         -0.398,
         0.027
@@ -4155,8 +4155,8 @@
       "mean_source_cqi": 8.218,
       "mean_anime_cqi": 8.114,
       "mean_delta_cqi": -0.104,
-      "eb_delta_cqi": -0.172,
-      "eb_uplift_vs_avg": 0.046,
+      "eb_delta_cqi": -0.171,
+      "eb_uplift_vs_avg": 0.044,
       "ci95": [
         -0.355,
         0.147
@@ -4193,8 +4193,8 @@
       "mean_source_cqi": 8.139,
       "mean_anime_cqi": 8.032,
       "mean_delta_cqi": -0.106,
-      "eb_delta_cqi": -0.173,
-      "eb_uplift_vs_avg": 0.045,
+      "eb_delta_cqi": -0.172,
+      "eb_uplift_vs_avg": 0.043,
       "ci95": [
         -0.209,
         -0.004
@@ -4231,8 +4231,8 @@
       "mean_source_cqi": 8.411,
       "mean_anime_cqi": 8.3,
       "mean_delta_cqi": -0.111,
-      "eb_delta_cqi": -0.175,
-      "eb_uplift_vs_avg": 0.043,
+      "eb_delta_cqi": -0.173,
+      "eb_uplift_vs_avg": 0.042,
       "ci95": [
         -0.205,
         -0.017
@@ -4269,8 +4269,8 @@
       "mean_source_cqi": 8.462,
       "mean_anime_cqi": 8.341,
       "mean_delta_cqi": -0.12,
-      "eb_delta_cqi": -0.179,
-      "eb_uplift_vs_avg": 0.039,
+      "eb_delta_cqi": -0.177,
+      "eb_uplift_vs_avg": 0.038,
       "ci95": [
         -0.492,
         0.252
@@ -4309,8 +4309,8 @@
       "mean_source_cqi": 8.219,
       "mean_anime_cqi": 8.091,
       "mean_delta_cqi": -0.128,
-      "eb_delta_cqi": -0.182,
-      "eb_uplift_vs_avg": 0.036,
+      "eb_delta_cqi": -0.18,
+      "eb_uplift_vs_avg": 0.035,
       "ci95": [
         -0.338,
         0.082
@@ -4347,8 +4347,8 @@
       "mean_source_cqi": 8.194,
       "mean_anime_cqi": 8.014,
       "mean_delta_cqi": -0.179,
-      "eb_delta_cqi": -0.196,
-      "eb_uplift_vs_avg": 0.022,
+      "eb_delta_cqi": -0.195,
+      "eb_uplift_vs_avg": 0.02,
       "ci95": [
         -0.392,
         0.026
@@ -4402,8 +4402,8 @@
       "mean_source_cqi": 8.187,
       "mean_anime_cqi": 8.017,
       "mean_delta_cqi": -0.17,
-      "eb_delta_cqi": -0.199,
-      "eb_uplift_vs_avg": 0.019,
+      "eb_delta_cqi": -0.197,
+      "eb_uplift_vs_avg": 0.018,
       "ci95": [
         -0.342,
         0.002
@@ -4441,8 +4441,8 @@
       "mean_source_cqi": 8.425,
       "mean_anime_cqi": 8.226,
       "mean_delta_cqi": -0.2,
-      "eb_delta_cqi": -0.211,
-      "eb_uplift_vs_avg": 0.007,
+      "eb_delta_cqi": -0.209,
+      "eb_uplift_vs_avg": 0.006,
       "ci95": [
         -0.227,
         -0.172
@@ -4479,8 +4479,8 @@
       "mean_source_cqi": 8.037,
       "mean_anime_cqi": 7.777,
       "mean_delta_cqi": -0.26,
-      "eb_delta_cqi": -0.242,
-      "eb_uplift_vs_avg": -0.024,
+      "eb_delta_cqi": -0.241,
+      "eb_uplift_vs_avg": -0.026,
       "ci95": [
         -0.422,
         -0.089
@@ -4533,8 +4533,8 @@
       "mean_source_cqi": 8.323,
       "mean_anime_cqi": 8.017,
       "mean_delta_cqi": -0.306,
-      "eb_delta_cqi": -0.253,
-      "eb_uplift_vs_avg": -0.035,
+      "eb_delta_cqi": -0.252,
+      "eb_uplift_vs_avg": -0.037,
       "ci95": [
         -0.591,
         -0.022
@@ -4572,8 +4572,8 @@
       "mean_source_cqi": 8.142,
       "mean_anime_cqi": 7.851,
       "mean_delta_cqi": -0.291,
-      "eb_delta_cqi": -0.254,
-      "eb_uplift_vs_avg": -0.037,
+      "eb_delta_cqi": -0.253,
+      "eb_uplift_vs_avg": -0.038,
       "ci95": [
         -0.355,
         -0.2
@@ -4618,8 +4618,8 @@
       "mean_source_cqi": 8.107,
       "mean_anime_cqi": 7.822,
       "mean_delta_cqi": -0.285,
-      "eb_delta_cqi": -0.257,
-      "eb_uplift_vs_avg": -0.039,
+      "eb_delta_cqi": -0.255,
+      "eb_uplift_vs_avg": -0.04,
       "ci95": [
         -0.363,
         -0.208
@@ -4673,8 +4673,8 @@
       "mean_source_cqi": 8.605,
       "mean_anime_cqi": 8.299,
       "mean_delta_cqi": -0.307,
-      "eb_delta_cqi": -0.262,
-      "eb_uplift_vs_avg": -0.044,
+      "eb_delta_cqi": -0.261,
+      "eb_uplift_vs_avg": -0.046,
       "ci95": [
         -0.781,
         0.025
@@ -4721,8 +4721,8 @@
       "mean_source_cqi": 8.537,
       "mean_anime_cqi": 8.225,
       "mean_delta_cqi": -0.313,
-      "eb_delta_cqi": -0.265,
-      "eb_uplift_vs_avg": -0.047,
+      "eb_delta_cqi": -0.264,
+      "eb_uplift_vs_avg": -0.049,
       "ci95": [
         -0.717,
         0.124
@@ -4769,8 +4769,8 @@
       "mean_source_cqi": 8.383,
       "mean_anime_cqi": 8.021,
       "mean_delta_cqi": -0.362,
-      "eb_delta_cqi": -0.276,
-      "eb_uplift_vs_avg": -0.058,
+      "eb_delta_cqi": -0.274,
+      "eb_uplift_vs_avg": -0.059,
       "ci95": [
         -0.634,
         -0.091
@@ -4806,13 +4806,13 @@
       "mean_source_cqi": 7.992,
       "mean_anime_cqi": 7.658,
       "mean_delta_cqi": -0.335,
-      "eb_delta_cqi": -0.285,
-      "eb_uplift_vs_avg": -0.067,
+      "eb_delta_cqi": -0.283,
+      "eb_uplift_vs_avg": -0.068,
       "ci95": [
         -0.456,
         -0.213
       ],
-      "above_avg_rate": 0.5,
+      "above_avg_rate": 0.25,
       "axis_dz": {
         "plot": -0.187,
         "characters": -0.139,
@@ -4862,8 +4862,8 @@
       "mean_source_cqi": 8.264,
       "mean_anime_cqi": 7.877,
       "mean_delta_cqi": -0.387,
-      "eb_delta_cqi": -0.286,
-      "eb_uplift_vs_avg": -0.068,
+      "eb_delta_cqi": -0.284,
+      "eb_uplift_vs_avg": -0.069,
       "ci95": [
         -0.477,
         -0.297
@@ -4901,8 +4901,8 @@
       "mean_source_cqi": 8.191,
       "mean_anime_cqi": 7.743,
       "mean_delta_cqi": -0.448,
-      "eb_delta_cqi": -0.31,
-      "eb_uplift_vs_avg": -0.092,
+      "eb_delta_cqi": -0.308,
+      "eb_uplift_vs_avg": -0.093,
       "ci95": [
         -1.13,
         0.234
@@ -4938,8 +4938,8 @@
       "mean_source_cqi": 8.425,
       "mean_anime_cqi": 7.99,
       "mean_delta_cqi": -0.435,
-      "eb_delta_cqi": -0.327,
-      "eb_uplift_vs_avg": -0.109,
+      "eb_delta_cqi": -0.325,
+      "eb_uplift_vs_avg": -0.11,
       "ci95": [
         -1.204,
         -0.035
@@ -4985,8 +4985,8 @@
       "mean_source_cqi": 8.291,
       "mean_anime_cqi": 7.8,
       "mean_delta_cqi": -0.492,
-      "eb_delta_cqi": -0.328,
-      "eb_uplift_vs_avg": -0.11,
+      "eb_delta_cqi": -0.326,
+      "eb_uplift_vs_avg": -0.111,
       "ci95": [
         -0.6,
         -0.384
@@ -5024,8 +5024,8 @@
       "mean_source_cqi": 8.329,
       "mean_anime_cqi": 7.763,
       "mean_delta_cqi": -0.566,
-      "eb_delta_cqi": -0.357,
-      "eb_uplift_vs_avg": -0.139,
+      "eb_delta_cqi": -0.355,
+      "eb_uplift_vs_avg": -0.14,
       "ci95": [
         -0.571,
         -0.561
@@ -5061,8 +5061,8 @@
       "mean_source_cqi": 8.136,
       "mean_anime_cqi": 7.502,
       "mean_delta_cqi": -0.634,
-      "eb_delta_cqi": -0.384,
-      "eb_uplift_vs_avg": -0.166,
+      "eb_delta_cqi": -0.382,
+      "eb_uplift_vs_avg": -0.167,
       "ci95": [
         -1.268,
         0.001
@@ -5100,8 +5100,8 @@
       "mean_source_cqi": 8.418,
       "mean_anime_cqi": 7.759,
       "mean_delta_cqi": -0.659,
-      "eb_delta_cqi": -0.395,
-      "eb_uplift_vs_avg": -0.177,
+      "eb_delta_cqi": -0.393,
+      "eb_uplift_vs_avg": -0.178,
       "ci95": [
         -0.913,
         -0.406
@@ -5140,8 +5140,8 @@
       "mean_source_cqi": 8.16,
       "mean_anime_cqi": 7.46,
       "mean_delta_cqi": -0.701,
-      "eb_delta_cqi": -0.411,
-      "eb_uplift_vs_avg": -0.193,
+      "eb_delta_cqi": -0.409,
+      "eb_uplift_vs_avg": -0.194,
       "ci95": [
         -0.724,
         -0.677
@@ -5177,8 +5177,8 @@
       "mean_source_cqi": 8.124,
       "mean_anime_cqi": 7.415,
       "mean_delta_cqi": -0.71,
-      "eb_delta_cqi": -0.415,
-      "eb_uplift_vs_avg": -0.197,
+      "eb_delta_cqi": -0.413,
+      "eb_uplift_vs_avg": -0.198,
       "ci95": [
         -1.109,
         -0.31
@@ -5232,7 +5232,7 @@
         "pacing": -1.667
       },
       "dual_absa": true,
-      "relative_uplift": 1.21
+      "relative_uplift": 1.207
     },
     {
       "reading_id": "97789",
@@ -5254,7 +5254,7 @@
         "characters": 2.347
       },
       "dual_absa": true,
-      "relative_uplift": 0.883
+      "relative_uplift": 0.88
     },
     {
       "reading_id": "143747",
@@ -5277,7 +5277,7 @@
         "pacing": -0.433
       },
       "dual_absa": true,
-      "relative_uplift": 0.763
+      "relative_uplift": 0.76
     },
     {
       "reading_id": "35744",
@@ -5300,7 +5300,7 @@
         "visuals": 0.636
       },
       "dual_absa": true,
-      "relative_uplift": 0.668
+      "relative_uplift": 0.665
     },
     {
       "reading_id": "30025",
@@ -5324,7 +5324,7 @@
         "visuals": -0.73
       },
       "dual_absa": true,
-      "relative_uplift": 0.66
+      "relative_uplift": 0.657
     },
     {
       "reading_id": "30011",
@@ -5348,7 +5348,7 @@
         "visuals": -0.048
       },
       "dual_absa": true,
-      "relative_uplift": 0.65
+      "relative_uplift": 0.647
     },
     {
       "reading_id": "111258",
@@ -5371,7 +5371,7 @@
         "pacing": 0.17
       },
       "dual_absa": true,
-      "relative_uplift": 0.643
+      "relative_uplift": 0.64
     },
     {
       "reading_id": "30418",
@@ -5395,7 +5395,7 @@
         "visuals": 0.779
       },
       "dual_absa": true,
-      "relative_uplift": 0.585
+      "relative_uplift": 0.582
     },
     {
       "reading_id": "37149",
@@ -5418,7 +5418,7 @@
         "pacing": 1.15
       },
       "dual_absa": true,
-      "relative_uplift": 0.582
+      "relative_uplift": 0.579
     },
     {
       "reading_id": "33807",
@@ -5441,7 +5441,7 @@
         "pacing": 1.374
       },
       "dual_absa": true,
-      "relative_uplift": 0.573
+      "relative_uplift": 0.57
     },
     {
       "reading_id": "30660",
@@ -5465,7 +5465,7 @@
         "visuals": -1.286
       },
       "dual_absa": true,
-      "relative_uplift": 0.564
+      "relative_uplift": 0.561
     },
     {
       "reading_id": "35249",
@@ -5488,7 +5488,7 @@
         "pacing": 1.578
       },
       "dual_absa": true,
-      "relative_uplift": 0.561
+      "relative_uplift": 0.558
     }
   ],
   "top_dropped_adaptations": [
@@ -5505,15 +5505,15 @@
       "studio": "Sunrise",
       "director": "",
       "source_cqi": 8.178,
-      "anime_cqi": 5.9,
-      "delta_cqi": -2.278,
+      "anime_cqi": 6.78,
+      "delta_cqi": -1.398,
       "axis_dz": {
         "plot": -1.193,
         "characters": -1.26,
         "visuals": -0.057
       },
       "dual_absa": true,
-      "relative_uplift": -2.06
+      "relative_uplift": -1.183
     },
     {
       "reading_id": "30149",
@@ -5537,7 +5537,7 @@
         "visuals": -0.509
       },
       "dual_absa": true,
-      "relative_uplift": -1.142
+      "relative_uplift": -1.145
     },
     {
       "reading_id": "30054",
@@ -5560,7 +5560,7 @@
         "visuals": 0.082
       },
       "dual_absa": true,
-      "relative_uplift": -1.05
+      "relative_uplift": -1.053
     },
     {
       "reading_id": "30022",
@@ -5582,7 +5582,7 @@
         "pacing": -2.201
       },
       "dual_absa": true,
-      "relative_uplift": -0.986
+      "relative_uplift": -0.989
     },
     {
       "reading_id": "wn_139413",
@@ -5603,7 +5603,7 @@
         "plot": -1.246
       },
       "dual_absa": true,
-      "relative_uplift": -0.912
+      "relative_uplift": -0.915
     },
     {
       "reading_id": "31461",
@@ -5627,7 +5627,7 @@
         "visuals": 1.667
       },
       "dual_absa": true,
-      "relative_uplift": -0.891
+      "relative_uplift": -0.894
     },
     {
       "reading_id": "30018",
@@ -5650,7 +5650,7 @@
         "pacing": 1.402
       },
       "dual_absa": true,
-      "relative_uplift": -0.859
+      "relative_uplift": -0.862
     },
     {
       "reading_id": "42854",
@@ -5673,7 +5673,7 @@
         "pacing": -0.889
       },
       "dual_absa": true,
-      "relative_uplift": -0.829
+      "relative_uplift": -0.832
     },
     {
       "reading_id": "31474",
@@ -5697,7 +5697,7 @@
         "visuals": -0.127
       },
       "dual_absa": true,
-      "relative_uplift": -0.757
+      "relative_uplift": -0.76
     },
     {
       "reading_id": "30445",
@@ -5720,7 +5720,7 @@
         "pacing": -0.538
       },
       "dual_absa": true,
-      "relative_uplift": -0.704
+      "relative_uplift": -0.707
     },
     {
       "reading_id": "86551",
@@ -5744,7 +5744,7 @@
         "visuals": -0.115
       },
       "dual_absa": true,
-      "relative_uplift": -0.695
+      "relative_uplift": -0.698
     },
     {
       "reading_id": "34018",
@@ -5767,7 +5767,7 @@
         "visuals": -0.908
       },
       "dual_absa": true,
-      "relative_uplift": -0.665
+      "relative_uplift": -0.668
     }
   ]
 }

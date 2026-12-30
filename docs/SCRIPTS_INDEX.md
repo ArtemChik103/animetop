@@ -1,6 +1,6 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **142** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **143** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
 ## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (73)
 
@@ -97,7 +97,7 @@ Auto-generated index of **142** top-level Python scripts. Regenerate with `pytho
 | `run_reading_bangumi_impact_audit.py` | Audit the real before-vs-after impact of merging +271 Bangumi ratings into Reading Edition |
 | `verify_winter_2027_readiness.py` | Pre-flight readiness guard for Winter 2027 (starts 2027-01-15) and Spring 2027 pre-registered baselines. |
 
-## Backfill, Scraping & LLM Pipelines (33)
+## Backfill, Scraping & LLM Pipelines (34)
 
 | Script | Purpose |
 | --- | --- |
@@ -107,6 +107,7 @@ Auto-generated index of **142** top-level Python scripts. Regenerate with `pytho
 | `backfill_reading_gaps.py` | Targeted polite backfill for Reading Edition coverage gaps: |
 | `backfill_reading_mal_ids.py` | Polite Shikimori title-search backfill for Reading Edition entries missing `mal_id` |
 | `backfill_reading_pairs_absa.py` | High-ROI backfill for the 41 adapted Reading↔Anime pairs missing active 5D ABSA |
+| `backfill_reading_shikimori.py` | Polite batched Shikimori backfill for Reading Edition entries that have a `mal_id` |
 | `backfill_reading_single_plat.py` | Targeted polite Bangumi type=1 retry for the 106 single-platform Reading Edition titles |
 | `fetch_and_build_candidate_pools.py` | Candidate Pools Generator for AnimeTop Multi-Season & Multi-Year Collections. |
 | `fetch_anidb_cache.py` | Polite, resumable AniDB HTTP API fetcher using the registered client `animetop` (v1). |
