@@ -3,6 +3,7 @@
     inflation = null,
     studioSpec = null,
     divisive = null,
+    lengthFormat = null,
     lang = 'ru',
     basePrefix = '',
   } = $props();
@@ -57,6 +58,27 @@
     const n = Number(v);
     return `${n >= 0 ? '+' : ''}${n.toFixed(digits)}`;
   }
+
+  const TREND_ERAS = ['1990s', '2000s', '2010s', '2020s'];
+  function trendPoints(sourceRows, key) {
+    const map = new Map((sourceRows || []).map((/** @type {any} */ r) => [r.decade, r[key]]));
+    const minY = 6.3;
+    const maxY = 8.6;
+    const pts = [];
+    for (let i = 0; i < TREND_ERAS.length; i++) {
+      const val = map.get(TREND_ERAS[i]);
+      if (val == null) continue;
+      const x = 60 + (i / (TREND_ERAS.length - 1)) * 520;
+      const y = 165 - ((Math.max(minY, Math.min(maxY, Number(val))) - minY) / (maxY - minY)) * 130;
+      pts.push({ x, y, v: Number(val), era: TREND_ERAS[i] });
+    }
+    return pts;
+  }
+  const animeBgmPts = $derived(trendPoints(inflation?.anime_rows, 'bangumi_mean'));
+  const readBgmPts = $derived(trendPoints(inflation?.reading_rows, 'bangumi_mean'));
+  const animeAlPts = $derived(trendPoints(inflation?.anime_rows, 'anilist_mean'));
+  const readAlPts = $derived(trendPoints(inflation?.reading_rows, 'anilist_mean'));
+  const toPolyline = (pts) => pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
 </script>
 
 {#if inflation}
@@ -90,6 +112,43 @@
           </div>
         </div>
       {/each}
+    </div>
+
+    <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3 sm:p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono">
+        <span class="font-sans font-semibold text-slate-200">{isEn ? '1990s → 2020s Observed Platform Means (Anime solid vs Reading dashed)' : 'Средние баллы платформ 1990-е → 2020-е (аниме сплошная, чтение пунктир)'}</span>
+        <div class="flex flex-wrap gap-3">
+          <span class="text-rose-300">— Bangumi</span>
+          <span class="text-cyan-300">— AniList</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 640 198" class="w-full h-auto max-h-56 overflow-visible" role="img" aria-label={isEn ? 'Anime vs Reading decade trends on Bangumi and AniList' : 'Тренды аниме и чтения по десятилетиям на Bangumi и AniList'}>
+        {#each [6.5, 7.0, 7.5, 8.0, 8.5] as tick (tick)}
+          {@const ty = 165 - ((tick - 6.3) / 2.3) * 130}
+          <line x1="50" y1={ty} x2="590" y2={ty} stroke="#1e293b" stroke-width="1" />
+          <text x="42" y={ty + 3} text-anchor="end" fill="#64748b" font-size="10" font-family="monospace">{tick.toFixed(1)}</text>
+        {/each}
+        {#each TREND_ERAS as era, i (era)}
+          {@const tx = 60 + (i / (TREND_ERAS.length - 1)) * 520}
+          <text x={tx} y="186" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">{era}</text>
+        {/each}
+        <polyline fill="none" stroke="#fb7185" stroke-width="2.5" points={toPolyline(animeBgmPts)} />
+        <polyline fill="none" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="6 4" points={toPolyline(readBgmPts)} />
+        <polyline fill="none" stroke="#22d3ee" stroke-width="2.5" points={toPolyline(animeAlPts)} />
+        <polyline fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="6 4" points={toPolyline(readAlPts)} />
+        {#each animeBgmPts as p (p.era)}
+          <circle cx={p.x} cy={p.y} r="3.5" fill="#fb7185" />
+        {/each}
+        {#each readBgmPts as p (p.era)}
+          <circle cx={p.x} cy={p.y} r="3.5" fill="#0f172a" stroke="#fb7185" stroke-width="2" />
+        {/each}
+        {#each animeAlPts as p (p.era)}
+          <circle cx={p.x} cy={p.y} r="3.5" fill="#22d3ee" />
+        {/each}
+        {#each readAlPts as p (p.era)}
+          <circle cx={p.x} cy={p.y} r="3.5" fill="#0f172a" stroke="#22d3ee" stroke-width="2" />
+        {/each}
+      </svg>
     </div>
 
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -234,6 +293,75 @@
           </div>
         </a>
       {/each}
+    </div>
+  </section>
+{/if}
+
+{#if lengthFormat && (lengthFormat.by_length_bucket?.length || 0) > 0}
+  <section id="length-format-effect" class="rounded-2xl border border-amber-500/35 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
+    <div>
+      <span class="inline-flex items-center rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+        {isEn ? `Length & Format Audit • n=${lengthFormat.total_titles}` : `Длина и формат • n=${lengthFormat.total_titles}`}
+      </span>
+      <h2 class="text-lg sm:text-xl font-black text-white mt-1.5">
+        {isEn ? 'Episode Length, Format & Sequel Effect (1960–2026)' : 'Влияние длины, формата и статуса сиквела (1960–2026)'}
+      </h2>
+      <p class="text-xs text-slate-300 mt-1 max-w-3xl">
+        {isEn
+          ? 'How episode count, movie format, and sequel status relate to Honest CQI, raw MAL score, retention, and East−West taste gap.'
+          : 'Как число серий, формат фильма и статус сиквела связаны с Honest CQI, баллом MAL, удержанием и разрывом Восток−Запад.'}
+      </p>
+    </div>
+
+    {#if lengthFormat.standalone_vs_sequel}
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+        {#each [['standalone', isEn ? 'Standalone / Entry' : 'Самостоятельные / старт', 'text-cyan-300'], ['sequel', isEn ? 'Sequel / Continuation' : 'Сиквелы / продолжения', 'text-amber-300']] as [k, lbl, col]}
+          {@const s = lengthFormat.standalone_vs_sequel[k]}
+          {#if s}
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 space-y-1">
+              <div class="font-sans font-bold {col}">{lbl} <span class="text-slate-400 font-mono text-[10px]">(n={s.n})</span></div>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
+                <span>CQI <strong class="text-emerald-400">{s.cqi_mean?.toFixed(3)}</strong></span>
+                <span>MAL <strong class="text-slate-200">{s.mal_mean?.toFixed(3)}</strong></span>
+                <span>Δ <strong class="text-indigo-300">{fmtSigned(s.delta_mean, 3)}</strong></span>
+                <span>Ret <strong class="text-cyan-300">{s.retention_mean != null ? `${s.retention_mean.toFixed(1)}%` : '—'}</strong></span>
+              </div>
+            </div>
+          {/if}
+        {/each}
+      </div>
+    {/if}
+
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <div tabindex="0" role="region" aria-label={isEn ? 'Anime length bucket breakdown table' : 'Таблица распределения аниме по длине'} class="overflow-x-auto rounded-xl border border-slate-800">
+      <table class="w-full text-xs text-left font-mono">
+        <thead class="bg-slate-950 text-[10px] uppercase text-slate-400">
+          <tr>
+            <th scope="col" class="px-3 py-2">{isEn ? 'Length / Format' : 'Длина / формат'}</th>
+            <th scope="col" class="px-2 py-2 text-right">n</th>
+            <th scope="col" class="px-2 py-2 text-right">CQI</th>
+            <th scope="col" class="px-2 py-2 text-right">MAL</th>
+            <th scope="col" class="px-2 py-2 text-right">Δ</th>
+            <th scope="col" class="px-2 py-2 text-right">E−W</th>
+            <th scope="col" class="px-2 py-2 text-right">Ret</th>
+            <th scope="col" class="px-3 py-2 text-right">{isEn ? 'Sequel %' : 'Сиквелы %'}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70">
+          {#each lengthFormat.by_length_bucket as row (row.bucket)}
+            <tr class="hover:bg-slate-800/35">
+              <th scope="row" class="px-3 py-2 font-sans font-semibold text-white whitespace-nowrap">{row.bucket}</th>
+              <td class="px-2 py-2 text-right text-slate-300">{row.n}</td>
+              <td class="px-2 py-2 text-right font-bold text-emerald-400">{row.cqi_mean?.toFixed(2) ?? '—'}</td>
+              <td class="px-2 py-2 text-right text-slate-200">{row.mal_mean?.toFixed(2) ?? '—'}</td>
+              <td class="px-2 py-2 text-right text-indigo-300">{fmtSigned(row.delta_mean, 2)}</td>
+              <td class="px-2 py-2 text-right text-cyan-300">{fmtSigned(row.ew_gap_mean, 2)}</td>
+              <td class="px-2 py-2 text-right text-amber-200">{row.retention_mean != null ? `${row.retention_mean.toFixed(1)}%` : '—'}</td>
+              <td class="px-3 py-2 text-right text-slate-300">{row.sequel_share_pct}%</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
     </div>
   </section>
 {/if}

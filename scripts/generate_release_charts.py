@@ -37,7 +37,7 @@ def _base_canvas(tag: str, title: str, subtitle: str, accent: tuple[int, int, in
         t_font = _font(t_size, True)
     draw.text((64, 98), title, font=t_font, fill=(248, 250, 252))
     draw.text((64, 152), subtitle, font=_font(22), fill=(148, 163, 184))
-    draw.text((64, 608), "AnimeTop Honest CQI v1.55  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
+    draw.text((64, 608), "AnimeTop Honest CQI v1.56  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
     return img, draw
 
 
@@ -658,6 +658,136 @@ def build_most_divisive_chart() -> None:
     img.save(OUT_DIR / "12_most_divisive_1960_2026.png", optimize=True)
 
 
+def build_reading_vs_anime_trends_chart() -> None:
+    rep_path = BASE_DIR / "public" / "data" / "reading_vs_anime_inflation_report.json"
+    if not rep_path.exists():
+        return
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    comp = rep["comparable_1990s_to_2020s"]
+    img, draw = _base_canvas(
+        "OPPOSITE-SIGN CROSS-ERA TREND  •  1990s → 2020s",
+        "Anime Scores Inflate While Reading Scores Deflate",
+        f"Bangumi: Anime {comp['bangumi']['anime_1990s_to_2020s']:+.3f} vs Reading {comp['bangumi']['reading_1990s_to_2020s']:+.3f}  •  AniList: {comp['anilist']['anime_1990s_to_2020s']:+.3f} vs {comp['anilist']['reading_1990s_to_2020s']:+.3f}",
+        (34, 211, 238),
+    )
+    eras = ["1990s", "2000s", "2010s", "2020s"]
+    a_map = {r["decade"]: r for r in rep["anime_rows"]}
+    r_map = {r["decade"]: r for r in rep["reading_rows"]}
+    x0, x1, y0, y1 = 100, 790, 224, 520
+    vmin, vmax = 6.3, 8.6
+    sx = lambda i: int(x0 + (i / (len(eras) - 1)) * (x1 - x0))
+    sy = lambda v: int(y1 - ((max(vmin, min(vmax, v)) - vmin) / (vmax - vmin)) * (y1 - y0))
+
+    draw.rounded_rectangle([64, 208, 825, 566], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+    for tick in (6.5, 7.0, 7.5, 8.0, 8.5):
+        ty = sy(tick)
+        draw.line([(x0, ty), (x1, ty)], fill=(30, 41, 59), width=1)
+        draw.text((x0 - 38, ty - 8), f"{tick:.1f}", font=_font(13), fill=(100, 116, 139))
+    for i, era in enumerate(eras):
+        tx = sx(i)
+        draw.line([(tx, y0), (tx, y1)], fill=(20, 30, 48), width=1)
+        draw.text((tx - 24, y1 + 12), era, font=_font(15, True), fill=(203, 213, 225))
+
+    def _draw_series(src_map: dict, key: str, col: tuple[int, int, int], dashed: bool) -> None:
+        pts = [(sx(i), sy(float(src_map[e][key]))) for i, e in enumerate(eras) if e in src_map and src_map[e].get(key) is not None]
+        for j in range(len(pts) - 1):
+            p1, p2 = pts[j], pts[j + 1]
+            if dashed:
+                steps = 12
+                for st in range(0, steps, 2):
+                    t1, t2 = st / steps, min(1.0, (st + 1.2) / steps)
+                    q1 = (int(p1[0] + (p2[0] - p1[0]) * t1), int(p1[1] + (p2[1] - p1[1]) * t1))
+                    q2 = (int(p1[0] + (p2[0] - p1[0]) * t2), int(p1[1] + (p2[1] - p1[1]) * t2))
+                    draw.line([q1, q2], fill=col, width=4)
+            else:
+                draw.line([p1, p2], fill=col, width=4)
+        for px, py in pts:
+            if dashed:
+                draw.ellipse([px - 6, py - 6, px + 6, py + 6], fill=(9, 13, 22), outline=col, width=3)
+            else:
+                draw.ellipse([px - 6, py - 6, px + 6, py + 6], fill=col)
+
+    _draw_series(a_map, "anilist_mean", (34, 211, 238), False)
+    _draw_series(r_map, "anilist_mean", (34, 211, 238), True)
+    _draw_series(a_map, "bangumi_mean", (251, 113, 133), False)
+    _draw_series(r_map, "bangumi_mean", (251, 113, 133), True)
+
+    # Right summary card
+    draw.rounded_rectangle([848, 208, 1136, 566], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+    draw.text((870, 230), "1990s → 2020s Δ", font=_font(20, True), fill=(248, 250, 252))
+    rows_card = [
+        ("AniList Anime", comp["anilist"]["anime_1990s_to_2020s"], (34, 211, 238)),
+        ("AniList Reading", comp["anilist"]["reading_1990s_to_2020s"], (125, 211, 252)),
+        ("Bangumi Anime", comp["bangumi"]["anime_1990s_to_2020s"], (251, 113, 133)),
+        ("Bangumi Reading", comp["bangumi"]["reading_1990s_to_2020s"], (253, 164, 175)),
+        ("CQI Anime", comp["cqi"]["anime_1990s_to_2020s"], (52, 211, 153)),
+        ("CQI Reading", comp["cqi"]["reading_1990s_to_2020s"], (110, 231, 183)),
+    ]
+    for i, (lbl, val, col) in enumerate(rows_card):
+        y = 282 + i * 44
+        draw.text((870, y), lbl, font=_font(15), fill=(203, 213, 225))
+        draw.text((1038, y), f"{float(val):+.3f}", font=_font(16, True), fill=col)
+
+    draw.text((64, 578), "Solid = Anime (n=3,835)  •  Dashed / hollow dots = Reading Edition (n=1,016 dated)  •  Observed scores only", font=_font(14), fill=(148, 163, 184))
+    img.save(OUT_DIR / "13_reading_vs_anime_trends.png", optimize=True)
+
+
+def build_length_format_chart() -> None:
+    rep_path = BASE_DIR / "public" / "data" / "length_format_report.json"
+    if not rep_path.exists():
+        return
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    svs = rep["standalone_vs_sequel"]
+    tv_dec = rep["tv_episodes_by_decade"]
+    img, draw = _base_canvas(
+        "LENGTH, FORMAT & SEQUEL BIAS AUDIT  •  1960–2026",
+        f"TV Series Shrank 4.5× in 6 Decades & Sequels Swing Δ by {svs['sequel']['delta_mean'] - svs['standalone']['delta_mean']:+.3f}",
+        f"Mean TV episodes: 1960s {tv_dec[0]['mean_episodes']:.1f} → 2020s {tv_dec[-1]['mean_episodes']:.1f}  •  Standalone n={svs['standalone']['n']} vs Sequel n={svs['sequel']['n']}",
+        (251, 191, 36),
+    )
+
+    # Left panel: TV mean episodes by decade
+    draw.rounded_rectangle([64, 212, 608, 560], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+    draw.text((88, 232), "Mean TV Episodes per Season / Series", font=_font(18, True), fill=(226, 232, 240))
+    max_ep = 70.0
+    step = 468 / max(1, len(tv_dec))
+    for i, d in enumerate(tv_dec):
+        cx = int(96 + step * i + step * 0.5)
+        bw = int(step * 0.58)
+        ep = float(d["mean_episodes"])
+        bh = max(8, int((ep / max_ep) * 215))
+        draw.rounded_rectangle([cx - bw // 2, 492 - bh, cx + bw // 2, 492], radius=6, fill=(251, 191, 36))
+        draw.text((cx - 18, 492 - bh - 24), f"{ep:.1f}", font=_font(14, True), fill=(253, 224, 71))
+        draw.text((cx - 22, 502), d["decade"], font=_font(13, True), fill=(203, 213, 225))
+        draw.text((cx - 18, 522), f"n={d['n']}", font=_font(12), fill=(100, 116, 139))
+
+    # Right panel: Standalone vs Sequel (CQI vs MAL)
+    draw.rounded_rectangle([636, 212, 1136, 560], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+    draw.text((660, 232), "Honest CQI vs Raw MAL: Standalone vs Sequel", font=_font(18, True), fill=(226, 232, 240))
+    x0, x1 = 680, 1085
+    smin, smax = 7.0, 8.2
+    sx = lambda v: int(x0 + ((max(smin, min(smax, v)) - smin) / (smax - smin)) * (x1 - x0))
+    for tk in (7.0, 7.4, 7.8, 8.2):
+        tx = sx(tk)
+        draw.line([(tx, 290), (tx, 492)], fill=(30, 41, 59), width=1)
+        draw.text((tx - 12, 498), f"{tk:.1f}", font=_font(13), fill=(100, 116, 139))
+    groups = [
+        (f"Standalone (n={svs['standalone']['n']})", svs["standalone"], 340, (52, 211, 153)),
+        (f"Sequel (n={svs['sequel']['n']})", svs["sequel"], 430, (251, 113, 133)),
+    ]
+    for lbl, g, y, col in groups:
+        draw.text((660, y - 50), f"{lbl}  •  Δ = {g['delta_mean']:+.3f}  •  Ret {g['retention_mean']:.1f}%", font=_font(15, True), fill=col)
+        cqi_v, mal_v = float(g["cqi_mean"]), float(g["mal_mean"])
+        draw.line([(sx(mal_v), y), (sx(cqi_v), y)], fill=col, width=6)
+        draw.ellipse([sx(mal_v) - 9, y - 9, sx(mal_v) + 9, y + 9], fill=(148, 163, 184))
+        draw.ellipse([sx(cqi_v) - 9, y - 9, sx(cqi_v) + 9, y + 9], fill=col)
+        draw.text((sx(mal_v) - 22, y + 14), f"MAL {mal_v:.2f}", font=_font(12), fill=(203, 213, 225))
+        draw.text((sx(cqi_v) - 22, y + 14 if abs(sx(cqi_v) - sx(mal_v)) > 85 else y - 28), f"CQI {cqi_v:.2f}", font=_font(12, True), fill=col)
+
+    draw.text((64, 576), "1-ep & 2–6 ep OVAs get the biggest CQI lift (+0.483 / +0.460) and East preference (+0.789 / +0.760).", font=_font(14), fill=(148, 163, 184))
+    img.save(OUT_DIR / "14_length_and_format_effect.png", optimize=True)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     build_mal_sort_bias_chart()
@@ -672,7 +802,9 @@ def main() -> None:
     build_bangumi_plus271_impact_chart()
     build_studio_genre_specialization_chart()
     build_most_divisive_chart()
-    print(f"[OK] Generated 12 release PNG charts in {OUT_DIR}")
+    build_reading_vs_anime_trends_chart()
+    build_length_format_chart()
+    print(f"[OK] Generated 14 release PNG charts in {OUT_DIR}")
 
 
 if __name__ == "__main__":

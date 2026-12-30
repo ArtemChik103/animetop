@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **146** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **147** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (76)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (77)
 
 | Script | Purpose |
 | --- | --- |
@@ -24,6 +24,7 @@ Auto-generated index of **146** top-level Python scripts. Regenerate with `pytho
 | `build_data_health_matrix.py` | Generates a per-collection Data Health & Coverage Matrix across all collections. |
 | `build_decade_inflation_report.py` | Compute decade-level score inflation across MAL, AniList, Bangumi, AniDB, Filmarks vs Honest CQI. |
 | `build_disagreement_explorer_data.py` | Build compact JSON payload for lazy-loaded DisagreementExplorer.svelte (cuts ~1.29 MB inline HTML from /lab/). |
+| `build_length_format_report.py` | Build Length & Format Effect Report (1960-2026) from strictly observed catalog data. |
 | `build_mal_sort_bias_report.py` | Deterministic bias audit comparing MAL page-1 `sort=suggested` vs `sort=newest` |
 | `build_most_divisive_report.py` | Most Divisive & Culturally Polarizing Anime (1960-2026). |
 | `build_open_dataset_bundle.py` | Prepare an Open Dataset release bundle (`dist_dataset/`) ready for 1-click upload |

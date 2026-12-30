@@ -56,6 +56,39 @@ HAVING COUNT(*) >= 10
 ORDER BY mean_cqi DESC
 LIMIT 15;`,
     },
+    {
+      id: 'hype_drops_2026',
+      labelRu: 'Просадки хайпа 2026',
+      labelEn: '2026 Hype Drops',
+      sql: `SELECT title_en, studio, ROUND(mal_score, 2) AS mal, ROUND(cqi_rank, 2) AS cqi,
+       ROUND(cqi_rank - mal_score, 2) AS cqi_minus_mal, confidence_tier
+FROM anime
+WHERE year = 2026 AND mal_score >= 7.5
+ORDER BY (cqi_rank - mal_score) ASC
+LIMIT 15;`,
+    },
+    {
+      id: 'top_adapted_pairs',
+      labelRu: 'Лучшие экранизации',
+      labelEn: 'Top Adapted Pairs',
+      sql: `SELECT r.en AS source_title, r.reading_category AS fmt, ROUND(r.cqi_rank, 2) AS source_cqi,
+       ROUND(a.cqi_rank, 2) AS anime_cqi, ROUND(a.cqi_rank - r.cqi_rank, 2) AS adapt_delta, a.studio
+FROM reading r
+JOIN anime a ON r.anime_mal_id = a.mal_id
+WHERE r.anime_mal_id IS NOT NULL
+ORDER BY (a.cqi_rank - r.cqi_rank) DESC
+LIMIT 15;`,
+    },
+    {
+      id: 'format_summary',
+      labelRu: 'Сводка по форматам',
+      labelEn: 'Format Breakdown',
+      sql: `SELECT format_type, COUNT(*) AS n, ROUND(AVG(cqi_rank), 3) AS avg_cqi,
+       ROUND(AVG(mal_score), 3) AS avg_mal, ROUND(AVG(retention_rate), 1) AS avg_ret
+FROM anime
+GROUP BY format_type
+ORDER BY n DESC;`,
+    },
   ];
 
   let status = $state('idle'); // 'idle' | 'loading' | 'ready' | 'error'
@@ -67,7 +100,42 @@ LIMIT 15;`,
   let rowCount = $state(0);
   let elapsedMs = $state(0);
   let copied = $state(false);
+  let copiedMd = $state(false);
+  let copiedLink = $state(false);
   let engineNote = $state('');
+
+  function encodeSqlHash(sql) {
+    try {
+      const bytes = new TextEncoder().encode(sql);
+      let bin = '';
+      for (const b of bytes) bin += String.fromCharCode(b);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    } catch {
+      return '';
+    }
+  }
+
+  function decodeSqlHash(hashStr) {
+    const m = String(hashStr || '').match(/(?:^|[#&])sql=([A-Za-z0-9\-_]+)/);
+    if (!m) return null;
+    try {
+      const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+      const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+      const bin = atob(b64 + pad);
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    } catch {
+      return null;
+    }
+  }
+
+  $effect(() => {
+    if (typeof window === 'undefined') return;
+    const restored = decodeSqlHash(window.location.hash);
+    if (restored && restored.trim()) {
+      queryText = restored;
+    }
+  });
 
   /** @type {any} */
   let dbInstance = null;
@@ -184,6 +252,38 @@ LIMIT 15;`,
     }
   }
 
+  function mdEscape(s) {
+    return String(s ?? '').replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ');
+  }
+
+  async function copyMarkdown() {
+    if (!columns.length) return;
+    const head = `| ${columns.map(mdEscape).join(' | ')} |`;
+    const sep = `| ${columns.map(() => '---').join(' | ')} |`;
+    const body = resultRows.map((r) => `| ${r.map(mdEscape).join(' | ')} |`);
+    try {
+      await navigator.clipboard.writeText([head, sep, ...body].join('\n'));
+      copiedMd = true;
+      setTimeout(() => { copiedMd = false; }, 1600);
+    } catch {
+      copiedMd = false;
+    }
+  }
+
+  async function shareQueryLink() {
+    const encoded = encodeSqlHash(queryText);
+    if (!encoded || typeof window === 'undefined') return;
+    const url = `${window.location.origin}${window.location.pathname}#sql=${encoded}`;
+    try {
+      history.replaceState(null, '', `#sql=${encoded}`);
+      await navigator.clipboard.writeText(url);
+      copiedLink = true;
+      setTimeout(() => { copiedLink = false; }, 1800);
+    } catch {
+      copiedLink = false;
+    }
+  }
+
   $effect(() => {
     return () => {
       if (connInstance?.close) connInstance.close().catch(() => {});
@@ -258,6 +358,13 @@ LIMIT 15;`,
         >
           {running ? (isEn ? 'Running…' : 'Выполняется…') : (status === 'ready' ? (isEn ? 'Run SQL' : 'Выполнить SQL') : (isEn ? 'Load & Run' : 'Загрузить и выполнить'))}
         </button>
+        <button
+          type="button"
+          onclick={shareQueryLink}
+          class="rounded-xl border border-cyan-700/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3 py-1.5 text-xs font-semibold text-cyan-200 cursor-pointer transition"
+        >
+          {copiedLink ? (isEn ? 'Link copied!' : 'Ссылка скопирована!') : (isEn ? 'Share SQL' : 'Ссылка на SQL')}
+        </button>
         {#if columns.length > 0}
           <button
             type="button"
@@ -265,6 +372,13 @@ LIMIT 15;`,
             class="rounded-xl border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 cursor-pointer transition"
           >
             {copied ? (isEn ? 'CSV copied!' : 'CSV скопирован!') : (isEn ? 'Copy CSV' : 'Копировать CSV')}
+          </button>
+          <button
+            type="button"
+            onclick={copyMarkdown}
+            class="rounded-xl border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 cursor-pointer transition"
+          >
+            {copiedMd ? (isEn ? 'Markdown copied!' : 'Markdown скопирован!') : (isEn ? 'Copy Markdown' : 'Копировать Markdown')}
           </button>
         {/if}
       </div>

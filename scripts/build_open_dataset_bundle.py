@@ -37,6 +37,7 @@ ARTIFACTS = [
     ("reading_vs_anime_inflation_report.json", "Cross-era score trend contrast: Reading Edition vs Anime (1990s-2020s)"),
     ("studio_genre_specialization.json", "Empirical Bayes Studio x Genre specialization matrix (77 studios, 721 pairs)"),
     ("most_divisive_report.json", "Most divisive and culturally polarizing notable anime (1960-2026)"),
+    ("length_format_report.json", "Episode length, format, and sequel bias audit across 3,835 anime (1960-2026)"),
 ]
 
 

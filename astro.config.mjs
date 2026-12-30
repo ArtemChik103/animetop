@@ -378,6 +378,7 @@ function optimizeDistAssets() {
                   reading_vs_anime_inflation: `${urlBase}/api/v1/reading-vs-anime-inflation.json`,
                   studio_genre_specialization: `${urlBase}/api/v1/studio-genre-specialization.json`,
                   most_divisive: `${urlBase}/api/v1/most-divisive.json`,
+                  length_format: `${urlBase}/api/v1/length-format.json`,
                   reading_creators: `${urlBase}/api/v1/reading-creators.json`,
                   adaptation_paradox: `${urlBase}/api/v1/adaptation-paradox.json`,
                   retro_2026: `${urlBase}/api/v1/retro-2026.json`,
@@ -474,6 +475,7 @@ function optimizeDistAssets() {
             ['reading_vs_anime_inflation_report.json', 'reading-vs-anime-inflation.json'],
             ['studio_genre_specialization.json', 'studio-genre-specialization.json'],
             ['most_divisive_report.json', 'most-divisive.json'],
+            ['length_format_report.json', 'length-format.json'],
             ['retro_2026_final_snapshot.json', 'retro-2026-final.json'],
             ['reaction_cqi_ablation_report.json', 'reaction-cqi-ablation.json'],
             ['reading_absa_cross_corpus_calibration.json', 'reading-cross-corpus-calibration.json'],
@@ -576,6 +578,7 @@ function optimizeDistAssets() {
               '/api/v1/reading-vs-anime-inflation.json': { get: { summary: 'Cross-era score trends contrasting Reading Edition (1990s-2020s deflation) vs Anime (inflation)', responses: { '200': { description: 'JSON Reading vs Anime inflation report' } } } },
               '/api/v1/studio-genre-specialization.json': { get: { summary: 'Empirical Bayes Studio x Genre specialization matrix (77 studios, 721 pairs, k=4.0)', responses: { '200': { description: 'JSON studio-genre specialization report' } } } },
               '/api/v1/most-divisive.json': { get: { summary: 'Most divisive and culturally polarizing notable anime (1960-2026, East-West gap and ABSA MAE)', responses: { '200': { description: 'JSON most divisive anime report' } } } },
+              '/api/v1/length-format.json': { get: { summary: 'Episode length, format, and sequel bias audit across 3,835 anime (1960-2026)', responses: { '200': { description: 'JSON length and format report' } } } },
               '/api/v1/retro-2026-final.json': { get: { summary: 'SHA-256 frozen End-of-Year 2026 Final Snapshot', responses: { '200': { description: 'JSON frozen 2026 snapshot' } } } },
               '/api/v1/spring-2027-audit.json': { get: { summary: 'Non-destructive studio & prequel audit companion to immutable Spring 2027 t0 forecast', responses: { '200': { description: 'JSON Spring 2027 audit' } } } },
               '/api/v1/ranking-sensitivity.json': { get: { summary: 'Pairwise Top-100 overlap, Jaccard & Spearman rho across 6 ranking lenses', responses: { '200': { description: 'JSON ranking sensitivity matrix' } } } },
@@ -624,6 +627,7 @@ function optimizeDistAssets() {
                   reading_vs_anime_inflation: `${urlBase}/api/v1/reading-vs-anime-inflation.json`,
                   studio_genre_specialization: `${urlBase}/api/v1/studio-genre-specialization.json`,
                   most_divisive: `${urlBase}/api/v1/most-divisive.json`,
+                  length_format: `${urlBase}/api/v1/length-format.json`,
                 },
               },
               null,
@@ -716,6 +720,45 @@ function optimizeDistAssets() {
           } catch (err) {
             console.warn('[optimizeDistAssets] OG card generation skipped:', err?.message || err);
           }
+        }
+
+        // Deduplicate Astro's identical ~4.9 KB inline `astro-island` runtime across 11,054 HTML pages
+        // into one cacheable dist/_astro/astro-island-rt.js file (saves ~54 MB on GitHub Pages!).
+        const islandMarker = "customElements.define(`astro-island`,o)";
+        const islandMarkerAlt = 'customElements.define("astro-island",o)';
+        let islandScriptText = null;
+        let islandCount = 0;
+        let islandSavedBytes = 0;
+        const rtFileName = 'astro-island-rt.js';
+        const rtTag = `<script src="${BASE_PREFIX}/_astro/${rtFileName}"></script>`;
+        const islandWalk = (dirPath) => {
+          for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+            const full = path.join(dirPath, entry.name);
+            if (entry.isDirectory()) {
+              islandWalk(full);
+            } else if (entry.name.endsWith('.html')) {
+              const html = fs.readFileSync(full, 'utf-8');
+              if (!html.includes(islandMarker) && !html.includes(islandMarkerAlt)) continue;
+              const next = html.replace(/<script>((?:(?!<\/script>)[\s\S])*?customElements\.define\([`"]astro-island[`"],o\)\}{1,3}\)\(\);)<\/script>/, (fullMatch, body) => {
+                if (islandScriptText === null) {
+                  islandScriptText = body;
+                } else if (islandScriptText !== body) {
+                  return fullMatch;
+                }
+                islandCount += 1;
+                islandSavedBytes += Buffer.byteLength(fullMatch, 'utf-8') - Buffer.byteLength(rtTag, 'utf-8');
+                return rtTag;
+              });
+              if (next !== html) fs.writeFileSync(full, next, 'utf-8');
+            }
+          }
+        };
+        islandWalk(distDir);
+        if (islandScriptText && islandCount > 0) {
+          const astroOutDir = path.join(distDir, '_astro');
+          fs.mkdirSync(astroOutDir, { recursive: true });
+          fs.writeFileSync(path.join(astroOutDir, rtFileName), islandScriptText, 'utf-8');
+          console.log(`[optimizeDistAssets] Externalized astro-island runtime across ${islandCount} HTML pages (-${(islandSavedBytes / 1048576).toFixed(2)} MB).`);
         }
 
         // Note: sitemap.xml is generated dynamically by src/pages/sitemap.xml.ts (includes /retro-2026/ & /reading/[id]/).
