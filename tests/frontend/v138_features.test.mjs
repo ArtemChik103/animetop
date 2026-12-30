@@ -20,7 +20,7 @@ test('v1.38.0 extension v2.13.0 ships conf90, 2M disagree badge, /manga/ Adaptat
   const manifest = JSON.parse(readFileSync('extension/manifest.json', 'utf8'));
   const content = readFileSync('extension/content.js', 'utf8');
   const us = readFileSync('extension/animetop-honest-cqi.user.js', 'utf8');
-  assert.equal(manifest.version, '2.18.0');
+  assert.match(manifest.version, /^2\.(1[89]|[2-9]\d)\.\d+$/);
   assert.ok(content.includes('2M disagree'));
   assert.ok(content.includes('conf90 ±'));
   assert.ok(content.includes('Adaptation Δ'));

@@ -4,6 +4,8 @@
     studioSpec = null,
     divisive = null,
     lengthFormat = null,
+    sequelDecay = null,
+    absaImpact = null,
     lang = 'ru',
     basePrefix = '',
   } = $props();
@@ -363,5 +365,129 @@
         </tbody>
       </table>
     </div>
+  </section>
+{/if}
+
+{#if sequelDecay && (sequelDecay.by_step?.length || 0) > 0}
+  {@const ov = sequelDecay.overall_paired || {}}
+  <section id="within-franchise-sequel-decay" class="rounded-2xl border border-purple-500/35 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
+    <div>
+      <span class="inline-flex items-center rounded-full border border-purple-500/35 bg-purple-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-300">
+        {isEn
+          ? `Paired Within-IP • ${sequelDecay.franchises_count} Franchises / ${sequelDecay.paired_sequels_count} Sequels`
+          : `Внутри одной франшизы • ${sequelDecay.franchises_count} франшиз / ${sequelDecay.paired_sequels_count} сиквелов`}
+      </span>
+      <h2 class="text-lg sm:text-xl font-black text-white mt-1.5">
+        {isEn ? 'Within-Franchise Sequel Decay (S1 → S2 → S3 → S4+)' : 'Кривая сиквелов внутри франшизы (S1 → S2 → S3 → S4+)'}
+      </h2>
+      <p class="text-xs text-slate-300 mt-1 max-w-3xl">
+        {isEn
+          ? 'Controlling for the exact same IP: raw MAL climbs on surviving audiences while Honest CQI declines even after removing the explicit funnel attrition discount.'
+          : 'Сравнение строго с собственным первым сезоном (S1): на MAL балл растёт из-за эффекта выжившего, а Honest CQI снижается даже без явного штрафа воронки.'}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs font-mono">
+      <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+        <div class="text-[10px] text-slate-400 font-sans">ΔMAL vs S1</div>
+        <div class="text-lg font-black text-emerald-400">{fmtSigned(ov.mean_d_mal, 3)}</div>
+        <div class="text-[10px] text-slate-400">[{ov.d_mal_ci95?.[0]}, {ov.d_mal_ci95?.[1]}]</div>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+        <div class="text-[10px] text-slate-400 font-sans">{isEn ? 'ΔCQI raw vs S1' : 'ΔCQI итого vs S1'}</div>
+        <div class="text-lg font-black text-rose-400">{fmtSigned(ov.mean_d_cqi, 3)}</div>
+        <div class="text-[10px] text-slate-400">[{ov.d_cqi_ci95?.[0]}, {ov.d_cqi_ci95?.[1]}]</div>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+        <div class="text-[10px] text-slate-400 font-sans">{isEn ? 'ΔCQI ex-funnel' : 'ΔCQI без воронки'}</div>
+        <div class="text-lg font-black text-cyan-300">{fmtSigned(ov.mean_d_cqi_ex_discount, 3)}</div>
+        <div class="text-[10px] text-slate-400">disc: −{Number(ov.mean_funnel_discount || 0).toFixed(3)}</div>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+        <div class="text-[10px] text-slate-400 font-sans">{isEn ? 'Beat S1 (MAL / CQI)' : 'Выше S1 (MAL / CQI)'}</div>
+        <div class="text-lg font-black text-amber-300">{ov.pct_beat_root_mal}% / {ov.pct_beat_root_cqi}%</div>
+        <div class="text-[10px] text-slate-400">ΔBias {fmtSigned(ov.mean_d_bias, 3)}</div>
+      </div>
+    </div>
+
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <div tabindex="0" role="region" aria-label={isEn ? 'Within-franchise sequel step table' : 'Таблица шагов сиквелов внутри франшизы'} class="overflow-x-auto rounded-xl border border-slate-800">
+      <table class="w-full text-xs text-left font-mono">
+        <thead class="bg-slate-950 text-[10px] uppercase text-slate-400">
+          <tr>
+            <th scope="col" class="px-3 py-2">{isEn ? 'Step' : 'Шаг'}</th>
+            <th scope="col" class="px-2 py-2 text-right">n</th>
+            <th scope="col" class="px-2 py-2 text-right">ΔMAL</th>
+            <th scope="col" class="px-2 py-2 text-right">ΔCQI</th>
+            <th scope="col" class="px-2 py-2 text-right">{isEn ? 'ex-disc' : 'без вор.'}</th>
+            <th scope="col" class="px-2 py-2 text-right">{isEn ? 'Survive' : 'Охват'}</th>
+            <th scope="col" class="px-2 py-2 text-right">{isEn ? 'Beat MAL' : 'MAL > S1'}</th>
+            <th scope="col" class="px-3 py-2 text-right">{isEn ? 'Beat CQI' : 'CQI > S1'}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70">
+          {#each sequelDecay.by_step as row (row.step)}
+            <tr class="hover:bg-slate-800/35">
+              <th scope="row" class="px-3 py-2 font-sans font-semibold text-white whitespace-nowrap">{row.step}</th>
+              <td class="px-2 py-2 text-right text-slate-300">{row.n_pairs}</td>
+              <td class="px-2 py-2 text-right text-emerald-400 font-bold">{fmtSigned(row.mean_d_mal, 3)}</td>
+              <td class="px-2 py-2 text-right text-rose-400 font-bold">{fmtSigned(row.mean_d_cqi, 3)}</td>
+              <td class="px-2 py-2 text-right text-cyan-300">{fmtSigned(row.mean_d_cqi_ex_discount, 3)}</td>
+              <td class="px-2 py-2 text-right text-slate-300">{Math.round(Number(row.median_mem_ratio) * 100)}%</td>
+              <td class="px-2 py-2 text-right text-emerald-200">{row.pct_beat_root_mal}%</td>
+              <td class="px-3 py-2 text-right text-rose-200">{row.pct_beat_root_cqi}%</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{/if}
+
+{#if absaImpact && (absaImpact.targets?.length || 0) > 0}
+  <section id="absa-impact-decomposition" class="rounded-2xl border border-cyan-500/35 bg-slate-900/85 p-5 sm:p-6 shadow-xl space-y-4">
+    <div>
+      <span class="inline-flex items-center rounded-full border border-cyan-500/35 bg-cyan-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+        {isEn ? 'Standardized Ridge (λ=1.0) • 5-Fold CV + Bootstrap 95% CI' : 'Стандартизованная Ridge (λ=1.0) • 5-Fold CV + Bootstrap 95% CI'}
+      </span>
+      <h2 class="text-lg sm:text-xl font-black text-white mt-1.5">
+        {isEn ? 'ABSA 5D Impact on East−West Gap & MAL Bias' : 'Вклад 5D-аспектов ABSA в разрыв Восток−Запад и сдвиг MAL'}
+      </h2>
+      <p class="text-xs text-slate-300 mt-1 max-w-3xl">
+        {isEn
+          ? 'Which blind 5D review criteria actually predict East−West divergence and MAL over-scoring? Negative β leans West / MAL; positive β leans East / CQI.'
+          : 'Какие слепые 5D-оценки рецензий предсказывают спор Восток−Запад и перекос MAL? Отрицательный β — перевес Запада / MAL, положительный — Востока / CQI.'}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+      {#each absaImpact.targets.slice(0, 3) as tgt (tgt.id)}
+        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div class="font-bold text-white">{tgt.label}</div>
+            <div class="font-mono text-[10px] text-slate-400">n={tgt.n} • CV R²={tgt.cv5_r2.toFixed(3)}</div>
+          </div>
+          <div class="space-y-1.5 font-mono">
+            {#each tgt.aspects as a (a.aspect)}
+              {@const w = Math.min(100, Math.abs(Number(a.beta_std)) * 520)}
+              <div class="grid grid-cols-[88px_1fr_72px] items-center gap-2 text-[11px]">
+                <span class="font-sans text-slate-200 capitalize">{a.aspect}</span>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden relative">
+                  <div class="h-full rounded-full {a.significant_95 ? (a.beta_std >= 0 ? 'bg-emerald-400' : 'bg-rose-400') : 'bg-slate-500'}" style={`width:${Math.max(4, w)}%`}></div>
+                </div>
+                <span class="text-right {a.significant_95 ? (a.beta_std >= 0 ? 'text-emerald-300 font-bold' : 'text-rose-300 font-bold') : 'text-slate-400'}">
+                  {fmtSigned(a.beta_std, 3)}{a.significant_95 ? '*' : ''}
+                </span>
+              </div>
+            {/each}
+          </div>
+        </div>
+      {/each}
+    </div>
+    <p class="text-[11px] font-mono text-slate-400">
+      {isEn
+        ? '* 95% bootstrap CI excludes 0. Model-estimated 2–4Y decay target (n=130): CV R²=0.000 (null predictive power).'
+        : '* 95% bootstrap ДИ не пересекает 0. Прогнозный таргет просадки 2–4 года (n=130): CV R²=0.000 (нулевая предсказательная сила).'}
+    </p>
   </section>
 {/if}

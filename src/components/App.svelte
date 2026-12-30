@@ -16,6 +16,7 @@
     buildHofRankMap,
     filterSeasonalLongRunning,
   } from '../utils/appRankHelpers.js';
+  import { mergeModalDetailWithPreset, resolveCollectionUrls } from '../utils/appStateHelpers.js';
   import Navbar from './Navbar.svelte';
   import SmartToolbar from './SmartToolbar.svelte';
   import LeaderboardTable from './LeaderboardTable.svelte';
@@ -131,11 +132,7 @@
     }
     if (pendingPrefetches.has(id)) return pendingPrefetches.get(id);
 
-    const meta = manifest.find(c => c.id === id);
-    const rawUrl = meta?.url || `/data/collections/${id}.json`;
-    const liteRawUrl = rawUrl.replace('/data/collections/', '/data/collections_lite/');
-    const liteUrl = liteRawUrl.startsWith('/') ? `${basePrefix}${liteRawUrl}` : liteRawUrl;
-    const fullUrl = rawUrl.startsWith('/') ? `${basePrefix}${rawUrl}` : rawUrl;
+    const { liteUrl, fullUrl } = resolveCollectionUrls(manifest, id, basePrefix);
     const p = fetch(liteUrl)
       .then((res) => (res.ok ? res : fetch(fullUrl)))
       .then((res) => {
@@ -188,23 +185,7 @@
         if (!detail || !inspectedAnime) return;
         const curMid = String(inspectedAnime.mal_id || inspectedAnime.id || '');
         if (curMid !== mid) return;
-        const merged = {
-          ...inspectedAnime,
-          ...detail,
-          _detailHydrated: true,
-          // Preserve collection-scoped rank and Kemeny rank so seasonal audits don't get overwritten by global values
-          rank: inspectedAnime.rank ?? detail.rank,
-          kemeny_rank: inspectedAnime.kemeny_rank ?? detail.kemeny_rank,
-        };
-        const ps = merged.preset_scores?.[activePreset];
-        inspectedAnime = ps && activePreset !== 'curator' && activePreset !== 'curator_eb' && activePreset !== 'safe_lcb'
-          ? {
-              ...merged,
-              ...ps,
-              cultural: { ...(merged.cultural || {}), west_share: ps.west_share ?? merged.cultural?.west_share, east_share: ps.east_share ?? merged.cultural?.east_share },
-              shap: rebuildShapWaterfall(merged, ps),
-            }
-          : merged;
+        inspectedAnime = mergeModalDetailWithPreset(inspectedAnime, detail, activePreset);
       })
       .catch(() => {});
   }
@@ -219,11 +200,8 @@
         .then((data) => {
           const hit = data.find((d) => String(d.id) === String(item.id) || String(d.mal_id) === String(item.mal_id));
           if (hit && inspectedAnime && String(inspectedAnime.id) === String(item.id)) {
-            const ps = hit.preset_scores?.[activePreset];
-            const merged = inspectedAnime.shap ? { ...hit, ...inspectedAnime } : hit;
-            inspectedAnime = ps && activePreset !== 'curator'
-              ? { ...merged, ...ps, cultural: { ...(merged.cultural || {}), west_share: ps.west_share ?? merged.cultural?.west_share, east_share: ps.east_share ?? merged.cultural?.east_share }, shap: rebuildShapWaterfall(merged, ps) }
-              : merged;
+            const base = inspectedAnime.shap ? { ...hit, ...inspectedAnime } : hit;
+            inspectedAnime = mergeModalDetailWithPreset(base, {}, activePreset);
           }
         })
         .catch(() => {});

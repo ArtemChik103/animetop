@@ -1,0 +1,265 @@
+{
+  "schema": "absa_impact_decomposition_v1",
+  "aspect_order": [
+    "plot",
+    "animation",
+    "sound",
+    "characters",
+    "pacing"
+  ],
+  "method": "Standardized OLS/Ridge (lambda=1.0) on 5D blind ABSA scores, 5-fold CV R^2, bootstrap 95% CI (B=400)",
+  "targets": [
+    {
+      "id": "east_minus_west",
+      "label": "East − West z-gap (observed)",
+      "n": 1327,
+      "is_model_target": false,
+      "ridge_lambda": 1.0,
+      "cv5_r2": 0.1226,
+      "cv5_pearson": 0.3503,
+      "target_mean": 0.3612,
+      "target_std": 0.5453,
+      "aspects": [
+        {
+          "aspect": "animation",
+          "beta_std": -0.1558,
+          "ci95": [
+            -0.1906,
+            -0.1171
+          ],
+          "spearman_rho": -0.3322,
+          "significant_95": true
+        },
+        {
+          "aspect": "characters",
+          "beta_std": -0.0759,
+          "ci95": [
+            -0.1186,
+            -0.0291
+          ],
+          "spearman_rho": -0.1984,
+          "significant_95": true
+        },
+        {
+          "aspect": "sound",
+          "beta_std": -0.0417,
+          "ci95": [
+            -0.0766,
+            -0.0042
+          ],
+          "spearman_rho": -0.2546,
+          "significant_95": true
+        },
+        {
+          "aspect": "pacing",
+          "beta_std": 0.0308,
+          "ci95": [
+            -0.0165,
+            0.0816
+          ],
+          "spearman_rho": -0.1737,
+          "significant_95": false
+        },
+        {
+          "aspect": "plot",
+          "beta_std": 0.0245,
+          "ci95": [
+            -0.0286,
+            0.0813
+          ],
+          "spearman_rho": -0.1626,
+          "significant_95": false
+        }
+      ]
+    },
+    {
+      "id": "east_minus_west_notable",
+      "label": "East − West z-gap (≥25k members)",
+      "n": 953,
+      "is_model_target": false,
+      "ridge_lambda": 1.0,
+      "cv5_r2": 0.048,
+      "cv5_pearson": 0.2216,
+      "target_mean": 0.2174,
+      "target_std": 0.5103,
+      "aspects": [
+        {
+          "aspect": "animation",
+          "beta_std": -0.1223,
+          "ci95": [
+            -0.1672,
+            -0.0858
+          ],
+          "spearman_rho": -0.2286,
+          "significant_95": true
+        },
+        {
+          "aspect": "pacing",
+          "beta_std": 0.0472,
+          "ci95": [
+            0.0016,
+            0.0975
+          ],
+          "spearman_rho": -0.0386,
+          "significant_95": true
+        },
+        {
+          "aspect": "characters",
+          "beta_std": -0.0321,
+          "ci95": [
+            -0.085,
+            0.016
+          ],
+          "spearman_rho": -0.0523,
+          "significant_95": false
+        },
+        {
+          "aspect": "sound",
+          "beta_std": -0.0208,
+          "ci95": [
+            -0.0711,
+            0.0194
+          ],
+          "spearman_rho": -0.1488,
+          "significant_95": false
+        },
+        {
+          "aspect": "plot",
+          "beta_std": 0.0161,
+          "ci95": [
+            -0.0385,
+            0.0691
+          ],
+          "spearman_rho": -0.0253,
+          "significant_95": false
+        }
+      ]
+    },
+    {
+      "id": "delta_vs_mal",
+      "label": "Honest CQI − MAL (observed)",
+      "n": 1422,
+      "is_model_target": false,
+      "ridge_lambda": 1.0,
+      "cv5_r2": 0.0848,
+      "cv5_pearson": 0.2915,
+      "target_mean": 0.2346,
+      "target_std": 0.3832,
+      "aspects": [
+        {
+          "aspect": "animation",
+          "beta_std": -0.0984,
+          "ci95": [
+            -0.1239,
+            -0.0696
+          ],
+          "spearman_rho": -0.2658,
+          "significant_95": true
+        },
+        {
+          "aspect": "characters",
+          "beta_std": -0.0369,
+          "ci95": [
+            -0.0733,
+            0.0
+          ],
+          "spearman_rho": -0.1104,
+          "significant_95": false
+        },
+        {
+          "aspect": "sound",
+          "beta_std": -0.0254,
+          "ci95": [
+            -0.0504,
+            -0.0026
+          ],
+          "spearman_rho": -0.1843,
+          "significant_95": true
+        },
+        {
+          "aspect": "pacing",
+          "beta_std": 0.0238,
+          "ci95": [
+            -0.0109,
+            0.0566
+          ],
+          "spearman_rho": -0.0957,
+          "significant_95": false
+        },
+        {
+          "aspect": "plot",
+          "beta_std": 0.0155,
+          "ci95": [
+            -0.0197,
+            0.0542
+          ],
+          "spearman_rho": -0.0848,
+          "significant_95": false
+        }
+      ]
+    },
+    {
+      "id": "decay_2_4y_est",
+      "label": "2–4Y aging drift (model estimate)",
+      "n": 130,
+      "is_model_target": true,
+      "ridge_lambda": 1.0,
+      "cv5_r2": 0.0001,
+      "cv5_pearson": 0.1748,
+      "target_mean": -0.1659,
+      "target_std": 0.1241,
+      "aspects": [
+        {
+          "aspect": "animation",
+          "beta_std": -0.0265,
+          "ci95": [
+            -0.0528,
+            -0.0012
+          ],
+          "spearman_rho": -0.2775,
+          "significant_95": true
+        },
+        {
+          "aspect": "plot",
+          "beta_std": -0.022,
+          "ci95": [
+            -0.0593,
+            0.0232
+          ],
+          "spearman_rho": -0.2439,
+          "significant_95": false
+        },
+        {
+          "aspect": "sound",
+          "beta_std": 0.0052,
+          "ci95": [
+            -0.0195,
+            0.0254
+          ],
+          "spearman_rho": -0.1113,
+          "significant_95": false
+        },
+        {
+          "aspect": "pacing",
+          "beta_std": -0.003,
+          "ci95": [
+            -0.0269,
+            0.0248
+          ],
+          "spearman_rho": -0.1991,
+          "significant_95": false
+        },
+        {
+          "aspect": "characters",
+          "beta_std": -0.001,
+          "ci95": [
+            -0.0365,
+            0.0279
+          ],
+          "spearman_rho": -0.2091,
+          "significant_95": false
+        }
+      ]
+    }
+  ]
+}

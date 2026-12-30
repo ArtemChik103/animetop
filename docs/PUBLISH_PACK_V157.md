@@ -1,0 +1,9 @@
+# AnimeTop Honest CQI v1.57.0 — Release Notes
+
+- **Within-Franchise Sequel Decay (`216` franchises, `560` paired sequels vs own S1 root):** Raw MAL rises `+0.080 [+0.047, +0.113]` while Honest CQI drops `−0.207 [−0.241, −0.171]`. After removing the explicit funnel attrition discount (`mean = 0.075`), sequels still drop `−0.132` on cross-platform and review signals alone (`S4+: beat MAL 58.7% vs beat CQI 22.9%`).
+- **ABSA 5D Impact Decomposition (Ridge `λ=1.0`, 5-fold CV, bootstrap 95% CI):** On East−West gap (`n=1,327`, `CV-R²=0.123`), **Animation** drives the strongest Western lift (`β = −0.156*`), followed by Characters (`−0.076*`) and Sound (`−0.042*`); among notable titles (`≥25k`), **Pacing** leans East (`+0.047*`). On `CQI−MAL` (`n=1,422`, `CV-R²=0.085`), Animation predicts a MAL bonus (`β = −0.098*`).
+- **Charts 15–16:** `docs/release_v140/15_franchise_sequel_decay.png`, `docs/release_v140/16_absa_impact_decomposition.png`.
+- **DuckDB-WASM SQL & Movers UI:** Added curated SQL presets (`Sequel vs Own S1`, `Sakuga West Lift`, 10 total), `Cite (DOI)` button (`10.5281/zenodo.25789759`), and `t0`/`v2_t0` SHA-256 verification badges on `/movers/`.
+- **Extension / Userscript v2.19.0:** Removed all `innerHTML` assignments in `extension/content.js` and `extension/popup/popup.js` (safe DOM APIs for clean Firefox AMO 0/0 validation), added `East Cult`/`West Fav`, `Sequel S{n}`, and `SQL` deep links.
+- **Build Footprint & Automation:** OG cards switched to `840×441 q=48` progressive JPEG (`−18.2%`, `~−31 MB` full build); added `scripts/check_dist_budget.py` in `ci.yml`, `scripts/sync_hf_dataset.py` (optional `HF_TOKEN`-guarded step in `release-dataset.yml`), and `scripts/build_monday_cron_digest.py` (`cron_health_digest.json` in `refresh-data.yml`).
+- **Refactor:** Extracted pure modal/preset/URL helpers into `src/utils/appStateHelpers.js` from `App.svelte`.

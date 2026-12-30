@@ -17,6 +17,8 @@ import inflationCmp from '../../public/data/reading_vs_anime_inflation_report.js
 import studioGenreSpecRaw from '../../public/data/studio_genre_specialization.json';
 import mostDivisiveRaw from '../../public/data/most_divisive_report.json';
 import lengthFormatReport from '../../public/data/length_format_report.json';
+import sequelDecayReport from '../../public/data/franchise_sequel_decay_report.json';
+import absaImpactReport from '../../public/data/absa_impact_report.json';
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -225,7 +227,7 @@ const linePts = (rows: Bucket[], key: 'avgCqi' | 'avgMal', minY: number, maxY: n
     <CohortAgingPanel client:visible report={agingReport} {lang} {basePrefix} />
     <StudioAdaptationPanel client:visible report={adaptIdx} {lang} {basePrefix} />
     <RatingDecayPanel client:visible report={decayReport} {lang} {basePrefix} />
-    <V155SciencePanels client:visible inflation={inflationCmp} studioSpec={studioSpecSlim} divisive={divisiveSlim} lengthFormat={lengthFormatReport} {lang} {basePrefix} />
+    <V155SciencePanels client:visible inflation={inflationCmp} studioSpec={studioSpecSlim} divisive={divisiveSlim} lengthFormat={lengthFormatReport} sequelDecay={sequelDecayReport} absaImpact={absaImpactReport} {lang} {basePrefix} />
 
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 shadow-xl space-y-3">

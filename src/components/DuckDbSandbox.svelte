@@ -89,6 +89,32 @@ FROM anime
 GROUP BY format_type
 ORDER BY n DESC;`,
     },
+    {
+      id: 'sequel_vs_root_ip',
+      labelRu: 'Сиквел vs S1 (IP)',
+      labelEn: 'Sequel vs Own S1',
+      sql: `SELECT r.title_en AS root_title, COUNT(*) AS sequels,
+       ROUND(AVG(s.mal_score - r.mal_score), 3) AS avg_d_mal,
+       ROUND(AVG(s.cqi_rank - r.cqi_rank), 3) AS avg_d_cqi
+FROM anime s
+JOIN anime r ON s.franchise_id = CAST(r.mal_id AS VARCHAR)
+WHERE s.is_sequel = true AND s.mal_id != r.mal_id AND r.members >= 50000
+GROUP BY r.title_en
+HAVING COUNT(*) >= 2
+ORDER BY avg_d_cqi ASC
+LIMIT 15;`,
+    },
+    {
+      id: 'sakuga_west_lift',
+      labelRu: 'Сакуга и перевес Запада',
+      labelEn: 'Sakuga West Lift',
+      sql: `SELECT title_en, year, ROUND(absa_animation, 2) AS anim, ROUND(absa_plot, 2) AS plot,
+       ROUND(z_east - z_west, 2) AS ew_gap, ROUND(cqi_rank - mal_score, 2) AS cqi_minus_mal
+FROM anime
+WHERE members >= 50000 AND absa_animation >= 8.5 AND z_east IS NOT NULL AND z_west IS NOT NULL
+ORDER BY (z_east - z_west) ASC
+LIMIT 15;`,
+    },
   ];
 
   let status = $state('idle'); // 'idle' | 'loading' | 'ready' | 'error'
@@ -102,7 +128,20 @@ ORDER BY n DESC;`,
   let copied = $state(false);
   let copiedMd = $state(false);
   let copiedLink = $state(false);
+  let copiedCite = $state(false);
   let engineNote = $state('');
+
+  const DOI_CITATION = 'pechkurofff (2026). AnimeTop — Honest CQI Cross-Platform Audit Dataset (CC-BY-4.0). Zenodo. https://doi.org/10.5281/zenodo.25789759';
+
+  async function copyCitation() {
+    try {
+      await navigator.clipboard.writeText(DOI_CITATION);
+      copiedCite = true;
+      setTimeout(() => { copiedCite = false; }, 1800);
+    } catch {
+      copiedCite = false;
+    }
+  }
 
   function encodeSqlHash(sql) {
     try {
@@ -364,6 +403,13 @@ ORDER BY n DESC;`,
           class="rounded-xl border border-cyan-700/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3 py-1.5 text-xs font-semibold text-cyan-200 cursor-pointer transition"
         >
           {copiedLink ? (isEn ? 'Link copied!' : 'Ссылка скопирована!') : (isEn ? 'Share SQL' : 'Ссылка на SQL')}
+        </button>
+        <button
+          type="button"
+          onclick={copyCitation}
+          class="rounded-xl border border-amber-700/60 bg-amber-950/35 hover:bg-amber-900/45 px-3 py-1.5 text-xs font-semibold text-amber-200 cursor-pointer transition"
+        >
+          {copiedCite ? (isEn ? 'DOI copied!' : 'DOI скопирован!') : (isEn ? 'Cite (DOI)' : 'Цитировать (DOI)')}
         </button>
         {#if columns.length > 0}
           <button

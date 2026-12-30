@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **147** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **152** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (77)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (82)
 
 | Script | Purpose |
 | --- | --- |
@@ -19,13 +19,16 @@ Auto-generated index of **147** top-level Python scripts. Regenerate with `pytho
 | `build_absa_arbitration_list.py` | Export compact lookup & enriched list of all 3-model arbitrated disputes for modals, extension & /lab/. |
 | `build_absa_dispute_rates.py` | Normalized Odds-Ratio dispute rate analysis across genres & decades for the 308 3M-arbitrated disputes. |
 | `build_absa_ensemble.py` | Builds a two-model blind 5D ABSA ensemble cache (data/absa_ensemble_cache.json) |
+| `build_absa_impact_report.py` | Build ABSA 5D Aspect Impact Decomposition Report from strictly observed catalog data. |
 | `build_adaptation_2027_t0.py` | Pre-registered t0 Forecast for Winter & Spring 2027 Anime Adaptations |
 | `build_all_collections.py` | Master Build Script for AnimeTop All-Time Top-500, Multi-Season, Annual (2010-2026), |
 | `build_data_health_matrix.py` | Generates a per-collection Data Health & Coverage Matrix across all collections. |
 | `build_decade_inflation_report.py` | Compute decade-level score inflation across MAL, AniList, Bangumi, AniDB, Filmarks vs Honest CQI. |
 | `build_disagreement_explorer_data.py` | Build compact JSON payload for lazy-loaded DisagreementExplorer.svelte (cuts ~1.29 MB inline HTML from /lab/). |
+| `build_franchise_sequel_decay_report.py` | Build Within-Franchise Sequel Decay Report (1960-2026) from strictly observed catalog data. |
 | `build_length_format_report.py` | Build Length & Format Effect Report (1960-2026) from strictly observed catalog data. |
 | `build_mal_sort_bias_report.py` | Deterministic bias audit comparing MAL page-1 `sort=suggested` vs `sort=newest` |
+| `build_monday_cron_digest.py` | Generate weekly Monday cron drift & Winter 2027 pre-flight health digest. |
 | `build_most_divisive_report.py` | Most Divisive & Culturally Polarizing Anime (1960-2026). |
 | `build_open_dataset_bundle.py` | Prepare an Open Dataset release bundle (`dist_dataset/`) ready for 1-click upload |
 | `build_ranking_sensitivity_matrix.py` | Build Ranking Sensitivity Matrix across Honest CQI lenses (Curator, EB-Shrink, LCB -90%, Critics, Hall of Fame |
@@ -40,6 +43,7 @@ Auto-generated index of **147** top-level Python scripts. Regenerate with `pytho
 | `build_v127_science_reports.py` | Generate v1.27.0 scientific & analytics datasets: |
 | `build_winter_2027_v2.py` | Build a calibrated Winter 2027 v2 pre-season expectation forecast alongside the |
 | `build_year_2026_summary.py` | Generate docs/YEAR_2026_SUMMARY.md from the frozen 2026 Final Snapshot and retro_2026_report.json. |
+| `check_dist_budget.py` | CI Dist Size & Performance Budget Guard for GitHub Pages (1 GB soft limit). |
 | `check_dist_links.py` | Fast internal link & asset integrity auditor across all built HTML pages in dist/. |
 | `dedup_filmarks_cache.py` | Deduplicate Filmarks cache entries sharing the exact same Filmarks URL (OVA/Special/Cour-2 collisions). |
 | `enrich_web_novels_deep.py` | Deep enrichment for Reading Edition web novels & prose novels via Shikimori /api/ranobe/{id} |
@@ -81,6 +85,7 @@ Auto-generated index of **147** top-level Python scripts. Regenerate with `pytho
 | `run_shrinkage_audit.py` | Out-of-sample Empirical Bayes shrinkage audit for Honest CQI's review adjustment (rev_adj). |
 | `run_signal_dilution_audit.py` | Honest Signal-Dilution Diagnostic for AnimeTop Honest CQI. |
 | `serve_dist_gzip.py` | Lightweight static HTTP server with on-the-fly gzip compression for realistic |
+| `sync_hf_dataset.py` | Sync dist_dataset/ to Hugging Face Dataset repo (`pechkurofff/animetop-honest-cqi`). |
 | `update_rank_snapshot.py` | Maintains data/rank_snapshot.json and emits public/data/rank_diff.json |
 | `verify_all_requirements.py` | — |
 

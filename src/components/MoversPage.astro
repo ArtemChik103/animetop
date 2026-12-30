@@ -76,6 +76,10 @@ const latestWeek = (rankHist.weeks || []).at(-1) || '—';
             ? `Frozen SHA-256 baselines: ${winterEval.predicted_titles} t0 / ${winterEval.v2_predicted_titles || winterEval.predicted_titles} v2 titles. Automatic week2 evaluation activates after 2027-01-15.`
             : `Замороженные SHA-256 прогнозы: ${winterEval.predicted_titles} t0 / ${winterEval.v2_predicted_titles || winterEval.predicted_titles} v2 тайтлов. Авто-проверка week2 стартует после 15.01.2027.`}
         </p>
+        <div class="flex flex-wrap gap-2 pt-1 font-mono text-[10px] text-emerald-300">
+          <span class="rounded border border-emerald-700/50 bg-emerald-950/40 px-2 py-0.5">t0 sha256: {String(winterEval.sha256 || '').slice(0, 12)}…</span>
+          {winterEval.v2_sha256 && <span class="rounded border border-cyan-700/50 bg-cyan-950/40 px-2 py-0.5 text-cyan-300">v2_t0 sha256: {String(winterEval.v2_sha256).slice(0, 12)}…</span>}
+        </div>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <a href={`${basePrefix}${lp}/winter-2027/`} class="rounded-xl border border-indigo-500/60 bg-indigo-900/40 hover:bg-indigo-800/50 px-3.5 py-2 font-bold text-indigo-100 transition">

@@ -141,6 +141,8 @@ jobs:
           python scripts/build_studio_genre_specialization.py || true
           python scripts/build_most_divisive_report.py || true
           python scripts/build_length_format_report.py || true
+          python scripts/build_franchise_sequel_decay_report.py || true
+          python scripts/build_absa_impact_report.py || true
           python scripts/build_studio_adaptation_index.py || true
           python scripts/build_rating_decay_model.py || true
           python scripts/build_adaptation_2027_t0.py || true
@@ -170,7 +172,9 @@ jobs:
         run: pytest -q -m "not e2e" --ignore=tests/test_browser_e2e.py --ignore=tests/test_extension_e2e.py --ignore=tests/test_astro_build.py
 
       - name: Generate PR diff summary
-        run: python scripts/generate_pr_summary.py
+        run: |
+          python scripts/build_monday_cron_digest.py || true
+          python scripts/generate_pr_summary.py
 
       - name: Open PR if data changed
         if: ${{ inputs.dry_run != true }}

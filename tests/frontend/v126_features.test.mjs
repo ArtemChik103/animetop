@@ -56,9 +56,11 @@ test('v1.26.0 fixes reading badge interpolation, wires Top Movers, dist slim, an
   assert.match(wTracker, /winter-top-movers/);
   const rCompare = fs.readFileSync(path.join(ROOT, 'src/components/ReadingComparePanel.svelte'), 'utf-8');
   assert.match(rCompare, /copyCompareLink/);
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension/manifest.json'), 'utf-8'));
+  const majMin = manifest.version.split('.').slice(0, 2).join('.');
   const popup = fs.readFileSync(path.join(ROOT, 'extension/popup/popup.html'), 'utf-8');
-  assert.match(popup, /v2\.18/);
+  assert.ok(popup.includes(`v${majMin}`));
   const userJs = fs.readFileSync(path.join(ROOT, 'extension/animetop-honest-cqi.user.js'), 'utf-8');
   assert.match(userJs, /cachedWinterLookup/);
-  assert.match(userJs, /@version\s+2\.18\.0/);
+  assert.match(userJs, new RegExp(`@version\\s+${manifest.version.replaceAll('.', '\\.')}`));
 });

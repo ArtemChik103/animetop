@@ -37,7 +37,7 @@ def _base_canvas(tag: str, title: str, subtitle: str, accent: tuple[int, int, in
         t_font = _font(t_size, True)
     draw.text((64, 98), title, font=t_font, fill=(248, 250, 252))
     draw.text((64, 152), subtitle, font=_font(22), fill=(148, 163, 184))
-    draw.text((64, 608), "AnimeTop Honest CQI v1.56  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
+    draw.text((64, 608), "AnimeTop Honest CQI v1.57  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
     return img, draw
 
 
@@ -788,6 +788,125 @@ def build_length_format_chart() -> None:
     img.save(OUT_DIR / "14_length_and_format_effect.png", optimize=True)
 
 
+def build_franchise_sequel_decay_chart() -> None:
+    rep_path = BASE_DIR / "public" / "data" / "franchise_sequel_decay_report.json"
+    if not rep_path.exists():
+        return
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    steps = rep.get("by_step") or []
+    ov = rep.get("overall_paired") or {}
+    img, draw = _base_canvas(
+        "WITHIN-FRANCHISE PAIRED SEQUEL AUDIT  •  1960–2026",
+        f"Within Same IP: MAL Rises {ov.get('mean_d_mal', 0):+.3f} While CQI Drops {ov.get('mean_d_cqi', 0):+.3f}",
+        f"{rep['franchises_count']} franchises, {rep['paired_sequels_count']} paired sequels vs own S1 root  •  Ex-funnel discount: {ov.get('mean_d_cqi_ex_discount', 0):+.3f}",
+        (168, 85, 247),
+    )
+
+    # Left panel: Step bars (dMAL vs dCQI ex-discount vs dCQI raw)
+    draw.rounded_rectangle([64, 212, 706, 560], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+    draw.text((88, 232), "Mean Paired Change vs Own Root (S1)", font=_font(18, True), fill=(226, 232, 240))
+    zy = 382
+    vmin, vmax = -0.34, 0.16
+    sy = lambda v: int(zy - (max(vmin, min(vmax, v)) / 0.34) * 120) if v < 0 else int(zy - (max(vmin, min(vmax, v)) / 0.34) * 120)
+    draw.line([(96, zy), (674, zy)], fill=(148, 163, 184), width=2)
+    for tk in (-0.30, -0.20, -0.10, 0.0, 0.10):
+        ty = sy(tk)
+        if tk != 0.0:
+            draw.line([(96, ty), (674, ty)], fill=(30, 41, 59), width=1)
+        draw.text((70, ty - 7), f"{tk:+.1f}", font=_font(11), fill=(100, 116, 139))
+
+    step_w = 520 / max(1, len(steps))
+    for i, s in enumerate(steps):
+        gx = int(128 + step_w * i + step_w * 0.5)
+        bw = 36
+        vals = [
+            (float(s["mean_d_mal"]), (52, 211, 153), -44),
+            (float(s["mean_d_cqi_ex_discount"]), (56, 189, 248), 0),
+            (float(s["mean_d_cqi"]), (251, 113, 133), 44),
+        ]
+        for val, col, dx in vals:
+            bx0, bx1 = gx + dx - bw // 2, gx + dx + bw // 2
+            y1, y2 = min(zy, sy(val)), max(zy, sy(val))
+            draw.rounded_rectangle([bx0, y1, bx1, max(y1 + 4, y2)], radius=4, fill=col)
+            ty = y1 - 18 if val >= 0 else y2 + 4
+            draw.text((bx0 - 4, ty), f"{val:+.2f}", font=_font(11, True), fill=col)
+        draw.text((gx - 42, 514), f"{s['step']}", font=_font(13, True), fill=(226, 232, 240))
+        draw.text((gx - 38, 534), f"n={s['n_pairs']} • {round(s['median_mem_ratio']*100)}%", font=_font(11), fill=(148, 163, 184))
+
+    # Legend inside left panel top right
+    lx = 382
+    for lbl, col in [("ΔMAL", (52, 211, 153)), ("ΔCQI ex-disc", (56, 189, 248)), ("ΔCQI raw", (251, 113, 133))]:
+        draw.rectangle([lx, 266, lx + 12, 278], fill=col)
+        draw.text((lx + 16, 264), lbl, font=_font(12), fill=(203, 213, 225))
+        lx += 108 if "ex" in lbl else 68
+
+    # Right panel: beat-root % and funnel survival swing
+    draw.rounded_rectangle([728, 212, 1136, 560], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+    draw.text((752, 232), "Share Beating Own Root (S1)", font=_font(17, True), fill=(226, 232, 240))
+    for i, s in enumerate(steps):
+        y = 282 + i * 80
+        draw.text((752, y), f"{s['step']}  (survive {round(s['median_mem_ratio']*100)}%)", font=_font(13, True), fill=(203, 213, 225))
+        bm = float(s["pct_beat_root_mal"])
+        bc = float(s["pct_beat_root_cqi"])
+        draw.rounded_rectangle([752, y + 22, 752 + int(bm * 2.8), y + 38], radius=4, fill=(52, 211, 153))
+        draw.text((752 + int(bm * 2.8) + 8, y + 21), f"MAL {bm:.1f}%", font=_font(12, True), fill=(110, 231, 183))
+        draw.rounded_rectangle([752, y + 44, 752 + int(bc * 2.8), y + 60], radius=4, fill=(251, 113, 133))
+        draw.text((752 + int(bc * 2.8) + 8, y + 43), f"CQI {bc:.1f}%", font=_font(12, True), fill=(253, 164, 175))
+
+    draw.text((64, 576), "Explicit funnel attrition discount explains −0.075 of −0.207; remaining −0.132 comes from cross-platform & review signals.", font=_font(14), fill=(148, 163, 184))
+    img.save(OUT_DIR / "15_franchise_sequel_decay.png", optimize=True)
+
+
+def build_absa_impact_chart() -> None:
+    rep_path = BASE_DIR / "public" / "data" / "absa_impact_report.json"
+    if not rep_path.exists():
+        return
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    by_id = {t["id"]: t for t in (rep.get("targets") or [])}
+    t_ew = by_id.get("east_minus_west")
+    t_dm = by_id.get("delta_vs_mal")
+    if not t_ew or not t_dm:
+        return
+    img, draw = _base_canvas(
+        "5D ABSA ASPECT IMPACT DECOMPOSITION  •  RIDGE + BOOTSTRAP",
+        "Animation Drives Western Lift & MAL Bonus Over East/CQI",
+        f"Standardized β (95% bootstrap CI, B=400)  •  E−W CV-R²={t_ew['cv5_r2']:.3f} (n={t_ew['n']})  •  CQI−MAL CV-R²={t_dm['cv5_r2']:.3f} (n={t_dm['n']})",
+        (34, 211, 238),
+    )
+
+    def _draw_forest(x_box: int, title: str, target: dict, sub: str) -> None:
+        draw.rounded_rectangle([x_box, 212, x_box + 520, 560], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+        draw.text((x_box + 22, 230), title, font=_font(17, True), fill=(226, 232, 240))
+        draw.text((x_box + 22, 255), sub, font=_font(12), fill=(148, 163, 184))
+        bmin, bmax = -0.22, 0.12
+        px0, px1 = x_box + 135, x_box + 478
+        sx = lambda v: int(px0 + ((max(bmin, min(bmax, v)) - bmin) / (bmax - bmin)) * (px1 - px0))
+        zx = sx(0.0)
+        draw.line([(zx, 290), (zx, 512)], fill=(148, 163, 184), width=2)
+        for tk in (-0.2, -0.1, 0.0, 0.1):
+            tx = sx(tk)
+            draw.line([(tx, 290), (tx, 512)], fill=(30, 41, 59), width=1)
+            draw.text((tx - 14, 518), f"{tk:+.1f}", font=_font(11), fill=(100, 116, 139))
+        for i, row in enumerate(target["aspects"]):
+            y = 314 + i * 40
+            b = float(row["beta_std"])
+            lo, hi = float(row["ci95"][0]), float(row["ci95"][1])
+            sig = bool(row["significant_95"])
+            col = ((52, 211, 153) if b > 0 else (251, 113, 133)) if sig else (148, 163, 184)
+            draw.text((x_box + 22, y - 9), row["aspect"].title(), font=_font(14, True), fill=(226, 232, 240))
+            draw.line([(sx(lo), y), (sx(hi), y)], fill=col, width=4)
+            draw.ellipse([sx(b) - 7, y - 7, sx(b) + 7, y + 7], fill=col)
+            lbl_x = sx(hi) + 8 if b >= 0 else sx(lo) - 58
+            if lbl_x < px0 - 6:
+                lbl_x = sx(hi) + 8
+            draw.text((lbl_x, y - 8), f"{b:+.3f}{'*' if sig else ''}", font=_font(11, True), fill=col)
+
+    _draw_forest(64, "East − West Z-Gap", t_ew, "← West higher   •   East higher →")
+    _draw_forest(616, "Honest CQI − MAL", t_dm, "← MAL rewards more   •   CQI rewards more →")
+    draw.text((64, 576), "* 95% bootstrap CI excludes 0  •  Notable E−W (≥25k, n=953): Animation −0.122*, Pacing +0.047* (East leans pacing).", font=_font(14), fill=(148, 163, 184))
+    img.save(OUT_DIR / "16_absa_impact_decomposition.png", optimize=True)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     build_mal_sort_bias_chart()
@@ -804,7 +923,9 @@ def main() -> None:
     build_most_divisive_chart()
     build_reading_vs_anime_trends_chart()
     build_length_format_chart()
-    print(f"[OK] Generated 14 release PNG charts in {OUT_DIR}")
+    build_franchise_sequel_decay_chart()
+    build_absa_impact_chart()
+    print(f"[OK] Generated 16 release PNG charts in {OUT_DIR}")
 
 
 if __name__ == "__main__":

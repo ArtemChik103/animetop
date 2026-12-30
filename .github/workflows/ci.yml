@@ -51,6 +51,9 @@ jobs:
           OG_SMOKE: '1'
         run: pnpm run astro:build
 
+      - name: Dist size & performance budget guard
+        run: python scripts/check_dist_budget.py
+
       - name: Python unit & dist integrity tests
         run: pytest -n auto -q -m "not e2e" --ignore=tests/test_browser_e2e.py --ignore=tests/test_extension_e2e.py
 

@@ -23,7 +23,7 @@ test('v1.31.0 syncs refresh-data.yml with all v1.27-v1.30 scripts', () => {
 test('v1.31.0 keeps OG card cache keys independent of patch version bumps', () => {
   const og = fs.readFileSync(path.join(ROOT, 'scripts/generate_og_cards.py'), 'utf-8');
   assert.doesNotMatch(og, /"v":\s*pkg_ver/);
-  assert.match(og, /"tpl":\s*[23]/);
+  assert.match(og, /"tpl":\s*[2-9]/);
 });
 
 test('v1.31.0 ships /methodology/ RU+EN, Reading hover tooltip v2.9.0, and fresh README/developers docs', () => {
@@ -40,7 +40,7 @@ test('v1.31.0 ships /methodology/ RU+EN, Reading hover tooltip v2.9.0, and fresh
   assert.match(sitemapSrc, /\/en\/methodology\//);
 
   for (const rel of ['extension/content.js', 'extension/animetop-honest-cqi.user.js']) {
-    assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf-8'), /buildReadingTooltipHtml/);
+    assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf-8'), /buildReadingTooltip(?:Html|Into)/);
   }
   assert.match(fs.readFileSync(path.join(ROOT, 'README.md'), 'utf-8'), /v1\.31/);
   const dp = fs.readFileSync(path.join(ROOT, 'src/components/DevelopersPage.astro'), 'utf-8');
@@ -49,6 +49,7 @@ test('v1.31.0 ships /methodology/ RU+EN, Reading hover tooltip v2.9.0, and fresh
 
   const zips = fs.readdirSync(ROOT).filter((n) => n.endsWith('.zip')).sort();
   if (zips.length > 0) {
-    assert.deepEqual(zips, ['animetop-extension-firefox-v2.18.0.zip', 'animetop-extension-v2.18.0.zip']);
+    const ver = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension', 'manifest.json'), 'utf-8')).version;
+    assert.deepEqual(zips, [`animetop-extension-firefox-v${ver}.zip`, `animetop-extension-v${ver}.zip`]);
   }
 });

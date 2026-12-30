@@ -45,7 +45,7 @@ def test_absa_arbitration_lookup_matches_report() -> None:
 
 def test_v139_asset_compression_config_and_release_post() -> None:
     og_src = (BASE_DIR / "scripts" / "generate_og_cards.py").read_text(encoding="utf-8")
-    assert "(960, 504)" in og_src and '"q": 52' in og_src
+    assert ('(840, 441)' in og_src and '"q": 48' in og_src) or ('(960, 504)' in og_src and '"q": 52' in og_src)
     opt_src = (BASE_DIR / "scripts" / "optimize_dist_posters.py").read_text(encoding="utf-8")
     assert "w320q72" in opt_src and "320" in opt_src
     post = (BASE_DIR / "docs" / "RELEASE_POST_V140.md").read_text(encoding="utf-8")

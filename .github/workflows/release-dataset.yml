@@ -59,3 +59,15 @@ jobs:
               --generate-notes \
               || gh release upload "$REL_TAG" "${ASSETS[@]}" --clobber
           fi
+
+      - name: Sync Hugging Face Dataset (optional, requires HF_TOKEN secret)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "HF_TOKEN not configured; skipping automated Hugging Face sync."
+            exit 0
+          fi
+          pip install -q huggingface_hub
+          python scripts/sync_hf_dataset.py

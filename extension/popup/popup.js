@@ -36,7 +36,7 @@ function renderQuickSearch(query) {
   const resEl = document.getElementById('quickResults');
   if (!resEl) return;
   const q = String(query || '').trim().toLowerCase();
-  resEl.innerHTML = '';
+  resEl.replaceChildren();
   if (q.length < 2) return;
   const lookup = window.__animetopLookup || {};
   const matches = [];

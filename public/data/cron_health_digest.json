@@ -1,0 +1,42 @@
+{
+  "schema": "cron_health_digest_v1",
+  "generated_at": "2026-12-30",
+  "version": "1.57.0",
+  "countdown": {
+    "winter_2027_auto_switch_date": "2027-01-08",
+    "days_to_auto_switch": 9,
+    "winter_2027_season_start_date": "2027-01-15",
+    "days_to_season_start": 16
+  },
+  "baselines_ok": true,
+  "baselines": {
+    "winter_t0": {
+      "sha256_prefix": "6d80d74db9ae",
+      "matched": true
+    },
+    "winter_v2_t0": {
+      "sha256_prefix": "f2c1a427366e",
+      "matched": true
+    },
+    "spring_t0": {
+      "sha256_prefix": "a37f0104c35e",
+      "matched": true
+    }
+  },
+  "catalog": {
+    "tracked_titles": 250,
+    "risers_count": 6,
+    "fallers_count": 3,
+    "reading_total": 1024,
+    "reading_multi_platform": 0
+  },
+  "winter_2027": {
+    "status": "pending_airing",
+    "radar_tracked": 40,
+    "rated_titles": 0,
+    "ready_for_eval": false,
+    "head_to_head_leader": null,
+    "t0_rmse": null,
+    "v2_t0_rmse": null
+  }
+}

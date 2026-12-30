@@ -49,7 +49,7 @@ test('v1.36.0 hardens AniDB fetcher without evasion and wires audit_reaction_wei
 
 test('v1.36.0 ships collections_lite, Spring 2027 t0, conformal/disagreement audits, Source scatter, and Ext v2.11.0 Sort Bias pill', () => {
   assert.match(read('astro.config.mjs'), /collections_lite/);
-  assert.match(read('src/components/App.svelte'), /collections_lite/);
+  assert.match(read('src/utils/appStateHelpers.js'), /collections_lite/);
   assert.match(read('src/components/App.svelte'), /hydrateModalDetail/);
   assert.ok(fs.existsSync(path.join(ROOT, 'data/spring_2027_predictions_t0.json')));
   assert.ok(fs.existsSync(path.join(ROOT, 'public/data/spring_2027_eval_report.json')));

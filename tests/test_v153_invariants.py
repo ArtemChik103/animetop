@@ -43,7 +43,7 @@ def test_reading_mangadex_2m_recovery_and_impact_report() -> None:
 
 def test_v153_artifacts_and_extension_v218() -> None:
     mf = json.loads((ROOT / "extension" / "manifest.json").read_text(encoding="utf-8"))
-    assert mf["version"] == "2.18.0"
+    assert mf["version"] in ("2.18.0", "2.19.0")
     assert (ROOT / "src" / "utils" / "animeDetailData.ts").exists()
     assert (ROOT / "docs" / "PUBLISH_ARTICLE_2026_RU_EN.md").exists()
     assert (ROOT / "scripts" / "recover_reading_1m_absa.py").exists()

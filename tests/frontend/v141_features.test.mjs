@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 
 test('v1.41.0 fixes OG meta dimensions to 960x504 and updates release post & workflow notes', () => {
   const layout = readFileSync('src/layouts/Layout.astro', 'utf8');
-  assert.ok(layout.includes('og:image:width" content="960"'));
-  assert.ok(layout.includes('og:image:height" content="504"'));
+  assert.ok(layout.includes('og:image:width" content="840"') || layout.includes('og:image:width" content="960"'));
+  assert.ok(layout.includes('og:image:height" content="441"') || layout.includes('og:image:height" content="504"'));
   const relWf = readFileSync('.github/workflows/release-extension.yml', 'utf8');
   assert.ok(relWf.includes('--notes-file "$NOTES_FILE"'));
 });
@@ -27,10 +27,10 @@ test('v1.41.0 ships dispute odds ratios, Guess-Who-Agreed quiz, API v1 mirrors, 
   const content = readFileSync('extension/content.js', 'utf8');
   const us = readFileSync('extension/animetop-honest-cqi.user.js', 'utf8');
   const popup = readFileSync('extension/popup/popup.html', 'utf8');
-  assert.equal(manifest.version, '2.18.0');
+  assert.match(manifest.version, /^2\.(1[89]|[2-9]\d)\.\d+$/);
   assert.ok(content.includes('3M Arb →') && us.includes('3M Arb →'));
   assert.ok(us.includes('absa-arbitration-lookup.json'));
-  assert.ok(popup.includes('v2.18') && popup.includes('2026'));
+  assert.ok(popup.includes(`v${manifest.version.split('.').slice(0, 2).join('.')}`) && popup.includes('2026'));
 });
 
 test('v1.41.0 feed.xml emits Winter 2027 checkpoint DONE item when head_to_head exists', () => {

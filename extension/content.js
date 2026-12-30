@@ -108,10 +108,6 @@
     return Number(entry?.cqi ?? 0);
   }
 
-  function esc(s) {
-    return String(s ?? '').replace(/[<>&"]/g, (ch) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[ch]));
-  }
-
   function removePageCard() {
     const prev = document.getElementById(PAGE_HOST_ID);
     if (prev) prev.remove();
@@ -123,17 +119,143 @@
     document.querySelectorAll(`[${CARD_BADGE_ATTR}]`).forEach((el) => el.removeAttribute(CARD_BADGE_ATTR));
   }
 
-  function renderDetailExtraHtml(detail) {
-    if (!detail) return '';
+  function mkEl(tag, attrs, children) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v == null || v === false) continue;
+        if (k === 'class') node.className = String(v);
+        else if (k === 'text') node.textContent = String(v);
+        else if (k === 'style') node.style.cssText = String(v);
+        else node.setAttribute(k, String(v));
+      }
+    }
+    if (children) {
+      for (const ch of children) {
+        if (ch == null || ch === false) continue;
+        node.appendChild(typeof ch === 'string' ? document.createTextNode(ch) : ch);
+      }
+    }
+    return node;
+  }
+
+  function encodeSqlHash(sql) {
+    try {
+      const bytes = new TextEncoder().encode(sql);
+      let bin = '';
+      for (const b of bytes) bin += String.fromCharCode(b);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    } catch {
+      return '';
+    }
+  }
+
+  function appendDetailExtraNodes(card, detail) {
+    if (!detail) return;
     const cult = detail.cultural || {};
+    const extraPills = [];
+    const zgVal = detail.genre_z ?? null;
+    if (zgVal != null) {
+      extraPills.push(mkEl('span', { class: 'pill zg', text: `z_genre ${Number(zgVal) >= 0 ? '+' : ''}${Number(zgVal).toFixed(2)}` }));
+    }
+    const ewVal = (cult.z_east != null && cult.z_west != null) ? (Number(cult.z_east) - Number(cult.z_west)) : null;
+    if (ewVal != null && Number.isFinite(ewVal)) {
+      extraPills.push(mkEl('span', { class: 'pill zg', title: 'East vs West Z-score gap', text: `E−W ${ewVal >= 0 ? '+' : ''}${ewVal.toFixed(2)}` }));
+      if (Math.abs(ewVal) >= 0.6) {
+        const isEast = ewVal >= 0.6;
+        extraPills.push(mkEl('span', {
+          class: `pill ${isEast ? 'gem' : 'cn'}`,
+          title: isEast ? 'Strong East preference (|E−W| ≥ 0.6)' : 'Strong West preference (|E−W| ≥ 0.6)',
+          text: isEast ? 'East Cult' : 'West Fav',
+        }));
+      }
+    }
+    const si = detail.sequel_info;
+    if (si && si.is_sequel) {
+      const sDepth = Math.max(1, Number(si.depth || 1));
+      const disc = Number(si.discount || 0);
+      const sTip = `Within-IP sequel audit (n=560): MAL +0.080 vs CQI −0.207 (ex-funnel −0.132)${disc > 0 ? `; funnel disc −${disc.toFixed(3)}` : ''}`;
+      extraPills.push(mkEl('span', { class: 'pill dis', title: sTip, text: `Sequel S${sDepth + 1}` }));
+    }
+    const revVal = detail.rev_adj ?? null;
+    if (revVal != null && Number.isFinite(Number(revVal))) {
+      extraPills.push(mkEl('span', {
+        class: `pill ${Number(revVal) >= 0 ? 'gem' : 'cn'}`,
+        title: 'Mean-centered review sentiment lift',
+        text: `rev ${Number(revVal) >= 0 ? '+' : ''}${Number(revVal).toFixed(2)}`,
+      }));
+    }
+    const ebW = detail.rev_shrink_w ?? null;
+    const ebRaw = detail.rev_adj_raw ?? null;
+    if (ebW != null && Number.isFinite(Number(ebW)) && Number(ebW) < 0.999) {
+      const ebTip = `EB shrinkage weight (eb_log_members k=3.0)${ebRaw != null ? `: ${Number(ebRaw) >= 0 ? '+' : ''}${Number(ebRaw).toFixed(3)} → ${Number(revVal || 0) >= 0 ? '+' : ''}${Number(revVal || 0).toFixed(3)}` : ''}`;
+      extraPills.push(mkEl('span', { class: 'pill zg', title: ebTip, text: `EB ${Math.round(Number(ebW) * 100)}%` }));
+    }
+    const mr = detail.mal_reactions;
+    if (mr && Number(mr.overall || 0) > 0) {
+      const ov = Number(mr.overall);
+      const ovTxt = ov >= 1000 ? `${(ov / 1000).toFixed(1)}k` : String(ov);
+      const mf = Number(mr.meme_filtered || 0);
+      const bks = mr.buckets || {};
+      const topEntry = Object.entries(bks).filter(([, c]) => Number(c) > 0).sort((a, b) => Number(b[1]) - Number(a[1]))[0];
+      const topLbl = topEntry ? ` · top: ${topEntry[0]}` : '';
+      extraPills.push(mkEl('span', {
+        class: `pill ${mf > 0 ? 'dis' : 'zg'}`,
+        title: `MAL review reactions (${mr.reviews_with_rx || 0} revs${topLbl})${mf > 0 ? `; anti-meme damped: ${mf}` : ''}`,
+        text: `RX ${ovTxt}${mf > 0 ? ` · -${mf}m` : ''}`,
+      }));
+    }
+    const disVal = detail.absa_disagreement ?? null;
+    const modelCnt = Array.isArray(detail.absa_models) ? detail.absa_models.length : 0;
+    const disNum = disVal != null && Number.isFinite(Number(disVal)) ? Number(disVal) : null;
+    if (disNum != null) {
+      extraPills.push(mkEl('span', {
+        class: `pill ${disNum > 1.5 ? 'cn' : 'dis'}`,
+        title: `${disNum > 1.5 ? 'High inter-model disagreement (>1.5): Qwen and Gemini diverge sharply on review tone' : 'Inter-model 5D ABSA disagreement'}${modelCnt >= 2 ? ' (2 blind models)' : ''}`,
+        text: `${disNum > 1.5 ? '⚠ 2M disagree ' : ''}±${disNum.toFixed(2)}${modelCnt >= 2 && disNum <= 1.5 ? ' · 2M' : ''}`,
+      }));
+    }
+    const ctNorm = String(detail.confidence_tier || 'medium').toLowerCase();
+    const mBand = ctNorm === 'high' ? 0.43 : ctNorm === 'low' ? 0.46 : 0.52;
+    extraPills.push(mkEl('span', {
+      class: 'pill zg',
+      title: '5-fold OOF Mondrian 90% cross-platform interval (EB-smoothed low tier)',
+      text: `conf90 ±${mBand.toFixed(2)}`,
+    }));
+    const decInfo = cachedDecayLookup?.[String(detail.mal_id || detail.id || '')] || null;
+    if (decInfo && decInfo.drift != null) {
+      extraPills.push(mkEl('span', {
+        class: `pill ${decInfo.band === 'decay_risk' ? 'dis' : decInfo.band === 'sleeper_rise' ? 'gem' : 'zg'}`,
+        title: 'OOT 2–4y aging / mean-reversion forecast (clean 2006–2019 Ridge)',
+        text: `2–4Y ${Number(decInfo.drift) >= 0 ? '+' : ''}${Number(decInfo.drift).toFixed(2)}`,
+      }));
+    }
+    const arbInfo = cachedArbLookup?.[String(detail.mal_id || detail.id || '')] || null;
+    if (arbInfo) {
+      const arbLbl = arbInfo.v === 'gemini' ? 'Gemini' : arbInfo.v === 'qwen' ? 'Qwen' : 'Tie';
+      extraPills.push(mkEl('a', {
+        class: 'pill cn',
+        style: 'text-decoration:none',
+        href: 'https://artemchik103.github.io/animetop/lab/#guess-who-agreed',
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        title: `3rd-model blind arbitration (${arbInfo.m || 'gpt-oss-120b'}): Qwen ${arbInfo.q} / Gemini ${arbInfo.g} / Arb ${arbInfo.a} — click to play quiz`,
+        text: `3M Arb → ${arbLbl} ↗`,
+      }));
+    }
+    if (extraPills.length) {
+      card.appendChild(mkEl('div', { class: 'pills' }, extraPills));
+    }
+
     const plats = [
       ['BGM', cult.bangumi],
       ['ADB', cult.anidb],
       ['FM', cult.filmarks],
     ].filter(([, v]) => v != null);
-    const platHtml = plats.length
-      ? `<div class="plats">${plats.map(([k, v]) => `<span><b>${k}</b> ${Number(v).toFixed(2)}</span>`).join('')}</div>`
-      : '';
+    if (plats.length) {
+      card.appendChild(mkEl('div', { class: 'plats' }, plats.map(([k, v]) => mkEl('span', null, [mkEl('b', { text: k }), ` ${Number(v).toFixed(2)}`]))));
+    }
+
     const asp = detail.aspects || {};
     const dims = [
       ['Plot', asp.plot],
@@ -142,103 +264,86 @@
       ['Cast', asp.characters],
       ['Pace', asp.pacing],
     ];
-    const hasAsp = dims.some(([, v]) => v != null);
-    const aspHtml = hasAsp
-      ? `<div class="asp">${dims
-          .map(([lbl, v]) => {
-            const fv = typeof v === 'object' && v != null ? v.score : v;
-            const pct = fv != null ? Math.max(8, Math.min(100, ((Number(fv) - 4) / 6) * 100)) : 0;
-            return `<div class="arow"><span>${lbl}</span><div class="bar"><i style="width:${pct}%"></i></div><b>${fv != null ? Number(fv).toFixed(1) : '—'}</b></div>`;
-          })
-          .join('')}</div>`
-      : '';
+    if (dims.some(([, v]) => v != null)) {
+      card.appendChild(mkEl('div', { class: 'asp' }, dims.map(([lbl, v]) => {
+        const fv = typeof v === 'object' && v != null ? v.score : v;
+        const pct = fv != null ? Math.max(8, Math.min(100, ((Number(fv) - 4) / 6) * 100)) : 0;
+        return mkEl('div', { class: 'arow' }, [
+          mkEl('span', { text: lbl }),
+          mkEl('div', { class: 'bar' }, [mkEl('i', { style: `width:${pct}%` })]),
+          mkEl('b', { text: fv != null ? Number(fv).toFixed(1) : '—' }),
+        ]);
+      })));
+    }
+
     const rawWhy = activeLang === 'en'
       ? (detail.why_loved_en || detail.why_loved || '')
       : (detail.why_loved || detail.why_loved_en || '');
+    if (rawWhy) card.appendChild(mkEl('div', { class: 'why', text: rawWhy }));
+
     const rawMc = activeLang === 'en'
       ? (detail.main_complaint_en || '')
       : (detail.main_complaint || detail.main_complaint_en || '');
-    const whyHtml = rawWhy ? `<div class="why">${esc(rawWhy)}</div>` : '';
-    const mcHtml = rawMc ? `<div class="why" style="border-left-color:#fb7185;color:#fecdd3;margin-top:4px">${esc(activeLang === 'en' ? 'Flaw: ' : 'Минус: ')}${esc(rawMc)}</div>` : '';
-    const zgVal = detail.genre_z ?? null;
-    const zgHtml = zgVal != null ? `<span class="pill zg">z_genre ${Number(zgVal) >= 0 ? '+' : ''}${Number(zgVal).toFixed(2)}</span>` : '';
-    const ewVal = (cult.z_east != null && cult.z_west != null) ? (Number(cult.z_east) - Number(cult.z_west)) : null;
-    const ewHtml = ewVal != null && Number.isFinite(ewVal) ? `<span class="pill zg" title="East vs West Z-score gap">E−W ${ewVal >= 0 ? '+' : ''}${ewVal.toFixed(2)}</span>` : '';
-    const revVal = detail.rev_adj ?? null;
-    const revHtml = revVal != null && Number.isFinite(Number(revVal)) ? `<span class="pill ${Number(revVal) >= 0 ? 'gem' : 'cn'}" title="Mean-centered review sentiment lift">rev ${Number(revVal) >= 0 ? '+' : ''}${Number(revVal).toFixed(2)}</span>` : '';
-    const ebW = detail.rev_shrink_w ?? null;
-    const ebRaw = detail.rev_adj_raw ?? null;
-    const ebHtml = (ebW != null && Number.isFinite(Number(ebW)) && Number(ebW) < 0.999)
-      ? `<span class="pill zg" title="EB shrinkage weight (eb_log_members k=3.0)${ebRaw != null ? `: ${Number(ebRaw) >= 0 ? '+' : ''}${Number(ebRaw).toFixed(3)} → ${Number(revVal || 0) >= 0 ? '+' : ''}${Number(revVal || 0).toFixed(3)}` : ''}">EB ${Math.round(Number(ebW) * 100)}%</span>`
-      : '';
-    const mr = detail.mal_reactions;
-    let rxHtml = '';
-    if (mr && Number(mr.overall || 0) > 0) {
-      const ov = Number(mr.overall);
-      const ovTxt = ov >= 1000 ? `${(ov / 1000).toFixed(1)}k` : String(ov);
-      const mf = Number(mr.meme_filtered || 0);
-      const bks = mr.buckets || {};
-      const topEntry = Object.entries(bks).filter(([, c]) => Number(c) > 0).sort((a, b) => Number(b[1]) - Number(a[1]))[0];
-      const topLbl = topEntry ? ` · top: ${topEntry[0]}` : '';
-      rxHtml = `<span class="pill ${mf > 0 ? 'dis' : 'zg'}" title="MAL review reactions (${mr.reviews_with_rx || 0} revs${topLbl})${mf > 0 ? `; anti-meme damped: ${mf}` : ''}">RX ${ovTxt}${mf > 0 ? ` · -${mf}m` : ''}</span>`;
+    if (rawMc) {
+      card.appendChild(mkEl('div', {
+        class: 'why',
+        style: 'border-left-color:#fb7185;color:#fecdd3;margin-top:4px',
+        text: `${activeLang === 'en' ? 'Flaw: ' : 'Минус: '}${rawMc}`,
+      }));
     }
-    const disVal = detail.absa_disagreement ?? null;
-    const modelCnt = Array.isArray(detail.absa_models) ? detail.absa_models.length : 0;
-    const disNum = disVal != null && Number.isFinite(Number(disVal)) ? Number(disVal) : null;
-    const disHtml = disNum != null
-      ? `<span class="pill ${disNum > 1.5 ? 'cn' : 'dis'}" title="${disNum > 1.5 ? 'High inter-model disagreement (>1.5): Qwen and Gemini diverge sharply on review tone' : 'Inter-model 5D ABSA disagreement'}${modelCnt >= 2 ? ' (2 blind models)' : ''}">${disNum > 1.5 ? '⚠ 2M disagree ' : ''}±${disNum.toFixed(2)}${modelCnt >= 2 && disNum <= 1.5 ? ' · 2M' : ''}</span>`
-      : '';
-    const ctNorm = String(detail.confidence_tier || 'medium').toLowerCase();
-    const mBand = ctNorm === 'high' ? 0.43 : ctNorm === 'low' ? 0.46 : 0.52;
-    const confBandHtml = `<span class="pill zg" title="5-fold OOF Mondrian 90% cross-platform interval (EB-smoothed low tier)">conf90 ±${mBand.toFixed(2)}</span>`;
-    const arbInfo = cachedArbLookup?.[String(detail.mal_id || detail.id || '')] || null;
-    const arbHtml = arbInfo
-      ? `<a class="pill cn" style="text-decoration:none" href="https://artemchik103.github.io/animetop/lab/#guess-who-agreed" target="_blank" rel="noopener noreferrer" title="3rd-model blind arbitration (${esc(arbInfo.m || 'gpt-oss-120b')}): Qwen ${arbInfo.q} / Gemini ${arbInfo.g} / Arb ${arbInfo.a} — click to play quiz">3M Arb → ${arbInfo.v === 'gemini' ? 'Gemini' : arbInfo.v === 'qwen' ? 'Qwen' : 'Tie'} ↗</a>`
-      : '';
-    const decInfo = cachedDecayLookup?.[String(detail.mal_id || detail.id || '')] || null;
-    const decHtml = decInfo && decInfo.drift != null
-      ? `<span class="pill ${decInfo.band === 'decay_risk' ? 'dis' : decInfo.band === 'sleeper_rise' ? 'gem' : 'zg'}" title="OOT 2–4y aging / mean-reversion forecast (clean 2006–2019 Ridge)">2–4Y ${Number(decInfo.drift) >= 0 ? '+' : ''}${Number(decInfo.drift).toFixed(2)}</span>`
-      : '';
-    return `${zgHtml || ewHtml || revHtml || ebHtml || rxHtml || disHtml || confBandHtml || arbHtml || decHtml ? `<div class="pills">${zgHtml}${ewHtml}${revHtml}${ebHtml}${rxHtml}${disHtml}${confBandHtml}${decHtml}${arbHtml}</div>` : ''}${platHtml}${aspHtml}${whyHtml}${mcHtml}`;
   }
 
-  function buildCardHtml(malId, entry, compact = false, detail = null) {
+  function renderCardInto(card, malId, entry, compact = false, detail = null) {
+    card.replaceChildren();
     const cqi = getScore(entry);
     const mal = Number(entry.m ?? 0);
     const delta = Number((cqi - mal).toFixed(2));
     const deltaSign = delta >= 0 ? '+' : '';
-    const badges = Array.isArray(entry.b) ? entry.b : [];
-    const badgesHtml = badges
-      .map((b) => `<span class="pill ${b === 'GEM' ? 'gem' : 'cn'}">${b === 'GEM' ? 'HIDDEN GEM' : 'DONGHUA'}</span>`)
-      .join('');
-    const zgPill = !detail && entry.zg != null
-      ? `<span class="pill zg">z_genre ${Number(entry.zg) >= 0 ? '+' : ''}${Number(entry.zg).toFixed(2)}</span>`
-      : '';
-    const ctRaw = String(detail?.confidence_tier || entry.ct || '').toLowerCase();
-    const ctPill = ctRaw === 'high'
-      ? '<span class="pill conf-hi">HIGH CONF</span>'
-      : ctRaw === 'low'
-        ? '<span class="pill conf-lo">LOW CONF</span>'
-        : ctRaw === 'medium'
-          ? '<span class="pill conf-md">MED CONF</span>'
-          : '';
-    const titleHtml = compact && entry.en ? `<div class="title">${esc(entry.en)}</div>` : '';
     const presetTag = PRESET_LABELS[activePreset] || 'Curator';
-    return `
-      <div class="top">
-        <span class="brand">Honest CQI · ${presetTag}</span>
-        ${compact ? '' : '<button class="close" type="button" aria-label="Close">×</button>'}
-      </div>
-      ${titleHtml}
-      <div class="row">
-        <span class="score">${cqi.toFixed(2)}</span>
-        <span class="delta" style="color:${delta >= 0 ? '#34d399' : '#fb7185'}">${deltaSign}${delta.toFixed(2)} vs MAL</span>
-      </div>
-      <div class="meta">MAL ${mal.toFixed(2)}${entry.r ? ` • Archive #${entry.r}` : ''}</div>
-      ${badgesHtml || zgPill || ctPill ? `<div class="pills">${ctPill}${badgesHtml}${zgPill}</div>` : ''}
-      ${renderDetailExtraHtml(detail)}
-      ${compact ? '' : `<div class="actions"><a class="link" href="${SITE_BASE}/anime/${encodeURIComponent(malId)}/" target="_blank" rel="noopener noreferrer">Audit →</a><a class="link cmp" href="${SITE_BASE}/versus/?a=${encodeURIComponent(malId)}" target="_blank" rel="noopener noreferrer">1v1 ⚔</a><a class="link ins" href="${SITE_BASE}/catalog/?backlog=${encodeURIComponent(malId)}" target="_blank" rel="noopener noreferrer">+ Backlog</a><a class="link" href="${SITE_BASE}/franchises/" target="_blank" rel="noopener noreferrer">Order</a></div>`}
-    `;
+
+    const topKids = [mkEl('span', { class: 'brand', text: `Honest CQI · ${presetTag}` })];
+    if (!compact) {
+      topKids.push(mkEl('button', { class: 'close', type: 'button', 'aria-label': 'Close', text: '×' }));
+    }
+    card.appendChild(mkEl('div', { class: 'top' }, topKids));
+
+    if (compact && entry.en) {
+      card.appendChild(mkEl('div', { class: 'title', text: entry.en }));
+    }
+    card.appendChild(mkEl('div', { class: 'row' }, [
+      mkEl('span', { class: 'score', text: cqi.toFixed(2) }),
+      mkEl('span', { class: 'delta', style: `color:${delta >= 0 ? '#34d399' : '#fb7185'}`, text: `${deltaSign}${delta.toFixed(2)} vs MAL` }),
+    ]));
+    card.appendChild(mkEl('div', { class: 'meta', text: `MAL ${mal.toFixed(2)}${entry.r ? ` • Archive #${entry.r}` : ''}` }));
+
+    const basePills = [];
+    const ctRaw = String(detail?.confidence_tier || entry.ct || '').toLowerCase();
+    if (ctRaw === 'high') basePills.push(mkEl('span', { class: 'pill conf-hi', text: 'HIGH CONF' }));
+    else if (ctRaw === 'low') basePills.push(mkEl('span', { class: 'pill conf-lo', text: 'LOW CONF' }));
+    else if (ctRaw === 'medium') basePills.push(mkEl('span', { class: 'pill conf-md', text: 'MED CONF' }));
+
+    const badges = Array.isArray(entry.b) ? entry.b : [];
+    for (const b of badges) {
+      basePills.push(mkEl('span', { class: `pill ${b === 'GEM' ? 'gem' : 'cn'}`, text: b === 'GEM' ? 'HIDDEN GEM' : 'DONGHUA' }));
+    }
+    if (!detail && entry.zg != null) {
+      basePills.push(mkEl('span', { class: 'pill zg', text: `z_genre ${Number(entry.zg) >= 0 ? '+' : ''}${Number(entry.zg).toFixed(2)}` }));
+    }
+    if (basePills.length) card.appendChild(mkEl('div', { class: 'pills' }, basePills));
+
+    appendDetailExtraNodes(card, detail);
+
+    if (!compact) {
+      const sqlHash = encodeSqlHash(`SELECT global_rank, title_en, year, studio, ROUND(mal_score, 2) AS mal, ROUND(cqi_rank, 2) AS cqi, ROUND(delta_vs_mal, 2) AS delta FROM anime WHERE mal_id = ${Number(malId)};`);
+      const lp = activeLang === 'en' ? '/en' : '';
+      card.appendChild(mkEl('div', { class: 'actions' }, [
+        mkEl('a', { class: 'link', href: `${SITE_BASE}${lp}/anime/${encodeURIComponent(malId)}/`, target: '_blank', rel: 'noopener noreferrer', text: 'Audit →' }),
+        mkEl('a', { class: 'link cmp', href: `${SITE_BASE}${lp}/versus/?a=${encodeURIComponent(malId)}`, target: '_blank', rel: 'noopener noreferrer', text: '1v1 ⚔' }),
+        mkEl('a', { class: 'link ins', href: `${SITE_BASE}${lp}/catalog/?backlog=${encodeURIComponent(malId)}`, target: '_blank', rel: 'noopener noreferrer', text: '+ Backlog' }),
+        sqlHash ? mkEl('a', { class: 'link', href: `${SITE_BASE}${lp}/developers/#sql=${sqlHash}`, target: '_blank', rel: 'noopener noreferrer', text: 'SQL' }) : null,
+        mkEl('a', { class: 'link', href: `${SITE_BASE}${lp}/franchises/`, target: '_blank', rel: 'noopener noreferrer', text: 'Order' }),
+      ]));
+    }
   }
 
   const CARD_CSS = `
@@ -313,7 +418,7 @@
     style.textContent = CARD_CSS;
     const card = document.createElement('div');
     card.className = 'card';
-    card.innerHTML = buildCardHtml(malId, entry, false, detailCache.get(malId) || null);
+    renderCardInto(card, malId, entry, false, detailCache.get(malId) || null);
     card.querySelector('.close')?.addEventListener('click', () => host.remove());
     shadow.appendChild(style);
     shadow.appendChild(card);
@@ -322,7 +427,7 @@
     if (!detailCache.has(malId)) {
       const detail = await fetchDetail(malId);
       if (detail && document.body.contains(host)) {
-        card.innerHTML = buildCardHtml(malId, entry, false, detail);
+        renderCardInto(card, malId, entry, false, detail);
         card.querySelector('.close')?.addEventListener('click', () => host.remove());
       }
     }
@@ -406,52 +511,75 @@
     tooltipHost.style.top = `${top}px`;
   }
 
-  function buildReadingTooltipHtml(row) {
+  function buildReadingTooltipInto(card, row) {
+    card.replaceChildren();
     const cqi = Number(row.cqi || 0).toFixed(2);
-    const meta = [`conf: ${esc(row.conf || 'low')}`];
+    const meta = [`conf: ${row.conf || 'low'}`];
     if (row.ref != null) meta.push(`ref ${Number(row.ref).toFixed(2)}`);
     if (row.drop != null) meta.push(`drop ${(Number(row.drop) * 100).toFixed(1)}%`);
     if (row.anime != null) meta.push(`anime ${Number(row.anime).toFixed(2)}`);
-    let rxHtml = '';
+    const methPath = activeLang === 'en' ? '/en/methodology/#sort-bias' : '/methodology/#sort-bias';
+    card.appendChild(mkEl('div', { class: 'top' }, [
+      mkEl('span', { class: 'brand', style: 'color:#fbbf24', text: `Reading CQI · ${row.cat || 'manga'}` }),
+      mkEl('a', {
+        href: `https://artemchik103.github.io/animetop${methPath}`,
+        target: '_blank',
+        rel: 'noopener',
+        style: 'color:#94a3b8;font-size:10px;text-decoration:underline',
+        text: activeLang === 'en' ? 'Why sort=newest?' : 'Почему sort=newest?',
+      }),
+    ]));
+    card.appendChild(mkEl('div', { class: 'row' }, [mkEl('span', { class: 'score', style: 'color:#34d399', text: cqi })]));
+    card.appendChild(mkEl('div', { class: 'meta', text: meta.join(' • ') }));
+
     const extraPills = [];
     if (row.am != null) {
       const mLbl = Number(row.am) >= 2 ? '2M' : Number(row.am) === 1 ? '1M' : 'prose';
-      extraPills.push(`<span class="pill ${Number(row.am) >= 2 ? 'zg' : 'dis'}">ABSA ${mLbl}</span>`);
+      extraPills.push(mkEl('span', { class: `pill ${Number(row.am) >= 2 ? 'zg' : 'dis'}`, text: `ABSA ${mLbl}` }));
     }
     if (row.ars === 'bgm') {
       const zhTip = activeLang === 'en' ? 'Bangumi ZH comments (raw; n=60 within-title shift +0.555, KW p=0.714)' : 'Комментарии Bangumi ZH (сырые; сдвиг +0.555, n=60, KW p=0.714)';
-      extraPills.push(`<span class="pill dis" title="${esc(zhTip)}">ZH +0.555</span>`);
+      extraPills.push(mkEl('span', { class: 'pill dis', title: zhTip, text: 'ZH +0.555' }));
     }
     if (row.mae != null) {
       const d = Number(row.mae);
-      extraPills.push(`<span class="pill ${d < 0.5 ? 'zg' : 'dis'}">MAE ${d.toFixed(2)}</span>`);
+      extraPills.push(mkEl('span', { class: `pill ${d < 0.5 ? 'zg' : 'dis'}`, text: `MAE ${d.toFixed(2)}` }));
     }
     if (row.rx && Number(row.rx.o || 0) > 0) {
       const ov = Number(row.rx.o);
       const ovTxt = ov >= 1000 ? `${(ov / 1000).toFixed(1)}k` : String(ov);
       const mf = Number(row.rx.m || 0);
-      extraPills.push(`<span class="pill ${mf > 0 ? 'dis' : 'zg'}">RX ${ovTxt}${row.rx.t ? ` · ${esc(row.rx.t)}` : ''}${mf > 0 ? ` · -${mf}m` : ''}</span>`);
+      extraPills.push(mkEl('span', {
+        class: `pill ${mf > 0 ? 'dis' : 'zg'}`,
+        text: `RX ${ovTxt}${row.rx.t ? ` · ${row.rx.t}` : ''}${mf > 0 ? ` · -${mf}m` : ''}`,
+      }));
     }
-    if (extraPills.length) rxHtml = `<div class="pills">${extraPills.join('')}</div>`;
-    const methPath = activeLang === 'en' ? '/en/methodology/#sort-bias' : '/methodology/#sort-bias';
-    const methLink = `<a href="https://artemchik103.github.io/animetop${methPath}" target="_blank" rel="noopener" style="color:#94a3b8;font-size:10px;text-decoration:underline">${activeLang === 'en' ? 'Why sort=newest?' : 'Почему sort=newest?'}</a>`;
+    if (extraPills.length) card.appendChild(mkEl('div', { class: 'pills' }, extraPills));
+
     const asp = row.asp && typeof row.asp === 'object' ? row.asp : null;
-    const aspHtml = asp
-      ? `<div class="asp">${[['Plot', asp.plot], ['Art', asp.art], ['World', asp.worldbuilding], ['Cast', asp.characters], ['Pace', asp.pacing]].filter(([, v]) => v != null).map(([lbl, v]) => {
+    if (asp) {
+      const aItems = [['Plot', asp.plot], ['Art', asp.art], ['World', asp.worldbuilding], ['Cast', asp.characters], ['Pace', asp.pacing]].filter(([, v]) => v != null);
+      if (aItems.length) {
+        card.appendChild(mkEl('div', { class: 'asp' }, aItems.map(([lbl, v]) => {
           const pct = Math.max(8, Math.min(100, ((Number(v) - 4) / 6) * 100));
-          return `<div class="arow"><span>${lbl}</span><div class="bar"><i style="width:${pct}%"></i></div><b>${Number(v).toFixed(1)}</b></div>`;
-        }).join('')}</div>`
-      : '';
+          return mkEl('div', { class: 'arow' }, [
+            mkEl('span', { text: lbl }),
+            mkEl('div', { class: 'bar' }, [mkEl('i', { style: `width:${pct}%` })]),
+            mkEl('b', { text: Number(v).toFixed(1) }),
+          ]);
+        })));
+      }
+    }
     const rawWhy = activeLang === 'en' ? (row.why_en || row.why || '') : (row.why || row.why_en || '');
-    const whyHtml = rawWhy ? `<div class="why">${esc(String(rawWhy).slice(0, 140))}</div>` : '';
-    const rawMc = activeLang === 'en' ? (row.mc_en || '') : (row.mc_en || '');
-    const mcHtml = rawMc ? `<div class="why" style="border-left-color:#fb7185;color:#fecdd3;margin-top:4px">${esc(activeLang === 'en' ? 'Flaw: ' : 'Минус: ')}${esc(String(rawMc).slice(0, 140))}</div>` : '';
-    return `
-      <div class="top"><span class="brand" style="color:#fbbf24">Reading CQI · ${esc(row.cat || 'manga')}</span>${methLink}</div>
-      <div class="row"><span class="score" style="color:#34d399">${cqi}</span></div>
-      <div class="meta">${meta.join(' • ')}</div>
-      ${rxHtml}${aspHtml}${whyHtml}${mcHtml}
-    `;
+    if (rawWhy) card.appendChild(mkEl('div', { class: 'why', text: String(rawWhy).slice(0, 140) }));
+    const rawMc = row.mc_en || '';
+    if (rawMc) {
+      card.appendChild(mkEl('div', {
+        class: 'why',
+        style: 'border-left-color:#fb7185;color:#fecdd3;margin-top:4px',
+        text: `${activeLang === 'en' ? 'Flaw: ' : 'Минус: '}${String(rawMc).slice(0, 140)}`,
+      }));
+    }
   }
 
   function setupHoverListener() {
@@ -476,7 +604,7 @@
             ensureTooltip();
             const card = tooltipShadow.querySelector('.card');
             if (!card) return;
-            card.innerHTML = buildReadingTooltipHtml(rRow);
+            buildReadingTooltipInto(card, rRow);
             positionTooltip(cx, cy);
             tooltipHost.style.display = 'block';
           }, 120);
@@ -492,13 +620,13 @@
           ensureTooltip();
           const card = tooltipShadow.querySelector('.card');
           if (!card) return;
-          card.innerHTML = buildCardHtml(resolved.malId, resolved.entry, true, detailCache.get(resolved.malId) || null);
+          renderCardInto(card, resolved.malId, resolved.entry, true, detailCache.get(resolved.malId) || null);
           positionTooltip(cx, cy);
           tooltipHost.style.display = 'block';
           if (!detailCache.has(resolved.malId)) {
             const detail = await fetchDetail(resolved.malId);
             if (detail && activeAnchor === a && tooltipHost.style.display === 'block') {
-              card.innerHTML = buildCardHtml(resolved.malId, resolved.entry, true, detail);
+              renderCardInto(card, resolved.malId, resolved.entry, true, detail);
             }
           }
         }, 120);

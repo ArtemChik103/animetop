@@ -38,6 +38,8 @@ ARTIFACTS = [
     ("studio_genre_specialization.json", "Empirical Bayes Studio x Genre specialization matrix (77 studios, 721 pairs)"),
     ("most_divisive_report.json", "Most divisive and culturally polarizing notable anime (1960-2026)"),
     ("length_format_report.json", "Episode length, format, and sequel bias audit across 3,835 anime (1960-2026)"),
+    ("franchise_sequel_decay_report.json", "Within-franchise paired sequel decay audit (216 franchises, 560 sequels vs own S1 root)"),
+    ("absa_impact_report.json", "Standardized Ridge + bootstrap 5D ABSA impact decomposition on E-W gap & MAL bias"),
 ]
 
 
