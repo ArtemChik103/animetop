@@ -34,6 +34,9 @@ ARTIFACTS = [
     ("reading_bangumi_within_title_audit.json", "Stratified within-title shift calibration & Kruskal-Wallis format audit"),
     ("reading_bangumi_impact_report.json", "Paired before-vs-after impact of +271 Bangumi scores in Reading Edition"),
     ("retro_2026_final_snapshot.json", "SHA-256 frozen End-of-Year 2026 Final Snapshot"),
+    ("reading_vs_anime_inflation_report.json", "Cross-era score trend contrast: Reading Edition vs Anime (1990s-2020s)"),
+    ("studio_genre_specialization.json", "Empirical Bayes Studio x Genre specialization matrix (77 studios, 721 pairs)"),
+    ("most_divisive_report.json", "Most divisive and culturally polarizing notable anime (1960-2026)"),
 ]
 
 

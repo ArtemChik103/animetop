@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Layout from '../layouts/Layout.astro';
 import ApiExplorer from './ApiExplorer.svelte';
+import DuckDbSandbox from './DuckDbSandbox.svelte';
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -46,6 +47,9 @@ const endpoints = [
   { method: 'GET', path: '/api/v1/reading.parquet', desc: 'Reading Edition Apache Parquet dataset (DuckDB / Polars)' },
   { method: 'GET', path: '/api/v1/reading-bangumi-within-title.json', desc: 'Stratified n=60 Bangumi ZH within-title shift & Kruskal–Wallis audit' },
   { method: 'GET', path: '/api/v1/reading-bangumi-impact.json', desc: 'Before-vs-after impact audit of +271 Bangumi scores in Reading Edition' },
+  { method: 'GET', path: '/api/v1/reading-vs-anime-inflation.json', desc: 'Reading vs Anime cross-era score trends (1990s → 2020s, opposite sign)' },
+  { method: 'GET', path: '/api/v1/studio-genre-specialization.json', desc: 'Empirical Bayes Studio × Genre specialization matrix (77 studios, 721 pairs)' },
+  { method: 'GET', path: '/api/v1/most-divisive.json', desc: 'Most divisive & culturally polarizing anime (1960–2026, East−West × ABSA MAE)' },
   { method: 'GET', path: '/api/v1/retro-2026-final.json', desc: 'SHA-256 frozen End-of-Year 2026 Final Snapshot' },
   { method: 'GET', path: '/data/reading_lookup.json', desc: 'Deduplicated v2 Reading ID lookup (includes rx, am, mae)' },
   { method: 'GET', path: '/api/v1/reading-absa-calibration.json', desc: '5-fold CV Reading ABSA calibration audit (Qwen vs Gemini)' },
@@ -115,6 +119,8 @@ const endpoints = [
     </div>
 
     <ApiExplorer client:visible {lang} basePrefix={basePrefix} siteOrigin={urlBase} />
+
+    <DuckDbSandbox client:visible {lang} basePrefix={basePrefix} />
 
     <section class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 sm:p-6 shadow-xl space-y-5" id="embed-builder" data-origin={urlBase} data-base={basePrefix} data-lang={lang}>
       <div class="flex flex-wrap items-center justify-between gap-3">

@@ -37,7 +37,7 @@ def _base_canvas(tag: str, title: str, subtitle: str, accent: tuple[int, int, in
         t_font = _font(t_size, True)
     draw.text((64, 98), title, font=t_font, fill=(248, 250, 252))
     draw.text((64, 152), subtitle, font=_font(22), fill=(148, 163, 184))
-    draw.text((64, 608), "AnimeTop Honest CQI v1.54  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
+    draw.text((64, 608), "AnimeTop Honest CQI v1.55  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
     return img, draw
 
 
@@ -497,6 +497,167 @@ def build_bangumi_plus271_impact_chart() -> None:
     img.save(OUT_DIR / "10_bangumi_plus271_impact.png", optimize=True)
 
 
+def build_studio_genre_specialization_chart() -> None:
+    rep_path = BASE_DIR / "public" / "data" / "studio_genre_specialization.json"
+    if not rep_path.exists():
+        return
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    # Select 10 well-known top studios with strong contrast (high mean CQI, >=14 titles)
+    studios = [s for s in rep["studios"] if s.get("total_titles", 0) >= 14 and s.get("signature_genre") and s.get("weakest_genre")][:10]
+    img, draw = _base_canvas(
+        "EMPIRICAL BAYES STUDIO × GENRE SPECIALIZATION (k=4.0)",
+        f"Signature vs Weakest Genres Across {rep['studios_count']} Studios ({rep['pairs_count']} Pairs)",
+        "Within-studio EB residual vs genre baseline • positive = studio punches above its own average",
+        (56, 189, 248),
+    )
+
+    x_min, x_max = -0.32, 0.34
+    x0, x1 = 360, 1110
+    sx = lambda v: int(x0 + ((max(x_min, min(x_max, v)) - x_min) / (x_max - x_min)) * (x1 - x0))
+    for tick in (-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3):
+        tx = sx(tick)
+        draw.line([(tx, 206), (tx, 542)], fill=(148, 163, 184) if tick == 0.0 else (30, 41, 59), width=2 if tick == 0.0 else 1)
+        draw.text((tx - 18, 548), f"{tick:+.1f}", font=_font(14), fill=(148, 163, 184) if tick == 0.0 else (100, 116, 139))
+
+    for i, st in enumerate(studios):
+        y = 224 + i * 32
+        sig = st["signature_genre"]
+        wk = st["weakest_genre"]
+        sv = float(sig["eb_specialization"])
+        wv = float(wk["eb_specialization"])
+        label = f"{st['studio'][:22]} (n={st['total_titles']})"
+        draw.text((64, y - 9), label, font=_font(16, True), fill=(226, 232, 240))
+        # Connecting dumbbell line
+        draw.line([(sx(wv), y), (sx(sv), y)], fill=(71, 85, 105), width=3)
+        # Weakest dot (left, rose)
+        draw.ellipse([sx(wv) - 7, y - 7, sx(wv) + 7, y + 7], fill=(251, 113, 133))
+        draw.text((sx(wv) - 10 - draw.textlength(wk["genre"][:12], font=_font(12)), y - 8), wk["genre"][:12], font=_font(12), fill=(253, 164, 175))
+        # Signature dot (right, emerald)
+        draw.ellipse([sx(sv) - 7, y - 7, sx(sv) + 7, y + 7], fill=(52, 211, 153))
+        draw.text((sx(sv) + 12, y - 8), f"{sig['genre'][:12]} {sv:+.2f}", font=_font(12, True), fill=(110, 231, 183))
+
+    draw.ellipse([785, 608, 797, 620], fill=(251, 113, 133))
+    draw.text((805, 605), "Weakest genre", font=_font(15), fill=(253, 164, 175))
+    draw.ellipse([935, 608, 947, 620], fill=(52, 211, 153))
+    draw.text((955, 605), "Signature genre", font=_font(15), fill=(110, 231, 183))
+    draw.text((64, 574), "Reading Edition contrasts opposite decade trend: Bangumi −1.160 (1990s→2020s) vs Anime +0.321; see Insights page.", font=_font(14), fill=(148, 163, 184))
+    img.save(OUT_DIR / "11_studio_genre_specialization.png", optimize=True)
+
+
+def build_most_divisive_chart() -> None:
+    rep_path = BASE_DIR / "public" / "data" / "most_divisive_report.json"
+    inf_path = BASE_DIR / "public" / "data" / "reading_vs_anime_inflation_report.json"
+    if not rep_path.exists():
+        return
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    inf = json.loads(inf_path.read_text(encoding="utf-8")) if inf_path.exists() else {}
+    img, draw = _base_canvas(
+        "CULTURAL POLARIZATION & ABSA SPLIT  •  1960–2026",
+        f"Most Divisive Notable Anime (n={rep['notable_count']:,} ≥25k Members)",
+        "Composite index combining |East − West z-gap| and blind Qwen ↔ Gemini 5D ABSA disagreement",
+        (244, 63, 94),
+    )
+
+    # Left panel: Scatter E-W vs ABSA MAE
+    draw.rounded_rectangle([64, 212, 650, 562], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+    draw.text((86, 228), "East − West z-gap vs ABSA MAE (Top 60 Polarized)", font=_font(16, True), fill=(226, 232, 240))
+    px0, px1, py0, py1 = 104, 622, 268, 520
+    ew_min, ew_max = -2.0, 2.0
+    mae_min, mae_max = 0.0, 7.8
+    px = lambda v: int(px0 + ((max(ew_min, min(ew_max, v)) - ew_min) / (ew_max - ew_min)) * (px1 - px0))
+    py = lambda v: int(py1 - ((max(mae_min, min(mae_max, v)) - mae_min) / (mae_max - mae_min)) * (py1 - py0))
+    # Axes
+    draw.line([(px(0.0), py0), (px(0.0), py1)], fill=(71, 85, 105), width=2)
+    draw.line([(px0, py1), (px1, py1)], fill=(71, 85, 105), width=2)
+    for t in (-1.5, 0.0, 1.5):
+        draw.text((px(t) - 14, py1 + 6), f"{t:+.1f}", font=_font(12), fill=(100, 116, 139))
+    for t in (0, 2, 4, 6):
+        draw.text((px0 - 24, py(t) - 7), str(t), font=_font(12), fill=(100, 116, 139))
+    draw.text((px0 + 6, py1 + 22), "← West favored", font=_font(12), fill=(253, 164, 175))
+    draw.text((px1 - 92, py1 + 22), "East favored →", font=_font(12), fill=(110, 231, 183))
+
+    pts = rep.get("spotlight_scatter") or []
+    for pt in pts:
+        if pt.get("ew") is None or pt.get("mae") is None:
+            continue
+        ew = float(pt["ew"])
+        mae = float(pt["mae"])
+        col = (52, 211, 153) if ew > 0.3 else ((251, 113, 133) if ew < -0.3 else (251, 191, 36))
+        cx, cy = px(ew), py(mae)
+        draw.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=col)
+
+    # Annotate 3 extremes with crisp marker rings & non-overlapping labels
+    top_ov = (rep.get("most_divisive_overall") or [])[:1]
+    east_top = (rep.get("east_cult_classics") or [])[:1]
+    west_top = (rep.get("west_favored_outliers") or [])[:1]
+    if top_ov and top_ov[0].get("absa_mae") is not None:
+        x = top_ov[0]
+        cx, cy = px(float(x["east_minus_west"])), py(float(x["absa_mae"]))
+        draw.ellipse([cx - 8, cy - 8, cx + 8, cy + 8], outline=(255, 255, 255), width=2)
+        draw.text((cx + 12, cy - 9), "No Game, No Life", font=_font(12, True), fill=(110, 231, 183))
+    if east_top and east_top[0].get("absa_mae") is not None:
+        x = east_top[0]
+        cx, cy = px(float(x["east_minus_west"])), py(float(x["absa_mae"]))
+        draw.ellipse([cx - 8, cy - 8, cx + 8, cy + 8], outline=(255, 255, 255), width=2)
+        draw.line([(cx, cy - 8), (cx - 18, 378)], fill=(148, 163, 184), width=1)
+        draw.text((cx - 88, 358), "FMAB 4-Koma", font=_font(12, True), fill=(110, 231, 183))
+    if west_top and west_top[0].get("absa_mae") is not None:
+        x = west_top[0]
+        cx, cy = px(float(x["east_minus_west"])), py(float(x["absa_mae"]))
+        draw.ellipse([cx - 8, cy - 8, cx + 8, cy + 8], outline=(255, 255, 255), width=2)
+        draw.text((cx + 14, cy - 8), "Gintama FINAL", font=_font(12, True), fill=(253, 164, 175))
+
+    def _fit_title(text: str, max_px: float, fnt: ImageFont.FreeTypeFont | ImageFont.ImageFont) -> str:
+        if draw.textlength(text, font=fnt) <= max_px:
+            return text
+        words = text.split()
+        out = ""
+        for w in words:
+            cand = f"{out} {w}".strip()
+            if draw.textlength(cand + "…", font=fnt) <= max_px:
+                out = cand
+            else:
+                break
+        if not out:
+            out = text[:20]
+        return out.rstrip(":-,") + "…"
+
+    # Right panel: Top 4 East Cult & Top 4 West Favored bars
+    bar_fnt = _font(13)
+    draw.rounded_rectangle([672, 212, 1136, 562], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+    draw.text((696, 228), "Extreme Cultural Gaps (East − West z)", font=_font(16, True), fill=(226, 232, 240))
+    draw.text((696, 260), "East Cult Classics (+)", font=_font(13, True), fill=(52, 211, 153))
+    for i, r in enumerate((rep.get("east_cult_classics") or [])[:4]):
+        y = 286 + i * 31
+        nm = _fit_title(str(r["en"]), 240.0, bar_fnt)
+        val = float(r["east_minus_west"])
+        bw = max(6, int((val / 2.0) * 110))
+        draw.text((696, y), nm, font=bar_fnt, fill=(226, 232, 240))
+        draw.rounded_rectangle([948, y + 2, 948 + bw, y + 18], radius=4, fill=(52, 211, 153))
+        draw.text((948 + bw + 6, y), f"{val:+.2f}", font=_font(12, True), fill=(110, 231, 183))
+
+    draw.text((696, 418), "West Favored Outliers (−)", font=_font(13, True), fill=(251, 113, 133))
+    for i, r in enumerate((rep.get("west_favored_outliers") or [])[:4]):
+        y = 444 + i * 28
+        nm = _fit_title(str(r["en"]), 240.0, bar_fnt)
+        val = float(r["east_minus_west"])
+        bw = max(6, int((abs(val) / 2.0) * 110))
+        draw.text((696, y), nm, font=bar_fnt, fill=(226, 232, 240))
+        draw.rounded_rectangle([948, y + 2, 948 + bw, y + 18], radius=4, fill=(251, 113, 133))
+        draw.text((948 + bw + 6, y), f"{val:+.2f}", font=_font(12, True), fill=(253, 164, 175))
+
+    comp = inf.get("comparable_1990s_to_2020s") or {}
+    al_c = comp.get("anilist") or {}
+    bg_c = comp.get("bangumi") or {}
+    if al_c and bg_c:
+        note = (
+            f"1990s→2020s Inflation vs Deflation: Anime AL {al_c['anime_1990s_to_2020s']:+.2f} / BGM {bg_c['anime_1990s_to_2020s']:+.2f}  "
+            f"vs Reading AL {al_c['reading_1990s_to_2020s']:+.2f} / BGM {bg_c['reading_1990s_to_2020s']:+.2f}"
+        )
+        draw.text((64, 576), note, font=_font(14), fill=(148, 163, 184))
+    img.save(OUT_DIR / "12_most_divisive_1960_2026.png", optimize=True)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     build_mal_sort_bias_chart()
@@ -509,7 +670,9 @@ def main() -> None:
     build_rating_decay_chart()
     build_bangumi_within_title_chart()
     build_bangumi_plus271_impact_chart()
-    print(f"[OK] Generated 10 release PNG charts in {OUT_DIR}")
+    build_studio_genre_specialization_chart()
+    build_most_divisive_chart()
+    print(f"[OK] Generated 12 release PNG charts in {OUT_DIR}")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **143** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **146** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (73)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (76)
 
 | Script | Purpose |
 | --- | --- |
@@ -25,13 +25,16 @@ Auto-generated index of **143** top-level Python scripts. Regenerate with `pytho
 | `build_decade_inflation_report.py` | Compute decade-level score inflation across MAL, AniList, Bangumi, AniDB, Filmarks vs Honest CQI. |
 | `build_disagreement_explorer_data.py` | Build compact JSON payload for lazy-loaded DisagreementExplorer.svelte (cuts ~1.29 MB inline HTML from /lab/). |
 | `build_mal_sort_bias_report.py` | Deterministic bias audit comparing MAL page-1 `sort=suggested` vs `sort=newest` |
+| `build_most_divisive_report.py` | Most Divisive & Culturally Polarizing Anime (1960-2026). |
 | `build_open_dataset_bundle.py` | Prepare an Open Dataset release bundle (`dist_dataset/`) ready for 1-click upload |
 | `build_ranking_sensitivity_matrix.py` | Build Ranking Sensitivity Matrix across Honest CQI lenses (Curator, EB-Shrink, LCB -90%, Critics, Hall of Fame |
 | `build_rating_decay_model.py` | Out-of-Time (OOT) Recency Hype Decay / 2-Year Rating Aging Model (`public/data/rating_decay_report.json`). |
 | `build_rating_timeline_cache.py` | Builds data/rating_timeline_cache.json ('Time Machine') from real timestamped reviews: |
 | `build_reading_era_evolution.py` | Build cross-media Reading vs Anime Era Evolution report from existing catalogs (0 API calls!). |
+| `build_reading_vs_anime_inflation.py` | Cross-Era Score Inflation: Reading Edition (1980s-2020s) vs Anime (1960s-2020s). |
 | `build_staff_search.py` | Builds a compact public/data/staff_search.json index for the global Ctrl+K Command Palette |
 | `build_studio_adaptation_index.py` | Build Studio & Director Adaptation Index (`public/data/studio_adaptation_index.json`). |
+| `build_studio_genre_specialization.py` | Studio × Genre Specialization Index (Empirical Bayes shrunk uplift vs global genre mean). |
 | `build_userscript.py` | Single-source-of-truth generator: builds extension/animetop-honest-cqi.user.js |
 | `build_v127_science_reports.py` | Generate v1.27.0 scientific & analytics datasets: |
 | `build_winter_2027_v2.py` | Build a calibrated Winter 2027 v2 pre-season expectation forecast alongside the |

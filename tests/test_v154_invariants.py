@@ -38,4 +38,4 @@ def test_enricher_post_runbook_and_notebook_v154() -> None:
     assert (ROOT / "docs" / "WINTER_2027_LAUNCH_RUNBOOK.md").exists()
     assert (ROOT / "scripts" / "backfill_reading_shikimori.py").exists()
     nb_raw = (ROOT / "notebooks" / "reproduce_honest_cqi.ipynb").read_text(encoding="utf-8")
-    assert re.search(r"v1\.54", nb_raw) and "reading_bangumi_impact_report.json" in nb_raw
+    assert re.search(r"v1\.5\d", nb_raw) and "reading_bangumi_impact_report.json" in nb_raw

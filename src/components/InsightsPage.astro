@@ -7,11 +7,15 @@ import Retro2026Panel from './Retro2026Panel.svelte';
 import CohortAgingPanel from './CohortAgingPanel.svelte';
 import StudioAdaptationPanel from './StudioAdaptationPanel.svelte';
 import RatingDecayPanel from './RatingDecayPanel.svelte';
+import V155SciencePanels from './V155SciencePanels.svelte';
 import eraReport from '../../public/data/era_evolution_report.json';
 import retro2026 from '../../public/data/retro_2026_report.json';
 import agingReport from '../../public/data/cohort_aging_report.json';
 import adaptIdx from '../../public/data/studio_adaptation_index.json';
 import decayReport from '../../public/data/rating_decay_report.json';
+import inflationCmp from '../../public/data/reading_vs_anime_inflation_report.json';
+import studioGenreSpecRaw from '../../public/data/studio_genre_specialization.json';
+import mostDivisiveRaw from '../../public/data/most_divisive_report.json';
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -93,6 +97,21 @@ const studioRows = [...studioAll].sort((a, b) => b.avgCqi - a.avgCqi).slice(0, 1
 const studioEastGap = [...studioAll].filter((s) => s.avgGap != null).sort((a, b) => (b.avgGap ?? 0) - (a.avgGap ?? 0));
 const eastFavStudios = studioEastGap.slice(0, 6);
 const westFavStudios = [...studioEastGap].reverse().slice(0, 6);
+
+const studioSpecSlim = {
+  shrink_k: studioGenreSpecRaw.shrink_k,
+  studios_count: studioGenreSpecRaw.studios_count,
+  pairs_count: studioGenreSpecRaw.pairs_count,
+  by_cqi: [...(studioGenreSpecRaw.studios || [])].slice(0, 12),
+  by_volume: [...(studioGenreSpecRaw.studios || [])].sort((a, b) => Number(b.total_titles || 0) - Number(a.total_titles || 0)).slice(0, 12),
+};
+const divisiveSlim = {
+  total_eligible: mostDivisiveRaw.total_eligible,
+  notable_count: mostDivisiveRaw.notable_count,
+  east_cult_classics: (mostDivisiveRaw.east_cult_classics || []).slice(0, 10),
+  west_favored_outliers: (mostDivisiveRaw.west_favored_outliers || []).slice(0, 10),
+  most_divisive_overall: (mostDivisiveRaw.most_divisive_overall || []).slice(0, 10),
+};
 
 const linePts = (rows: Bucket[], key: 'avgCqi' | 'avgMal', minY: number, maxY: number) =>
   rows.map((r, i) => {
@@ -205,6 +224,7 @@ const linePts = (rows: Bucket[], key: 'avgCqi' | 'avgMal', minY: number, maxY: n
     <CohortAgingPanel client:visible report={agingReport} {lang} {basePrefix} />
     <StudioAdaptationPanel client:visible report={adaptIdx} {lang} {basePrefix} />
     <RatingDecayPanel client:visible report={decayReport} {lang} {basePrefix} />
+    <V155SciencePanels client:visible inflation={inflationCmp} studioSpec={studioSpecSlim} divisive={divisiveSlim} {lang} {basePrefix} />
 
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5 shadow-xl space-y-3">

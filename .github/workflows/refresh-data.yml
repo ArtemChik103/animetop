@@ -137,6 +137,9 @@ jobs:
           python scripts/freeze_retro_2026_final.py || true
           python scripts/build_year_2026_summary.py || true
           python scripts/build_decade_inflation_report.py || true
+          python scripts/build_reading_vs_anime_inflation.py || true
+          python scripts/build_studio_genre_specialization.py || true
+          python scripts/build_most_divisive_report.py || true
           python scripts/build_studio_adaptation_index.py || true
           python scripts/build_rating_decay_model.py || true
           python scripts/build_adaptation_2027_t0.py || true
