@@ -49,11 +49,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REL_TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
+          ASSETS=("animetop-dataset-${REL_TAG}.tar.gz" "SHA256SUMS-${REL_TAG}.txt" "datapackage-${REL_TAG}.json")
           if gh release view "$REL_TAG" >/dev/null 2>&1; then
-            gh release upload "$REL_TAG" "animetop-dataset-${REL_TAG}.tar.gz" "SHA256SUMS-${REL_TAG}.txt" "datapackage-${REL_TAG}.json" --clobber
+            gh release upload "$REL_TAG" "${ASSETS[@]}" --clobber
           else
-            gh release create "$REL_TAG" "animetop-dataset-${REL_TAG}.tar.gz" "SHA256SUMS-${REL_TAG}.txt" "datapackage-${REL_TAG}.json" \
+            gh release create "$REL_TAG" "${ASSETS[@]}" \
               --title "AnimeTop $REL_TAG" \
               --notes "Open dataset bundle (Parquet/CSV/JSON audits, CC-BY-4.0) with SHA-256 checksums and Frictionless datapackage.json." \
-              --generate-notes
+              --generate-notes \
+              || gh release upload "$REL_TAG" "${ASSETS[@]}" --clobber
           fi
