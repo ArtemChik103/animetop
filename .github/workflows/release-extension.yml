@@ -60,5 +60,6 @@ jobs:
             gh release create "$REL_TAG" animetop-extension*.zip extension/animetop-honest-cqi.user.js \
               --title "AnimeTop $REL_TAG" \
               --notes-file "$NOTES_FILE" \
-              --generate-notes
+              --generate-notes \
+              || gh release upload "$REL_TAG" animetop-extension*.zip extension/animetop-honest-cqi.user.js --clobber
           fi
