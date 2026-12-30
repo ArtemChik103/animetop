@@ -4,7 +4,7 @@
 
 ### Стек: Astro + Svelte 5 + Tailwind CSS & Python Statistical Core
 
-**Онлайн-демо (GitHub Pages):** [https://artemchik103.github.io/animetop/](https://artemchik103.github.io/animetop/) · **Скачать датасет (`.tar.gz` + SHA-256, CC-BY-4.0):** [releases/latest](https://github.com/ArtemChik103/animetop/releases/latest) · **Итоги 2026:** [docs/YEAR_2026_SUMMARY.md](docs/YEAR_2026_SUMMARY.md)
+**Онлайн-демо (GitHub Pages):** [https://artemchik103.github.io/animetop/](https://artemchik103.github.io/animetop/) · **Скачать датасет (`.tar.gz` + SHA-256, CC-BY-4.0):** [releases/latest](https://github.com/ArtemChik103/animetop/releases/latest) · **DOI (Zenodo):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25789759.svg)](https://doi.org/10.5281/zenodo.25789759) · **Итоги 2026:** [docs/YEAR_2026_SUMMARY.md](docs/YEAR_2026_SUMMARY.md)
 
 Аналитическая система и интерактивный веб-дашборд для кураторского аудита аниме (**All-Time Топ-500**, классические эпохи **1960–2019**, **8 тематических полок**, сезоны 2026 и **67 годовых топов 1960–2026** — **`83` коллекции, `5 222` позиции, `3 835` уникальных тайтлов, `9 028` кандидатов `all-time`, `2 002` `high` conf, `3 751` ансамблей `Qwen+Gemini` (`3 629` в каталоге), `0` студий `Unknown`**) и раздела **Reading Edition** (**`1 024` тайтла**: манга, ранобэ, манхва, маньхуа и web novel, **`998+` авторов**, **`764/764` двумодельных ABSA (`723` активных пар, `ρ=0.8362`, `48/48` `web_novel` с отзывами)**, **`719` тайтлов с реакциями MAL**, **`750` RU-названий**, **`754/754` `main_complaint_en`**).
 

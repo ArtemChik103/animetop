@@ -1,42 +1,45 @@
-# Chrome Web Store & Firefox Add-ons Listing — AnimeTop Honest CQI Overlay
+# Chrome Web Store & Firefox Add-ons Listing (`v2.18.0`)
 
-Last Updated: 2026-12-26
+Last Updated: 2026-12-30
 
 ## Basic Listing
 - **Name:** AnimeTop — Honest CQI Overlay
-- **Short description:** Honest CQI v2.4 scores, Winter 2027 t0/v2 forecasts, Reading Edition inline chips (incl. MangaDex), Era Percentiles, Compare-with-Source links, Copy MD Badge, 5D aspect profiles, eastern ratings, and + Reading List quick-add.
-- **Category:** Productivity / Fun
-- **Language:** English & Russian
-- **Version:** 2.4.0
+- **Short description:** `Shows calibrated Honest CQI anime and manga scores, 5D review breakdowns, and MAL sort-bias notes right on the page.`
+- **Category:** Productivity (or Fun)
+- **Language:** English (with RU/EN switch inside the popup)
+- **Version:** 2.18.0
 
 ## Detailed Description
-See honest cross-platform anime scores directly where you browse. This lightweight extension overlays **Honest CQI** ratings, delta vs MyAnimeList, global archive rank, **Hidden Gem** / **Donghua** badges, 5-axis aspect breakdowns, and Bangumi/AniDB/Filmarks scores on:
+Adds Honest CQI scores next to titles on:
 - MyAnimeList (`myanimelist.net`)
 - Shikimori (`shikimori.one`, `shikimori.me`, `shikimori.io`, `shikimori.org`, `shiki.one`)
 - AniList (`anilist.co`)
 - Bangumi (`bangumi.tv`, `bgm.tv`, `chii.in`)
 - AniDB (`anidb.net`)
 - Filmarks (`filmarks.com`)
-- MangaDex (`mangadex.org` — Reading Edition)
+- MangaDex (`mangadex.org`)
+- RanobeDB (`ranobedb.org`)
+- NovelUpdates (`novelupdates.com`)
 
-Features:
-- Instant inline `CQI` score chips next to titles in lists, search results, and top charts (skipping sub-routes like `/reviews`, `/characters`, `/staff`).
-- Hover tooltips with score delta vs MAL and archive rank.
-- Full page card showing 5D aspect bars (`Plot`, `Anim`, `Sound`, `Cast`, `Pace`), `z_genre` relative score, eastern ratings, and concise audience summary (`why_loved` / `why_loved_en` with `RU / EN` toggle).
-- Live preset switcher inside the popup (`Curator`, `Critics Choice`, `Reviews First`, `Hall of Fame`) — updates open tabs immediately via `storage.onChanged` with zero page reload.
-- Toggleable **Sort by Honest CQI / Restore original MAL order** button on MyAnimeList Top Anime pages.
+What it adds:
+- Inline CQI chips in top charts, search results, and manga lists.
+- Hover tooltip with MAL score difference, archive rank, main audience complaint (EN), and Bangumi ZH shift tag (+0.555).
+- Full page card with 5D review aspect bars (Plot, Animation, Sound, Characters, Pacing) and 90% confidence intervals. Shows 2 to 4 year aging estimates for 2024–2026 releases.
+- Popup with 4 ranking presets (Curator, Critics, Reviews First, Hall of Fame), offline title search, RU/EN switch, and links to the frozen 2026 snapshot.
+- Toggleable Sort by CQI button on MyAnimeList Top Anime pages.
 
 ## Permissions Justification
-- **`storage`**: Stores cached lookup tables (`lookup.json`, `anilist-lookup.json`, `east-lookup.json`), active preset, and enabled toggle locally in the browser to avoid repeated network requests.
-- **`host_permissions` (`https://artemchik103.github.io/*`)**: Reads the public static AnimeTop JSON API v1 and per-title detail JSONs.
-- **`host_permissions` (MAL, Shikimori mirrors, AniList, Bangumi, AniDB, Filmarks)**: Inserts score badges and hover cards directly on supported anime database pages.
+- **`storage`**: Stores the local lookup cache, active preset, language, and enabled toggle in the browser.
+- **`host_permissions` (`https://artemchik103.github.io/*`)**: Reads static public JSON files from AnimeTop API v1.
+- **`host_permissions` (supported anime and reading sites)**: Inserts score badges and tooltips directly on supported catalog pages.
 
 ## Privacy Policy Summary
-- **No user data is collected, sold, or transmitted.**
-- **No accounts, cookies, analytics, or remote scripts.**
-- All requests are strictly read-only GET calls to the static GitHub Pages API.
+- No user data is collected, sold, or sent to third parties.
+- No accounts, cookies, analytics, or remote scripts.
+- All requests are read-only GET calls to static files on GitHub Pages.
+- Full text: `https://artemchik103.github.io/animetop/privacy/`
 
-## Build Packages (Chrome + Firefox)
-Run `python scripts/package_extension.py` to generate:
-- `animetop-extension-v2.4.0.zip` (Chrome / Edge / Brave Web Store)
-- `animetop-extension-firefox-v2.4.0.zip` (Firefox Add-ons / AMO, MV3 with `browser_specific_settings.gecko` and `background.scripts`)
+## Build Packages
+Run `python scripts/build_userscript.py` and `python scripts/package_extension.py` to generate in the repo root:
+- `animetop-extension-v2.18.0.zip` (Chrome, Edge, Brave, Opera)
+- `animetop-extension-firefox-v2.18.0.zip` (Firefox Add-ons / AMO, MV3)

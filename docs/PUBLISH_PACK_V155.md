@@ -1,24 +1,23 @@
-# AnimeTop Honest CQI v1.55.0 — Publish Pack
+# AnimeTop Honest CQI v1.55.0 Publish Pack
 
-## What's New
-- **Browser-only DuckDB-WASM SQL Sandbox** on `/developers/` (`/en/developers/`): lazy CDN import on click (`0 KB` initial bundle cost), 5 curated SQL presets over `catalog.parquet` (`3,835 × 56`) and `reading.parquet` (`1,024 × 47`), editable SQL editor, and CSV copy.
-- **3 New Scientific Reports** (live on `/insights/`, mirrored to `/api/v1/`, bundled in `dist_dataset/` → `20` resources, `6.02 MB`):
-  1. `reading_vs_anime_inflation_report.json` — opposite-sign cross-era trend (`1990s → 2020s`): Reading **Bangumi `−1.160`** (`slope −0.425/dec, ρ = −0.5260`), AniList `−0.322`, CQI `−0.477` vs Anime Bangumi `+0.321`, AniList `+1.468`, CQI `+0.487`.
-  2. `studio_genre_specialization.json` — Empirical Bayes (`k=4.0`) specialization matrix across `77` studios and `721` pairs.
-  3. `most_divisive_report.json` — `1,897` notable (`≥25k` members) titles ranked by `|East − West|` × blind Qwen↔Gemini ABSA MAE (`#1 div = No Game, No Life`, `2.887`; `#1 East = FMAB 4-Koma`, `+1.872`; `#1 West = Gintama: THE VERY FINAL`, `−1.872`).
-- **2 New Publication Charts (`1200×675`):** `docs/release_v140/11_studio_genre_specialization.png` and `12_most_divisive_1960_2026.png`.
-- **Race-safe GitHub Releases:** Both `release-dataset.yml` and `release-extension.yml` now share the `--clobber` upload fallback on simultaneous tag triggers.
+Full step-by-step publishing guide for every platform: [`docs/FULL_PUBLISH_GUIDE.md`](FULL_PUBLISH_GUIDE.md).
 
-## Short English Announcement (Show HN / Reddit / GitHub Release)
-> **AnimeTop Honest CQI v1.55.0** adds a zero-backend **DuckDB-WASM SQL sandbox** directly in the browser (`0 KB` initial load; lazy-loads Parquet files `catalog.parquet` & `reading.parquet` only when clicked) plus three new empirical audits across 3,835 anime (1960–2026) and 1,024 manga/novel entries:
-> - Reading vs Anime score trends move in opposite directions (`1990s→2020s` Bangumi: Reading **`−1.160`** vs Anime **`+0.321`**).
-> - Empirical Bayes Studio × Genre specialization matrix (`77` studios, `721` pairs).
-> - Most culturally polarizing anime (`East−West` gap × blind Qwen/Gemini ABSA disagreement).
+## What Changed in v1.55.0
+- Added a lazy **DuckDB-WASM SQL sandbox** on `/developers/` and `/en/developers/`. The engine loads from jsDelivr only after a click (`0 KB` initial bundle cost). It includes 5 SQL presets over `catalog.parquet` (3,835 x 56) and `reading.parquet` (1,024 x 47), an editable query box, and CSV copy.
+- Added **3 new reports** on `/insights/`, `/api/v1/`, and `dist_dataset/` (now 20 resources, 6.02 MB):
+  1. `reading_vs_anime_inflation_report.json`: compares 1990s to 2020s trends. Reading drops on Bangumi (-1.160), AniList (-0.322), and Honest CQI (-0.477). Anime rises on Bangumi (+0.321), AniList (+1.468), and Honest CQI (+0.487).
+  2. `studio_genre_specialization.json`: Empirical Bayes specialization matrix (k=4.0) for 77 studios and 721 studio-genre pairs.
+  3. `most_divisive_report.json`: 1,897 notable titles (25k+ members) ranked by East-West gap and blind Qwen/Gemini ABSA disagreement. Top overall: No Game, No Life (2.887). Top East: FMAB 4-Koma (+1.872). Top West: Gintama: THE VERY FINAL (-1.872).
+- Added charts `docs/release_v140/11_studio_genre_specialization.png` and `12_most_divisive_1960_2026.png`.
+- Updated `release-dataset.yml` and `release-extension.yml` with `--clobber` upload fallbacks so simultaneous tag runs do not fail on HTTP 422.
+
+## Short English Note (GitHub Release / Show HN)
+> AnimeTop v1.55.0 adds a lazy in-browser DuckDB-WASM SQL sandbox on `/en/developers/` and three new reports across 3,835 anime (1960–2026) and 1,024 manga/novel titles: Reading vs Anime decade trends (opposite sign on Bangumi: -1.160 vs +0.321), Studio x Genre Empirical Bayes specialization (77 studios, 721 pairs), and the most culturally polarizing notable titles.
 >
-> Live demo: https://artemchik103.github.io/animetop/en/ · SQL Sandbox: `/en/developers/` · Dataset release (CC-BY-4.0, 20 resources, SHA-256): https://github.com/ArtemChik103/animetop/releases/latest
+> Demo: https://artemchik103.github.io/animetop/en/
+> Dataset (CC-BY-4.0, 20 files, SHA-256): https://github.com/ArtemChik103/animetop/releases/latest
 
-## External Submissions (Manual User Uploads — Packs Ready)
-The following external actions require personal account credentials and are intentionally left for manual upload:
-- **Zenodo / Hugging Face Datasets:** upload `dist_dataset/` (`20` resources, `6.02 MB`, `datapackage.json`, `SHA256SUMS.txt`, `CITATION.cff`, `.zenodo.json`, `README.md` with HF YAML frontmatter). See `docs/ZENODO_HF_CHECKLIST.md`.
-- **Chrome Web Store:** upload `dist_extension/animetop-extension-v2.18.0.zip` using `extension/SUBMISSION_CHECKLIST.md` and screenshots in `docs/store/`.
-- **Habr / Show HN / Reddit:** use `docs/PUBLISH_ARTICLE_2026_RU_EN.md` + `docs/release_v140/01..12_*.png`.
+## Manual External Uploads
+- **Zenodo and Hugging Face Datasets:** upload `dist_dataset/` using [`docs/ZENODO_HF_CHECKLIST.md`](ZENODO_HF_CHECKLIST.md).
+- **Chrome Web Store, Edge, Firefox AMO:** upload `animetop-extension-v2.18.0.zip` and `animetop-extension-firefox-v2.18.0.zip` from the repo root using [`docs/store/SUBMISSION_CHECKLIST.md`](store/SUBMISSION_CHECKLIST.md).
+- **Habr, Show HN, Reddit, Dev.to:** copy drafts from [`docs/FULL_PUBLISH_GUIDE.md`](FULL_PUBLISH_GUIDE.md) and attach PNG charts from `docs/release_v140/`.

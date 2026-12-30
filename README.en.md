@@ -2,7 +2,7 @@
 
 **Language:** **EN** · [RU (README.md)](README.md)
 
-**Live Demo:** [https://artemchik103.github.io/animetop/en/](https://artemchik103.github.io/animetop/en/) (Russian: [https://artemchik103.github.io/animetop/](https://artemchik103.github.io/animetop/))
+**Live Demo:** [https://artemchik103.github.io/animetop/en/](https://artemchik103.github.io/animetop/en/) (Russian: [https://artemchik103.github.io/animetop/](https://artemchik103.github.io/animetop/)) · **Dataset DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25789759.svg)](https://doi.org/10.5281/zenodo.25789759)
 
 Open-source, zero-backend statistical audit and interactive web dashboard for **Anime (1960–2026)** and **Reading Edition** (manga, light novels, manhwa, manhua, web novels). It calibrates real observed ratings across MyAnimeList, AniList, Bangumi, AniDB, Filmarks, Shikimori, and MangaDex, combining review retention, franchise funnel attrition, Empirical Bayes shrinkage, and blind two-model 5D LLM-ABSA. **Zero synthetic scores or fabricated reviews.**
 
