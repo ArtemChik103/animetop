@@ -27,6 +27,11 @@ def main() -> None:
     pkg_text = (BASE_DIR / "package.json").read_text(encoding="utf-8")
     pkg_refs = set(re.findall(r"scripts/([a-zA-Z0-9_]+\.py)", pkg_text))
 
+    all_names = {p.name for p in SCRIPTS_DIR.glob("*.py")}
+    missing_refs = sorted((ci_refs | pkg_refs) - all_names)
+    if missing_refs:
+        raise SystemExit(f"[ERROR] Missing scripts referenced by CI/package.json: {missing_refs}")
+
     files = sorted(SCRIPTS_DIR.glob("*.py"))
     groups: dict[str, list[tuple[str, str]]] = {
         "Active CI & Weekly Automation (`workflows/*.yml`, `package.json`)": [],

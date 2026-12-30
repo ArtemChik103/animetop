@@ -69,9 +69,8 @@ jobs:
           python scripts/backfill_priority_gaps.py --limit 20 || true
           python scripts/fetch_bangumi_cache.py --limit 30 || true
 
-      - name: Polite Reading Edition refresh, MangaDex RU & web novel deep enrichment
+      - name: Polite Reading Edition refresh, MangaDex RU & web novel deep enrichment (non-destructive)
         run: |
-          python scripts/fetch_reading_catalog.py --mangadex-limit 15 --bangumi-limit 15 || true
           python scripts/backfill_reading_ru_mangadex.py || true
           python scripts/backfill_reading_mangadex_search.py || true
           python scripts/merge_reading_bangumi_scores.py || true
@@ -129,6 +128,7 @@ jobs:
           python scripts/run_conformal_calibration_audit.py || true
           python scripts/run_llm_disagreement_root_cause.py || true
           python scripts/freeze_spring_2027_t0.py || true
+          python scripts/freeze_summer_2027_t0.py || true
           python scripts/export_reading_tables.py || true
           python scripts/run_eb_vs_curator_audit.py || true
           python scripts/build_v127_science_reports.py || true
@@ -143,6 +143,9 @@ jobs:
           python scripts/build_length_format_report.py || true
           python scripts/build_franchise_sequel_decay_report.py || true
           python scripts/build_absa_impact_report.py || true
+          python scripts/run_lopo_ablation.py || true
+          python scripts/run_era_calibration_stability.py || true
+          python scripts/build_bootstrap_ci_report.py || true
           python scripts/build_studio_adaptation_index.py || true
           python scripts/build_rating_decay_model.py || true
           python scripts/build_adaptation_2027_t0.py || true
@@ -156,6 +159,8 @@ jobs:
           python scripts/run_reading_bangumi_absa.py --audit-only || true
           python scripts/build_data_health_matrix.py || true
           python scripts/build_open_dataset_bundle.py || true
+          python scripts/build_dataset_changelog.py || true
+          python scripts/generate_scripts_index.py || true
 
       - name: Update weekly rank snapshot, history archive & movers diff
         run: |

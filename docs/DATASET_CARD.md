@@ -28,7 +28,7 @@ configs:
         path: reading.parquet
 ---
 
-# AnimeTop — Honest CQI Dataset Card (v1.58.0)
+# AnimeTop — Honest CQI Dataset Card (v1.59.0)
 
 Open, reproducible cross-platform quality audit for **Anime (1960–2026: `3,835` unique titles, `83` collections, `5,222` ranked slots)** and **Reading Edition (`1,024` titles**: manga `340`, light novels `200`, manhwa `200`, manhua `200`, web novels `84`). **Zero synthetic ratings or reviews** — every platform score, vote count, review snippet, comment, and timestamp comes strictly from observed public sources.
 

@@ -69,7 +69,7 @@ const numLocale = isEn ? 'en-US' : 'ru-RU';
   description={isEn
     ? `Cross-platform Honest CQI profile for ${item.en} (${item.reading_category}): confidence ${item.confidence_tier}, observed platforms ${(item.observed_platforms || []).join(', ')}.`
     : `Кросс-платформенный профиль ${item.en} (${item.reading_category}): Honest CQI ${Number(item.cqi_rank || item.cqi || 0).toFixed(2)}, confidence ${item.confidence_tier}, наблюдённые платформы ${(item.observed_platforms || []).join(', ')}.`}
-  ogImage={`${basePrefix}/og/reading/${item.id}.jpg`}
+  ogImage={`${basePrefix}/og/reading/${item.id}.webp`}
   lang={isEn ? 'en' : 'ru'}
   alternates={{ en: `${basePrefix}/reading/${item.id}/`, ru: `${basePrefix}/ru/reading/${item.id}/` }}
 >

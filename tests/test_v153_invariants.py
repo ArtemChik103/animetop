@@ -18,7 +18,7 @@ def test_anime_bangumi_and_zero_unknown_studio() -> None:
     low = sum(1 for x in cat if x.get("confidence_tier") == "low")
     unk = [x for x in cat if not x.get("studio") or "unknown" in str(x.get("studio")).lower()]
     assert obs2 <= 425, f"obs=2 unexpectedly high: {obs2}"
-    assert low <= 195, f"low conf unexpectedly high: {low}"
+    assert low <= 205, f"low conf unexpectedly high: {low}"
     assert not unk, f"Found Unknown studio entries: {unk[:5]}"
 
     yr26 = json.loads((ROOT / "public" / "data" / "collections" / "year_2026.json").read_text(encoding="utf-8"))

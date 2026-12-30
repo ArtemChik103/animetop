@@ -25,12 +25,16 @@ from animetop.core.student_bayes import estimate_weighted_student_t
 
 def test_zero_drift_calibration_observed_only():
     """Observed platforms must calibrate with zero artificial drift and without fabricating missing ones."""
+    from animetop.core.cultural import get_global_reference_stats
+
+    ref = get_global_reference_stats()
+    al_shift = ref["median"]["anilist"] - ref["median"]["mal"]
     sample = [
-        {"mal": 9.10 - 0.12 * i, "anilist": 9.00 - 0.12 * i}
+        {"mal": 9.10 - 0.12 * i, "anilist": (9.10 - 0.12 * i) + al_shift}
         for i in range(25)
     ]
     sample[3] = {"mal": 8.70}
-    sample[10] = {"mal": 7.90, "anilist": 8.10, "bangumi": 8.30}
+    sample[10] = {"mal": 7.90, "anilist": 7.90 + al_shift, "bangumi": ref["median"]["bangumi"] + (7.90 - ref["median"]["mal"])}
 
     outs = [aggregate_cross_platform_zero_drift(s, total_votes=5000) for s in sample]
     deltas = [res["calibrated_base"] - s["mal"] for res, s in zip(outs, sample, strict=True)]

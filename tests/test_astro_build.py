@@ -313,11 +313,11 @@ def test_static_seo_anime_pages_generated():
     assert len(al_lookup) >= len(lookup) - 5, f"Expected near-100% AniList->MAL mappings, got {len(al_lookup)}/{len(lookup)}"
     assert al_lookup.get("154587") == "52991"  # Frieren AniList -> MAL
 
-    # Check generated 1200x630 OpenGraph JPEG cards
+    # Check generated 840x441 OpenGraph cards (JPG section banners + WebP per-title cards)
     og_dir = os.path.join(dist_dir, "og")
-    for fname in ("home.jpg", "catalog.jpg", "franchises.jpg", "820.jpg"):
+    for fname in ("home.jpg", "catalog.jpg", "franchises.jpg", "820.webp"):
         p = os.path.join(og_dir, fname)
-        assert os.path.isfile(p) and os.path.getsize(p) > 10_000, f"Missing or tiny OG card: {fname}"
+        assert os.path.isfile(p) and os.path.getsize(p) > 8_000, f"Missing or tiny OG card: {fname}"
 
 
 

@@ -1,7 +1,7 @@
 {
   "schema": "reading_vs_anime_inflation_v1",
   "reading_total_dated": 1016,
-  "anime_total": 3835,
+  "anime_total": 3837,
   "reading_rows": [
     {
       "decade": "1980s_and_earlier",
@@ -64,8 +64,8 @@
       "anidb_mean": null,
       "filmarks_mean": 3.881,
       "filmarks_mean_10": 7.763,
-      "cqi_mean": 6.977,
-      "mean_delta": 0.546,
+      "cqi_mean": 6.936,
+      "mean_delta": 0.505,
       "share_high_conf_pct": 0.0
     },
     {
@@ -77,8 +77,8 @@
       "anidb_mean": 6.888,
       "filmarks_mean": 3.944,
       "filmarks_mean_10": 7.887,
-      "cqi_mean": 7.636,
-      "mean_delta": 0.533,
+      "cqi_mean": 7.611,
+      "mean_delta": 0.508,
       "share_high_conf_pct": 38.5
     },
     {
@@ -90,8 +90,8 @@
       "anidb_mean": 6.18,
       "filmarks_mean": 3.881,
       "filmarks_mean_10": 7.762,
-      "cqi_mean": 7.307,
-      "mean_delta": 0.583,
+      "cqi_mean": 7.279,
+      "mean_delta": 0.555,
       "share_high_conf_pct": 33.0
     },
     {
@@ -103,48 +103,48 @@
       "anidb_mean": 6.503,
       "filmarks_mean": 3.865,
       "filmarks_mean_10": 7.73,
-      "cqi_mean": 7.354,
-      "mean_delta": 0.52,
+      "cqi_mean": 7.324,
+      "mean_delta": 0.489,
       "share_high_conf_pct": 26.7
     },
     {
       "decade": "2000s",
       "n": 987,
-      "mal_mean": 7.36,
-      "anilist_mean": 7.098,
-      "bangumi_mean": 7.034,
+      "mal_mean": 7.358,
+      "anilist_mean": 7.105,
+      "bangumi_mean": 7.037,
       "anidb_mean": 8.128,
-      "filmarks_mean": 3.796,
-      "filmarks_mean_10": 7.591,
-      "cqi_mean": 7.756,
-      "mean_delta": 0.402,
-      "share_high_conf_pct": 57.2
+      "filmarks_mean": 3.798,
+      "filmarks_mean_10": 7.596,
+      "cqi_mean": 7.743,
+      "mean_delta": 0.391,
+      "share_high_conf_pct": 57.1
     },
     {
       "decade": "2010s",
       "n": 1000,
-      "mal_mean": 7.754,
-      "anilist_mean": 7.644,
+      "mal_mean": 7.755,
+      "anilist_mean": 7.645,
       "bangumi_mean": 7.214,
-      "anidb_mean": 7.411,
+      "anidb_mean": 7.412,
       "filmarks_mean": 3.923,
-      "filmarks_mean_10": 7.846,
-      "cqi_mean": 7.973,
-      "mean_delta": 0.223,
-      "share_high_conf_pct": 66.3
+      "filmarks_mean_10": 7.847,
+      "cqi_mean": 7.968,
+      "mean_delta": 0.218,
+      "share_high_conf_pct": 66.4
     },
     {
       "decade": "2020s",
-      "n": 735,
-      "mal_mean": 7.969,
-      "anilist_mean": 8.087,
-      "bangumi_mean": 6.928,
-      "anidb_mean": 7.159,
-      "filmarks_mean": 3.955,
-      "filmarks_mean_10": 7.909,
-      "cqi_mean": 7.841,
-      "mean_delta": -0.109,
-      "share_high_conf_pct": 63.0
+      "n": 737,
+      "mal_mean": 7.967,
+      "anilist_mean": 8.08,
+      "bangumi_mean": 6.923,
+      "anidb_mean": 7.156,
+      "filmarks_mean": 3.951,
+      "filmarks_mean_10": 7.903,
+      "cqi_mean": 7.831,
+      "mean_delta": -0.118,
+      "share_high_conf_pct": 63.4
     }
   ],
   "reading_trends": {
@@ -203,15 +203,15 @@
   },
   "comparable_1990s_to_2020s": {
     "anilist": {
-      "anime_1990s_to_2020s": 1.468,
+      "anime_1990s_to_2020s": 1.461,
       "reading_1990s_to_2020s": -0.322
     },
     "bangumi": {
-      "anime_1990s_to_2020s": 0.321,
+      "anime_1990s_to_2020s": 0.316,
       "reading_1990s_to_2020s": -1.16
     },
     "cqi": {
-      "anime_1990s_to_2020s": 0.487,
+      "anime_1990s_to_2020s": 0.507,
       "reading_1990s_to_2020s": -0.477
     }
   }

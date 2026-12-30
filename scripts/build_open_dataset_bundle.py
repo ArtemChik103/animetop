@@ -40,6 +40,11 @@ ARTIFACTS = [
     ("length_format_report.json", "Episode length, format, and sequel bias audit across 3,835 anime (1960-2026)"),
     ("franchise_sequel_decay_report.json", "Within-franchise paired sequel decay audit (216 franchises, 560 sequels vs own S1 root)"),
     ("absa_impact_report.json", "Standardized Ridge + bootstrap 5D ABSA impact decomposition on E-W gap & MAL bias"),
+    ("lopo_ablation_report.json", "Leave-one-platform-out ablation across Anime (5 platforms) and Reading Edition (4 platforms)"),
+    ("era_calibration_stability_report.json", "Cross-era calibration stability audit (<2001, 2001-2009, 2010-2019, 2020-2026) with 95% CIs"),
+    ("bootstrap_ci_report.json", "Consolidated seeded percentile bootstrap 95% CIs for headline Honest CQI claims"),
+    ("summer_2027_predictions_t0.json", "SHA-256 frozen Summer 2027 pre-season t0 forecast"),
+    ("dataset_changelog.json", "Structured dataset version delta metrics for Hugging Face & Zenodo releases"),
 ]
 
 

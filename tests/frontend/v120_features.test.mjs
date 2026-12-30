@@ -26,7 +26,7 @@ test('v1.20.0 scripts, components, and EN embed route exist', () => {
 
 test('Reading Edition pages use per-title OG cards and ?action=plan hook', () => {
   const txt = fs.readFileSync(path.join(ROOT, 'src/components/ReadingDetailPage.astro'), 'utf-8');
-  assert.match(txt, /\/og\/reading\/\$\{item\.id\}\.jpg/);
+  assert.match(txt, /\/og\/reading\/\$\{item\.id\}\.(jpg|webp)/);
   assert.match(txt, /get\('action'\)\s*===\s*'plan'/);
   const occurrences = txt.split("get('action') === 'plan'").length - 1;
   assert.equal(occurrences, 1, 'ReadingDetailPage.astro must handle ?action=plan exactly once');

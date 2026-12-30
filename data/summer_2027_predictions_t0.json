@@ -1,0 +1,505 @@
+{
+  "season": "SUMMER",
+  "year": 2027,
+  "frozen_at": "2026-12-30",
+  "method": "eb_preseason_t0 (prequel=0.45*regressed, staff_works>=2=0.30*EB(k=3), studio=0.25*EB(k=4))",
+  "catalog_prior_mu0": 7.7083,
+  "predicted_titles": 16,
+  "items": [
+    {
+      "anilist_id": 204429,
+      "mal_id": 63143,
+      "en": "Chainsaw Man: Shikaku-hen",
+      "jp": "チェンソーマン 刺客篇",
+      "format": "TV",
+      "popularity": 35488,
+      "genres": [
+        "Action",
+        "Drama",
+        "Horror",
+        "Supernatural"
+      ],
+      "studio": "MAPPA",
+      "studio_works": 43,
+      "prequel": {
+        "en": "Chainsaw Man – The Movie: Reze Arc",
+        "mal_id": 57555,
+        "cqi_rank": 8.619,
+        "mal_score": 9.04
+      },
+      "qualified_staff": [
+        {
+          "name": "Hiroshi Seko",
+          "role": "Series Composition",
+          "works": 41,
+          "avg_cqi": 8.19
+        },
+        {
+          "name": "Tatsuya Yoshihara",
+          "role": "Director",
+          "works": 4,
+          "avg_cqi": 7.87
+        }
+      ],
+      "eb_expectation_t0": 8.16,
+      "radar_eb_raw": 7.94,
+      "risk_tier": "sequel_proven"
+    },
+    {
+      "anilist_id": 215855,
+      "mal_id": 64858,
+      "en": "ONE PIECE FILM: GOD VALLEY",
+      "jp": "ONE PIECE FILM GOD VALLEY",
+      "format": "MOVIE",
+      "popularity": 8696,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "studio": "Unknown",
+      "studio_works": 0,
+      "prequel": {
+        "en": "ONE PIECE",
+        "mal_id": 21,
+        "cqi_rank": 8.958,
+        "mal_score": 8.72
+      },
+      "qualified_staff": [
+        {
+          "name": "Tomohiro Nakayama",
+          "role": "Script",
+          "works": 2,
+          "avg_cqi": 7.92
+        }
+      ],
+      "eb_expectation_t0": 8.16,
+      "radar_eb_raw": 8.01,
+      "risk_tier": "sequel_proven"
+    },
+    {
+      "anilist_id": 220622,
+      "mal_id": null,
+      "en": "STEEL BALL RUN JoJo's Bizarre Adventure 4th - 6th STAGE",
+      "jp": "スティール・ボール・ラン ジョジョの奇妙な冒険 4th-6th STAGE",
+      "format": "ONA",
+      "popularity": 11955,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Mystery"
+      ],
+      "studio": "david production",
+      "studio_works": 19,
+      "prequel": {
+        "en": "Steel Ball Run: JoJo's Bizarre Adventure",
+        "mal_id": 61469,
+        "cqi_rank": 8.291,
+        "mal_score": 9.0
+      },
+      "qualified_staff": [],
+      "eb_expectation_t0": 8.07,
+      "radar_eb_raw": 7.82,
+      "risk_tier": "sequel_proven"
+    },
+    {
+      "anilist_id": 216167,
+      "mal_id": 64895,
+      "en": "Pokémon: Wild Card",
+      "jp": "ポケモン：ワイルドカード",
+      "format": "MOVIE",
+      "popularity": 3507,
+      "genres": [],
+      "studio": "CloverWorks",
+      "studio_works": 31,
+      "prequel": {
+        "en": "Pokémon",
+        "mal_id": 527,
+        "cqi_rank": 8.192,
+        "mal_score": 7.43
+      },
+      "qualified_staff": [],
+      "eb_expectation_t0": 8.0,
+      "radar_eb_raw": 7.77,
+      "risk_tier": "sequel_proven"
+    },
+    {
+      "anilist_id": 198966,
+      "mal_id": 62516,
+      "en": "DAN DA DAN Season 3",
+      "jp": "ダンダダン 第3期",
+      "format": "TV",
+      "popularity": 61599,
+      "genres": [
+        "Action",
+        "Comedy",
+        "Drama",
+        "Fantasy"
+      ],
+      "studio": "Science SARU",
+      "studio_works": 14,
+      "prequel": {
+        "en": "DAN DA DAN Season 2",
+        "mal_id": 60543,
+        "cqi_rank": 7.908,
+        "mal_score": 8.36
+      },
+      "qualified_staff": [
+        {
+          "name": "Kensuke Ushio",
+          "role": "Music",
+          "works": 10,
+          "avg_cqi": 8.2
+        },
+        {
+          "name": "Hiroshi Seko",
+          "role": "Script",
+          "works": 41,
+          "avg_cqi": 8.19
+        }
+      ],
+      "eb_expectation_t0": 7.97,
+      "radar_eb_raw": 7.84,
+      "risk_tier": "sequel_proven"
+    },
+    {
+      "anilist_id": 220957,
+      "mal_id": 65712,
+      "en": "Girl meets Rock!",
+      "jp": "ふつうの軽音部",
+      "format": "TV",
+      "popularity": 3977,
+      "genres": [
+        "Music",
+        "Slice of Life"
+      ],
+      "studio": "A-1 Pictures",
+      "studio_works": 84,
+      "prequel": null,
+      "qualified_staff": [
+        {
+          "name": "Masahiro Yokotani",
+          "role": "Series Composition",
+          "works": 31,
+          "avg_cqi": 7.86
+        }
+      ],
+      "eb_expectation_t0": 7.89,
+      "radar_eb_raw": 7.7,
+      "risk_tier": "pedigree_verified"
+    },
+    {
+      "anilist_id": 220953,
+      "mal_id": 65703,
+      "en": "Crayon Shin-chan: Chichin o Puipui! Mahou no Aho New World",
+      "jp": "映画クレヨンしんちゃん ちちんおプイプイ！魔法のアホーニューワールド",
+      "format": "MOVIE",
+      "popularity": 103,
+      "genres": [
+        "Comedy"
+      ],
+      "studio": "Shin-Ei Animation",
+      "studio_works": 65,
+      "prequel": {
+        "en": "Shin Chan",
+        "mal_id": 966,
+        "cqi_rank": 8.201,
+        "mal_score": 7.83
+      },
+      "qualified_staff": [
+        {
+          "name": "Kimiko Ueno",
+          "role": "Script",
+          "works": 4,
+          "avg_cqi": 7.73
+        }
+      ],
+      "eb_expectation_t0": 7.89,
+      "radar_eb_raw": 7.73,
+      "risk_tier": "sequel_proven"
+    },
+    {
+      "anilist_id": 218216,
+      "mal_id": 65180,
+      "en": "Nue no Onmyouji",
+      "jp": "鵺の陰陽師",
+      "format": "TV",
+      "popularity": 2494,
+      "genres": [
+        "Action",
+        "Supernatural"
+      ],
+      "studio": "Studio Hibari",
+      "studio_works": 10,
+      "prequel": null,
+      "qualified_staff": [
+        {
+          "name": "Hiroshi Seko",
+          "role": "Series Composition",
+          "works": 41,
+          "avg_cqi": 8.19
+        },
+        {
+          "name": "MONACA",
+          "role": "Music",
+          "works": 24,
+          "avg_cqi": 7.9
+        },
+        {
+          "name": "Hiroyuki Hashimoto",
+          "role": "Director",
+          "works": 7,
+          "avg_cqi": 7.78
+        }
+      ],
+      "eb_expectation_t0": 7.82,
+      "radar_eb_raw": 7.68,
+      "risk_tier": "pedigree_verified"
+    },
+    {
+      "anilist_id": 220558,
+      "mal_id": 65613,
+      "en": "Koudo ni Hattatsu Shita Igaku wa Mahou to Kubetsu ga Tsukanai",
+      "jp": "高度に発達した医学は魔法と区別がつかない",
+      "format": "TV",
+      "popularity": 1582,
+      "genres": [
+        "Fantasy"
+      ],
+      "studio": "domerica",
+      "studio_works": 2,
+      "prequel": null,
+      "qualified_staff": [
+        {
+          "name": "Kazuya Ichikawa",
+          "role": "Director",
+          "works": 2,
+          "avg_cqi": 7.94
+        }
+      ],
+      "eb_expectation_t0": 7.79,
+      "radar_eb_raw": 7.61,
+      "risk_tier": "low_data"
+    },
+    {
+      "anilist_id": 219265,
+      "mal_id": 65300,
+      "en": "Shibatsuki Bukken",
+      "jp": "シバつき物件",
+      "format": "TV",
+      "popularity": 602,
+      "genres": [
+        "Comedy",
+        "Slice of Life",
+        "Supernatural"
+      ],
+      "studio": "TMS Entertainment",
+      "studio_works": 101,
+      "prequel": null,
+      "qualified_staff": [
+        {
+          "name": "Osamu Yamasaki",
+          "role": "Director",
+          "works": 11,
+          "avg_cqi": 7.78
+        }
+      ],
+      "eb_expectation_t0": 7.77,
+      "radar_eb_raw": 7.62,
+      "risk_tier": "pedigree_verified"
+    },
+    {
+      "anilist_id": 186057,
+      "mal_id": 60739,
+      "en": "Otome Game no Heroine de Saikyou Survival",
+      "jp": "乙女ゲームのヒロインで最強サバイバル",
+      "format": "TV",
+      "popularity": 2659,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "studio": "Seven",
+      "studio_works": 0,
+      "prequel": null,
+      "qualified_staff": [
+        {
+          "name": "Kouta Yamamoto",
+          "role": "Music",
+          "works": 9,
+          "avg_cqi": 8.04
+        },
+        {
+          "name": "Touko Machida",
+          "role": "Series Composition",
+          "works": 27,
+          "avg_cqi": 7.84
+        },
+        {
+          "name": "Shun Narita",
+          "role": "Music",
+          "works": 2,
+          "avg_cqi": 7.51
+        }
+      ],
+      "eb_expectation_t0": 7.76,
+      "radar_eb_raw": 7.6,
+      "risk_tier": "low_data"
+    },
+    {
+      "anilist_id": 217331,
+      "mal_id": 63129,
+      "en": "Tensei Shitara Slime Datta Ken 4th Season Part 3 & Part 4",
+      "jp": "転生したらスライムだった件 第4期 第3・4クール",
+      "format": "TV",
+      "popularity": 21933,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Fantasy"
+      ],
+      "studio": "Unknown",
+      "studio_works": 0,
+      "prequel": {
+        "en": "That Time I Got Reincarnated as a Slime Season 4",
+        "mal_id": 59970,
+        "cqi_rank": 7.796,
+        "mal_score": 8.21
+      },
+      "qualified_staff": [],
+      "eb_expectation_t0": 7.75,
+      "radar_eb_raw": 7.54,
+      "risk_tier": "sequel_proven"
+    },
+    {
+      "anilist_id": 212456,
+      "mal_id": 64235,
+      "en": "Omae, Tanuki ni Naranee ka?",
+      "jp": "お前、タヌキにならねーか？",
+      "format": "TV",
+      "popularity": 563,
+      "genres": [
+        "Drama",
+        "Supernatural"
+      ],
+      "studio": "Nippon Animation",
+      "studio_works": 56,
+      "prequel": null,
+      "qualified_staff": [
+        {
+          "name": "Minako Seki",
+          "role": "Music",
+          "works": 2,
+          "avg_cqi": 8.29
+        },
+        {
+          "name": "Jun Kamiya",
+          "role": "Director",
+          "works": 4,
+          "avg_cqi": 7.25
+        }
+      ],
+      "eb_expectation_t0": 7.72,
+      "radar_eb_raw": 7.64,
+      "risk_tier": "pedigree_verified"
+    },
+    {
+      "anilist_id": 179294,
+      "mal_id": 59266,
+      "en": "Watari Tori to Katatsumuri",
+      "jp": "渡り鳥とカタツムリ",
+      "format": "TV",
+      "popularity": 1124,
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Slice of Life"
+      ],
+      "studio": "Unknown",
+      "studio_works": 0,
+      "prequel": null,
+      "qualified_staff": [],
+      "eb_expectation_t0": 7.71,
+      "radar_eb_raw": 7.45,
+      "risk_tier": "low_data"
+    },
+    {
+      "anilist_id": 201388,
+      "mal_id": 62865,
+      "en": "Dark Gathering 2nd Season",
+      "jp": "ダークギャザリング 第2期",
+      "format": "TV",
+      "popularity": 7590,
+      "genres": [
+        "Adventure",
+        "Horror",
+        "Supernatural"
+      ],
+      "studio": "OLM",
+      "studio_works": 66,
+      "prequel": {
+        "en": "Dark Gathering",
+        "mal_id": 52505,
+        "cqi_rank": 7.722,
+        "mal_score": 7.84
+      },
+      "qualified_staff": [
+        {
+          "name": "Shigeru Murakoshi",
+          "role": "Series Composition",
+          "works": 5,
+          "avg_cqi": 7.9
+        },
+        {
+          "name": "Hiroshi Ikehata",
+          "role": "Director",
+          "works": 5,
+          "avg_cqi": 7.5
+        }
+      ],
+      "eb_expectation_t0": 7.7,
+      "radar_eb_raw": 7.59,
+      "risk_tier": "sequel_proven"
+    },
+    {
+      "anilist_id": 179981,
+      "mal_id": 59467,
+      "en": "The Wrong Way to Use Healing Magic Season 2",
+      "jp": "治癒魔法の間違った使い方 第2期",
+      "format": "TV",
+      "popularity": 25657,
+      "genres": [
+        "Action",
+        "Fantasy"
+      ],
+      "studio": "Unknown",
+      "studio_works": 0,
+      "prequel": {
+        "en": "The Wrong Way to Use Healing Magic",
+        "mal_id": 49613,
+        "cqi_rank": 7.427,
+        "mal_score": 7.53
+      },
+      "qualified_staff": [
+        {
+          "name": "Hitoshi Fujima",
+          "role": "Music",
+          "works": 10,
+          "avg_cqi": 7.9
+        },
+        {
+          "name": "Shougo Yasukawa",
+          "role": "Series Composition",
+          "works": 9,
+          "avg_cqi": 7.74
+        }
+      ],
+      "eb_expectation_t0": 7.64,
+      "radar_eb_raw": 7.51,
+      "risk_tier": "sequel_proven"
+    }
+  ]
+}

@@ -66,8 +66,32 @@ function renderQuickSearch(query) {
   }
 }
 
+async function renderWinterPulse() {
+  const el = document.getElementById('winterPulse');
+  if (!el) return;
+  try {
+    const res = await fetch('https://artemchik103.github.io/animetop/data/cron_health_digest.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const d = await res.json();
+    const w = d?.winter_2027 || {};
+    const cd = d?.countdown || {};
+    const rated = Number(w.rated_titles || 0);
+    const tracked = Number(w.radar_tracked || 0);
+    if (rated > 0) {
+      const leader = w.head_to_head_leader ? ` • leader: ${w.head_to_head_leader}` : '';
+      el.textContent = `Winter 2027 LIVE: ${rated}/${tracked} rated${leader}`;
+    } else {
+      const swDays = Number(cd.days_to_auto_switch ?? 0);
+      el.textContent = `Winter 2027: ${tracked} tracked • live switch T-${swDays}d (${cd.winter_2027_auto_switch_date || '2027-01-08'})`;
+    }
+  } catch {
+    el.textContent = 'Winter 2027: pre-season baselines frozen (SHA-256 verified).';
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   await renderStatus();
+  renderWinterPulse();
   const quickEl = document.getElementById('quickSearch');
   if (quickEl) {
     quickEl.addEventListener('input', () => renderQuickSearch(quickEl.value));

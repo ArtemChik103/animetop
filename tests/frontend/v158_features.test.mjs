@@ -26,12 +26,12 @@ test('v1.58.0: root serves EN, /ru/ serves RU, /en/* renders canonical RedirectS
   assert.match(layout, /hreflang="x-default"\s+href=\{alternates\.en/);
 
   const sw = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf-8');
-  assert.match(sw, /animetop-v1\.58\.0/);
+  assert.match(sw, /animetop-v1\.(5[89]|[6-9]\d)\.\d+/);
   assert.match(sw, /\.\/ru\//);
 
   const mf = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension/manifest.json'), 'utf-8'));
   const content = fs.readFileSync(path.join(ROOT, 'extension/content.js'), 'utf-8');
-  assert.equal(mf.version, '2.20.0');
+  assert.match(mf.version, /^2\.(2[0-9]|[3-9]\d)\.\d+$/);
   assert.match(content, /activeLang === 'ru' \? '\/ru' : ''/);
   assert.doesNotMatch(content, /\/en\/methodology/);
 });

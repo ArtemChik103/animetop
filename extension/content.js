@@ -450,7 +450,7 @@
     const srcInfo = cachedReadingLookup?.by_anime?.[String(malId)];
     if (srcInfo && document.body.contains(host)) {
       const sBox = document.createElement('a');
-      sBox.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}reading/${srcInfo.id}/`;
+      sBox.href = `${SITE_BASE}/${activeLang === 'ru' ? 'ru/' : ''}reading/${srcInfo.id}/`;
       sBox.target = '_blank';
       sBox.rel = 'noopener noreferrer';
       const diffTxt = Number(srcInfo.d || 0) < 0 ? `${Math.abs(Number(srcInfo.d)).toFixed(2)} higher` : `CQI ${Number(srcInfo.cqi).toFixed(2)}`;
@@ -661,7 +661,10 @@
     if (!container || container.querySelector('.animetop-cqi-meta-group')) return;
     const entry = resolved.entry || {};
     const isGem = Array.isArray(entry.b) && entry.b.includes('GEM');
-    const isLow = String(entry.ct || '').toLowerCase() === 'low';
+    const ctLow = String(entry.ct || '').toLowerCase();
+    const isLow = ctLow === 'low';
+    const isHigh = ctLow === 'high';
+    const srcInfo = cachedReadingLookup?.by_anime?.[String(resolved.malId)];
     const wrap = document.createElement('span');
     wrap.className = 'animetop-cqi-inline-chip animetop-cqi-meta-group';
     wrap.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-left:4px;vertical-align:middle;';
@@ -672,12 +675,32 @@
       gem.style.cssText = 'padding:1px 4px;border-radius:4px;font-size:9px;font-weight:800;background:rgba(16,185,129,0.22);color:#34d399;border:1px solid rgba(52,211,153,0.45);';
       wrap.appendChild(gem);
     }
-    if (isLow) {
+    if (isHigh) {
+      const hi = document.createElement('span');
+      hi.textContent = 'HIGH';
+      hi.title = 'High cross-platform confidence (multi-platform verified)';
+      hi.style.cssText = 'padding:1px 4px;border-radius:4px;font-size:9px;font-weight:800;background:rgba(16,185,129,0.14);color:#6ee7b7;border:1px solid rgba(16,185,129,0.38);';
+      wrap.appendChild(hi);
+    } else if (isLow) {
       const low = document.createElement('span');
       low.textContent = 'LOW';
       low.title = 'Low cross-platform confidence (few observed platforms)';
       low.style.cssText = 'padding:1px 4px;border-radius:4px;font-size:9px;font-weight:800;background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid rgba(251,191,36,0.45);';
       wrap.appendChild(low);
+    }
+    if (srcInfo && srcInfo.id) {
+      const srcLink = document.createElement('a');
+      srcLink.href = `${SITE_BASE}/${activeLang === 'ru' ? 'ru/' : ''}reading/${encodeURIComponent(String(srcInfo.id))}/`;
+      srcLink.target = '_blank';
+      srcLink.rel = 'noopener noreferrer';
+      const adVal = Number(srcInfo.d || 0);
+      srcLink.textContent = `SRC ${adVal >= 0 ? '+' : ''}${adVal.toFixed(1)}`;
+      srcLink.title = activeLang === 'ru'
+        ? `Первоисточник (${srcInfo.cat || 'manga'}): R-CQI ${Number(srcInfo.cqi || 0).toFixed(2)}, Δ адаптации ${adVal >= 0 ? '+' : ''}${adVal.toFixed(2)}`
+        : `Source (${srcInfo.cat || 'manga'}): R-CQI ${Number(srcInfo.cqi || 0).toFixed(2)}, adaptation Δ ${adVal >= 0 ? '+' : ''}${adVal.toFixed(2)}`;
+      srcLink.style.cssText = 'padding:1px 4px;border-radius:4px;font-size:9px;font-weight:700;text-decoration:none;background:rgba(245,158,11,0.16);color:#fcd34d;border:1px solid rgba(245,158,11,0.4);';
+      srcLink.addEventListener('click', (e) => e.stopPropagation());
+      wrap.appendChild(srcLink);
     }
     const cmp = document.createElement('a');
     cmp.href = `${SITE_BASE}/versus/?a=${encodeURIComponent(resolved.malId)}`;
@@ -1041,7 +1064,7 @@
         : `Адаптация Δ ${ad >= 0 ? '+' : ''}${ad.toFixed(2)} (${ad >= 0.05 ? 'Аниме ≥ Источник' : ad <= -0.05 ? 'Лучше читать' : 'Паритет'})`;
     }
     const link = document.createElement('a');
-    link.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}reading/${row.id}/`;
+    link.href = `${SITE_BASE}/${activeLang === 'ru' ? 'ru/' : ''}reading/${row.id}/`;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.textContent = activeLang === 'en' ? 'Open Reading Profile →' : 'Открыть профиль Reading →';
@@ -1049,7 +1072,7 @@
     const btnRow = document.createElement('div');
     btnRow.style.cssText = 'display:flex;gap:6px;margin-top:8px;align-items:center;';
     const addBtn = document.createElement('a');
-    addBtn.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}reading/${row.id}/?action=plan`;
+    addBtn.href = `${SITE_BASE}/${activeLang === 'ru' ? 'ru/' : ''}reading/${row.id}/?action=plan`;
     addBtn.target = '_blank';
     addBtn.rel = 'noopener noreferrer';
     addBtn.textContent = activeLang === 'en' ? '+ Reading List' : '+ В список чтения';
@@ -1133,7 +1156,7 @@
     meta.style.cssText = 'margin-top:3px;font-size:10px;color:#94a3b8;font-family:monospace;';
     meta.textContent = `${wRow.studio || 'Unknown'} • ${wRow.risk || 'tracked'}`;
     const lnk = document.createElement('a');
-    lnk.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}winter-2027/`;
+    lnk.href = `${SITE_BASE}/${activeLang === 'ru' ? 'ru/' : ''}winter-2027/`;
     lnk.target = '_blank';
     lnk.rel = 'noopener noreferrer';
     lnk.textContent = activeLang === 'en' ? 'Open Forecast vs Reality →' : 'Открыть трекер Зимы 2027 →';
@@ -1155,7 +1178,7 @@
     const isManga = /^\/manga\//i.test(location.pathname);
     const pill = document.createElement('a');
     pill.id = BIAS_PILL_ID;
-    pill.href = `${SITE_BASE}/${activeLang === 'en' ? 'en/' : ''}methodology/#sort-bias`;
+    pill.href = `${SITE_BASE}/${activeLang === 'ru' ? 'ru/' : ''}methodology/#sort-bias`;
     pill.target = '_blank';
     pill.rel = 'noopener noreferrer';
     pill.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:2147483641;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:10px;background:#1e1b4b;border:1px solid #f59e0b;color:#fde68a;font:700 11px/1.25 system-ui,-apple-system,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,0.45);';

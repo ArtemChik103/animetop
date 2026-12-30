@@ -66,11 +66,21 @@ def verify_frozen_baselines() -> Dict[str, Any]:
         f"spring_t0 LF sha mismatch: {actual_sp_lf} vs {s_eval.get('sha256')}"
     )
 
-    return {
+    out: Dict[str, Any] = {
         "winter_t0": {"sha256": t0["sha256"], "matched": True, "bytes": t0_path.stat().st_size, "note": "embedded + v2_t0 cross-link"},
         "winter_v2_t0": {"sha256": actual_v2_sha, "matched": True, "bytes": v2_t0_path.stat().st_size, "note": "canonical items recomputed"},
         "spring_t0": {"sha256": actual_sp_lf, "matched": True, "bytes": sp_t0_path.stat().st_size, "note": "LF file bytes recomputed"},
     }
+    su_t0_path = BASE_DIR / "data" / "summer_2027_predictions_t0.json"
+    su_eval_path = BASE_DIR / "public" / "data" / "summer_2027_eval_report.json"
+    if su_t0_path.exists() and su_eval_path.exists():
+        su_eval = json.loads(su_eval_path.read_text(encoding="utf-8"))
+        actual_su_lf = _lf_sha256(su_t0_path)
+        assert actual_su_lf == su_eval.get("sha256"), (
+            f"summer_t0 LF sha mismatch: {actual_su_lf} vs {su_eval.get('sha256')}"
+        )
+        out["summer_t0"] = {"sha256": actual_su_lf, "matched": True, "bytes": su_t0_path.stat().st_size, "note": "LF file bytes recomputed"}
+    return out
 
 
 def verify_ics(ics_path: Path) -> int:

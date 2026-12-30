@@ -1,0 +1,98 @@
+{
+  "schema": "bootstrap_ci_summary_v1",
+  "n_boot": 2000,
+  "seed_policy": "deterministic seeded percentile bootstrap (2.5%, 97.5%)",
+  "claims": {
+    "standalone_vs_sequel_delta_cqi_minus_mal": {
+      "n_a": 3181,
+      "n_b": 656,
+      "mean_a": 0.3631,
+      "mean_b": -0.1592,
+      "diff": 0.5223,
+      "ci95": [
+        0.4984,
+        0.5449
+      ],
+      "significant_95": true
+    },
+    "tv_vs_ona_delta_cqi_minus_mal": {
+      "n_a": 2651,
+      "n_b": 228,
+      "mean_a": 0.3241,
+      "mean_b": -0.0641,
+      "diff": 0.3882,
+      "ci95": [
+        0.3368,
+        0.4378
+      ],
+      "significant_95": true
+    },
+    "reading_to_anime_adaptation_delta": {
+      "n": 332,
+      "mean": -0.179,
+      "std": 0.3973,
+      "ci95": [
+        -0.2201,
+        -0.1329
+      ],
+      "significant_95": true
+    },
+    "reading_anilist_minus_bangumi": {
+      "n": 822,
+      "mean": 0.7215,
+      "std": 0.8369,
+      "ci95": [
+        0.6645,
+        0.7773
+      ],
+      "significant_95": true
+    },
+    "within_franchise_sequel_d_cqi": {
+      "n": 559,
+      "mean": -0.211,
+      "ci95": [
+        -0.246,
+        -0.177
+      ],
+      "source": "franchise_sequel_decay_report.json"
+    },
+    "within_franchise_sequel_d_cqi_ex_discount": {
+      "n": 559,
+      "mean": -0.136,
+      "ci95": [
+        -0.172,
+        -0.1
+      ],
+      "source": "franchise_sequel_decay_report.json"
+    },
+    "within_franchise_sequel_d_mal": {
+      "n": 559,
+      "mean": 0.078,
+      "ci95": [
+        0.046,
+        0.11
+      ],
+      "source": "franchise_sequel_decay_report.json"
+    },
+    "absa_animation_beta_on_ew_gap": {
+      "n": 1327,
+      "beta_std": -0.1503,
+      "ci95": [
+        -0.1871,
+        -0.1059
+      ],
+      "significant_95": true,
+      "source": "absa_impact_report.json"
+    },
+    "absa_animation_beta_on_delta_mal": {
+      "n": 1422,
+      "beta_std": -0.093,
+      "ci95": [
+        -0.119,
+        -0.0698
+      ],
+      "significant_95": true,
+      "source": "absa_impact_report.json"
+    }
+  }
+}

@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **152** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **158** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (82)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (87)
 
 | Script | Purpose |
 | --- | --- |
@@ -22,7 +22,9 @@ Auto-generated index of **152** top-level Python scripts. Regenerate with `pytho
 | `build_absa_impact_report.py` | Build ABSA 5D Aspect Impact Decomposition Report from strictly observed catalog data. |
 | `build_adaptation_2027_t0.py` | Pre-registered t0 Forecast for Winter & Spring 2027 Anime Adaptations |
 | `build_all_collections.py` | Master Build Script for AnimeTop All-Time Top-500, Multi-Season, Annual (2010-2026), |
+| `build_bootstrap_ci_report.py` | Consolidated Seeded Bootstrap 95% CI Audit for headline AnimeTop v1.57-v1.59 claims: |
 | `build_data_health_matrix.py` | Generates a per-collection Data Health & Coverage Matrix across all collections. |
+| `build_dataset_changelog.py` | Generate structured dataset changelog (`public/data/dataset_changelog.json` and `docs/DATASET_CHANGELOG.md`) |
 | `build_decade_inflation_report.py` | Compute decade-level score inflation across MAL, AniList, Bangumi, AniDB, Filmarks vs Honest CQI. |
 | `build_disagreement_explorer_data.py` | Build compact JSON payload for lazy-loaded DisagreementExplorer.svelte (cuts ~1.29 MB inline HTML from /lab/). |
 | `build_franchise_sequel_decay_report.py` | Build Within-Franchise Sequel Decay Report (1960-2026) from strictly observed catalog data. |
@@ -55,15 +57,16 @@ Auto-generated index of **152** top-level Python scripts. Regenerate with `pytho
 | `fetch_filmarks_cache.py` | Polite, resumable Filmarks (filmarks.com) anime score fetcher. |
 | `fetch_mal_manga_reviews_direct.py` | Polite, resumable direct fetcher for public MyAnimeList MANGA/LN/Manhwa/Manhua reviews. |
 | `fetch_mal_reviews_direct.py` | Polite, resumable direct fetcher for public MyAnimeList anime reviews. |
-| `fetch_reading_catalog.py` | Polite multi-platform fetcher & builder for Honest CQI — Reading Edition: |
 | `fetch_ru_titles_cache.py` | Polite batch fetcher for canonical Russian anime titles from Shikimori REST API. |
 | `fetch_season_candidates.py` | Zero-touch seasonal candidate generator via AniList GraphQL. |
 | `fetch_winter_2027_live.py` | Read-only live checkpoint collector for Winter 2027 (starts 2027-01-15). |
 | `fetch_winter_2027_radar.py` | Fetch Winter 2027 upcoming anime slate from live AniList GraphQL (read-only, polite single batch) |
 | `freeze_retro_2026_final.py` | Freeze the official End-of-Year 2026 Final Snapshot (`public/data/retro_2026_final_snapshot.json`) |
 | `freeze_spring_2027_t0.py` | Freeze immutable Spring 2027 pre-season t=0 forecast from public/data/spring_2027_radar.json. |
+| `freeze_summer_2027_t0.py` | Freeze immutable Summer 2027 pre-season t=0 forecast from public/data/summer_2027_radar.json. |
 | `generate_og_cards.py` | Generate 1200x630 OpenGraph JPEG cards into dist/og/ (never bloats git). |
 | `generate_pr_summary.py` | Generate a concise Markdown diff summary for automated refresh-data.yml Pull Requests. |
+| `generate_scripts_index.py` | Generate docs/SCRIPTS_INDEX.md categorizing every script in scripts/. |
 | `generate_svg_badges.py` | Generates compact, self-contained embeddable SVG badges (`public/badge/<mal_id>.svg`) |
 | `merge_reading_bangumi_scores.py` | Merge newly cached Bangumi scores from data/reading_raw_cache.json into reading_catalog.json without dropping  |
 | `package_extension.py` | Package extension/ into Chrome/Edge/Brave AND Firefox MV3 ZIP archives. |
@@ -73,7 +76,9 @@ Auto-generated index of **152** top-level Python scripts. Regenerate with `pytho
 | `run_arbitration_slice_audit.py` | Slice validity audit: compare 2M mean vs 3M median vs arbiter inside high-dispute genres/decades. |
 | `run_conformal_calibration_audit.py` | 5-fold out-of-fold Split-Conformal & Parametric CI Calibration Audit. |
 | `run_eb_vs_curator_audit.py` | Promotion Stress-Test Audit: Should East-blind 2D EB-Shrink (eb_2d_log_neff, k=16) |
+| `run_era_calibration_stability.py` | Era Calibration Stability Audit: tests whether Honest CQI calibration holds consistently across |
 | `run_llm_disagreement_root_cause.py` | Root-cause audit of Qwen vs Gemini blind ABSA disagreement across BOTH corpora: |
+| `run_lopo_ablation.py` | Leave-One-Platform-Out (LOPO) Ablation Audit for Honest CQI (Anime & Reading Edition). |
 | `run_oot_ablation.py` | Run Out-of-Time validation and module ablation study, saving report to data/oot_ablation_report.json. |
 | `run_reaction_cqi_ablation.py` | Full CQI pipeline out-of-fold ablation for MAL 7-bucket reaction weighting schemes. |
 | `run_reading_absa_affine_audit.py` | 5-fold cross-validated affine vs mean-shift calibration audit for Reading Edition |
@@ -106,7 +111,7 @@ Auto-generated index of **152** top-level Python scripts. Regenerate with `pytho
 | `run_reading_bangumi_impact_audit.py` | Audit the real before-vs-after impact of merging +271 Bangumi ratings into Reading Edition |
 | `verify_winter_2027_readiness.py` | Pre-flight readiness guard for Winter 2027 (starts 2027-01-15) and Spring 2027 pre-registered baselines. |
 
-## Backfill, Scraping & LLM Pipelines (34)
+## Backfill, Scraping & LLM Pipelines (36)
 
 | Script | Purpose |
 | --- | --- |
@@ -134,9 +139,11 @@ Auto-generated index of **152** top-level Python scripts. Regenerate with `pytho
 | `fetch_reading_authors_anilist.py` | Polite AniList GraphQL author/artist fetcher for Reading Edition (type: MANGA). |
 | `fetch_reading_authors_multi.py` | Polite multi-source author/artist backfill for Reading Edition titles missing from |
 | `fetch_reading_bangumi_reviews.py` | Polite, resumable fetcher for real Bangumi reader comments (and review titles) |
+| `fetch_reading_catalog.py` | Polite multi-platform fetcher & builder for Honest CQI — Reading Edition: |
 | `fetch_reading_mal_newest_capped.py` | Polite direct fetcher for MAL `sort=newest` reviews strictly on the capped (==20) |
 | `fetch_reading_reviews_anilist.py` | Polite AniList GraphQL review fetcher for Reading Edition (type: MANGA). |
 | `fetch_spring_2027_radar.py` | Fetch Spring 2027 upcoming anime slate from live AniList GraphQL (read-only, single polite batch) |
+| `fetch_summer_2027_radar.py` | Fetch Summer 2027 upcoming anime slate from live AniList GraphQL (read-only, single polite batch) |
 | `fetch_web_novels_shiki.py` | Augments Reading Edition with real novel / web-novel records from Shikimori /api/ranobe |
 | `fetch_year_candidates.py` | Reusable annual candidate pool fetcher via AniList GraphQL -> data/candidates/candidates_{year}_year.json. |
 | `retry_gemini_null_absa.py` | Targeted Gemini 3.5 Flash Lite recovery for: |
@@ -145,7 +152,7 @@ Auto-generated index of **152** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (24)
+## Build, Packaging, Export & Utilities (23)
 
 | Script | Purpose |
 | --- | --- |
@@ -162,7 +169,6 @@ Auto-generated index of **152** top-level Python scripts. Regenerate with `pytho
 | `extend_all_time_pool.py` | Extends data/candidates/candidates_all_time.json beyond 410 entries (toward 550+ verified |
 | `fix_rounded_mal_scores.py` | Fixes rounded AniList integer scores masquerading as mal_score in annual candidate pools |
 | `fix_unknown_studios.py` | Backfills missing / 'Unknown' anime studio metadata from authentic AniList GraphQL |
-| `generate_scripts_index.py` | Generate docs/SCRIPTS_INDEX.md categorizing every script in scripts/. |
 | `generate_store_assets.py` | Generate Chrome Web Store / Firefox AMO branding assets into docs/store/: |
 | `optimize_dist_posters.py` | Link active dist/posters/*.webp straight from committed public/posters/*.webp (zero re-encoding). |
 | `pilot_reading_bangumi_reviews.py` | Polite, bounded pilot probing Bangumi (api.bgm.tv / bgm.tv) for real reader comments |
