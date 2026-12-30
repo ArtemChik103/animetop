@@ -462,17 +462,30 @@ def main(argv: Optional[List[str]] = None) -> None:
             print(f"[WARN] Unknown --ids ignored: {', '.join(unknown)}")
         print(f"Incremental rebuild: {len(active_specs)} collection(s) to build, {reused_count} reused.")
 
-    # Bypass the Python GIL across independent collections via ProcessPoolExecutor.
-    max_workers = max(1, min(int(args.workers), len(active_specs))) if active_specs else 1
-    if max_workers > 1 and len(active_specs) > 1:
+    # Split heavy giant pools (all-time, era-*) to run in main process with item-level ProcessPoolExecutor,
+    # avoiding nested daemonic pools while saturating all cores on the 10k-candidate all-time straggler.
+    heavy_ids = {"all-time", "era-2010s", "era-2000s", "era-classic"}
+    small_specs = [ws for ws in active_specs if ws[0]["id"] not in heavy_ids]
+    heavy_specs = [
+        (ws[0], ws[1], ws[2], ws[3], ws[4], max(1, int(args.workers)))
+        for ws in active_specs
+        if ws[0]["id"] in heavy_ids
+    ]
+
+    max_workers = max(1, min(int(args.workers), len(small_specs) if small_specs else 1))
+    if max_workers > 1 and len(small_specs) > 1:
         with concurrent.futures.ProcessPoolExecutor(max_workers=max_workers) as pool:
-            for res in pool.map(_process_single_collection_worker, active_specs):
+            for res in pool.map(_process_single_collection_worker, small_specs):
                 results_by_id[res["id"]] = res
     else:
-        max_workers = 1
-        for ws in active_specs:
+        for ws in small_specs:
             res = _process_single_collection_worker(ws)
             results_by_id[res["id"]] = res
+
+    for ws in heavy_specs:
+        res = _process_single_collection_worker(ws)
+        results_by_id[res["id"]] = res
+    max_workers = max(1, int(args.workers))
     manifest = [results_by_id[ws[0]["id"]] for ws in worker_specs]
 
     enriched_pool_by_id = _propagate_eastern_votes(worker_specs, data_coll_dir, public_coll_dir)

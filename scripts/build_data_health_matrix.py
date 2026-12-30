@@ -84,7 +84,8 @@ def main() -> None:
         c_cnt = cand_counts.get(cid)
         c_ratio = round(c_cnt / n, 2) if (c_cnt is not None and n > 0) else None
         is_sparse_pre80 = cid.endswith("-year") and cid[:4].isdigit() and int(cid[:4]) < 1980
-        universe_capped = cid.endswith("-year") and cid[:4].isdigit() and int(cid[:4]) <= 2000
+        # Pre-2006 annual pools are empirically capped on AniList at pop >= 500 (2001-2005 return 178-237 scored titles via 10+10 startDate pages).
+        universe_capped = cid.endswith("-year") and cid[:4].isdigit() and int(cid[:4]) <= 2005
         low_cand_warn = bool(c_ratio is not None and c_ratio < 3.0 and not is_sparse_pre80)
         if low_cand_warn:
             under_3x.append({"id": cid, "n": len(items), "cands": c_cnt, "ratio": c_ratio, "universe_capped": universe_capped})

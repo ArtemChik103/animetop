@@ -11,8 +11,8 @@
   "train_mean_drift": -0.268,
   "oot_metrics": {
     "ridge_rmse": 0.8869,
-    "ridge_mae": 0.6755,
-    "ridge_spearman_rho": 0.3774,
+    "ridge_mae": 0.6754,
+    "ridge_spearman_rho": 0.3773,
     "zero_baseline_rmse": 0.9898,
     "const_mean_rmse": 1.0164,
     "rmse_gain_vs_zero": 0.1029,
@@ -23,10 +23,10 @@
     "centered_spearman_rho": 0.3914
   },
   "coefficients": {
-    "intercept": -0.1543,
+    "intercept": -0.1542,
     "launch_minus_mean": -0.3921,
     "log_members": 0.1442,
-    "east_minus_west_z": -0.1513,
+    "east_minus_west_z": -0.1514,
     "is_movie": 0.0,
     "is_sequel": 0.0188,
     "is_high_hype_genre": -0.0999,
@@ -75,7 +75,7 @@
     "pct_dropped": 0.35,
     "sort_confounding_note": "Excluded from primary fit/OOT because full_aggregated_reviews mixes early sort=suggested reviews (contrarian ~5.2-6.0) with 2026 sort=newest reviews (~7.3-8.5), inducing an artificial positive raw jump on 2020-2024 releases."
   },
-  "recent_forecasts_count": 338,
+  "recent_forecasts_count": 339,
   "top_decay_risk": [
     {
       "mal_id": "62717",
@@ -143,7 +143,7 @@
       "ru": "За гранью времени",
       "year": 2026,
       "current_mal": 8.46,
-      "cqi_rank": 8.093,
+      "cqi_rank": 8.092,
       "predicted_2y_drift": -0.477,
       "band": "decay_risk"
     },
@@ -153,7 +153,7 @@
       "ru": "Меч грядущего 2",
       "year": 2026,
       "current_mal": 8.12,
-      "cqi_rank": 7.944,
+      "cqi_rank": 7.941,
       "predicted_2y_drift": -0.458,
       "band": "decay_risk"
     },
@@ -205,7 +205,7 @@
       "ru": "Полуночный мотив сердца",
       "year": 2026,
       "current_mal": 7.34,
-      "cqi_rank": 7.114,
+      "cqi_rank": 7.117,
       "predicted_2y_drift": 0.172,
       "band": "stable"
     },
@@ -255,7 +255,7 @@
       "ru": "Жизнь с моей сводной сестрой",
       "year": 2024,
       "current_mal": 7.32,
-      "cqi_rank": 7.608,
+      "cqi_rank": 7.605,
       "predicted_2y_drift": 0.13,
       "band": "stable"
     },
@@ -305,7 +305,7 @@
       "ru": "Cherry Magic! Thirty Years of Virginity Can Make You a Wizard?!",
       "year": 2024,
       "current_mal": 7.64,
-      "cqi_rank": 7.455,
+      "cqi_rank": 7.459,
       "predicted_2y_drift": 0.111,
       "band": "stable"
     },
@@ -370,11 +370,11 @@
       "band": "decay_risk"
     },
     "61469": {
-      "drift": -0.421,
+      "drift": -0.42,
       "band": "decay_risk"
     },
     "52684": {
-      "drift": -0.421,
+      "drift": -0.42,
       "band": "decay_risk"
     },
     "60420": {
@@ -398,7 +398,7 @@
       "band": "decay_risk"
     },
     "53223": {
-      "drift": -0.393,
+      "drift": -0.392,
       "band": "decay_risk"
     },
     "56215": {
@@ -410,7 +410,7 @@
       "band": "decay_risk"
     },
     "59306": {
-      "drift": -0.377,
+      "drift": -0.376,
       "band": "decay_risk"
     },
     "60568": {
@@ -458,7 +458,7 @@
       "band": "decay_risk"
     },
     "55772": {
-      "drift": -0.33,
+      "drift": -0.329,
       "band": "decay_risk"
     },
     "60191": {
@@ -483,6 +483,10 @@
     },
     "60597": {
       "drift": -0.299,
+      "band": "decay_risk"
+    },
+    "62248": {
+      "drift": -0.297,
       "band": "decay_risk"
     },
     "57555": {
@@ -530,11 +534,11 @@
       "band": "decay_risk"
     },
     "61316": {
-      "drift": -0.28,
+      "drift": -0.279,
       "band": "decay_risk"
     },
     "60636": {
-      "drift": -0.28,
+      "drift": -0.279,
       "band": "decay_risk"
     },
     "63011": {
@@ -554,7 +558,7 @@
       "band": "decay_risk"
     },
     "39894": {
-      "drift": -0.272,
+      "drift": -0.271,
       "band": "decay_risk"
     },
     "61903": {
@@ -577,16 +581,16 @@
       "drift": -0.267,
       "band": "decay_risk"
     },
-    "57647": {
-      "drift": -0.265,
-      "band": "decay_risk"
-    },
     "56784": {
       "drift": -0.265,
       "band": "decay_risk"
     },
+    "57647": {
+      "drift": -0.264,
+      "band": "decay_risk"
+    },
     "62582": {
-      "drift": -0.261,
+      "drift": -0.26,
       "band": "decay_risk"
     },
     "10171099": {
@@ -613,12 +617,12 @@
       "drift": -0.257,
       "band": "decay_risk"
     },
-    "61322": {
+    "59192": {
       "drift": -0.256,
       "band": "decay_risk"
     },
-    "59192": {
-      "drift": -0.256,
+    "61322": {
+      "drift": -0.255,
       "band": "decay_risk"
     },
     "59807": {
@@ -645,15 +649,11 @@
       "drift": -0.248,
       "band": "stable"
     },
-    "61603": {
-      "drift": -0.245,
+    "38716": {
+      "drift": -0.243,
       "band": "stable"
     },
     "55830": {
-      "drift": -0.244,
-      "band": "stable"
-    },
-    "38716": {
       "drift": -0.243,
       "band": "stable"
     },
@@ -701,6 +701,10 @@
       "drift": -0.23,
       "band": "stable"
     },
+    "61603": {
+      "drift": -0.23,
+      "band": "stable"
+    },
     "10182241": {
       "drift": -0.228,
       "band": "stable"
@@ -722,7 +726,7 @@
       "band": "stable"
     },
     "63125": {
-      "drift": -0.22,
+      "drift": -0.219,
       "band": "stable"
     },
     "58517": {
@@ -734,6 +738,10 @@
       "band": "stable"
     },
     "58919": {
+      "drift": -0.215,
+      "band": "stable"
+    },
+    "63801": {
       "drift": -0.215,
       "band": "stable"
     },
@@ -774,7 +782,7 @@
       "band": "stable"
     },
     "62973": {
-      "drift": -0.208,
+      "drift": -0.207,
       "band": "stable"
     },
     "51122": {
@@ -785,16 +793,16 @@
       "drift": -0.205,
       "band": "stable"
     },
-    "57592": {
-      "drift": -0.205,
-      "band": "stable"
-    },
     "62568": {
       "drift": -0.205,
       "band": "stable"
     },
+    "57592": {
+      "drift": -0.204,
+      "band": "stable"
+    },
     "51039": {
-      "drift": -0.205,
+      "drift": -0.204,
       "band": "stable"
     },
     "59791": {
@@ -949,10 +957,6 @@
       "drift": -0.168,
       "band": "stable"
     },
-    "63801": {
-      "drift": -0.168,
-      "band": "stable"
-    },
     "62936": {
       "drift": -0.167,
       "band": "stable"
@@ -962,7 +966,7 @@
       "band": "stable"
     },
     "10187225": {
-      "drift": -0.167,
+      "drift": -0.166,
       "band": "stable"
     },
     "59828": {
@@ -974,18 +978,18 @@
       "band": "stable"
     },
     "60489": {
-      "drift": -0.164,
+      "drift": -0.163,
       "band": "stable"
     },
     "59226": {
       "drift": -0.163,
       "band": "stable"
     },
-    "61048": {
-      "drift": -0.162,
+    "59898": {
+      "drift": -0.161,
       "band": "stable"
     },
-    "59898": {
+    "61048": {
       "drift": -0.161,
       "band": "stable"
     },
@@ -1033,16 +1037,16 @@
       "drift": -0.147,
       "band": "stable"
     },
+    "59970": {
+      "drift": -0.144,
+      "band": "stable"
+    },
     "56009": {
-      "drift": -0.145,
+      "drift": -0.144,
       "band": "stable"
     },
     "52215": {
-      "drift": -0.144,
-      "band": "stable"
-    },
-    "59970": {
-      "drift": -0.144,
+      "drift": -0.143,
       "band": "stable"
     },
     "63042": {
@@ -1093,12 +1097,12 @@
       "drift": -0.128,
       "band": "stable"
     },
-    "53410": {
+    "57554": {
       "drift": -0.128,
       "band": "stable"
     },
-    "57554": {
-      "drift": -0.128,
+    "53410": {
+      "drift": -0.127,
       "band": "stable"
     },
     "63396": {
@@ -1129,12 +1133,16 @@
       "drift": -0.121,
       "band": "stable"
     },
-    "62419": {
+    "65323": {
       "drift": -0.12,
       "band": "stable"
     },
     "55748": {
       "drift": -0.12,
+      "band": "stable"
+    },
+    "62419": {
+      "drift": -0.119,
       "band": "stable"
     },
     "58749": {
@@ -1153,16 +1161,16 @@
       "drift": -0.112,
       "band": "stable"
     },
-    "61274": {
-      "drift": -0.112,
-      "band": "stable"
-    },
     "60572": {
       "drift": -0.112,
       "band": "stable"
     },
     "59497": {
       "drift": -0.112,
+      "band": "stable"
+    },
+    "61274": {
+      "drift": -0.111,
       "band": "stable"
     },
     "62421": {
@@ -1177,11 +1185,11 @@
       "drift": -0.108,
       "band": "stable"
     },
-    "59662": {
-      "drift": -0.108,
+    "61511": {
+      "drift": -0.107,
       "band": "stable"
     },
-    "61511": {
+    "59662": {
       "drift": -0.107,
       "band": "stable"
     },
@@ -1214,11 +1222,11 @@
       "band": "stable"
     },
     "62051": {
-      "drift": -0.101,
+      "drift": -0.1,
       "band": "stable"
     },
     "57181": {
-      "drift": -0.1,
+      "drift": -0.099,
       "band": "stable"
     },
     "57524": {
@@ -1285,10 +1293,6 @@
       "drift": -0.08,
       "band": "stable"
     },
-    "55855": {
-      "drift": -0.079,
-      "band": "stable"
-    },
     "62076": {
       "drift": -0.078,
       "band": "stable"
@@ -1309,11 +1313,11 @@
       "drift": -0.078,
       "band": "stable"
     },
-    "60334": {
-      "drift": -0.077,
+    "55855": {
+      "drift": -0.078,
       "band": "stable"
     },
-    "39168": {
+    "60334": {
       "drift": -0.077,
       "band": "stable"
     },
@@ -1378,7 +1382,7 @@
       "band": "stable"
     },
     "60285": {
-      "drift": -0.05,
+      "drift": -0.049,
       "band": "stable"
     },
     "61126": {
@@ -1442,7 +1446,7 @@
       "band": "stable"
     },
     "57025": {
-      "drift": -0.019,
+      "drift": -0.02,
       "band": "stable"
     },
     "64266": {
@@ -1513,11 +1517,11 @@
       "drift": 0.026,
       "band": "stable"
     },
-    "59177": {
-      "drift": 0.026,
+    "46488": {
+      "drift": 0.027,
       "band": "stable"
     },
-    "46488": {
+    "59177": {
       "drift": 0.027,
       "band": "stable"
     },
@@ -1589,12 +1593,12 @@
       "drift": 0.069,
       "band": "stable"
     },
-    "59207": {
+    "53865": {
       "drift": 0.071,
       "band": "stable"
     },
-    "53865": {
-      "drift": 0.071,
+    "59207": {
+      "drift": 0.072,
       "band": "stable"
     },
     "53516": {
@@ -1606,7 +1610,7 @@
       "band": "stable"
     },
     "53580": {
-      "drift": 0.077,
+      "drift": 0.078,
       "band": "stable"
     },
     "60223": {

@@ -1,0 +1,259 @@
+{
+  "schema": "reading_format_calibration_v1",
+  "generated_at": "2026-12-31",
+  "n_boot": 2000,
+  "total_titles": 1024,
+  "overall_al_minus_bgm": {
+    "n": 822,
+    "mean": 0.7215,
+    "std": 0.8374,
+    "ci95": [
+      0.662,
+      0.7809
+    ]
+  },
+  "overall_adaptation_delta": {
+    "n": 332,
+    "mean": -0.179,
+    "std": 0.3979,
+    "ci95": [
+      -0.2235,
+      -0.1373
+    ]
+  },
+  "formats": [
+    {
+      "format": "manga",
+      "origin": "JP",
+      "n": 340,
+      "multi_platform_pct": 100.0,
+      "avg_observed_platforms": 3.7,
+      "conf_counts": {
+        "high": 324,
+        "medium": 16,
+        "low": 0
+      },
+      "cqi_mean": 8.337,
+      "al_minus_bgm": {
+        "n": 324,
+        "mean": 0.3725,
+        "std": 0.6352,
+        "ci95": [
+          0.3019,
+          0.4438
+        ]
+      },
+      "al_minus_shiki": {
+        "n": 307,
+        "mean": -0.1568,
+        "std": 0.1378,
+        "ci95": [
+          -0.1729,
+          -0.142
+        ]
+      },
+      "al_minus_mdex": {
+        "n": 286,
+        "mean": -0.7274,
+        "std": 0.3292,
+        "ci95": [
+          -0.7661,
+          -0.6884
+        ]
+      },
+      "adaptation_delta": {
+        "n": 207,
+        "mean": -0.2081,
+        "std": 0.4132,
+        "ci95": [
+          -0.2658,
+          -0.1491
+        ]
+      }
+    },
+    {
+      "format": "light_novel",
+      "origin": "JP",
+      "n": 200,
+      "multi_platform_pct": 99.5,
+      "avg_observed_platforms": 2.73,
+      "conf_counts": {
+        "high": 146,
+        "medium": 53,
+        "low": 1
+      },
+      "cqi_mean": 8.123,
+      "al_minus_bgm": {
+        "n": 191,
+        "mean": 0.8503,
+        "std": 0.725,
+        "ci95": [
+          0.7513,
+          0.9508
+        ]
+      },
+      "al_minus_shiki": {
+        "n": 154,
+        "mean": -0.1401,
+        "std": 0.1977,
+        "ci95": [
+          -0.1703,
+          -0.1074
+        ]
+      },
+      "al_minus_mdex": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "ci95": null
+      },
+      "adaptation_delta": {
+        "n": 106,
+        "mean": -0.1297,
+        "std": 0.3409,
+        "ci95": [
+          -0.1929,
+          -0.0654
+        ]
+      }
+    },
+    {
+      "format": "manhwa",
+      "origin": "KR",
+      "n": 200,
+      "multi_platform_pct": 89.0,
+      "avg_observed_platforms": 3.21,
+      "conf_counts": {
+        "high": 150,
+        "medium": 28,
+        "low": 22
+      },
+      "cqi_mean": 8.051,
+      "al_minus_bgm": {
+        "n": 150,
+        "mean": 1.2167,
+        "std": 0.8143,
+        "ci95": [
+          1.0793,
+          1.3487
+        ]
+      },
+      "al_minus_shiki": {
+        "n": 129,
+        "mean": -0.0453,
+        "std": 0.1332,
+        "ci95": [
+          -0.0681,
+          -0.0209
+        ]
+      },
+      "al_minus_mdex": {
+        "n": 164,
+        "mean": -0.7759,
+        "std": 0.3253,
+        "ci95": [
+          -0.8237,
+          -0.727
+        ]
+      },
+      "adaptation_delta": {
+        "n": 4,
+        "mean": -0.4718,
+        "std": 0.1502,
+        "ci95": [
+          -0.588,
+          -0.3277
+        ]
+      }
+    },
+    {
+      "format": "manhua",
+      "origin": "CN",
+      "n": 200,
+      "multi_platform_pct": 97.0,
+      "avg_observed_platforms": 2.83,
+      "conf_counts": {
+        "high": 139,
+        "medium": 55,
+        "low": 6
+      },
+      "cqi_mean": 7.372,
+      "al_minus_bgm": {
+        "n": 157,
+        "mean": 0.8121,
+        "std": 1.0316,
+        "ci95": [
+          0.6586,
+          0.9707
+        ]
+      },
+      "al_minus_shiki": {
+        "n": 40,
+        "mean": -0.2415,
+        "std": 0.2119,
+        "ci95": [
+          -0.3098,
+          -0.1738
+        ]
+      },
+      "al_minus_mdex": {
+        "n": 168,
+        "mean": -1.0886,
+        "std": 0.4955,
+        "ci95": [
+          -1.161,
+          -1.0126
+        ]
+      },
+      "adaptation_delta": {
+        "n": 2,
+        "mean": 0.09,
+        "std": 0.1202,
+        "ci95": [
+          0.09,
+          0.09
+        ]
+      }
+    },
+    {
+      "format": "web_novel",
+      "origin": "Multi (JP/KR/CN)",
+      "n": 84,
+      "multi_platform_pct": 89.3,
+      "avg_observed_platforms": 1.89,
+      "conf_counts": {
+        "high": 0,
+        "medium": 71,
+        "low": 13
+      },
+      "cqi_mean": 8.067,
+      "al_minus_bgm": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "ci95": null
+      },
+      "al_minus_shiki": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "ci95": null
+      },
+      "al_minus_mdex": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "ci95": null
+      },
+      "adaptation_delta": {
+        "n": 13,
+        "mean": -0.0689,
+        "std": 0.567,
+        "ci95": [
+          -0.3563,
+          0.2432
+        ]
+      }
+    }
+  ]
+}

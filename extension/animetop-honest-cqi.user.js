@@ -2,8 +2,8 @@
 // @name         AnimeTop — Honest CQI Overlay
 // @name:ru      AnimeTop — Honest CQI (честный рейтинг аниме и манги)
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.21.0
-// @description  Honest CQI v2.21 overlay: safe DOM rendering (0 innerHTML), HIGH/LOW confidence & SRC adaptation pills, Winter 2027 Live pulse, EN-default links.
+// @version      2.22.0
+// @description  Honest CQI v2.22 overlay: safe DOM rendering (0 innerHTML), HIGH/LOW confidence, SEQ/ERA & SRC pills, Winter/Fall 2027 radar, EN-default links.
 // @description:ru Оценки Honest CQI, 5D-разбор отзывов, метка Bangumi ZH (+0.555), прогноз на 2–4 года и предупреждение Sort Bias на MAL, Shikimori, AniList, Bangumi, AniDB, Filmarks, MangaDex, RanobeDB и NovelUpdates.
 // @author       pechkurofff
 // @license      MIT
@@ -374,6 +374,13 @@
     if (ctRaw === 'high') basePills.push(mkEl('span', { class: 'pill conf-hi', text: 'HIGH CONF' }));
     else if (ctRaw === 'low') basePills.push(mkEl('span', { class: 'pill conf-lo', text: 'LOW CONF' }));
     else if (ctRaw === 'medium') basePills.push(mkEl('span', { class: 'pill conf-md', text: 'MED CONF' }));
+
+    const yrNum = Number(detail?.year || entry.y || 0);
+    if (yrNum >= 1960 && yrNum <= 2026) {
+      const eraLbl = yrNum < 2001 ? 'PRE-2001 +0.50' : yrNum <= 2009 ? '2001–09 +0.37' : yrNum <= 2019 ? '2010–19 +0.21' : '2020–26 −0.14';
+      const eraTip = `Era calibration cohort mean (Honest CQI − MAL) across 3,837 titles`;
+      basePills.push(mkEl('span', { class: `pill ${yrNum >= 2020 ? 'cn' : 'zg'}`, title: eraTip, text: eraLbl }));
+    }
 
     const badges = Array.isArray(entry.b) ? entry.b : [];
     for (const b of badges) {

@@ -322,6 +322,13 @@
     else if (ctRaw === 'low') basePills.push(mkEl('span', { class: 'pill conf-lo', text: 'LOW CONF' }));
     else if (ctRaw === 'medium') basePills.push(mkEl('span', { class: 'pill conf-md', text: 'MED CONF' }));
 
+    const yrNum = Number(detail?.year || entry.y || 0);
+    if (yrNum >= 1960 && yrNum <= 2026) {
+      const eraLbl = yrNum < 2001 ? 'PRE-2001 +0.50' : yrNum <= 2009 ? '2001–09 +0.37' : yrNum <= 2019 ? '2010–19 +0.21' : '2020–26 −0.14';
+      const eraTip = `Era calibration cohort mean (Honest CQI − MAL) across 3,837 titles`;
+      basePills.push(mkEl('span', { class: `pill ${yrNum >= 2020 ? 'cn' : 'zg'}`, title: eraTip, text: eraLbl }));
+    }
+
     const badges = Array.isArray(entry.b) ? entry.b : [];
     for (const b of badges) {
       basePills.push(mkEl('span', { class: `pill ${b === 'GEM' ? 'gem' : 'cn'}`, text: b === 'GEM' ? 'HIDDEN GEM' : 'DONGHUA' }));

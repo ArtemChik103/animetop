@@ -4,38 +4,38 @@
   "paired_sequels_count": 561,
   "overall_paired": {
     "n_pairs": 561,
-    "mean_d_cqi": -0.211,
+    "mean_d_cqi": -0.209,
     "d_cqi_ci95": [
-      -0.244,
-      -0.175
+      -0.243,
+      -0.173
     ],
     "mean_funnel_discount": 0.075,
-    "mean_d_cqi_ex_discount": -0.136,
+    "mean_d_cqi_ex_discount": -0.134,
     "d_cqi_ex_discount_ci95": [
-      -0.171,
-      -0.099
+      -0.172,
+      -0.1
     ],
     "mean_d_mal": 0.078,
     "d_mal_ci95": [
-      0.045,
-      0.113
+      0.043,
+      0.112
     ],
-    "mean_d_bias": -0.289,
+    "mean_d_bias": -0.287,
     "d_bias_ci95": [
-      -0.309,
-      -0.27
+      -0.307,
+      -0.268
     ],
-    "pct_beat_root_cqi": 31.7,
+    "pct_beat_root_cqi": 31.9,
     "pct_beat_root_mal": 61.7
   },
   "by_step": [
     {
       "step": "S2 (d=1)",
       "n_pairs": 213,
-      "mean_d_cqi": -0.133,
+      "mean_d_cqi": -0.134,
       "d_cqi_ci95": [
-        -0.191,
-        -0.081
+        -0.192,
+        -0.079
       ],
       "mean_funnel_discount": 0.053,
       "mean_d_cqi_ex_discount": -0.08,
@@ -45,20 +45,20 @@
       ],
       "mean_d_mal": 0.091,
       "d_mal_ci95": [
-        0.043,
-        0.14
+        0.041,
+        0.141
       ],
       "mean_d_bias": -0.224,
       "d_bias_ci95": [
         -0.25,
-        -0.196
+        -0.195
       ],
       "mean_d_ew": -0.171,
       "mean_d_ret": 5.61,
       "median_mem_ratio": 0.412,
       "pct_beat_root_cqi": 40.8,
       "pct_beat_root_mal": 65.3,
-      "abs_root_cqi_mean": 8.127,
+      "abs_root_cqi_mean": 8.126,
       "abs_seq_cqi_mean": 7.993,
       "abs_root_mal_mean": 8.042,
       "abs_seq_mal_mean": 8.133
@@ -66,79 +66,79 @@
     {
       "step": "S3 (d=2)",
       "n_pairs": 129,
-      "mean_d_cqi": -0.201,
+      "mean_d_cqi": -0.197,
       "d_cqi_ci95": [
-        -0.273,
-        -0.128
+        -0.268,
+        -0.122
       ],
       "mean_funnel_discount": 0.073,
-      "mean_d_cqi_ex_discount": -0.128,
+      "mean_d_cqi_ex_discount": -0.124,
       "d_cqi_ex_discount_ci95": [
-        -0.202,
-        -0.059
+        -0.195,
+        -0.051
       ],
       "mean_d_mal": 0.086,
       "d_mal_ci95": [
-        0.019,
-        0.16
+        0.018,
+        0.161
       ],
-      "mean_d_bias": -0.287,
+      "mean_d_bias": -0.283,
       "d_bias_ci95": [
-        -0.324,
-        -0.244
+        -0.32,
+        -0.242
       ],
-      "mean_d_ew": -0.21,
+      "mean_d_ew": -0.206,
       "mean_d_ret": 5.63,
       "median_mem_ratio": 0.318,
-      "pct_beat_root_cqi": 32.6,
+      "pct_beat_root_cqi": 33.3,
       "pct_beat_root_mal": 60.5,
       "abs_root_cqi_mean": 8.177,
-      "abs_seq_cqi_mean": 7.976,
+      "abs_seq_cqi_mean": 7.98,
       "abs_root_mal_mean": 8.043,
       "abs_seq_mal_mean": 8.129
     },
     {
       "step": "S4+ (d≥3)",
       "n_pairs": 219,
-      "mean_d_cqi": -0.291,
+      "mean_d_cqi": -0.29,
       "d_cqi_ci95": [
-        -0.351,
-        -0.231
+        -0.355,
+        -0.232
       ],
       "mean_funnel_discount": 0.097,
-      "mean_d_cqi_ex_discount": -0.194,
+      "mean_d_cqi_ex_discount": -0.193,
       "d_cqi_ex_discount_ci95": [
-        -0.249,
-        -0.136
+        -0.251,
+        -0.135
       ],
       "mean_d_mal": 0.061,
       "d_mal_ci95": [
-        0.001,
-        0.115
+        0.002,
+        0.121
       ],
-      "mean_d_bias": -0.352,
+      "mean_d_bias": -0.351,
       "d_bias_ci95": [
         -0.385,
-        -0.317
+        -0.318
       ],
-      "mean_d_ew": -0.302,
-      "mean_d_ret": 6.27,
+      "mean_d_ew": -0.303,
+      "mean_d_ret": 6.38,
       "median_mem_ratio": 0.226,
       "pct_beat_root_cqi": 22.4,
       "pct_beat_root_mal": 58.9,
-      "abs_root_cqi_mean": 8.196,
+      "abs_root_cqi_mean": 8.195,
       "abs_seq_cqi_mean": 7.905,
-      "abs_root_mal_mean": 8.034,
-      "abs_seq_mal_mean": 8.095
+      "abs_root_mal_mean": 8.036,
+      "abs_seq_mal_mean": 8.097
     }
   ],
   "by_funnel_survival": [
     {
       "bucket": "<35% survive",
       "n": 310,
-      "mean_d_cqi": -0.38,
+      "mean_d_cqi": -0.378,
       "mean_d_mal": -0.051,
-      "mean_d_bias": -0.328
+      "mean_d_bias": -0.327
     },
     {
       "bucket": "35–60%",
@@ -150,9 +150,9 @@
     {
       "bucket": "60–85%",
       "n": 55,
-      "mean_d_cqi": 0.105,
+      "mean_d_cqi": 0.11,
       "mean_d_mal": 0.333,
-      "mean_d_bias": -0.228
+      "mean_d_bias": -0.223
     },
     {
       "bucket": "85%+",
@@ -275,17 +275,17 @@
       "root_cqi": 7.392,
       "root_mal": 7.34,
       "sequel_count": 1,
-      "mean_d_cqi": 0.704,
+      "mean_d_cqi": 0.703,
       "mean_d_mal": 0.72,
-      "mean_d_bias": -0.016,
+      "mean_d_bias": -0.017,
       "best_sequel": {
         "mal_id": 59828,
         "en": "SHOSHIMIN: How to become Ordinary Season 2",
         "ru": "Маленький гражданин 2",
         "depth": 1,
-        "cqi": 8.096,
+        "cqi": 8.095,
         "mal": 8.06,
-        "d_cqi": 0.704,
+        "d_cqi": 0.703,
         "d_mal": 0.72
       },
       "worst_sequel": {
@@ -293,9 +293,9 @@
         "en": "SHOSHIMIN: How to become Ordinary Season 2",
         "ru": "Маленький гражданин 2",
         "depth": 1,
-        "cqi": 8.096,
+        "cqi": 8.095,
         "mal": 8.06,
-        "d_cqi": 0.704,
+        "d_cqi": 0.703,
         "d_mal": 0.72
       }
     },
@@ -857,9 +857,9 @@
       "root_cqi": 8.246,
       "root_mal": 7.79,
       "sequel_count": 16,
-      "mean_d_cqi": -0.534,
+      "mean_d_cqi": -0.535,
       "mean_d_mal": -0.229,
-      "mean_d_bias": -0.305,
+      "mean_d_bias": -0.306,
       "best_sequel": {
         "mal_id": 85,
         "en": "Mobile Suit Zeta Gundam",
@@ -933,9 +933,9 @@
         "en": "Gintama Season 3",
         "ru": "Гинтама 3",
         "depth": 2,
-        "cqi": 9.053,
+        "cqi": 9.052,
         "mal": 9.05,
-        "d_cqi": 0.076,
+        "d_cqi": 0.075,
         "d_mal": 0.12
       },
       "worst_sequel": {
@@ -943,9 +943,9 @@
         "en": "Gintama - The Movie",
         "ru": "Гинтама: Сказание о Бэнидзакуре",
         "depth": 1,
-        "cqi": 7.996,
+        "cqi": 7.997,
         "mal": 8.52,
-        "d_cqi": -0.981,
+        "d_cqi": -0.98,
         "d_mal": -0.41
       }
     },
@@ -1097,7 +1097,7 @@
       "sequel_count": 9,
       "mean_d_cqi": -0.462,
       "mean_d_mal": -0.174,
-      "mean_d_bias": -0.287,
+      "mean_d_bias": -0.288,
       "best_sequel": {
         "mal_id": 5028,
         "en": "Major S5",
@@ -1163,7 +1163,7 @@
       "root_cqi": 8.509,
       "root_mal": 8.32,
       "sequel_count": 8,
-      "mean_d_cqi": -0.215,
+      "mean_d_cqi": -0.214,
       "mean_d_mal": 0.062,
       "mean_d_bias": -0.277,
       "best_sequel": {

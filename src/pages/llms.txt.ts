@@ -70,6 +70,9 @@ export async function GET() {
 - Bootstrap 95% CIs JSON: ${urlBase}/api/v1/bootstrap-ci.json
 - Summer 2027 Frozen t0 JSON: ${urlBase}/api/v1/summer-2027-t0.json
 - Dataset Changelog JSON: ${urlBase}/api/v1/dataset-changelog.json
+- Decay OOT 2022–2023 JSON: ${urlBase}/api/v1/rating-decay-oot-2022-2023.json
+- Reading Format Calibration JSON: ${urlBase}/api/v1/reading-format-calibration.json
+- Fall 2027 Radar JSON: ${urlBase}/api/v1/fall-2027-radar.json
 - Open Validation Lab: ${urlBase}/lab/
 - My Anime DNA & Gem Roulette: ${urlBase}/dna/
 - RSS (weekly movers & checkpoints): ${urlBase}/feed.xml

@@ -37,7 +37,7 @@ def _base_canvas(tag: str, title: str, subtitle: str, accent: tuple[int, int, in
         t_font = _font(t_size, True)
     draw.text((64, 98), title, font=t_font, fill=(248, 250, 252))
     draw.text((64, 152), subtitle, font=_font(22), fill=(148, 163, 184))
-    draw.text((64, 608), "AnimeTop Honest CQI v1.60  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
+    draw.text((64, 608), "AnimeTop Honest CQI v1.61  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
     return img, draw
 
 
@@ -991,6 +991,113 @@ def build_era_calibration_stability_chart() -> None:
     img.save(OUT_DIR / "18_era_calibration_stability.png", optimize=True)
 
 
+def build_rating_decay_oot_2022_2023_chart() -> None:
+    rep_path = BASE_DIR / "public" / "data" / "rating_decay_oot_2022_2023.json"
+    if not rep_path.exists():
+        return
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    cohorts = rep.get("cohorts") or {}
+    rows = [
+        ("2016–19 Clean OOT", cohorts.get("clean_2016_2019") or {}, (52, 211, 153)),
+        ("2020–21 Mixed Sort", cohorts.get("post_2020_2021") or {}, (251, 191, 36)),
+        ("2022–23 Matured 2026", cohorts.get("new_2022_2023") or {}, (56, 189, 248)),
+        ("2020–23 All Post-2020", cohorts.get("all_2020_2023") or {}, (168, 85, 247)),
+    ]
+    rows = [r for r in rows if r[1].get("n", 0) > 0]
+    if not rows:
+        return
+    c22 = cohorts.get("new_2022_2023") or {}
+    img, draw = _base_canvas(
+        "OUT-OF-TIME RATING DECAY EXTENSION  •  2022–2023 COHORTS",
+        f"Raw Jump vs Secular-Centered Drift (+2..4y, 2022–23 n={c22.get('n', 0)})",
+        f"Frozen 2006–2019 Ridge weights evaluated strictly OOT  •  2022–23 centered ρ={c22.get('spearman_rho_centered', 0):.3f}",
+        (56, 189, 248),
+    )
+    draw.rounded_rectangle([64, 212, 1136, 560], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+    draw.text((88, 232), "Mean +2..4y Drift: Raw (sort-shifted) vs Secular Year-Centered", font=_font(17, True), fill=(226, 232, 240))
+    px0, px1 = 290, 960
+    vmin, vmax = -0.6, 1.4
+    sx = lambda v: int(px0 + ((max(vmin, min(vmax, v)) - vmin) / (vmax - vmin)) * (px1 - px0))
+    zx = sx(0.0)
+    draw.line([(zx, 275), (zx, 505)], fill=(148, 163, 184), width=2)
+    for tk in (-0.4, 0.0, 0.4, 0.8, 1.2):
+        tx = sx(tk)
+        draw.line([(tx, 275), (tx, 505)], fill=(30, 41, 59), width=1)
+        draw.text((tx - 16, 514), f"{tk:+.1f}", font=_font(12), fill=(100, 116, 139))
+    for i, (lbl, c, col) in enumerate(rows):
+        y = 308 + i * 54
+        raw_m = float(c.get("mean_drift_raw") or 0)
+        cen_m = float(c.get("mean_drift_centered") or 0)
+        cen_ci = c.get("drift_centered_ci95") or [cen_m, cen_m]
+        draw.text((88, y - 13), lbl, font=_font(14, True), fill=(248, 250, 252))
+        draw.text((88, y + 6), f"n={c['n']} • cent ρ={c.get('spearman_rho_centered', 0):.3f}", font=_font(11), fill=(148, 163, 184))
+        # Raw dot (hollow rose) vs Centered CI (solid accent)
+        draw.line([(sx(cen_ci[0]), y + 7), (sx(cen_ci[1]), y + 7)], fill=col, width=5)
+        draw.ellipse([sx(cen_m) - 7, y, sx(cen_m) + 7, y + 14], fill=col)
+        draw.ellipse([sx(raw_m) - 7, y - 14, sx(raw_m) + 7, y], fill=(9, 13, 22), outline=(251, 113, 133), width=3)
+        draw.text((978, y - 12), f"raw {raw_m:+.3f}  |  ctr {cen_m:+.3f}", font=_font(12, True), fill=col)
+    draw.text((64, 576), "Hollow rose = raw drift (MAL sort=newest shift)  •  Solid bar = year-centered drift with 95% bootstrap CI", font=_font(14), fill=(148, 163, 184))
+    img.save(OUT_DIR / "19_rating_decay_2022_2023_oot.png", optimize=True)
+
+
+def build_reading_format_calibration_chart() -> None:
+    rep_path = BASE_DIR / "public" / "data" / "reading_format_calibration_report.json"
+    if not rep_path.exists():
+        return
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    fmts = rep.get("formats") or []
+    if len(fmts) < 5:
+        return
+    ov_ab = rep.get("overall_al_minus_bgm") or {}
+    ov_ad = rep.get("overall_adaptation_delta") or {}
+    ov_ab_m = ov_ab.get("mean") if ov_ab.get("mean") is not None else 0.0
+    ov_ad_m = ov_ad.get("mean") if ov_ad.get("mean") is not None else 0.0
+    img, draw = _base_canvas(
+        "READING EDITION FORMAT CALIBRATION  •  JP / KR / CN",
+        f"AniList − Bangumi Gap: {ov_ab_m:+.3f} Overall Across 5 Formats",
+        f"n={rep['total_titles']} Reading titles • 2,000× bootstrap 95% CI • Adaptation Δ={ov_ad_m:+.3f} (n={ov_ad.get('n', 0)})",
+        (251, 191, 36),
+    )
+    fmt_lbls = {
+        "manga": "Manga (JP)",
+        "light_novel": "Light Novel (JP)",
+        "manhwa": "Manhwa (KR)",
+        "manhua": "Manhua (CN)",
+        "web_novel": "Web Novel",
+    }
+
+    def _forest(x_box: int, title: str, field: str, vmin: float, vmax: float, accent: tuple[int, int, int]) -> None:
+        draw.rounded_rectangle([x_box, 212, x_box + 520, 560], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+        draw.text((x_box + 22, 232), title, font=_font(16, True), fill=(226, 232, 240))
+        px0, px1 = x_box + 146, x_box + 404
+        sx = lambda v: int(px0 + ((max(vmin, min(vmax, v)) - vmin) / (vmax - vmin)) * (px1 - px0))
+        zx = sx(0.0)
+        draw.line([(zx, 272), (zx, 510)], fill=(148, 163, 184), width=2)
+        step = round((vmax - vmin) / 4, 1)
+        for j in range(5):
+            tk = vmin + j * step
+            tx = sx(tk)
+            draw.line([(tx, 272), (tx, 510)], fill=(30, 41, 59), width=1)
+            draw.text((tx - 16, 518), f"{tk:+.1f}", font=_font(11), fill=(100, 116, 139))
+        for i, f_row in enumerate(fmts):
+            y = 304 + i * 44
+            st = f_row.get(field) or {}
+            m = st.get("mean")
+            ci = st.get("ci95")
+            draw.text((x_box + 20, y - 9), fmt_lbls.get(f_row["format"], f_row["format"]), font=_font(13, True), fill=(248, 250, 252))
+            if m is None or not ci:
+                draw.text((x_box + 418, y - 8), "n=0", font=_font(11), fill=(100, 116, 139))
+                continue
+            draw.line([(sx(ci[0]), y), (sx(ci[1]), y)], fill=accent, width=5)
+            draw.ellipse([sx(m) - 7, y - 7, sx(m) + 7, y + 7], fill=accent)
+            draw.text((x_box + 418, y - 8), f"{m:+.2f} ({st['n']})", font=_font(11, True), fill=accent)
+
+    _forest(64, "AniList − Bangumi Score Gap", "al_minus_bgm", -0.2, 1.8, (251, 191, 36))
+    _forest(616, "Adaptation Δ (Anime − Source CQI)", "adaptation_delta", -0.8, 0.4, (52, 211, 153))
+    draw.text((64, 576), "Manhwa (KR) shows the sharpest AniList inflation vs Bangumi; observed cross-platform pairs only.", font=_font(14), fill=(148, 163, 184))
+    img.save(OUT_DIR / "20_reading_format_calibration.png", optimize=True)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     build_mal_sort_bias_chart()
@@ -1011,7 +1118,9 @@ def main() -> None:
     build_absa_impact_chart()
     build_lopo_ablation_chart()
     build_era_calibration_stability_chart()
-    print(f"[OK] Generated 18 release PNG charts in {OUT_DIR}")
+    build_rating_decay_oot_2022_2023_chart()
+    build_reading_format_calibration_chart()
+    print(f"[OK] Generated 20 release PNG charts in {OUT_DIR}")
 
 
 if __name__ == "__main__":

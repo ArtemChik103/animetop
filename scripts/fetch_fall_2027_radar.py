@@ -52,20 +52,35 @@ query ($page: Int, $perPage: Int) {
 """
 
 
-def _fetch_fall_2027(limit: int = 40) -> List[Dict[str, Any]]:
-    payload = json.dumps({"query": QUERY, "variables": {"page": 1, "perPage": limit}}).encode("utf-8")
-    req = urllib.request.Request(
-        GRAPHQL_URL,
-        data=payload,
-        headers={
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            "User-Agent": "AnimeTop/1.60 (+https://github.com/ArtemChik103/animetop)",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=25) as r:
-        body = json.loads(r.read().decode("utf-8"))
-    return (((body.get("data") or {}).get("Page") or {}).get("media")) or []
+def _fetch_fall_2027(limit: int = 50, pages: int = 2) -> List[Dict[str, Any]]:
+    import time
+    out: List[Dict[str, Any]] = []
+    seen: set[int] = set()
+    for pg in range(1, pages + 1):
+        payload = json.dumps({"query": QUERY, "variables": {"page": pg, "perPage": limit}}).encode("utf-8")
+        req = urllib.request.Request(
+            GRAPHQL_URL,
+            data=payload,
+            headers={
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "User-Agent": "AnimeTop/1.61 (+https://github.com/ArtemChik103/animetop)",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=25) as r:
+            body = json.loads(r.read().decode("utf-8"))
+        rows = (((body.get("data") or {}).get("Page") or {}).get("media")) or []
+        if not rows:
+            break
+        for m in rows:
+            mid = m.get("id")
+            if isinstance(mid, int) and mid not in seen:
+                seen.add(mid)
+                out.append(m)
+        if len(rows) < limit:
+            break
+        time.sleep(0.8)
+    return out
 
 
 def main() -> None:

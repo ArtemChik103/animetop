@@ -45,6 +45,8 @@ ARTIFACTS = [
     ("bootstrap_ci_report.json", "Consolidated seeded percentile bootstrap 95% CIs for headline Honest CQI claims"),
     ("summer_2027_predictions_t0.json", "SHA-256 frozen Summer 2027 pre-season t0 forecast"),
     ("dataset_changelog.json", "Structured dataset version delta metrics for Hugging Face & Zenodo releases"),
+    ("rating_decay_oot_2022_2023.json", "Strict OOT extension of clean 2006-2019 Rating Decay Ridge weights on 2020-2023 cohorts"),
+    ("reading_format_calibration_report.json", "Cross-format calibration & 2,000x bootstrap 95% CIs across 5 Reading Edition formats (JP/KR/CN)"),
 ]
 
 
