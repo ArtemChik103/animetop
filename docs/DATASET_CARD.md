@@ -19,15 +19,17 @@ size_categories:
 pretty_name: AnimeTop Honest CQI Dataset
 ---
 
-# AnimeTop — Honest CQI Dataset Card (v1.51.0)
+# AnimeTop — Honest CQI Dataset Card (v1.52.0)
 
 Open, reproducible cross-platform quality audit for **Anime (1960–2026: `3,835` unique titles, `83` collections, `5,222` ranked slots)** and **Reading Edition (`1,024` titles**: manga `340`, light novels `200`, manhwa `200`, manhua `200`, web novels `84`). **Zero synthetic ratings or reviews** — every platform score, vote count, review snippet, comment, and timestamp comes strictly from observed public sources.
 
-## Coverage Highlights (`v1.51.0`)
-- **Anime (`3,835` titles):** `0` unknown studios, **`2,002` `high` confidence**, **`861` `5/5` platforms**, `obs=2: 451`, **100% Filmarks checked** (`2,072` active / `2,226` valid cached), **`3,330` Bangumi cached** (`3,164` active), `3,629` dual-model blind `Qwen + Gemini` ABSA ensembles (`3,682` `why_loved_en`, `3,650` `main_complaint_en`, **`3,835/3,835` `pros_en`/`cons_en`**).
-- **Reading Edition (`1,024` titles):** `944` multi-platform, `626` Bangumi, `590` MangaDex, `714` Shikimori/MAL, `752` RU titles, `332` anime adaptations linked, **`721` MAL reactions**; **`877/1,024` (`85.6%`) blind 2-model ABSA** (`834` active 2M pairs, **`ρ(Q,G) = 0.8622`**, **`MAE = 0.4335`**, `2,564` shared axes, **`323` source↔anime pairs**, **`877` `why_loved_en`**, **`860` `main_complaint_en`**), including **`113/113` uniform `Qwen + Gemini` deduplicated Bangumi ZH comment threads** (`111` paired 2M, `ρ(Q,G) = 0.8768`, `MAE = 0.553`, external validity vs real `bgm_score` **`ρ = 0.7298`**).
+**1-Click Archive Download (CC-BY-4.0, `.tar.gz` + `SHA256SUMS`):** [github.com/ArtemChik103/animetop/releases/latest](https://github.com/ArtemChik103/animetop/releases/latest)
+
+## Coverage Highlights (`v1.52.0`)
+- **Anime (`3,835` titles):** `0` `"Unknown"` studios, **`2,003` `high` confidence**, **`861` `5/5` platforms**, `obs=2: 445`, **100% Filmarks checked** (`2,071` active / `2,226` valid cached), **`3,342` Bangumi cached** (`3,174` active), `3,629` dual-model blind `Qwen + Gemini` ABSA ensembles (`3,682` `why_loved_en`, `3,650` `main_complaint_en`, **`3,835/3,835` `pros_en`/`cons_en`**).
+- **Reading Edition (`1,024` titles):** **`986` multi-platform (`96.3%`)**, **`897` Bangumi (`87.6%`)**, `590` MangaDex, `714` Shikimori/MAL, `752` RU titles, `332` anime adaptations linked, **`721` MAL reactions**; **`877/1,024` (`85.6%`) blind 2-model ABSA** (`834` active 2M pairs, **`ρ(Q,G) = 0.8622`**, **`MAE = 0.4335`**, `2,564` shared axes, **`323` source↔anime pairs**, **`877` `why_loved_en`**, **`860` `main_complaint_en`**), including **`113/113` uniform `Qwen + Gemini` deduplicated Bangumi ZH comment threads** (`111` paired 2M, `ρ(Q,G) = 0.8768`, `MAE = 0.553`, external validity vs real `bgm_score` **`ρ = 0.7298`**).
 - **Within-Title Bangumi ZH Calibration (`n = 60`, stratified `12/category`, uniform `Qwen + Gemini`):** naive cross-set shift is **`−1.015`** (`MAL/AL 8.215 vs BGM 7.200`), whereas true within-title shift on the exact same 60 works is **`−0.555` (`95% CI [−0.780, −0.331]`)** — isolating `45.3%` catalog-composition bias from `54.7%` genuine ZH reviewer harshness. **Kruskal–Wallis across 5 formats:** **`H = 2.1171, p = 0.7142`** (`GLOBAL_SHIFT_CONSISTENT`, `0/10` pairwise bootstrap CIs exclude zero). 5-fold OOF MAE drops `0.850 (raw) → 0.723 (mean shift) → 0.686 (affine)`. A non-destructive `aspects_aligned (+0.555)` layer is exposed separately while raw blind scores remain primary: across all `n = 877` titles, Spearman `ρ` vs `ref_score` is **`0.3841` raw vs `0.3419` shifted**.
-- **End-of-Year 2026 Final Snapshot:** `retro_2026_final_snapshot.json` (`SHA-256: a6e6f0eb2540…`) locks the `year_2026` Top-10 and seasonal retrospective winners on `2026-12-30`. Auto-attached to every `v*` GitHub Release via `.github/workflows/release-dataset.yml`.
+- **End-of-Year 2026 Final Snapshot:** `retro_2026_final_snapshot.json` (`SHA-256: 07130e14db2d…`, full report in `docs/YEAR_2026_SUMMARY.md`) locks the `year_2026` Top-10 and seasonal retrospective winners on `2026-12-30`. Auto-attached to every `v*` GitHub Release via `.github/workflows/release-dataset.yml` (`16` resources, `5.71 MB`).
 
 ## Included Files (built via `python scripts/build_open_dataset_bundle.py`)
 | File | Description |

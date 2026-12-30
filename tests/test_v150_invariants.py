@@ -35,7 +35,7 @@ def test_chart_09_extension_v217_and_notebook_v150() -> None:
     assert sum(1 for x in rl["items"] if x.get("ars") == "bgm") >= 110
 
     nb = (ROOT / "notebooks" / "reproduce_honest_cqi.ipynb").read_text(encoding="utf-8")
-    assert "v1.50" in nb and "within_title" in nb
+    assert ("v1.50" in nb or "v1.52" in nb) and "within_title" in nb
 
 
 def test_enricher_media_refactor_and_catalog_lite_poster_omission() -> None:

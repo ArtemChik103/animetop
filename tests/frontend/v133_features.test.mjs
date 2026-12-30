@@ -18,9 +18,12 @@ test('v1.33.0 unifies RU/EN Methodology and Lab templates with anchors and Disag
     assert.match(fs.readFileSync(path.join(ROOT, page), 'utf-8'), new RegExp(comp), `${page} should wrap ${comp}`);
   }
 
-  const mp = fs.readFileSync(path.join(ROOT, 'src/components/MethodologyPage.astro'), 'utf-8');
+  const mp =
+    fs.readFileSync(path.join(ROOT, 'src/components/MethodologyPage.astro'), 'utf-8') +
+    '\n' +
+    fs.readFileSync(path.join(ROOT, 'src/components/MethodologyCharts.astro'), 'utf-8');
   for (const anchor of ['id="sort-bias"', 'id="bombing"', 'id="reactions"', 'id="funnel"', 'id="eb-survival"']) {
-    assert.ok(mp.includes(anchor), `Missing ${anchor} in MethodologyPage.astro`);
+    assert.ok(mp.includes(anchor), `Missing ${anchor} in MethodologyPage/Charts`);
   }
 
   const lp = fs.readFileSync(path.join(ROOT, 'src/components/LabPage.astro'), 'utf-8');

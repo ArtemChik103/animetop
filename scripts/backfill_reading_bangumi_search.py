@@ -27,8 +27,9 @@ ROOT = Path(__file__).resolve().parent.parent
 RC_PATH = ROOT / "public" / "data" / "reading_catalog.json"
 RAW_PATH = ROOT / "data" / "reading_raw_cache.json"
 REPORT_PATH = ROOT / "data" / "reading_bangumi_search_report.json"
+ALL_REPORT_PATH = ROOT / "data" / "reading_bangumi_all_search_report.json"
 
-UA = "AnimeTop/1.49 (+https://github.com/ArtemChik103/animetop)"
+UA = "AnimeTop/1.52 (+https://github.com/ArtemChik103/animetop)"
 
 
 def _norm(s: str) -> str:
@@ -145,7 +146,9 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=200)
+    ap.add_argument("--limit", type=int, default=300)
+    ap.add_argument("--all-missing-bgm", action="store_true", help="Search ALL Reading entries lacking bgm_id (not only missing-ABSA)")
+    ap.add_argument("--report-path", default="", help="Optional override path for the JSON match report")
     args = ap.parse_args()
 
     rc = json.loads(RC_PATH.read_text(encoding="utf-8"))
@@ -157,7 +160,7 @@ def main() -> None:
 
     targets = []
     for r in rc:
-        if r.get("aspects") or r.get("why_loved"):
+        if not args.all_missing_bgm and (r.get("aspects") or r.get("why_loved")):
             continue
         aid = str(r.get("anilist_id") or r["id"])
         rid = str(r["id"])
@@ -167,7 +170,8 @@ def main() -> None:
             continue
         targets.append(r)
     targets = targets[: args.limit]
-    print(f"Searching Bangumi for {len(targets)} missing-ABSA Reading entries (used_bids={len(used_bids)})...", flush=True)
+    mode_lbl = "all missing-bgm_id" if args.all_missing_bgm else "missing-ABSA"
+    print(f"Searching Bangumi for {len(targets)} {mode_lbl} Reading entries (used_bids={len(used_bids)})...", flush=True)
 
     matched = []
     stopped = ""
@@ -246,8 +250,9 @@ def main() -> None:
         },
         "items": matched,
     }
-    REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[DONE] searched={len(targets)}, matched={len(matched)}, by_cat={report['by_category']}, stop={report['stopped_reason']}", flush=True)
+    out_report = Path(args.report_path) if args.report_path else (ALL_REPORT_PATH if args.all_missing_bgm else REPORT_PATH)
+    out_report.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[DONE] searched={len(targets)}, matched={len(matched)}, by_cat={report['by_category']}, stop={report['stopped_reason']}, report={out_report}", flush=True)
 
 
 if __name__ == "__main__":

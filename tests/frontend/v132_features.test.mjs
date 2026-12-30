@@ -28,9 +28,12 @@ test('v1.32.0 wires /methodology/ globally, fixes /en/developers/, and ships inl
   for (const rel of ['src/pages/methodology.astro', 'src/pages/en/methodology.astro']) {
     assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf-8'), /MethodologyPage/);
   }
-  const mp = fs.readFileSync(path.join(ROOT, 'src/components/MethodologyPage.astro'), 'utf-8');
+  const mp =
+    fs.readFileSync(path.join(ROOT, 'src/components/MethodologyPage.astro'), 'utf-8') +
+    '\n' +
+    fs.readFileSync(path.join(ROOT, 'src/components/MethodologyCharts.astro'), 'utf-8');
   const svgCount = (mp.match(/<svg\b/g) || []).length;
-  assert.ok(svgCount >= 2, `Expected >=2 inline SVG charts in MethodologyPage.astro, got ${svgCount}`);
+  assert.ok(svgCount >= 2, `Expected >=2 inline SVG charts in MethodologyPage/Charts, got ${svgCount}`);
   assert.match(mp, /sort=suggested/);
   assert.match(mp, /Student-t/);
   assert.match(mp, /Median/);

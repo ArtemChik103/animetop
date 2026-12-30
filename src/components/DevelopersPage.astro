@@ -40,10 +40,12 @@ const endpoints = [
   { method: 'GET', path: '/api/v1/anime/{mal_id}.json', desc: 'Full per-title profile (5D ABSA, East scores, timeline)' },
   { method: 'GET', path: '/badge/{mal_id}.svg', desc: 'Shields-style SVG rating badge' },
   { method: 'GET', path: '/embed/{mal_id}/', desc: 'Responsive dark embed widget for iframe (Top-500 All-Time)' },
-  { method: 'GET', path: '/api/v1/reading.json', desc: 'Reading Edition full catalog (1,019 titles w/ MAL reactions)' },
+  { method: 'GET', path: '/api/v1/reading.json', desc: 'Reading Edition full catalog (1,024 titles w/ MAL reactions)' },
   { method: 'GET', path: '/api/v1/reading-lite.json', desc: 'Compact Reading Edition wire dataset' },
-  { method: 'GET', path: '/api/v1/reading.csv', desc: 'Reading Edition flat UTF-8 CSV dataset (1,019 rows)' },
+  { method: 'GET', path: '/api/v1/reading.csv', desc: 'Reading Edition flat UTF-8 CSV dataset (1,024 rows)' },
   { method: 'GET', path: '/api/v1/reading.parquet', desc: 'Reading Edition Apache Parquet dataset (DuckDB / Polars)' },
+  { method: 'GET', path: '/api/v1/reading-bangumi-within-title.json', desc: 'Stratified n=60 Bangumi ZH within-title shift & Kruskal–Wallis audit' },
+  { method: 'GET', path: '/api/v1/retro-2026-final.json', desc: 'SHA-256 frozen End-of-Year 2026 Final Snapshot' },
   { method: 'GET', path: '/data/reading_lookup.json', desc: 'Deduplicated v2 Reading ID lookup (includes rx, am, mae)' },
   { method: 'GET', path: '/api/v1/reading-absa-calibration.json', desc: '5-fold CV Reading ABSA calibration audit (Qwen vs Gemini)' },
   { method: 'GET', path: '/api/v1/reading-reaction-weights.json', desc: 'Reading Edition 7-bucket MAL reaction weights audit' },
@@ -83,16 +85,32 @@ const endpoints = [
 
     <div class="rounded-3xl border border-slate-800 bg-gradient-to-r from-indigo-950/50 via-cyan-950/30 to-slate-900/90 p-6 sm:p-8 shadow-2xl">
       <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-bold text-indigo-300 border border-indigo-500/30 mb-3">
-        Open Static JSON API v1 • {catalogIndex.length} anime + 1,019 Reading
+        Open Static JSON API v1 • {catalogIndex.length} anime + 1,024 Reading
       </span>
       <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
         {isEn ? 'Developers API & Embed Builder' : 'API для разработчиков и конструктор виджетов'}
       </h1>
       <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl">
         {isEn
-          ? 'Free static JSON API, Apache Parquet & CSV exports for Anime and Reading Edition, RSS feeds (movers + niche gems), and embeddable SVG badges hosted on GitHub Pages with no API keys required.'
+          ? 'Free static JSON API on GitHub Pages with no API keys required, Apache Parquet & CSV exports for Anime and Reading Edition, RSS feeds (movers + niche gems), and embeddable SVG badges.'
           : 'Бесплатный статический JSON API на GitHub Pages без ключей и бэкенда, CSV/Parquet-экспорты для аниме и Reading Edition, RSS-ленты, iframe-карточки и SVG-бейджи Honest CQI.'}
       </p>
+      <div class="pt-4 flex flex-wrap items-center gap-2.5">
+        <a
+          href="https://github.com/ArtemChik103/animetop/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl border border-emerald-500/50 bg-emerald-600/20 hover:bg-emerald-600/30 px-4 py-2 text-xs font-bold text-emerald-200 transition"
+        >
+          {isEn ? '1-Click Dataset Release (.tar.gz + SHA-256, CC-BY-4.0) ↗' : 'Скачать датасет в 1 клик (.tar.gz + SHA-256, CC-BY-4.0) ↗'}
+        </a>
+        <a
+          href={`${basePrefix}/api/v1/retro-2026-final.json`}
+          class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-700/60 bg-cyan-950/40 hover:bg-cyan-900/50 px-3.5 py-2 text-xs font-mono font-semibold text-cyan-200 transition"
+        >
+          retro-2026-final.json
+        </a>
+      </div>
     </div>
 
     <ApiExplorer client:visible {lang} basePrefix={basePrefix} siteOrigin={urlBase} />

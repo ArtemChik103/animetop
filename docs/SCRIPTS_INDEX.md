@@ -1,6 +1,6 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **138** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **140** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
 ## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (70)
 
@@ -131,7 +131,7 @@ Auto-generated index of **138** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (24)
+## Build, Packaging, Export & Utilities (26)
 
 | Script | Purpose |
 | --- | --- |
@@ -143,6 +143,7 @@ Auto-generated index of **138** top-level Python scripts. Regenerate with `pytho
 | `build_historical_reviews_cache.py` | Extract compact per-title MAL historical reviews cache from data/real_mal_reviews.parquet for active candidate |
 | `build_reading_absa_cache.py` | Blind 2-model ABSA pipeline for Reading Edition (manga, light novels, manhwa, manhua, web novels). |
 | `build_real_reviews_database.py` | Builds authentic data/full_aggregated_reviews.json using STRICTLY REAL MyAnimeList data. |
+| `build_year_2026_summary.py` | Generate docs/YEAR_2026_SUMMARY.md from the frozen 2026 Final Snapshot and retro_2026_report.json. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |
 | `extend_all_time_pool.py` | Extends data/candidates/candidates_all_time.json beyond 410 entries (toward 550+ verified |
@@ -151,6 +152,7 @@ Auto-generated index of **138** top-level Python scripts. Regenerate with `pytho
 | `freeze_retro_2026_final.py` | Freeze the official End-of-Year 2026 Final Snapshot (`public/data/retro_2026_final_snapshot.json`) |
 | `generate_scripts_index.py` | Generate docs/SCRIPTS_INDEX.md categorizing every script in scripts/. |
 | `generate_store_assets.py` | Generate Chrome Web Store / Firefox AMO branding assets into docs/store/: |
+| `merge_reading_bangumi_scores.py` | Merge newly cached Bangumi scores from data/reading_raw_cache.json into reading_catalog.json without dropping  |
 | `optimize_dist_posters.py` | Link active dist/posters/*.webp straight from committed public/posters/*.webp (zero re-encoding). |
 | `pilot_reading_bangumi_reviews.py` | Polite, bounded pilot probing Bangumi (api.bgm.tv / bgm.tv) for real reader comments |
 | `prepare_fall_posters.py` | — |

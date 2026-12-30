@@ -43,9 +43,9 @@ def main() -> None:
         ).hexdigest(),
         "seasons_summary": [
             {
-                "season": s.get("season") or s.get("label"),
-                "top1_overall": (s.get("top_overall") or [{}])[0].get("en"),
-                "top1_newcomer": (s.get("top_newcomers") or [{}])[0].get("en"),
+                "season": s.get("label") or s.get("id") or s.get("season"),
+                "top1_overall": (s.get("top_title") or {}).get("en"),
+                "top1_newcomer": (s.get("top_new_title") or {}).get("en"),
             }
             for s in (retro.get("seasons") or [])
         ],

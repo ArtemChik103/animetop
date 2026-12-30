@@ -8,6 +8,7 @@ import retro2026 from '../../public/data/retro_2026_report.json';
 import decadeInf from '../../public/data/decade_inflation_report.json';
 import decayReport from '../../public/data/rating_decay_report.json';
 import adaptIdx from '../../public/data/studio_adaptation_index.json';
+import retroFinal from '../../public/data/retro_2026_final_snapshot.json';
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -41,9 +42,18 @@ const dec1990 = (decadeInf.rows || []).find((r: any) => r.decade === '1990s');
     </div>
 
     <header class="rounded-3xl border border-indigo-500/35 bg-gradient-to-r from-indigo-950/50 via-slate-900/90 to-emerald-950/35 p-6 sm:p-8 shadow-2xl space-y-3">
-      <span class="inline-flex items-center rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
-        {isEn ? `Annual Audit • ${retro2026.snapshot_date}` : `Годовой аудит • срез ${retro2026.snapshot_date}`}
-      </span>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+          {isEn ? `Annual Audit • ${retro2026.snapshot_date}` : `Годовой аудит • срез ${retro2026.snapshot_date}`}
+        </span>
+        <a
+          href={`${basePrefix}/api/v1/retro-2026-final.json`}
+          class="inline-flex items-center rounded-full border border-cyan-500/40 bg-cyan-950/50 hover:bg-cyan-900/50 px-3 py-1 text-[10px] font-mono font-bold text-cyan-200 transition"
+          title={`SHA-256: ${retroFinal.snapshot_sha256}`}
+        >
+          {isEn ? 'Frozen Final Snapshot' : 'Замороженный финал'} • {String(retroFinal.snapshot_sha256 || '').slice(0, 10)}… ↗
+        </a>
+      </div>
       <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
         {isEn ? '2026 Anime Year in Review' : 'Итоги аниме-года 2026'}
       </h1>

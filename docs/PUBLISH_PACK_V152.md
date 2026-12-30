@@ -1,0 +1,15 @@
+# AnimeTop Honest CQI v1.52.0 — Reading Bangumi 87.6% Coverage & End-of-Year 2026 Report
+
+## English (Short Summary)
+**AnimeTop v1.52.0** expands cross-cultural Eastern score coverage across both Anime and Reading Edition and publishes the finalized 2026 Year-End Summary:
+- **Reading Edition Bangumi Backfill (`626 → 897 / 1,024`, `87.6%`!):** `backfill_reading_bangumi_search.py --all-missing-bgm --limit 300` searched `298` entries lacking `bgm_id` (`0` HTTP `403/429`s, **`188` unique matches / `63.1%`, `171` scored**). `merge_reading_bangumi_scores.py` safely merged **`+271`** real Bangumi ratings (including previously matched `v1.49` scored entries) without wiping ABSA/creator fields → **`multi_platform: 944 → 986 / 1,024 (96.3%)`**, **`914/914` unique `bgm_id`s**.
+- **Anime Bangumi `2020s` Backfill (`+12` cached, `+10` active):** `3,330 → 3,342` cached (`bangumi_cache.json` minified `721 → 559 KB`), active **`3,164 → 3,174`**, **`obs=2: 451 → 445 (−6)`**, **`high: 2,002 → 2,003`**, **`low: 206 → 204`**.
+- **Fixed Frozen `2026 Final Snapshot` & `docs/YEAR_2026_SUMMARY.md`:** fixed `seasons_summary` key mismatch (`top_title`/`top_new_title`, zero `null`s, `SHA-256: 07130e14db2d…`) and published `docs/YEAR_2026_SUMMARY.md` with consistent `Δ = cqi_rank − mal_score`.
+- **Release UX & Refactor:** surfaced `Frozen Final Snapshot` on `/retro-2026/`, `1-Click Dataset Release (.tar.gz + SHA-256)` (`releases/latest`) on `/developers/` and docs (fixed `1,019 → 1,024`), extracted `src/components/MethodologyCharts.astro`, and re-executed `notebooks/reproduce_honest_cqi.ipynb` (`v1.52`, `dist_dataset/`: `16` resources, `5.71 MB`).
+
+## Русский (короткий пост)
+**AnimeTop v1.52.0** резко расширяет восточное покрытие Bangumi в Reading Edition и Anime, и выпускает итоговый отчёт 2026 года:
+- **Добор Bangumi в Reading Edition (`626 → 897 / 1 024`, `87.6%`!):** `backfill_reading_bangumi_search.py --all-missing-bgm --limit 300` прошёл `298` записей без `bgm_id` (`0` ошибок `403/429`, **`188` точных совпадений / `63.1%`, `171` с оценками**). `merge_reading_bangumi_scores.py` бережно влил **`+271`** реальную оценку Bangumi (включая ранее найденные матчи `v1.49`) без потери ABSA и авторов → **`multi_platform: 944 → 986 / 1 024 (96.3%)`**, **`914/914` уникальных `bgm_id`**.
+- **Добор Bangumi `2020s` в Anime (`+12` в кэш, `+10` активных):** `3 330 → 3 342` (`bangumi_cache.json` минифицирован `721 → 559 KB`), активных **`3 164 → 3 174`**, **`obs=2: 451 → 445 (−6)`**, **`high: 2 002 → 2 003`**, **`low: 206 → 204`**.
+- **Исправленный `2026 Final Snapshot` и `docs/YEAR_2026_SUMMARY.md`:** исправлены ключи `seasons_summary` (`top_title`/`top_new_title`, `0` `null`, `SHA-256: 07130e14db2d…`), сгенерирован `docs/YEAR_2026_SUMMARY.md` с единой дельтой `cqi_rank − mal_score`.
+- **Витрина релизов и рефакторинг:** бейдж `Frozen Final Snapshot` на `/retro-2026/`, кнопка `1-Click Dataset Release (.tar.gz + SHA-256)` (`releases/latest`) на `/developers/` и в README/Dataset Card (`1 019 → 1 024`), вынесен `MethodologyCharts.astro`, перевыполнен `notebooks/reproduce_honest_cqi.ipynb` (`v1.52`, `dist_dataset/`: `16` ресурсов, `5.71 MB`).
