@@ -545,6 +545,7 @@ def enrich_dataset(
     cqi13_mode: bool = True,  # deprecated, kept for API compatibility
     cqi14_mode: bool = True,  # deprecated, kept for API compatibility
     max_workers: int = 1,
+    executor: Optional[concurrent.futures.ProcessPoolExecutor] = None,
 ) -> List[Dict[str, Any]]:
     _ = (cqi12_mode, cqi13_mode, cqi14_mode)
     ref_stats = get_global_reference_stats()
@@ -555,9 +556,13 @@ def enrich_dataset(
         chunk_size = max(1, math.ceil(len(items) / n_workers))
         chunks = [(items[i : i + chunk_size], ref_stats) for i in range(0, len(items), chunk_size)]
         enriched: List[Dict[str, Any]] = []
-        with concurrent.futures.ProcessPoolExecutor(max_workers=len(chunks)) as pool:
-            for part in pool.map(_enrich_chunk_worker, chunks):
+        if executor is not None:
+            for part in executor.map(_enrich_chunk_worker, chunks):
                 enriched.extend(part)
+        else:
+            with concurrent.futures.ProcessPoolExecutor(max_workers=len(chunks)) as pool:
+                for part in pool.map(_enrich_chunk_worker, chunks):
+                    enriched.extend(part)
     else:
         raw_map = load_raw_anime_map()
         reviews_map = load_aggregated_reviews_map()

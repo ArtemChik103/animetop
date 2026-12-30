@@ -114,12 +114,17 @@ def _eval_cohort(rows: List[Dict[str, Any]], label: str, train_mean: float, seed
     y_raw = [r["drift_raw"] for r in rows]
     y_cent = [r["drift_centered"] for r in rows]
     preds = [r["pred"] for r in rows]
+    preds_nomr = [r["pred_nomr"] for r in rows]
     zeros = [0.0] * len(rows)
     consts = [train_mean] * len(rows)
+    em_vals = [r["early_mean"] for r in rows]
+    em_mu = _mean(em_vals)
+    em_std = math.sqrt(sum((v - em_mu) ** 2 for v in em_vals) / max(1, len(em_vals) - 1)) if len(em_vals) > 1 else 0.0
     return {
         "cohort": label,
         "n": len(rows),
-        "mean_early": round(_mean([r["early_mean"] for r in rows]), 3),
+        "mean_early": round(em_mu, 3),
+        "early_mean_std": round(em_std, 3),
         "mean_late": round(_mean([r["late_mean"] for r in rows]), 3),
         "mean_drift_raw": round(_mean(y_raw), 4),
         "drift_raw_ci95": _boot_ci_mean(y_raw, seed=seed),
@@ -135,6 +140,8 @@ def _eval_cohort(rows: List[Dict[str, Any]], label: str, train_mean: float, seed
         "ridge_rmse_centered": round(_rmse(y_cent, preds), 4),
         "zero_rmse_centered": round(_rmse(y_cent, zeros), 4),
         "spearman_rho_centered": round(_spearman(y_cent, preds), 4),
+        "no_mean_rev_rho_centered": round(_spearman(y_cent, preds_nomr), 4),
+        "no_mean_rev_rmse_centered": round(_rmse(y_cent, preds_nomr), 4),
     }
 
 
@@ -146,6 +153,33 @@ def main() -> None:
     ref_mean = float(base_decay["ref_launch_mean"])
     train_mean = float(base_decay["train_mean_drift"])
     coefs = [float(base_decay["coefficients"][k]) for k in FEATURE_NAMES]
+    # Also compute pure metadata/no-mean-reversion Ridge ablation on clean t0<=2015 cohort
+    def _solve_ridge(X_m: List[List[float]], y_v: List[float], lam: float) -> List[float]:
+        p = len(X_m[0])
+        xtx = [[0.0] * p for _ in range(p)]
+        xty = [0.0] * p
+        for row, yi in zip(X_m, y_v, strict=True):
+            for i in range(p):
+                xty[i] += row[i] * yi
+                for j in range(p):
+                    xtx[i][j] += row[i] * row[j]
+        for i in range(1, p):
+            xtx[i][i] += lam
+        mat = [r[:] + [xty[i]] for i, r in enumerate(xtx)]
+        for col in range(p):
+            piv = max(range(col, p), key=lambda r: abs(mat[r][col]))
+            mat[col], mat[piv] = mat[piv], mat[col]
+            div = mat[col][col]
+            if abs(div) < 1e-12:
+                continue
+            for j in range(col, p + 1):
+                mat[col][j] /= div
+            for r in range(p):
+                if r != col:
+                    fac = mat[r][col]
+                    for j in range(col, p + 1):
+                        mat[r][j] -= fac * mat[col][j]
+        return [mat[i][p] for i in range(p)]
 
     # Global calendar-year review mean (2006-2026) for secular/sort-shift centering
     yr_sum: Dict[int, float] = {}
@@ -195,7 +229,22 @@ def main() -> None:
             "drift_raw": max(-3.0, min(3.0, lm - em)),
             "drift_centered": max(-3.0, min(3.0, (lm - lr) - (em - er))),
             "pred": pred,
+            "x_nomr": [v for j, v in enumerate(x) if j != 1],
+            "pred_nomr": 0.0,
         })
+
+    # Build train subset (<=2015) for no-mean-reversion Ridge weights
+    tr_X_nomr: List[List[float]] = []
+    tr_y_cent: List[float] = []
+    for y_t0, rlist in rows_by_t0.items():
+        if y_t0 <= 2015:
+            for r in rlist:
+                tr_X_nomr.append(r["x_nomr"])
+                tr_y_cent.append(r["drift_centered"])
+    w_nomr = _solve_ridge(tr_X_nomr, tr_y_cent, lam=float(base_decay["ridge_lambda"]))
+    for rlist in rows_by_t0.values():
+        for r in rlist:
+            r["pred_nomr"] = sum(w * xv for w, xv in zip(w_nomr, r["x_nomr"], strict=True))
 
     clean_oot = [r for y in range(2016, 2020) for r in rows_by_t0.get(y, [])]
     y2020_2021 = [r for y in (2020, 2021) for r in rows_by_t0.get(y, [])]
@@ -236,9 +285,9 @@ def main() -> None:
     c20 = summary["cohorts"]["all_2020_2023"]
     print(
         f"[OK] Decay OOT 2022-2023: "
-        f"clean16-19(n={c16['n']}, cent_rho={c16['spearman_rho_centered']}, cent_rmse={c16['ridge_rmse_centered']}) | "
-        f"2022-23(n={c22['n']}, raw_d={c22['mean_drift_raw']}, cent_d={c22['mean_drift_centered']}, cent_rho={c22['spearman_rho_centered']}) | "
-        f"2020-23(n={c20['n']}, raw_d={c20['mean_drift_raw']}, cent_d={c20['mean_drift_centered']}, cent_rho={c20['spearman_rho_centered']})"
+        f"clean16-19(n={c16['n']}, em_std={c16['early_mean_std']}, cent_rho={c16['spearman_rho_centered']}, nomr_rho={c16['no_mean_rev_rho_centered']}) | "
+        f"2022-23(n={c22['n']}, em_std={c22['early_mean_std']}, cent_rho={c22['spearman_rho_centered']}, nomr_rho={c22['no_mean_rev_rho_centered']}) | "
+        f"2020-23(n={c20['n']}, cent_rho={c20['spearman_rho_centered']}, nomr_rho={c20['no_mean_rev_rho_centered']})"
     )
 
 

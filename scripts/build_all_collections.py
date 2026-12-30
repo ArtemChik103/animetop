@@ -126,11 +126,12 @@ def build_collection(
     season: Optional[str] = None,
     year: Any = None,
     max_workers: int = 1,
+    executor: Optional[concurrent.futures.ProcessPoolExecutor] = None,
 ) -> List[Dict[str, Any]]:
     print(f"Building collection '{collection_id}' ({len(raw_items)} candidates, target {max_items})...")
     target_year = year if isinstance(year, int) else None
     sanitized = deduplicate_and_validate_candidates(raw_items, season, target_year, collection_id)
-    enriched = enrich_dataset(sanitized, max_workers=max_workers)
+    enriched = enrich_dataset(sanitized, max_workers=max_workers, executor=executor)
     enriched.sort(key=lambda x: (x.get("cqi_rank", x.get("cqi", 0)), x.get("cqi", 0), x.get("mal_score", 0)), reverse=True)
     selected = enriched[:max_items]
     apply_cohort_edt_quantiles(selected, top_fraction=0.12)
@@ -278,7 +279,8 @@ def _load_raw_candidates_for_spec(spec: Dict[str, Any], cand_dir: str) -> List[D
 
 
 def _process_single_collection_worker(
-    args: tuple[Dict[str, Any], Dict[str, str], str, str, str, int],
+    args: tuple[Any, ...],
+    executor: Optional[concurrent.futures.ProcessPoolExecutor] = None,
 ) -> Dict[str, Any]:
     spec, posters_cache, cand_dir, data_coll_dir, public_coll_dir, item_workers = args
     cid = spec["id"]
@@ -292,6 +294,7 @@ def _process_single_collection_worker(
         season=spec.get("season"),
         year=spec.get("year"),
         max_workers=item_workers,
+        executor=executor,
     )
 
     dump_json_fast(os.path.join(data_coll_dir, fname), enriched, pretty=True)
@@ -482,9 +485,19 @@ def main(argv: Optional[List[str]] = None) -> None:
             res = _process_single_collection_worker(ws)
             results_by_id[res["id"]] = res
 
-    for ws in heavy_specs:
-        res = _process_single_collection_worker(ws)
-        results_by_id[res["id"]] = res
+    if heavy_specs:
+        heavy_workers = max(1, int(args.workers))
+        if heavy_workers > 1:
+            # Reuse ONE persistent ProcessPoolExecutor across all 4 giant collections so
+            # worker processes load the 200+ MB review/metadata caches only once via @lru_cache.
+            with concurrent.futures.ProcessPoolExecutor(max_workers=heavy_workers) as shared_pool:
+                for ws in heavy_specs:
+                    res = _process_single_collection_worker(ws, executor=shared_pool)
+                    results_by_id[res["id"]] = res
+        else:
+            for ws in heavy_specs:
+                res = _process_single_collection_worker(ws)
+                results_by_id[res["id"]] = res
     max_workers = max(1, int(args.workers))
     manifest = [results_by_id[ws[0]["id"]] for ws in worker_specs]
 

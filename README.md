@@ -1,4 +1,4 @@
-# AnimeTop: Honest CQI v1.61 — English-default (`/`), Русская версия (`/ru/`), 3 837 аниме + 1 024 Reading + Ext v2.22.0
+# AnimeTop: Honest CQI v1.62 — English-default (`/`), Русская версия (`/ru/`), 3 837 аниме + 1 024 Reading + Ext v2.22.0
 
 **Язык:** **RU** · [EN (README.en.md)](README.en.md)
 
@@ -10,7 +10,8 @@
 
 ---
 
-## Новое в v1.28–v1.61
+## Новое в v1.28–v1.62
+- **v1.62.0:** **JP/CN-поиск Bangumi (`+42`, `low_conf=35`, `5/5: 864`, `obs=2: 392`) + общий пул воркеров (`727.6s → 556.4s`) + `no_mean_rev` абляция (`2022–2023`: `nomr_rho=0.5145`) + страж `/api/v1/` в CI** — создан [backfill_bangumi_jp_native.py](scripts/backfill_bangumi_jp_native.py) (`Slam Dunk 8.6 / 9 534`, `The Idol Master 8.3 / 9 023`, `Takagi-san S3 8.0 / 8 723`, `A Whisker Away`, `BELLE`, `Spirit Circle`, `BAKI-DOU`); обновлён `winter_2027_radar.json` (`2026-12-31`), добавлен [check_api_v1_schema.py](scripts/check_api_v1_schema.py) в `ci.yml`, авто-очистка старых ZIP в `package_extension.py`, минифицирован `filmarks_cache.json` (`−161.9 KB`), обновлён [reproduce_honest_cqi.ipynb](notebooks/reproduce_honest_cqi.ipynb) (`13` ячеек).
 - **v1.61.0:** **Ускорение `build_all_collections.py` (`727.6s → 580.0s`) + OOT-расширение `rating_decay` (`2022–2023`, `n=44`) + калибровка 5 форматов Reading (`JP/KR/CN`) + графики `19–20` + `30` ресурсов + Ext `v2.22.0`** — гигантские пулы `all-time` и `era-*` переведены на item-level `ProcessPoolExecutor`; эмпирически подтверждён потолок AniList `pop ≥ 500` для `2001–2005` (`modern_under_3x_count = 0`, `boundary_truncated_count = 1`); добавлены `4` точных Bangumi-совпадения (`Baki Hanma`, `KENGAN ASHURA S2`, `Aoashi S2`, `Ranma 1/2 (2024) S3`, всего `3 411` в кэше) и **`+26`** прямых отзывов MAL (`Baki Hanma +20`, `KENGAN ASHURA S2 +6`); добавлены [rating_decay_oot_2022_2023.json](public/data/rating_decay_oot_2022_2023.json), [reading_format_calibration_report.json](public/data/reading_format_calibration_report.json), графики [19_rating_decay_2022_2023_oot.png](docs/release_v140/19_rating_decay_2022_2023_oot.png) и [20_reading_format_calibration.png](docs/release_v140/20_reading_format_calibration.png), полные зеркала всех отчётов в `/api/v1/` и `openapi.json`, сериализация релизных workflow (`concurrency`), расширение/юзерскрипт **`v2.22.0`** (`Fall 2027`, чип эпохи, `0` `innerHTML`).
 - **v1.60.0:** **Добор `2006–2008` до `300+` (`≥3×`) + `Filmarks 2020–2026` + `103` отзыва MAL + радар `Fall 2027` + графики `17–18` + HF EDA-ноутбук** — добавлены `/api/v1/` зеркала `lopo-ablation.json`, `era-calibration-stability.json`, `bootstrap-ci.json`, `summer-2027-t0.json`, `dataset-changelog.json`, графики `17–18`, выполнен [animetop_honest_cqi_eda.ipynb](notebooks/animetop_honest_cqi_eda.ipynb), настроен автосинк Hugging Face по `HF_TOKEN` в `release-dataset.yml`.
 - **v1.59.0:** **Заморозка Summer 2027 `t0` (`5f0aa79919ad…`) + WebP OG-карточки (`og=90.9 MB`) + LOPO/Era/Bootstrap отчёты + Ext `v2.21.0`** — проверена готовность Winter 2027, устранён сброс Reading ABSA в cron, добавлены `run_lopo_ablation.py`, `run_era_calibration_stability.py`, `build_bootstrap_ci_report.py`, `build_dataset_changelog.py`.

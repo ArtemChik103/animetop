@@ -37,6 +37,10 @@ def main() -> None:
     build_userscript.main()
     manifest = json.load(open(os.path.join(EXT_DIR, "manifest.json"), encoding="utf-8"))
     ver = manifest.get("version", "1.0.0")
+    # Remove stale versioned extension ZIPs so repo root always contains exactly the current pair.
+    for fn in os.listdir(BASE_DIR):
+        if fn.startswith("animetop-extension") and fn.endswith(".zip") and f"v{ver}.zip" not in fn:
+            os.remove(os.path.join(BASE_DIR, fn))
     cr_zip = os.path.join(BASE_DIR, f"animetop-extension-v{ver}.zip")
     ff_zip = os.path.join(BASE_DIR, f"animetop-extension-firefox-v{ver}.zip")
     n1, kb1 = _build_zip(cr_zip, firefox=False)

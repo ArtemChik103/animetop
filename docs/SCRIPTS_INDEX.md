@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **161** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **163** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (87)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (88)
 
 | Script | Purpose |
 | --- | --- |
@@ -45,6 +45,7 @@ Auto-generated index of **161** top-level Python scripts. Regenerate with `pytho
 | `build_v127_science_reports.py` | Generate v1.27.0 scientific & analytics datasets: |
 | `build_winter_2027_v2.py` | Build a calibrated Winter 2027 v2 pre-season expectation forecast alongside the |
 | `build_year_2026_summary.py` | Generate docs/YEAR_2026_SUMMARY.md from the frozen 2026 Final Snapshot and retro_2026_report.json. |
+| `check_api_v1_schema.py` | CI schema & integrity guard for static JSON endpoints in dist/api/v1/. |
 | `check_dist_budget.py` | CI Dist Size & Performance Budget Guard for GitHub Pages (1 GB soft limit). |
 | `check_dist_links.py` | Fast internal link & asset integrity auditor across all built HTML pages in dist/. |
 | `dedup_filmarks_cache.py` | Deduplicate Filmarks cache entries sharing the exact same Filmarks URL (OVA/Special/Cour-2 collisions). |
@@ -111,11 +112,12 @@ Auto-generated index of **161** top-level Python scripts. Regenerate with `pytho
 | `run_reading_bangumi_impact_audit.py` | Audit the real before-vs-after impact of merging +271 Bangumi ratings into Reading Edition |
 | `verify_winter_2027_readiness.py` | Pre-flight readiness guard for Winter 2027 (starts 2027-01-15) and Spring 2027 pre-registered baselines. |
 
-## Backfill, Scraping & LLM Pipelines (37)
+## Backfill, Scraping & LLM Pipelines (38)
 
 | Script | Purpose |
 | --- | --- |
 | `backfill_2020s_low_conf.py` | Targeted safe backfill for 2020s low-confidence anime (71 titles = 35% of all low-conf items). |
+| `backfill_bangumi_jp_native.py` | Strict JP/CN/Romaji native-title Bangumi backfill (`api.bgm.tv/v0/search/subjects`) |
 | `backfill_reading_bangumi_multi.py` | Polite Bangumi type=1 backfill targeting ALL Reading Edition `manhua` and `manhwa` |
 | `backfill_reading_bangumi_search.py` | Strict, polite Bangumi subject-search backfill (`api.bgm.tv/v0/search/subjects`) |
 | `backfill_reading_gaps.py` | Targeted polite backfill for Reading Edition coverage gaps: |

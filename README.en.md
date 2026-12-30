@@ -1,22 +1,23 @@
-# AnimeTop — Honest CQI (v1.61.0)
+# AnimeTop — Honest CQI (v1.62.0)
 
 **Language:** **EN** · [RU (README.md)](README.md)
 
 **Live Demo:** [https://artemchik103.github.io/animetop/](https://artemchik103.github.io/animetop/) · **Russian:** [https://artemchik103.github.io/animetop/ru/](https://artemchik103.github.io/animetop/ru/) · **Dataset DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25789759.svg)](https://doi.org/10.5281/zenodo.25789759) · **Hugging Face:** [![HF Dataset](https://img.shields.io/badge/Dataset-pechkurofff%2Fanimetop--honest--cqi-yellow)](https://huggingface.co/datasets/pechkurofff/animetop-honest-cqi)
 
-Open-source static statistical audit and web dashboard for **Anime (1960–2026)** and **Reading Edition** (manga, light novels, manhwa, manhua, web novels). It calibrates real observed scores from MyAnimeList, AniList, Bangumi, AniDB, Filmarks, Shikimori, and MangaDex. It adds review retention, franchise funnel attrition, Empirical Bayes shrinkage, and blind two-model 5D LLM-ABSA. It uses zero synthetic scores and zero fabricated reviews.
+Open-source static statistical audit and web dashboard for **Anime (1960–2026)** and **Reading Edition**. Reading covers manga, light novels, manhwa, manhua, and web novels. It calibrates real observed scores from MyAnimeList, AniList, Bangumi, AniDB, Filmarks, Shikimori, and MangaDex. It adds review retention, franchise funnel attrition, Empirical Bayes shrinkage, and blind two-model 5D LLM-ABSA. It uses zero synthetic scores and zero fabricated reviews.
 
-## Current Dataset Metrics (`v1.61.0`)
+## Current Dataset Metrics (`v1.62.0`)
 - **Anime Archive:** `3,837` unique titles in `83` collections (`5,222` ranked slots, `1960–2026`).
-- **Studio & Confidence Coverage:** `0` `"Unknown"` studios. Tiers: `2,006` `high`, `1,644` `medium`, `187` `low`.
+- **Studio & Confidence Coverage:** `0` `"Unknown"` studios. Tiers: `2,007` `high`, `1,644` `medium`, `186` `low`. Platforms: `864` `5/5`, `1,448` `4/5`, `1,133` `3/5`, `392` `2/5`.
 - **Annual Pool Coverage:** `2006–2026` all reach `>=3x` candidates (`modern_under_3x_count = 0`). Years `<=2005` reflect AniList's `pop >= 500` ceiling.
-- **Bangumi & Filmarks:** `3,411` cached Bangumi entries. `Baki Hanma`, `KENGAN ASHURA S2`, `Aoashi S2`, and `Ranma 1/2 (2024) S3` matched exact JP subjects in `v1.61.0`.
+- **Bangumi & Filmarks:** JP/CN native Bangumi search added `+42` matches (`35` `low_conf`) in `v1.62.0`, including `Slam Dunk` (`9,534` votes) and `The Idol Master` (`9,023` votes).
 - **Reading Edition:** `1,024` titles (`manga`, `light_novel`, `manhwa`, `manhua`, `web_novel`), `986` multi-platform, `897` Bangumi scores (`914` matched `bgm_id` ceiling), `332` anime adaptations linked.
 - **Open Dataset Bundle:** `30` CC-BY-4.0 resources (`6.10 MB`) with SHA-256 checksums and Frictionless `datapackage.json`.
   - GitHub Release download: [releases/latest](https://github.com/ArtemChik103/animetop/releases/latest)
   - Automated Hugging Face sync on every `v*` tag via `HF_TOKEN` in [release-dataset.yml](.github/workflows/release-dataset.yml).
 
 ## Recent Releases
+- **v1.62.0:** Added [backfill_bangumi_jp_native.py](scripts/backfill_bangumi_jp_native.py) (`+42` matches, `low: 187->186`, `obs=2: 398->392`, `5/5: 862->864`). Shared one `ProcessPoolExecutor` across giant collections (`727.6s` to `556.4s`). Added `no_mean_rev` ablation (`2022–2023`: `em_std=1.294`, `nomr_rho=0.5145`), [check_api_v1_schema.py](scripts/check_api_v1_schema.py) in CI, extension ZIP cleanup, refreshed `winter_2027_radar.json`, and updated [reproduce_honest_cqi.ipynb](notebooks/reproduce_honest_cqi.ipynb).
 - **v1.61.0:** Split giant `all-time` and `era-*` pools across `ProcessPoolExecutor` (`727.6s` to `580.0s`). Verified `2001–2005` AniList `pop >= 500` cap (`modern_under_3x_count = 0`). Added `4` exact Bangumi matches and `26` MAL reviews (`Baki Hanma +20`, `KENGAN ASHURA S2 +6`). Added [rating_decay_oot_2022_2023.json](public/data/rating_decay_oot_2022_2023.json), [reading_format_calibration_report.json](public/data/reading_format_calibration_report.json), charts `19–20`, full `/api/v1/` report mirrors, and **Extension / Userscript `v2.22.0`** (`Fall 2027` link, era pills, `0` `innerHTML`).
 - **v1.60.0:** Backfilled `2006–2008` to `300+` candidates, `Filmarks 2020–2026`, and `103` newcomer MAL reviews. Added `fall_2027_radar.json`, charts `17–18`, `/api/v1/` science endpoints, and executed [animetop_honest_cqi_eda.ipynb](notebooks/animetop_honest_cqi_eda.ipynb). Enabled automatic Hugging Face sync on release tags.
 - **v1.59.0:** Froze Summer 2027 `t0` (`5f0aa79919ad...`). Switched per-title OG cards to WebP `840x441 q=48` (`og=90.9 MB`, `dist=539.6/720 MB`). Added LOPO ablation, era calibration stability, bootstrap CI reports, and dataset changelog.
@@ -45,7 +46,7 @@ Open-source static statistical audit and web dashboard for **Anime (1960–2026)
 Legacy `/en/*` URLs redirect to the root English routes and keep query strings and hashes.
 
 ## Browser Extension & Userscript (`v2.22.0`)
-Overlays Honest CQI scores, confidence tiers, era cohort pills, `SRC` adaptation deltas, `2–4Y` decay forecasts, `3M Arb` links, `Sort Bias` notes, and Reading tooltips on MyAnimeList, Shikimori, AniList, Bangumi, AniDB, Filmarks, MangaDex, RanobeDB, and NovelUpdates. Built from [extension/content.js](extension/content.js) with zero `innerHTML` sinks.
+Overlays Honest CQI scores, confidence tiers, era cohort pills, `SRC` deltas, and `2–4Y` decay forecasts. It also adds `3M Arb` links, `Sort Bias` notes, and Reading tooltips across nine supported sites. Built from [extension/content.js](extension/content.js) with zero `innerHTML` sinks.
 - Userscript: [Greasy Fork](https://greasyfork.org/ru/scripts/613818-animetop-honest-cqi-overlay)
 - Chrome & Firefox MV3 ZIPs: [releases/latest](https://github.com/ArtemChik103/animetop/releases/latest)
 
