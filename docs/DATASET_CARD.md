@@ -17,6 +17,15 @@ tags:
 size_categories:
   - 1K<n<10K
 pretty_name: AnimeTop Honest CQI Dataset
+configs:
+  - config_name: anime_catalog
+    data_files:
+      - split: train
+        path: catalog.parquet
+  - config_name: reading_catalog
+    data_files:
+      - split: train
+        path: reading.parquet
 ---
 
 # AnimeTop — Honest CQI Dataset Card (v1.55.0)
