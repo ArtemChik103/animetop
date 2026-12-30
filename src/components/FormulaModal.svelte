@@ -3,7 +3,7 @@
   import FormulaTabContent from './modal/FormulaTabContent.svelte';
   import { tr } from '../utils/i18n.js';
 
-  let { isOpen = false, lang = 'ru', onClose = () => {} } = $props();
+  let { isOpen = false, lang = 'en', onClose = () => {} } = $props();
   let activeTab = $state('core');
 
   const activeSpec = $derived((lang === 'en' ? FORMULA_SPECS_EN : FORMULA_SPECS)[activeTab] || null);

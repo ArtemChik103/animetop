@@ -5,7 +5,7 @@
   let {
     animeList = [],
     activePreset = 'curator',
-    lang = 'ru',
+    lang = 'en',
     onSelectAnime = null,
     onApplyWeights = null,
     initialWeights = null,

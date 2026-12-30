@@ -46,7 +46,7 @@ test('v1.30.0 modal tabs accept lang prop, qwen-only flag exists, and Ext v2.8.0
     'src/components/modal/ModalCulturalTab.svelte',
   ]) {
     const txt = fs.readFileSync(path.join(ROOT, rel), 'utf-8');
-    assert.match(txt, /\blang\s*=\s*'ru'/);
+    assert.match(txt, /\blang\s*=\s*'(?:en|ru)'/);
   }
   const rAbsa = fs.readFileSync(path.join(ROOT, 'scripts/build_reading_absa_cache.py'), 'utf-8');
   assert.match(rAbsa, /--qwen-only/);

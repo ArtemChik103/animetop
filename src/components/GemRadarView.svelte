@@ -4,7 +4,7 @@
 
   let {
     animeList = [],
-    lang = 'ru',
+    lang = 'en',
     onSelectAnime = null,
     onToggleCompare = null,
     compareIds = [],

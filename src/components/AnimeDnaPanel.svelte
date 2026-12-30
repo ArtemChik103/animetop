@@ -3,7 +3,7 @@
   import { computeAnimeDna, computeReadingDna, exportUnifiedProfileJson, importUnifiedProfileJson } from '../utils/profileBackup.js';
   import { downloadAnimeDnaCardPng, downloadYearRecapPng } from '../utils/exportCard.js';
 
-  let { pool = [], entries = {}, lang = 'ru', onProfileRestored = () => {} } = $props();
+  let { pool = [], entries = {}, lang = 'en', onProfileRestored = () => {} } = $props();
 
   let toast = $state('');
   let readingEntries = $state(/** @type {Record<string, any>} */ ({}));

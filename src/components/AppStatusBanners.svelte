@@ -2,7 +2,7 @@
   import { hasCustomWeights } from '../utils/customPreset.js';
 
   let {
-    lang = 'ru',
+    lang = 'en',
     searchQuery = '',
     useGlobalSearch = false,
     manifestCount = 0,

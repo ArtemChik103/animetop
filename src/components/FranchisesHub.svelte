@@ -1,7 +1,7 @@
 <script>
   import { onMount, untrack } from 'svelte';
 
-  let { franchises = [], sequelUplifts = [], lang = 'ru', totalCount = 0 } = $props();
+  let { franchises = [], sequelUplifts = [], lang = 'en', totalCount = 0 } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
   const isEn = $derived(lang === 'en');
   let query = $state('');
@@ -158,7 +158,7 @@
                 <span class="text-slate-400 truncate min-w-0" title={u.franchise}>#{idx + 1} • {u.franchise}</span>
                 <span class="font-black text-emerald-400 shrink-0">+{Number(u.cqiUplift).toFixed(2)} CQI</span>
               </div>
-              <a href={`${basePrefix}${isEn ? '/en' : ''}/anime/${u.sequel.id}/`} class="block font-bold text-white hover:text-emerald-300 truncate">{u.sequel.en}</a>
+              <a href={`${basePrefix}${isEn ? '' : '/ru'}/anime/${u.sequel.id}/`} class="block font-bold text-white hover:text-emerald-300 truncate">{u.sequel.en}</a>
               <div class="text-[11px] text-slate-400 truncate">vs {u.root.en}</div>
               <div class="flex justify-between font-mono text-[10px] pt-1 border-t border-slate-800/70">
                 <span class="text-slate-300">MAL Δ {u.malDelta >= 0 ? '+' : ''}{Number(u.malDelta).toFixed(2)}</span>
@@ -236,7 +236,7 @@
               <div class="h-full rounded-full {prog.done ? 'bg-emerald-400' : 'bg-cyan-400'} transition-all" style={`width:${prog.pct}%`}></div>
             </div>
             {#if prog.nextUp && prog.seen > 0}
-              <a href={`${basePrefix}${isEn ? '/en' : ''}/anime/${prog.nextUp.id}/`} class="mt-1 inline-flex items-center gap-1 text-[10px] font-mono text-amber-300 hover:underline">
+              <a href={`${basePrefix}${isEn ? '' : '/ru'}/anime/${prog.nextUp.id}/`} class="mt-1 inline-flex items-center gap-1 text-[10px] font-mono text-amber-300 hover:underline">
                 {isEn ? 'Next up:' : 'Следующее:'} {prog.nextUp.en}
               </a>
             {/if}
@@ -269,7 +269,7 @@
                   {isSeen ? '✓' : ''}
                 </button>
                 <span class="font-mono text-[10px] text-slate-400 w-5 shrink-0">{idx + 1}.</span>
-                <a href={`${basePrefix}${isEn ? '/en' : ''}/anime/${e.id}/`} class="font-medium {isSeen ? 'text-emerald-200' : 'text-slate-200'} hover:text-indigo-300 truncate">{e.en}</a>
+                <a href={`${basePrefix}${isEn ? '' : '/ru'}/anime/${e.id}/`} class="font-medium {isSeen ? 'text-emerald-200' : 'text-slate-200'} hover:text-indigo-300 truncate">{e.en}</a>
                 {#if e.year}<span class="text-[10px] font-mono text-slate-400 shrink-0">({e.year})</span>{/if}
                 {#if isNext}<span class="rounded bg-amber-500/20 border border-amber-400/40 px-1 py-0.5 text-[10px] font-mono font-bold text-amber-200 shrink-0">{isEn ? 'NEXT' : 'ДАЛЕЕ'}</span>{/if}
               </div>

@@ -1,6 +1,6 @@
 ---
 import readingCatalog from '../../../../../public/data/reading_catalog.json';
-import EmbedReadingCard from '../../../../components/EmbedReadingCard.astro';
+import RedirectStub from '../../../../components/RedirectStub.astro';
 
 export function getStaticPaths() {
   return (readingCatalog as any[])
@@ -11,6 +11,6 @@ export function getStaticPaths() {
     }));
 }
 
-const { item } = Astro.props as { item: any };
+const { id } = Astro.params;
 ---
-<EmbedReadingCard item={item} lang="en" />
+<RedirectStub to={`/reading/embed/${id}/`} />

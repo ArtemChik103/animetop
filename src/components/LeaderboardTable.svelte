@@ -22,7 +22,7 @@
     malRankMap = new Map(),
     hofRankMap = new Map(),
     activePreset = 'curator',
-    lang = 'ru',
+    lang = 'en',
     isGlobalSearch = false,
     dedupActive = false,
     onSelectAnime = null,
@@ -231,7 +231,7 @@
                       {#if sourceByAnime[String(item.mal_id || '')]}
                         {@const srcHit = sourceByAnime[String(item.mal_id || '')]}
                         <a
-                          href={`${basePrefix}${lang === 'en' ? '/en' : ''}/reading/${srcHit.id}/`}
+                          href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/reading/${srcHit.id}/`}
                           onclick={(e) => e.stopPropagation()}
                           aria-label={lang === 'en' ? `SRC: ${srcHit.en || 'Source material'}` : `КНИГА: ${srcHit.en || 'Первоисточник'}`}
                           class="inline-flex items-center justify-center rounded bg-amber-950/80 hover:bg-amber-900 min-h-[24px] min-w-[24px] px-2 text-[10px] leading-none font-mono font-bold text-amber-200 border border-amber-500/40 transition"

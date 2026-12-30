@@ -39,7 +39,7 @@ test('v1.35.0 unifies remaining 11 RU/EN hub page pairs', () => {
     ['reading/creators.astro', 'ReadingCreatorsPage'],
   ];
   for (const [rel, comp] of pairs) {
-    assert.match(fs.readFileSync(path.join(ROOT, 'src/pages', rel), 'utf-8'), new RegExp(comp), `RU ${rel}`);
-    assert.match(fs.readFileSync(path.join(ROOT, 'src/pages/en', rel), 'utf-8'), new RegExp(comp), `EN ${rel}`);
+    assert.match(fs.readFileSync(path.join(ROOT, 'src/pages', rel), 'utf-8'), new RegExp(comp), `EN ${rel}`);
+    assert.match(fs.readFileSync(path.join(ROOT, 'src/pages/ru', rel), 'utf-8'), new RegExp(comp), `RU ${rel}`);
   }
 });

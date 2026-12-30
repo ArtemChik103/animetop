@@ -13,14 +13,14 @@
     dppCount = 10,
     activeAvgCqi = '8.00',
     rankDiff = null,
-    lang = 'ru',
+    lang = 'en',
     basePrefix = '',
   } = $props();
 
   const effectiveLeader = $derived(leaderItem || presetRankedList[0] || null);
   const topRisers = $derived((rankDiff?.risers || []).filter((mv) => Number(mv.rank_delta) > 0).slice(0, 2));
   const topFallers = $derived((rankDiff?.fallers || []).filter((mv) => Number(mv.rank_delta) < 0).slice(0, 2));
-  const lp = $derived(lang === 'en' ? '/en' : '');
+  const lp = $derived(lang === 'en' ? '' : '/ru');
 </script>
 
 <!-- Compact Hero Header -->

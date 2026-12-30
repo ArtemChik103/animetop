@@ -19,9 +19,9 @@ interface Props {
   lang?: 'ru' | 'en';
 }
 
-const { anime, lang = 'ru' } = Astro.props;
+const { anime, lang = 'en' } = Astro.props;
 const isEn = lang === 'en';
-const lp = isEn ? '/en' : '';
+const lp = isEn ? '' : '/ru';
 const numLocale = isEn ? 'en-US' : 'ru-RU';
 
 const verLabel: string = getAnimeVerLabel();
@@ -109,7 +109,7 @@ const jsonLd = {
   preloadPoster={resolvedPoster}
   ogImage={`${basePrefix}/og/${mid}.jpg`}
   lang={isEn ? 'en' : 'ru'}
-  alternates={{ ru: `${basePrefix}/anime/${mid}/`, en: `${basePrefix}/en/anime/${mid}/` }}
+  alternates={{ en: `${basePrefix}/anime/${mid}/`, ru: `${basePrefix}/ru/anime/${mid}/` }}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
@@ -128,7 +128,7 @@ const jsonLd = {
         )}
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <a href={`${basePrefix}${isEn ? '' : '/en'}/anime/${mid}/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">{isEn ? 'RU' : 'EN'}</a>
+        <a href={`${basePrefix}${isEn ? '/ru' : ''}/anime/${mid}/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">{isEn ? 'RU' : 'EN'}</a>
         <a href={`${basePrefix}${lp}/`} class="whitespace-nowrap text-xs font-mono text-indigo-400 hover:text-indigo-300">Honest CQI</a>
       </div>
     </div>

@@ -5,7 +5,7 @@
     presetRankedList = [],
     globalCatalog = [],
     bookmarks = [],
-    lang = 'ru',
+    lang = 'en',
     watchlist = { entries: {}, updatedAt: null },
     hideWatched = $bindable(false),
     isCompareOpen = $bindable(false),

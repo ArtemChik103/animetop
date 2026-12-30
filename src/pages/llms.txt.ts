@@ -28,8 +28,8 @@ export async function GET() {
 > Open-source, zero-backend statistical audit for Anime (1960–2026) and Reading Edition (manga, light novels, manhwa, manhua, web novels). Aggregates real observed ratings across MyAnimeList, AniList, Bangumi, AniDB, Filmarks, Shikimori, and MangaDex, plus author-centered reviews, franchise funnel attrition, and two-model blind 5D LLM-ABSA. Zero synthetic scores or reviews.
 
 ## Key Verified Metrics
-- Site (RU): ${urlBase}/
-- Site (EN): ${urlBase}/en/
+- Site (EN, default): ${urlBase}/
+- Site (RU): ${urlBase}/ru/
 - Anime catalog: ${catalogIndex.length} unique titles across ${manifest.length} collections (${highConf} high-confidence, ${dualAnime} dual-model blind ABSA)
 - Reading Edition: ${readingManifest.total_titles} titles (${readingManifest.multi_platform_titles} multi-platform, ${readingManifest.linked_anime_adaptations} linked anime adaptations; Shikimori mirrors MAL so MAL is intentionally not double-counted)
 - Top-5 All-Time Anime: ${top5.join('; ')}
@@ -50,17 +50,17 @@ export async function GET() {
 - Catalog CSV (UTF-8): ${urlBase}/api/v1/catalog.csv
 - Lookup JSON (MAL ID -> CQI & 4 presets): ${urlBase}/api/v1/lookup.json
 - Per-title JSON: ${urlBase}/api/v1/anime/{mal_id}.json
-- Reading Edition: ${urlBase}/en/reading/
+- Reading Edition: ${urlBase}/reading/
 - Reading API JSON: ${urlBase}/api/v1/reading.json
 - Reading Summary JSON: ${urlBase}/api/v1/reading-summary.json
 - Studio Adaptation Index JSON: ${urlBase}/data/studio_adaptation_index.json
 - Rating Decay Model JSON: ${urlBase}/data/rating_decay_report.json
 - Decade Inflation JSON: ${urlBase}/data/decade_inflation_report.json
-- 2026 Year in Review: ${urlBase}/en/retro-2026/
-- Forecast vs Reality (Winter 2027): ${urlBase}/en/winter-2027/
+- 2026 Year in Review: ${urlBase}/retro-2026/
+- Forecast vs Reality (Winter 2027): ${urlBase}/winter-2027/
 - Adaptation 2027 Frozen t0 JSON: ${urlBase}/data/adaptation_2027_predictions_t0.json
-- Open Validation Lab: ${urlBase}/en/lab/
-- My Anime DNA & Gem Roulette: ${urlBase}/en/dna/
+- Open Validation Lab: ${urlBase}/lab/
+- My Anime DNA & Gem Roulette: ${urlBase}/dna/
 - RSS (weekly movers & checkpoints): ${urlBase}/feed.xml
 - RSS (niche gems <200K): ${urlBase}/feed-gems.xml
 - Reproducibility Notebook: https://github.com/ArtemChik103/animetop/blob/master/notebooks/reproduce_honest_cqi.ipynb

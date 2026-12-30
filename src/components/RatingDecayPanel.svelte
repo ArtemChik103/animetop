@@ -1,7 +1,7 @@
 <script>
-  let { report = null, lang = 'ru', basePrefix = '' } = $props();
+  let { report = null, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
-  const lp = $derived(isEn ? '/en' : '');
+  const lp = $derived(isEn ? '' : '/ru');
   let tab = $state('risk'); // 'risk' | 'sleeper'
 
   const rows = $derived(tab === 'sleeper' ? (report?.top_sleeper_rise || []) : (report?.top_decay_risk || []));

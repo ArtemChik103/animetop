@@ -1,5 +1,5 @@
 <script>
-  let { report = null, lang = 'ru', basePrefix = '' } = $props();
+  let { report = null, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
   let query = $state('');
   let sortBy = $state('works'); // 'works' | 'cqi' | 'delta'
@@ -67,7 +67,7 @@
             <li class="flex items-center justify-between gap-2 min-w-0">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span class="shrink-0 rounded bg-slate-800 border border-slate-700 px-1 py-0.2 text-[10px] font-mono text-slate-300">{fmt}</span>
-                <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${w.id}/`} class="text-slate-200 hover:text-amber-300 truncate">{isEn ? w.en : (w.ru || w.en)}</a>
+                <a href={`${basePrefix}${isEn ? '' : '/ru'}/reading/${w.id}/`} class="text-slate-200 hover:text-amber-300 truncate">{isEn ? w.en : (w.ru || w.en)}</a>
               </div>
               <span class="font-mono text-[10px] text-slate-400 shrink-0">{Number(w.cqi_rank).toFixed(2)}</span>
             </li>

@@ -461,7 +461,7 @@
           <div class="flex gap-4 items-start">
             <img src={resolvePosterUrl(s.item.poster, basePrefix)} alt={s.item.en} width="96" height="138" referrerpolicy="no-referrer" onerror={(e) => handleImageError(e, s.item.en, s.item.primary_genre, s.item.studio)} class="w-24 h-[138px] rounded-xl object-cover border border-slate-700 shrink-0 bg-slate-950" />
             <div class="min-w-0 flex-1 space-y-2">
-              <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${s.item.mal_id || s.item.id}/`} class="text-lg font-black text-white hover:text-indigo-300 line-clamp-2 leading-tight block">{s.item.en}</a>
+              <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/anime/${s.item.mal_id || s.item.id}/`} class="text-lg font-black text-white hover:text-indigo-300 line-clamp-2 leading-tight block">{s.item.en}</a>
               <div class="text-xs text-slate-400">{s.item.studio} • {s.item.year || '—'}</div>
               <div class="flex flex-wrap gap-2 font-mono">
                 <span class="rounded-lg bg-emerald-950/70 border border-emerald-700/50 px-2.5 py-1 text-base font-black text-emerald-400">{Number(s.item.cqi_rank ?? 0).toFixed(2)}</span>

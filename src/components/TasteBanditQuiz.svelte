@@ -1,7 +1,7 @@
 <script>
   import { handleImageError } from '../utils/imageFallback.js';
 
-  let { animeList = [], lang = 'ru', onClose = null, onApplyRanking = null } = $props();
+  let { animeList = [], lang = 'en', onClose = null, onApplyRanking = null } = $props();
   const isEn = $derived(lang === 'en');
 
   // 4D Taste vector: [slow_burn, sakuga, trope_fatigue, catharsis]

@@ -65,9 +65,11 @@ def test_astro_dist_contains_formula_modal():
     with open(dist_html, encoding="utf-8") as f:
         html = f.read()
 
-    # The button is present in initial static SSR HTML
+    # The button is present in initial static SSR HTML (EN root default, RU at /ru/)
     assert "openFormulaBtn" in html
-    assert "Методология CQI" in html
+    assert "Methodology" in html
+    ru_html = open(os.path.join(base_dir, "dist", "ru", "index.html"), encoding="utf-8").read()
+    assert "Методология CQI" in ru_html
 
     # The FormulaModal client component is compiled into lazy split JS chunks
     astro_dir = os.path.join(base_dir, "dist", "_astro")
@@ -167,8 +169,11 @@ def test_static_seo_anime_pages_generated():
     assert 'application/ld+json' in sample_html
     assert 'AggregateRating' in sample_html
     assert ".webp" in sample_html
-    assert "Легенда о героях Галактики" in sample_html
-    assert "Похожие по 5D-профилю" in sample_html
+    assert "Legend of the Galactic Heroes" in sample_html
+    assert "Similar" in sample_html
+    ru_sample_html = open(os.path.join(dist_dir, "ru", "anime", "820", "index.html"), encoding="utf-8").read()
+    assert "Легенда о героях Галактики" in ru_sample_html
+    assert "Похожие по 5D-профилю" in ru_sample_html
 
     # Check global catalog, franchises, creators, lab, embed, badge, RSS feed, sitemap, robots, and PWA manifest/SW
     assert os.path.isfile(os.path.join(dist_dir, "catalog", "index.html"))
@@ -186,21 +191,30 @@ def test_static_seo_anime_pages_generated():
     assert os.path.getsize(os.path.join(dist_dir, "tierlist", "index.html")) < 150_000, "Expected slim /tierlist/ HTML"
     assert os.path.isfile(os.path.join(dist_dir, "explore", "index.html"))
     assert os.path.getsize(os.path.join(dist_dir, "explore", "index.html")) < 150_000, "Expected slim /explore/ HTML"
+    assert os.path.isfile(os.path.join(dist_dir, "index.html"))
+    assert 'lang="en"' in open(os.path.join(dist_dir, "index.html"), encoding="utf-8").read()
+    assert os.path.isfile(os.path.join(dist_dir, "ru", "index.html"))
+    assert 'lang="ru"' in open(os.path.join(dist_dir, "ru", "index.html"), encoding="utf-8").read()
     assert os.path.isfile(os.path.join(dist_dir, "en", "index.html"))
-    assert 'lang="en"' in open(os.path.join(dist_dir, "en", "index.html"), encoding="utf-8").read()
-    assert os.path.isfile(os.path.join(dist_dir, "en", "catalog", "index.html"))
-    assert os.path.isfile(os.path.join(dist_dir, "en", "anime", "820", "index.html"))
-    for en_hub in ("franchises", "creators", "lab", "versus", "tierlist", "explore", "developers"):
-        p_hub = os.path.join(dist_dir, "en", en_hub, "index.html")
-        assert os.path.isfile(p_hub), f"Missing /en/{en_hub}/index.html"
-        assert 'lang="en"' in open(p_hub, encoding="utf-8").read(), f"/en/{en_hub}/ must declare lang='en'"
+    assert 'http-equiv="refresh"' in open(os.path.join(dist_dir, "en", "index.html"), encoding="utf-8").read()
+    assert os.path.isfile(os.path.join(dist_dir, "ru", "catalog", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "ru", "anime", "820", "index.html"))
+    for hub in ("franchises", "creators", "lab", "versus", "tierlist", "explore", "developers"):
+        p_en = os.path.join(dist_dir, hub, "index.html")
+        p_ru = os.path.join(dist_dir, "ru", hub, "index.html")
+        p_redir = os.path.join(dist_dir, "en", hub, "index.html")
+        assert os.path.isfile(p_en) and 'lang="en"' in open(p_en, encoding="utf-8").read(), f"/{hub}/ must declare lang='en'"
+        assert os.path.isfile(p_ru) and 'lang="ru"' in open(p_ru, encoding="utf-8").read(), f"/ru/{hub}/ must declare lang='ru'"
+        assert os.path.isfile(p_redir) and 'http-equiv="refresh"' in open(p_redir, encoding="utf-8").read(), f"Missing /en/{hub}/ redirect"
     assert os.path.isfile(os.path.join(dist_dir, "developers", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "privacy", "index.html"))
-    assert os.path.isfile(os.path.join(dist_dir, "en", "privacy", "index.html"))
+    assert os.path.isfile(os.path.join(dist_dir, "ru", "privacy", "index.html"))
     assert os.path.isfile(os.path.join(dist_dir, "insights", "index.html"))
-    assert os.path.isfile(os.path.join(dist_dir, "en", "insights", "index.html"))
-    assert 'lang="en"' in open(os.path.join(dist_dir, "en", "insights", "index.html"), encoding="utf-8").read()
-    assert 'lang="en"' in open(os.path.join(dist_dir, "en", "privacy", "index.html"), encoding="utf-8").read()
+    assert os.path.isfile(os.path.join(dist_dir, "ru", "insights", "index.html"))
+    assert 'lang="en"' in open(os.path.join(dist_dir, "insights", "index.html"), encoding="utf-8").read()
+    assert 'lang="ru"' in open(os.path.join(dist_dir, "ru", "insights", "index.html"), encoding="utf-8").read()
+    assert 'lang="en"' in open(os.path.join(dist_dir, "privacy", "index.html"), encoding="utf-8").read()
+    assert 'lang="ru"' in open(os.path.join(dist_dir, "ru", "privacy", "index.html"), encoding="utf-8").read()
     assert os.path.isfile(os.path.join(dist_dir, "llms.txt"))
     assert "Honest CQI" in open(os.path.join(dist_dir, "llms.txt"), encoding="utf-8").read()
     assert os.path.isfile(os.path.join(base_dir, "src", "data", "liveFormulaStats.js"))
@@ -229,9 +243,10 @@ def test_static_seo_anime_pages_generated():
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "reading-creators.json"))
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "winter-2027-lookup.json"))
     for new_route in ("reading", "dna", "winter-2027"):
-        assert os.path.isfile(os.path.join(dist_dir, new_route, "index.html")), f"Missing /{new_route}/"
-        en_r = os.path.join(dist_dir, "en", new_route, "index.html")
-        assert os.path.isfile(en_r) and 'lang="en"' in open(en_r, encoding="utf-8").read(), f"Missing/bad /en/{new_route}/"
+        en_r = os.path.join(dist_dir, new_route, "index.html")
+        ru_r = os.path.join(dist_dir, "ru", new_route, "index.html")
+        assert os.path.isfile(en_r) and 'lang="en"' in open(en_r, encoding="utf-8").read(), f"Missing/bad /{new_route}/"
+        assert os.path.isfile(ru_r) and 'lang="ru"' in open(ru_r, encoding="utf-8").read(), f"Missing/bad /ru/{new_route}/"
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "reading.json"))
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "reading-summary.json"))
     assert os.path.isfile(os.path.join(dist_dir, "api", "v1", "openapi.json"))
@@ -262,7 +277,7 @@ def test_static_seo_anime_pages_generated():
     home_html = open(os.path.join(dist_dir, "index.html"), encoding="utf-8").read()
     assert 'rel="canonical"' in home_html and 'property="og:url"' in home_html and 'hreflang="en"' in home_html
     sm = open(os.path.join(dist_dir, "sitemap.xml"), encoding="utf-8").read()
-    for path_seg in ("/en/", "/catalog/", "/en/catalog/", "/reading/", "/en/reading/", "/reading/30002/", "/retro-2026/", "/en/retro-2026/", "/dna/", "/en/dna/", "/winter-2027/", "/en/winter-2027/", "/insights/", "/en/insights/", "/franchises/", "/creators/", "/lab/", "/versus/", "/tierlist/", "/explore/", "/developers/", "/privacy/", "/en/privacy/", "/anime/820/", "/en/anime/820/"):
+    for path_seg in ("/ru/", "/catalog/", "/ru/catalog/", "/reading/", "/ru/reading/", "/reading/30002/", "/retro-2026/", "/ru/retro-2026/", "/dna/", "/ru/dna/", "/winter-2027/", "/ru/winter-2027/", "/insights/", "/ru/insights/", "/franchises/", "/creators/", "/lab/", "/versus/", "/tierlist/", "/explore/", "/developers/", "/privacy/", "/ru/privacy/", "/anime/820/", "/ru/anime/820/"):
         assert path_seg in sm, f"{path_seg} missing from sitemap.xml"
     # Ensure zero dead .jpg poster refs and zero double base prefixes in built HTML/JS/JSON
     import re

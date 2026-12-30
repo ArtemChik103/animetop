@@ -2,7 +2,7 @@
 // @name         AnimeTop — Honest CQI Overlay
 // @name:ru      AnimeTop — Honest CQI (честный рейтинг аниме и манги)
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.19.0
+// @version      2.20.0
 // @description  Honest CQI v2.19 overlay: safe DOM rendering (0 innerHTML), polarization & sequel-IP pills, SQL deep link, Reading Bangumi ZH (+0.555), 2–4Y decay forecast, conf90 & Sort Bias.
 // @description:ru Оценки Honest CQI, 5D-разбор отзывов, метка Bangumi ZH (+0.555), прогноз на 2–4 года и предупреждение Sort Bias на MAL, Shikimori, AniList, Bangumi, AniDB, Filmarks, MangaDex, RanobeDB и NovelUpdates.
 // @author       pechkurofff
@@ -388,7 +388,7 @@
 
     if (!compact) {
       const sqlHash = encodeSqlHash(`SELECT global_rank, title_en, year, studio, ROUND(mal_score, 2) AS mal, ROUND(cqi_rank, 2) AS cqi, ROUND(delta_vs_mal, 2) AS delta FROM anime WHERE mal_id = ${Number(malId)};`);
-      const lp = activeLang === 'en' ? '/en' : '';
+      const lp = activeLang === 'ru' ? '/ru' : '';
       card.appendChild(mkEl('div', { class: 'actions' }, [
         mkEl('a', { class: 'link', href: `${SITE_BASE}${lp}/anime/${encodeURIComponent(malId)}/`, target: '_blank', rel: 'noopener noreferrer', text: 'Audit →' }),
         mkEl('a', { class: 'link cmp', href: `${SITE_BASE}${lp}/versus/?a=${encodeURIComponent(malId)}`, target: '_blank', rel: 'noopener noreferrer', text: '1v1 ⚔' }),
@@ -571,7 +571,7 @@
     if (row.ref != null) meta.push(`ref ${Number(row.ref).toFixed(2)}`);
     if (row.drop != null) meta.push(`drop ${(Number(row.drop) * 100).toFixed(1)}%`);
     if (row.anime != null) meta.push(`anime ${Number(row.anime).toFixed(2)}`);
-    const methPath = activeLang === 'en' ? '/en/methodology/#sort-bias' : '/methodology/#sort-bias';
+    const methPath = activeLang === 'ru' ? '/ru/methodology/#sort-bias' : '/methodology/#sort-bias';
     card.appendChild(mkEl('div', { class: 'top' }, [
       mkEl('span', { class: 'brand', style: 'color:#fbbf24', text: `Reading CQI · ${row.cat || 'manga'}` }),
       mkEl('a', {

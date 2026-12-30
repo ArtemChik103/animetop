@@ -3,41 +3,41 @@ import readingCatalog from '../../public/data/reading_catalog.json';
 
 const STATIC_ROUTES = [
   '/',
-  '/en/',
+  '/ru/',
   '/catalog/',
-  '/en/catalog/',
+  '/ru/catalog/',
   '/reading/',
-  '/en/reading/',
+  '/ru/reading/',
   '/reading/creators/',
-  '/en/reading/creators/',
+  '/ru/reading/creators/',
   '/dna/',
-  '/en/dna/',
+  '/ru/dna/',
   '/retro-2026/',
-  '/en/retro-2026/',
+  '/ru/retro-2026/',
   '/winter-2027/',
-  '/en/winter-2027/',
+  '/ru/winter-2027/',
   '/methodology/',
-  '/en/methodology/',
+  '/ru/methodology/',
   '/movers/',
-  '/en/movers/',
+  '/ru/movers/',
   '/insights/',
-  '/en/insights/',
+  '/ru/insights/',
   '/franchises/',
-  '/en/franchises/',
+  '/ru/franchises/',
   '/creators/',
-  '/en/creators/',
+  '/ru/creators/',
   '/lab/',
-  '/en/lab/',
+  '/ru/lab/',
   '/versus/',
-  '/en/versus/',
+  '/ru/versus/',
   '/tierlist/',
-  '/en/tierlist/',
+  '/ru/tierlist/',
   '/explore/',
-  '/en/explore/',
+  '/ru/explore/',
   '/developers/',
-  '/en/developers/',
+  '/ru/developers/',
   '/privacy/',
-  '/en/privacy/',
+  '/ru/privacy/',
 ];
 
 function esc(s: string): string {
@@ -54,12 +54,12 @@ export async function GET() {
   for (const a of catalogIndex as any[]) {
     const id = a.mal_id || a.id;
     if (id != null) {
-      urls.push(`/anime/${id}/`, `/en/anime/${id}/`);
+      urls.push(`/anime/${id}/`, `/ru/anime/${id}/`);
     }
   }
   for (const r of readingCatalog as any[]) {
     if (r.id != null) {
-      urls.push(`/reading/${r.id}/`, `/en/reading/${r.id}/`);
+      urls.push(`/reading/${r.id}/`, `/ru/reading/${r.id}/`);
     }
   }
 
@@ -68,7 +68,7 @@ export async function GET() {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls
       .map((u) => {
-        const prio = u === '/' || u === '/en/' ? '1.0' : u.includes('/anime/') || u.includes('/reading/') && !u.endsWith('/reading/') ? '0.6' : '0.8';
+        const prio = u === '/' || u === '/ru/' ? '1.0' : u.includes('/anime/') || u.includes('/reading/') && !u.endsWith('/reading/') ? '0.6' : '0.8';
         return `  <url><loc>${esc(urlBase + u)}</loc><lastmod>${lastmod}</lastmod><priority>${prio}</priority></url>`;
       })
       .join('\n') +

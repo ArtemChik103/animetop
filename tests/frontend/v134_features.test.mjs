@@ -9,13 +9,13 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..');
 test('v1.34.0 unifies DevelopersPage, InsightsPage, ReadingDetailPage, and AnimeDetailPage', () => {
   for (const [page, comp] of [
     ['src/pages/developers.astro', 'DevelopersPage'],
-    ['src/pages/en/developers.astro', 'DevelopersPage'],
+    ['src/pages/ru/developers.astro', 'DevelopersPage'],
     ['src/pages/insights.astro', 'InsightsPage'],
-    ['src/pages/en/insights.astro', 'InsightsPage'],
+    ['src/pages/ru/insights.astro', 'InsightsPage'],
     ['src/pages/reading/[id].astro', 'ReadingDetailPage'],
-    ['src/pages/en/reading/[id].astro', 'ReadingDetailPage'],
+    ['src/pages/ru/reading/[id].astro', 'ReadingDetailPage'],
     ['src/pages/anime/[id].astro', 'AnimeDetailPage'],
-    ['src/pages/en/anime/[id].astro', 'AnimeDetailPage'],
+    ['src/pages/ru/anime/[id].astro', 'AnimeDetailPage'],
   ]) {
     assert.match(fs.readFileSync(path.join(ROOT, page), 'utf-8'), new RegExp(comp), `${page} should wrap ${comp}`);
   }
@@ -49,7 +49,7 @@ test('v1.34.0 exports Reading CSV/Parquet, rev_adj ablation, universe_capped fla
   const pyproj = fs.readFileSync(path.join(ROOT, 'pyproject.toml'), 'utf-8');
   assert.doesNotMatch(pyproj, /asyncio_default_fixture_loop_scope/);
   const e2e = fs.readFileSync(path.join(ROOT, 'tests/test_browser_e2e.py'), 'utf-8');
-  for (const rt of ['en/movers/', 'en/winter-2027/', 'en/reading/', 'en/reading/30002/', 'en/dna/']) {
+  for (const rt of ['ru/movers/', 'ru/winter-2027/', 'ru/reading/', 'ru/reading/30002/', 'ru/dna/']) {
     assert.ok(e2e.includes(rt), `Missing E2E route ${rt}`);
   }
 });

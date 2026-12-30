@@ -1,0 +1,33 @@
+---
+interface Props {
+  to: string;
+}
+
+const { to } = Astro.props;
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const siteOrigin = (import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '');
+const normTo = to.startsWith('/') ? to : `/${to}`;
+const dest = `${basePrefix}${normTo}`;
+const absDest = `${siteOrigin}${dest}`;
+---
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={absDest} />
+    <meta http-equiv="refresh" content={`0; url=${dest}`} />
+    <title>Redirecting — AnimeTop Honest CQI</title>
+    <script is:inline define:vars={{ dest }}>
+      try {
+        window.location.replace(dest + window.location.search + window.location.hash);
+      } catch {
+        window.location.href = dest;
+      }
+    </script>
+  </head>
+  <body style="background:#090d16;color:#e2e8f0;font-family:system-ui,sans-serif;padding:2rem;">
+    <p>English is now served at the root URL. <a href={dest} style="color:#818cf8;">Continue to {normTo}</a>.</p>
+  </body>
+</html>

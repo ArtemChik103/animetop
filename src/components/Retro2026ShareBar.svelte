@@ -1,13 +1,13 @@
 <script>
   import { triggerDownload, fitText } from '../utils/canvasHelpers.js';
 
-  let { report = null, dec2020 = null, dec1990 = null, lang = 'ru', basePrefix = '' } = $props();
+  let { report = null, dec2020 = null, dec1990 = null, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
   let copied = $state(false);
   let exporting = $state(false);
 
   async function copyShareLink() {
-    const url = typeof window !== 'undefined' ? window.location.href : `https://artemchik103.github.io${basePrefix}${isEn ? '/en' : ''}/retro-2026/`;
+    const url = typeof window !== 'undefined' ? window.location.href : `https://artemchik103.github.io${basePrefix}${isEn ? '' : '/ru'}/retro-2026/`;
     try {
       await navigator.clipboard.writeText(url);
       copied = true;

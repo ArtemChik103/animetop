@@ -14,9 +14,9 @@ interface Props {
   lang?: 'ru' | 'en';
 }
 
-const { lang = 'ru' } = Astro.props;
+const { lang = 'en' } = Astro.props;
 const isEn = lang === 'en';
-const lp = isEn ? '/en' : '';
+const lp = isEn ? '' : '/ru';
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 const dec2020 = (decadeInf.rows || []).find((r: any) => r.decade === '2020s');
 const dec1990 = (decadeInf.rows || []).find((r: any) => r.decade === '1990s');
@@ -29,7 +29,7 @@ const dec1990 = (decadeInf.rows || []).find((r: any) => r.decade === '1990s');
     : 'Полные итоги аниме-года 2026: лучшие тайтлы и новинки, хайп vs Honest CQI, контекст инфляции оценок и прогноз старения рейтингов.'}
   ogImage={`${basePrefix}/og/retro-2026.jpg`}
   lang={isEn ? 'en' : 'ru'}
-  alternates={{ ru: `${basePrefix}/retro-2026/`, en: `${basePrefix}/en/retro-2026/` }}
+  alternates={{ en: `${basePrefix}/retro-2026/`, ru: `${basePrefix}/ru/retro-2026/` }}
 >
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -38,7 +38,7 @@ const dec1990 = (decadeInf.rows || []).find((r: any) => r.decade === '1990s');
         <a href={`${basePrefix}${lp}/insights/`} class="inline-flex items-center gap-1.5 rounded-xl border border-teal-700/60 bg-teal-950/40 hover:bg-teal-900/50 px-3.5 py-2 text-xs font-semibold text-teal-200 transition">{isEn ? 'Insights' : 'Инсайты'}</a>
         <a href={`${basePrefix}${lp}/winter-2027/`} class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-700/60 bg-indigo-950/40 hover:bg-indigo-900/50 px-3.5 py-2 text-xs font-semibold text-indigo-200 transition">{isEn ? 'Winter 2027 Forecast →' : 'Прогноз Зима 2027 →'}</a>
       </div>
-      <a href={`${basePrefix}${isEn ? '' : '/en'}/retro-2026/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">{isEn ? 'RU' : 'EN'}</a>
+      <a href={`${basePrefix}${isEn ? '/ru' : ''}/retro-2026/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">{isEn ? 'RU' : 'EN'}</a>
     </div>
 
     <header class="rounded-3xl border border-indigo-500/35 bg-gradient-to-r from-indigo-950/50 via-slate-900/90 to-emerald-950/35 p-6 sm:p-8 shadow-2xl space-y-3">

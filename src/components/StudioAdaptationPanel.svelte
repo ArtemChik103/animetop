@@ -1,7 +1,7 @@
 <script>
-  let { report = null, lang = 'ru', basePrefix = '' } = $props();
+  let { report = null, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
-  const lp = $derived(isEn ? '/en' : '');
+  const lp = $derived(isEn ? '' : '/ru');
   let tab = $state('dedup'); // 'dedup' | 'studios' | 'directors' | 'elevated' | 'dropped'
 
   const activeStudios = $derived(

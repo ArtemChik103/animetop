@@ -473,7 +473,7 @@
     </summary>
     <div class="mt-4 space-y-4">
       <div class="flex justify-end">
-        <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/dna/`} class="text-[11px] text-indigo-300 hover:underline font-medium">
+        <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/dna/`} class="text-[11px] text-indigo-300 hover:underline font-medium">
           {lang === 'en' ? 'Open standalone page →' : 'Открыть отдельно →'}
         </a>
       </div>

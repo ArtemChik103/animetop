@@ -5,7 +5,7 @@
   let {
     animeList = [],
     globalCatalog = [],
-    lang = 'ru',
+    lang = 'en',
     onSelectAnime = null,
   } = $props();
 

@@ -1,0 +1,16 @@
+---
+import readingCatalog from '../../../../../public/data/reading_catalog.json';
+import EmbedReadingCard from '../../../../components/EmbedReadingCard.astro';
+
+export function getStaticPaths() {
+  return (readingCatalog as any[])
+    .filter((item) => Number(item.global_rank || 999999) <= 150 || String(item.id) === '31706')
+    .map((item) => ({
+      params: { id: String(item.id) },
+      props: { item },
+    }));
+}
+
+const { item } = Astro.props as { item: any };
+---
+<EmbedReadingCard item={item} lang="ru" />

@@ -1,6 +1,6 @@
 ---
-import ReadingDetailPage from '../../../components/ReadingDetailPage.astro';
 import readingCatalog from '../../../../public/data/reading_catalog.json';
+import RedirectStub from '../../../components/RedirectStub.astro';
 
 export async function getStaticPaths() {
   const list = process.env.ASTRO_MINIMAL === '1'
@@ -12,6 +12,6 @@ export async function getStaticPaths() {
   }));
 }
 
-const { item } = Astro.props as { item: any };
+const { id } = Astro.params;
 ---
-<ReadingDetailPage {item} lang="en" />
+<RedirectStub to={`/reading/${id}/`} />

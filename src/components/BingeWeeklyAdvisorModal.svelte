@@ -6,7 +6,7 @@
     animeList = [],
     selectedAnime = null,
     isOpen = false,
-    lang = 'ru',
+    lang = 'en',
     onClose = null,
     onSelectAnime = null,
   } = $props();

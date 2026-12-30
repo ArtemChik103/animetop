@@ -5,7 +5,7 @@
 
   import { loadReadingLite } from '../utils/readingLiteLoader.js';
 
-  let { items = null, lang = 'ru', basePrefix = '' } = $props();
+  let { items = null, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
   let loadedItems = $state(/** @type {any[]} */ ([]));
   const activeItems = $derived(Array.isArray(items) && items.length ? items : loadedItems);
@@ -182,7 +182,7 @@
       {#each [left, right] as it, side (side)}
         {@const opp = side === 0 ? right : left}
         {@const win = Number(it.cqi_rank ?? 0) >= Number(opp.cqi_rank ?? 0)}
-        <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${it.id}/`} class="rounded-2xl border p-4 flex gap-3.5 transition {win ? 'border-emerald-500/50 bg-emerald-950/20' : 'border-slate-800 bg-slate-950/70'}">
+        <a href={`${basePrefix}${isEn ? '' : '/ru'}/reading/${it.id}/`} class="rounded-2xl border p-4 flex gap-3.5 transition {win ? 'border-emerald-500/50 bg-emerald-950/20' : 'border-slate-800 bg-slate-950/70'}">
           {#if it.poster}
             <img src={`${basePrefix}${it.poster}`} alt={it.en} loading="lazy" class="w-16 h-24 rounded-xl object-cover border border-slate-800 shrink-0" />
           {/if}

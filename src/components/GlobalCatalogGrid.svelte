@@ -7,7 +7,7 @@
     visibleLimit = 60,
     totalFiltered = 0,
     watchedSet = new Set(),
-    lang = 'ru',
+    lang = 'en',
     basePrefix = '',
     onToggleWatched = () => {},
     onLoadMore = () => {},
@@ -22,7 +22,7 @@
       class="perf-card group relative flex gap-3 rounded-2xl border {isSeen ? 'border-emerald-700/60 bg-emerald-950/15' : 'border-slate-800/90 bg-slate-900/80'} hover:border-indigo-500/60 p-3 transition shadow-lg"
     >
       <a
-        href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${mid}/`}
+        href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/anime/${mid}/`}
         class="shrink-0 block rounded-xl overflow-hidden"
       >
         <img
@@ -44,7 +44,7 @@
             <span class="font-bold text-indigo-300">CQI {Number(it._cqiRank ?? it.cqi_rank ?? it.cqi ?? 0).toFixed(2)}</span>
           </div>
           <h2 class="font-bold text-sm text-white group-hover:text-indigo-300 mt-0.5 min-w-0">
-            <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${mid}/`} class="block truncate hover:text-indigo-300 transition">{it.en}</a>
+            <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/anime/${mid}/`} class="block truncate hover:text-indigo-300 transition">{it.en}</a>
           </h2>
           {#if it.ru && it.ru !== it.en && lang !== 'en'}
             <div class="text-[11px] text-slate-400 truncate">{it.ru}</div>

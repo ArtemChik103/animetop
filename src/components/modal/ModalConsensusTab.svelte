@@ -1,7 +1,7 @@
 <script>
   import { formatEdtBadge } from '../../utils/formatters.js';
 
-  let { anime, animeList = [], lang = 'ru', onSelectAnime = null } = $props();
+  let { anime, animeList = [], lang = 'en', onSelectAnime = null } = $props();
   const isEn = $derived(lang === 'en');
   const conformalBounds = $derived(anime.conformal_prediction?.conformal_interval_95 || anime.ci_95 || null);
   const franchiseSiblings = $derived.by(() => {

@@ -6,12 +6,12 @@
     lengthFormat = null,
     sequelDecay = null,
     absaImpact = null,
-    lang = 'ru',
+    lang = 'en',
     basePrefix = '',
   } = $props();
 
   const isEn = $derived(lang === 'en');
-  const lp = $derived(isEn ? '/en' : '');
+  const lp = $derived(isEn ? '' : '/ru');
   const cleanBase = $derived((basePrefix || '').replace(/\/+$/, ''));
 
   let specMode = $state('top'); // 'top' | 'volume'

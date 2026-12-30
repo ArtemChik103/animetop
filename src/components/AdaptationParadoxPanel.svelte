@@ -1,5 +1,5 @@
 <script>
-  let { report = null, lang = 'ru', basePrefix = '' } = $props();
+  let { report = null, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
   let entity = $state('studio'); // 'studio' | 'director'
   let view = $state('best'); // 'best' | 'source'
@@ -59,8 +59,8 @@
         {@const label = st.studio || st.director}
         {@const ebVal = Number(st.eb_delta ?? st.mean_delta ?? 0)}
         {@const href = st.studio
-          ? `${basePrefix}${isEn ? '/en' : ''}/catalog/?studio=${encodeURIComponent(st.studio)}`
-          : `${basePrefix}${isEn ? '/en' : ''}/creators/?q=${encodeURIComponent(st.director)}`}
+          ? `${basePrefix}${isEn ? '' : '/ru'}/catalog/?studio=${encodeURIComponent(st.studio)}`
+          : `${basePrefix}${isEn ? '' : '/ru'}/creators/?q=${encodeURIComponent(st.director)}`}
         <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <a {href} class="font-bold text-white hover:text-cyan-300 truncate">{label}</a>

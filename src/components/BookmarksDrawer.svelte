@@ -5,7 +5,7 @@
     isOpen = false,
     animeList = [],
     bookmarks = [],
-    lang = 'ru',
+    lang = 'en',
     onClose = null,
     onSelectAnime = null,
     onToggleBookmark = null

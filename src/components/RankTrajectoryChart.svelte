@@ -1,7 +1,7 @@
 <script>
-  let { rankHist = null, lang = 'ru', basePrefix = '' } = $props();
+  let { rankHist = null, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
-  const lp = $derived(isEn ? '/en' : '');
+  const lp = $derived(isEn ? '' : '/ru');
   let hoveredId = $state(/** @type {string|null} */ (null));
 
   const colors = ['#34d399', '#818cf8', '#f59e0b', '#22d3ee', '#f472b6', '#a78bfa', '#4ade80', '#fb923c', '#38bdf8', '#facc15', '#c084fc', '#2dd4bf', '#fb7185', '#93c5fd', '#94a3b8'];

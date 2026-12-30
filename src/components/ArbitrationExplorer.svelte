@@ -1,9 +1,9 @@
 <script>
   import { onMount } from 'svelte';
 
-  let { rows = [], disputeRates = null, sliceAudit = null, routingOof = null, lang = 'ru', basePrefix = '' } = $props();
+  let { rows = [], disputeRates = null, sliceAudit = null, routingOof = null, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
-  const lp = $derived(isEn ? '/en' : '');
+  const lp = $derived(isEn ? '' : '/ru');
   let loadedRows = $state(/** @type {any[]} */ ([]));
   let loading = $state(false);
   const allRows = $derived(rows.length > 0 ? rows : loadedRows);

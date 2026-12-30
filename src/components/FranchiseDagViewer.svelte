@@ -2,7 +2,7 @@
   import { handleImageError } from '../utils/imageFallback.js';
   import { formatMembers } from '../utils/formatters.js';
 
-  let { animeList = [], selectedAnime = null, lang = 'ru', onClose = null, onSelectAnime = null } = $props();
+  let { animeList = [], selectedAnime = null, lang = 'en', onClose = null, onSelectAnime = null } = $props();
   const isEn = $derived(lang === 'en');
 
   function getNodeBadge(member, idx) {

@@ -1,7 +1,7 @@
 <script>
-  let { data = null, lang = 'ru', basePrefix = '' } = $props();
+  let { data = null, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
-  const lp = $derived(isEn ? '/en' : '');
+  const lp = $derived(isEn ? '' : '/ru');
   let metric = $state('overlap'); // 'overlap' | 'rho'
 
   const lenses = $derived(Array.isArray(data?.lenses) ? data.lenses : []);

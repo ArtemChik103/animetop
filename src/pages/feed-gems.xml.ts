@@ -39,8 +39,8 @@ export async function GET() {
     <title>AnimeTop — Hidden Niche Gems (&lt;200K)</title>
     <link>${escXml(`${urlBase}/?col=niche-gems`)}</link>
     <atom:link href="${escXml(`${urlBase}/feed-gems.xml`)}" rel="self" type="application/rss+xml" />
-    <description>Топ-25 недооценённых нишевых аниме (&lt;200K зрителей) по индексу Honest CQI — готовая лента для RSS/Telegram-каналов.</description>
-    <language>ru</language>
+    <description>Top-25 undervalued niche anime (&lt;200K audience) ranked by Honest CQI — ready for RSS/Telegram feeds.</description>
+    <language>en</language>
     <lastBuildDate>${updatedDate}</lastBuildDate>
 ${items.join('\n')}
   </channel>

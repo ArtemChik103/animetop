@@ -14,7 +14,7 @@
     hideMvShorts = $bindable(false),
     isSeasonalCollection = false,
     activePreset = $bindable('curator'),
-    lang = 'ru',
+    lang = 'en',
     viewMode = $bindable('table'),
     density = $bindable('comfortable'),
     genres = [],
@@ -362,7 +362,7 @@
         <button type="button" onclick={onOpenDag} class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 transition cursor-pointer">{tr(lang, 'toolDag')}</button>
         <button type="button" onclick={onOpenRadar} class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 transition cursor-pointer">{tr(lang, 'toolRadar')}</button>
         <button type="button" onclick={onOpenBinge} class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 transition cursor-pointer">{tr(lang, 'toolBinge')}</button>
-        <a href={`${(import.meta.env.BASE_URL || '/').replace(/\/+$/, '')}${isEn ? '/en' : ''}/catalog/`} class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 transition">{isEn ? 'Global Catalog' : 'Глобальный каталог'}</a>
+        <a href={`${(import.meta.env.BASE_URL || '/').replace(/\/+$/, '')}${isEn ? '' : '/ru'}/catalog/`} class="rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 transition">{isEn ? 'Global Catalog' : 'Глобальный каталог'}</a>
         <button type="button" onclick={onShareLink} title={isEn ? 'Copy link to current view and filters' : 'Скопировать ссылку на текущий вид, пресет и фильтры'} class="ml-auto rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300 transition cursor-pointer">
           {shareToast || tr(lang, 'shareLink')}
         </button>

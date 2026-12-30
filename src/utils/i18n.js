@@ -268,9 +268,9 @@ export const I18N = {
   },
 };
 
-/** @param {'ru'|'en'} lang @param {keyof typeof I18N['ru']} key */
+/** @param {'ru'|'en'} lang @param {keyof typeof I18N['en']} key */
 export function tr(lang, key) {
-  return I18N[lang]?.[key] ?? I18N.ru[key] ?? key;
+  return I18N[lang]?.[key] ?? I18N.en[key] ?? I18N.ru[key] ?? key;
 }
 
 /** @returns {'ru'|'en'} */
@@ -285,17 +285,17 @@ export function loadLang() {
     }
     const v = localStorage.getItem('animetop_lang');
     /** @type {'ru'|'en'} */
-    const resolved = v === 'en' ? 'en' : 'ru';
+    const resolved = v === 'ru' ? 'ru' : 'en';
     if (typeof document !== 'undefined') document.documentElement.lang = resolved;
     return resolved;
   } catch {
-    return 'ru';
+    return 'en';
   }
 }
 
 /** @param {'ru'|'en'} lang */
 export function saveLang(lang) {
-  const resolved = lang === 'en' ? 'en' : 'ru';
+  const resolved = lang === 'ru' ? 'ru' : 'en';
   try {
     localStorage.setItem('animetop_lang', resolved);
     if (typeof document !== 'undefined') document.documentElement.lang = resolved;

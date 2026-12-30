@@ -4,7 +4,7 @@
   import { downloadComparePng } from '../utils/exportCard.js';
   import { tr } from '../utils/i18n.js';
 
-  let { animeList = [], globalCatalog = [], compareIds = [], lang = 'ru', onChangeCompare = null, onClose = null, onShareCompare = null } = $props();
+  let { animeList = [], globalCatalog = [], compareIds = [], lang = 'en', onChangeCompare = null, onClose = null, onShareCompare = null } = $props();
   const isEn = $derived(lang === 'en');
 
   let poolList = $derived(globalCatalog?.length > animeList.length ? globalCatalog : animeList);

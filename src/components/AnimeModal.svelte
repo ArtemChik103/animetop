@@ -8,7 +8,7 @@
   import ModalMetrologyTab from './modal/ModalMetrologyTab.svelte';
   import ModalOverviewTab from './modal/ModalOverviewTab.svelte';
 
-  let { anime = null, animeList = [], lang = 'ru', onSelectAnime = null, onClose = null } = $props();
+  let { anime = null, animeList = [], lang = 'en', onSelectAnime = null, onClose = null } = $props();
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
   let activeTab = $state('overview');
   let lastAnimeId = null;
@@ -110,7 +110,7 @@
               {/if}
               {#if anime.mal_id || anime.id}
                 <a
-                  href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${anime.mal_id || anime.id}/`}
+                  href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/anime/${anime.mal_id || anime.id}/`}
                   class="rounded bg-slate-800/80 hover:bg-slate-700 text-slate-200 hover:text-white text-[11px] font-medium px-2 py-0.5 border border-slate-700 transition"
                   title={lang === 'en' ? 'Open full title page' : 'Открыть страницу тайтла'}
                 >
@@ -167,10 +167,10 @@
                   <span>{lang === 'en' ? 'Confidence' : 'Надёжность'}: <strong class="text-slate-200">{anime.confidence_score ?? 0}/100 ({anime.confidence_tier})</strong></span>
                 {/if}
                 {#if anime.rev_shrink_w != null && Number(anime.rev_shrink_w) < 0.999}
-                  <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/methodology/#eb-survival`} class="text-cyan-300 hover:underline">EB w_rev: {Math.round(Number(anime.rev_shrink_w) * 100)}%</a>
+                  <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/methodology/#eb-survival`} class="text-cyan-300 hover:underline">EB w_rev: {Math.round(Number(anime.rev_shrink_w) * 100)}%</a>
                 {/if}
                 {#if anime.rev_adj_raw != null && anime.rev_adj != null}
-                  <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/methodology/#sort-bias`} class="text-slate-300 hover:underline">rev_adj: {Number(anime.rev_adj_raw) >= 0 ? '+' : ''}{Number(anime.rev_adj_raw).toFixed(3)} → {Number(anime.rev_adj) >= 0 ? '+' : ''}{Number(anime.rev_adj).toFixed(3)}</a>
+                  <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/methodology/#sort-bias`} class="text-slate-300 hover:underline">rev_adj: {Number(anime.rev_adj_raw) >= 0 ? '+' : ''}{Number(anime.rev_adj_raw).toFixed(3)} → {Number(anime.rev_adj) >= 0 ? '+' : ''}{Number(anime.rev_adj).toFixed(3)}</a>
                 {/if}
                 {#if anime.absa_disagreement != null}
                   <span class="text-amber-300">Qwen↔Gemini MAE: {Number(anime.absa_disagreement).toFixed(2)}</span>

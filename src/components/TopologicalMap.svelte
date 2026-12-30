@@ -1,7 +1,7 @@
 <script>
   import { cleanBadgeText } from '../utils/formatters.js';
 
-  let { animeList = [], lang = 'ru', onSelectAnime = null } = $props();
+  let { animeList = [], lang = 'en', onSelectAnime = null } = $props();
   const isEn = $derived(lang === 'en');
 
   let activeCluster = $state('all');

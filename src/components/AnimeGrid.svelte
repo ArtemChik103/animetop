@@ -5,7 +5,7 @@
   let {
     animeList = [],
     density = 'comfortable',
-    lang = 'ru',
+    lang = 'en',
     bookmarks = [],
     compareIds = [],
     onSelectAnime = null,

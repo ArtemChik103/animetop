@@ -1,6 +1,6 @@
 <script>
   let {
-    lang = 'ru',
+    lang = 'en',
     basePrefix = '',
     showWizard = $bindable(false),
     wizFormat = $bindable('any'),
@@ -80,7 +80,7 @@
       <span class="font-mono text-[11px] text-slate-400">{lang === 'en' ? `Pool: ${wizardPool.length}` : `В пуле: ${wizardPool.length}`}</span>
     </div>
     {#if luckyPick}
-      <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${luckyPick.mal_id || luckyPick.id}/`} class="block rounded-xl border border-amber-400/60 bg-amber-950/30 hover:bg-amber-950/50 p-3.5 transition">
+      <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/anime/${luckyPick.mal_id || luckyPick.id}/`} class="block rounded-xl border border-amber-400/60 bg-amber-950/30 hover:bg-amber-950/50 p-3.5 transition">
         <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
           <span class="text-amber-300 font-bold">{lang === 'en' ? 'LUCKY PICK' : 'СЛУЧАЙНАЯ НАХОДКА'}</span>
           <span class="text-emerald-400 font-bold">CQI {Number(luckyPick.cqi_rank ?? luckyPick.cqi ?? 0).toFixed(2)} • MAL {Number(luckyPick.mal_score ?? 0).toFixed(2)}</span>
@@ -96,7 +96,7 @@
     {:else}
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-1">
         {#each wizardPicks as pick, i (pick.mal_id || pick.id)}
-          <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${pick.mal_id || pick.id}/`} class="rounded-xl border border-slate-700/80 hover:border-emerald-400/60 bg-slate-950/80 p-3 flex flex-col justify-between gap-2 transition">
+          <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/anime/${pick.mal_id || pick.id}/`} class="rounded-xl border border-slate-700/80 hover:border-emerald-400/60 bg-slate-950/80 p-3 flex flex-col justify-between gap-2 transition">
             <div>
               <div class="flex items-center justify-between text-[10px] font-mono">
                 <span class="text-amber-300 font-bold">#{i + 1}</span>

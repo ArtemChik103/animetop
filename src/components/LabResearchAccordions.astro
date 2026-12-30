@@ -33,12 +33,12 @@ const {
   winterV2,
   rankHist,
   interModel,
-  lang = 'ru',
+  lang = 'en',
   basePrefix,
 } = Astro.props;
 
 const isEn = lang === 'en';
-const lp = isEn ? '/en' : '';
+const lp = isEn ? '' : '/ru';
 
 function chartPoints(rows: Array<any>, yKey: string, minY: number, maxY: number, w = 420, h = 150): string {
   if (!rows.length) return '';

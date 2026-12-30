@@ -6,7 +6,7 @@
     quizB = null,
     quizAnswered = false,
     quizCorrect = false,
-    lang = 'ru',
+    lang = 'en',
     basePrefix = '',
     onAnswer = () => {},
     onNext = () => {},

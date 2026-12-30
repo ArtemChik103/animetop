@@ -1,7 +1,7 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
-import EmbedAnimeCard from '../../../components/EmbedAnimeCard.astro';
+import RedirectStub from '../../../components/RedirectStub.astro';
 
 export function getStaticPaths() {
   const catalogPath = path.resolve('public/data/catalog_index.json');
@@ -15,6 +15,6 @@ export function getStaticPaths() {
     }));
 }
 
-const { anime } = Astro.props;
+const { id } = Astro.params;
 ---
-<EmbedAnimeCard anime={anime} lang="en" />
+<RedirectStub to={`/embed/${id}/`} />

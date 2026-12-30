@@ -10,7 +10,7 @@
 
   let {
     cards = [],
-    lang = 'ru',
+    lang = 'en',
   }: {
     cards: QuizCard[];
     lang?: 'ru' | 'en';
@@ -54,7 +54,7 @@
 
   async function shareResult() {
     const msg = isEn
-      ? `Spot the Bias (AnimeTop): avg error ${avgErr.toFixed(2)} pts vs real sort=newest across ${answered} MAL titles! https://artemchik103.github.io/animetop/en/methodology/#spot-the-bias`
+      ? `Spot the Bias (AnimeTop): avg error ${avgErr.toFixed(2)} pts vs real sort=newest across ${answered} MAL titles! https://artemchik103.github.io/animetop/methodology/#spot-the-bias`
       : `Угадай смещение MAL (AnimeTop): средняя ошибка ${avgErr.toFixed(2)} балла на ${answered} реальных тайтлах! https://artemchik103.github.io/animetop/methodology/#spot-the-bias`;
     try {
       await navigator.clipboard.writeText(msg);

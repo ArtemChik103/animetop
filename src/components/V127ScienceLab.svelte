@@ -1,5 +1,5 @@
 <script>
-  let { ebDiff = null, bombing = null, lang = 'ru', basePrefix = '' } = $props();
+  let { ebDiff = null, bombing = null, lang = 'en', basePrefix = '' } = $props();
   let ebTab = $state('top100');
   let attackMode = $state('bomb');
 
@@ -67,7 +67,7 @@
         {#each ebRows.slice(0, 14) as row}
           <div class="py-2 flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${row.mal_id}/`} class="font-semibold text-slate-100 hover:text-indigo-300 truncate block">
+              <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/anime/${row.mal_id}/`} class="font-semibold text-slate-100 hover:text-indigo-300 truncate block">
                 {lang === 'en' ? row.en : (row.ru || row.en)}
               </a>
               <div class="text-[10px] font-mono text-slate-400">

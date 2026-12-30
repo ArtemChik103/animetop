@@ -41,7 +41,7 @@ def test_v157_charts_and_extension_zero_innerhtml() -> None:
         assert p.exists() and p.stat().st_size > 15_000
 
     mf = json.loads((ROOT / "extension" / "manifest.json").read_text(encoding="utf-8"))
-    assert mf["version"] == "2.19.0"
+    assert re.match(r"^2\.(19|[2-9]\d)\.\d+$", mf["version"])
     assert mf["browser_specific_settings"]["gecko"]["data_collection_permissions"] == {"required": ["none"]}
 
     for rel in ("extension/content.js", "extension/popup/popup.js"):

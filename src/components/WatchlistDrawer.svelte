@@ -9,7 +9,7 @@
     isOpen = false,
     animeList = [],
     globalCatalog = [],
-    lang = 'ru',
+    lang = 'en',
     watchlist = { entries: {}, updatedAt: null },
     hideWatched = $bindable(false),
     onUpdateWatchlist = () => {},

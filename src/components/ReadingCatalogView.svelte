@@ -3,7 +3,7 @@
   import { handleImageError } from '../utils/imageFallback.js';
   import { loadReadingText, mergeReadingText } from '../utils/readingLiteLoader.js';
 
-  let { initialItems = [], manifest = null, lang = 'ru', basePrefix = '' } = $props();
+  let { initialItems = [], manifest = null, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
 
   let items = $state(untrack(() => initialItems));
@@ -204,7 +204,7 @@
         {@const title = isEn ? it.en : (it.ru || it.en)}
         {@const subTitle = isEn ? (it.romaji !== it.en ? it.romaji : '') : (it.ru && it.ru !== it.en ? it.en : '')}
         <article class="rounded-2xl border border-slate-800 hover:border-amber-500/50 bg-slate-900/90 p-3.5 shadow-lg transition flex gap-3.5">
-          <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${it.id}/`} class="shrink-0 w-20 h-28 rounded-xl overflow-hidden bg-slate-950 border border-slate-800 block">
+          <a href={`${basePrefix}${isEn ? '' : '/ru'}/reading/${it.id}/`} class="shrink-0 w-20 h-28 rounded-xl overflow-hidden bg-slate-950 border border-slate-800 block">
             {#if it.poster}
               <img
                 src={resolvePoster(it.poster)}
@@ -227,7 +227,7 @@
                 </span>
               </div>
               <h3 class="text-sm font-black text-white leading-snug line-clamp-2">
-                <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${it.id}/`} class="hover:text-amber-300 transition">{title}</a>
+                <a href={`${basePrefix}${isEn ? '' : '/ru'}/reading/${it.id}/`} class="hover:text-amber-300 transition">{title}</a>
               </h3>
               {#if subTitle}
                 <div class="text-[11px] text-slate-400 truncate">{subTitle}</div>
@@ -285,7 +285,7 @@
               {#if it.anime_adaptation?.mal_id}
                 {@const ad = Number(it.adaptation_delta ?? 0)}
                 <a
-                  href={`${basePrefix}${isEn ? '/en' : ''}/anime/${it.anime_adaptation.mal_id}/`}
+                  href={`${basePrefix}${isEn ? '' : '/ru'}/anime/${it.anime_adaptation.mal_id}/`}
                   class="text-cyan-300 hover:underline font-semibold whitespace-nowrap"
                 >
                   {isEn ? 'Anime' : 'Аниме'} {Number(it.anime_adaptation.cqi_rank ?? 0).toFixed(2)} ({ad >= 0 ? '+' : ''}{ad.toFixed(2)})

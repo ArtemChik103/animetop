@@ -7,9 +7,9 @@ interface Props {
   lang?: 'ru' | 'en';
 }
 
-const { anime, lang = 'ru' } = Astro.props;
+const { anime, lang = 'en' } = Astro.props;
 const isEn = lang === 'en';
-const lp = isEn ? '/en' : '';
+const lp = isEn ? '' : '/ru';
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 const mid = String(anime.mal_id || anime.id);
 const enTitle = String(anime.en || mid);

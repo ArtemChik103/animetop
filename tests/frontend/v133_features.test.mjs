@@ -9,11 +9,11 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..');
 test('v1.33.0 unifies RU/EN Methodology and Lab templates with anchors and DisagreementExplorer', () => {
   for (const [page, comp] of [
     ['src/pages/methodology.astro', 'MethodologyPage'],
-    ['src/pages/en/methodology.astro', 'MethodologyPage'],
+    ['src/pages/ru/methodology.astro', 'MethodologyPage'],
     ['src/pages/lab.astro', 'LabPage'],
-    ['src/pages/en/lab.astro', 'LabPage'],
+    ['src/pages/ru/lab.astro', 'LabPage'],
     ['src/pages/movers.astro', 'MoversPage'],
-    ['src/pages/en/movers.astro', 'MoversPage'],
+    ['src/pages/ru/movers.astro', 'MoversPage'],
   ]) {
     assert.match(fs.readFileSync(path.join(ROOT, page), 'utf-8'), new RegExp(comp), `${page} should wrap ${comp}`);
   }

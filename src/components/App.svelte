@@ -24,7 +24,7 @@
   import AppStatusBanners from './AppStatusBanners.svelte';
   import AppHeroBanner from './AppHeroBanner.svelte';
 
-  let { initialData = [], manifest = [], initialRankDiff = null, initialLang = 'ru' } = $props();
+  let { initialData = [], manifest = [], initialRankDiff = null, initialLang = 'en' } = $props();
 
   let activeCollectionId = $state('2026-summer');
   let collectionsCache = $state({ '2026-summer': untrack(() => initialData) });
@@ -51,7 +51,7 @@
   let watchlist = $state({ entries: {}, updatedAt: null });
   let shareToast = $state('');
   let urlReady = $state(false);
-  let lang = $state(untrack(() => (initialLang === 'en' ? 'en' : 'ru')));
+  let lang = $state(untrack(() => (initialLang === 'ru' ? 'ru' : 'en')));
   let rankDiff = $state(untrack(() => initialRankDiff));
 
   function toggleLang() {
@@ -211,11 +211,13 @@
   }
 
   onMount(async () => {
-    if (initialLang !== 'en') {
-      lang = loadLang();
+    const qLangParam = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('lang') : null;
+    if (qLangParam === 'ru' || qLangParam === 'en') {
+      lang = qLangParam;
     } else {
-      lang = 'en';
+      lang = initialLang === 'ru' ? 'ru' : 'en';
     }
+    if (typeof document !== 'undefined') document.documentElement.lang = lang;
     watchlist = loadWatchlist();
     if (typeof window !== 'undefined' && (window.location.hash || '').includes('taste=')) {
       isWatchlistOpen = true;
@@ -808,10 +810,10 @@
        {lang === 'en' ? 'AnimeTop • Honest CQI. Poster rights belong to their respective owners.' : 'AnimeTop • Honest CQI. Права на постеры и названия принадлежат правообладателям.'}
      </p>
      <nav aria-label={lang === 'en' ? 'Footer links' : 'Ссылки в подвале'} class="flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-400">
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/methodology/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'Methodology' : 'Методология'}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/lab/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'Lab' : 'Лаборатория'}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/developers/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'API' : 'API'}</a>
-       <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/privacy/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'Privacy' : 'Приватность'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/methodology/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'Methodology' : 'Методология'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/lab/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'Lab' : 'Лаборатория'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/developers/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'API' : 'API'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/privacy/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'Privacy' : 'Приватность'}</a>
        <a href="https://github.com/ArtemChik103/animetop" target="_blank" rel="noopener noreferrer" class="hover:text-slate-200 transition">GitHub</a>
      </nav>
    </div>

@@ -1,5 +1,5 @@
 <script>
-  let { animeList = [], lang = 'ru', onSelectAnime = () => {} } = $props();
+  let { animeList = [], lang = 'en', onSelectAnime = () => {} } = $props();
   const isEn = $derived(lang === 'en');
 
   const DECADES = $derived([

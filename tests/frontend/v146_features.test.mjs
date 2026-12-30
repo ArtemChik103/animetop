@@ -27,7 +27,7 @@ test('v1.46.0: 2-4Y decay & Studio Adaptation wired in detail/modal/ext, sitemap
 
   const a11y = fs.readFileSync('scripts/audit_a11y.py', 'utf-8');
   assert.match(a11y, /\/retro-2026\//);
-  assert.match(a11y, /\/en\/retro-2026\//);
+  assert.match(a11y, /\/ru\/retro-2026\//);
 
   const retro = fs.readFileSync('src/components/Retro2026Page.astro', 'utf-8');
   assert.match(retro, /\/og\/retro-2026\.jpg/);

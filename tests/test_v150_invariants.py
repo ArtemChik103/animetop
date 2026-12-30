@@ -30,7 +30,7 @@ def test_chart_09_extension_v217_and_notebook_v150() -> None:
     assert (ROOT / "docs" / "ZENODO_HF_CHECKLIST.md").exists()
 
     mf = json.loads((ROOT / "extension" / "manifest.json").read_text(encoding="utf-8"))
-    assert mf["version"] in ("2.18.0", "2.19.0")
+    assert tuple(int(x) for x in mf["version"].split(".")) >= (2, 18, 0)
     rl = json.loads((ROOT / "public" / "data" / "reading_lookup.json").read_text(encoding="utf-8"))
     assert sum(1 for x in rl["items"] if x.get("ars") == "bgm") >= 110
 

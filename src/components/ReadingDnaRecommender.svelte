@@ -1,7 +1,7 @@
 <script>
   import { recommendReadingFromAnimeDna } from '../utils/readingRecommender.js';
 
-  let { animePool = [], watchlistEntries = {}, readingItems = [], lang = 'ru', basePrefix = '' } = $props();
+  let { animePool = [], watchlistEntries = {}, readingItems = [], lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
 
   let unadaptedOnly = $state(false);
@@ -47,7 +47,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
       {#each rec.items as it (it.id)}
-        <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${it.id}/`} class="rounded-xl border border-slate-800 hover:border-cyan-500/60 bg-slate-950/80 p-3 flex gap-3 transition">
+        <a href={`${basePrefix}${isEn ? '' : '/ru'}/reading/${it.id}/`} class="rounded-xl border border-slate-800 hover:border-cyan-500/60 bg-slate-950/80 p-3 flex gap-3 transition">
           {#if it.poster}
             <img src={`${basePrefix}${it.poster}`} alt={it.en} loading="lazy" class="w-12 h-16 rounded-lg object-cover border border-slate-800 shrink-0" />
           {/if}

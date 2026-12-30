@@ -1,5 +1,5 @@
 <script>
-  let { radar = null, springAudit = null, lang = 'ru', basePrefix = '' } = $props();
+  let { radar = null, springAudit = null, lang = 'en', basePrefix = '' } = $props();
   let items = $derived((radar?.items || []).slice(0, 12));
   const studioMap = $derived.by(() => {
     /** @type {Record<string, { studio: string, source: string }>} */
@@ -43,7 +43,7 @@
             {/if}{it.studio_avg_cqi ? ` · avg ${it.studio_avg_cqi}` : ''}{it.episodes ? ` · ${it.episodes} ep` : ''}
           </div>
           {#if it.prequel}
-            <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${it.prequel.mal_id}/`} class="block text-[10px] font-mono text-emerald-300 hover:underline truncate">
+            <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/anime/${it.prequel.mal_id}/`} class="block text-[10px] font-mono text-emerald-300 hover:underline truncate">
               ← {it.prequel.en} (CQI {Number(it.prequel.cqi_rank || 0).toFixed(2)})
             </a>
           {/if}

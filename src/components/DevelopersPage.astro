@@ -9,9 +9,9 @@ interface Props {
   lang?: 'ru' | 'en';
 }
 
-const { lang = 'ru' } = Astro.props;
+const { lang = 'en' } = Astro.props;
 const isEn = lang === 'en';
-const lp = isEn ? '/en' : '';
+const lp = isEn ? '' : '/ru';
 
 const catalogLitePath = path.resolve('public/data/catalog_lite.json');
 const catalogIndex: any[] = fs.existsSync(catalogLitePath) ? JSON.parse(fs.readFileSync(catalogLitePath, 'utf-8')) : [];
@@ -72,8 +72,8 @@ const endpoints = [
     ? 'Static zero-key JSON API v1, OpenAPI 3.1 spec, Anime & Reading CSV/Parquet downloads, Colab reproducibility notebook, iframe embeds, and SVG rating badges.'
     : 'Static JSON API v1 documentation, Anime & Reading CSV/Parquet downloads, live iframe embed widget preview, and Markdown SVG badge generator for AnimeTop Honest CQI.'}
   ogImage={`${basePrefix}/og/home.jpg`}
-  lang={isEn ? 'en' : undefined}
-  alternates={{ ru: `${basePrefix}/developers/`, en: `${basePrefix}/en/developers/` }}
+  lang={isEn ? 'en' : 'ru'}
+  alternates={{ en: `${basePrefix}/developers/`, ru: `${basePrefix}/ru/developers/` }}
 >
   <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -87,7 +87,7 @@ const endpoints = [
         <a href={`${basePrefix}${lp}/privacy/`} class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-300 transition">{isEn ? 'Privacy' : 'Приватность'}</a>
       </div>
       <div class="flex items-center gap-2">
-        <a href={`${basePrefix}${isEn ? '' : '/en'}/developers/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">{isEn ? 'RU' : 'EN'}</a>
+        <a href={`${basePrefix}${isEn ? '/ru' : ''}/developers/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-[11px] font-mono font-bold text-slate-200">{isEn ? 'RU' : 'EN'}</a>
         <span class="text-xs font-mono text-indigo-400">API v1 • Zero Rate Limit • CORS *</span>
       </div>
     </div>
@@ -203,7 +203,7 @@ const endpoints = [
     const cCurl = document.getElementById('dev-code-curl');
     const originBase = (root?.dataset.origin || 'https://artemchik103.github.io/animetop').replace(/\/+$/, '');
     const pref = (root?.dataset.base || '').replace(/\/+$/, '');
-    const lp = root?.dataset.lang === 'en' ? '/en' : '';
+    const lp = root?.dataset.lang === 'en' ? '' : '/ru';
     const whyField = root?.dataset.lang === 'en' ? 'why_loved_en' : 'why_loved';
     function updatePreview(id: string) {
       if (ifr) ifr.src = `${pref}/embed/${id}/`;

@@ -27,7 +27,7 @@ test('v1.31.0 keeps OG card cache keys independent of patch version bumps', () =
 });
 
 test('v1.31.0 ships /methodology/ RU+EN, Reading hover tooltip v2.9.0, and fresh README/developers docs', () => {
-  for (const rel of ['src/pages/methodology.astro', 'src/pages/en/methodology.astro']) {
+  for (const rel of ['src/pages/methodology.astro', 'src/pages/ru/methodology.astro']) {
     const txt = fs.readFileSync(path.join(ROOT, rel), 'utf-8');
     assert.match(txt, /MethodologyPage/);
   }
@@ -37,7 +37,7 @@ test('v1.31.0 ships /methodology/ RU+EN, Reading hover tooltip v2.9.0, and fresh
   assert.match(mp, /bombing/);
   const sitemapSrc = fs.readFileSync(path.join(ROOT, 'src/pages/sitemap.xml.ts'), 'utf-8');
   assert.match(sitemapSrc, /\/methodology\//);
-  assert.match(sitemapSrc, /\/en\/methodology\//);
+  assert.match(sitemapSrc, /\/ru\/methodology\//);
 
   for (const rel of ['extension/content.js', 'extension/animetop-honest-cqi.user.js']) {
     assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf-8'), /buildReadingTooltip(?:Html|Into)/);

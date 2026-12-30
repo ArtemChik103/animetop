@@ -3,7 +3,7 @@
   import { handleImageError } from '../utils/imageFallback.js';
   import { loadReadingLite } from '../utils/readingLiteLoader.js';
 
-  let { items = null, lang = 'ru', basePrefix = '' } = $props();
+  let { items = null, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
   let loadedItems = $state(/** @type {any[]} */ ([]));
   const activeItems = $derived(Array.isArray(items) && items.length ? items : loadedItems);
@@ -90,7 +90,7 @@
   {#if picks.length}
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
       {#each picks as p (p.id)}
-        <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${p.id}/`} class="flex gap-3 rounded-2xl border border-slate-800 bg-slate-950/85 hover:border-amber-400/50 p-3 transition">
+        <a href={`${basePrefix}${isEn ? '' : '/ru'}/reading/${p.id}/`} class="flex gap-3 rounded-2xl border border-slate-800 bg-slate-950/85 hover:border-amber-400/50 p-3 transition">
           <img
             src={p.poster ? `${basePrefix}${p.poster}` : ''}
             alt={p.en}

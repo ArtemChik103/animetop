@@ -1,5 +1,5 @@
 <script>
-  let { lang = 'ru', basePrefix = '', siteOrigin = 'https://artemchik103.github.io/animetop' } = $props();
+  let { lang = 'en', basePrefix = '', siteOrigin = 'https://artemchik103.github.io/animetop' } = $props();
   const isEn = $derived(lang === 'en');
 
   let dataset = $state('anime'); // 'anime' | 'reading' | 'paradox' | 'sort_bias' | 'reading_bias' | 'reading_rx' | 'reading_abl'

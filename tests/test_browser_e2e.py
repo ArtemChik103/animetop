@@ -50,7 +50,8 @@ def test_e2e_dashboard_modals_switching_and_images(static_site_url):
         page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
         page.on("pageerror", lambda err: page_errors.append(str(err)))
 
-        page.goto(static_site_url, wait_until="networkidle")
+        page.goto(f"{static_site_url}ru/", wait_until="networkidle")
+        assert page.evaluate("() => document.documentElement.lang") == "ru"
         assert "Honest CQI" in page.title()
 
         # Hero metadata and initial Summer 2026 top entries
@@ -236,8 +237,9 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
         page.on("pageerror", lambda err: page_errors.append(str(err)))
 
-        # ?lang=en switches UI chrome cleanly
-        page.goto(f"{static_site_url}?lang=en", wait_until="networkidle")
+        # Root / loads natively in English by default
+        page.goto(static_site_url, wait_until="networkidle")
+        assert page.evaluate("() => document.documentElement.lang") == "en"
         assert "Methodology" in page.locator("#openFormulaBtn").inner_text()
         assert "Grid" in page.locator("body").inner_text()
 
@@ -249,68 +251,68 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         page.wait_for_function("() => (document.getElementById('cmd-palette-results')?.innerText || '').includes('Legend of the Galactic Heroes')")
         page.keyboard.press("Escape")
 
-        # /versus/ 1v1 Battle Arena & Quiz
-        page.goto(f"{static_site_url}versus/?a=820&b=5114&lang=en", wait_until="networkidle")
+        # /versus/ 1v1 Battle Arena & Quiz (English default)
+        page.goto(f"{static_site_url}versus/?a=820&b=5114", wait_until="networkidle")
         assert "1v1" in page.locator("body").inner_text()
         assert "Legend of the Galactic Heroes" in page.locator("body").inner_text()
 
         # /developers/ API reference & live embed/badge builder
-        page.goto(f"{static_site_url}developers/?lang=en", wait_until="networkidle")
+        page.goto(f"{static_site_url}developers/", wait_until="networkidle")
         assert "/api/v1/lookup.json" in page.locator("body").inner_text()
         assert page.locator("#dev-badge-preview").count() == 1
 
-        # /en/ static English SEO route
+        # Legacy /en/ URLs redirect cleanly to root EN equivalents
         page.goto(f"{static_site_url}en/", wait_until="networkidle")
         assert page.evaluate("() => document.documentElement.lang") == "en"
         assert "Methodology" in page.locator("#openFormulaBtn").inner_text()
 
-        # /en/catalog/ and /en/anime/820/
         page.goto(f"{static_site_url}en/catalog/", wait_until="networkidle")
         assert "Global Catalog" in page.locator("body").inner_text()
         page.goto(f"{static_site_url}en/anime/820/", wait_until="networkidle")
         assert "Legend of the Galactic Heroes" in page.locator("body").inner_text()
 
-        # New v1.11 static /en/ hub routes (must declare lang="en" and stay error-free)
+        # Static English root hub routes (must declare lang="en" and stay error-free)
         for en_hub, expected_txt in (
-            ("en/franchises/", "Where the Sequel Truly Beat the Original"),
-            ("en/creators/", "Directors, Composers"),
-            ("en/lab/", "Open Validation Lab"),
-            ("en/lab/", "Rank Trajectory"),
-            ("en/insights/", "Decade Trajectory"),
-            ("en/versus/", "Two Lists (Shared)"),
-            ("en/tierlist/", "Anime Tier-List Maker"),
-            ("en/explore/", "Interactive 5D Similarity Graph"),
-            ("en/developers/", "Developers API"),
-            ("en/privacy/", "Zero Tracking"),
-            ("en/movers/", "Weekly Movers"),
-            ("en/winter-2027/", "Winter 2027"),
-            ("en/retro-2026/", "2026 Anime Year in Review"),
-            ("en/reading/", "Reading Edition"),
-            ("en/reading/30002/", "CQI Rank"),
-            ("en/dna/", "DNA"),
-            ("en/methodology/", "Why Raw MAL Scores Mislead"),
-        ):
-            page.goto(f"{static_site_url}{en_hub}", wait_until="networkidle")
-            assert page.evaluate("() => document.documentElement.lang") == "en", f"Wrong lang on {en_hub}"
-            assert expected_txt in page.locator("body").inner_text(), f"Missing {expected_txt!r} on {en_hub}"
-
-        for ru_hub, expected_txt in (
-            ("movers/", "Сдвиги недели"),
+            ("franchises/", "Where the Sequel Truly Beat the Original"),
+            ("creators/", "Directors, Composers"),
+            ("lab/", "Open Validation Lab"),
+            ("lab/", "Rank Trajectory"),
+            ("insights/", "Decade Trajectory"),
+            ("versus/", "Two Lists (Shared)"),
+            ("tierlist/", "Anime Tier-List Maker"),
+            ("explore/", "Interactive 5D Similarity Graph"),
+            ("developers/", "Developers API"),
+            ("privacy/", "Zero Tracking"),
+            ("movers/", "Weekly Movers"),
             ("winter-2027/", "Winter 2027"),
-            ("retro-2026/", "Итоги аниме-года 2026"),
+            ("retro-2026/", "2026 Anime Year in Review"),
             ("reading/", "Reading Edition"),
             ("reading/30002/", "CQI Rank"),
             ("dna/", "DNA"),
-            ("methodology/", "Почему нельзя верить рейтингу MAL"),
+            ("methodology/", "Why Raw MAL Scores Mislead"),
+        ):
+            page.goto(f"{static_site_url}{en_hub}", wait_until="networkidle")
+            assert page.evaluate("() => document.documentElement.lang") == "en", f"Wrong lang on /{en_hub}"
+            assert expected_txt in page.locator("body").inner_text(), f"Missing {expected_txt!r} on /{en_hub}"
+
+        for ru_hub, expected_txt in (
+            ("ru/movers/", "Сдвиги недели"),
+            ("ru/winter-2027/", "Winter 2027"),
+            ("ru/retro-2026/", "Итоги аниме-года 2026"),
+            ("ru/reading/", "Reading Edition"),
+            ("ru/reading/30002/", "CQI Rank"),
+            ("ru/dna/", "DNA"),
+            ("ru/methodology/", "Почему нельзя верить рейтингу MAL"),
         ):
             page.goto(f"{static_site_url}{ru_hub}", wait_until="networkidle")
-            assert expected_txt in page.locator("body").inner_text(), f"Missing {expected_txt!r} on {ru_hub}"
+            assert page.evaluate("() => document.documentElement.lang") == "ru", f"Wrong lang on /{ru_hub}"
+            assert expected_txt in page.locator("body").inner_text(), f"Missing {expected_txt!r} on /{ru_hub}"
 
-        # v1.13 checks: zero leaked RU strings on /en/catalog/, Checklist PNG button, /insights/ RU
-        page.goto(f"{static_site_url}en/catalog/", wait_until="networkidle")
+        # v1.13 checks: zero leaked RU strings on /catalog/, Checklist PNG button, /ru/insights/
+        page.goto(f"{static_site_url}catalog/", wait_until="networkidle")
         en_cat_txt = page.locator("body").inner_text()
         for leaked in ("Только GEM", "Показать ещё", "Найдено:", "Мульти-фильтр"):
-            assert leaked not in en_cat_txt, f"RU string leaked on /en/catalog/: {leaked}"
+            assert leaked not in en_cat_txt, f"RU string leaked on /catalog/: {leaked}"
         assert "Checklist PNG" in en_cat_txt
 
         # v1.13 Smart Ctrl+K: Russian trope synonym & "like Frieren" similarity search
@@ -324,23 +326,23 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         page.keyboard.press("Escape")
 
         # v1.13 FranchisesHub search & sort + HypeRadarView + persistent My Preset
-        page.goto(f"{static_site_url}en/franchises/", wait_until="networkidle")
+        page.goto(f"{static_site_url}franchises/", wait_until="networkidle")
         fr_inp = page.locator("input[placeholder*='Gintama']")
         fr_inp.fill("Gintama")
         page.wait_for_function("() => document.body.innerText.includes('Gintama')")
 
         page.evaluate("() => localStorage.setItem('animetop_custom_preset_v1', JSON.stringify({wRev:1.8,wCur:1.0,wSeq:0.5}))")
-        page.goto(f"{static_site_url}?lang=en", wait_until="networkidle")
+        page.goto(static_site_url, wait_until="networkidle")
         assert "What-If custom weights" in page.locator("body").inner_text()
         page.get_by_role("button", name=re.compile(r"^(?:Views|Ещё виды)\b")).click()
         page.get_by_role("button", name=re.compile(r"Hype Radar|Радар хайпа")).click()
         page.wait_for_function("() => document.querySelectorAll('main svg circle').length >= 5", timeout=10000)
-        page.goto(f"{static_site_url}en/catalog/", wait_until="networkidle")
+        page.goto(f"{static_site_url}catalog/", wait_until="networkidle")
         assert "My Preset" in page.locator("body").inner_text()
         page.evaluate("() => localStorage.removeItem('animetop_custom_preset_v1')")
 
-        # /insights/ RU + clickable links to /catalog/ + East-West studios
-        page.goto(f"{static_site_url}insights/", wait_until="networkidle")
+        # /ru/insights/ + clickable links to /ru/catalog/ + East-West studios
+        page.goto(f"{static_site_url}ru/insights/", wait_until="networkidle")
         ins_txt = page.locator("body").inner_text()
         assert "Карта жанров, эпох и студий" in ins_txt
         assert "Любимцы Востока" in ins_txt
@@ -348,29 +350,29 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         assert page.locator("a[href*='/catalog/?genre=']").count() >= 5
 
         # /catalog/?decade= & confidence filter
-        page.goto(f"{static_site_url}en/catalog/?decade=2010-2014&conf=high", wait_until="networkidle")
+        page.goto(f"{static_site_url}catalog/?decade=2010-2014&conf=high", wait_until="networkidle")
         assert "High confidence only" in page.locator("body").inner_text()
 
         # /versus/ Longevity curve SVG overlay (heading uses CSS uppercase)
-        page.goto(f"{static_site_url}en/versus/?a=820&b=5114", wait_until="networkidle")
+        page.goto(f"{static_site_url}versus/?a=820&b=5114", wait_until="networkidle")
         page.wait_for_function("() => document.body.innerText.toLowerCase().includes('longevity curve')", timeout=10000)
 
-        # /tierlist/, /explore/, /privacy/
-        page.goto(f"{static_site_url}tierlist/?lang=en", wait_until="networkidle")
+        # /tierlist/, /explore/, /privacy/, /ru/privacy/
+        page.goto(f"{static_site_url}tierlist/", wait_until="networkidle")
         assert "Tier-List Maker" in page.locator("body").inner_text()
-        page.goto(f"{static_site_url}explore/?lang=en", wait_until="networkidle")
+        page.goto(f"{static_site_url}explore/", wait_until="networkidle")
         page.wait_for_function("() => document.querySelectorAll('main svg circle').length >= 5", timeout=10000)
-        page.goto(f"{static_site_url}privacy/", wait_until="networkidle")
+        page.goto(f"{static_site_url}ru/privacy/", wait_until="networkidle")
         assert "Без трекеров" in page.locator("body").inner_text()
-        page.goto(f"{static_site_url}en/privacy/", wait_until="networkidle")
+        page.goto(f"{static_site_url}privacy/", wait_until="networkidle")
         assert "Zero Tracking" in page.locator("body").inner_text()
 
-        # v1.35 SpotTheBiasQuiz on /methodology/#spot-the-bias + Top Unadapted toggle on /reading/
-        page.goto(f"{static_site_url}methodology/#spot-the-bias", wait_until="networkidle")
+        # v1.35 SpotTheBiasQuiz on /ru/methodology/#spot-the-bias + Top Unadapted toggle on /reading/
+        page.goto(f"{static_site_url}ru/methodology/#spot-the-bias", wait_until="networkidle")
         quiz = page.locator("#spot-the-bias")
         quiz.wait_for(state="visible", timeout=5000)
         quiz.locator("button").first.click()
-        page.goto(f"{static_site_url}en/reading/", wait_until="networkidle")
+        page.goto(f"{static_site_url}reading/", wait_until="networkidle")
         unad_btn = page.locator("#reading-unadapted-showcase-btn")
         unad_btn.wait_for(state="visible", timeout=5000)
         unad_btn.click()
@@ -378,9 +380,9 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         # v1.36 Source vs Anime quadrant scatter, Conformal audit on /lab/, Spring 2027 t0 on /winter-2027/
         page.locator("#source-vs-anime-scatter").scroll_into_view_if_needed()
         page.locator("#source-vs-anime-scatter svg circle").first.wait_for(state="visible", timeout=5000)
-        page.goto(f"{static_site_url}en/lab/#conformal-audit", wait_until="networkidle")
+        page.goto(f"{static_site_url}lab/#conformal-audit", wait_until="networkidle")
         page.locator("#conformal-audit").wait_for(state="visible", timeout=5000)
-        page.goto(f"{static_site_url}en/winter-2027/", wait_until="networkidle")
+        page.goto(f"{static_site_url}winter-2027/", wait_until="networkidle")
         page.locator("#spring-2027-t0").wait_for(state="visible", timeout=5000)
 
         browser.close()

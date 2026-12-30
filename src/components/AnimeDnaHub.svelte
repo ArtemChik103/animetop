@@ -15,7 +15,7 @@
   import GemRouletteWidget from './GemRouletteWidget.svelte';
   import ReadingDnaRecommender from './ReadingDnaRecommender.svelte';
 
-  let { initialItems = [], totalCount = 0, lang = 'ru', basePrefix = '' } = $props();
+  let { initialItems = [], totalCount = 0, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
 
   let pool = $state(untrack(() => initialItems));
@@ -180,7 +180,7 @@
         </h2>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
-        <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/`} class="rounded-xl border border-amber-600/50 bg-amber-950/40 px-3 py-1.5 font-semibold text-amber-200 hover:bg-amber-900/50 transition">
+        <a href={`${basePrefix}${isEn ? '' : '/ru'}/reading/`} class="rounded-xl border border-amber-600/50 bg-amber-950/40 px-3 py-1.5 font-semibold text-amber-200 hover:bg-amber-900/50 transition">
           {isEn ? 'Browse Reading →' : 'К рейтингу манги и новелл →'}
         </a>
         <button
@@ -213,7 +213,7 @@
     {#if rEntries.length > 0}
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
         {#each rEntries.slice(0, 12) as [rid, rv] (rid)}
-          <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${rid}/`} class="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 flex items-center justify-between gap-2 hover:border-amber-500/40">
+          <a href={`${basePrefix}${isEn ? '' : '/ru'}/reading/${rid}/`} class="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 flex items-center justify-between gap-2 hover:border-amber-500/40">
             <span class="text-slate-200 truncate">{rv.title || rid}</span>
             <span class="font-mono text-[10px] text-amber-300 shrink-0">{rv.status}</span>
           </a>

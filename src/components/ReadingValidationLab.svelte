@@ -1,5 +1,5 @@
 <script>
-  let { readingValidation = null, ebVsCurator = null, bangumiAudit = null, bangumiWithinTitle = null, bangumiAlignment = null, bangumiImpact = null, lang = 'ru', basePrefix = '' } = $props();
+  let { readingValidation = null, ebVsCurator = null, bangumiAudit = null, bangumiWithinTitle = null, bangumiAlignment = null, bangumiImpact = null, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
 </script>
 
@@ -81,7 +81,7 @@
               : `Доля бросивших vs балл: ρ = ${rt.spearman_drop_vs_score} (n=${rt.n_with_drop_rate}). Первоисточник vs Аниме: ρ = ${ag.spearman_source_vs_anime} (n=${ag.n_linked}, средняя Δ = ${ag.mean_anime_minus_source >= 0 ? '+' : ''}${ag.mean_anime_minus_source}).`}
           </p>
         </div>
-        <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/#source-vs-anime`} class="rounded-xl border border-cyan-700/60 bg-cyan-950/50 hover:bg-cyan-900/60 px-3 py-1.5 text-xs font-semibold text-cyan-200 transition">
+        <a href={`${basePrefix}${isEn ? '' : '/ru'}/reading/#source-vs-anime`} class="rounded-xl border border-cyan-700/60 bg-cyan-950/50 hover:bg-cyan-900/60 px-3 py-1.5 text-xs font-semibold text-cyan-200 transition">
           {isEn ? 'Open Source vs Anime →' : 'Открыть Первоисточник vs Аниме →'}
         </a>
       </div>

@@ -12,7 +12,7 @@
     winterV2 = null,
     winterEval = null,
     kSweep = [],
-    lang = 'ru',
+    lang = 'en',
     basePrefix = '',
   } = $props();
 
@@ -281,7 +281,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-[11px]">
             {#each filteredAgree as ar (ar.id)}
               <a
-                href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${ar.id}/`}
+                href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/anime/${ar.id}/`}
                 class="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/70 hover:border-cyan-500/50 px-2.5 py-1.5 transition"
               >
                 <span class="truncate text-slate-200">{ar.en}</span>

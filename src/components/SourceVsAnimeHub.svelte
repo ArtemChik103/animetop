@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { loadReadingLite } from '../utils/readingLiteLoader.js';
 
-  let { items = null, gapReport = null, lang = 'ru', basePrefix = '' } = $props();
+  let { items = null, gapReport = null, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
   let loadedItems = $state(/** @type {any[]} */ ([]));
   const activeItems = $derived(Array.isArray(items) && items.length ? items : loadedItems);
@@ -113,7 +113,7 @@
         <text x={W / 2} y={H - 6} text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">{isEn ? 'Source Honest CQI (Reading)' : 'Honest CQI первоисточника'}</text>
         <text x="12" y={H / 2} text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600" transform="rotate(-90 12 {H / 2})">{isEn ? 'Anime Honest CQI' : 'Honest CQI аниме'}</text>
         {#each pairs as p (p.id)}
-          <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${p.id}/`} aria-label={`${p.en}: ${p.src.toFixed(2)} vs ${p.ani.toFixed(2)}`}>
+          <a href={`${basePrefix}${isEn ? '' : '/ru'}/reading/${p.id}/`} aria-label={`${p.en}: ${p.src.toFixed(2)} vs ${p.ani.toFixed(2)}`}>
             <circle
               cx={sx(p.src)}
               cy={sy(p.ani)}
@@ -147,7 +147,7 @@
         <ul class="space-y-1.5 text-[11px]">
           {#each topAnimeWins as p (p.id)}
             <li class="flex items-center justify-between gap-2">
-              <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${p.id}/`} class="text-slate-200 hover:text-emerald-300 truncate">{isEn ? p.en : (p.ru || p.en)}</a>
+              <a href={`${basePrefix}${isEn ? '' : '/ru'}/reading/${p.id}/`} class="text-slate-200 hover:text-emerald-300 truncate">{isEn ? p.en : (p.ru || p.en)}</a>
               <span class="font-mono text-emerald-400 font-bold shrink-0">{p.src.toFixed(2)}→{p.ani.toFixed(2)} (+{p.delta.toFixed(2)})</span>
             </li>
           {/each}
@@ -158,7 +158,7 @@
         <ul class="space-y-1.5 text-[11px]">
           {#each topSourceWins as p (p.id)}
             <li class="flex items-center justify-between gap-2">
-              <a href={`${basePrefix}${isEn ? '/en' : ''}/reading/${p.id}/`} class="text-slate-200 hover:text-rose-300 truncate">{isEn ? p.en : (p.ru || p.en)}</a>
+              <a href={`${basePrefix}${isEn ? '' : '/ru'}/reading/${p.id}/`} class="text-slate-200 hover:text-rose-300 truncate">{isEn ? p.en : (p.ru || p.en)}</a>
               <span class="font-mono text-rose-400 font-bold shrink-0">{p.src.toFixed(2)}→{p.ani.toFixed(2)} ({p.delta.toFixed(2)})</span>
             </li>
           {/each}

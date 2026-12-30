@@ -48,11 +48,11 @@ test('v1.57.0: extension v2.19.0 has zero innerHTML sinks and exposes SQL/Sequel
   const content = fs.readFileSync(path.join(ROOT, 'extension/content.js'), 'utf-8');
   const us = fs.readFileSync(path.join(ROOT, 'extension/animetop-honest-cqi.user.js'), 'utf-8');
   const popup = fs.readFileSync(path.join(ROOT, 'extension/popup/popup.js'), 'utf-8');
-  assert.equal(mf.version, '2.19.0');
+  assert.match(mf.version, /^2\.(19|[2-9]\d)\.\d+$/);
   assert.equal(/\.(innerHTML|outerHTML|insertAdjacentHTML)\b|document\.write\(/.test(content), false);
   assert.equal(/\.(innerHTML|outerHTML|insertAdjacentHTML)\b|document\.write\(/.test(popup), false);
   assert.match(content, /East Cult/);
   assert.match(content, /Sequel S/);
   assert.match(content, /#sql=/);
-  assert.match(us, /@version\s+2\.19\.0/);
+  assert.match(us, /@version\s+2\.(19|[2-9]\d)\.\d+/);
 });

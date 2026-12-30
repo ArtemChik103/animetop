@@ -1,7 +1,7 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
-import AnimeDetailPage from '../../../components/AnimeDetailPage.astro';
+import RedirectStub from '../../../components/RedirectStub.astro';
 
 export function getStaticPaths() {
   const catPath = path.resolve('public/data/catalog_index.json');
@@ -17,6 +17,6 @@ export function getStaticPaths() {
   }));
 }
 
-const { anime } = Astro.props;
+const { id } = Astro.params;
 ---
-<AnimeDetailPage {anime} lang="en" />
+<RedirectStub to={`/anime/${id}/`} />

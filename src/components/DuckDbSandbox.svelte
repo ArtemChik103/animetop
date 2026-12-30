@@ -1,5 +1,5 @@
 <script>
-  let { lang = 'ru', basePrefix = '' } = $props();
+  let { lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
   const cleanBase = $derived((basePrefix || '').replace(/\/+$/, ''));
 

@@ -29,11 +29,11 @@ test('v1.36.0 unifies index and embed RU/EN page pairs', () => {
     assert.ok(fs.existsSync(path.join(ROOT, 'src/components', comp)), `Missing ${comp}`);
   }
   assert.match(read('src/pages/index.astro'), /HomePage/);
-  assert.match(read('src/pages/en/index.astro'), /HomePage/);
+  assert.match(read('src/pages/ru/index.astro'), /HomePage/);
   assert.match(read('src/pages/embed/[id].astro'), /EmbedAnimeCard/);
-  assert.match(read('src/pages/en/embed/[id].astro'), /EmbedAnimeCard/);
+  assert.match(read('src/pages/ru/embed/[id].astro'), /EmbedAnimeCard/);
   assert.match(read('src/pages/reading/embed/[id].astro'), /EmbedReadingCard/);
-  assert.match(read('src/pages/en/reading/embed/[id].astro'), /EmbedReadingCard/);
+  assert.match(read('src/pages/ru/reading/embed/[id].astro'), /EmbedReadingCard/);
 });
 
 test('v1.36.0 hardens AniDB fetcher without evasion and wires audit_reaction_weights in CI', () => {

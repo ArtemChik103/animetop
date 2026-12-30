@@ -1,6 +1,6 @@
 <script>
   let {
-    lang = 'ru',
+    lang = 'en',
     basePrefix = '',
     user1Src = $bindable('anilist'),
     user1Name = $bindable(''),
@@ -78,7 +78,7 @@
         <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">{lang === 'en' ? 'Top-10 Unwatched Picks for Both' : 'Топ-10 непросмотренных для обоих'}</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {#each sharedResult.picks as p, i (p.it.mal_id || p.it.id)}
-            <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${p.it.mal_id || p.it.id}/`} class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/80 hover:border-emerald-500/50 px-3 py-2 text-xs transition">
+            <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/anime/${p.it.mal_id || p.it.id}/`} class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/80 hover:border-emerald-500/50 px-3 py-2 text-xs transition">
               <span class="truncate text-slate-200"><strong class="font-mono text-slate-400 mr-1.5">#{i + 1}</strong>{p.it.en}</span>
               <span class="font-mono shrink-0 flex gap-1.5"><span class="text-cyan-300 font-bold">{p.matchPct}%</span><span class="text-emerald-400 font-bold">{Number(p.it.cqi_rank ?? 0).toFixed(2)}</span></span>
             </a>

@@ -1,5 +1,5 @@
 <script>
-  let { anime = null, lang = 'ru', onClose = null } = $props();
+  let { anime = null, lang = 'en', onClose = null } = $props();
   const isEn = $derived(lang === 'en');
 
   // User interactive taste priorities (1 to 10 scale)

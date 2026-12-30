@@ -3,7 +3,7 @@
     winterV2 = null,
     winterEval = null,
     liveSnapshot = null,
-    lang = 'ru',
+    lang = 'en',
     basePrefix = '',
   } = $props();
 
@@ -339,7 +339,7 @@
               </td>
               <td class="py-2.5 px-2 text-slate-300">
                 {#if it.prequel?.mal_id}
-                  <a href={`${basePrefix}${isEn ? '/en' : ''}/anime/${it.prequel.mal_id}/`} class="text-cyan-300 hover:underline">
+                  <a href={`${basePrefix}${isEn ? '' : '/ru'}/anime/${it.prequel.mal_id}/`} class="text-cyan-300 hover:underline">
                     {it.prequel.en} ({Number(it.prequel.cqi_rank ?? 0).toFixed(2)})
                   </a>
                 {:else}

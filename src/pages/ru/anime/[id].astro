@@ -1,0 +1,22 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import AnimeDetailPage from '../../../components/AnimeDetailPage.astro';
+
+export function getStaticPaths() {
+  const catPath = path.resolve('public/data/catalog_index.json');
+  if (!fs.existsSync(catPath)) return [];
+  const items = JSON.parse(fs.readFileSync(catPath, 'utf-8'));
+  if (!Array.isArray(items)) return [];
+  const filtered = process.env.ASTRO_MINIMAL === '1'
+    ? items.filter((anime: any) => Number(anime.global_rank || 999999) <= 200 || String(anime.mal_id || anime.id) === '820')
+    : items;
+  return filtered.map((anime: any) => ({
+    params: { id: String(anime.mal_id || anime.id) },
+    props: { anime },
+  }));
+}
+
+const { anime } = Astro.props;
+---
+<AnimeDetailPage {anime} lang="ru" />

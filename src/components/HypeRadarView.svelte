@@ -1,5 +1,5 @@
 <script>
-  let { animeList = [], globalCatalog = [], lang = 'ru', onSelectAnime = null } = $props();
+  let { animeList = [], globalCatalog = [], lang = 'en', onSelectAnime = null } = $props();
   const isEn = $derived(lang === 'en');
   let scope = $state('global'); // 'global' | 'collection'
   let pool = $derived(scope === 'global' && globalCatalog.length > 0 ? globalCatalog : animeList);

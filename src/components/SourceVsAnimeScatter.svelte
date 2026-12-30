@@ -2,9 +2,9 @@
   import { onMount } from 'svelte';
   import { loadReadingLite } from '../utils/readingLiteLoader.js';
 
-  let { items = null, lang = 'ru', basePrefix = '' } = $props();
+  let { items = null, lang = 'en', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
-  const lp = $derived(isEn ? '/en' : '');
+  const lp = $derived(isEn ? '' : '/ru');
   let loadedItems = $state(/** @type {any[]} */ ([]));
   const activeItems = $derived(Array.isArray(items) && items.length ? items : loadedItems);
 

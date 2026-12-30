@@ -1,5 +1,5 @@
 <script>
-  let { report = null, lang = 'ru', basePrefix = '' } = $props();
+  let { report = null, lang = 'en', basePrefix = '' } = $props();
   const colors = ['#22d3ee', '#34d399', '#a78bfa', '#f59e0b'];
   let cohorts = $derived(report?.cohorts || []);
 
@@ -55,7 +55,7 @@
         </div>
         {#each (report.aged_like_wine || []).slice(0, 6) as t}
           <div class="flex items-center justify-between gap-2">
-            <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${t.mal_id}/`} class="truncate text-slate-200 hover:text-emerald-300">
+            <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/anime/${t.mal_id}/`} class="truncate text-slate-200 hover:text-emerald-300">
               {lang === 'en' ? t.en : (t.ru || t.en)} ({t.year})
             </a>
             <span class="font-mono font-bold text-emerald-400 shrink-0">+{t.drift.toFixed(2)}</span>
@@ -68,7 +68,7 @@
         </div>
         {#each (report.post_hype_fade || []).slice(0, 6) as t}
           <div class="flex items-center justify-between gap-2">
-            <a href={`${basePrefix}${lang === 'en' ? '/en' : ''}/anime/${t.mal_id}/`} class="truncate text-slate-200 hover:text-rose-300">
+            <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/anime/${t.mal_id}/`} class="truncate text-slate-200 hover:text-rose-300">
               {lang === 'en' ? t.en : (t.ru || t.en)} ({t.year})
             </a>
             <span class="font-mono font-bold text-rose-400 shrink-0">{t.drift.toFixed(2)}</span>

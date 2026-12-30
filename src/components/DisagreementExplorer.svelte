@@ -14,7 +14,7 @@
 
   let {
     rows = [],
-    lang = 'ru',
+    lang = 'en',
     basePrefix = '',
   }: {
     rows?: DisagreeRow[];
@@ -23,7 +23,7 @@
   } = $props();
 
   const isEn = $derived(lang === 'en');
-  const lp = $derived(isEn ? '/en' : '');
+  const lp = $derived(isEn ? '' : '/ru');
   let loadedRows = $state<DisagreeRow[]>([]);
   let loading = $state(false);
   const allRows = $derived(rows.length > 0 ? rows : loadedRows);

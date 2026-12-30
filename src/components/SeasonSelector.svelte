@@ -4,7 +4,7 @@
   let {
     manifest = [],
     activeCollectionId = '2026-summer',
-    lang = 'ru',
+    lang = 'en',
     onSelectCollection = () => {},
     onPrefetchCollection = () => {}
   } = $props();

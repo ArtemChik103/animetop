@@ -8,7 +8,7 @@
     manifest = [],
     activeCollectionId = '2026-summer',
     activeCollectionLabel = 'Лето 2026',
-    lang = 'ru',
+    lang = 'en',
     onToggleLang = () => {},
     onSelectCollection = () => {},
     onPrefetchCollection = () => {},
@@ -16,7 +16,7 @@
   } = $props();
 
   const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
-  const lp = $derived(lang === 'en' ? '/en' : '');
+  const lp = $derived(lang === 'en' ? '' : '/ru');
   let isMoreOpen = $state(false);
   let isExportOpen = $state(false);
 

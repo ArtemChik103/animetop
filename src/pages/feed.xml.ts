@@ -120,8 +120,8 @@ export async function GET() {
     <title>AnimeTop — Honest CQI Feed</title>
     <link>${escXml(urlBase)}/</link>
     <atom:link href="${escXml(urlBase)}/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Еженедельные движения рейтинга Honest CQI, сезонные аудиты и обновления каталога AnimeTop (${catalogIndex.length} тайтлов).</description>
-    <language>ru</language>
+    <description>Weekly Honest CQI rank movers, seasonal audits, and catalog updates for AnimeTop (${catalogIndex.length} titles).</description>
+    <language>en</language>
     <lastBuildDate>${updatedDate}</lastBuildDate>
 ${items
   .map(

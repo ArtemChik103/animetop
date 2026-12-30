@@ -3,7 +3,7 @@
   import { computeSimilarTitles } from '../../utils/watchlist.js';
   import { handleImageError } from '../../utils/imageFallback.js';
 
-  let { anime, animeList = [], lang = 'ru', onSelectAnime = null } = $props();
+  let { anime, animeList = [], lang = 'en', onSelectAnime = null } = $props();
   let similarTitles = $derived.by(() => computeSimilarTitles(anime, animeList, 6));
   let whyLovedText = $derived(lang === 'en' ? (anime.why_loved_en || anime.why_loved) : anime.why_loved);
   let complaintText = $derived(lang === 'en' ? (anime.main_complaint_en || anime.main_complaint) : anime.main_complaint);
