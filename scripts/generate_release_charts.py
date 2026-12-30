@@ -37,7 +37,7 @@ def _base_canvas(tag: str, title: str, subtitle: str, accent: tuple[int, int, in
         t_font = _font(t_size, True)
     draw.text((64, 98), title, font=t_font, fill=(248, 250, 252))
     draw.text((64, 152), subtitle, font=_font(22), fill=(148, 163, 184))
-    draw.text((64, 608), "AnimeTop Honest CQI v1.57  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
+    draw.text((64, 608), "AnimeTop Honest CQI v1.60  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
     return img, draw
 
 
@@ -907,6 +907,90 @@ def build_absa_impact_chart() -> None:
     img.save(OUT_DIR / "16_absa_impact_decomposition.png", optimize=True)
 
 
+def build_lopo_ablation_chart() -> None:
+    rep_path = BASE_DIR / "public" / "data" / "lopo_ablation_report.json"
+    if not rep_path.exists():
+        return
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    anime_rows = sorted(rep.get("anime_lopo_5of5_subset") or [], key=lambda r: -float(r["top50_churn_pct"] or 0))
+    read_rows = sorted(rep.get("reading_lopo_3plus_subset") or [], key=lambda r: -float(r["top50_churn_pct"] or 0))
+    if not anime_rows or not read_rows:
+        return
+    img, draw = _base_canvas(
+        "LEAVE-ONE-PLATFORM-OUT ABLATION  •  OBSERVED Z-SCORES",
+        "Filmarks Leads Anime Uniqueness; Bangumi Leads Reading",
+        f"Top-50 churn % & Spearman ρ when dropping each platform  •  Anime 5/5 n={rep['anime_5of5_subset_n']}  •  Reading 3+ n={rep['reading_3plus_subset_n']}",
+        (56, 189, 248),
+    )
+
+    def _draw_panel(x_box: int, title: str, rows: list, accent: tuple[int, int, int], max_c: float) -> None:
+        plat_names = {"mal": "MAL", "anilist": "AniList", "bangumi": "Bangumi", "anidb": "AniDB", "filmarks": "Filmarks", "shikimori": "Shikimori", "mangadex": "MangaDex"}
+        draw.rounded_rectangle([x_box, 212, x_box + 520, 560], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+        draw.text((x_box + 22, 232), title, font=_font(17, True), fill=(226, 232, 240))
+        draw.text((x_box + 22, 256), "Top-50 Churn (%) when removed (higher = more unique signal)", font=_font(12), fill=(148, 163, 184))
+        for i, r in enumerate(rows):
+            y = 304 + i * 48
+            dp = str(r["dropped_platform"]).lower()
+            lbl = f"-{plat_names.get(dp, dp.title())}"
+            churn = float(r.get("top50_churn_pct") or 0)
+            rho = float(r.get("spearman_rho") or 0)
+            bar_w = int(max(4, (churn / max_c) * 265))
+            draw.text((x_box + 22, y + 3), lbl, font=_font(14, True), fill=(226, 232, 240))
+            draw.rounded_rectangle([x_box + 128, y, x_box + 128 + 265, y + 26], radius=6, fill=(30, 41, 59))
+            draw.rounded_rectangle([x_box + 128, y, x_box + 128 + bar_w, y + 26], radius=6, fill=accent if i == 0 else (99, 102, 241))
+            draw.text((x_box + 404, y + 3), f"{churn:.0f}%  ρ={rho:.3f}", font=_font(12, True), fill=(241, 245, 249))
+
+    _draw_panel(64, "Anime 5/5 Platforms (West/East balanced)", anime_rows, (34, 211, 238), 28.0)
+    _draw_panel(616, "Reading Edition 3+ Platforms (equal-weight)", read_rows, (251, 191, 36), 28.0)
+    draw.text((64, 576), "Zero synthetic imputation: every removal recomputes consensus strictly from remaining observed platforms.", font=_font(14), fill=(148, 163, 184))
+    img.save(OUT_DIR / "17_lopo_ablation.png", optimize=True)
+
+
+def build_era_calibration_stability_chart() -> None:
+    rep_path = BASE_DIR / "public" / "data" / "era_calibration_stability_report.json"
+    if not rep_path.exists():
+        return
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    eras = rep.get("eras") or []
+    if len(eras) < 4:
+        return
+    img, draw = _base_canvas(
+        "ERA CALIBRATION STABILITY  •  BOOTSTRAP 95% CI",
+        "Strictly Monotonic Old-Era Relief Across 67 Years",
+        f"Mean (Honest CQI − MAL) with 95% bootstrap CI  •  n={rep['total_titles']} unique anime (1960–2026)",
+        (52, 211, 153),
+    )
+    draw.rounded_rectangle([64, 212, 1136, 560], radius=18, fill=(9, 13, 22), outline=(51, 65, 85), width=2)
+    px0, px1 = 220, 1080
+    vmin, vmax = -0.25, 0.62
+    sx = lambda v: int(px0 + ((max(vmin, min(vmax, v)) - vmin) / (vmax - vmin)) * (px1 - px0))
+    zx = sx(0.0)
+    draw.line([(zx, 260), (zx, 505)], fill=(148, 163, 184), width=2)
+    for tk in (-0.2, 0.0, 0.2, 0.4, 0.6):
+        tx = sx(tk)
+        draw.line([(tx, 260), (tx, 505)], fill=(30, 41, 59), width=1)
+        draw.text((tx - 16, 514), f"{tk:+.1f}", font=_font(12), fill=(100, 116, 139))
+    labels = {
+        "pre_2001": "Pre-2001",
+        "2001_2009": "2001–2009",
+        "2010_2019": "2010–2019",
+        "2020_2026": "2020–2026",
+    }
+    for i, e in enumerate(eras):
+        y = 296 + i * 56
+        m = float(e["delta_cqi_minus_mal_mean"])
+        lo, hi = float(e["delta_ci95"][0]), float(e["delta_ci95"][1])
+        col = (52, 211, 153) if m >= 0 else (251, 113, 133)
+        draw.text((90, y - 14), labels.get(e["era"], e["era"]), font=_font(15, True), fill=(248, 250, 252))
+        draw.text((90, y + 6), f"n={e['n_titles']} • ρ={e['spearman_east_west']}", font=_font(11), fill=(148, 163, 184))
+        draw.line([(sx(lo), y), (sx(hi), y)], fill=col, width=5)
+        draw.ellipse([sx(m) - 8, y - 8, sx(m) + 8, y + 8], fill=col)
+        tx = sx(hi) + 14
+        draw.text((tx, y - 9), f"{m:+.3f} [{lo:+.2f}, {hi:+.2f}]", font=_font(12, True), fill=col)
+    draw.text((64, 576), "East–West agreement stays high in classics (ρ=0.79) and cools in recent seasons (ρ=0.56) where hype diverges most.", font=_font(14), fill=(148, 163, 184))
+    img.save(OUT_DIR / "18_era_calibration_stability.png", optimize=True)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     build_mal_sort_bias_chart()
@@ -925,7 +1009,9 @@ def main() -> None:
     build_length_format_chart()
     build_franchise_sequel_decay_chart()
     build_absa_impact_chart()
-    print(f"[OK] Generated 16 release PNG charts in {OUT_DIR}")
+    build_lopo_ablation_chart()
+    build_era_calibration_stability_chart()
+    print(f"[OK] Generated 18 release PNG charts in {OUT_DIR}")
 
 
 if __name__ == "__main__":

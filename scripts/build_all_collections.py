@@ -7,6 +7,7 @@ Modularized under scripts/collections_builder/.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import os
 import sys
@@ -298,7 +299,7 @@ def _process_single_collection_worker(
     dump_json_fast(os.path.join(public_coll_dir, fname), lean_enriched, pretty=False)
 
     if cid == "2026-summer":
-        dump_json_fast(os.path.join(base_dir, "data", "anime_top50_enriched.json"), enriched, pretty=True)
+        dump_json_fast(os.path.join(base_dir, "data", "anime_top50_enriched.json"), enriched, pretty=False)
         dump_json_fast(os.path.join(base_dir, "public", "animetop_export.json"), lean_enriched, pretty=False)
         xml_content = generate_mal_xml(enriched, collection_label=spec["label"])
         with open(os.path.join(base_dir, "public", "animetop_export.xml"), "w", encoding="utf-8") as xf:
@@ -415,6 +416,12 @@ def main(argv: Optional[List[str]] = None) -> None:
         default="",
         help="Optional comma-separated collection IDs for incremental rebuild (reuses untouched collection JSONs).",
     )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=max(1, min(6, (os.cpu_count() or 2) - 1)),
+        help="Worker processes for parallel collection enrichment (default: min(6, cpu_count-1)).",
+    )
     args = parser.parse_args(argv)
     target_ids = {s.strip() for s in args.ids.split(",") if s.strip()} if args.ids else set()
 
@@ -455,12 +462,17 @@ def main(argv: Optional[List[str]] = None) -> None:
             print(f"[WARN] Unknown --ids ignored: {', '.join(unknown)}")
         print(f"Incremental rebuild: {len(active_specs)} collection(s) to build, {reused_count} reused.")
 
-    # CPU-bound enrich_dataset hits GIL contention under ThreadPoolExecutor (470s vs 398s sequential);
-    # keep full builds sequential and use --ids <col1,col2> for 20s incremental rebuilds.
-    max_workers = 1
-    for ws in active_specs:
-        res = _process_single_collection_worker(ws)
-        results_by_id[res["id"]] = res
+    # Bypass the Python GIL across independent collections via ProcessPoolExecutor.
+    max_workers = max(1, min(int(args.workers), len(active_specs))) if active_specs else 1
+    if max_workers > 1 and len(active_specs) > 1:
+        with concurrent.futures.ProcessPoolExecutor(max_workers=max_workers) as pool:
+            for res in pool.map(_process_single_collection_worker, active_specs):
+                results_by_id[res["id"]] = res
+    else:
+        max_workers = 1
+        for ws in active_specs:
+            res = _process_single_collection_worker(ws)
+            results_by_id[res["id"]] = res
     manifest = [results_by_id[ws[0]["id"]] for ws in worker_specs]
 
     enriched_pool_by_id = _propagate_eastern_votes(worker_specs, data_coll_dir, public_coll_dir)

@@ -8,6 +8,9 @@ import oot from '../../data/oot_ablation_report.json';
 import dilution from '../../data/signal_dilution_report.json';
 import readingAffine from '../../public/data/reading_absa_calibration_report.json';
 import arbList from '../../public/data/absa_arbitration_list.json';
+import lopoReport from '../../public/data/lopo_ablation_report.json';
+import eraStability from '../../public/data/era_calibration_stability_report.json';
+import bootstrapCi from '../../public/data/bootstrap_ci_report.json';
 import SpotTheBiasQuiz from './SpotTheBiasQuiz.svelte';
 import MethodologyCharts from './MethodologyCharts.astro';
 
@@ -183,6 +186,51 @@ const quizCards = [
         ))}
       </div>
     </section>
+
+    <details class="rounded-2xl border border-slate-800 bg-slate-900/75 px-5 py-4 text-xs">
+      <summary class="cursor-pointer font-bold text-slate-200 hover:text-white select-none">
+        {isEn ? 'Technical robustness: LOPO ablation, era stability & bootstrap 95% CIs (v1.59+)' : 'Устойчивость модели: LOPO-абляция, стабильность по эпохам и 95% ДИ (v1.59+)'}
+      </summary>
+      <div class="mt-4 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-[11px]">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5">
+            <div class="font-sans font-bold text-cyan-300">{isEn ? `Anime 5/5 LOPO (n=${lopoReport.anime_5of5_subset_n})` : `Аниме 5/5 LOPO (n=${lopoReport.anime_5of5_subset_n})`}</div>
+            {(lopoReport.anime_lopo_5of5_subset || []).map((r: any) => (
+              <div class="flex justify-between gap-2 text-slate-300">
+                <span>-{r.dropped_platform}</span>
+                <span>ρ={Number(r.spearman_rho).toFixed(4)} · τ={Number(r.kendall_tau).toFixed(4)} · churn {r.top50_churn_pct}%</span>
+              </div>
+            ))}
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5">
+            <div class="font-sans font-bold text-amber-300">{isEn ? `Reading 3+ LOPO (n=${lopoReport.reading_3plus_subset_n})` : `Reading 3+ LOPO (n=${lopoReport.reading_3plus_subset_n})`}</div>
+            {(lopoReport.reading_lopo_3plus_subset || []).map((r: any) => (
+              <div class="flex justify-between gap-2 text-slate-300">
+                <span>-{r.dropped_platform}</span>
+                <span>ρ={Number(r.spearman_rho).toFixed(4)} · τ={Number(r.kendall_tau).toFixed(4)} · churn {r.top50_churn_pct}%</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 font-mono text-[11px] space-y-1.5">
+          <div class="font-sans font-bold text-emerald-300">{isEn ? 'Era Calibration Stability (CQI − MAL, 95% bootstrap CI)' : 'Стабильность калибровки по эпохам (CQI − MAL, 95% ДИ)'}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-slate-300">
+            {(eraStability.eras || []).map((e: any) => (
+              <div class="rounded-lg border border-slate-800/80 bg-slate-900/60 px-2.5 py-1.5">
+                <div class="text-white font-bold">{e.era} <span class="text-slate-400">(n={e.n_titles})</span></div>
+                <div>{Number(e.delta_cqi_minus_mal_mean) >= 0 ? '+' : ''}{Number(e.delta_cqi_minus_mal_mean).toFixed(3)} [{Number(e.delta_ci95[0]).toFixed(2)}, {Number(e.delta_ci95[1]).toFixed(2)}]</div>
+                <div class="text-slate-400">E–W ρ={e.spearman_east_west}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 text-[11px] font-mono text-slate-300">
+          <a href={`${basePrefix}/api/v1/lopo-ablation.json`} class="underline text-cyan-300 hover:text-white">lopo-ablation.json</a>
+          <a href={`${basePrefix}/api/v1/era-calibration-stability.json`} class="underline text-emerald-300 hover:text-white">era-calibration-stability.json</a>
+          <a href={`${basePrefix}/api/v1/bootstrap-ci.json`} class="underline text-amber-300 hover:text-white">bootstrap-ci.json (B={bootstrapCi.n_boot})</a>
+        </div>
+      </div>
+    </details>
 
     <footer class="rounded-2xl border border-emerald-800/40 bg-emerald-950/20 p-5 flex flex-wrap items-center justify-between gap-3 text-xs">
       <span class="text-slate-200">{isEn ? 'Inspect every bootstrap CI, formula slider, and CSV/Parquet export:' : 'Хотите проверить все доверительные интервалы, формулы и CSV/Parquet?'}</span>

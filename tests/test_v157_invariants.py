@@ -65,7 +65,7 @@ def test_v157_automation_budget_and_metadata() -> None:
     assert digest["winter_2027"]["radar_tracked"] >= 35
 
     pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
-    assert re.match(r"^1\.5[7-9]\.\d+$", pkg["version"])
+    assert re.match(r"^1\.(5[7-9]|[6-9]\d)\.\d+$", pkg["version"])
 
     dp_path = ROOT / "dist_dataset" / "datapackage.json"
     if dp_path.exists():

@@ -15,59 +15,59 @@
       "n": 1327,
       "is_model_target": false,
       "ridge_lambda": 1.0,
-      "cv5_r2": 0.121,
-      "cv5_pearson": 0.3482,
-      "target_mean": 0.3453,
-      "target_std": 0.534,
+      "cv5_r2": 0.126,
+      "cv5_pearson": 0.3551,
+      "target_mean": 0.3418,
+      "target_std": 0.5336,
       "aspects": [
         {
           "aspect": "animation",
-          "beta_std": -0.1503,
+          "beta_std": -0.1521,
           "ci95": [
-            -0.1871,
-            -0.1059
+            -0.1941,
+            -0.1177
           ],
-          "spearman_rho": -0.3305,
+          "spearman_rho": -0.3328,
           "significant_95": true
         },
         {
           "aspect": "characters",
-          "beta_std": -0.0739,
+          "beta_std": -0.0741,
           "ci95": [
-            -0.1182,
-            -0.0278
+            -0.1164,
+            -0.0227
           ],
-          "spearman_rho": -0.1981,
+          "spearman_rho": -0.1992,
           "significant_95": true
         },
         {
           "aspect": "sound",
-          "beta_std": -0.044,
+          "beta_std": -0.0421,
           "ci95": [
-            -0.0767,
-            -0.0068
+            -0.0751,
+            -0.0007
           ],
-          "spearman_rho": -0.2563,
+          "spearman_rho": -0.2565,
           "significant_95": true
         },
         {
           "aspect": "pacing",
-          "beta_std": 0.0324,
+          "beta_std": 0.0306,
           "ci95": [
-            -0.0178,
-            0.084
+            -0.0192,
+            0.0829
           ],
-          "spearman_rho": -0.1713,
+          "spearman_rho": -0.1735,
           "significant_95": false
         },
         {
           "aspect": "plot",
-          "beta_std": 0.0199,
+          "beta_std": 0.0209,
           "ci95": [
-            -0.0297,
-            0.0729
+            -0.0312,
+            0.0724
           ],
-          "spearman_rho": -0.1631,
+          "spearman_rho": -0.1632,
           "significant_95": false
         }
       ]
@@ -75,62 +75,62 @@
     {
       "id": "east_minus_west_notable",
       "label": "East − West z-gap (≥25k members)",
-      "n": 955,
+      "n": 954,
       "is_model_target": false,
       "ridge_lambda": 1.0,
-      "cv5_r2": 0.049,
-      "cv5_pearson": 0.2232,
-      "target_mean": 0.2043,
-      "target_std": 0.4948,
+      "cv5_r2": 0.0452,
+      "cv5_pearson": 0.2161,
+      "target_mean": 0.2011,
+      "target_std": 0.4945,
       "aspects": [
         {
           "aspect": "animation",
-          "beta_std": -0.1161,
+          "beta_std": -0.1182,
           "ci95": [
-            -0.1545,
-            -0.0793
+            -0.1556,
+            -0.0835
           ],
-          "spearman_rho": -0.2258,
+          "spearman_rho": -0.2291,
           "significant_95": true
         },
         {
           "aspect": "pacing",
-          "beta_std": 0.0469,
+          "beta_std": 0.0455,
           "ci95": [
-            -0.0036,
-            0.0989
+            0.0018,
+            0.0966
           ],
-          "spearman_rho": -0.0371,
-          "significant_95": false
+          "spearman_rho": -0.0394,
+          "significant_95": true
         },
         {
           "aspect": "characters",
           "beta_std": -0.0319,
           "ci95": [
-            -0.0822,
-            0.02
+            -0.0828,
+            0.0192
           ],
-          "spearman_rho": -0.0517,
+          "spearman_rho": -0.0539,
           "significant_95": false
         },
         {
           "aspect": "sound",
-          "beta_std": -0.0227,
+          "beta_std": -0.0205,
           "ci95": [
-            -0.0595,
-            0.0257
+            -0.0571,
+            0.0214
           ],
-          "spearman_rho": -0.1502,
+          "spearman_rho": -0.1499,
           "significant_95": false
         },
         {
           "aspect": "plot",
-          "beta_std": 0.0155,
+          "beta_std": 0.0158,
           "ci95": [
-            -0.0348,
-            0.0666
+            -0.04,
+            0.0719
           ],
-          "spearman_rho": -0.0249,
+          "spearman_rho": -0.0262,
           "significant_95": false
         }
       ]
@@ -141,59 +141,59 @@
       "n": 1422,
       "is_model_target": false,
       "ridge_lambda": 1.0,
-      "cv5_r2": 0.0764,
-      "cv5_pearson": 0.2767,
-      "target_mean": 0.2253,
+      "cv5_r2": 0.0777,
+      "cv5_pearson": 0.2791,
+      "target_mean": 0.2229,
       "target_std": 0.3779,
       "aspects": [
         {
           "aspect": "animation",
-          "beta_std": -0.093,
+          "beta_std": -0.0945,
           "ci95": [
-            -0.119,
-            -0.0698
+            -0.1184,
+            -0.0677
           ],
-          "spearman_rho": -0.2528,
+          "spearman_rho": -0.2558,
           "significant_95": true
         },
         {
           "aspect": "characters",
-          "beta_std": -0.035,
+          "beta_std": -0.0354,
           "ci95": [
-            -0.0649,
-            0.0032
+            -0.0676,
+            -0.0013
           ],
-          "spearman_rho": -0.0995,
-          "significant_95": false
-        },
-        {
-          "aspect": "pacing",
-          "beta_std": 0.028,
-          "ci95": [
-            -0.0082,
-            0.0602
-          ],
-          "spearman_rho": -0.0824,
-          "significant_95": false
-        },
-        {
-          "aspect": "sound",
-          "beta_std": -0.0269,
-          "ci95": [
-            -0.053,
-            -0.0001
-          ],
-          "spearman_rho": -0.1779,
+          "spearman_rho": -0.0998,
           "significant_95": true
         },
         {
-          "aspect": "plot",
-          "beta_std": 0.0144,
+          "aspect": "sound",
+          "beta_std": -0.0263,
           "ci95": [
-            -0.0228,
-            0.0499
+            -0.0526,
+            -0.0007
           ],
-          "spearman_rho": -0.0741,
+          "spearman_rho": -0.1789,
+          "significant_95": true
+        },
+        {
+          "aspect": "pacing",
+          "beta_std": 0.0256,
+          "ci95": [
+            -0.0038,
+            0.0569
+          ],
+          "spearman_rho": -0.0841,
+          "significant_95": false
+        },
+        {
+          "aspect": "plot",
+          "beta_std": 0.0175,
+          "ci95": [
+            -0.0222,
+            0.0582
+          ],
+          "spearman_rho": -0.073,
           "significant_95": false
         }
       ]
@@ -201,62 +201,62 @@
     {
       "id": "decay_2_4y_est",
       "label": "2–4Y aging drift (model estimate)",
-      "n": 128,
+      "n": 130,
       "is_model_target": true,
       "ridge_lambda": 1.0,
-      "cv5_r2": -0.0127,
-      "cv5_pearson": 0.1642,
-      "target_mean": -0.1655,
-      "target_std": 0.1239,
+      "cv5_r2": 0.0152,
+      "cv5_pearson": 0.1789,
+      "target_mean": -0.1683,
+      "target_std": 0.1254,
       "aspects": [
         {
-          "aspect": "animation",
-          "beta_std": -0.0286,
-          "ci95": [
-            -0.053,
-            -0.0025
-          ],
-          "spearman_rho": -0.2872,
-          "significant_95": true
-        },
-        {
           "aspect": "plot",
-          "beta_std": -0.0261,
+          "beta_std": -0.0316,
           "ci95": [
-            -0.0626,
-            0.0171
+            -0.0697,
+            0.0115
           ],
-          "spearman_rho": -0.2583,
+          "spearman_rho": -0.2529,
           "significant_95": false
         },
         {
-          "aspect": "sound",
-          "beta_std": 0.0079,
+          "aspect": "animation",
+          "beta_std": -0.0254,
           "ci95": [
-            -0.013,
-            0.0272
+            -0.0496,
+            0.002
           ],
-          "spearman_rho": -0.0932,
-          "significant_95": false
-        },
-        {
-          "aspect": "characters",
-          "beta_std": 0.0002,
-          "ci95": [
-            -0.0339,
-            0.0307
-          ],
-          "spearman_rho": -0.2162,
+          "spearman_rho": -0.2729,
           "significant_95": false
         },
         {
           "aspect": "pacing",
-          "beta_std": -0.0,
+          "beta_std": 0.0084,
           "ci95": [
-            -0.0237,
-            0.0252
+            -0.0181,
+            0.0355
           ],
-          "spearman_rho": -0.189,
+          "spearman_rho": -0.1548,
+          "significant_95": false
+        },
+        {
+          "aspect": "sound",
+          "beta_std": 0.0061,
+          "ci95": [
+            -0.0155,
+            0.0253
+          ],
+          "spearman_rho": -0.0984,
+          "significant_95": false
+        },
+        {
+          "aspect": "characters",
+          "beta_std": 0.0005,
+          "ci95": [
+            -0.0311,
+            0.0312
+          ],
+          "spearman_rho": -0.2174,
           "significant_95": false
         }
       ]

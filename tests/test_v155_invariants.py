@@ -50,7 +50,7 @@ def test_v155_charts_bundle_and_notebook() -> None:
     dp_path = ROOT / "dist_dataset" / "datapackage.json"
     if dp_path.exists():
         dp = json.loads(dp_path.read_text(encoding="utf-8"))
-        assert re.match(r"^1\.5\d\.0$", dp["version"])
+        assert re.match(r"^1\.(5\d|[6-9]\d)\.\d+$", dp["version"])
         assert len(dp["resources"]) >= 20
 
     assert (ROOT / "docs" / "PUBLISH_PACK_V155.md").exists()

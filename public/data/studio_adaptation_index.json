@@ -1,12 +1,12 @@
 {
   "generated_at": "2026-12-31",
-  "total_paired_works": 314,
-  "franchise_dedup_pairs": 293,
-  "global_mean_delta_cqi": -0.22,
-  "global_median_delta_cqi": -0.202,
+  "total_paired_works": 313,
+  "franchise_dedup_pairs": 292,
+  "global_mean_delta_cqi": -0.222,
+  "global_median_delta_cqi": -0.206,
   "global_delta_ci95": [
-    -0.258,
-    -0.182
+    -0.263,
+    -0.184
   ],
   "cross_corpus_shift_note": "Anime CQI averages slightly lower than Reading CQI across paired works; eb_uplift_vs_avg centers each studio/director relative to the global adaptation baseline with Empirical Bayes shrinkage (k=3.0).",
   "cross_corpus_absa_ref": {
@@ -17,28 +17,28 @@
     {
       "category": "manga",
       "n": 207,
-      "mean_delta_cqi": -0.235,
+      "mean_delta_cqi": -0.237,
       "ci95": [
-        -0.287,
-        -0.184
+        -0.289,
+        -0.186
       ]
     },
     {
       "category": "light_novel",
-      "n": 92,
+      "n": 91,
       "mean_delta_cqi": -0.185,
       "ci95": [
         -0.249,
-        -0.121
+        -0.122
       ]
     },
     {
       "category": "web_novel",
       "n": 10,
-      "mean_delta_cqi": -0.123,
+      "mean_delta_cqi": -0.125,
       "ci95": [
-        -0.504,
-        0.223
+        -0.505,
+        0.222
       ]
     },
     {
@@ -65,20 +65,20 @@
       "name": "Studio Pierrot",
       "n": 12,
       "mean_source_cqi": 8.308,
-      "mean_anime_cqi": 8.32,
-      "mean_delta_cqi": 0.011,
-      "eb_delta_cqi": -0.035,
+      "mean_anime_cqi": 8.318,
+      "mean_delta_cqi": 0.01,
+      "eb_delta_cqi": -0.036,
       "eb_uplift_vs_avg": 0.185,
       "ci95": [
-        -0.199,
-        0.193
+        -0.2,
+        0.191
       ],
       "above_avg_rate": 0.667,
       "axis_dz": {
-        "plot": 0.803,
+        "plot": 0.802,
         "characters": 0.57,
-        "pacing": 0.633,
-        "visuals": -0.323
+        "pacing": 0.632,
+        "visuals": -0.324
       },
       "best_example": "Naruto",
       "worst_example": "Kingdom",
@@ -87,17 +87,17 @@
           "anime_mal_id": "20",
           "anime_en": "Naruto",
           "reading_id": "30011",
-          "delta_cqi": 0.432,
+          "delta_cqi": 0.428,
           "source_cqi": 7.94,
-          "anime_cqi": 8.372
+          "anime_cqi": 8.368
         },
         {
           "anime_mal_id": "153",
           "anime_en": "The Twelve Kingdoms",
           "reading_id": "33807",
-          "delta_cqi": 0.355,
+          "delta_cqi": 0.354,
           "source_cqi": 8.171,
-          "anime_cqi": 8.526
+          "anime_cqi": 8.525
         },
         {
           "anime_mal_id": "392",
@@ -111,9 +111,9 @@
           "anime_mal_id": "135",
           "anime_en": "Hikaru no Go",
           "reading_id": "30020",
-          "delta_cqi": 0.232,
+          "delta_cqi": 0.229,
           "source_cqi": 8.322,
-          "anime_cqi": 8.554
+          "anime_cqi": 8.551
         }
       ]
     },
@@ -121,20 +121,20 @@
       "name": "david production",
       "n": 4,
       "mean_source_cqi": 8.251,
-      "mean_anime_cqi": 8.352,
-      "mean_delta_cqi": 0.101,
-      "eb_delta_cqi": -0.037,
-      "eb_uplift_vs_avg": 0.183,
+      "mean_anime_cqi": 8.348,
+      "mean_delta_cqi": 0.097,
+      "eb_delta_cqi": -0.039,
+      "eb_uplift_vs_avg": 0.182,
       "ci95": [
-        -0.07,
-        0.271
+        -0.073,
+        0.267
       ],
       "above_avg_rate": 1.0,
       "axis_dz": {
-        "plot": 0.711,
+        "plot": 0.71,
         "characters": -0.024,
-        "pacing": 0.75,
-        "visuals": 0.7
+        "pacing": 0.749,
+        "visuals": 0.699
       },
       "best_example": "JoJo's Bizarre Adventure: Golden Wind",
       "worst_example": "JoJo's Bizarre Adventure: STONE OCEAN",
@@ -143,17 +143,17 @@
           "anime_mal_id": "37991",
           "anime_en": "JoJo's Bizarre Adventure: Golden Wind",
           "reading_id": "33008",
-          "delta_cqi": 0.299,
+          "delta_cqi": 0.297,
           "source_cqi": 8.178,
-          "anime_cqi": 8.477
+          "anime_cqi": 8.475
         },
         {
           "anime_mal_id": "14719",
           "anime_en": "JoJo's Bizarre Adventure (TV)",
           "reading_id": "31630",
-          "delta_cqi": 0.244,
+          "delta_cqi": 0.237,
           "source_cqi": 8.082,
-          "anime_cqi": 8.326
+          "anime_cqi": 8.319
         },
         {
           "anime_mal_id": "31933",
@@ -167,9 +167,9 @@
           "anime_mal_id": "48661",
           "anime_en": "JoJo's Bizarre Adventure: STONE OCEAN",
           "reading_id": "33009",
-          "delta_cqi": -0.164,
+          "delta_cqi": -0.17,
           "source_cqi": 8.3,
-          "anime_cqi": 8.136
+          "anime_cqi": 8.13
         }
       ]
     },
@@ -178,19 +178,19 @@
       "n": 3,
       "mean_source_cqi": 8.36,
       "mean_anime_cqi": 8.422,
-      "mean_delta_cqi": 0.063,
-      "eb_delta_cqi": -0.079,
-      "eb_uplift_vs_avg": 0.141,
+      "mean_delta_cqi": 0.062,
+      "eb_delta_cqi": -0.08,
+      "eb_uplift_vs_avg": 0.142,
       "ci95": [
         -0.007,
         0.195
       ],
       "above_avg_rate": 1.0,
       "axis_dz": {
-        "plot": 1.214,
+        "plot": 1.213,
         "characters": 0.336,
-        "pacing": 0.248,
-        "visuals": 0.531
+        "pacing": 0.247,
+        "visuals": 0.53
       },
       "best_example": "ARIA The ANIMATION",
       "worst_example": "ARIA The ORIGINATION: That Little Secret Place...",
@@ -207,9 +207,9 @@
           "anime_mal_id": "4722",
           "anime_en": "Skip Beat!",
           "reading_id": "30610",
-          "delta_cqi": 0.0,
+          "delta_cqi": -0.001,
           "source_cqi": 8.267,
-          "anime_cqi": 8.267
+          "anime_cqi": 8.266
         },
         {
           "anime_mal_id": "4772",
@@ -225,20 +225,20 @@
       "name": "Kyoto Animation",
       "n": 9,
       "mean_source_cqi": 8.221,
-      "mean_anime_cqi": 8.187,
-      "mean_delta_cqi": -0.034,
-      "eb_delta_cqi": -0.081,
+      "mean_anime_cqi": 8.185,
+      "mean_delta_cqi": -0.036,
+      "eb_delta_cqi": -0.083,
       "eb_uplift_vs_avg": 0.139,
       "ci95": [
         -0.161,
-        0.08
+        0.076
       ],
       "above_avg_rate": 0.778,
       "axis_dz": {
-        "plot": 0.961,
+        "plot": 0.96,
         "characters": 0.991,
-        "pacing": 0.746,
-        "visuals": 0.866
+        "pacing": 0.745,
+        "visuals": 0.865
       },
       "best_example": "Hyouka",
       "worst_example": "Beyond the Boundary",
@@ -263,17 +263,17 @@
           "anime_mal_id": "73",
           "anime_en": "Full Metal Panic! The Second Raid",
           "reading_id": "30895",
-          "delta_cqi": 0.102,
+          "delta_cqi": 0.092,
           "source_cqi": 8.238,
-          "anime_cqi": 8.34
+          "anime_cqi": 8.33
         },
         {
           "anime_mal_id": "28851",
           "anime_en": "A Silent Voice",
           "reading_id": "85135",
-          "delta_cqi": 0.078,
+          "delta_cqi": 0.075,
           "source_cqi": 8.535,
-          "anime_cqi": 8.613
+          "anime_cqi": 8.61
         }
       ]
     },
@@ -281,19 +281,19 @@
       "name": "Shaft",
       "n": 15,
       "mean_source_cqi": 8.317,
-      "mean_anime_cqi": 8.253,
-      "mean_delta_cqi": -0.064,
-      "eb_delta_cqi": -0.09,
-      "eb_uplift_vs_avg": 0.13,
+      "mean_anime_cqi": 8.25,
+      "mean_delta_cqi": -0.067,
+      "eb_delta_cqi": -0.093,
+      "eb_uplift_vs_avg": 0.129,
       "ci95": [
-        -0.186,
-        0.068
+        -0.188,
+        0.064
       ],
       "above_avg_rate": 0.8,
       "axis_dz": {
-        "plot": 0.591,
-        "characters": 0.482,
-        "pacing": 0.297
+        "plot": 0.59,
+        "characters": 0.481,
+        "pacing": 0.295
       },
       "best_example": "Owarimonogatari Second Season",
       "worst_example": "Tsukimonogatari",
@@ -310,17 +310,17 @@
           "anime_mal_id": "57864",
           "anime_en": "MONOGATARI Series: OFF & MONSTER Season",
           "reading_id": "96019",
-          "delta_cqi": 0.201,
+          "delta_cqi": 0.199,
           "source_cqi": 8.259,
-          "anime_cqi": 8.46
+          "anime_cqi": 8.458
         },
         {
           "anime_mal_id": "36999",
           "anime_en": "Zoku Owarimonogatari",
           "reading_id": "143749",
-          "delta_cqi": 0.174,
+          "delta_cqi": 0.169,
           "source_cqi": 8.165,
-          "anime_cqi": 8.339
+          "anime_cqi": 8.334
         },
         {
           "anime_mal_id": "17074",
@@ -336,20 +336,20 @@
       "name": "Bones",
       "n": 11,
       "mean_source_cqi": 8.257,
-      "mean_anime_cqi": 8.171,
-      "mean_delta_cqi": -0.086,
-      "eb_delta_cqi": -0.115,
+      "mean_anime_cqi": 8.169,
+      "mean_delta_cqi": -0.088,
+      "eb_delta_cqi": -0.117,
       "eb_uplift_vs_avg": 0.105,
       "ci95": [
-        -0.228,
-        0.069
+        -0.229,
+        0.065
       ],
       "above_avg_rate": 0.636,
       "axis_dz": {
         "plot": 0.515,
         "characters": 0.39,
-        "pacing": 0.365,
-        "visuals": 0.685
+        "pacing": 0.364,
+        "visuals": 0.683
       },
       "best_example": "Fullmetal Alchemist: Brotherhood",
       "worst_example": "The Case Study of Vanitas",
@@ -358,17 +358,17 @@
           "anime_mal_id": "5114",
           "anime_en": "Fullmetal Alchemist: Brotherhood",
           "reading_id": "30025",
-          "delta_cqi": 0.434,
+          "delta_cqi": 0.431,
           "source_cqi": 8.662,
-          "anime_cqi": 9.096
+          "anime_cqi": 9.093
         },
         {
           "anime_mal_id": "121",
           "anime_en": "Fullmetal Alchemist",
           "reading_id": "34658",
-          "delta_cqi": 0.273,
+          "delta_cqi": 0.271,
           "source_cqi": 8.247,
-          "anime_cqi": 8.52
+          "anime_cqi": 8.518
         },
         {
           "anime_mal_id": "853",
@@ -382,9 +382,9 @@
           "anime_mal_id": "3588",
           "anime_en": "Soul Eater",
           "reading_id": "30908",
-          "delta_cqi": -0.024,
+          "delta_cqi": -0.031,
           "source_cqi": 8.212,
-          "anime_cqi": 8.188
+          "anime_cqi": 8.181
         }
       ]
     },
@@ -392,20 +392,20 @@
       "name": "WHITE FOX",
       "n": 3,
       "mean_source_cqi": 8.457,
-      "mean_anime_cqi": 8.384,
-      "mean_delta_cqi": -0.072,
-      "eb_delta_cqi": -0.146,
+      "mean_anime_cqi": 8.383,
+      "mean_delta_cqi": -0.074,
+      "eb_delta_cqi": -0.148,
       "eb_uplift_vs_avg": 0.074,
       "ci95": [
-        -0.271,
+        -0.274,
         0.198
       ],
       "above_avg_rate": 0.667,
       "axis_dz": {
         "plot": 0.481,
         "characters": -0.156,
-        "pacing": 0.44,
-        "visuals": -0.327
+        "pacing": 0.439,
+        "visuals": -0.328
       },
       "best_example": "Katanagatari",
       "worst_example": "Girls' Last Tour",
@@ -422,17 +422,17 @@
           "anime_mal_id": "31240",
           "anime_en": "Re:ZERO -Starting Life in Another World-",
           "reading_id": "85737",
-          "delta_cqi": -0.144,
+          "delta_cqi": -0.145,
           "source_cqi": 8.393,
-          "anime_cqi": 8.249
+          "anime_cqi": 8.248
         },
         {
           "anime_mal_id": "35838",
           "anime_en": "Girls' Last Tour",
           "reading_id": "85412",
-          "delta_cqi": -0.271,
+          "delta_cqi": -0.274,
           "source_cqi": 8.725,
-          "anime_cqi": 8.454
+          "anime_cqi": 8.451
         }
       ]
     },
@@ -440,20 +440,20 @@
       "name": "A-1 Pictures",
       "n": 12,
       "mean_source_cqi": 8.265,
-      "mean_anime_cqi": 8.12,
+      "mean_anime_cqi": 8.119,
       "mean_delta_cqi": -0.146,
-      "eb_delta_cqi": -0.16,
-      "eb_uplift_vs_avg": 0.059,
+      "eb_delta_cqi": -0.162,
+      "eb_uplift_vs_avg": 0.06,
       "ci95": [
-        -0.273,
-        -0.021
+        -0.274,
+        -0.022
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
         "plot": -0.138,
         "characters": -0.018,
-        "pacing": -0.42,
-        "visuals": 0.196
+        "pacing": -0.422,
+        "visuals": 0.195
       },
       "best_example": "Your lie in April",
       "worst_example": "Solo Leveling",
@@ -462,9 +462,9 @@
           "anime_mal_id": "23273",
           "anime_en": "Your lie in April",
           "reading_id": "67707",
-          "delta_cqi": 0.308,
+          "delta_cqi": 0.306,
           "source_cqi": 8.437,
-          "anime_cqi": 8.745
+          "anime_cqi": 8.743
         },
         {
           "anime_mal_id": "31859",
@@ -496,20 +496,20 @@
       "name": "Production I.G",
       "n": 10,
       "mean_source_cqi": 8.324,
-      "mean_anime_cqi": 8.175,
-      "mean_delta_cqi": -0.149,
-      "eb_delta_cqi": -0.165,
+      "mean_anime_cqi": 8.172,
+      "mean_delta_cqi": -0.151,
+      "eb_delta_cqi": -0.168,
       "eb_uplift_vs_avg": 0.054,
       "ci95": [
-        -0.264,
-        -0.043
+        -0.267,
+        -0.045
       ],
       "above_avg_rate": 0.6,
       "axis_dz": {
         "plot": -0.296,
         "characters": 0.087,
-        "pacing": -0.408,
-        "visuals": 0.793
+        "pacing": -0.409,
+        "visuals": 0.792
       },
       "best_example": "Welcome to the Ballroom",
       "worst_example": "Aoashi",
@@ -542,9 +542,9 @@
           "anime_mal_id": "18689",
           "anime_en": "Ace of the Diamond",
           "reading_id": "40884",
-          "delta_cqi": -0.025,
+          "delta_cqi": -0.027,
           "source_cqi": 8.33,
-          "anime_cqi": 8.305
+          "anime_cqi": 8.303
         }
       ]
     },
@@ -555,17 +555,17 @@
       "mean_anime_cqi": 8.08,
       "mean_delta_cqi": -0.153,
       "eb_delta_cqi": -0.171,
-      "eb_uplift_vs_avg": 0.049,
+      "eb_uplift_vs_avg": 0.05,
       "ci95": [
-        -0.343,
-        0.061
+        -0.342,
+        0.062
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
-        "plot": 0.048,
+        "plot": 0.047,
         "characters": -0.082,
-        "pacing": -0.418,
-        "visuals": 0.2
+        "pacing": -0.419,
+        "visuals": 0.199
       },
       "best_example": "BOCCHI THE ROCK!",
       "worst_example": "Rascal Does Not Dream of a Sister Venturing Out",
@@ -574,9 +574,9 @@
           "anime_mal_id": "47917",
           "anime_en": "BOCCHI THE ROCK!",
           "reading_id": "111258",
-          "delta_cqi": 0.417,
+          "delta_cqi": 0.418,
           "source_cqi": 8.227,
-          "anime_cqi": 8.644
+          "anime_cqi": 8.645
         },
         {
           "anime_mal_id": "38329",
@@ -598,9 +598,9 @@
           "anime_mal_id": "59845",
           "anime_en": "The Fragrant Flower Blooms With Dignity",
           "reading_id": "140475",
-          "delta_cqi": -0.173,
+          "delta_cqi": -0.172,
           "source_cqi": 8.399,
-          "anime_cqi": 8.226
+          "anime_cqi": 8.227
         }
       ]
     },
@@ -608,19 +608,19 @@
       "name": "Brain's Base",
       "n": 6,
       "mean_source_cqi": 8.318,
-      "mean_anime_cqi": 8.144,
-      "mean_delta_cqi": -0.174,
-      "eb_delta_cqi": -0.189,
-      "eb_uplift_vs_avg": 0.031,
+      "mean_anime_cqi": 8.141,
+      "mean_delta_cqi": -0.177,
+      "eb_delta_cqi": -0.192,
+      "eb_uplift_vs_avg": 0.03,
       "ci95": [
-        -0.448,
-        0.096
+        -0.452,
+        0.093
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
-        "plot": 0.62,
+        "plot": 0.619,
         "characters": 0.773,
-        "pacing": 0.548
+        "pacing": 0.547
       },
       "best_example": "Baccano!",
       "worst_example": "Shin Getter Robo vs. Neo Getter Robo",
@@ -629,9 +629,9 @@
           "anime_mal_id": "2251",
           "anime_en": "Baccano!",
           "reading_id": "31342",
-          "delta_cqi": 0.273,
+          "delta_cqi": 0.263,
           "source_cqi": 8.292,
-          "anime_cqi": 8.565
+          "anime_cqi": 8.555
         },
         {
           "anime_mal_id": "4081",
@@ -645,9 +645,9 @@
           "anime_mal_id": "6746",
           "anime_en": "Durarara!!",
           "reading_id": "46816",
-          "delta_cqi": 0.007,
+          "delta_cqi": 0.008,
           "source_cqi": 8.286,
-          "anime_cqi": 8.293
+          "anime_cqi": 8.294
         },
         {
           "anime_mal_id": "978",
@@ -663,32 +663,24 @@
       "name": "MADHOUSE",
       "n": 35,
       "mean_source_cqi": 8.355,
-      "mean_anime_cqi": 8.162,
-      "mean_delta_cqi": -0.193,
-      "eb_delta_cqi": -0.196,
+      "mean_anime_cqi": 8.159,
+      "mean_delta_cqi": -0.196,
+      "eb_delta_cqi": -0.198,
       "eb_uplift_vs_avg": 0.024,
       "ci95": [
-        -0.301,
-        -0.083
+        -0.304,
+        -0.085
       ],
       "above_avg_rate": 0.657,
       "axis_dz": {
         "plot": 0.325,
         "characters": 0.167,
-        "pacing": 0.309,
-        "visuals": 0.172
+        "pacing": 0.307,
+        "visuals": 0.17
       },
-      "best_example": "Black Lagoon",
+      "best_example": "Summer Wars",
       "worst_example": "Himitsu: Top Secret - The Revelation",
       "examples": [
-        {
-          "anime_mal_id": "889",
-          "anime_en": "Black Lagoon",
-          "reading_id": "30735",
-          "delta_cqi": 0.273,
-          "source_cqi": 8.148,
-          "anime_cqi": 8.421
-        },
         {
           "anime_mal_id": "5681",
           "anime_en": "Summer Wars",
@@ -696,6 +688,14 @@
           "delta_cqi": 0.267,
           "source_cqi": 8.051,
           "anime_cqi": 8.318
+        },
+        {
+          "anime_mal_id": "889",
+          "anime_en": "Black Lagoon",
+          "reading_id": "30735",
+          "delta_cqi": 0.264,
+          "source_cqi": 8.148,
+          "anime_cqi": 8.412
         },
         {
           "anime_mal_id": "52991",
@@ -719,20 +719,20 @@
       "name": "Ajiado",
       "n": 5,
       "mean_source_cqi": 8.255,
-      "mean_anime_cqi": 8.037,
-      "mean_delta_cqi": -0.218,
-      "eb_delta_cqi": -0.219,
+      "mean_anime_cqi": 8.034,
+      "mean_delta_cqi": -0.22,
+      "eb_delta_cqi": -0.221,
       "eb_uplift_vs_avg": 0.001,
       "ci95": [
-        -0.368,
-        -0.083
+        -0.371,
+        -0.087
       ],
       "above_avg_rate": 0.6,
       "axis_dz": {
         "plot": 0.543,
         "characters": 0.017,
-        "pacing": 0.03,
-        "visuals": 0.173
+        "pacing": 0.029,
+        "visuals": 0.172
       },
       "best_example": "Kakushigoto",
       "worst_example": "Ascendance of a Bookworm",
@@ -749,9 +749,9 @@
           "anime_mal_id": "975",
           "anime_en": "Yokohama Shopping Log",
           "reading_id": "30004",
-          "delta_cqi": -0.099,
+          "delta_cqi": -0.109,
           "source_cqi": 8.467,
-          "anime_cqi": 8.368
+          "anime_cqi": 8.358
         },
         {
           "anime_mal_id": "55866",
@@ -775,20 +775,20 @@
       "name": "MAPPA",
       "n": 3,
       "mean_source_cqi": 8.522,
-      "mean_anime_cqi": 8.285,
-      "mean_delta_cqi": -0.237,
-      "eb_delta_cqi": -0.228,
-      "eb_uplift_vs_avg": -0.009,
+      "mean_anime_cqi": 8.28,
+      "mean_delta_cqi": -0.242,
+      "eb_delta_cqi": -0.232,
+      "eb_uplift_vs_avg": -0.01,
       "ci95": [
         -0.466,
-        0.138
+        0.131
       ],
       "above_avg_rate": 0.333,
       "axis_dz": {
-        "plot": 0.656,
+        "plot": 0.655,
         "characters": -0.226,
-        "pacing": 1.027,
-        "visuals": 0.515
+        "pacing": 1.026,
+        "visuals": 0.513
       },
       "best_example": "BANANA FISH",
       "worst_example": "Chainsaw Man",
@@ -797,17 +797,17 @@
           "anime_mal_id": "36649",
           "anime_en": "BANANA FISH",
           "reading_id": "30756",
-          "delta_cqi": 0.138,
+          "delta_cqi": 0.131,
           "source_cqi": 8.408,
-          "anime_cqi": 8.546
+          "anime_cqi": 8.539
         },
         {
           "anime_mal_id": "38668",
           "anime_en": "Dorohedoro",
           "reading_id": "31133",
-          "delta_cqi": -0.383,
+          "delta_cqi": -0.392,
           "source_cqi": 8.656,
-          "anime_cqi": 8.273
+          "anime_cqi": 8.264
         },
         {
           "anime_mal_id": "44511",
@@ -823,20 +823,20 @@
       "name": "WIT STUDIO",
       "n": 5,
       "mean_source_cqi": 8.333,
-      "mean_anime_cqi": 8.084,
-      "mean_delta_cqi": -0.249,
-      "eb_delta_cqi": -0.238,
+      "mean_anime_cqi": 8.082,
+      "mean_delta_cqi": -0.251,
+      "eb_delta_cqi": -0.24,
       "eb_uplift_vs_avg": -0.018,
       "ci95": [
-        -0.557,
-        0.072
+        -0.561,
+        0.073
       ],
       "above_avg_rate": 0.4,
       "axis_dz": {
-        "plot": 0.835,
+        "plot": 0.834,
         "characters": 0.493,
-        "pacing": 0.172,
-        "visuals": -0.32
+        "pacing": 0.17,
+        "visuals": -0.321
       },
       "best_example": "Attack on Titan",
       "worst_example": "The Girl From the Other Side: Siúil, a Rún",
@@ -861,9 +861,9 @@
           "anime_mal_id": "57466",
           "anime_en": "Ascendance of a Bookworm: Adopted Daughter of an Archduke",
           "reading_id": "110801",
-          "delta_cqi": -0.456,
+          "delta_cqi": -0.455,
           "source_cqi": 8.239,
-          "anime_cqi": 7.783
+          "anime_cqi": 7.784
         },
         {
           "anime_mal_id": "37521",
@@ -879,20 +879,20 @@
       "name": "Sunrise",
       "n": 7,
       "mean_source_cqi": 8.281,
-      "mean_anime_cqi": 8.017,
-      "mean_delta_cqi": -0.264,
-      "eb_delta_cqi": -0.251,
-      "eb_uplift_vs_avg": -0.031,
+      "mean_anime_cqi": 8.016,
+      "mean_delta_cqi": -0.265,
+      "eb_delta_cqi": -0.252,
+      "eb_uplift_vs_avg": -0.03,
       "ci95": [
-        -0.699,
-        0.111
+        -0.701,
+        0.109
       ],
       "above_avg_rate": 0.571,
       "axis_dz": {
         "plot": -0.582,
         "characters": -0.214,
-        "pacing": -0.424,
-        "visuals": -0.076
+        "pacing": -0.425,
+        "visuals": -0.078
       },
       "best_example": "Planetes",
       "worst_example": "Daigo of Fire Company",
@@ -917,9 +917,9 @@
           "anime_mal_id": "6811",
           "anime_en": "InuYasha: The Final Act",
           "reading_id": "30676",
-          "delta_cqi": 0.032,
+          "delta_cqi": 0.033,
           "source_cqi": 8.131,
-          "anime_cqi": 8.163
+          "anime_cqi": 8.164
         },
         {
           "anime_mal_id": "10937",
@@ -935,19 +935,19 @@
       "name": "SILVER LINK.",
       "n": 5,
       "mean_source_cqi": 7.993,
-      "mean_anime_cqi": 7.716,
-      "mean_delta_cqi": -0.277,
-      "eb_delta_cqi": -0.256,
-      "eb_uplift_vs_avg": -0.036,
+      "mean_anime_cqi": 7.71,
+      "mean_delta_cqi": -0.283,
+      "eb_delta_cqi": -0.26,
+      "eb_uplift_vs_avg": -0.038,
       "ci95": [
-        -0.4,
+        -0.41,
         -0.129
       ],
       "above_avg_rate": 0.4,
       "axis_dz": {
-        "plot": 0.183,
+        "plot": 0.182,
         "characters": 0.212,
-        "pacing": 0.246
+        "pacing": 0.244
       },
       "best_example": "Baka and Test - Summon the Beasts: Matsuri",
       "worst_example": "BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense.",
@@ -972,17 +972,17 @@
           "anime_mal_id": "38555",
           "anime_en": "My Next Life as a Villainess: All Routes Lead to Doom!",
           "reading_id": "100559",
-          "delta_cqi": -0.334,
+          "delta_cqi": -0.344,
           "source_cqi": 7.817,
-          "anime_cqi": 7.483
+          "anime_cqi": 7.473
         },
         {
           "anime_mal_id": "30296",
           "anime_en": "Chivalry of a Failed Knight",
           "reading_id": "85465",
-          "delta_cqi": -0.339,
+          "delta_cqi": -0.348,
           "source_cqi": 7.977,
-          "anime_cqi": 7.638
+          "anime_cqi": 7.629
         }
       ]
     },
@@ -990,20 +990,20 @@
       "name": "TMS Entertainment",
       "n": 6,
       "mean_source_cqi": 8.272,
-      "mean_anime_cqi": 7.99,
-      "mean_delta_cqi": -0.282,
-      "eb_delta_cqi": -0.261,
-      "eb_uplift_vs_avg": -0.041,
+      "mean_anime_cqi": 7.985,
+      "mean_delta_cqi": -0.286,
+      "eb_delta_cqi": -0.265,
+      "eb_uplift_vs_avg": -0.043,
       "ci95": [
-        -0.546,
-        -0.016
+        -0.549,
+        -0.023
       ],
       "above_avg_rate": 0.333,
       "axis_dz": {
-        "plot": 0.242,
+        "plot": 0.241,
         "characters": 0.335,
-        "pacing": 0.646,
-        "visuals": -0.641
+        "pacing": 0.645,
+        "visuals": -0.643
       },
       "best_example": "Detective Conan",
       "worst_example": "Baki: The Great Raitai Tournament Saga",
@@ -1012,25 +1012,17 @@
           "anime_mal_id": "235",
           "anime_en": "Detective Conan",
           "reading_id": "31061",
-          "delta_cqi": 0.145,
+          "delta_cqi": 0.143,
           "source_cqi": 8.207,
-          "anime_cqi": 8.352
+          "anime_cqi": 8.35
         },
         {
           "anime_mal_id": "1482",
           "anime_en": "D.Gray-man",
           "reading_id": "30024",
-          "delta_cqi": 0.035,
+          "delta_cqi": 0.025,
           "source_cqi": 8.171,
-          "anime_cqi": 8.206
-        },
-        {
-          "anime_mal_id": "30015",
-          "anime_en": "ReLIFE",
-          "reading_id": "85849",
-          "delta_cqi": -0.228,
-          "source_cqi": 8.533,
-          "anime_cqi": 8.305
+          "anime_cqi": 8.196
         },
         {
           "anime_mal_id": "18661",
@@ -1039,6 +1031,14 @@
           "delta_cqi": -0.231,
           "source_cqi": 8.399,
           "anime_cqi": 8.168
+        },
+        {
+          "anime_mal_id": "30015",
+          "anime_en": "ReLIFE",
+          "reading_id": "85849",
+          "delta_cqi": -0.245,
+          "source_cqi": 8.533,
+          "anime_cqi": 8.288
         }
       ]
     },
@@ -1046,20 +1046,20 @@
       "name": "Studio DEEN",
       "n": 9,
       "mean_source_cqi": 8.265,
-      "mean_anime_cqi": 7.986,
-      "mean_delta_cqi": -0.279,
-      "eb_delta_cqi": -0.264,
+      "mean_anime_cqi": 7.984,
+      "mean_delta_cqi": -0.282,
+      "eb_delta_cqi": -0.267,
       "eb_uplift_vs_avg": -0.045,
       "ci95": [
-        -0.576,
-        -0.016
+        -0.581,
+        -0.019
       ],
       "above_avg_rate": 0.556,
       "axis_dz": {
         "plot": -0.361,
         "characters": 0.335,
-        "pacing": -0.522,
-        "visuals": 1.015
+        "pacing": -0.524,
+        "visuals": 1.014
       },
       "best_example": "Maison Ikkoku",
       "worst_example": "Samurai X Special",
@@ -1068,9 +1068,9 @@
           "anime_mal_id": "1453",
           "anime_en": "Maison Ikkoku",
           "reading_id": "30688",
-          "delta_cqi": 0.321,
+          "delta_cqi": 0.32,
           "source_cqi": 8.287,
-          "anime_cqi": 8.608
+          "anime_cqi": 8.607
         },
         {
           "anime_mal_id": "210",
@@ -1102,20 +1102,20 @@
       "name": "J.C.STAFF",
       "n": 15,
       "mean_source_cqi": 8.182,
-      "mean_anime_cqi": 7.899,
-      "mean_delta_cqi": -0.282,
-      "eb_delta_cqi": -0.272,
-      "eb_uplift_vs_avg": -0.052,
+      "mean_anime_cqi": 7.896,
+      "mean_delta_cqi": -0.286,
+      "eb_delta_cqi": -0.275,
+      "eb_uplift_vs_avg": -0.053,
       "ci95": [
-        -0.547,
-        -0.047
+        -0.55,
+        -0.05
       ],
       "above_avg_rate": 0.4,
       "axis_dz": {
-        "plot": 0.306,
+        "plot": 0.305,
         "characters": 0.267,
-        "pacing": 0.301,
-        "visuals": 2.064
+        "pacing": 0.299,
+        "visuals": 2.063
       },
       "best_example": "Toradora!",
       "worst_example": "Kodomo no Omocha (OVA)",
@@ -1124,25 +1124,25 @@
           "anime_mal_id": "4224",
           "anime_en": "Toradora!",
           "reading_id": "37149",
-          "delta_cqi": 0.364,
+          "delta_cqi": 0.365,
           "source_cqi": 8.226,
-          "anime_cqi": 8.59
+          "anime_cqi": 8.591
         },
         {
           "anime_mal_id": "1698",
           "anime_en": "Nodame Cantabile",
           "reading_id": "30419",
-          "delta_cqi": 0.248,
+          "delta_cqi": 0.246,
           "source_cqi": 8.297,
-          "anime_cqi": 8.545
+          "anime_cqi": 8.543
         },
         {
           "anime_mal_id": "13759",
           "anime_en": "The Pet Girl of Sakurasou",
           "reading_id": "60051",
-          "delta_cqi": 0.236,
+          "delta_cqi": 0.227,
           "source_cqi": 8.075,
-          "anime_cqi": 8.311
+          "anime_cqi": 8.302
         },
         {
           "anime_mal_id": "11739",
@@ -1158,20 +1158,20 @@
       "name": "GONZO",
       "n": 6,
       "mean_source_cqi": 8.165,
-      "mean_anime_cqi": 7.865,
-      "mean_delta_cqi": -0.3,
-      "eb_delta_cqi": -0.273,
+      "mean_anime_cqi": 7.863,
+      "mean_delta_cqi": -0.302,
+      "eb_delta_cqi": -0.275,
       "eb_uplift_vs_avg": -0.054,
       "ci95": [
-        -0.607,
-        0.014
+        -0.608,
+        0.01
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
         "plot": 0.968,
-        "characters": 0.162,
-        "pacing": 0.938,
-        "visuals": 0.045
+        "characters": 0.161,
+        "pacing": 0.936,
+        "visuals": 0.044
       },
       "best_example": "Welcome to the N-H-K",
       "worst_example": "Gantz",
@@ -1180,9 +1180,9 @@
           "anime_mal_id": "1210",
           "anime_en": "Welcome to the N-H-K",
           "reading_id": "35249",
-          "delta_cqi": 0.344,
+          "delta_cqi": 0.335,
           "source_cqi": 8.24,
-          "anime_cqi": 8.584
+          "anime_cqi": 8.575
         },
         {
           "anime_mal_id": "71",
@@ -1211,15 +1211,62 @@
       ]
     },
     {
+      "name": "8-bit",
+      "n": 3,
+      "mean_source_cqi": 8.042,
+      "mean_anime_cqi": 7.657,
+      "mean_delta_cqi": -0.385,
+      "eb_delta_cqi": -0.303,
+      "eb_uplift_vs_avg": -0.081,
+      "ci95": [
+        -0.396,
+        -0.365
+      ],
+      "above_avg_rate": 0.0,
+      "axis_dz": {
+        "plot": -0.412,
+        "characters": -1.334,
+        "pacing": -1.005
+      },
+      "best_example": "Tokyo Ravens",
+      "worst_example": "That Time I Got Reincarnated as a Slime",
+      "examples": [
+        {
+          "anime_mal_id": "16011",
+          "anime_en": "Tokyo Ravens",
+          "reading_id": "53898",
+          "delta_cqi": -0.365,
+          "source_cqi": 7.983,
+          "anime_cqi": 7.618
+        },
+        {
+          "anime_mal_id": "38793",
+          "anime_en": "That Time I Got Reincarnated as a Slime OAD",
+          "reading_id": "86399",
+          "delta_cqi": -0.393,
+          "source_cqi": 8.005,
+          "anime_cqi": 7.612
+        },
+        {
+          "anime_mal_id": "37430",
+          "anime_en": "That Time I Got Reincarnated as a Slime",
+          "reading_id": "86355",
+          "delta_cqi": -0.396,
+          "source_cqi": 8.137,
+          "anime_cqi": 7.741
+        }
+      ]
+    },
+    {
       "name": "Kinema Citrus",
       "n": 3,
       "mean_source_cqi": 8.239,
-      "mean_anime_cqi": 7.853,
-      "mean_delta_cqi": -0.386,
-      "eb_delta_cqi": -0.303,
-      "eb_uplift_vs_avg": -0.083,
+      "mean_anime_cqi": 7.847,
+      "mean_delta_cqi": -0.392,
+      "eb_delta_cqi": -0.307,
+      "eb_uplift_vs_avg": -0.085,
       "ci95": [
-        -0.912,
+        -0.93,
         -0.007
       ],
       "above_avg_rate": 0.333,
@@ -1227,7 +1274,7 @@
         "plot": 1.023,
         "characters": 0.698,
         "pacing": 1.536,
-        "visuals": 0.848
+        "visuals": 0.847
       },
       "best_example": "Barakamon",
       "worst_example": "Made in Abyss: Journey's Dawn",
@@ -1252,64 +1299,9 @@
           "anime_mal_id": "37514",
           "anime_en": "Made in Abyss: Journey's Dawn",
           "reading_id": "86551",
-          "delta_cqi": -0.912,
+          "delta_cqi": -0.93,
           "source_cqi": 8.483,
-          "anime_cqi": 7.571
-        }
-      ]
-    },
-    {
-      "name": "8-bit",
-      "n": 4,
-      "mean_source_cqi": 7.994,
-      "mean_anime_cqi": 7.612,
-      "mean_delta_cqi": -0.382,
-      "eb_delta_cqi": -0.313,
-      "eb_uplift_vs_avg": -0.093,
-      "ci95": [
-        -0.394,
-        -0.364
-      ],
-      "above_avg_rate": 0.0,
-      "axis_dz": {
-        "plot": -0.229,
-        "characters": -0.483,
-        "pacing": -1.023
-      },
-      "best_example": "Tokyo Ravens",
-      "worst_example": "That Time I Got Reincarnated as a Slime",
-      "examples": [
-        {
-          "anime_mal_id": "16011",
-          "anime_en": "Tokyo Ravens",
-          "reading_id": "53898",
-          "delta_cqi": -0.355,
-          "source_cqi": 7.983,
-          "anime_cqi": 7.628
-        },
-        {
-          "anime_mal_id": "38793",
-          "anime_en": "That Time I Got Reincarnated as a Slime OAD",
-          "reading_id": "86399",
-          "delta_cqi": -0.384,
-          "source_cqi": 8.005,
-          "anime_cqi": 7.621
-        },
-        {
-          "anime_mal_id": "48375",
-          "anime_en": "The Irregular at Magic High School: Reminiscence Arc",
-          "reading_id": "64127",
-          "delta_cqi": -0.393,
-          "source_cqi": 7.85,
-          "anime_cqi": 7.457
-        },
-        {
-          "anime_mal_id": "37430",
-          "anime_en": "That Time I Got Reincarnated as a Slime",
-          "reading_id": "86355",
-          "delta_cqi": -0.396,
-          "source_cqi": 8.137,
-          "anime_cqi": 7.741
+          "anime_cqi": 7.553
         }
       ]
     },
@@ -1317,20 +1309,20 @@
       "name": "Lerche",
       "n": 3,
       "mean_source_cqi": 8.325,
-      "mean_anime_cqi": 7.891,
-      "mean_delta_cqi": -0.434,
-      "eb_delta_cqi": -0.327,
-      "eb_uplift_vs_avg": -0.107,
+      "mean_anime_cqi": 7.888,
+      "mean_delta_cqi": -0.437,
+      "eb_delta_cqi": -0.33,
+      "eb_uplift_vs_avg": -0.108,
       "ci95": [
         -0.831,
-        0.166
+        0.157
       ],
       "above_avg_rate": 0.333,
       "axis_dz": {
-        "plot": 0.056,
+        "plot": 0.055,
         "characters": 0.221,
-        "pacing": 0.548,
-        "visuals": -0.803
+        "pacing": 0.547,
+        "visuals": -0.804
       },
       "best_example": "given",
       "worst_example": "Classroom of the Elite Season 2",
@@ -1339,9 +1331,9 @@
           "anime_mal_id": "39533",
           "anime_en": "given",
           "reading_id": "87347",
-          "delta_cqi": 0.166,
+          "delta_cqi": 0.157,
           "source_cqi": 8.336,
-          "anime_cqi": 8.502
+          "anime_cqi": 8.493
         },
         {
           "anime_mal_id": "39534",
@@ -1365,9 +1357,9 @@
       "name": "C2C",
       "n": 3,
       "mean_source_cqi": 7.942,
-      "mean_anime_cqi": 7.485,
-      "mean_delta_cqi": -0.457,
-      "eb_delta_cqi": -0.339,
+      "mean_anime_cqi": 7.482,
+      "mean_delta_cqi": -0.46,
+      "eb_delta_cqi": -0.341,
       "eb_uplift_vs_avg": -0.119,
       "ci95": [
         -0.535,
@@ -1375,9 +1367,9 @@
       ],
       "above_avg_rate": 0.0,
       "axis_dz": {
-        "plot": -0.28,
+        "plot": -0.281,
         "characters": -0.304,
-        "pacing": -0.5
+        "pacing": -0.501
       },
       "best_example": "TSUKIMICHI -Moonlit Fantasy-",
       "worst_example": "Reincarnated as a Sword Season 2",
@@ -1394,9 +1386,9 @@
           "anime_mal_id": "40571",
           "anime_en": "Wandering Witch: The Journey of Elaina",
           "reading_id": "98741",
-          "delta_cqi": -0.454,
+          "delta_cqi": -0.463,
           "source_cqi": 8.083,
-          "anime_cqi": 7.629
+          "anime_cqi": 7.62
         },
         {
           "anime_mal_id": "53913",
@@ -1412,19 +1404,19 @@
       "name": "Group TAC",
       "n": 5,
       "mean_source_cqi": 8.249,
-      "mean_anime_cqi": 7.762,
-      "mean_delta_cqi": -0.487,
-      "eb_delta_cqi": -0.387,
-      "eb_uplift_vs_avg": -0.167,
+      "mean_anime_cqi": 7.758,
+      "mean_delta_cqi": -0.491,
+      "eb_delta_cqi": -0.39,
+      "eb_uplift_vs_avg": -0.168,
       "ci95": [
-        -0.947,
-        -0.082
+        -0.951,
+        -0.085
       ],
       "above_avg_rate": 0.2,
       "axis_dz": {
         "plot": 0.709,
-        "characters": 0.094,
-        "pacing": 0.798
+        "characters": 0.093,
+        "pacing": 0.796
       },
       "best_example": "Touch",
       "worst_example": "BLAME! Ver.0.11",
@@ -1433,25 +1425,25 @@
           "anime_mal_id": "1065",
           "anime_en": "Touch",
           "reading_id": "31013",
-          "delta_cqi": 0.144,
+          "delta_cqi": 0.143,
           "source_cqi": 8.384,
-          "anime_cqi": 8.528
+          "anime_cqi": 8.527
         },
         {
           "anime_mal_id": "74",
           "anime_en": "Gakuen Alice",
           "reading_id": "30320",
-          "delta_cqi": -0.263,
+          "delta_cqi": -0.273,
           "source_cqi": 8.283,
-          "anime_cqi": 8.02
+          "anime_cqi": 8.01
         },
         {
           "anime_mal_id": "344",
           "anime_en": "Twin Spica",
           "reading_id": "33097",
-          "delta_cqi": -0.368,
+          "delta_cqi": -0.378,
           "source_cqi": 8.175,
-          "anime_cqi": 7.807
+          "anime_cqi": 7.797
         },
         {
           "anime_mal_id": "287",
@@ -1467,20 +1459,20 @@
       "name": "Toei Animation",
       "n": 13,
       "mean_source_cqi": 8.36,
-      "mean_anime_cqi": 7.932,
-      "mean_delta_cqi": -0.428,
-      "eb_delta_cqi": -0.389,
+      "mean_anime_cqi": 7.93,
+      "mean_delta_cqi": -0.43,
+      "eb_delta_cqi": -0.391,
       "eb_uplift_vs_avg": -0.169,
       "ci95": [
-        -0.654,
-        -0.222
+        -0.657,
+        -0.224
       ],
       "above_avg_rate": 0.385,
       "axis_dz": {
         "plot": 0.352,
-        "characters": 0.269,
-        "pacing": -0.073,
-        "visuals": -0.338
+        "characters": 0.268,
+        "pacing": -0.074,
+        "visuals": -0.34
       },
       "best_example": "Kindaichi Shounen no Jikenbo (TV)",
       "worst_example": "Yu☆Gi☆Oh! (Movie)",
@@ -1497,9 +1489,9 @@
           "anime_mal_id": "852",
           "anime_en": "Gokinjo Monogatari",
           "reading_id": "31216",
-          "delta_cqi": -0.008,
+          "delta_cqi": -0.019,
           "source_cqi": 8.154,
-          "anime_cqi": 8.146
+          "anime_cqi": 8.135
         },
         {
           "anime_mal_id": "2034",
@@ -1527,8 +1519,8 @@
       "mean_source_cqi": 8.264,
       "mean_anime_cqi": 8.552,
       "mean_delta_cqi": 0.288,
-      "eb_delta_cqi": -0.017,
-      "eb_uplift_vs_avg": 0.203,
+      "eb_delta_cqi": -0.018,
+      "eb_uplift_vs_avg": 0.204,
       "ci95": [
         0.208,
         0.368
@@ -1565,7 +1557,7 @@
       "mean_source_cqi": 8.213,
       "mean_anime_cqi": 8.425,
       "mean_delta_cqi": 0.211,
-      "eb_delta_cqi": -0.047,
+      "eb_delta_cqi": -0.048,
       "eb_uplift_vs_avg": 0.173,
       "ci95": [
         0.124,
@@ -1598,20 +1590,20 @@
       "name": "Bones",
       "n": 8,
       "mean_source_cqi": 8.314,
-      "mean_anime_cqi": 8.318,
-      "mean_delta_cqi": 0.004,
-      "eb_delta_cqi": -0.057,
-      "eb_uplift_vs_avg": 0.163,
+      "mean_anime_cqi": 8.315,
+      "mean_delta_cqi": 0.001,
+      "eb_delta_cqi": -0.06,
+      "eb_uplift_vs_avg": 0.162,
       "ci95": [
-        -0.159,
-        0.183
+        -0.161,
+        0.18
       ],
       "above_avg_rate": 0.875,
       "axis_dz": {
-        "plot": 0.726,
+        "plot": 0.725,
         "characters": 0.417,
-        "pacing": 0.399,
-        "visuals": 0.503
+        "pacing": 0.398,
+        "visuals": 0.501
       },
       "best_example": "Fullmetal Alchemist: Brotherhood",
       "worst_example": "The Case Study of Vanitas",
@@ -1620,17 +1612,17 @@
           "anime_mal_id": "5114",
           "anime_en": "Fullmetal Alchemist: Brotherhood",
           "reading_id": "30025",
-          "delta_cqi": 0.434,
+          "delta_cqi": 0.431,
           "source_cqi": 8.662,
-          "anime_cqi": 9.096
+          "anime_cqi": 9.093
         },
         {
           "anime_mal_id": "121",
           "anime_en": "Fullmetal Alchemist",
           "reading_id": "34658",
-          "delta_cqi": 0.273,
+          "delta_cqi": 0.271,
           "source_cqi": 8.247,
-          "anime_cqi": 8.52
+          "anime_cqi": 8.518
         },
         {
           "anime_mal_id": "853",
@@ -1644,9 +1636,9 @@
           "anime_mal_id": "3588",
           "anime_en": "Soul Eater",
           "reading_id": "30908",
-          "delta_cqi": -0.024,
+          "delta_cqi": -0.031,
           "source_cqi": 8.212,
-          "anime_cqi": 8.188
+          "anime_cqi": 8.181
         }
       ]
     },
@@ -1654,20 +1646,20 @@
       "name": "Studio Pierrot",
       "n": 11,
       "mean_source_cqi": 8.342,
-      "mean_anime_cqi": 8.315,
-      "mean_delta_cqi": -0.027,
-      "eb_delta_cqi": -0.068,
+      "mean_anime_cqi": 8.313,
+      "mean_delta_cqi": -0.028,
+      "eb_delta_cqi": -0.07,
       "eb_uplift_vs_avg": 0.152,
       "ci95": [
-        -0.229,
+        -0.231,
         0.163
       ],
       "above_avg_rate": 0.636,
       "axis_dz": {
-        "plot": 0.757,
-        "characters": 0.345,
-        "pacing": 0.541,
-        "visuals": -0.369
+        "plot": 0.756,
+        "characters": 0.344,
+        "pacing": 0.539,
+        "visuals": -0.37
       },
       "best_example": "The Twelve Kingdoms",
       "worst_example": "Kingdom",
@@ -1676,9 +1668,9 @@
           "anime_mal_id": "153",
           "anime_en": "The Twelve Kingdoms",
           "reading_id": "33807",
-          "delta_cqi": 0.355,
+          "delta_cqi": 0.354,
           "source_cqi": 8.171,
-          "anime_cqi": 8.526
+          "anime_cqi": 8.525
         },
         {
           "anime_mal_id": "392",
@@ -1692,9 +1684,9 @@
           "anime_mal_id": "135",
           "anime_en": "Hikaru no Go",
           "reading_id": "30020",
-          "delta_cqi": 0.232,
+          "delta_cqi": 0.229,
           "source_cqi": 8.322,
-          "anime_cqi": 8.554
+          "anime_cqi": 8.551
         },
         {
           "anime_mal_id": "1735",
@@ -1710,20 +1702,20 @@
       "name": "Kyoto Animation",
       "n": 8,
       "mean_source_cqi": 8.234,
-      "mean_anime_cqi": 8.21,
-      "mean_delta_cqi": -0.024,
-      "eb_delta_cqi": -0.077,
-      "eb_uplift_vs_avg": 0.143,
+      "mean_anime_cqi": 8.208,
+      "mean_delta_cqi": -0.026,
+      "eb_delta_cqi": -0.08,
+      "eb_uplift_vs_avg": 0.142,
       "ci95": [
-        -0.165,
-        0.102
+        -0.168,
+        0.099
       ],
       "above_avg_rate": 0.75,
       "axis_dz": {
-        "plot": 0.554,
-        "characters": 0.509,
-        "pacing": 0.338,
-        "visuals": 0.866
+        "plot": 0.553,
+        "characters": 0.508,
+        "pacing": 0.337,
+        "visuals": 0.865
       },
       "best_example": "Hyouka",
       "worst_example": "Beyond the Boundary",
@@ -1748,17 +1740,17 @@
           "anime_mal_id": "73",
           "anime_en": "Full Metal Panic! The Second Raid",
           "reading_id": "30895",
-          "delta_cqi": 0.102,
+          "delta_cqi": 0.092,
           "source_cqi": 8.238,
-          "anime_cqi": 8.34
+          "anime_cqi": 8.33
         },
         {
           "anime_mal_id": "28851",
           "anime_en": "A Silent Voice",
           "reading_id": "85135",
-          "delta_cqi": 0.078,
+          "delta_cqi": 0.075,
           "source_cqi": 8.535,
-          "anime_cqi": 8.613
+          "anime_cqi": 8.61
         }
       ]
     },
@@ -1767,19 +1759,19 @@
       "n": 3,
       "mean_source_cqi": 8.36,
       "mean_anime_cqi": 8.422,
-      "mean_delta_cqi": 0.063,
-      "eb_delta_cqi": -0.079,
-      "eb_uplift_vs_avg": 0.141,
+      "mean_delta_cqi": 0.062,
+      "eb_delta_cqi": -0.08,
+      "eb_uplift_vs_avg": 0.142,
       "ci95": [
         -0.007,
         0.195
       ],
       "above_avg_rate": 1.0,
       "axis_dz": {
-        "plot": 1.214,
+        "plot": 1.213,
         "characters": 0.336,
-        "pacing": 0.248,
-        "visuals": 0.531
+        "pacing": 0.247,
+        "visuals": 0.53
       },
       "best_example": "ARIA The ANIMATION",
       "worst_example": "ARIA The ORIGINATION: That Little Secret Place...",
@@ -1796,9 +1788,9 @@
           "anime_mal_id": "4722",
           "anime_en": "Skip Beat!",
           "reading_id": "30610",
-          "delta_cqi": 0.0,
+          "delta_cqi": -0.001,
           "source_cqi": 8.267,
-          "anime_cqi": 8.267
+          "anime_cqi": 8.266
         },
         {
           "anime_mal_id": "4772",
@@ -1814,19 +1806,19 @@
       "name": "Shaft",
       "n": 8,
       "mean_source_cqi": 8.334,
-      "mean_anime_cqi": 8.26,
-      "mean_delta_cqi": -0.073,
-      "eb_delta_cqi": -0.113,
-      "eb_uplift_vs_avg": 0.107,
+      "mean_anime_cqi": 8.258,
+      "mean_delta_cqi": -0.076,
+      "eb_delta_cqi": -0.116,
+      "eb_uplift_vs_avg": 0.106,
       "ci95": [
         -0.256,
-        0.113
+        0.112
       ],
       "above_avg_rate": 0.75,
       "axis_dz": {
         "plot": 0.451,
         "characters": 0.472,
-        "pacing": -0.296
+        "pacing": -0.297
       },
       "best_example": "Owarimonogatari Second Season",
       "worst_example": "Kubikiri Cycle: The Blue Savant and the Nonsense User",
@@ -1851,17 +1843,17 @@
           "anime_mal_id": "2605",
           "anime_en": "Sayonara, Zetsubou-Sensei",
           "reading_id": "30661",
-          "delta_cqi": -0.058,
+          "delta_cqi": -0.06,
           "source_cqi": 8.31,
-          "anime_cqi": 8.252
+          "anime_cqi": 8.25
         },
         {
           "anime_mal_id": "1852",
           "anime_en": "Hidamari Sketch",
           "reading_id": "31362",
-          "delta_cqi": -0.097,
+          "delta_cqi": -0.118,
           "source_cqi": 8.168,
-          "anime_cqi": 8.071
+          "anime_cqi": 8.05
         }
       ]
     },
@@ -1869,19 +1861,19 @@
       "name": "Tokyo Movie Shinsha",
       "n": 2,
       "mean_source_cqi": 8.444,
-      "mean_anime_cqi": 8.477,
-      "mean_delta_cqi": 0.033,
-      "eb_delta_cqi": -0.119,
-      "eb_uplift_vs_avg": 0.101,
+      "mean_anime_cqi": 8.473,
+      "mean_delta_cqi": 0.029,
+      "eb_delta_cqi": -0.121,
+      "eb_uplift_vs_avg": 0.1,
       "ci95": [
-        -0.28,
+        -0.288,
         0.346
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
         "plot": 0.07,
-        "characters": -0.098,
-        "visuals": -0.265
+        "characters": -0.099,
+        "visuals": -0.267
       },
       "best_example": "Lady Oscar: The Rose of Versailles",
       "worst_example": "Akira",
@@ -1898,9 +1890,9 @@
           "anime_mal_id": "47",
           "anime_en": "Akira",
           "reading_id": "30664",
-          "delta_cqi": -0.28,
+          "delta_cqi": -0.288,
           "source_cqi": 8.558,
-          "anime_cqi": 8.278
+          "anime_cqi": 8.27
         }
       ]
     },
@@ -1910,8 +1902,8 @@
       "mean_source_cqi": 8.242,
       "mean_anime_cqi": 8.261,
       "mean_delta_cqi": 0.018,
-      "eb_delta_cqi": -0.125,
-      "eb_uplift_vs_avg": 0.095,
+      "eb_delta_cqi": -0.126,
+      "eb_uplift_vs_avg": 0.096,
       "ci95": [
         -0.088,
         0.124
@@ -1920,8 +1912,8 @@
       "axis_dz": {
         "plot": 1.477,
         "characters": 0.62,
-        "pacing": 1.028,
-        "visuals": -0.423
+        "pacing": 1.026,
+        "visuals": -0.424
       },
       "best_example": "School Rumble",
       "worst_example": "capeta",
@@ -1948,20 +1940,20 @@
       "name": "CloverWorks",
       "n": 5,
       "mean_source_cqi": 8.258,
-      "mean_anime_cqi": 8.182,
+      "mean_anime_cqi": 8.183,
       "mean_delta_cqi": -0.076,
-      "eb_delta_cqi": -0.13,
-      "eb_uplift_vs_avg": 0.09,
+      "eb_delta_cqi": -0.131,
+      "eb_uplift_vs_avg": 0.091,
       "ci95": [
-        -0.335,
-        0.183
+        -0.334,
+        0.184
       ],
       "above_avg_rate": 0.6,
       "axis_dz": {
-        "plot": -0.157,
+        "plot": -0.158,
         "characters": -0.342,
-        "pacing": -0.838,
-        "visuals": 0.2
+        "pacing": -0.839,
+        "visuals": 0.199
       },
       "best_example": "BOCCHI THE ROCK!",
       "worst_example": "Horimiya",
@@ -1970,9 +1962,9 @@
           "anime_mal_id": "47917",
           "anime_en": "BOCCHI THE ROCK!",
           "reading_id": "111258",
-          "delta_cqi": 0.417,
+          "delta_cqi": 0.418,
           "source_cqi": 8.227,
-          "anime_cqi": 8.644
+          "anime_cqi": 8.645
         },
         {
           "anime_mal_id": "38329",
@@ -1986,17 +1978,17 @@
           "anime_mal_id": "59845",
           "anime_en": "The Fragrant Flower Blooms With Dignity",
           "reading_id": "140475",
-          "delta_cqi": -0.173,
+          "delta_cqi": -0.172,
           "source_cqi": 8.399,
-          "anime_cqi": 8.226
+          "anime_cqi": 8.227
         },
         {
           "anime_mal_id": "43439",
           "anime_en": "SHADOWS HOUSE",
           "reading_id": "104063",
-          "delta_cqi": -0.29,
+          "delta_cqi": -0.289,
           "source_cqi": 8.106,
-          "anime_cqi": 7.816
+          "anime_cqi": 7.817
         }
       ]
     },
@@ -2004,20 +1996,20 @@
       "name": "WHITE FOX",
       "n": 3,
       "mean_source_cqi": 8.457,
-      "mean_anime_cqi": 8.384,
-      "mean_delta_cqi": -0.072,
-      "eb_delta_cqi": -0.146,
+      "mean_anime_cqi": 8.383,
+      "mean_delta_cqi": -0.074,
+      "eb_delta_cqi": -0.148,
       "eb_uplift_vs_avg": 0.074,
       "ci95": [
-        -0.271,
+        -0.274,
         0.198
       ],
       "above_avg_rate": 0.667,
       "axis_dz": {
         "plot": 0.481,
         "characters": -0.156,
-        "pacing": 0.44,
-        "visuals": -0.327
+        "pacing": 0.439,
+        "visuals": -0.328
       },
       "best_example": "Katanagatari",
       "worst_example": "Girls' Last Tour",
@@ -2034,17 +2026,17 @@
           "anime_mal_id": "31240",
           "anime_en": "Re:ZERO -Starting Life in Another World-",
           "reading_id": "85737",
-          "delta_cqi": -0.144,
+          "delta_cqi": -0.145,
           "source_cqi": 8.393,
-          "anime_cqi": 8.249
+          "anime_cqi": 8.248
         },
         {
           "anime_mal_id": "35838",
           "anime_en": "Girls' Last Tour",
           "reading_id": "85412",
-          "delta_cqi": -0.271,
+          "delta_cqi": -0.274,
           "source_cqi": 8.725,
-          "anime_cqi": 8.454
+          "anime_cqi": 8.451
         }
       ]
     },
@@ -2052,19 +2044,19 @@
       "name": "Tatsunoko Production",
       "n": 2,
       "mean_source_cqi": 8.345,
-      "mean_anime_cqi": 8.287,
-      "mean_delta_cqi": -0.057,
-      "eb_delta_cqi": -0.155,
+      "mean_anime_cqi": 8.285,
+      "mean_delta_cqi": -0.059,
+      "eb_delta_cqi": -0.157,
       "eb_uplift_vs_avg": 0.065,
       "ci95": [
         -0.563,
-        0.448
+        0.444
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
         "plot": 0.388,
         "characters": -0.054,
-        "visuals": 0.044
+        "visuals": 0.043
       },
       "best_example": "Ping Pong the Animation",
       "worst_example": "SKET DANCE: Imouto no Nayami ni Nayamu Ani ni Nayamu Imouto to Sono Nakama-tachi",
@@ -2073,9 +2065,9 @@
           "anime_mal_id": "22135",
           "anime_en": "Ping Pong the Animation",
           "reading_id": "35744",
-          "delta_cqi": 0.448,
+          "delta_cqi": 0.444,
           "source_cqi": 8.367,
-          "anime_cqi": 8.815
+          "anime_cqi": 8.811
         },
         {
           "anime_mal_id": "16395",
@@ -2091,20 +2083,20 @@
       "name": "A-1 Pictures",
       "n": 12,
       "mean_source_cqi": 8.265,
-      "mean_anime_cqi": 8.12,
+      "mean_anime_cqi": 8.119,
       "mean_delta_cqi": -0.146,
-      "eb_delta_cqi": -0.16,
-      "eb_uplift_vs_avg": 0.059,
+      "eb_delta_cqi": -0.162,
+      "eb_uplift_vs_avg": 0.06,
       "ci95": [
-        -0.273,
-        -0.021
+        -0.274,
+        -0.022
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
         "plot": -0.138,
         "characters": -0.018,
-        "pacing": -0.42,
-        "visuals": 0.196
+        "pacing": -0.422,
+        "visuals": 0.195
       },
       "best_example": "Your lie in April",
       "worst_example": "Solo Leveling",
@@ -2113,9 +2105,9 @@
           "anime_mal_id": "23273",
           "anime_en": "Your lie in April",
           "reading_id": "67707",
-          "delta_cqi": 0.308,
+          "delta_cqi": 0.306,
           "source_cqi": 8.437,
-          "anime_cqi": 8.745
+          "anime_cqi": 8.743
         },
         {
           "anime_mal_id": "31859",
@@ -2147,20 +2139,20 @@
       "name": "Production I.G",
       "n": 10,
       "mean_source_cqi": 8.324,
-      "mean_anime_cqi": 8.175,
-      "mean_delta_cqi": -0.149,
-      "eb_delta_cqi": -0.165,
+      "mean_anime_cqi": 8.172,
+      "mean_delta_cqi": -0.151,
+      "eb_delta_cqi": -0.168,
       "eb_uplift_vs_avg": 0.054,
       "ci95": [
-        -0.264,
-        -0.043
+        -0.267,
+        -0.045
       ],
       "above_avg_rate": 0.6,
       "axis_dz": {
         "plot": -0.296,
         "characters": 0.087,
-        "pacing": -0.408,
-        "visuals": 0.793
+        "pacing": -0.409,
+        "visuals": 0.792
       },
       "best_example": "Welcome to the Ballroom",
       "worst_example": "Aoashi",
@@ -2193,9 +2185,9 @@
           "anime_mal_id": "18689",
           "anime_en": "Ace of the Diamond",
           "reading_id": "40884",
-          "delta_cqi": -0.025,
+          "delta_cqi": -0.027,
           "source_cqi": 8.33,
-          "anime_cqi": 8.305
+          "anime_cqi": 8.303
         }
       ]
     },
@@ -2203,13 +2195,13 @@
       "name": "NUT",
       "n": 2,
       "mean_source_cqi": 8.314,
-      "mean_anime_cqi": 8.226,
-      "mean_delta_cqi": -0.088,
-      "eb_delta_cqi": -0.167,
-      "eb_uplift_vs_avg": 0.053,
+      "mean_anime_cqi": 8.221,
+      "mean_delta_cqi": -0.093,
+      "eb_delta_cqi": -0.17,
+      "eb_uplift_vs_avg": 0.051,
       "ci95": [
         -0.194,
-        0.018
+        0.008
       ],
       "above_avg_rate": 1.0,
       "axis_dz": {
@@ -2223,9 +2215,9 @@
           "anime_mal_id": "50183",
           "anime_en": "Blue Giant",
           "reading_id": "86890",
-          "delta_cqi": 0.018,
+          "delta_cqi": 0.008,
           "source_cqi": 8.497,
-          "anime_cqi": 8.515
+          "anime_cqi": 8.505
         },
         {
           "anime_mal_id": "32615",
@@ -2241,20 +2233,20 @@
       "name": "Ajiado",
       "n": 4,
       "mean_source_cqi": 8.242,
-      "mean_anime_cqi": 8.09,
-      "mean_delta_cqi": -0.152,
-      "eb_delta_cqi": -0.181,
+      "mean_anime_cqi": 8.087,
+      "mean_delta_cqi": -0.155,
+      "eb_delta_cqi": -0.184,
       "eb_uplift_vs_avg": 0.038,
       "ci95": [
         -0.254,
-        -0.052
+        -0.055
       ],
       "above_avg_rate": 0.75,
       "axis_dz": {
         "plot": 0.727,
-        "characters": 0.174,
-        "pacing": 0.374,
-        "visuals": 0.173
+        "characters": 0.173,
+        "pacing": 0.373,
+        "visuals": 0.172
       },
       "best_example": "Kakushigoto",
       "worst_example": "Ascendance of a Bookworm Part 2",
@@ -2271,9 +2263,9 @@
           "anime_mal_id": "975",
           "anime_en": "Yokohama Shopping Log",
           "reading_id": "30004",
-          "delta_cqi": -0.099,
+          "delta_cqi": -0.109,
           "source_cqi": 8.467,
-          "anime_cqi": 8.368
+          "anime_cqi": 8.358
         },
         {
           "anime_mal_id": "55866",
@@ -2297,19 +2289,19 @@
       "name": "Brain's Base",
       "n": 6,
       "mean_source_cqi": 8.318,
-      "mean_anime_cqi": 8.144,
-      "mean_delta_cqi": -0.174,
-      "eb_delta_cqi": -0.189,
-      "eb_uplift_vs_avg": 0.031,
+      "mean_anime_cqi": 8.141,
+      "mean_delta_cqi": -0.177,
+      "eb_delta_cqi": -0.192,
+      "eb_uplift_vs_avg": 0.03,
       "ci95": [
-        -0.448,
-        0.096
+        -0.452,
+        0.093
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
-        "plot": 0.62,
+        "plot": 0.619,
         "characters": 0.773,
-        "pacing": 0.548
+        "pacing": 0.547
       },
       "best_example": "Baccano!",
       "worst_example": "Shin Getter Robo vs. Neo Getter Robo",
@@ -2318,9 +2310,9 @@
           "anime_mal_id": "2251",
           "anime_en": "Baccano!",
           "reading_id": "31342",
-          "delta_cqi": 0.273,
+          "delta_cqi": 0.263,
           "source_cqi": 8.292,
-          "anime_cqi": 8.565
+          "anime_cqi": 8.555
         },
         {
           "anime_mal_id": "4081",
@@ -2334,9 +2326,9 @@
           "anime_mal_id": "6746",
           "anime_en": "Durarara!!",
           "reading_id": "46816",
-          "delta_cqi": 0.007,
+          "delta_cqi": 0.008,
           "source_cqi": 8.286,
-          "anime_cqi": 8.293
+          "anime_cqi": 8.294
         },
         {
           "anime_mal_id": "978",
@@ -2352,13 +2344,13 @@
       "name": "Palm Studio",
       "n": 2,
       "mean_source_cqi": 8.207,
-      "mean_anime_cqi": 8.06,
-      "mean_delta_cqi": -0.147,
-      "eb_delta_cqi": -0.191,
-      "eb_uplift_vs_avg": 0.029,
+      "mean_anime_cqi": 8.05,
+      "mean_delta_cqi": -0.157,
+      "eb_delta_cqi": -0.196,
+      "eb_uplift_vs_avg": 0.026,
       "ci95": [
-        -0.332,
-        0.039
+        -0.342,
+        0.029
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
@@ -2371,17 +2363,17 @@
           "anime_mal_id": "240",
           "anime_en": "Genshiken",
           "reading_id": "30348",
-          "delta_cqi": 0.039,
+          "delta_cqi": 0.029,
           "source_cqi": 8.238,
-          "anime_cqi": 8.277
+          "anime_cqi": 8.267
         },
         {
           "anime_mal_id": "1589",
           "anime_en": "Bartender",
           "reading_id": "33713",
-          "delta_cqi": -0.332,
+          "delta_cqi": -0.342,
           "source_cqi": 8.176,
-          "anime_cqi": 7.844
+          "anime_cqi": 7.834
         }
       ]
     },
@@ -2389,32 +2381,24 @@
       "name": "MADHOUSE",
       "n": 34,
       "mean_source_cqi": 8.356,
-      "mean_anime_cqi": 8.158,
-      "mean_delta_cqi": -0.198,
-      "eb_delta_cqi": -0.2,
+      "mean_anime_cqi": 8.156,
+      "mean_delta_cqi": -0.2,
+      "eb_delta_cqi": -0.202,
       "eb_uplift_vs_avg": 0.02,
       "ci95": [
-        -0.311,
-        -0.092
+        -0.312,
+        -0.094
       ],
       "above_avg_rate": 0.647,
       "axis_dz": {
-        "plot": 0.326,
-        "characters": 0.171,
-        "pacing": 0.268,
-        "visuals": 0.076
+        "plot": 0.325,
+        "characters": 0.17,
+        "pacing": 0.267,
+        "visuals": 0.075
       },
-      "best_example": "Black Lagoon",
+      "best_example": "Summer Wars",
       "worst_example": "Himitsu: Top Secret - The Revelation",
       "examples": [
-        {
-          "anime_mal_id": "889",
-          "anime_en": "Black Lagoon",
-          "reading_id": "30735",
-          "delta_cqi": 0.273,
-          "source_cqi": 8.148,
-          "anime_cqi": 8.421
-        },
         {
           "anime_mal_id": "5681",
           "anime_en": "Summer Wars",
@@ -2422,6 +2406,14 @@
           "delta_cqi": 0.267,
           "source_cqi": 8.051,
           "anime_cqi": 8.318
+        },
+        {
+          "anime_mal_id": "889",
+          "anime_en": "Black Lagoon",
+          "reading_id": "30735",
+          "delta_cqi": 0.264,
+          "source_cqi": 8.148,
+          "anime_cqi": 8.412
         },
         {
           "anime_mal_id": "52991",
@@ -2445,20 +2437,20 @@
       "name": "TMS Entertainment",
       "n": 5,
       "mean_source_cqi": 8.315,
-      "mean_anime_cqi": 8.124,
-      "mean_delta_cqi": -0.191,
-      "eb_delta_cqi": -0.202,
-      "eb_uplift_vs_avg": 0.018,
+      "mean_anime_cqi": 8.118,
+      "mean_delta_cqi": -0.197,
+      "eb_delta_cqi": -0.206,
+      "eb_uplift_vs_avg": 0.016,
       "ci95": [
-        -0.445,
-        0.048
+        -0.45,
+        0.045
       ],
       "above_avg_rate": 0.4,
       "axis_dz": {
-        "plot": 0.356,
+        "plot": 0.355,
         "characters": 0.335,
-        "pacing": 0.646,
-        "visuals": -0.641
+        "pacing": 0.645,
+        "visuals": -0.643
       },
       "best_example": "Detective Conan",
       "worst_example": "Baki Hanma Season 2",
@@ -2467,25 +2459,17 @@
           "anime_mal_id": "235",
           "anime_en": "Detective Conan",
           "reading_id": "31061",
-          "delta_cqi": 0.145,
+          "delta_cqi": 0.143,
           "source_cqi": 8.207,
-          "anime_cqi": 8.352
+          "anime_cqi": 8.35
         },
         {
           "anime_mal_id": "1482",
           "anime_en": "D.Gray-man",
           "reading_id": "30024",
-          "delta_cqi": 0.035,
+          "delta_cqi": 0.025,
           "source_cqi": 8.171,
-          "anime_cqi": 8.206
-        },
-        {
-          "anime_mal_id": "30015",
-          "anime_en": "ReLIFE",
-          "reading_id": "85849",
-          "delta_cqi": -0.228,
-          "source_cqi": 8.533,
-          "anime_cqi": 8.305
+          "anime_cqi": 8.196
         },
         {
           "anime_mal_id": "18661",
@@ -2494,6 +2478,14 @@
           "delta_cqi": -0.231,
           "source_cqi": 8.399,
           "anime_cqi": 8.168
+        },
+        {
+          "anime_mal_id": "30015",
+          "anime_en": "ReLIFE",
+          "reading_id": "85849",
+          "delta_cqi": -0.245,
+          "source_cqi": 8.533,
+          "anime_cqi": 8.288
         }
       ]
     },
@@ -2501,15 +2493,15 @@
       "name": "Satelight",
       "n": 2,
       "mean_source_cqi": 8.114,
-      "mean_anime_cqi": 7.893,
-      "mean_delta_cqi": -0.222,
-      "eb_delta_cqi": -0.221,
-      "eb_uplift_vs_avg": -0.001,
+      "mean_anime_cqi": 7.889,
+      "mean_delta_cqi": -0.226,
+      "eb_delta_cqi": -0.223,
+      "eb_uplift_vs_avg": -0.002,
       "ci95": [
         -0.227,
-        -0.216
+        -0.225
       ],
-      "above_avg_rate": 0.5,
+      "above_avg_rate": 0.0,
       "axis_dz": {
         "plot": -0.872,
         "characters": -0.814
@@ -2521,9 +2513,9 @@
           "anime_mal_id": "17265",
           "anime_en": "Log Horizon",
           "reading_id": "76024",
-          "delta_cqi": -0.216,
+          "delta_cqi": -0.225,
           "source_cqi": 7.993,
-          "anime_cqi": 7.777
+          "anime_cqi": 7.768
         },
         {
           "anime_mal_id": "33502",
@@ -2539,19 +2531,19 @@
       "name": "Studio 4°C",
       "n": 2,
       "mean_source_cqi": 8.123,
-      "mean_anime_cqi": 7.897,
-      "mean_delta_cqi": -0.226,
-      "eb_delta_cqi": -0.222,
+      "mean_anime_cqi": 7.898,
+      "mean_delta_cqi": -0.225,
+      "eb_delta_cqi": -0.223,
       "eb_uplift_vs_avg": -0.002,
       "ci95": [
-        -0.62,
+        -0.619,
         0.168
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
         "plot": 1.744,
         "characters": 1.372,
-        "visuals": 1.046
+        "visuals": 1.044
       },
       "best_example": "Tekkonkinkreet",
       "worst_example": "Children of the Sea",
@@ -2568,9 +2560,9 @@
           "anime_mal_id": "37981",
           "anime_en": "Children of the Sea",
           "reading_id": "35655",
-          "delta_cqi": -0.62,
+          "delta_cqi": -0.619,
           "source_cqi": 8.18,
-          "anime_cqi": 7.56
+          "anime_cqi": 7.561
         }
       ]
     },
@@ -2578,20 +2570,20 @@
       "name": "MAPPA",
       "n": 3,
       "mean_source_cqi": 8.522,
-      "mean_anime_cqi": 8.285,
-      "mean_delta_cqi": -0.237,
-      "eb_delta_cqi": -0.228,
-      "eb_uplift_vs_avg": -0.009,
+      "mean_anime_cqi": 8.28,
+      "mean_delta_cqi": -0.242,
+      "eb_delta_cqi": -0.232,
+      "eb_uplift_vs_avg": -0.01,
       "ci95": [
         -0.466,
-        0.138
+        0.131
       ],
       "above_avg_rate": 0.333,
       "axis_dz": {
-        "plot": 0.656,
+        "plot": 0.655,
         "characters": -0.226,
-        "pacing": 1.027,
-        "visuals": 0.515
+        "pacing": 1.026,
+        "visuals": 0.513
       },
       "best_example": "BANANA FISH",
       "worst_example": "Chainsaw Man",
@@ -2600,17 +2592,17 @@
           "anime_mal_id": "36649",
           "anime_en": "BANANA FISH",
           "reading_id": "30756",
-          "delta_cqi": 0.138,
+          "delta_cqi": 0.131,
           "source_cqi": 8.408,
-          "anime_cqi": 8.546
+          "anime_cqi": 8.539
         },
         {
           "anime_mal_id": "38668",
           "anime_en": "Dorohedoro",
           "reading_id": "31133",
-          "delta_cqi": -0.383,
+          "delta_cqi": -0.392,
           "source_cqi": 8.656,
-          "anime_cqi": 8.273
+          "anime_cqi": 8.264
         },
         {
           "anime_mal_id": "44511",
@@ -2626,20 +2618,20 @@
       "name": "WIT STUDIO",
       "n": 5,
       "mean_source_cqi": 8.333,
-      "mean_anime_cqi": 8.084,
-      "mean_delta_cqi": -0.249,
-      "eb_delta_cqi": -0.238,
+      "mean_anime_cqi": 8.082,
+      "mean_delta_cqi": -0.251,
+      "eb_delta_cqi": -0.24,
       "eb_uplift_vs_avg": -0.018,
       "ci95": [
-        -0.557,
-        0.072
+        -0.561,
+        0.073
       ],
       "above_avg_rate": 0.4,
       "axis_dz": {
-        "plot": 0.835,
+        "plot": 0.834,
         "characters": 0.493,
-        "pacing": 0.172,
-        "visuals": -0.32
+        "pacing": 0.17,
+        "visuals": -0.321
       },
       "best_example": "Attack on Titan",
       "worst_example": "The Girl From the Other Side: Siúil, a Rún",
@@ -2664,9 +2656,9 @@
           "anime_mal_id": "57466",
           "anime_en": "Ascendance of a Bookworm: Adopted Daughter of an Archduke",
           "reading_id": "110801",
-          "delta_cqi": -0.456,
+          "delta_cqi": -0.455,
           "source_cqi": 8.239,
-          "anime_cqi": 7.783
+          "anime_cqi": 7.784
         },
         {
           "anime_mal_id": "37521",
@@ -2682,19 +2674,19 @@
       "name": "P.A.WORKS",
       "n": 2,
       "mean_source_cqi": 8.241,
-      "mean_anime_cqi": 7.963,
-      "mean_delta_cqi": -0.278,
-      "eb_delta_cqi": -0.243,
-      "eb_uplift_vs_avg": -0.023,
+      "mean_anime_cqi": 7.96,
+      "mean_delta_cqi": -0.28,
+      "eb_delta_cqi": -0.245,
+      "eb_uplift_vs_avg": -0.024,
       "ci95": [
-        -0.35,
+        -0.355,
         -0.206
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
         "plot": 0.21,
         "characters": 0.506,
-        "pacing": 0.309
+        "pacing": 0.307
       },
       "best_example": "Skip and Loafer",
       "worst_example": "Another",
@@ -2711,48 +2703,9 @@
           "anime_mal_id": "11111",
           "anime_en": "Another",
           "reading_id": "59699",
-          "delta_cqi": -0.35,
+          "delta_cqi": -0.355,
           "source_cqi": 8.015,
-          "anime_cqi": 7.665
-        }
-      ]
-    },
-    {
-      "name": "CygamesPictures",
-      "n": 2,
-      "mean_source_cqi": 8.477,
-      "mean_anime_cqi": 8.181,
-      "mean_delta_cqi": -0.296,
-      "eb_delta_cqi": -0.25,
-      "eb_uplift_vs_avg": -0.03,
-      "ci95": [
-        -0.39,
-        -0.202
-      ],
-      "above_avg_rate": 0.5,
-      "axis_dz": {
-        "plot": -0.225,
-        "characters": 0.283,
-        "visuals": 0.448
-      },
-      "best_example": "The Summer Hikaru Died",
-      "worst_example": "Umamusume: Cinderella Gray",
-      "examples": [
-        {
-          "anime_mal_id": "58913",
-          "anime_en": "The Summer Hikaru Died",
-          "reading_id": "138603",
-          "delta_cqi": -0.202,
-          "source_cqi": 8.264,
-          "anime_cqi": 8.062
-        },
-        {
-          "anime_mal_id": "59636",
-          "anime_en": "Umamusume: Cinderella Gray",
-          "reading_id": "119247",
-          "delta_cqi": -0.39,
-          "source_cqi": 8.69,
-          "anime_cqi": 8.3
+          "anime_cqi": 7.66
         }
       ]
     },
@@ -2760,20 +2713,20 @@
       "name": "Sunrise",
       "n": 7,
       "mean_source_cqi": 8.281,
-      "mean_anime_cqi": 8.017,
-      "mean_delta_cqi": -0.264,
-      "eb_delta_cqi": -0.251,
-      "eb_uplift_vs_avg": -0.031,
+      "mean_anime_cqi": 8.016,
+      "mean_delta_cqi": -0.265,
+      "eb_delta_cqi": -0.252,
+      "eb_uplift_vs_avg": -0.03,
       "ci95": [
-        -0.699,
-        0.111
+        -0.701,
+        0.109
       ],
       "above_avg_rate": 0.571,
       "axis_dz": {
         "plot": -0.582,
         "characters": -0.214,
-        "pacing": -0.424,
-        "visuals": -0.076
+        "pacing": -0.425,
+        "visuals": -0.078
       },
       "best_example": "Planetes",
       "worst_example": "Daigo of Fire Company",
@@ -2798,9 +2751,9 @@
           "anime_mal_id": "6811",
           "anime_en": "InuYasha: The Final Act",
           "reading_id": "30676",
-          "delta_cqi": 0.032,
+          "delta_cqi": 0.033,
           "source_cqi": 8.131,
-          "anime_cqi": 8.163
+          "anime_cqi": 8.164
         },
         {
           "anime_mal_id": "10937",
@@ -2813,22 +2766,61 @@
       ]
     },
     {
+      "name": "CygamesPictures",
+      "n": 2,
+      "mean_source_cqi": 8.477,
+      "mean_anime_cqi": 8.177,
+      "mean_delta_cqi": -0.3,
+      "eb_delta_cqi": -0.253,
+      "eb_uplift_vs_avg": -0.032,
+      "ci95": [
+        -0.39,
+        -0.211
+      ],
+      "above_avg_rate": 0.5,
+      "axis_dz": {
+        "plot": -0.226,
+        "characters": 0.283,
+        "visuals": 0.447
+      },
+      "best_example": "The Summer Hikaru Died",
+      "worst_example": "Umamusume: Cinderella Gray",
+      "examples": [
+        {
+          "anime_mal_id": "58913",
+          "anime_en": "The Summer Hikaru Died",
+          "reading_id": "138603",
+          "delta_cqi": -0.211,
+          "source_cqi": 8.264,
+          "anime_cqi": 8.053
+        },
+        {
+          "anime_mal_id": "59636",
+          "anime_en": "Umamusume: Cinderella Gray",
+          "reading_id": "119247",
+          "delta_cqi": -0.39,
+          "source_cqi": 8.69,
+          "anime_cqi": 8.3
+        }
+      ]
+    },
+    {
       "name": "SILVER LINK.",
       "n": 5,
       "mean_source_cqi": 7.993,
-      "mean_anime_cqi": 7.716,
-      "mean_delta_cqi": -0.277,
-      "eb_delta_cqi": -0.256,
-      "eb_uplift_vs_avg": -0.036,
+      "mean_anime_cqi": 7.71,
+      "mean_delta_cqi": -0.283,
+      "eb_delta_cqi": -0.26,
+      "eb_uplift_vs_avg": -0.038,
       "ci95": [
-        -0.4,
+        -0.41,
         -0.129
       ],
       "above_avg_rate": 0.4,
       "axis_dz": {
-        "plot": 0.183,
+        "plot": 0.182,
         "characters": 0.212,
-        "pacing": 0.246
+        "pacing": 0.244
       },
       "best_example": "Baka and Test - Summon the Beasts: Matsuri",
       "worst_example": "BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense.",
@@ -2853,17 +2845,17 @@
           "anime_mal_id": "38555",
           "anime_en": "My Next Life as a Villainess: All Routes Lead to Doom!",
           "reading_id": "100559",
-          "delta_cqi": -0.334,
+          "delta_cqi": -0.344,
           "source_cqi": 7.817,
-          "anime_cqi": 7.483
+          "anime_cqi": 7.473
         },
         {
           "anime_mal_id": "30296",
           "anime_en": "Chivalry of a Failed Knight",
           "reading_id": "85465",
-          "delta_cqi": -0.339,
+          "delta_cqi": -0.348,
           "source_cqi": 7.977,
-          "anime_cqi": 7.638
+          "anime_cqi": 7.629
         }
       ]
     },
@@ -2871,20 +2863,20 @@
       "name": "Studio DEEN",
       "n": 9,
       "mean_source_cqi": 8.265,
-      "mean_anime_cqi": 7.986,
-      "mean_delta_cqi": -0.279,
-      "eb_delta_cqi": -0.264,
+      "mean_anime_cqi": 7.984,
+      "mean_delta_cqi": -0.282,
+      "eb_delta_cqi": -0.267,
       "eb_uplift_vs_avg": -0.045,
       "ci95": [
-        -0.576,
-        -0.016
+        -0.581,
+        -0.019
       ],
       "above_avg_rate": 0.556,
       "axis_dz": {
         "plot": -0.361,
         "characters": 0.335,
-        "pacing": -0.522,
-        "visuals": 1.015
+        "pacing": -0.524,
+        "visuals": 1.014
       },
       "best_example": "Maison Ikkoku",
       "worst_example": "Samurai X Special",
@@ -2893,9 +2885,9 @@
           "anime_mal_id": "1453",
           "anime_en": "Maison Ikkoku",
           "reading_id": "30688",
-          "delta_cqi": 0.321,
+          "delta_cqi": 0.32,
           "source_cqi": 8.287,
-          "anime_cqi": 8.608
+          "anime_cqi": 8.607
         },
         {
           "anime_mal_id": "210",
@@ -2927,20 +2919,20 @@
       "name": "J.C.STAFF",
       "n": 15,
       "mean_source_cqi": 8.182,
-      "mean_anime_cqi": 7.899,
-      "mean_delta_cqi": -0.282,
-      "eb_delta_cqi": -0.272,
-      "eb_uplift_vs_avg": -0.052,
+      "mean_anime_cqi": 7.896,
+      "mean_delta_cqi": -0.286,
+      "eb_delta_cqi": -0.275,
+      "eb_uplift_vs_avg": -0.053,
       "ci95": [
-        -0.547,
-        -0.047
+        -0.55,
+        -0.05
       ],
       "above_avg_rate": 0.4,
       "axis_dz": {
-        "plot": 0.306,
+        "plot": 0.305,
         "characters": 0.267,
-        "pacing": 0.301,
-        "visuals": 2.064
+        "pacing": 0.299,
+        "visuals": 2.063
       },
       "best_example": "Toradora!",
       "worst_example": "Kodomo no Omocha (OVA)",
@@ -2949,25 +2941,25 @@
           "anime_mal_id": "4224",
           "anime_en": "Toradora!",
           "reading_id": "37149",
-          "delta_cqi": 0.364,
+          "delta_cqi": 0.365,
           "source_cqi": 8.226,
-          "anime_cqi": 8.59
+          "anime_cqi": 8.591
         },
         {
           "anime_mal_id": "1698",
           "anime_en": "Nodame Cantabile",
           "reading_id": "30419",
-          "delta_cqi": 0.248,
+          "delta_cqi": 0.246,
           "source_cqi": 8.297,
-          "anime_cqi": 8.545
+          "anime_cqi": 8.543
         },
         {
           "anime_mal_id": "13759",
           "anime_en": "The Pet Girl of Sakurasou",
           "reading_id": "60051",
-          "delta_cqi": 0.236,
+          "delta_cqi": 0.227,
           "source_cqi": 8.075,
-          "anime_cqi": 8.311
+          "anime_cqi": 8.302
         },
         {
           "anime_mal_id": "11739",
@@ -2983,20 +2975,20 @@
       "name": "GONZO",
       "n": 6,
       "mean_source_cqi": 8.165,
-      "mean_anime_cqi": 7.865,
-      "mean_delta_cqi": -0.3,
-      "eb_delta_cqi": -0.273,
+      "mean_anime_cqi": 7.863,
+      "mean_delta_cqi": -0.302,
+      "eb_delta_cqi": -0.275,
       "eb_uplift_vs_avg": -0.054,
       "ci95": [
-        -0.607,
-        0.014
+        -0.608,
+        0.01
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
         "plot": 0.968,
-        "characters": 0.162,
-        "pacing": 0.938,
-        "visuals": 0.045
+        "characters": 0.161,
+        "pacing": 0.936,
+        "visuals": 0.044
       },
       "best_example": "Welcome to the N-H-K",
       "worst_example": "Gantz",
@@ -3005,9 +2997,9 @@
           "anime_mal_id": "1210",
           "anime_en": "Welcome to the N-H-K",
           "reading_id": "35249",
-          "delta_cqi": 0.344,
+          "delta_cqi": 0.335,
           "source_cqi": 8.24,
-          "anime_cqi": 8.584
+          "anime_cqi": 8.575
         },
         {
           "anime_mal_id": "71",
@@ -3036,15 +3028,62 @@
       ]
     },
     {
+      "name": "8-bit",
+      "n": 3,
+      "mean_source_cqi": 8.042,
+      "mean_anime_cqi": 7.657,
+      "mean_delta_cqi": -0.385,
+      "eb_delta_cqi": -0.303,
+      "eb_uplift_vs_avg": -0.081,
+      "ci95": [
+        -0.396,
+        -0.365
+      ],
+      "above_avg_rate": 0.0,
+      "axis_dz": {
+        "plot": -0.412,
+        "characters": -1.334,
+        "pacing": -1.005
+      },
+      "best_example": "Tokyo Ravens",
+      "worst_example": "That Time I Got Reincarnated as a Slime",
+      "examples": [
+        {
+          "anime_mal_id": "16011",
+          "anime_en": "Tokyo Ravens",
+          "reading_id": "53898",
+          "delta_cqi": -0.365,
+          "source_cqi": 7.983,
+          "anime_cqi": 7.618
+        },
+        {
+          "anime_mal_id": "38793",
+          "anime_en": "That Time I Got Reincarnated as a Slime OAD",
+          "reading_id": "86399",
+          "delta_cqi": -0.393,
+          "source_cqi": 8.005,
+          "anime_cqi": 7.612
+        },
+        {
+          "anime_mal_id": "37430",
+          "anime_en": "That Time I Got Reincarnated as a Slime",
+          "reading_id": "86355",
+          "delta_cqi": -0.396,
+          "source_cqi": 8.137,
+          "anime_cqi": 7.741
+        }
+      ]
+    },
+    {
       "name": "Kinema Citrus",
       "n": 3,
       "mean_source_cqi": 8.239,
-      "mean_anime_cqi": 7.853,
-      "mean_delta_cqi": -0.386,
-      "eb_delta_cqi": -0.303,
-      "eb_uplift_vs_avg": -0.083,
+      "mean_anime_cqi": 7.847,
+      "mean_delta_cqi": -0.392,
+      "eb_delta_cqi": -0.307,
+      "eb_uplift_vs_avg": -0.085,
       "ci95": [
-        -0.912,
+        -0.93,
         -0.007
       ],
       "above_avg_rate": 0.333,
@@ -3052,7 +3091,7 @@
         "plot": 1.023,
         "characters": 0.698,
         "pacing": 1.536,
-        "visuals": 0.848
+        "visuals": 0.847
       },
       "best_example": "Barakamon",
       "worst_example": "Made in Abyss: Journey's Dawn",
@@ -3077,9 +3116,9 @@
           "anime_mal_id": "37514",
           "anime_en": "Made in Abyss: Journey's Dawn",
           "reading_id": "86551",
-          "delta_cqi": -0.912,
+          "delta_cqi": -0.93,
           "source_cqi": 8.483,
-          "anime_cqi": 7.571
+          "anime_cqi": 7.553
         }
       ]
     },
@@ -3087,20 +3126,20 @@
       "name": "Tezuka Productions",
       "n": 2,
       "mean_source_cqi": 8.428,
-      "mean_anime_cqi": 7.981,
-      "mean_delta_cqi": -0.447,
-      "eb_delta_cqi": -0.311,
-      "eb_uplift_vs_avg": -0.091,
+      "mean_anime_cqi": 7.977,
+      "mean_delta_cqi": -0.451,
+      "eb_delta_cqi": -0.313,
+      "eb_uplift_vs_avg": -0.092,
       "ci95": [
-        -0.547,
+        -0.556,
         -0.346
       ],
       "above_avg_rate": 0.0,
       "axis_dz": {
         "plot": 0.936,
         "characters": 0.299,
-        "pacing": -0.71,
-        "visuals": 0.033
+        "pacing": -0.711,
+        "visuals": 0.031
       },
       "best_example": "The Fable",
       "worst_example": "Black Jack 21",
@@ -3117,64 +3156,9 @@
           "anime_mal_id": "2214",
           "anime_en": "Black Jack 21",
           "reading_id": "31600",
-          "delta_cqi": -0.547,
+          "delta_cqi": -0.556,
           "source_cqi": 8.342,
-          "anime_cqi": 7.795
-        }
-      ]
-    },
-    {
-      "name": "8-bit",
-      "n": 4,
-      "mean_source_cqi": 7.994,
-      "mean_anime_cqi": 7.612,
-      "mean_delta_cqi": -0.382,
-      "eb_delta_cqi": -0.313,
-      "eb_uplift_vs_avg": -0.093,
-      "ci95": [
-        -0.394,
-        -0.364
-      ],
-      "above_avg_rate": 0.0,
-      "axis_dz": {
-        "plot": -0.229,
-        "characters": -0.483,
-        "pacing": -1.023
-      },
-      "best_example": "Tokyo Ravens",
-      "worst_example": "That Time I Got Reincarnated as a Slime",
-      "examples": [
-        {
-          "anime_mal_id": "16011",
-          "anime_en": "Tokyo Ravens",
-          "reading_id": "53898",
-          "delta_cqi": -0.355,
-          "source_cqi": 7.983,
-          "anime_cqi": 7.628
-        },
-        {
-          "anime_mal_id": "38793",
-          "anime_en": "That Time I Got Reincarnated as a Slime OAD",
-          "reading_id": "86399",
-          "delta_cqi": -0.384,
-          "source_cqi": 8.005,
-          "anime_cqi": 7.621
-        },
-        {
-          "anime_mal_id": "48375",
-          "anime_en": "The Irregular at Magic High School: Reminiscence Arc",
-          "reading_id": "64127",
-          "delta_cqi": -0.393,
-          "source_cqi": 7.85,
-          "anime_cqi": 7.457
-        },
-        {
-          "anime_mal_id": "37430",
-          "anime_en": "That Time I Got Reincarnated as a Slime",
-          "reading_id": "86355",
-          "delta_cqi": -0.396,
-          "source_cqi": 8.137,
-          "anime_cqi": 7.741
+          "anime_cqi": 7.786
         }
       ]
     },
@@ -3182,20 +3166,20 @@
       "name": "Lerche",
       "n": 3,
       "mean_source_cqi": 8.325,
-      "mean_anime_cqi": 7.891,
-      "mean_delta_cqi": -0.434,
-      "eb_delta_cqi": -0.327,
-      "eb_uplift_vs_avg": -0.107,
+      "mean_anime_cqi": 7.888,
+      "mean_delta_cqi": -0.437,
+      "eb_delta_cqi": -0.33,
+      "eb_uplift_vs_avg": -0.108,
       "ci95": [
         -0.831,
-        0.166
+        0.157
       ],
       "above_avg_rate": 0.333,
       "axis_dz": {
-        "plot": 0.056,
+        "plot": 0.055,
         "characters": 0.221,
-        "pacing": 0.548,
-        "visuals": -0.803
+        "pacing": 0.547,
+        "visuals": -0.804
       },
       "best_example": "given",
       "worst_example": "Classroom of the Elite Season 2",
@@ -3204,9 +3188,9 @@
           "anime_mal_id": "39533",
           "anime_en": "given",
           "reading_id": "87347",
-          "delta_cqi": 0.166,
+          "delta_cqi": 0.157,
           "source_cqi": 8.336,
-          "anime_cqi": 8.502
+          "anime_cqi": 8.493
         },
         {
           "anime_mal_id": "39534",
@@ -3230,17 +3214,17 @@
       "name": "LIDENFILMS",
       "n": 2,
       "mean_source_cqi": 8.47,
-      "mean_anime_cqi": 7.958,
-      "mean_delta_cqi": -0.512,
-      "eb_delta_cqi": -0.337,
-      "eb_uplift_vs_avg": -0.117,
+      "mean_anime_cqi": 7.953,
+      "mean_delta_cqi": -0.517,
+      "eb_delta_cqi": -0.34,
+      "eb_uplift_vs_avg": -0.118,
       "ci95": [
-        -0.634,
-        -0.389
+        -0.644,
+        -0.39
       ],
       "above_avg_rate": 0.0,
       "axis_dz": {
-        "visuals": -1.192
+        "visuals": -1.194
       },
       "best_example": "Insomniacs After School",
       "worst_example": "Blade of the Immortal (ONA)",
@@ -3249,17 +3233,17 @@
           "anime_mal_id": "50796",
           "anime_en": "Insomniacs After School",
           "reading_id": "110473",
-          "delta_cqi": -0.389,
+          "delta_cqi": -0.39,
           "source_cqi": 8.451,
-          "anime_cqi": 8.062
+          "anime_cqi": 8.061
         },
         {
           "anime_mal_id": "39806",
           "anime_en": "Blade of the Immortal (ONA)",
           "reading_id": "30658",
-          "delta_cqi": -0.634,
+          "delta_cqi": -0.644,
           "source_cqi": 8.489,
-          "anime_cqi": 7.855
+          "anime_cqi": 7.845
         }
       ]
     },
@@ -3267,9 +3251,9 @@
       "name": "C2C",
       "n": 3,
       "mean_source_cqi": 7.942,
-      "mean_anime_cqi": 7.485,
-      "mean_delta_cqi": -0.457,
-      "eb_delta_cqi": -0.339,
+      "mean_anime_cqi": 7.482,
+      "mean_delta_cqi": -0.46,
+      "eb_delta_cqi": -0.341,
       "eb_uplift_vs_avg": -0.119,
       "ci95": [
         -0.535,
@@ -3277,9 +3261,9 @@
       ],
       "above_avg_rate": 0.0,
       "axis_dz": {
-        "plot": -0.28,
+        "plot": -0.281,
         "characters": -0.304,
-        "pacing": -0.5
+        "pacing": -0.501
       },
       "best_example": "TSUKIMICHI -Moonlit Fantasy-",
       "worst_example": "Reincarnated as a Sword Season 2",
@@ -3296,9 +3280,9 @@
           "anime_mal_id": "40571",
           "anime_en": "Wandering Witch: The Journey of Elaina",
           "reading_id": "98741",
-          "delta_cqi": -0.454,
+          "delta_cqi": -0.463,
           "source_cqi": 8.083,
-          "anime_cqi": 7.629
+          "anime_cqi": 7.62
         },
         {
           "anime_mal_id": "53913",
@@ -3316,7 +3300,7 @@
       "mean_source_cqi": 8.62,
       "mean_anime_cqi": 8.032,
       "mean_delta_cqi": -0.588,
-      "eb_delta_cqi": -0.367,
+      "eb_delta_cqi": -0.368,
       "eb_uplift_vs_avg": -0.147,
       "ci95": [
         -0.879,
@@ -3324,7 +3308,7 @@
       ],
       "above_avg_rate": 0.0,
       "axis_dz": {
-        "plot": -1.0,
+        "plot": -1.001,
         "characters": -1.142
       },
       "best_example": "Berserk",
@@ -3352,12 +3336,12 @@
       "name": "diomedéa",
       "n": 2,
       "mean_source_cqi": 8.137,
-      "mean_anime_cqi": 7.529,
-      "mean_delta_cqi": -0.609,
-      "eb_delta_cqi": -0.376,
-      "eb_uplift_vs_avg": -0.156,
+      "mean_anime_cqi": 7.524,
+      "mean_delta_cqi": -0.614,
+      "eb_delta_cqi": -0.379,
+      "eb_uplift_vs_avg": -0.157,
       "ci95": [
-        -0.659,
+        -0.669,
         -0.559
       ],
       "above_avg_rate": 0.0,
@@ -3377,9 +3361,9 @@
           "anime_mal_id": "15315",
           "anime_en": "Problem Children Are Coming From Another World, Aren't They?",
           "reading_id": "75855",
-          "delta_cqi": -0.659,
+          "delta_cqi": -0.669,
           "source_cqi": 8.104,
-          "anime_cqi": 7.445
+          "anime_cqi": 7.435
         }
       ]
     },
@@ -3387,19 +3371,19 @@
       "name": "Group TAC",
       "n": 5,
       "mean_source_cqi": 8.249,
-      "mean_anime_cqi": 7.762,
-      "mean_delta_cqi": -0.487,
-      "eb_delta_cqi": -0.387,
-      "eb_uplift_vs_avg": -0.167,
+      "mean_anime_cqi": 7.758,
+      "mean_delta_cqi": -0.491,
+      "eb_delta_cqi": -0.39,
+      "eb_uplift_vs_avg": -0.168,
       "ci95": [
-        -0.947,
-        -0.082
+        -0.951,
+        -0.085
       ],
       "above_avg_rate": 0.2,
       "axis_dz": {
         "plot": 0.709,
-        "characters": 0.094,
-        "pacing": 0.798
+        "characters": 0.093,
+        "pacing": 0.796
       },
       "best_example": "Touch",
       "worst_example": "BLAME! Ver.0.11",
@@ -3408,25 +3392,25 @@
           "anime_mal_id": "1065",
           "anime_en": "Touch",
           "reading_id": "31013",
-          "delta_cqi": 0.144,
+          "delta_cqi": 0.143,
           "source_cqi": 8.384,
-          "anime_cqi": 8.528
+          "anime_cqi": 8.527
         },
         {
           "anime_mal_id": "74",
           "anime_en": "Gakuen Alice",
           "reading_id": "30320",
-          "delta_cqi": -0.263,
+          "delta_cqi": -0.273,
           "source_cqi": 8.283,
-          "anime_cqi": 8.02
+          "anime_cqi": 8.01
         },
         {
           "anime_mal_id": "344",
           "anime_en": "Twin Spica",
           "reading_id": "33097",
-          "delta_cqi": -0.368,
+          "delta_cqi": -0.378,
           "source_cqi": 8.175,
-          "anime_cqi": 7.807
+          "anime_cqi": 7.797
         },
         {
           "anime_mal_id": "287",
@@ -3442,20 +3426,20 @@
       "name": "Toei Animation",
       "n": 13,
       "mean_source_cqi": 8.36,
-      "mean_anime_cqi": 7.932,
-      "mean_delta_cqi": -0.428,
-      "eb_delta_cqi": -0.389,
+      "mean_anime_cqi": 7.93,
+      "mean_delta_cqi": -0.43,
+      "eb_delta_cqi": -0.391,
       "eb_uplift_vs_avg": -0.169,
       "ci95": [
-        -0.654,
-        -0.222
+        -0.657,
+        -0.224
       ],
       "above_avg_rate": 0.385,
       "axis_dz": {
         "plot": 0.352,
-        "characters": 0.269,
-        "pacing": -0.073,
-        "visuals": -0.338
+        "characters": 0.268,
+        "pacing": -0.074,
+        "visuals": -0.34
       },
       "best_example": "Kindaichi Shounen no Jikenbo (TV)",
       "worst_example": "Yu☆Gi☆Oh! (Movie)",
@@ -3472,9 +3456,9 @@
           "anime_mal_id": "852",
           "anime_en": "Gokinjo Monogatari",
           "reading_id": "31216",
-          "delta_cqi": -0.008,
+          "delta_cqi": -0.019,
           "source_cqi": 8.154,
-          "anime_cqi": 8.146
+          "anime_cqi": 8.135
         },
         {
           "anime_mal_id": "2034",
@@ -3500,15 +3484,15 @@
       "mean_source_cqi": 8.137,
       "mean_anime_cqi": 7.223,
       "mean_delta_cqi": -0.915,
-      "eb_delta_cqi": -0.498,
-      "eb_uplift_vs_avg": -0.278,
+      "eb_delta_cqi": -0.499,
+      "eb_uplift_vs_avg": -0.277,
       "ci95": [
         -1.229,
         -0.601
       ],
       "above_avg_rate": 0.0,
       "axis_dz": {
-        "plot": -0.682
+        "plot": -0.683
       },
       "best_example": "The Poem of Wind and Trees",
       "worst_example": "Colorful",
@@ -3537,7 +3521,7 @@
       "mean_source_cqi": 8.166,
       "mean_anime_cqi": 7.248,
       "mean_delta_cqi": -0.918,
-      "eb_delta_cqi": -0.499,
+      "eb_delta_cqi": -0.5,
       "eb_uplift_vs_avg": -0.279,
       "ci95": [
         -1.155,
@@ -3545,9 +3529,9 @@
       ],
       "above_avg_rate": 0.0,
       "axis_dz": {
-        "plot": -0.001,
+        "plot": -0.002,
         "characters": 0.45,
-        "pacing": 1.4
+        "pacing": 1.399
       },
       "best_example": "Ushio and Tora",
       "worst_example": "Sanctuary",
@@ -3576,19 +3560,19 @@
       "name": "Kenji Kodama",
       "n": 2,
       "mean_source_cqi": 8.201,
-      "mean_anime_cqi": 8.384,
-      "mean_delta_cqi": 0.183,
-      "eb_delta_cqi": -0.059,
-      "eb_uplift_vs_avg": 0.161,
+      "mean_anime_cqi": 8.383,
+      "mean_delta_cqi": 0.182,
+      "eb_delta_cqi": -0.06,
+      "eb_uplift_vs_avg": 0.162,
       "ci95": [
-        0.145,
+        0.143,
         0.222
       ],
       "above_avg_rate": 1.0,
       "axis_dz": {
-        "plot": 0.752,
+        "plot": 0.751,
         "characters": 1.202,
-        "pacing": 0.597
+        "pacing": 0.595
       },
       "best_example": "City Hunter",
       "worst_example": "Detective Conan",
@@ -3605,48 +3589,9 @@
           "anime_mal_id": "235",
           "anime_en": "Detective Conan",
           "reading_id": "31061",
-          "delta_cqi": 0.145,
+          "delta_cqi": 0.143,
           "source_cqi": 8.207,
-          "anime_cqi": 8.352
-        }
-      ]
-    },
-    {
-      "name": "Yasuhiro Takemoto",
-      "n": 2,
-      "mean_source_cqi": 8.272,
-      "mean_anime_cqi": 8.425,
-      "mean_delta_cqi": 0.153,
-      "eb_delta_cqi": -0.071,
-      "eb_uplift_vs_avg": 0.149,
-      "ci95": [
-        0.102,
-        0.205
-      ],
-      "above_avg_rate": 1.0,
-      "axis_dz": {
-        "plot": 0.397,
-        "characters": 0.727,
-        "pacing": 0.133
-      },
-      "best_example": "Hyouka",
-      "worst_example": "Full Metal Panic! The Second Raid",
-      "examples": [
-        {
-          "anime_mal_id": "12189",
-          "anime_en": "Hyouka",
-          "reading_id": "65513",
-          "delta_cqi": 0.205,
-          "source_cqi": 8.306,
-          "anime_cqi": 8.511
-        },
-        {
-          "anime_mal_id": "73",
-          "anime_en": "Full Metal Panic! The Second Raid",
-          "reading_id": "30895",
-          "delta_cqi": 0.102,
-          "source_cqi": 8.238,
-          "anime_cqi": 8.34
+          "anime_cqi": 8.35
         }
       ]
     },
@@ -3654,19 +3599,19 @@
       "name": "Morio Asaka",
       "n": 4,
       "mean_source_cqi": 8.486,
-      "mean_anime_cqi": 8.525,
+      "mean_anime_cqi": 8.526,
       "mean_delta_cqi": 0.039,
-      "eb_delta_cqi": -0.072,
-      "eb_uplift_vs_avg": 0.148,
+      "eb_delta_cqi": -0.073,
+      "eb_uplift_vs_avg": 0.149,
       "ci95": [
-        -0.05,
+        -0.049,
         0.128
       ],
       "above_avg_rate": 1.0,
       "axis_dz": {
-        "plot": 1.074,
+        "plot": 1.073,
         "characters": 0.878,
-        "visuals": 0.733
+        "visuals": 0.732
       },
       "best_example": "NANA",
       "worst_example": "Gunslinger Girl",
@@ -3691,9 +3636,9 @@
           "anime_mal_id": "10800",
           "anime_en": "Chihayafuru",
           "reading_id": "43245",
-          "delta_cqi": -0.036,
+          "delta_cqi": -0.035,
           "source_cqi": 8.527,
-          "anime_cqi": 8.491
+          "anime_cqi": 8.492
         },
         {
           "anime_mal_id": "134",
@@ -3706,12 +3651,51 @@
       ]
     },
     {
+      "name": "Yasuhiro Takemoto",
+      "n": 2,
+      "mean_source_cqi": 8.272,
+      "mean_anime_cqi": 8.421,
+      "mean_delta_cqi": 0.148,
+      "eb_delta_cqi": -0.074,
+      "eb_uplift_vs_avg": 0.148,
+      "ci95": [
+        0.092,
+        0.205
+      ],
+      "above_avg_rate": 1.0,
+      "axis_dz": {
+        "plot": 0.397,
+        "characters": 0.726,
+        "pacing": 0.132
+      },
+      "best_example": "Hyouka",
+      "worst_example": "Full Metal Panic! The Second Raid",
+      "examples": [
+        {
+          "anime_mal_id": "12189",
+          "anime_en": "Hyouka",
+          "reading_id": "65513",
+          "delta_cqi": 0.205,
+          "source_cqi": 8.306,
+          "anime_cqi": 8.511
+        },
+        {
+          "anime_mal_id": "73",
+          "anime_en": "Full Metal Panic! The Second Raid",
+          "reading_id": "30895",
+          "delta_cqi": 0.092,
+          "source_cqi": 8.238,
+          "anime_cqi": 8.33
+        }
+      ]
+    },
+    {
       "name": "Osamu Dezaki",
       "n": 2,
       "mean_source_cqi": 8.544,
       "mean_anime_cqi": 8.684,
       "mean_delta_cqi": 0.139,
-      "eb_delta_cqi": -0.076,
+      "eb_delta_cqi": -0.077,
       "eb_uplift_vs_avg": 0.144,
       "ci95": [
         -0.067,
@@ -3722,7 +3706,7 @@
         "plot": 0.842,
         "characters": 0.702,
         "pacing": -0.016,
-        "visuals": -0.578
+        "visuals": -0.579
       },
       "best_example": "Lady Oscar: The Rose of Versailles",
       "worst_example": "Tomorrow's Joe",
@@ -3749,19 +3733,19 @@
       "name": "Takahiro Oomori",
       "n": 4,
       "mean_source_cqi": 8.319,
-      "mean_anime_cqi": 8.34,
-      "mean_delta_cqi": 0.021,
-      "eb_delta_cqi": -0.082,
-      "eb_uplift_vs_avg": 0.137,
+      "mean_anime_cqi": 8.335,
+      "mean_delta_cqi": 0.016,
+      "eb_delta_cqi": -0.086,
+      "eb_uplift_vs_avg": 0.136,
       "ci95": [
-        -0.181,
-        0.207
+        -0.188,
+        0.199
       ],
       "above_avg_rate": 0.75,
       "axis_dz": {
-        "plot": 0.749,
+        "plot": 0.748,
         "characters": 0.781,
-        "pacing": 0.498
+        "pacing": 0.497
       },
       "best_example": "Baccano!",
       "worst_example": "Gakuen Alice",
@@ -3770,9 +3754,9 @@
           "anime_mal_id": "2251",
           "anime_en": "Baccano!",
           "reading_id": "31342",
-          "delta_cqi": 0.273,
+          "delta_cqi": 0.263,
           "source_cqi": 8.292,
-          "anime_cqi": 8.565
+          "anime_cqi": 8.555
         },
         {
           "anime_mal_id": "4081",
@@ -3786,17 +3770,17 @@
           "anime_mal_id": "6746",
           "anime_en": "Durarara!!",
           "reading_id": "46816",
-          "delta_cqi": 0.007,
+          "delta_cqi": 0.008,
           "source_cqi": 8.286,
-          "anime_cqi": 8.293
+          "anime_cqi": 8.294
         },
         {
           "anime_mal_id": "74",
           "anime_en": "Gakuen Alice",
           "reading_id": "30320",
-          "delta_cqi": -0.263,
+          "delta_cqi": -0.273,
           "source_cqi": 8.283,
-          "anime_cqi": 8.02
+          "anime_cqi": 8.01
         }
       ]
     },
@@ -3804,19 +3788,19 @@
       "name": "Akiyuki Shinbou",
       "n": 15,
       "mean_source_cqi": 8.317,
-      "mean_anime_cqi": 8.253,
-      "mean_delta_cqi": -0.064,
-      "eb_delta_cqi": -0.09,
-      "eb_uplift_vs_avg": 0.13,
+      "mean_anime_cqi": 8.25,
+      "mean_delta_cqi": -0.067,
+      "eb_delta_cqi": -0.093,
+      "eb_uplift_vs_avg": 0.129,
       "ci95": [
-        -0.188,
-        0.059
+        -0.192,
+        0.057
       ],
       "above_avg_rate": 0.8,
       "axis_dz": {
-        "plot": 0.591,
-        "characters": 0.482,
-        "pacing": 0.297
+        "plot": 0.59,
+        "characters": 0.481,
+        "pacing": 0.295
       },
       "best_example": "Owarimonogatari Second Season",
       "worst_example": "Tsukimonogatari",
@@ -3833,17 +3817,17 @@
           "anime_mal_id": "57864",
           "anime_en": "MONOGATARI Series: OFF & MONSTER Season",
           "reading_id": "96019",
-          "delta_cqi": 0.201,
+          "delta_cqi": 0.199,
           "source_cqi": 8.259,
-          "anime_cqi": 8.46
+          "anime_cqi": 8.458
         },
         {
           "anime_mal_id": "36999",
           "anime_en": "Zoku Owarimonogatari",
           "reading_id": "143749",
-          "delta_cqi": 0.174,
+          "delta_cqi": 0.169,
           "source_cqi": 8.165,
-          "anime_cqi": 8.339
+          "anime_cqi": 8.334
         },
         {
           "anime_mal_id": "17074",
@@ -3859,17 +3843,17 @@
       "name": "Tsuneo Kobayashi",
       "n": 2,
       "mean_source_cqi": 8.22,
-      "mean_anime_cqi": 8.252,
-      "mean_delta_cqi": 0.032,
-      "eb_delta_cqi": -0.119,
+      "mean_anime_cqi": 8.251,
+      "mean_delta_cqi": 0.03,
+      "eb_delta_cqi": -0.121,
       "eb_uplift_vs_avg": 0.101,
       "ci95": [
-        -0.292,
-        0.355
+        -0.293,
+        0.354
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
-        "plot": 1.227,
+        "plot": 1.226,
         "characters": 0.397
       },
       "best_example": "The Twelve Kingdoms",
@@ -3879,17 +3863,17 @@
           "anime_mal_id": "153",
           "anime_en": "The Twelve Kingdoms",
           "reading_id": "33807",
-          "delta_cqi": 0.355,
+          "delta_cqi": 0.354,
           "source_cqi": 8.171,
-          "anime_cqi": 8.526
+          "anime_cqi": 8.525
         },
         {
           "anime_mal_id": "345",
           "anime_en": "Emma: A Victorian Romance",
           "reading_id": "30729",
-          "delta_cqi": -0.292,
+          "delta_cqi": -0.293,
           "source_cqi": 8.27,
-          "anime_cqi": 7.978
+          "anime_cqi": 7.977
         }
       ]
     },
@@ -3897,9 +3881,9 @@
       "name": "Osamu Kobayashi",
       "n": 3,
       "mean_source_cqi": 8.358,
-      "mean_anime_cqi": 8.331,
-      "mean_delta_cqi": -0.027,
-      "eb_delta_cqi": -0.124,
+      "mean_anime_cqi": 8.328,
+      "mean_delta_cqi": -0.031,
+      "eb_delta_cqi": -0.126,
       "eb_uplift_vs_avg": 0.096,
       "ci95": [
         -0.168,
@@ -3909,7 +3893,7 @@
       "axis_dz": {
         "plot": 0.311,
         "characters": -0.145,
-        "pacing": 0.002
+        "pacing": 0.0
       },
       "best_example": "Naruto: Shippuden",
       "worst_example": "Paradise Kiss",
@@ -3926,9 +3910,9 @@
           "anime_mal_id": "57",
           "anime_en": "Beck: Mongolian Chop Squad",
           "reading_id": "30145",
-          "delta_cqi": -0.115,
+          "delta_cqi": -0.125,
           "source_cqi": 8.566,
-          "anime_cqi": 8.451
+          "anime_cqi": 8.441
         },
         {
           "anime_mal_id": "322",
@@ -3946,7 +3930,7 @@
       "mean_source_cqi": 8.206,
       "mean_anime_cqi": 8.208,
       "mean_delta_cqi": 0.002,
-      "eb_delta_cqi": -0.131,
+      "eb_delta_cqi": -0.132,
       "eb_uplift_vs_avg": 0.089,
       "ci95": [
         -0.191,
@@ -3954,7 +3938,7 @@
       ],
       "above_avg_rate": 1.0,
       "axis_dz": {
-        "visuals": 0.24
+        "visuals": 0.238
       },
       "best_example": "ARIA The ANIMATION",
       "worst_example": "Sailor Moon",
@@ -3983,17 +3967,17 @@
       "mean_source_cqi": 8.241,
       "mean_anime_cqi": 8.174,
       "mean_delta_cqi": -0.067,
-      "eb_delta_cqi": -0.143,
-      "eb_uplift_vs_avg": 0.077,
+      "eb_delta_cqi": -0.144,
+      "eb_uplift_vs_avg": 0.078,
       "ci95": [
         -0.246,
         0.156
       ],
       "above_avg_rate": 0.667,
       "axis_dz": {
-        "plot": 0.574,
+        "plot": 0.573,
         "characters": 0.486,
-        "pacing": 0.373
+        "pacing": 0.372
       },
       "best_example": "Love, Chunibyo & Other Delusions",
       "worst_example": "The Melancholy of Haruhi Suzumiya",
@@ -4028,12 +4012,12 @@
       "name": "Tomomi Mochizuki",
       "n": 3,
       "mean_source_cqi": 8.197,
-      "mean_anime_cqi": 8.11,
-      "mean_delta_cqi": -0.087,
-      "eb_delta_cqi": -0.153,
-      "eb_uplift_vs_avg": 0.066,
+      "mean_anime_cqi": 8.099,
+      "mean_delta_cqi": -0.098,
+      "eb_delta_cqi": -0.16,
+      "eb_uplift_vs_avg": 0.062,
       "ci95": [
-        -0.368,
+        -0.378,
         0.157
       ],
       "above_avg_rate": 0.667,
@@ -4056,17 +4040,17 @@
           "anime_mal_id": "7588",
           "anime_en": "House of Five Leaves",
           "reading_id": "43271",
-          "delta_cqi": -0.05,
+          "delta_cqi": -0.073,
           "source_cqi": 8.206,
-          "anime_cqi": 8.156
+          "anime_cqi": 8.133
         },
         {
           "anime_mal_id": "344",
           "anime_en": "Twin Spica",
           "reading_id": "33097",
-          "delta_cqi": -0.368,
+          "delta_cqi": -0.378,
           "source_cqi": 8.175,
-          "anime_cqi": 7.807
+          "anime_cqi": 7.797
         }
       ]
     },
@@ -4076,7 +4060,7 @@
       "mean_source_cqi": 8.378,
       "mean_anime_cqi": 8.3,
       "mean_delta_cqi": -0.078,
-      "eb_delta_cqi": -0.163,
+      "eb_delta_cqi": -0.164,
       "eb_uplift_vs_avg": 0.057,
       "ci95": [
         -0.126,
@@ -4086,8 +4070,8 @@
       "axis_dz": {
         "plot": 0.049,
         "characters": -0.062,
-        "pacing": 0.287,
-        "visuals": 0.895
+        "pacing": 0.286,
+        "visuals": 0.894
       },
       "best_example": "Shouwa Genroku Rakugo Shinjuu: Yotarou Hourou-hen",
       "worst_example": "Kaguya-sama: Love is War",
@@ -4114,19 +4098,19 @@
       "name": "Yuuzou Satou",
       "n": 5,
       "mean_source_cqi": 8.325,
-      "mean_anime_cqi": 8.192,
-      "mean_delta_cqi": -0.133,
-      "eb_delta_cqi": -0.166,
+      "mean_anime_cqi": 8.191,
+      "mean_delta_cqi": -0.135,
+      "eb_delta_cqi": -0.167,
       "eb_uplift_vs_avg": 0.054,
       "ci95": [
-        -0.411,
-        0.026
+        -0.412,
+        0.025
       ],
       "above_avg_rate": 0.8,
       "axis_dz": {
-        "plot": 0.358,
-        "characters": 0.378,
-        "pacing": 0.387
+        "plot": 0.357,
+        "characters": 0.377,
+        "pacing": 0.385
       },
       "best_example": "One Outs",
       "worst_example": "The Gokusen",
@@ -4143,9 +4127,9 @@
           "anime_mal_id": "3002",
           "anime_en": "Kaiji - Ultimate Survivor",
           "reading_id": "33572",
-          "delta_cqi": 0.004,
+          "delta_cqi": -0.002,
           "source_cqi": 8.382,
-          "anime_cqi": 8.386
+          "anime_cqi": 8.38
         },
         {
           "anime_mal_id": "658",
@@ -4159,47 +4143,9 @@
           "anime_mal_id": "10271",
           "anime_en": "Kaiji - Against All Rules",
           "reading_id": "33573",
-          "delta_cqi": -0.047,
+          "delta_cqi": -0.048,
           "source_cqi": 8.338,
-          "anime_cqi": 8.291
-        }
-      ]
-    },
-    {
-      "name": "Hiroshi Nishikiori",
-      "n": 2,
-      "mean_source_cqi": 8.218,
-      "mean_anime_cqi": 8.111,
-      "mean_delta_cqi": -0.106,
-      "eb_delta_cqi": -0.174,
-      "eb_uplift_vs_avg": 0.046,
-      "ci95": [
-        -0.36,
-        0.148
-      ],
-      "above_avg_rate": 0.5,
-      "axis_dz": {
-        "plot": -0.483,
-        "pacing": -0.519
-      },
-      "best_example": "Azumanga Daioh",
-      "worst_example": "A Certain Magical Index II",
-      "examples": [
-        {
-          "anime_mal_id": "66",
-          "anime_en": "Azumanga Daioh",
-          "reading_id": "30085",
-          "delta_cqi": 0.148,
-          "source_cqi": 8.378,
-          "anime_cqi": 8.526
-        },
-        {
-          "anime_mal_id": "8937",
-          "anime_en": "A Certain Magical Index II",
-          "reading_id": "61651",
-          "delta_cqi": -0.36,
-          "source_cqi": 8.057,
-          "anime_cqi": 7.697
+          "anime_cqi": 8.29
         }
       ]
     },
@@ -4209,7 +4155,7 @@
       "mean_source_cqi": 8.139,
       "mean_anime_cqi": 8.033,
       "mean_delta_cqi": -0.106,
-      "eb_delta_cqi": -0.174,
+      "eb_delta_cqi": -0.175,
       "eb_uplift_vs_avg": 0.046,
       "ci95": [
         -0.208,
@@ -4242,16 +4188,54 @@
       ]
     },
     {
+      "name": "Hiroshi Nishikiori",
+      "n": 2,
+      "mean_source_cqi": 8.218,
+      "mean_anime_cqi": 8.109,
+      "mean_delta_cqi": -0.108,
+      "eb_delta_cqi": -0.176,
+      "eb_uplift_vs_avg": 0.045,
+      "ci95": [
+        -0.364,
+        0.147
+      ],
+      "above_avg_rate": 0.5,
+      "axis_dz": {
+        "plot": -0.484,
+        "pacing": -0.521
+      },
+      "best_example": "Azumanga Daioh",
+      "worst_example": "A Certain Magical Index II",
+      "examples": [
+        {
+          "anime_mal_id": "66",
+          "anime_en": "Azumanga Daioh",
+          "reading_id": "30085",
+          "delta_cqi": 0.147,
+          "source_cqi": 8.378,
+          "anime_cqi": 8.525
+        },
+        {
+          "anime_mal_id": "8937",
+          "anime_en": "A Certain Magical Index II",
+          "reading_id": "61651",
+          "delta_cqi": -0.364,
+          "source_cqi": 8.057,
+          "anime_cqi": 7.693
+        }
+      ]
+    },
+    {
       "name": "Mitsuyuki Masuhara",
       "n": 2,
       "mean_source_cqi": 8.411,
-      "mean_anime_cqi": 8.296,
-      "mean_delta_cqi": -0.115,
-      "eb_delta_cqi": -0.178,
-      "eb_uplift_vs_avg": 0.042,
+      "mean_anime_cqi": 8.29,
+      "mean_delta_cqi": -0.121,
+      "eb_delta_cqi": -0.181,
+      "eb_uplift_vs_avg": 0.04,
       "ci95": [
-        -0.205,
-        -0.025
+        -0.215,
+        -0.027
       ],
       "above_avg_rate": 1.0,
       "axis_dz": {
@@ -4265,17 +4249,17 @@
           "anime_mal_id": "18689",
           "anime_en": "Ace of the Diamond",
           "reading_id": "40884",
-          "delta_cqi": -0.025,
+          "delta_cqi": -0.027,
           "source_cqi": 8.33,
-          "anime_cqi": 8.305
+          "anime_cqi": 8.303
         },
         {
           "anime_mal_id": "38731",
           "anime_en": "Ace of the Diamond act II",
           "reading_id": "86569",
-          "delta_cqi": -0.205,
+          "delta_cqi": -0.215,
           "source_cqi": 8.492,
-          "anime_cqi": 8.287
+          "anime_cqi": 8.277
         }
       ]
     },
@@ -4285,7 +4269,7 @@
       "mean_source_cqi": 8.462,
       "mean_anime_cqi": 8.338,
       "mean_delta_cqi": -0.123,
-      "eb_delta_cqi": -0.181,
+      "eb_delta_cqi": -0.182,
       "eb_uplift_vs_avg": 0.039,
       "ci95": [
         -0.494,
@@ -4294,9 +4278,9 @@
       "above_avg_rate": 0.5,
       "axis_dz": {
         "plot": -0.329,
-        "characters": -0.366,
-        "pacing": -0.584,
-        "visuals": -0.749
+        "characters": -0.367,
+        "pacing": -0.586,
+        "visuals": -0.75
       },
       "best_example": "Attack on Titan",
       "worst_example": "Death Note: Relight",
@@ -4323,12 +4307,12 @@
       "name": "Hiroaki Sakurai",
       "n": 2,
       "mean_source_cqi": 8.219,
-      "mean_anime_cqi": 8.091,
-      "mean_delta_cqi": -0.128,
-      "eb_delta_cqi": -0.183,
-      "eb_uplift_vs_avg": 0.037,
+      "mean_anime_cqi": 8.086,
+      "mean_delta_cqi": -0.133,
+      "eb_delta_cqi": -0.186,
+      "eb_uplift_vs_avg": 0.035,
       "ci95": [
-        -0.338,
+        -0.348,
         0.082
       ],
       "above_avg_rate": 0.5,
@@ -4351,9 +4335,9 @@
           "anime_mal_id": "7054",
           "anime_en": "Maid-Sama!",
           "reading_id": "32921",
-          "delta_cqi": -0.338,
+          "delta_cqi": -0.348,
           "source_cqi": 8.236,
-          "anime_cqi": 7.898
+          "anime_cqi": 7.888
         }
       ]
     },
@@ -4364,7 +4348,7 @@
       "mean_anime_cqi": 8.014,
       "mean_delta_cqi": -0.179,
       "eb_delta_cqi": -0.197,
-      "eb_uplift_vs_avg": 0.023,
+      "eb_uplift_vs_avg": 0.024,
       "ci95": [
         -0.391,
         0.026
@@ -4373,7 +4357,7 @@
       "axis_dz": {
         "plot": 0.1,
         "characters": 0.213,
-        "pacing": 0.006
+        "pacing": 0.005
       },
       "best_example": "Rascal Does Not Dream of a Dreaming Girl",
       "worst_example": "Rascal Does Not Dream of a Sister Venturing Out",
@@ -4416,19 +4400,19 @@
       "name": "Tsutomu Mizushima",
       "n": 2,
       "mean_source_cqi": 8.187,
-      "mean_anime_cqi": 8.008,
-      "mean_delta_cqi": -0.178,
-      "eb_delta_cqi": -0.203,
-      "eb_uplift_vs_avg": 0.017,
+      "mean_anime_cqi": 8.006,
+      "mean_delta_cqi": -0.181,
+      "eb_delta_cqi": -0.205,
+      "eb_uplift_vs_avg": 0.016,
       "ci95": [
-        -0.35,
+        -0.355,
         -0.007
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
         "plot": 0.254,
         "characters": 0.451,
-        "pacing": -0.308
+        "pacing": -0.31
       },
       "best_example": "xxxHOLiC Shunmuki",
       "worst_example": "Another",
@@ -4445,9 +4429,9 @@
           "anime_mal_id": "11111",
           "anime_en": "Another",
           "reading_id": "59699",
-          "delta_cqi": -0.35,
+          "delta_cqi": -0.355,
           "source_cqi": 8.015,
-          "anime_cqi": 7.665
+          "anime_cqi": 7.66
         }
       ]
     },
@@ -4457,7 +4441,7 @@
       "mean_source_cqi": 8.425,
       "mean_anime_cqi": 8.224,
       "mean_delta_cqi": -0.201,
-      "eb_delta_cqi": -0.212,
+      "eb_delta_cqi": -0.213,
       "eb_uplift_vs_avg": 0.008,
       "ci95": [
         -0.231,
@@ -4465,8 +4449,8 @@
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
-        "plot": 0.404,
-        "characters": 0.386
+        "plot": 0.403,
+        "characters": 0.385
       },
       "best_example": "Fruits Basket",
       "worst_example": "Kamisama Hajimemashita OVA",
@@ -4493,17 +4477,17 @@
       "name": "Shin Oonuma",
       "n": 4,
       "mean_source_cqi": 8.037,
-      "mean_anime_cqi": 7.774,
-      "mean_delta_cqi": -0.263,
-      "eb_delta_cqi": -0.245,
-      "eb_uplift_vs_avg": -0.025,
+      "mean_anime_cqi": 7.769,
+      "mean_delta_cqi": -0.268,
+      "eb_delta_cqi": -0.248,
+      "eb_uplift_vs_avg": -0.026,
       "ci95": [
-        -0.422,
-        -0.095
+        -0.429,
+        -0.097
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
-        "plot": 0.118,
+        "plot": 0.117,
         "characters": 0.137
       },
       "best_example": "Baka and Test - Summon the Beasts: Matsuri",
@@ -4529,63 +4513,17 @@
           "anime_mal_id": "30296",
           "anime_en": "Chivalry of a Failed Knight",
           "reading_id": "85465",
-          "delta_cqi": -0.339,
+          "delta_cqi": -0.348,
           "source_cqi": 7.977,
-          "anime_cqi": 7.638
+          "anime_cqi": 7.629
         },
         {
           "anime_mal_id": "38790",
           "anime_en": "BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense.",
           "reading_id": "103852",
-          "delta_cqi": -0.494,
+          "delta_cqi": -0.504,
           "source_cqi": 7.964,
-          "anime_cqi": 7.47
-        }
-      ]
-    },
-    {
-      "name": "Takaomi Kanasaki",
-      "n": 3,
-      "mean_source_cqi": 8.142,
-      "mean_anime_cqi": 7.852,
-      "mean_delta_cqi": -0.291,
-      "eb_delta_cqi": -0.255,
-      "eb_uplift_vs_avg": -0.035,
-      "ci95": [
-        -0.355,
-        -0.2
-      ],
-      "above_avg_rate": 0.333,
-      "axis_dz": {
-        "plot": -1.054,
-        "characters": -0.273
-      },
-      "best_example": "Secrets of the Silent Witch",
-      "worst_example": "Tokyo Ravens",
-      "examples": [
-        {
-          "anime_mal_id": "59459",
-          "anime_en": "Secrets of the Silent Witch",
-          "reading_id": "136833",
-          "delta_cqi": -0.2,
-          "source_cqi": 8.079,
-          "anime_cqi": 7.879
-        },
-        {
-          "anime_mal_id": "30831",
-          "anime_en": "KONOSUBA -God's blessing on this wonderful world!",
-          "reading_id": "86238",
-          "delta_cqi": -0.317,
-          "source_cqi": 8.365,
-          "anime_cqi": 8.048
-        },
-        {
-          "anime_mal_id": "16011",
-          "anime_en": "Tokyo Ravens",
-          "reading_id": "53898",
-          "delta_cqi": -0.355,
-          "source_cqi": 7.983,
-          "anime_cqi": 7.628
+          "anime_cqi": 7.46
         }
       ]
     },
@@ -4595,8 +4533,8 @@
       "mean_source_cqi": 8.323,
       "mean_anime_cqi": 8.012,
       "mean_delta_cqi": -0.311,
-      "eb_delta_cqi": -0.257,
-      "eb_uplift_vs_avg": -0.037,
+      "eb_delta_cqi": -0.258,
+      "eb_uplift_vs_avg": -0.036,
       "ci95": [
         -0.601,
         -0.022
@@ -4605,7 +4543,7 @@
       "axis_dz": {
         "plot": -0.272,
         "characters": -0.034,
-        "visuals": 1.011
+        "visuals": 1.01
       },
       "best_example": "Mobile Suit Gundam: The Origin",
       "worst_example": "The Poem of Wind and Trees",
@@ -4635,16 +4573,16 @@
       "mean_anime_cqi": 7.82,
       "mean_delta_cqi": -0.288,
       "eb_delta_cqi": -0.259,
-      "eb_uplift_vs_avg": -0.039,
+      "eb_uplift_vs_avg": -0.038,
       "ci95": [
         -0.367,
         -0.208
       ],
       "above_avg_rate": 0.25,
       "axis_dz": {
-        "plot": -0.099,
-        "characters": 0.57,
-        "pacing": 0.174
+        "plot": -0.1,
+        "characters": 0.569,
+        "pacing": 0.172
       },
       "best_example": "Bungo Stray Dogs 4",
       "worst_example": "Bungo Stray Dogs",
@@ -4684,12 +4622,58 @@
       ]
     },
     {
+      "name": "Takaomi Kanasaki",
+      "n": 3,
+      "mean_source_cqi": 8.142,
+      "mean_anime_cqi": 7.842,
+      "mean_delta_cqi": -0.3,
+      "eb_delta_cqi": -0.261,
+      "eb_uplift_vs_avg": -0.039,
+      "ci95": [
+        -0.365,
+        -0.209
+      ],
+      "above_avg_rate": 0.333,
+      "axis_dz": {
+        "plot": -1.054,
+        "characters": -0.273
+      },
+      "best_example": "Secrets of the Silent Witch",
+      "worst_example": "Tokyo Ravens",
+      "examples": [
+        {
+          "anime_mal_id": "59459",
+          "anime_en": "Secrets of the Silent Witch",
+          "reading_id": "136833",
+          "delta_cqi": -0.209,
+          "source_cqi": 8.079,
+          "anime_cqi": 7.87
+        },
+        {
+          "anime_mal_id": "30831",
+          "anime_en": "KONOSUBA -God's blessing on this wonderful world!",
+          "reading_id": "86238",
+          "delta_cqi": -0.326,
+          "source_cqi": 8.365,
+          "anime_cqi": 8.039
+        },
+        {
+          "anime_mal_id": "16011",
+          "anime_en": "Tokyo Ravens",
+          "reading_id": "53898",
+          "delta_cqi": -0.365,
+          "source_cqi": 7.983,
+          "anime_cqi": 7.618
+        }
+      ]
+    },
+    {
       "name": "Toshiyuki Katou",
       "n": 3,
       "mean_source_cqi": 8.605,
-      "mean_anime_cqi": 8.299,
-      "mean_delta_cqi": -0.307,
-      "eb_delta_cqi": -0.263,
+      "mean_anime_cqi": 8.297,
+      "mean_delta_cqi": -0.309,
+      "eb_delta_cqi": -0.265,
       "eb_uplift_vs_avg": -0.043,
       "ci95": [
         -0.781,
@@ -4698,9 +4682,9 @@
       "above_avg_rate": 0.667,
       "axis_dz": {
         "plot": 0.129,
-        "characters": -0.716,
-        "pacing": -0.166,
-        "visuals": -0.575
+        "characters": -0.717,
+        "pacing": -0.168,
+        "visuals": -0.576
       },
       "best_example": "JoJo's Bizarre Adventure: Diamond is Unbreakable",
       "worst_example": "Steel Ball Run: JoJo's Bizarre Adventure",
@@ -4717,9 +4701,9 @@
           "anime_mal_id": "48661",
           "anime_en": "JoJo's Bizarre Adventure: STONE OCEAN",
           "reading_id": "33009",
-          "delta_cqi": -0.164,
+          "delta_cqi": -0.17,
           "source_cqi": 8.3,
-          "anime_cqi": 8.136
+          "anime_cqi": 8.13
         },
         {
           "anime_mal_id": "61469",
@@ -4735,10 +4719,10 @@
       "name": "Shinji Takamatsu",
       "n": 3,
       "mean_source_cqi": 8.537,
-      "mean_anime_cqi": 8.225,
-      "mean_delta_cqi": -0.313,
-      "eb_delta_cqi": -0.266,
-      "eb_uplift_vs_avg": -0.046,
+      "mean_anime_cqi": 8.222,
+      "mean_delta_cqi": -0.315,
+      "eb_delta_cqi": -0.268,
+      "eb_uplift_vs_avg": -0.047,
       "ci95": [
         -0.717,
         0.124
@@ -4747,8 +4731,8 @@
       "axis_dz": {
         "plot": 0.606,
         "characters": -0.313,
-        "pacing": 0.134,
-        "visuals": -0.497
+        "pacing": 0.132,
+        "visuals": -0.498
       },
       "best_example": "School Rumble",
       "worst_example": "Gintama: Jump Festa 2005 Special",
@@ -4765,9 +4749,9 @@
           "anime_mal_id": "37105",
           "anime_en": "Grand Blue Dreaming",
           "reading_id": "87395",
-          "delta_cqi": -0.345,
+          "delta_cqi": -0.352,
           "source_cqi": 8.732,
-          "anime_cqi": 8.387
+          "anime_cqi": 8.38
         },
         {
           "anime_mal_id": "2951",
@@ -4783,17 +4767,17 @@
       "name": "Hiroshi Hamasaki",
       "n": 2,
       "mean_source_cqi": 8.383,
-      "mean_anime_cqi": 8.021,
-      "mean_delta_cqi": -0.362,
-      "eb_delta_cqi": -0.277,
-      "eb_uplift_vs_avg": -0.057,
+      "mean_anime_cqi": 8.01,
+      "mean_delta_cqi": -0.373,
+      "eb_delta_cqi": -0.282,
+      "eb_uplift_vs_avg": -0.061,
       "ci95": [
-        -0.634,
-        -0.091
+        -0.644,
+        -0.102
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
-        "visuals": -0.378
+        "visuals": -0.379
       },
       "best_example": "Shigurui: Death Frenzy",
       "worst_example": "Blade of the Immortal (ONA)",
@@ -4802,17 +4786,17 @@
           "anime_mal_id": "2216",
           "anime_en": "Shigurui: Death Frenzy",
           "reading_id": "33868",
-          "delta_cqi": -0.091,
+          "delta_cqi": -0.102,
           "source_cqi": 8.277,
-          "anime_cqi": 8.186
+          "anime_cqi": 8.175
         },
         {
           "anime_mal_id": "39806",
           "anime_en": "Blade of the Immortal (ONA)",
           "reading_id": "30658",
-          "delta_cqi": -0.634,
+          "delta_cqi": -0.644,
           "source_cqi": 8.489,
-          "anime_cqi": 7.855
+          "anime_cqi": 7.845
         }
       ]
     },
@@ -4820,20 +4804,20 @@
       "name": "Shinji Ishihira",
       "n": 4,
       "mean_source_cqi": 7.992,
-      "mean_anime_cqi": 7.656,
-      "mean_delta_cqi": -0.337,
-      "eb_delta_cqi": -0.287,
+      "mean_anime_cqi": 7.654,
+      "mean_delta_cqi": -0.339,
+      "eb_delta_cqi": -0.288,
       "eb_uplift_vs_avg": -0.067,
       "ci95": [
         -0.459,
-        -0.213
+        -0.214
       ],
-      "above_avg_rate": 0.5,
+      "above_avg_rate": 0.25,
       "axis_dz": {
         "plot": -0.186,
         "characters": -0.139,
-        "pacing": -0.812,
-        "visuals": 0.523
+        "pacing": -0.814,
+        "visuals": 0.522
       },
       "best_example": "Sasaki and Miyano",
       "worst_example": "Reincarnated as a Sword Season 2",
@@ -4842,17 +4826,17 @@
           "anime_mal_id": "44055",
           "anime_en": "Sasaki and Miyano",
           "reading_id": "98370",
-          "delta_cqi": -0.212,
+          "delta_cqi": -0.211,
           "source_cqi": 8.233,
-          "anime_cqi": 8.021
+          "anime_cqi": 8.022
         },
         {
           "anime_mal_id": "17265",
           "anime_en": "Log Horizon",
           "reading_id": "76024",
-          "delta_cqi": -0.216,
+          "delta_cqi": -0.225,
           "source_cqi": 7.993,
-          "anime_cqi": 7.777
+          "anime_cqi": 7.768
         },
         {
           "anime_mal_id": "43523",
@@ -4876,19 +4860,19 @@
       "name": "Mitsuru Hongou",
       "n": 2,
       "mean_source_cqi": 8.264,
-      "mean_anime_cqi": 7.875,
-      "mean_delta_cqi": -0.389,
-      "eb_delta_cqi": -0.288,
+      "mean_anime_cqi": 7.874,
+      "mean_delta_cqi": -0.39,
+      "eb_delta_cqi": -0.289,
       "eb_uplift_vs_avg": -0.068,
       "ci95": [
-        -0.48,
+        -0.482,
         -0.299
       ],
       "above_avg_rate": 0.0,
       "axis_dz": {
-        "plot": -0.153,
-        "characters": -0.708,
-        "pacing": -0.357
+        "plot": -0.154,
+        "characters": -0.709,
+        "pacing": -0.358
       },
       "best_example": "Ascendance of a Bookworm Part 2",
       "worst_example": "Ascendance of a Bookworm",
@@ -4905,9 +4889,9 @@
           "anime_mal_id": "39468",
           "anime_en": "Ascendance of a Bookworm",
           "reading_id": "87383",
-          "delta_cqi": -0.48,
+          "delta_cqi": -0.482,
           "source_cqi": 8.306,
-          "anime_cqi": 7.826
+          "anime_cqi": 7.824
         }
       ]
     },
@@ -4915,19 +4899,19 @@
       "name": "Kazuhiro Furuhashi",
       "n": 3,
       "mean_source_cqi": 8.425,
-      "mean_anime_cqi": 7.99,
-      "mean_delta_cqi": -0.435,
-      "eb_delta_cqi": -0.328,
-      "eb_uplift_vs_avg": -0.108,
+      "mean_anime_cqi": 7.989,
+      "mean_delta_cqi": -0.437,
+      "eb_delta_cqi": -0.329,
+      "eb_uplift_vs_avg": -0.107,
       "ci95": [
         -1.204,
         -0.035
       ],
       "above_avg_rate": 0.667,
       "axis_dz": {
-        "plot": -0.998,
+        "plot": -0.999,
         "characters": -0.651,
-        "pacing": -0.417
+        "pacing": -0.419
       },
       "best_example": "SPY x FAMILY",
       "worst_example": "Samurai X Special",
@@ -4944,9 +4928,9 @@
           "anime_mal_id": "136",
           "anime_en": "Hunter x Hunter",
           "reading_id": "30026",
-          "delta_cqi": -0.067,
+          "delta_cqi": -0.071,
           "source_cqi": 8.715,
-          "anime_cqi": 8.648
+          "anime_cqi": 8.644
         },
         {
           "anime_mal_id": "12067",
@@ -4959,59 +4943,20 @@
       ]
     },
     {
-      "name": "Ayumu Watanabe",
-      "n": 2,
-      "mean_source_cqi": 8.291,
-      "mean_anime_cqi": 7.793,
-      "mean_delta_cqi": -0.498,
-      "eb_delta_cqi": -0.331,
-      "eb_uplift_vs_avg": -0.111,
-      "ci95": [
-        -0.62,
-        -0.376
-      ],
-      "above_avg_rate": 0.0,
-      "axis_dz": {
-        "plot": -0.279,
-        "characters": -0.48,
-        "visuals": 0.428
-      },
-      "best_example": "Witch Hat Atelier",
-      "worst_example": "Children of the Sea",
-      "examples": [
-        {
-          "anime_mal_id": "51553",
-          "anime_en": "Witch Hat Atelier",
-          "reading_id": "98263",
-          "delta_cqi": -0.376,
-          "source_cqi": 8.403,
-          "anime_cqi": 8.027
-        },
-        {
-          "anime_mal_id": "37981",
-          "anime_en": "Children of the Sea",
-          "reading_id": "35655",
-          "delta_cqi": -0.62,
-          "source_cqi": 8.18,
-          "anime_cqi": 7.56
-        }
-      ]
-    },
-    {
       "name": "Ryuutarou Nakamura",
       "n": 2,
       "mean_source_cqi": 8.191,
       "mean_anime_cqi": 7.695,
       "mean_delta_cqi": -0.497,
-      "eb_delta_cqi": -0.331,
-      "eb_uplift_vs_avg": -0.111,
+      "eb_delta_cqi": -0.332,
+      "eb_uplift_vs_avg": -0.11,
       "ci95": [
         -1.229,
         0.235
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
-        "plot": -0.59
+        "plot": -0.591
       },
       "best_example": "Kino's Journey",
       "worst_example": "Colorful",
@@ -5035,12 +4980,51 @@
       ]
     },
     {
+      "name": "Ayumu Watanabe",
+      "n": 2,
+      "mean_source_cqi": 8.291,
+      "mean_anime_cqi": 7.79,
+      "mean_delta_cqi": -0.502,
+      "eb_delta_cqi": -0.334,
+      "eb_uplift_vs_avg": -0.112,
+      "ci95": [
+        -0.619,
+        -0.385
+      ],
+      "above_avg_rate": 0.0,
+      "axis_dz": {
+        "plot": -0.279,
+        "characters": -0.481,
+        "visuals": 0.427
+      },
+      "best_example": "Witch Hat Atelier",
+      "worst_example": "Children of the Sea",
+      "examples": [
+        {
+          "anime_mal_id": "51553",
+          "anime_en": "Witch Hat Atelier",
+          "reading_id": "98263",
+          "delta_cqi": -0.385,
+          "source_cqi": 8.403,
+          "anime_cqi": 8.018
+        },
+        {
+          "anime_mal_id": "37981",
+          "anime_en": "Children of the Sea",
+          "reading_id": "35655",
+          "delta_cqi": -0.619,
+          "source_cqi": 8.18,
+          "anime_cqi": 7.561
+        }
+      ]
+    },
+    {
       "name": "Hitoshi Nanba",
       "n": 2,
       "mean_source_cqi": 8.329,
       "mean_anime_cqi": 7.758,
       "mean_delta_cqi": -0.571,
-      "eb_delta_cqi": -0.36,
+      "eb_delta_cqi": -0.361,
       "eb_uplift_vs_avg": -0.14,
       "ci95": [
         -0.58,
@@ -5075,20 +5059,20 @@
       "name": "Masayuki Kojima",
       "n": 2,
       "mean_source_cqi": 8.418,
-      "mean_anime_cqi": 7.76,
-      "mean_delta_cqi": -0.659,
-      "eb_delta_cqi": -0.395,
-      "eb_uplift_vs_avg": -0.175,
+      "mean_anime_cqi": 7.751,
+      "mean_delta_cqi": -0.667,
+      "eb_delta_cqi": -0.4,
+      "eb_uplift_vs_avg": -0.178,
       "ci95": [
-        -0.912,
+        -0.93,
         -0.405
       ],
       "above_avg_rate": 0.0,
       "axis_dz": {
-        "plot": 0.313,
+        "plot": 0.312,
         "characters": 0.076,
-        "pacing": 0.311,
-        "visuals": -0.034
+        "pacing": 0.31,
+        "visuals": -0.035
       },
       "best_example": "Piano no Mori",
       "worst_example": "Made in Abyss: Journey's Dawn",
@@ -5105,9 +5089,9 @@
           "anime_mal_id": "37514",
           "anime_en": "Made in Abyss: Journey's Dawn",
           "reading_id": "86551",
-          "delta_cqi": -0.912,
+          "delta_cqi": -0.93,
           "source_cqi": 8.483,
-          "anime_cqi": 7.571
+          "anime_cqi": 7.553
         }
       ]
     },
@@ -5115,19 +5099,19 @@
       "name": "Junji Shimizu",
       "n": 2,
       "mean_source_cqi": 8.136,
-      "mean_anime_cqi": 7.449,
-      "mean_delta_cqi": -0.688,
-      "eb_delta_cqi": -0.407,
-      "eb_uplift_vs_avg": -0.187,
+      "mean_anime_cqi": 7.443,
+      "mean_delta_cqi": -0.693,
+      "eb_delta_cqi": -0.41,
+      "eb_uplift_vs_avg": -0.189,
       "ci95": [
         -1.367,
-        -0.008
+        -0.019
       ],
       "above_avg_rate": 0.5,
       "axis_dz": {
-        "plot": 0.148,
-        "characters": -0.309,
-        "visuals": 0.084
+        "plot": 0.147,
+        "characters": -0.31,
+        "visuals": 0.082
       },
       "best_example": "Gokinjo Monogatari",
       "worst_example": "Yu☆Gi☆Oh! (Movie)",
@@ -5136,9 +5120,9 @@
           "anime_mal_id": "852",
           "anime_en": "Gokinjo Monogatari",
           "reading_id": "31216",
-          "delta_cqi": -0.008,
+          "delta_cqi": -0.019,
           "source_cqi": 8.154,
-          "anime_cqi": 8.146
+          "anime_cqi": 8.135
         },
         {
           "anime_mal_id": "2006",
@@ -5156,15 +5140,15 @@
       "mean_source_cqi": 8.16,
       "mean_anime_cqi": 7.455,
       "mean_delta_cqi": -0.705,
-      "eb_delta_cqi": -0.414,
-      "eb_uplift_vs_avg": -0.194,
+      "eb_delta_cqi": -0.415,
+      "eb_uplift_vs_avg": -0.193,
       "ci95": [
         -0.734,
         -0.676
       ],
       "above_avg_rate": 0.0,
       "axis_dz": {
-        "plot": 0.534
+        "plot": 0.533
       },
       "best_example": "Baki Hanma Season 2",
       "worst_example": "Baki: The Great Raitai Tournament Saga",
@@ -5193,16 +5177,16 @@
       "mean_source_cqi": 8.124,
       "mean_anime_cqi": 7.392,
       "mean_delta_cqi": -0.733,
-      "eb_delta_cqi": -0.425,
-      "eb_uplift_vs_avg": -0.205,
+      "eb_delta_cqi": -0.426,
+      "eb_uplift_vs_avg": -0.204,
       "ci95": [
         -1.155,
         -0.31
       ],
       "above_avg_rate": 0.0,
       "axis_dz": {
-        "plot": -1.573,
-        "characters": -0.598
+        "plot": -1.574,
+        "characters": -0.599
       },
       "best_example": "Shakugan no Shana: Season III",
       "worst_example": "Sanctuary",
@@ -5245,10 +5229,10 @@
       "axis_dz": {
         "plot": -0.338,
         "characters": -0.611,
-        "pacing": -1.664
+        "pacing": -1.666
       },
       "dual_absa": true,
-      "relative_uplift": 1.212
+      "relative_uplift": 1.214
     },
     {
       "reading_id": "97789",
@@ -5263,14 +5247,14 @@
       "studio": "CoMix Wave",
       "director": "Makoto Shinkai",
       "source_cqi": 8.06,
-      "anime_cqi": 8.725,
-      "delta_cqi": 0.665,
+      "anime_cqi": 8.726,
+      "delta_cqi": 0.666,
       "axis_dz": {
         "plot": 2.916,
         "characters": 2.348
       },
       "dual_absa": true,
-      "relative_uplift": 0.885
+      "relative_uplift": 0.888
     },
     {
       "reading_id": "143747",
@@ -5290,10 +5274,10 @@
       "axis_dz": {
         "plot": -0.121,
         "characters": 0.299,
-        "pacing": -0.431
+        "pacing": -0.433
       },
       "dual_absa": true,
-      "relative_uplift": 0.762
+      "relative_uplift": 0.764
     },
     {
       "reading_id": "35744",
@@ -5308,15 +5292,15 @@
       "studio": "Tatsunoko Production",
       "director": "Masaaki Yuasa",
       "source_cqi": 8.367,
-      "anime_cqi": 8.815,
-      "delta_cqi": 0.448,
+      "anime_cqi": 8.811,
+      "delta_cqi": 0.444,
       "axis_dz": {
-        "plot": -0.407,
+        "plot": -0.408,
         "characters": 0.039,
-        "visuals": 0.64
+        "visuals": 0.639
       },
       "dual_absa": true,
-      "relative_uplift": 0.668
+      "relative_uplift": 0.666
     },
     {
       "reading_id": "30025",
@@ -5331,16 +5315,16 @@
       "studio": "Bones",
       "director": "",
       "source_cqi": 8.662,
-      "anime_cqi": 9.096,
-      "delta_cqi": 0.434,
+      "anime_cqi": 9.093,
+      "delta_cqi": 0.431,
       "axis_dz": {
         "plot": -0.457,
         "characters": -0.692,
-        "pacing": -1.185,
-        "visuals": -0.728
+        "pacing": -1.187,
+        "visuals": -0.729
       },
       "dual_absa": true,
-      "relative_uplift": 0.654
+      "relative_uplift": 0.653
     },
     {
       "reading_id": "30011",
@@ -5355,16 +5339,16 @@
       "studio": "Studio Pierrot",
       "director": "Hayato Date",
       "source_cqi": 7.94,
-      "anime_cqi": 8.372,
-      "delta_cqi": 0.432,
+      "anime_cqi": 8.368,
+      "delta_cqi": 0.428,
       "axis_dz": {
         "plot": 1.311,
         "characters": 3.047,
-        "pacing": 1.373,
-        "visuals": -0.047
+        "pacing": 1.371,
+        "visuals": -0.048
       },
       "dual_absa": true,
-      "relative_uplift": 0.652
+      "relative_uplift": 0.65
     },
     {
       "reading_id": "111258",
@@ -5379,15 +5363,15 @@
       "studio": "CloverWorks",
       "director": "",
       "source_cqi": 8.227,
-      "anime_cqi": 8.644,
-      "delta_cqi": 0.417,
+      "anime_cqi": 8.645,
+      "delta_cqi": 0.418,
       "axis_dz": {
         "plot": 0.752,
         "characters": 0.08,
-        "pacing": 0.172
+        "pacing": 0.17
       },
       "dual_absa": true,
-      "relative_uplift": 0.637
+      "relative_uplift": 0.64
     },
     {
       "reading_id": "30418",
@@ -5407,11 +5391,11 @@
       "axis_dz": {
         "plot": -0.119,
         "characters": 0.511,
-        "pacing": -0.733,
-        "visuals": 0.783
+        "pacing": -0.734,
+        "visuals": 0.782
       },
       "dual_absa": true,
-      "relative_uplift": 0.588
+      "relative_uplift": 0.59
     },
     {
       "reading_id": "37149",
@@ -5426,15 +5410,15 @@
       "studio": "J.C.STAFF",
       "director": "Tatsuyuki Nagai",
       "source_cqi": 8.226,
-      "anime_cqi": 8.59,
-      "delta_cqi": 0.364,
+      "anime_cqi": 8.591,
+      "delta_cqi": 0.365,
       "axis_dz": {
-        "plot": 0.319,
+        "plot": 0.318,
         "characters": 0.494,
-        "pacing": 1.152
+        "pacing": 1.151
       },
       "dual_absa": true,
-      "relative_uplift": 0.584
+      "relative_uplift": 0.587
     },
     {
       "reading_id": "33807",
@@ -5449,15 +5433,15 @@
       "studio": "Studio Pierrot",
       "director": "Tsuneo Kobayashi",
       "source_cqi": 8.171,
-      "anime_cqi": 8.526,
-      "delta_cqi": 0.355,
+      "anime_cqi": 8.525,
+      "delta_cqi": 0.354,
       "axis_dz": {
-        "plot": 1.922,
+        "plot": 1.921,
         "characters": 0.722,
-        "pacing": 1.376
+        "pacing": 1.375
       },
       "dual_absa": true,
-      "relative_uplift": 0.575
+      "relative_uplift": 0.576
     },
     {
       "reading_id": "30660",
@@ -5477,34 +5461,35 @@
       "axis_dz": {
         "plot": 0.779,
         "characters": 0.909,
-        "pacing": -0.608,
-        "visuals": -1.285
+        "pacing": -0.609,
+        "visuals": -1.286
       },
       "dual_absa": true,
-      "relative_uplift": 0.566
+      "relative_uplift": 0.568
     },
     {
-      "reading_id": "35249",
-      "reading_en": "Welcome to the N.H.K.",
-      "reading_ru": "Добро пожаловать в NHK",
-      "reading_category": "light_novel",
-      "anime_mal_id": "1210",
-      "franchise_id": "1210",
-      "anime_en": "Welcome to the N-H-K",
-      "anime_ru": "Добро пожаловать в NHK",
-      "anime_year": 2006,
-      "studio": "GONZO",
-      "director": "",
-      "source_cqi": 8.24,
-      "anime_cqi": 8.584,
-      "delta_cqi": 0.344,
+      "reading_id": "30481",
+      "reading_en": "Planetes",
+      "reading_ru": "Странники",
+      "reading_category": "manga",
+      "anime_mal_id": "329",
+      "franchise_id": "329",
+      "anime_en": "Planetes",
+      "anime_ru": "Странники",
+      "anime_year": 2003,
+      "studio": "Sunrise",
+      "director": "Gorou Taniguchi",
+      "source_cqi": 8.23,
+      "anime_cqi": 8.568,
+      "delta_cqi": 0.338,
       "axis_dz": {
-        "plot": 1.605,
-        "characters": 1.762,
-        "pacing": 1.58
+        "plot": -0.211,
+        "characters": 0.511,
+        "pacing": -0.31,
+        "visuals": -0.452
       },
       "dual_absa": true,
-      "relative_uplift": 0.564
+      "relative_uplift": 0.56
     }
   ],
   "top_dropped_adaptations": [
@@ -5525,11 +5510,11 @@
       "delta_cqi": -1.397,
       "axis_dz": {
         "plot": -1.193,
-        "characters": -1.26,
-        "visuals": -0.056
+        "characters": -1.261,
+        "visuals": -0.058
       },
       "dual_absa": true,
-      "relative_uplift": -1.177
+      "relative_uplift": -1.175
     },
     {
       "reading_id": "30149",
@@ -5548,12 +5533,12 @@
       "delta_cqi": -1.368,
       "axis_dz": {
         "plot": 0.647,
-        "characters": -0.097,
-        "pacing": 1.145,
-        "visuals": -0.507
+        "characters": -0.098,
+        "pacing": 1.143,
+        "visuals": -0.508
       },
       "dual_absa": true,
-      "relative_uplift": -1.148
+      "relative_uplift": -1.146
     },
     {
       "reading_id": "30054",
@@ -5571,12 +5556,12 @@
       "anime_cqi": 6.751,
       "delta_cqi": -1.367,
       "axis_dz": {
-        "plot": -1.466,
-        "characters": -1.845,
-        "visuals": 0.084
+        "plot": -1.467,
+        "characters": -1.846,
+        "visuals": 0.082
       },
       "dual_absa": true,
-      "relative_uplift": -1.147
+      "relative_uplift": -1.145
     },
     {
       "reading_id": "wn_139413",
@@ -5594,10 +5579,10 @@
       "anime_cqi": 6.836,
       "delta_cqi": -1.229,
       "axis_dz": {
-        "plot": -1.248
+        "plot": -1.249
       },
       "dual_absa": true,
-      "relative_uplift": -1.009
+      "relative_uplift": -1.007
     },
     {
       "reading_id": "30022",
@@ -5616,10 +5601,10 @@
       "delta_cqi": -1.204,
       "axis_dz": {
         "plot": -2.022,
-        "pacing": -2.198
+        "pacing": -2.201
       },
       "dual_absa": true,
-      "relative_uplift": -0.984
+      "relative_uplift": -0.982
     },
     {
       "reading_id": "31461",
@@ -5637,13 +5622,13 @@
       "anime_cqi": 7.027,
       "delta_cqi": -1.155,
       "axis_dz": {
-        "plot": -0.542,
-        "characters": 0.821,
-        "pacing": 2.105,
-        "visuals": 1.67
+        "plot": -0.543,
+        "characters": 0.82,
+        "pacing": 2.104,
+        "visuals": 1.669
       },
       "dual_absa": true,
-      "relative_uplift": -0.935
+      "relative_uplift": -0.933
     },
     {
       "reading_id": "30018",
@@ -5663,10 +5648,10 @@
       "axis_dz": {
         "plot": 0.75,
         "characters": 0.072,
-        "pacing": 1.404
+        "pacing": 1.403
       },
       "dual_absa": true,
-      "relative_uplift": -0.884
+      "relative_uplift": -0.882
     },
     {
       "reading_id": "42854",
@@ -5681,15 +5666,15 @@
       "studio": "J.C.STAFF",
       "director": "",
       "source_cqi": 8.279,
-      "anime_cqi": 7.232,
-      "delta_cqi": -1.047,
+      "anime_cqi": 7.223,
+      "delta_cqi": -1.056,
       "axis_dz": {
         "plot": -1.193,
-        "characters": -0.594,
-        "pacing": -0.886
+        "characters": -0.595,
+        "pacing": -0.888
       },
       "dual_absa": true,
-      "relative_uplift": -0.827
+      "relative_uplift": -0.834
     },
     {
       "reading_id": "31474",
@@ -5708,12 +5693,12 @@
       "delta_cqi": -1.035,
       "axis_dz": {
         "plot": -0.457,
-        "characters": 0.09,
-        "pacing": -1.217,
-        "visuals": -0.127
+        "characters": 0.089,
+        "pacing": -1.22,
+        "visuals": -0.129
       },
       "dual_absa": true,
-      "relative_uplift": -0.815
+      "relative_uplift": -0.813
     },
     {
       "reading_id": "34018",
@@ -5732,11 +5717,11 @@
       "delta_cqi": -0.97,
       "axis_dz": {
         "plot": 0.243,
-        "characters": -0.602,
-        "visuals": -0.907
+        "characters": -0.603,
+        "visuals": -0.908
       },
       "dual_absa": true,
-      "relative_uplift": -0.75
+      "relative_uplift": -0.748
     },
     {
       "reading_id": "30445",
@@ -5754,36 +5739,36 @@
       "anime_cqi": 7.289,
       "delta_cqi": -0.931,
       "axis_dz": {
-        "plot": -0.375,
+        "plot": -0.376,
         "characters": 0.088,
-        "pacing": -0.535
+        "pacing": -0.537
       },
       "dual_absa": true,
-      "relative_uplift": -0.711
+      "relative_uplift": -0.709
     },
     {
-      "reading_id": "30872",
-      "reading_en": "JoJo's Bizarre Adventure Part 3: Stardust Crusaders",
-      "reading_ru": "Невероятное приключение ДжоДжо — Часть 3: Рыцари звёздной пыли",
+      "reading_id": "86551",
+      "reading_en": "Made in Abyss",
+      "reading_ru": "Созданный в Бездне",
       "reading_category": "manga",
-      "anime_mal_id": "665",
-      "franchise_id": "665",
-      "anime_en": "JoJo's Bizarre Adventure (2000)",
-      "anime_ru": "Невероятное приключение ДжоДжо OVA (2000)",
-      "anime_year": 2000,
-      "studio": "APPP",
-      "director": "Hideki Futamura",
-      "source_cqi": 8.079,
-      "anime_cqi": 7.158,
-      "delta_cqi": -0.921,
+      "anime_mal_id": "37514",
+      "franchise_id": "97986",
+      "anime_en": "Made in Abyss: Journey's Dawn",
+      "anime_ru": "Созданный в Бездне: Начало путешествия",
+      "anime_year": 2019,
+      "studio": "Kinema Citrus",
+      "director": "Masayuki Kojima",
+      "source_cqi": 8.483,
+      "anime_cqi": 7.553,
+      "delta_cqi": -0.93,
       "axis_dz": {
-        "plot": -0.109,
-        "characters": -0.35,
-        "pacing": 0.017,
-        "visuals": -1.154
+        "plot": 0.314,
+        "characters": 0.072,
+        "pacing": 0.473,
+        "visuals": -0.113
       },
       "dual_absa": true,
-      "relative_uplift": -0.701
+      "relative_uplift": -0.708
     }
   ]
 }

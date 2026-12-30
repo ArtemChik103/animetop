@@ -23,6 +23,7 @@ Writes:
 from __future__ import annotations
 
 import argparse
+import difflib
 import io
 import json
 import os
@@ -218,19 +219,34 @@ def _fetch_bangumi_one(item: Dict[str, Any]) -> tuple[str, Optional[Dict[str, An
         rows = res.get("data") or []
         if not rows:
             return aid, None
-        norm_kw = re.sub(r"\s+", "", kw.lower())
+
+        def _nk(s: str) -> str:
+            return re.sub(r"[\s:：・\-—–_!！?？~～()（）\[\]「」『』.,]+", "", str(s or "").lower())
+
+        norm_kw = _nk(kw)
+        if len(norm_kw) < 2:
+            return aid, None
         best = None
         for r in rows[:5]:
-            nm = str(r.get("name") or "")
-            ncn = str(r.get("name_cn") or "")
-            if norm_kw and (norm_kw in re.sub(r"\s+", "", nm.lower()) or re.sub(r"\s+", "", nm.lower()) in norm_kw or (ncn and norm_kw in ncn.lower())):
+            nm_n = _nk(str(r.get("name") or ""))
+            ncn_n = _nk(str(r.get("name_cn") or ""))
+            if norm_kw == nm_n or (ncn_n and norm_kw == ncn_n):
                 best = r
                 break
         if not best:
-            best = rows[0]
-            # Strict guard: only accept if native title overlaps meaningfully
-            nm_s = re.sub(r"\s+", "", str(best.get("name") or "").lower())
-            if len(set(norm_kw) & set(nm_s)) / max(1, len(set(norm_kw))) < 0.65:
+            # Strict similarity guard: prevent sequel/spin-off collisions from weak char-set overlap
+            best_score = 0.0
+            for r in rows[:5]:
+                nm_n = _nk(str(r.get("name") or ""))
+                ncn_n = _nk(str(r.get("name_cn") or ""))
+                ratio = max(
+                    difflib.SequenceMatcher(None, norm_kw, nm_n).ratio() if nm_n else 0.0,
+                    difflib.SequenceMatcher(None, norm_kw, ncn_n).ratio() if ncn_n else 0.0,
+                )
+                if ratio > best_score:
+                    best_score = ratio
+                    best = r
+            if best_score < 0.90:
                 return aid, None
         rating = best.get("rating") or {}
         sc = float(rating.get("score") or 0)

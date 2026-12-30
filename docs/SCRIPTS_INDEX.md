@@ -1,6 +1,6 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **158** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **159** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
 ## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (87)
 
@@ -111,7 +111,7 @@ Auto-generated index of **158** top-level Python scripts. Regenerate with `pytho
 | `run_reading_bangumi_impact_audit.py` | Audit the real before-vs-after impact of merging +271 Bangumi ratings into Reading Edition |
 | `verify_winter_2027_readiness.py` | Pre-flight readiness guard for Winter 2027 (starts 2027-01-15) and Spring 2027 pre-registered baselines. |
 
-## Backfill, Scraping & LLM Pipelines (36)
+## Backfill, Scraping & LLM Pipelines (37)
 
 | Script | Purpose |
 | --- | --- |
@@ -131,6 +131,7 @@ Auto-generated index of **158** top-level Python scripts. Regenerate with `pytho
 | `fetch_anilist_staff_cache.py` | Polite AniList GraphQL batch fetcher for creators/staff (Director, Series Composition, Music). |
 | `fetch_anilist_tags_cache.py` | Polite batch fetcher for AniList media tags & synonyms (Item #3 & #11). |
 | `fetch_bgm_expansion.py` | Strict, single-threaded Bangumi backfill with 7s timeouts and wall-clock budget. |
+| `fetch_fall_2027_radar.py` | Fetch Fall 2027 upcoming anime slate from live AniList GraphQL (read-only, single polite batch) |
 | `fetch_jikan_reviews_supplement.py` | Polite resumable supplement fetcher for Jikan v4 (MAL) authored reviews. |
 | `fetch_last_reading_authors.py` | Targeted polite author backfill for the final 25 Reading Edition titles missing authors |
 | `fetch_mal_statistics_cache.py` | Fetch and cache real MAL 1-10 score histograms from public MyAnimeList /stats pages. |
