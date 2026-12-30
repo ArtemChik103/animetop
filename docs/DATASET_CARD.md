@@ -23,7 +23,7 @@ pretty_name: AnimeTop Honest CQI Dataset
 
 Open, reproducible cross-platform quality audit for **Anime (1960–2026: `3,835` unique titles, `83` collections, `5,222` ranked slots)** and **Reading Edition (`1,024` titles**: manga `340`, light novels `200`, manhwa `200`, manhua `200`, web novels `84`). **Zero synthetic ratings or reviews** — every platform score, vote count, review snippet, comment, and timestamp comes strictly from observed public sources.
 
-**1-Click Archive Download (CC-BY-4.0, `.tar.gz` + `SHA256SUMS`):** [github.com/ArtemChik103/animetop/releases/latest](https://github.com/ArtemChik103/animetop/releases/latest) · **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25789759.svg)](https://doi.org/10.5281/zenodo.25789759)
+**1-Click Archive Download (CC-BY-4.0, `.tar.gz` + `SHA256SUMS`):** [github.com/ArtemChik103/animetop/releases/latest](https://github.com/ArtemChik103/animetop/releases/latest) · **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25789759.svg)](https://doi.org/10.5281/zenodo.25789759) · **Hugging Face:** [pechkurofff/animetop-honest-cqi](https://huggingface.co/datasets/pechkurofff/animetop-honest-cqi)
 
 ## Coverage Highlights (`v1.55.0`)
 - **Anime (`3,835` titles):** **`0` unknown studios** (zero `"Unknown Studio"` substring), **`2,004` `high` / `1,643` `medium` / `188` `low`**, **`861` `5/5` platforms**, **`obs=2: 399`**, **100% Filmarks checked** (`2,071` active / `2,226` valid cached), **100% 7-decade Bangumi checked** (`3,407` cached / **`3,239` active, `84.5%`**), `3,629` dual-model blind `Qwen + Gemini` ABSA ensembles (`3,682` `why_loved_en`, `3,650` `main_complaint_en`, **`3,835/3,835` `pros_en`/`cons_en`**).

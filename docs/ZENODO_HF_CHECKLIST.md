@@ -19,10 +19,10 @@ Check that `dist_dataset/` includes:
 4. Click **Publish** and copy the issued DOI (for example, `10.5281/zenodo.XXXXXXX`).
 
 ## 3. Hugging Face Datasets
-1. Create a public dataset repository named `ArtemChik103/animetop-honest-cqi`.
+1. Create a public dataset repository named `pechkurofff/animetop-honest-cqi`.
 2. Upload `dist_dataset/` contents:
    ```powershell
-   huggingface-cli upload ArtemChik103/animetop-honest-cqi dist_dataset/ . --repo-type dataset
+   hf upload pechkurofff/animetop-honest-cqi dist_dataset . --repo-type dataset
    ```
 3. Check that Dataset Viewer displays both configs (`anime_catalog` from `catalog.parquet` and `reading_catalog` from `reading.parquet`).
 

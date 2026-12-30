@@ -4,7 +4,7 @@
 
 - **Сайт (RU / EN):** https://artemchik103.github.io/animetop/ и https://artemchik103.github.io/animetop/en/
 - **Релиз со всеми архивами:** https://github.com/ArtemChik103/animetop/releases/latest
-- **Датасет (`dist_dataset/`):** 20 файлов, 6.02 МБ, лицензия CC-BY-4.0, DOI: https://doi.org/10.5281/zenodo.25789759
+- **Датасет (`dist_dataset/`):** 20 файлов, 6.02 МБ, лицензия CC-BY-4.0, DOI: https://doi.org/10.5281/zenodo.25789759, Hugging Face: https://huggingface.co/datasets/pechkurofff/animetop-honest-cqi
 - **Расширение (`v2.18.0`):** `animetop-extension-v2.18.0.zip` и `animetop-extension-firefox-v2.18.0.zip` в корне репозитория
 - **Юзерскрипт:** `extension/animetop-honest-cqi.user.js`
 - **Графика для магазинов:** `docs/store/`
@@ -46,11 +46,11 @@
 
 ## 2. Hugging Face Datasets
 
-1. Войдите на https://huggingface.co/datasets и создайте публичный датасет `ArtemChik103/animetop-honest-cqi`.
+1. Войдите на https://huggingface.co/datasets и создайте публичный датасет `pechkurofff/animetop-honest-cqi`.
 2. Загрузите содержимое `dist_dataset/` через браузер или CLI:
    ```powershell
    hf auth login
-   huggingface-cli upload ArtemChik103/animetop-honest-cqi dist_dataset/ . --repo-type dataset
+   hf upload pechkurofff/animetop-honest-cqi dist_dataset . --repo-type dataset
    ```
    Если `huggingface-cli` не установлен, откройте вкладку **Files and versions**, нажмите **Add file**, выберите **Upload files** и перетащите все файлы из `dist_dataset/`.
 3. Откройте вкладку **Dataset Viewer** и убедитесь, что отображаются обе конфигурации из `README.md`: `anime_catalog` (`catalog.parquet`) и `reading_catalog` (`reading.parquet`).
