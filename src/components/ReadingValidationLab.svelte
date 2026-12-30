@@ -1,5 +1,5 @@
 <script>
-  let { readingValidation = null, ebVsCurator = null, bangumiAudit = null, bangumiWithinTitle = null, lang = 'ru', basePrefix = '' } = $props();
+  let { readingValidation = null, ebVsCurator = null, bangumiAudit = null, bangumiWithinTitle = null, bangumiAlignment = null, lang = 'ru', basePrefix = '' } = $props();
   const isEn = $derived(lang === 'en');
 </script>
 
@@ -178,6 +178,13 @@
               </div>
             {/if}
           </div>
+          {#if bangumiAlignment?.raw_spearman_vs_ref_all != null}
+            <p class="text-[10px] font-mono text-amber-200/85 border-t border-amber-800/40 pt-2">
+              {isEn
+                ? `Non-destructive check (all n=877): raw ρ vs ref_score = ${bangumiAlignment.raw_spearman_vs_ref_all} vs +${bangumiAlignment.shift_added_to_bangumi_zh} shift-aligned = ${bangumiAlignment.aligned_spearman_vs_ref_all}. Raw blind scores stay primary; aspects_aligned is exposed separately.`
+                : `Неразрушающая проверка (все n=877): сырой ρ к ref_score = ${bangumiAlignment.raw_spearman_vs_ref_all} против сдвига +${bangumiAlignment.shift_added_to_bangumi_zh} = ${bangumiAlignment.aligned_spearman_vs_ref_all}. Сырые оценки остаются основными; aspects_aligned отдан отдельно.`}
+            </p>
+          {/if}
         </div>
       {/if}
     </section>

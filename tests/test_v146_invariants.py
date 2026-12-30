@@ -33,8 +33,8 @@ def test_seo_sitemap_robots_and_extension_v215() -> None:
     robots = (ROOT / "public" / "robots.txt").read_text(encoding="utf-8")
     assert "sitemap.xml" in robots
     mf = json.loads((ROOT / "extension" / "manifest.json").read_text(encoding="utf-8"))
-    assert mf["version"] == "2.16.0"
+    assert mf["version"] == "2.17.0"
     sw = (ROOT / "extension" / "service-worker.js").read_text(encoding="utf-8")
     assert "rating-decay-report.json" in sw
     us = (ROOT / "extension" / "animetop-honest-cqi.user.js").read_text(encoding="utf-8")
-    assert "2.16.0" in us and "cachedDecayLookup" in us
+    assert "2.17.0" in us and "cachedDecayLookup" in us

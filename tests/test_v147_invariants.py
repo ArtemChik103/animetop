@@ -30,9 +30,9 @@ def test_reading_lookup_contains_mc_en_and_ext_v216() -> None:
     mc_count = sum(1 for row in (rl.get("items") or []) if row.get("mc_en"))
     assert mc_count >= 700, f"Expected >=700 mc_en entries in reading_lookup.json, got {mc_count}"
     mf = json.loads((ROOT / "extension" / "manifest.json").read_text(encoding="utf-8"))
-    assert mf["version"] == "2.16.0"
+    assert mf["version"] == "2.17.0"
     sw = (ROOT / "extension" / "service-worker.js").read_text(encoding="utf-8")
-    assert "SCHEMA_VERSION = 17" in sw
+    assert "SCHEMA_VERSION = 18" in sw
 
 
 def test_readme_en_and_publish_docs_exist() -> None:

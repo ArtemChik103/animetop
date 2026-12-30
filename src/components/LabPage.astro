@@ -78,6 +78,7 @@ const agreementRows = [
 let readingBias: any = null;
 let bangumiAudit: any = null;
 let bangumiWithinTitle: any = null;
+let bangumiAlignment: any = null;
 try {
   const mods = import.meta.glob('../../public/data/reading_mal_sort_bias_report.json', { eager: true }) as Record<string, any>;
   const mod = mods['../../public/data/reading_mal_sort_bias_report.json'];
@@ -98,6 +99,13 @@ try {
   bangumiWithinTitle = wm?.default ?? wm ?? null;
 } catch {
   bangumiWithinTitle = null;
+}
+try {
+  const gMods = import.meta.glob('../../public/data/reading_absa_gap_report.json', { eager: true }) as Record<string, any>;
+  const gm = gMods['../../public/data/reading_absa_gap_report.json'];
+  bangumiAlignment = (gm?.default ?? gm ?? null)?.bangumi_alignment_audit ?? null;
+} catch {
+  bangumiAlignment = null;
 }
 
 const daysToWinter2027 = Math.max(0, Math.ceil((Date.UTC(2027, 0, 15) - Date.now()) / 86_400_000));
@@ -231,7 +239,7 @@ const ciRows = [
           <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
         </summary>
         <div class="px-4 pb-5 pt-1">
-          <ReadingValidationLab client:visible {readingValidation} {ebVsCurator} {bangumiAudit} {bangumiWithinTitle} {lang} {basePrefix} />
+          <ReadingValidationLab client:visible {readingValidation} {ebVsCurator} {bangumiAudit} {bangumiWithinTitle} {bangumiAlignment} {lang} {basePrefix} />
         </div>
       </details>
 

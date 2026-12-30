@@ -207,6 +207,8 @@ def build_catalog_indices(
         genres_list = x.get("genres") or []
         pg_val = x.get("primary_genre") or ""
         ru_val = x.get("ru") or ""
+        poster_val = str(x.get("poster") or "")
+        default_poster = f"/posters/{x.get('mal_id') or x.get('id')}.webp"
         row_lite: Dict[str, Any] = {
             "id": x.get("id"),
             "mal_id": x.get("mal_id"),
@@ -224,7 +226,6 @@ def build_catalog_indices(
             "mal_score": x.get("mal_score"),
             "delta": x.get("delta"),
             "rev_adj": x.get("rev_adj"),
-            "poster": x.get("poster") or "",
             "genre_z": x.get("genre_z"),
             "aspects": lite_asp,
             "collections": x.get("collections") or [x.get("collection_id")],
@@ -232,6 +233,8 @@ def build_catalog_indices(
             "west_z": cult.get("z_west"),
             "cultural_lite": clite,
         }
+        if poster_val and poster_val != default_poster:
+            row_lite["poster"] = poster_val
         if ru_val and ru_val != x.get("en"):
             row_lite["ru"] = ru_val
         if pg_val and (not genres_list or pg_val != genres_list[0]):

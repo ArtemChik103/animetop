@@ -49,6 +49,9 @@ export function hydrateLiteRow(row) {
   if (!row.ru && row.en) {
     row.ru = row.en;
   }
+  if (!row.poster && (row.mal_id || row.id)) {
+    row.poster = `/posters/${row.mal_id || row.id}.webp`;
+  }
   if (row.pv && !row.platform_votes) {
     /** @type {Record<string, number>} */
     const pv = {};

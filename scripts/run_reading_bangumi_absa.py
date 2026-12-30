@@ -249,6 +249,7 @@ def main() -> None:
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--gemini-batch-size", type=int, default=8)
     ap.add_argument("--audit-only", action="store_true")
+    ap.add_argument("--recover-fallback", action="store_true", help="Retry entries with second_model_provider=openai/gpt-oss-120b strictly on Gemini")
     args = ap.parse_args()
 
     rc = json.loads(RC_PATH.read_text(encoding="utf-8"))
@@ -320,6 +321,40 @@ def main() -> None:
                 ent["ref_score_omitted"] = True
                 ent["review_source"] = "bangumi_comments"
                 cache[rid] = ent
+
+        if args.recover_fallback:
+            fb_ids = [
+                rid for rid, ent in cache.items()
+                if isinstance(ent, dict)
+                and ent.get("review_source") == "bangumi_comments"
+                and ent.get("second_model_provider") == "openai/gpt-oss-120b"
+                and rid in bgm_revs
+                and rid in by_id
+            ]
+            print(f"Recovering {len(fb_ids)} Bangumi fallback entries strictly with Gemini...", flush=True)
+            g_bs = max(1, min(args.gemini_batch_size, 6))
+            recovered = 0
+            for i in range(0, len(fb_ids), g_bs):
+                batch = fb_ids[i : i + g_bs]
+                prompt = "\n\n".join(_section(rid) for rid in batch)
+                res = _call_gemini(gem_key, prompt) if gem_key else {}
+                ok_g = 0
+                for rid in batch:
+                    if rid in res and isinstance(res[rid], dict):
+                        _store(rid, g_item=res[rid], g_model_tag="gemini")
+                        cache[rid].pop("second_model_provider", None)
+                        ok_g += 1
+                        recovered += 1
+                _save(ABSA_CACHE, cache)
+                _save(COMPL_EN_CACHE, compl_en)
+                print(f"  [Recover Gemini] {i // g_bs + 1}/{(len(fb_ids) + g_bs - 1) // g_bs}: +{ok_g}/{len(batch)}", flush=True)
+                if i + g_bs < len(fb_ids):
+                    time.sleep(4.0)
+            print(f"[RECOVERED] {recovered}/{len(fb_ids)} upgraded from gpt-oss-120b to real Gemini.", flush=True)
+            audit = build_audit(cache, rc, raw_bgm)
+            _save(AUDIT_OUT, audit)
+            print(f"[DONE] audit -> {AUDIT_OUT.relative_to(ROOT)}: {json.dumps(audit, ensure_ascii=False)}", flush=True)
+            return
 
         # Pass A: Qwen (Groq — respect OTPM=1000 per key)
         q_todo = [rid for rid in targets if rid not in cache or "qwen" not in (cache[rid].get("models") or [])]

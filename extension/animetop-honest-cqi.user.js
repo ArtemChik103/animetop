@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AnimeTop — Honest CQI Overlay
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.16.0
-// @description  Honest CQI v2.16 overlay: Reading main_complaint_en hover, 2–4Y decay forecast, 2026 Retro link, popup quick search, 3M Arb quiz, conf90 & Sort Bias.
+// @version      2.17.0
+// @description  Honest CQI v2.17 overlay: Reading Bangumi ZH chip (+0.584 shift note), main_complaint_en hover, 2–4Y decay forecast, 2026 Retro link, conf90 & Sort Bias.
 // @author       ArtemChik103
 // @match        https://myanimelist.net/*
 // @match        https://shikimori.one/*
@@ -467,6 +467,10 @@
     if (row.am != null) {
       const mLbl = Number(row.am) >= 2 ? '2M' : Number(row.am) === 1 ? '1M' : 'prose';
       extraPills.push(`<span class="pill ${Number(row.am) >= 2 ? 'zg' : 'dis'}">ABSA ${mLbl}</span>`);
+    }
+    if (row.ars === 'bgm') {
+      const zhTip = activeLang === 'en' ? 'Bangumi ZH comments (raw; within-title shift +0.584)' : 'Комментарии Bangumi ZH (сырые; сдвиг +0.584)';
+      extraPills.push(`<span class="pill dis" title="${esc(zhTip)}">ZH +0.584</span>`);
     }
     if (row.mae != null) {
       const d = Number(row.mae);
@@ -998,6 +1002,15 @@
     btnRow.append(addBtn);
     wrap.append(top, score, meta);
     if (adaptBadge) wrap.appendChild(adaptBadge);
+    if (row.ars === 'bgm') {
+      const zhEl = document.createElement('div');
+      zhEl.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-top:5px;margin-right:4px;padding:2px 6px;border-radius:6px;font-size:9px;font-weight:800;font-family:monospace;background:rgba(245,158,11,0.18);color:#fcd34d;border:1px solid rgba(245,158,11,0.45);';
+      zhEl.textContent = 'Bangumi ZH · +0.584 shift';
+      zhEl.title = activeLang === 'en'
+        ? 'Raw blind Bangumi Chinese comments ABSA; validated 40-title within-title shift is -0.584 vs MAL/AL'
+        : 'Слепой ABSA по комментариям Bangumi (ZH); внутритайтловый сдвиг -0.584 к MAL/AL';
+      wrap.appendChild(zhEl);
+    }
     if (row.rx && Number(row.rx.o || 0) > 0) {
       const ov = Number(row.rx.o);
       const ovTxt = ov >= 1000 ? `${(ov / 1000).toFixed(1)}k` : String(ov);

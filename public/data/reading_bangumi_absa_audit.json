@@ -12,21 +12,21 @@
   },
   "mean_aspect_score": {
     "mal_anilist_baseline": 8.215,
-    "bangumi_comments": 7.102,
-    "raw_shift_bgm_minus_base": -1.113,
+    "bangumi_comments": 7.2,
+    "raw_shift_bgm_minus_base": -1.015,
     "baseline_n": 754
   },
   "inter_model_2m": {
     "n": 111,
-    "spearman_rho": 0.8267,
-    "mae": 0.585,
-    "bias_gemini_minus_qwen": 0.306
+    "spearman_rho": 0.8768,
+    "mae": 0.553,
+    "bias_gemini_minus_qwen": 0.405
   },
   "external_validity": {
     "n_vs_bgm_score": 112,
-    "spearman_vs_bgm_score": 0.741,
+    "spearman_vs_bgm_score": 0.7298,
     "n_vs_ref_score": 112,
-    "spearman_vs_ref_score": 0.4481
+    "spearman_vs_ref_score": 0.4159
   },
   "note": "Blind Chinese Bangumi reader-comment ABSA (zero rating anchoring). Audit isolates domain shift vs MAL/AniList reviews."
 }

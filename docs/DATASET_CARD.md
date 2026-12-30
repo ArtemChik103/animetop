@@ -19,14 +19,14 @@ size_categories:
 pretty_name: AnimeTop Honest CQI Dataset
 ---
 
-# AnimeTop — Honest CQI Dataset Card (v1.49.0)
+# AnimeTop — Honest CQI Dataset Card (v1.50.0)
 
 Open, reproducible cross-platform quality audit for **Anime (1960–2026: `3,835` unique titles, `83` collections, `5,222` ranked slots)** and **Reading Edition (`1,024` titles**: manga `340`, light novels `200`, manhwa `200`, manhua `200`, web novels `84`). **Zero synthetic ratings or reviews** — every platform score, vote count, review snippet, comment, and timestamp comes strictly from observed public sources.
 
-## Coverage Highlights (`v1.49.0`)
-- **Anime (`3,835` titles):** `0` unknown studios, `2,002` `high` confidence, `3,629` dual-model blind `Qwen + Gemini` ABSA ensembles (`3,682` `why_loved_en`, `3,650` `main_complaint_en`, **`3,835/3,835` `pros_en`/`cons_en`**).
-- **Reading Edition (`1,024` titles):** `944` multi-platform, `626` Bangumi, `590` MangaDex, `714` Shikimori/MAL, `752` RU titles, `332` anime adaptations linked; **`877/1,024` (`85.6%`) blind 2-model ABSA** (`834` active 2M pairs, **`ρ(Q,G) = 0.8609`**, **`MAE = 0.4355`**, `2,562` shared axes, **`323` source↔anime pairs**, **`877` `why_loved_en`**, **`860` `main_complaint_en`**), including **`113` deduplicated Bangumi ZH comment threads** (`manhua: 51, light_novel: 34, web_novel: 23, manhwa: 3, manga: 2`; `111` paired 2M, `ρ(Q,G) = 0.8267`, external validity vs real `bgm_score` **`ρ = 0.741`**).
-- **Within-Title Bangumi ZH Calibration (`n = 40`, stratified `8/category`):** naive cross-set shift was `−1.113` (`MAL/AL 8.215 vs BGM 7.102`), whereas true within-title shift on the exact same 40 works is **`−0.584` (`95% CI [−0.826, −0.332]`)** — isolating `47.5%` catalog-composition bias from `52.5%` genuine ZH reviewer harshness. 5-fold OOF MAE drops `0.802 (raw) → 0.646 (mean shift) → 0.626 (affine)` (`APPLY_SHIFT_ALIGNMENT`).
+## Coverage Highlights (`v1.50.0`)
+- **Anime (`3,835` titles):** `0` unknown studios, `2,001` `high` confidence, `860` `5/5` platforms, `2,066` active Filmarks (`2,220` valid cached), `3,323` Bangumi cached, `3,629` dual-model blind `Qwen + Gemini` ABSA ensembles (`3,682` `why_loved_en`, `3,650` `main_complaint_en`, **`3,835/3,835` `pros_en`/`cons_en`**).
+- **Reading Edition (`1,024` titles):** `944` multi-platform, `626` Bangumi, `590` MangaDex, `714` Shikimori/MAL, `752` RU titles, `332` anime adaptations linked, **`721` MAL reactions**; **`877/1,024` (`85.6%`) blind 2-model ABSA** (`834` active 2M pairs, **`ρ(Q,G) = 0.8622`**, **`MAE = 0.4335`**, `2,564` shared axes, **`324` source↔anime pairs**, **`877` `why_loved_en`**, **`860` `main_complaint_en`**), including **`113/113` uniform `Qwen + Gemini` deduplicated Bangumi ZH comment threads** (`manhua: 51, light_novel: 34, web_novel: 23, manhwa: 3, manga: 2`; `111` paired 2M, `ρ(Q,G) = 0.8768`, `MAE = 0.553`, external validity vs real `bgm_score` **`ρ = 0.7298`**).
+- **Within-Title Bangumi ZH Calibration (`n = 40`, stratified `8/category`):** naive cross-set shift is **`−1.015`** (`MAL/AL 8.215 vs BGM 7.200`), whereas true within-title shift on the exact same 40 works is **`−0.584` (`95% CI [−0.826, −0.332]`)** — isolating `42.5%` catalog-composition bias from `57.5%` genuine ZH reviewer harshness. 5-fold OOF MAE drops `0.802 (raw) → 0.646 (mean shift) → 0.626 (affine)`. A non-destructive `aspects_aligned (+0.584)` layer is exposed separately while raw blind scores remain primary: across all `n = 877` titles, Spearman `ρ` vs `ref_score` is **`0.3841` raw vs `0.3394` shifted** (confirming catalog-level differences should not be blindly shifted).
 
 ## Included Files (built via `python scripts/build_open_dataset_bundle.py`)
 | File | Description |

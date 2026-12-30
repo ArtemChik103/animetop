@@ -37,7 +37,7 @@ def _base_canvas(tag: str, title: str, subtitle: str, accent: tuple[int, int, in
         t_font = _font(t_size, True)
     draw.text((64, 98), title, font=t_font, fill=(248, 250, 252))
     draw.text((64, 152), subtitle, font=_font(22), fill=(148, 163, 184))
-    draw.text((64, 608), "AnimeTop Honest CQI v1.49  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
+    draw.text((64, 608), "AnimeTop Honest CQI v1.50  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
     return img, draw
 
 
@@ -357,6 +357,84 @@ def build_rating_decay_chart() -> None:
     img.save(OUT_DIR / "08_recency_decay_forecast.png", optimize=True)
 
 
+def build_bangumi_within_title_chart() -> None:
+    audit_path = BASE_DIR / "public" / "data" / "reading_bangumi_absa_audit.json"
+    wt_path = BASE_DIR / "public" / "data" / "reading_bangumi_within_title_audit.json"
+    if not audit_path.exists() or not wt_path.exists():
+        return
+    aud = json.loads(audit_path.read_text(encoding="utf-8"))
+    wt = json.loads(wt_path.read_text(encoding="utf-8"))
+    naive = float(aud["mean_aspect_score"]["raw_shift_bgm_minus_base"])
+    within = float(wt["within_title_shift_bgm_minus_mal_al"])
+    ci_lo, ci_hi = float(wt["ci95_shift"][0]), float(wt["ci95_shift"][1])
+    comp_bias = naive - within
+    comp_pct = (comp_bias / naive * 100.0) if abs(naive) > 1e-6 else 0.0
+    img, draw = _base_canvas(
+        "BANGUMI ZH DOMAIN SHIFT DECOMPOSITION",
+        f"Naive {naive:+.3f} vs True Within-Title {within:+.3f} (n={wt['n_pairs']})",
+        f"95% CI [{ci_lo:+.3f}, {ci_hi:+.3f}]  •  {comp_pct:.1f}% catalog composition bias  •  OOF MAE {wt['oof_mae']['raw']:.3f} → {wt['oof_mae']['mean_shift']:.3f}",
+        (251, 191, 36),
+    )
+
+    # Left panel: Decomposition bars (naive vs composition vs true ZH harshness)
+    draw.text((64, 212), "Shift Decomposition (BGM − MAL/AL)", font=_font(20, True), fill=(226, 232, 240))
+    lx_zero = 560
+    scale_px = 210.0  # per 1.0 point
+    decomp = [
+        ("Naive cross-set", naive, (148, 163, 184)),
+        ("Catalog comp. bias", comp_bias, (56, 189, 248)),
+        ("True within-title", within, (251, 191, 36)),
+    ]
+    draw.line([(lx_zero, 250), (lx_zero, 430)], fill=(100, 116, 139), width=2)
+    for idx, (lbl, val, col) in enumerate(decomp):
+        y = 262 + idx * 58
+        bw = max(6, int(abs(val) * scale_px))
+        draw.text((64, y + 6), lbl, font=_font(18), fill=(226, 232, 240))
+        draw.rounded_rectangle([lx_zero - bw, y, lx_zero, y + 34], radius=6, fill=col)
+        if lbl == "True within-title":
+            c_lo_x = lx_zero - int(abs(ci_lo) * scale_px)
+            c_hi_x = lx_zero - int(abs(ci_hi) * scale_px)
+            draw.line([(c_lo_x, y + 17), (c_hi_x, y + 17)], fill=(255, 255, 255), width=3)
+            draw.line([(c_lo_x, y + 9), (c_lo_x, y + 25)], fill=(255, 255, 255), width=3)
+            draw.line([(c_hi_x, y + 9), (c_hi_x, y + 25)], fill=(255, 255, 255), width=3)
+            draw.text((min(lx_zero - bw, c_lo_x) - 72, y + 6), f"{val:+.3f}", font=_font(17, True), fill=col)
+        else:
+            draw.text((lx_zero - bw - 72, y + 6), f"{val:+.3f}", font=_font(17, True), fill=col)
+
+    # Bottom left: 5-fold OOF MAE comparison
+    draw.text((64, 462), "5-Fold OOF Calibration MAE (lower is better)", font=_font(18, True), fill=(226, 232, 240))
+    mae_rows = [
+        ("Raw", float(wt["oof_mae"]["raw"]), (251, 113, 133)),
+        ("Mean Shift", float(wt["oof_mae"]["mean_shift"]), (52, 211, 153)),
+        ("Affine", float(wt["oof_mae"]["affine"]), (56, 189, 248)),
+    ]
+    for i, (ml, mv, mc) in enumerate(mae_rows):
+        bx = 64 + i * 175
+        draw.rounded_rectangle([bx, 498, bx + 158, 566], radius=10, fill=(30, 41, 59), outline=mc, width=2)
+        draw.text((bx + 14, 506), ml, font=_font(15), fill=(148, 163, 184))
+        draw.text((bx + 14, 530), f"{mv:.3f}", font=_font(24, True), fill=mc)
+
+    # Right panel: By-category within-title shifts
+    draw.text((648, 212), "Within-Title Shift by Format (n=8 each)", font=_font(20, True), fill=(226, 232, 240))
+    cats = wt.get("by_category_shift") or {}
+    rx_zero = 1090
+    draw.line([(rx_zero, 250), (rx_zero, 540)], fill=(100, 116, 139), width=2)
+    ordered = ["light_novel", "manhua", "manga", "web_novel", "manhwa"]
+    for i, ck in enumerate(ordered):
+        ent = cats.get(ck)
+        if not ent:
+            continue
+        val = float(ent["mean_shift"])
+        y = 264 + i * 54
+        bw = max(6, int(abs(val) * 280))
+        col = (251, 113, 133) if val <= -0.65 else ((251, 191, 36) if val <= -0.4 else (52, 211, 153))
+        draw.text((648, y + 6), ck.replace("_", " ").title(), font=_font(18), fill=(226, 232, 240))
+        draw.rounded_rectangle([rx_zero - bw, y, rx_zero, y + 32], radius=6, fill=col)
+        draw.text((rx_zero - bw - 74, y + 5), f"{val:+.3f}", font=_font(17, True), fill=col)
+    draw.text((64, 580), f"External validity (n={aud['external_validity']['n_vs_bgm_score']}): ρ vs Bangumi = {aud['external_validity']['spearman_vs_bgm_score']:.3f}  •  ρ(Q,G) = {aud['inter_model_2m']['spearman_rho']:.3f}  •  All-pool ρ vs ref: 0.384 raw vs 0.339 aligned", font=_font(14), fill=(148, 163, 184))
+    img.save(OUT_DIR / "09_bangumi_within_title_shift.png", optimize=True)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     build_mal_sort_bias_chart()
@@ -367,7 +445,8 @@ def main() -> None:
     build_decade_inflation_chart()
     build_studio_adaptation_chart()
     build_rating_decay_chart()
-    print(f"[OK] Generated 8 release PNG charts in {OUT_DIR}")
+    build_bangumi_within_title_chart()
+    print(f"[OK] Generated 9 release PNG charts in {OUT_DIR}")
 
 
 if __name__ == "__main__":

@@ -145,6 +145,8 @@ def main() -> None:
                 row["am"] = int(it["absa_active_models"])
             if it.get("absa_disagreement") is not None:
                 row["mae"] = round(float(it["absa_disagreement"]), 2)
+            if it.get("absa_review_source") == "bangumi_comments":
+                row["ars"] = "bgm"
             mr = it.get("mal_reactions")
             if isinstance(mr, dict) and int(mr.get("overall") or 0) > 0:
                 bks = mr.get("buckets") or {}

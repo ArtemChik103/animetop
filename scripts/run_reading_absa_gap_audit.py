@@ -24,6 +24,8 @@ ANIME_PATH = os.path.join(BASE_DIR, "public", "data", "catalog_index.json")
 READING_PATH = os.path.join(BASE_DIR, "public", "data", "reading_catalog.json")
 READING_DATA_PATH = os.path.join(BASE_DIR, "data", "reading_catalog.json")
 READING_ABSA_PATH = os.path.join(BASE_DIR, "data", "reading_absa_cache.json")
+READING_WT_AUDIT_PATH = os.path.join(BASE_DIR, "public", "data", "reading_bangumi_within_title_audit.json")
+READING_RAW_PATH = os.path.join(BASE_DIR, "data", "reading_raw_cache.json")
 READING_MC_EN_PATH = os.path.join(BASE_DIR, "data", "reading_complaints_en_cache.json")
 READING_MAL_REV_PATH = os.path.join(BASE_DIR, "data", "reading_mal_reviews.json")
 READING_MAL_NEWEST_PATH = os.path.join(BASE_DIR, "data", "reading_mal_reviews_newest.json")
@@ -152,12 +154,38 @@ def main() -> None:
     attached = 0
     rx_attached = 0
     dis_attached = 0
+    aligned_count = 0
     _axes_r = ("plot", "art", "worldbuilding", "characters", "pacing")
+    wt_shift = 0.0
+    if os.path.exists(READING_WT_AUDIT_PATH):
+        try:
+            wt_doc = json.load(open(READING_WT_AUDIT_PATH, encoding="utf-8"))
+            if wt_doc.get("recommendation") == "APPLY_SHIFT_ALIGNMENT" and wt_doc.get("within_title_shift_bgm_minus_mal_al") is not None:
+                # Positive additive offset applied to raw Bangumi ZH scores to match MAL/AniList ABSA scale
+                wt_shift = -float(wt_doc["within_title_shift_bgm_minus_mal_al"])
+        except Exception:
+            wt_shift = 0.0
+    raw_bgm: Dict[str, Any] = {}
+    if os.path.exists(READING_RAW_PATH):
+        try:
+            raw_bgm = (json.load(open(READING_RAW_PATH, encoding="utf-8")).get("bangumi")) or {}
+        except Exception:
+            raw_bgm = {}
     for it in reading:
         rid_s = str(it["id"])
         ent = r_absa.get(rid_s)
         if isinstance(ent, dict) and ent.get("aspects"):
             it["aspects"] = ent["aspects"]
+            if ent.get("review_source") == "bangumi_comments" and wt_shift != 0.0:
+                it["aspects_aligned"] = {
+                    ax: (round(max(1.0, min(10.0, float(ent["aspects"][ax]) + wt_shift)), 2) if ent["aspects"].get(ax) is not None else None)
+                    for ax in _axes_r
+                }
+                it["bangumi_shift_applied"] = round(wt_shift, 3)
+                aligned_count += 1
+            else:
+                it.pop("aspects_aligned", None)
+                it.pop("bangumi_shift_applied", None)
             it["absa_models"] = ent.get("models") or []
             qm = ent.get("qwen")
             gm = ent.get("gemini")
@@ -272,12 +300,52 @@ def main() -> None:
     worst_losses = sorted(scored_rows, key=lambda x: x["mean_delta"])[:6]
     biggest_upgrades = sorted(scored_rows, key=lambda x: -x["mean_delta"])[:6]
 
+    # Non-destructive alignment audit: compare raw vs shift-aligned Bangumi ZH means
+    align_audit: Dict[str, Any] | None = None
+    if wt_shift != 0.0 and aligned_count > 0:
+        from scipy.stats import spearmanr as _spr
+
+        raw_all_means: List[float] = []
+        aln_all_means: List[float] = []
+        bgm_sc_y: List[float] = []
+        ref_sc_y: List[float] = []
+        raw_ref_x: List[float] = []
+        aln_ref_x: List[float] = []
+        for it in reading:
+            src_asp = it.get("aspects") or {}
+            aln_asp = it.get("aspects_aligned") or src_asp
+            rv_l = [float(src_asp[a]) for a in _axes_r if src_asp.get(a) is not None]
+            av_l = [float(aln_asp[a]) for a in _axes_r if aln_asp.get(a) is not None]
+            if not rv_l or not av_l:
+                continue
+            rm, am = sum(rv_l) / len(rv_l), sum(av_l) / len(av_l)
+            if it.get("ref_score") is not None:
+                raw_ref_x.append(rm)
+                aln_ref_x.append(am)
+                ref_sc_y.append(float(it["ref_score"]))
+            if it.get("absa_review_source") == "bangumi_comments":
+                aid = str(it.get("anilist_id") or it["id"])
+                bsc = (raw_bgm.get(aid) or raw_bgm.get(str(it["id"])) or {}).get("score")
+                if bsc:
+                    raw_all_means.append(rm)
+                    aln_all_means.append(am)
+                    bgm_sc_y.append(float(bsc))
+        align_audit = {
+            "shift_added_to_bangumi_zh": round(wt_shift, 3),
+            "n_aligned_titles": aligned_count,
+            "raw_spearman_vs_ref_all": round(float(_spr(raw_ref_x, ref_sc_y).statistic), 4) if len(raw_ref_x) >= 20 else None,
+            "aligned_spearman_vs_ref_all": round(float(_spr(aln_ref_x, ref_sc_y).statistic), 4) if len(aln_ref_x) >= 20 else None,
+            "bgm_subset_rho_vs_bgm_score": round(float(_spr(raw_all_means, bgm_sc_y).statistic), 4) if len(bgm_sc_y) >= 10 else None,
+            "note": "Raw blind aspects are preserved untouched; aspects_aligned applies the validated 40-title within-title shift (+0.584) strictly to Bangumi ZH entries.",
+        }
+
     inter_model = _compute_inter_model(r_absa)
     report = {
         "reading_titles_with_absa": attached,
         "reading_titles_with_mal_reactions": rx_attached,
         "paired_source_vs_anime_absa": len(paired_rows),
         "global_cross_corpus_shift": round(global_shift, 3),
+        "bangumi_alignment_audit": align_audit,
         "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift or mean_z_anime_minus_source (within-corpus z-scored) to isolate true axis-level adaptation differences.",
         "inter_model_agreement": inter_model,
         "axis_comparison": axis_stats,

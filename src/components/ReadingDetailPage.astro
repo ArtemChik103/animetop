@@ -217,8 +217,11 @@ const numLocale = isEn ? 'en-US' : 'ru-RU';
                 })()}
               </h2>
               {item.absa_review_source === 'bangumi_comments' && (
-                <span class="rounded-lg border border-amber-700/60 bg-amber-950/40 px-2 py-0.5 text-[10px] font-mono text-amber-200">
-                  {isEn ? 'Bangumi comments (ZH)' : 'Комментарии Bangumi (ZH)'}
+                <span
+                  class="rounded-lg border border-amber-700/60 bg-amber-950/40 px-2 py-0.5 text-[10px] font-mono text-amber-200"
+                  title={isEn ? 'Raw blind Bangumi ZH comments; non-destructive shift-aligned layer (+0.584) is available in JSON/API.' : 'Сырые оценки по комментариям Bangumi (ZH); выровненный слой (+0.584) доступен в JSON/API.'}
+                >
+                  {isEn ? 'Bangumi comments (ZH)' : 'Комментарии Bangumi (ZH)'}{item.bangumi_shift_applied ? ` · aligned +${Number(item.bangumi_shift_applied).toFixed(3)}` : ''}
                 </span>
               )}
               {item.absa_disagreement != null ? (() => {
