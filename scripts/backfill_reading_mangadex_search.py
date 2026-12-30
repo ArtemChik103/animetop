@@ -77,12 +77,13 @@ def main() -> None:
     md_cache = dict(raw.get("mangadex") or {})
     items: List[Dict[str, Any]] = json.load(open(OUT_PUB_PATH, encoding="utf-8"))
 
-    # Focus on manga/manhwa/manhua lacking mangadex_id AND lacking either a 2nd platform or RU title
+    # Focus on manga/manhwa/manhua lacking mangadex_id AND lacking either a 2nd platform or RU title (or missing mangadex score with --all-missing)
+    all_missing = "--all-missing" in sys.argv
     targets = [
         x for x in items
         if x.get("reading_category") in ("manga", "manhwa", "manhua")
         and not (isinstance(md_cache.get(str(x["id"])), dict) and md_cache[str(x["id"])].get("mangadex_id"))
-        and (len(x.get("observed_platforms") or []) < 2 or not x.get("ru"))
+        and (all_missing or len(x.get("observed_platforms") or []) < 2 or not x.get("ru"))
     ]
     print(f"MangaDex title-search backfill: {len(targets)} manga/manhwa/manhua targets...", flush=True)
     new_md = 0
@@ -159,7 +160,7 @@ def main() -> None:
 
     raw["mangadex"] = md_cache
     with open(RAW_CACHE_PATH + ".tmp", "w", encoding="utf-8") as f:
-        json.dump(raw, f, ensure_ascii=False)
+        json.dump(raw, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(RAW_CACHE_PATH + ".tmp", RAW_CACHE_PATH)
 
     scored = score_reading_catalog(items)

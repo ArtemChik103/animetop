@@ -36,8 +36,10 @@ def test_retro_2026_snapshot_seasons_non_null_and_summary_doc() -> None:
 
 
 def test_notebook_and_methodology_charts_refactor() -> None:
+    import re
+
     nb_raw = (ROOT / "notebooks" / "reproduce_honest_cqi.ipynb").read_text(encoding="utf-8")
-    assert "v1.52" in nb_raw and "kruskal_wallis_by_category" in nb_raw and "retro_2026_final_snapshot.json" in nb_raw
+    assert re.search(r"v1\.5\d", nb_raw) and "kruskal_wallis_by_category" in nb_raw and "retro_2026_final_snapshot.json" in nb_raw
     assert (ROOT / "src" / "components" / "MethodologyCharts.astro").exists()
     assert (ROOT / "scripts" / "merge_reading_bangumi_scores.py").exists()
     assert (ROOT / "scripts" / "build_year_2026_summary.py").exists()

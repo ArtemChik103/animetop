@@ -31,5 +31,5 @@ test('v1.47.0: ModalOverviewTab drops static heavy JSON imports, Retro share PNG
   const us = fs.readFileSync('extension/animetop-honest-cqi.user.js', 'utf-8');
   assert.match(ext, /row\.mc_en/);
   assert.match(us, /row\.mc_en/);
-  assert.match(us, /@version\s+2\.17\.0/);
+  assert.match(us, /@version\s+2\.18\.0/);
 });

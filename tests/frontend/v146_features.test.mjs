@@ -3,7 +3,10 @@ import fs from 'node:fs';
 import test from 'node:test';
 
 test('v1.46.0: 2-4Y decay & Studio Adaptation wired in detail/modal/ext, sitemap + tag E2E', () => {
-  const ad = fs.readFileSync('src/components/AnimeDetailPage.astro', 'utf-8');
+  const ad =
+    fs.readFileSync('src/components/AnimeDetailPage.astro', 'utf-8') +
+    '\n' +
+    fs.readFileSync('src/utils/animeDetailData.ts', 'utf-8');
   assert.match(ad, /rating_decay_report\.json/);
   assert.match(ad, /studio_adaptation_index\.json/);
 

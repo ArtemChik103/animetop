@@ -4,8 +4,8 @@ Auto-generated from [`public/data/retro_2026_final_snapshot.json`](../public/dat
 
 - **Frozen Date:** `2026-12-30`
 - **Year 2026 Cohort Size:** `100` titles (avg Honest CQI `7.928` vs avg raw MAL `8.069`, mean Δ `-0.141`)
-- **Snapshot SHA-256:** `07130e14db2d246d2d202330db994977565557b5485c428fff2fb428e657178d`
-- **Retro Report SHA-256:** `ac54f3ed2bfebef28bb4a80903f1c894d24977bfd7f7cd1fa3f9342882a63e23`
+- **Snapshot SHA-256:** `34b76249bd6e89f89c9b96ab74b2e86df1a628e536795ccb58cc4b29f2d2edd9`
+- **Retro Report SHA-256:** `9fac272f45b6ba8c32cc9b57e57f9e59c0a69b0c97cff46eab636d007b223b14`
 - **Static API Mirror:** `/api/v1/retro-2026-final.json` · Web Showcase: `/retro-2026/` (`/en/retro-2026/`)
 
 ## Top-10 Anime of 2026 (Frozen Final Snapshot)
@@ -52,7 +52,7 @@ Auto-generated from [`public/data/retro_2026_final_snapshot.json`](../public/dat
 | # | Title | Studio | Season | Honest CQI | Raw MAL | Δ (CQI−MAL) | East−West | Conf |
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | 1 | **Playing Sister** | Studio Gohan | Winter 2026 | 7.545 | 7.00 | +0.545 | +0.780 | `low` |
-| 2 | **All Wishes Come True!** | Unknown | Summer 2026 | 7.648 | 7.20 | +0.448 | +0.119 | `medium` |
+| 2 | **All Wishes Come True!** | Studio LAN | Summer 2026 | 7.648 | 7.20 | +0.448 | +0.119 | `medium` |
 | 3 | **A Hundred Scenes of AWAJIMA** | MADHOUSE | Spring 2026 | 7.615 | 7.22 | +0.395 | +0.875 | `high` |
 | 4 | **Takopii no Genzai: Arigatou, Mata Ashita** | ENISHIYA | 2026 | 7.879 | 7.50 | +0.379 | — | `low` |
 | 5 | **Love Live! Hasunosora Jogakuin School Idol Club: Bloom Garden Party** | Sublimation | Spring 2026 | 7.618 | 7.30 | +0.318 | +0.553 | `medium` |

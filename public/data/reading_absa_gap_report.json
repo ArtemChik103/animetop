@@ -2,47 +2,47 @@
   "reading_titles_with_absa": 877,
   "reading_titles_with_mal_reactions": 721,
   "paired_source_vs_anime_absa": 323,
-  "global_cross_corpus_shift": -1.066,
+  "global_cross_corpus_shift": -1.068,
   "bangumi_alignment_audit": {
     "shift_added_to_bangumi_zh": 0.555,
     "n_aligned_titles": 113,
-    "raw_spearman_vs_ref_all": 0.3841,
-    "aligned_spearman_vs_ref_all": 0.3419,
+    "raw_spearman_vs_ref_all": 0.3853,
+    "aligned_spearman_vs_ref_all": 0.3433,
     "bgm_subset_rho_vs_bgm_score": 0.7298,
     "note": "Raw blind aspects are preserved untouched; aspects_aligned applies the validated within-title shift (+0.555) strictly to Bangumi ZH entries."
   },
   "scale_note": "AniList manga/LN reviews and the Reading ABSA prompt carry a positive offset vs anime reviews (raw mean anime−source vs CQI Δ = −0.301). Use relative_vs_corpus_shift or mean_z_anime_minus_source (within-corpus z-scored) to isolate true axis-level adaptation differences.",
   "inter_model_agreement": {
     "n_paired_titles": 877,
-    "n_axis_pairs": 2564,
-    "spearman_rho": 0.8622,
-    "raw_mae": 0.4335,
-    "bias_gemini_minus_qwen": 0.0764,
+    "n_axis_pairs": 2627,
+    "spearman_rho": 0.8496,
+    "raw_mae": 0.4435,
+    "bias_gemini_minus_qwen": 0.0675,
     "per_axis": {
       "plot": {
-        "n": 792,
-        "mae": 0.425,
-        "bias_gemini_minus_qwen": 0.003
+        "n": 817,
+        "mae": 0.442,
+        "bias_gemini_minus_qwen": -0.02
       },
       "art": {
-        "n": 295,
-        "mae": 0.454,
-        "bias_gemini_minus_qwen": 0.024
+        "n": 303,
+        "mae": 0.455,
+        "bias_gemini_minus_qwen": 0.03
       },
       "worldbuilding": {
-        "n": 356,
-        "mae": 0.413,
-        "bias_gemini_minus_qwen": 0.178
+        "n": 364,
+        "mae": 0.416,
+        "bias_gemini_minus_qwen": 0.173
       },
       "characters": {
-        "n": 723,
-        "mae": 0.395,
-        "bias_gemini_minus_qwen": 0.045
+        "n": 744,
+        "mae": 0.411,
+        "bias_gemini_minus_qwen": 0.041
       },
       "pacing": {
-        "n": 398,
-        "mae": 0.524,
-        "bias_gemini_minus_qwen": 0.229
+        "n": 399,
+        "mae": 0.522,
+        "bias_gemini_minus_qwen": 0.228
       }
     }
   },
@@ -51,70 +51,56 @@
       "pair": "plot_vs_plot",
       "source_axis": "plot",
       "anime_axis": "plot",
-      "n_pairs": 317,
+      "n_pairs": 318,
       "mean_anime_minus_source": -1.028,
-      "relative_vs_corpus_shift": 0.038,
-      "mean_z_anime_minus_source": 0.247,
-      "z_anime_wins": 168,
-      "z_source_wins": 122,
-      "anime_wins": 40,
-      "source_wins": 275
+      "relative_vs_corpus_shift": 0.041,
+      "mean_z_anime_minus_source": 0.248,
+      "z_anime_wins": 175,
+      "z_source_wins": 123,
+      "anime_wins": 39,
+      "source_wins": 276
     },
     {
       "pair": "characters_vs_characters",
       "source_axis": "characters",
       "anime_axis": "characters",
-      "n_pairs": 301,
-      "mean_anime_minus_source": -1.38,
-      "relative_vs_corpus_shift": -0.313,
-      "mean_z_anime_minus_source": 0.186,
+      "n_pairs": 303,
+      "mean_anime_minus_source": -1.39,
+      "relative_vs_corpus_shift": -0.322,
+      "mean_z_anime_minus_source": 0.178,
       "z_anime_wins": 150,
-      "z_source_wins": 111,
+      "z_source_wins": 112,
       "anime_wins": 19,
-      "source_wins": 279
+      "source_wins": 281
     },
     {
       "pair": "pacing_vs_pacing",
       "source_axis": "pacing",
       "anime_axis": "pacing",
-      "n_pairs": 227,
-      "mean_anime_minus_source": -0.547,
-      "relative_vs_corpus_shift": 0.519,
-      "mean_z_anime_minus_source": 0.074,
-      "z_anime_wins": 112,
+      "n_pairs": 228,
+      "mean_anime_minus_source": -0.541,
+      "relative_vs_corpus_shift": 0.527,
+      "mean_z_anime_minus_source": 0.085,
+      "z_anime_wins": 113,
       "z_source_wins": 91,
-      "anime_wins": 54,
+      "anime_wins": 55,
       "source_wins": 160
     },
     {
       "pair": "animation_vs_art",
       "source_axis": "art",
       "anime_axis": "animation",
-      "n_pairs": 140,
-      "mean_anime_minus_source": -1.32,
-      "relative_vs_corpus_shift": -0.254,
-      "mean_z_anime_minus_source": 0.182,
-      "z_anime_wins": 73,
-      "z_source_wins": 53,
-      "anime_wins": 9,
-      "source_wins": 129
+      "n_pairs": 145,
+      "mean_anime_minus_source": -1.313,
+      "relative_vs_corpus_shift": -0.245,
+      "mean_z_anime_minus_source": 0.183,
+      "z_anime_wins": 75,
+      "z_source_wins": 55,
+      "anime_wins": 10,
+      "source_wins": 133
     }
   ],
   "biggest_source_wins": [
-    {
-      "id": 33074,
-      "en": "Shakugan no Shana",
-      "cat": "light_novel",
-      "anime_mal_id": 6773,
-      "deltas": {
-        "plot_vs_plot": -3.54
-      },
-      "z_deltas": {
-        "plot_vs_plot": -3.035
-      },
-      "mean_delta": -3.54,
-      "mean_z_delta": -3.035
-    },
     {
       "id": 30658,
       "en": "Blade of the Immortal",
@@ -124,10 +110,26 @@
         "animation_vs_art": -2.81
       },
       "z_deltas": {
-        "animation_vs_art": -1.932
+        "animation_vs_art": -1.934
       },
       "mean_delta": -2.81,
-      "mean_z_delta": -1.932
+      "mean_z_delta": -1.934
+    },
+    {
+      "id": 33074,
+      "en": "Shakugan no Shana",
+      "cat": "light_novel",
+      "anime_mal_id": 6773,
+      "deltas": {
+        "plot_vs_plot": -3.04,
+        "characters_vs_characters": -2.57
+      },
+      "z_deltas": {
+        "plot_vs_plot": -2.605,
+        "characters_vs_characters": -2.015
+      },
+      "mean_delta": -2.805,
+      "mean_z_delta": -2.31
     },
     {
       "id": 50006,
@@ -140,12 +142,12 @@
         "animation_vs_art": -2.94
       },
       "z_deltas": {
-        "plot_vs_plot": -2.554,
+        "plot_vs_plot": -2.555,
         "pacing_vs_pacing": -3.03,
-        "animation_vs_art": -2.144
+        "animation_vs_art": -2.145
       },
       "mean_delta": -2.737,
-      "mean_z_delta": -2.576
+      "mean_z_delta": -2.577
     },
     {
       "id": "wn_162032",
@@ -158,12 +160,12 @@
         "pacing_vs_pacing": -2.71
       },
       "z_deltas": {
-        "plot_vs_plot": -1.627,
-        "characters_vs_characters": -1.065,
-        "pacing_vs_pacing": -2.572
+        "plot_vs_plot": -1.63,
+        "characters_vs_characters": -1.067,
+        "pacing_vs_pacing": -2.574
       },
       "mean_delta": -2.717,
-      "mean_z_delta": -1.755
+      "mean_z_delta": -1.757
     },
     {
       "id": 75143,
@@ -177,8 +179,8 @@
       },
       "z_deltas": {
         "plot_vs_plot": -2.03,
-        "characters_vs_characters": -2.47,
-        "pacing_vs_pacing": -2.549
+        "characters_vs_characters": -2.471,
+        "pacing_vs_pacing": -2.55
       },
       "mean_delta": -2.697,
       "mean_z_delta": -2.35
@@ -194,10 +196,10 @@
       },
       "z_deltas": {
         "plot_vs_plot": -2.433,
-        "characters_vs_characters": -2.189
+        "characters_vs_characters": -2.185
       },
       "mean_delta": -2.645,
-      "mean_z_delta": -2.311
+      "mean_z_delta": -2.309
     }
   ],
   "biggest_anime_upgrades": [
@@ -211,11 +213,11 @@
         "characters_vs_characters": 2.96
       },
       "z_deltas": {
-        "plot_vs_plot": 5.034,
-        "characters_vs_characters": 4.552
+        "plot_vs_plot": 5.053,
+        "characters_vs_characters": 4.592
       },
       "mean_delta": 3.395,
-      "mean_z_delta": 4.793
+      "mean_z_delta": 4.822
     },
     {
       "id": 97298,
@@ -228,12 +230,12 @@
         "pacing_vs_pacing": 3.43
       },
       "z_deltas": {
-        "plot_vs_plot": 4.198,
-        "characters_vs_characters": 4.808,
-        "pacing_vs_pacing": 4.002
+        "plot_vs_plot": 4.217,
+        "characters_vs_characters": 4.852,
+        "pacing_vs_pacing": 4.014
       },
       "mean_delta": 3.377,
-      "mean_z_delta": 4.336
+      "mean_z_delta": 4.361
     },
     {
       "id": 40892,
@@ -245,11 +247,11 @@
         "pacing_vs_pacing": 3.1
       },
       "z_deltas": {
-        "plot_vs_plot": 2.911,
-        "pacing_vs_pacing": 3.17
+        "plot_vs_plot": 2.93,
+        "pacing_vs_pacing": 3.182
       },
       "mean_delta": 2.94,
-      "mean_z_delta": 3.04
+      "mean_z_delta": 3.056
     },
     {
       "id": 93313,
@@ -261,25 +263,11 @@
         "characters_vs_characters": 2.04
       },
       "z_deltas": {
-        "plot_vs_plot": 3.118,
-        "characters_vs_characters": 3.461
+        "plot_vs_plot": 3.132,
+        "characters_vs_characters": 3.494
       },
       "mean_delta": 2.055,
-      "mean_z_delta": 3.289
-    },
-    {
-      "id": 98544,
-      "en": "Moriarty the Patriot",
-      "cat": "manga",
-      "anime_mal_id": 40911,
-      "deltas": {
-        "characters_vs_characters": 1.92
-      },
-      "z_deltas": {
-        "characters_vs_characters": 2.786
-      },
-      "mean_delta": 1.92,
-      "mean_z_delta": 2.786
+      "mean_z_delta": 3.313
     },
     {
       "id": "wn_134999",
@@ -291,11 +279,31 @@
         "characters_vs_characters": 0.55
       },
       "z_deltas": {
-        "plot_vs_plot": 3.859,
-        "characters_vs_characters": 2.514
+        "plot_vs_plot": 3.874,
+        "characters_vs_characters": 2.533
       },
       "mean_delta": 1.545,
-      "mean_z_delta": 3.186
+      "mean_z_delta": 3.204
+    },
+    {
+      "id": "wn_170041",
+      "en": "Overgeared",
+      "cat": "web_novel",
+      "anime_mal_id": 64340,
+      "deltas": {
+        "plot_vs_plot": 1.61,
+        "characters_vs_characters": 1.5,
+        "pacing_vs_pacing": 1.35,
+        "animation_vs_art": 1.45
+      },
+      "z_deltas": {
+        "plot_vs_plot": 1.657,
+        "characters_vs_characters": 1.418,
+        "pacing_vs_pacing": 1.599,
+        "animation_vs_art": 3.249
+      },
+      "mean_delta": 1.478,
+      "mean_z_delta": 1.981
     }
   ]
 }

@@ -3,14 +3,14 @@
   "categories": {
     "manga": {
       "count": 340,
-      "high": 323,
-      "medium": 17,
+      "high": 324,
+      "medium": 16,
       "low": 0,
       "multi_platform": 340,
       "with_ru": 312,
       "with_anime": 207,
-      "mean_cqi_rank": 8.3388,
-      "median_cqi_rank": 8.305
+      "mean_cqi_rank": 8.3373,
+      "median_cqi_rank": 8.302
     },
     "light_novel": {
       "count": 200,
@@ -31,19 +31,19 @@
       "multi_platform": 178,
       "with_ru": 133,
       "with_anime": 4,
-      "mean_cqi_rank": 8.051,
+      "mean_cqi_rank": 8.0508,
       "median_cqi_rank": 8.0545
     },
     "manhua": {
       "count": 200,
-      "high": 136,
-      "medium": 58,
+      "high": 139,
+      "medium": 55,
       "low": 6,
       "multi_platform": 194,
       "with_ru": 69,
       "with_anime": 2,
-      "mean_cqi_rank": 7.3701,
-      "median_cqi_rank": 7.346
+      "mean_cqi_rank": 7.3721,
+      "median_cqi_rank": 7.3525
     },
     "web_novel": {
       "count": 84,
@@ -65,8 +65,8 @@
     },
     {
       "pair": "anilist vs mangadex",
-      "n": 590,
-      "spearman_rho": 0.7324
+      "n": 618,
+      "spearman_rho": 0.734
     },
     {
       "pair": "anilist vs bangumi",
@@ -75,8 +75,8 @@
     },
     {
       "pair": "shikimori vs mangadex",
-      "n": 392,
-      "spearman_rho": 0.6587
+      "n": 420,
+      "spearman_rho": 0.659
     },
     {
       "pair": "shikimori vs bangumi",
@@ -85,26 +85,26 @@
     },
     {
       "pair": "mangadex vs bangumi",
-      "n": 521,
-      "spearman_rho": 0.2584
+      "n": 545,
+      "spearman_rho": 0.2522
     }
   ],
   "east_vs_west": {
     "n_paired": 897,
-    "mean_east_minus_west_z": -0.0603,
-    "median_east_minus_west_z": -0.105,
+    "mean_east_minus_west_z": -0.0592,
+    "median_east_minus_west_z": -0.092,
     "largest_divergences": [
       {
         "id": 122902,
         "en": "Social Temperature",
         "cat": "manhua",
-        "east_minus_west_z": 4.548
+        "east_minus_west_z": 4.544
       },
       {
         "id": 120440,
         "en": "Positively Yours",
         "cat": "manhwa",
-        "east_minus_west_z": -3.476
+        "east_minus_west_z": -3.474
       },
       {
         "id": 136652,
@@ -128,19 +128,19 @@
         "id": 143003,
         "en": "Daytime Star",
         "cat": "manhwa",
-        "east_minus_west_z": -3.113
-      },
-      {
-        "id": 129574,
-        "en": "1-nichi Go ni Shinu Gorilla",
-        "cat": "manga",
-        "east_minus_west_z": -3.096
+        "east_minus_west_z": -3.11
       },
       {
         "id": 188735,
         "en": "Miss Pendleton",
         "cat": "manhwa",
-        "east_minus_west_z": -3.085
+        "east_minus_west_z": -3.092
+      },
+      {
+        "id": 129574,
+        "en": "1-nichi Go ni Shinu Gorilla",
+        "cat": "manga",
+        "east_minus_west_z": -3.082
       },
       {
         "id": "wn_119991",
@@ -152,7 +152,7 @@
         "id": 86099,
         "en": "Wind Breaker",
         "cat": "manhwa",
-        "east_minus_west_z": -3.024
+        "east_minus_west_z": -3.015
       }
     ]
   },
@@ -164,17 +164,17 @@
   },
   "adaptation_gap": {
     "n_linked": 332,
-    "spearman_source_vs_anime": 0.4845,
-    "mean_anime_minus_source": -0.1801,
-    "median_anime_minus_source": -0.167,
-    "anime_better_count": 111,
-    "source_better_count": 221,
+    "spearman_source_vs_anime": 0.4831,
+    "mean_anime_minus_source": -0.179,
+    "median_anime_minus_source": -0.1635,
+    "anime_better_count": 112,
+    "source_better_count": 220,
     "by_category": {
       "manga": {
         "n": 207,
-        "mean_anime_minus_source": -0.2105,
-        "median_anime_minus_source": -0.162,
-        "anime_better_pct": 32.9
+        "mean_anime_minus_source": -0.2081,
+        "median_anime_minus_source": -0.146,
+        "anime_better_pct": 33.3
       },
       "light_novel": {
         "n": 106,
@@ -184,14 +184,14 @@
       },
       "manhwa": {
         "n": 4,
-        "mean_anime_minus_source": -0.472,
+        "mean_anime_minus_source": -0.4718,
         "median_anime_minus_source": -0.4995,
         "anime_better_pct": 0.0
       },
       "manhua": {
         "n": 2,
-        "mean_anime_minus_source": 0.1465,
-        "median_anime_minus_source": 0.1465,
+        "mean_anime_minus_source": 0.09,
+        "median_anime_minus_source": 0.09,
         "anime_better_pct": 100.0
       },
       "web_novel": {
@@ -240,6 +240,19 @@
         "anime_minus_source": 0.651,
         "status": "FINISHED",
         "confidence": "medium"
+      },
+      {
+        "id": 35744,
+        "en": "Ping Pong",
+        "ru": "Пинг-понг",
+        "cat": "manga",
+        "anime_mal_id": "22135",
+        "anime_en": "Ping Pong the Animation",
+        "source_cqi": 8.367,
+        "anime_cqi": 8.934,
+        "anime_minus_source": 0.567,
+        "status": "FINISHED",
+        "confidence": "high"
       },
       {
         "id": 143747,
@@ -292,19 +305,6 @@
         "anime_minus_source": 0.505,
         "status": "FINISHED",
         "confidence": "medium"
-      },
-      {
-        "id": 143722,
-        "en": "Otorimonogatari: Decoy Tale",
-        "ru": "",
-        "cat": "light_novel",
-        "anime_mal_id": "17074",
-        "anime_en": "Monogatari Series Second Season",
-        "source_cqi": 8.187,
-        "anime_cqi": 8.676,
-        "anime_minus_source": 0.489,
-        "status": "FINISHED",
-        "confidence": "medium"
       }
     ],
     "top_read_the_source": [
@@ -315,9 +315,9 @@
         "cat": "manga",
         "anime_mal_id": "3147",
         "anime_en": "Daigo of Fire Company",
-        "source_cqi": 8.177,
+        "source_cqi": 8.178,
         "anime_cqi": 6.047,
-        "anime_minus_source": -2.13,
+        "anime_minus_source": -2.131,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -341,9 +341,9 @@
         "cat": "manga",
         "anime_mal_id": "2006",
         "anime_en": "Yu☆Gi☆Oh! (Movie)",
-        "source_cqi": 8.117,
+        "source_cqi": 8.118,
         "anime_cqi": 6.86,
-        "anime_minus_source": -1.257,
+        "anime_minus_source": -1.258,
         "status": "FINISHED",
         "confidence": "high"
       },
@@ -393,9 +393,9 @@
         "cat": "manga",
         "anime_mal_id": "2252",
         "anime_en": "Devilman",
-        "source_cqi": 8.285,
+        "source_cqi": 8.288,
         "anime_cqi": 7.197,
-        "anime_minus_source": -1.088,
+        "anime_minus_source": -1.091,
         "status": "FINISHED",
         "confidence": "high"
       },

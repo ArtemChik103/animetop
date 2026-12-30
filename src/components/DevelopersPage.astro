@@ -45,6 +45,7 @@ const endpoints = [
   { method: 'GET', path: '/api/v1/reading.csv', desc: 'Reading Edition flat UTF-8 CSV dataset (1,024 rows)' },
   { method: 'GET', path: '/api/v1/reading.parquet', desc: 'Reading Edition Apache Parquet dataset (DuckDB / Polars)' },
   { method: 'GET', path: '/api/v1/reading-bangumi-within-title.json', desc: 'Stratified n=60 Bangumi ZH within-title shift & Kruskal–Wallis audit' },
+  { method: 'GET', path: '/api/v1/reading-bangumi-impact.json', desc: 'Before-vs-after impact audit of +271 Bangumi scores in Reading Edition' },
   { method: 'GET', path: '/api/v1/retro-2026-final.json', desc: 'SHA-256 frozen End-of-Year 2026 Final Snapshot' },
   { method: 'GET', path: '/data/reading_lookup.json', desc: 'Deduplicated v2 Reading ID lookup (includes rx, am, mae)' },
   { method: 'GET', path: '/api/v1/reading-absa-calibration.json', desc: '5-fold CV Reading ABSA calibration audit (Qwen vs Gemini)' },

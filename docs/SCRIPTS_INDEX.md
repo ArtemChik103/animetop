@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **140** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **142** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (70)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (73)
 
 | Script | Purpose |
 | --- | --- |
@@ -35,6 +35,7 @@ Auto-generated index of **140** top-level Python scripts. Regenerate with `pytho
 | `build_userscript.py` | Single-source-of-truth generator: builds extension/animetop-honest-cqi.user.js |
 | `build_v127_science_reports.py` | Generate v1.27.0 scientific & analytics datasets: |
 | `build_winter_2027_v2.py` | Build a calibrated Winter 2027 v2 pre-season expectation forecast alongside the |
+| `build_year_2026_summary.py` | Generate docs/YEAR_2026_SUMMARY.md from the frozen 2026 Final Snapshot and retro_2026_report.json. |
 | `check_dist_links.py` | Fast internal link & asset integrity auditor across all built HTML pages in dist/. |
 | `dedup_filmarks_cache.py` | Deduplicate Filmarks cache entries sharing the exact same Filmarks URL (OVA/Special/Cour-2 collisions). |
 | `enrich_web_novels_deep.py` | Deep enrichment for Reading Edition web novels & prose novels via Shikimori /api/ranobe/{id} |
@@ -51,10 +52,12 @@ Auto-generated index of **140** top-level Python scripts. Regenerate with `pytho
 | `fetch_season_candidates.py` | Zero-touch seasonal candidate generator via AniList GraphQL. |
 | `fetch_winter_2027_live.py` | Read-only live checkpoint collector for Winter 2027 (starts 2027-01-15). |
 | `fetch_winter_2027_radar.py` | Fetch Winter 2027 upcoming anime slate from live AniList GraphQL (read-only, polite single batch) |
+| `freeze_retro_2026_final.py` | Freeze the official End-of-Year 2026 Final Snapshot (`public/data/retro_2026_final_snapshot.json`) |
 | `freeze_spring_2027_t0.py` | Freeze immutable Spring 2027 pre-season t=0 forecast from public/data/spring_2027_radar.json. |
 | `generate_og_cards.py` | Generate 1200x630 OpenGraph JPEG cards into dist/og/ (never bloats git). |
 | `generate_pr_summary.py` | Generate a concise Markdown diff summary for automated refresh-data.yml Pull Requests. |
 | `generate_svg_badges.py` | Generates compact, self-contained embeddable SVG badges (`public/badge/<mal_id>.svg`) |
+| `merge_reading_bangumi_scores.py` | Merge newly cached Bangumi scores from data/reading_raw_cache.json into reading_catalog.json without dropping  |
 | `package_extension.py` | Package extension/ into Chrome/Edge/Brave AND Firefox MV3 ZIP archives. |
 | `run_absa_disagreement_audit.py` | Detailed inter-model disagreement audit for blind 2-model 5D ABSA (Qwen vs Gemini 3.5 Flash Lite). |
 | `run_absa_weight_sweep.py` | 5-fold CV Pareto weight sweep for the blind 2-model ABSA blend: |
@@ -77,7 +80,7 @@ Auto-generated index of **140** top-level Python scripts. Regenerate with `pytho
 | `update_rank_snapshot.py` | Maintains data/rank_snapshot.json and emits public/data/rank_diff.json |
 | `verify_all_requirements.py` | — |
 
-## Audits, Reports & Charts (11)
+## Audits, Reports & Charts (12)
 
 | Script | Purpose |
 | --- | --- |
@@ -91,6 +94,7 @@ Auto-generated index of **140** top-level Python scripts. Regenerate with `pytho
 | `run_affine_absa_cv.py` | Honest 5-fold out-of-fold validation comparing Qwen-only vs raw mean vs mean-shift |
 | `run_all_audits.py` | Parallel DAG runner for the AnimeTop post-build audit & export suite. |
 | `run_bangumi_within_title_audit.py` | True WITHIN-TITLE calibration audit: Bangumi ZH comments ABSA vs MAL/AniList ABSA |
+| `run_reading_bangumi_impact_audit.py` | Audit the real before-vs-after impact of merging +271 Bangumi ratings into Reading Edition |
 | `verify_winter_2027_readiness.py` | Pre-flight readiness guard for Winter 2027 (starts 2027-01-15) and Spring 2027 pre-registered baselines. |
 
 ## Backfill, Scraping & LLM Pipelines (33)
@@ -131,7 +135,7 @@ Auto-generated index of **140** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (26)
+## Build, Packaging, Export & Utilities (24)
 
 | Script | Purpose |
 | --- | --- |
@@ -143,20 +147,18 @@ Auto-generated index of **140** top-level Python scripts. Regenerate with `pytho
 | `build_historical_reviews_cache.py` | Extract compact per-title MAL historical reviews cache from data/real_mal_reviews.parquet for active candidate |
 | `build_reading_absa_cache.py` | Blind 2-model ABSA pipeline for Reading Edition (manga, light novels, manhwa, manhua, web novels). |
 | `build_real_reviews_database.py` | Builds authentic data/full_aggregated_reviews.json using STRICTLY REAL MyAnimeList data. |
-| `build_year_2026_summary.py` | Generate docs/YEAR_2026_SUMMARY.md from the frozen 2026 Final Snapshot and retro_2026_report.json. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |
 | `extend_all_time_pool.py` | Extends data/candidates/candidates_all_time.json beyond 410 entries (toward 550+ verified |
 | `fix_rounded_mal_scores.py` | Fixes rounded AniList integer scores masquerading as mal_score in annual candidate pools |
 | `fix_unknown_studios.py` | Backfills missing / 'Unknown' anime studio metadata from authentic AniList GraphQL |
-| `freeze_retro_2026_final.py` | Freeze the official End-of-Year 2026 Final Snapshot (`public/data/retro_2026_final_snapshot.json`) |
 | `generate_scripts_index.py` | Generate docs/SCRIPTS_INDEX.md categorizing every script in scripts/. |
 | `generate_store_assets.py` | Generate Chrome Web Store / Firefox AMO branding assets into docs/store/: |
-| `merge_reading_bangumi_scores.py` | Merge newly cached Bangumi scores from data/reading_raw_cache.json into reading_catalog.json without dropping  |
 | `optimize_dist_posters.py` | Link active dist/posters/*.webp straight from committed public/posters/*.webp (zero re-encoding). |
 | `pilot_reading_bangumi_reviews.py` | Polite, bounded pilot probing Bangumi (api.bgm.tv / bgm.tv) for real reader comments |
 | `prepare_fall_posters.py` | — |
 | `rebuild_and_sanitize_candidate_pools.py` | Full Candidate Pool Sanitizer and Backfill Engine for AnimeTop. |
+| `recover_reading_1m_absa.py` | Targeted recovery pass for Reading Edition entries where absa_active_models == 1 |
 | `refresh_fall_2026_metadata.py` | Polite AniList metadata refresher for the active Fall 2026 season (and 2026 carryovers). |
 | `resolve_all_posters.py` | — |
 | `resolve_missing_data_anilist.py` | Fetches authentic 2026 seasonal anime catalogs and resolves all missing posters |

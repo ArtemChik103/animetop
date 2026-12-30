@@ -1,4 +1,4 @@
-"""Invariants for v1.50.0: 113/113 uniform Qwen+Gemini Bangumi ZH, non-destructive aspects_aligned, chart 09, Ext v2.17.0, catalog_lite poster omission, enricher_media refactor."""
+"""Invariants for v1.50.0: 113/113 uniform Qwen+Gemini Bangumi ZH, non-destructive aspects_aligned, chart 09, Ext v2.18.0, catalog_lite poster omission, enricher_media refactor."""
 
 from __future__ import annotations
 
@@ -30,12 +30,12 @@ def test_chart_09_extension_v217_and_notebook_v150() -> None:
     assert (ROOT / "docs" / "ZENODO_HF_CHECKLIST.md").exists()
 
     mf = json.loads((ROOT / "extension" / "manifest.json").read_text(encoding="utf-8"))
-    assert mf["version"] == "2.17.0"
+    assert mf["version"] == "2.18.0"
     rl = json.loads((ROOT / "public" / "data" / "reading_lookup.json").read_text(encoding="utf-8"))
     assert sum(1 for x in rl["items"] if x.get("ars") == "bgm") >= 110
 
     nb = (ROOT / "notebooks" / "reproduce_honest_cqi.ipynb").read_text(encoding="utf-8")
-    assert ("v1.50" in nb or "v1.52" in nb) and "within_title" in nb
+    assert ("v1.50" in nb or "v1.52" in nb or "v1.53" in nb) and "within_title" in nb
 
 
 def test_enricher_media_refactor_and_catalog_lite_poster_omission() -> None:

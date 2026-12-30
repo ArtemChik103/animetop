@@ -1,11 +1,18 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import Layout from '../layouts/Layout.astro';
 import AnimeShareButton from './AnimeShareButton.svelte';
 import AnimeDetailSections from './AnimeDetailSections.astro';
 import { resolvePosterUrl } from '../utils/imageFallback.js';
 import { getSimilarTitles } from '../utils/animeSimilar.js';
+import {
+  getAnimeVerLabel,
+  getDecayInfo,
+  getReadNextPicks,
+  getSourceWorkForAnime,
+  getStaffAndCreatorSlugs,
+  getStudioAdaptInfo,
+  slugifyCreator,
+} from '../utils/animeDetailData';
 
 interface Props {
   anime: any;
@@ -17,71 +24,14 @@ const isEn = lang === 'en';
 const lp = isEn ? '/en' : '';
 const numLocale = isEn ? 'en-US' : 'ru-RU';
 
-function slugifyCreator(name: string): string {
-  return String(name || '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
-
-const _gPkg = globalThis as any;
-if (!_gPkg.__animetopVerLabel) {
-  const pkgP = path.resolve('package.json');
-  const rawV = fs.existsSync(pkgP) ? String(JSON.parse(fs.readFileSync(pkgP, 'utf-8')).version || '1.34.0') : '1.34.0';
-  _gPkg.__animetopVerLabel = `v${rawV.split('.').slice(0, 2).join('.')}`;
-}
-const verLabel: string = _gPkg.__animetopVerLabel;
+const verLabel: string = getAnimeVerLabel();
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 const mid = String(anime.mal_id || anime.id);
 
-const _globalAny = globalThis as any;
-if (!_globalAny.__readingSourceByMal) {
-  const mp = new Map<string, any>();
-  const rPath = path.resolve('public/data/reading_catalog.json');
-  if (fs.existsSync(rPath)) {
-    try {
-      const rArr = JSON.parse(fs.readFileSync(rPath, 'utf-8'));
-      if (Array.isArray(rArr)) {
-        for (const r of rArr) {
-          const am = String(r?.anime_adaptation?.mal_id || '');
-          if (am && (!mp.has(am) || Number(r.cqi_rank ?? 0) > Number(mp.get(am).cqi_rank ?? 0))) {
-            mp.set(am, r);
-          }
-        }
-      }
-    } catch {
-      // ignore missing/invalid reading catalog
-    }
-  }
-  _globalAny.__readingSourceByMal = mp;
-  const rAllPath = path.resolve('public/data/reading_catalog.json');
-  _globalAny.__readingAllItems = fs.existsSync(rAllPath) ? JSON.parse(fs.readFileSync(rAllPath, 'utf-8')) : [];
-}
-const sourceWork = _globalAny.__readingSourceByMal.get(mid) || null;
-const _aGenres = new Set<string>(Array.isArray(anime.genres) ? anime.genres : []);
-if (!_globalAny.__decayByMal) {
-  const dp = path.resolve('public/data/rating_decay_report.json');
-  _globalAny.__decayByMal = fs.existsSync(dp) ? (JSON.parse(fs.readFileSync(dp, 'utf-8')).by_mal_id || {}) : {};
-}
-const decayInfo = (_globalAny.__decayByMal as Record<string, { drift: number; band: string }>)[mid] || null;
-if (!_globalAny.__studioAdaptByKey) {
-  const sp2 = path.resolve('public/data/studio_adaptation_index.json');
-  const sMap: Record<string, { n: number; uplift: number; name: string }> = {};
-  if (fs.existsSync(sp2)) {
-    const sDoc = JSON.parse(fs.readFileSync(sp2, 'utf-8'));
-    for (const row of (sDoc.studios_franchise_dedup || sDoc.studios || [])) {
-      sMap[String(row.name || '').toLowerCase()] = { n: Number(row.n || 0), uplift: Number(row.eb_uplift_vs_avg || 0), name: String(row.name || '') };
-    }
-  }
-  _globalAny.__studioAdaptByKey = sMap;
-}
-const studioAdapt = (_globalAny.__studioAdaptByKey as Record<string, { n: number; uplift: number; name: string }>)[String(anime.studio || '').trim().toLowerCase()] || null;
-const readNextPicks: Array<any> = ((_globalAny.__readingAllItems as Array<any>) || [])
-  .filter((r) => (!sourceWork || String(r.id) !== String(sourceWork.id)) && (r.genres || []).some((g: string) => _aGenres.has(g)))
-  .map((r) => ({ r, sc: (r.genres || []).filter((g: string) => _aGenres.has(g)).length * 2 + Number(r.cqi_rank ?? 0) * 0.25 + (r.anime_adaptation ? 0 : 0.4) }))
-  .sort((a, b) => b.sc - a.sc)
-  .slice(0, 3)
-  .map((x) => x.r);
+const sourceWork = getSourceWorkForAnime(mid);
+const decayInfo = getDecayInfo(mid);
+const studioAdapt = getStudioAdaptInfo(String(anime.studio || ''));
+const readNextPicks: Array<any> = getReadNextPicks(sourceWork, Array.isArray(anime.genres) ? anime.genres : []);
 
 const similarTitles: Array<any> = getSimilarTitles(mid, anime);
 const enTitle = String(anime.en || anime.title || mid);
@@ -98,36 +48,7 @@ const resolvedPoster = resolvePosterUrl(poster, basePrefix, import.meta.env.PROD
 const absolutePoster = resolvedPoster
   ? (resolvedPoster.startsWith('http') ? resolvedPoster : `${siteOrigin}${resolvedPoster}`)
   : undefined;
-if (!_globalAny.__staffCache) {
-  const sp = path.resolve('data/anilist_staff_cache.json');
-  _globalAny.__staffCache = fs.existsSync(sp) ? JSON.parse(fs.readFileSync(sp, 'utf-8')) : {};
-}
-if (!_globalAny.__creatorSlugs) {
-  const catP = path.resolve('public/data/catalog_index.json');
-  const catArr = fs.existsSync(catP) ? JSON.parse(fs.readFileSync(catP, 'utf-8')) : [];
-  const sMap = _globalAny.__staffCache as Record<string, { directors?: string[]; composers?: string[]; writers?: string[] }>;
-  const valid = new Set<string>();
-  for (const role of ['directors', 'composers', 'writers'] as const) {
-    const counts = new Map<string, number[]>();
-    for (const it of catArr) {
-      const st = sMap[String(it.mal_id || it.id || '')] || sMap[String(it.id || '')];
-      if (!st) continue;
-      for (const nm of st[role] || []) {
-        if (!counts.has(nm)) counts.set(nm, []);
-        counts.get(nm)!.push(Number(it.cqi_rank ?? it.cqi ?? 0));
-      }
-    }
-    Array.from(counts.entries())
-      .filter(([, arr]) => arr.length >= 2)
-      .map(([nm, arr]) => [nm, arr.reduce((a, b) => a + b, 0) / arr.length] as const)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 48)
-      .forEach(([nm]) => valid.add(slugifyCreator(nm)));
-  }
-  _globalAny.__creatorSlugs = valid;
-}
-const validCreatorSlugs = _globalAny.__creatorSlugs as Set<string>;
-const staffMap = _globalAny.__staffCache as Record<string, { directors?: string[]; composers?: string[]; writers?: string[] }>;
+const { staffMap, validCreatorSlugs } = getStaffAndCreatorSlugs();
 const staffInfo = staffMap[mid] || staffMap[String(anime.id || '')] || {};
 const franchiseKey = String(anime.sequel_info?.franchise_id || anime.sequel_info?.root_title || '').trim().toLowerCase();
 const comparePartner = similarTitles[0] ? String(similarTitles[0].mal_id || similarTitles[0].id || '') : '';

@@ -1614,7 +1614,7 @@
         "passion_adj": 0.121,
         "peak_adj": 0.1699,
         "niche_adj": -0.0031,
-        "curatorial_adj": 0.2389,
+        "curatorial_adj": 0.239,
         "curatorial_compression": -0.0489,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -1700,7 +1700,7 @@
     "rev_adj_raw": 0.1389,
     "rev_shrink_w": 1.0,
     "niche_adj": -0.0031,
-    "curatorial_adj": 0.2389,
+    "curatorial_adj": 0.239,
     "curatorial_compression": -0.0489,
     "edt": {
       "expectation_e": 8.48,
@@ -4278,7 +4278,7 @@
         "passion_adj": 0.0769,
         "peak_adj": 0.0819,
         "niche_adj": 0.0012,
-        "curatorial_adj": 0.1502,
+        "curatorial_adj": 0.1503,
         "curatorial_compression": -0.0098,
         "b_seq": 0.102,
         "cooling_drift": 0.0298,
@@ -4364,7 +4364,7 @@
     "rev_adj_raw": -0.0759,
     "rev_shrink_w": 1.0,
     "niche_adj": 0.0012,
-    "curatorial_adj": 0.1502,
+    "curatorial_adj": 0.1503,
     "curatorial_compression": -0.0098,
     "edt": {
       "expectation_e": 8.3,
@@ -8874,7 +8874,7 @@
         "passion_adj": 0.0722,
         "peak_adj": 0.1452,
         "niche_adj": 0.0027,
-        "curatorial_adj": 0.1962,
+        "curatorial_adj": 0.1963,
         "curatorial_compression": -0.0239,
         "b_seq": 0.128,
         "cooling_drift": 0.0205,
@@ -8960,7 +8960,7 @@
     "rev_adj_raw": -0.1044,
     "rev_shrink_w": 1.0,
     "niche_adj": 0.0027,
-    "curatorial_adj": 0.1962,
+    "curatorial_adj": 0.1963,
     "curatorial_compression": -0.0239,
     "edt": {
       "expectation_e": 8.19,
@@ -14896,7 +14896,7 @@
         "passion_adj": 0.1027,
         "peak_adj": 0.1651,
         "niche_adj": 0.02,
-        "curatorial_adj": 0.2389,
+        "curatorial_adj": 0.239,
         "curatorial_compression": -0.0489,
         "b_seq": 0.024,
         "cooling_drift": 0.0,
@@ -14982,7 +14982,7 @@
     "rev_adj_raw": 0.0021,
     "rev_shrink_w": 0.0013,
     "niche_adj": 0.02,
-    "curatorial_adj": 0.2389,
+    "curatorial_adj": 0.239,
     "curatorial_compression": -0.0489,
     "edt": {
       "expectation_e": 7.8,
@@ -15862,7 +15862,7 @@
         "peak_adj": 0.1987,
         "niche_adj": 0.0322,
         "curatorial_adj": 0.303,
-        "curatorial_compression": -0.0794,
+        "curatorial_compression": -0.0795,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.0,
@@ -16172,12 +16172,12 @@
         "count": 3
       }
     ],
-    "cqi": 8.192,
-    "cqi_rank": 8.141,
-    "cqi_lcb": 7.944,
+    "cqi": 8.193,
+    "cqi_rank": 8.142,
+    "cqi_lcb": 7.945,
     "ci_95": [
-      7.944,
-      8.44
+      7.945,
+      8.441
     ],
     "calibrated_base": 8.073,
     "rev_adj": 0.0001,
@@ -16186,7 +16186,7 @@
     "sigma_age": 0.1213,
     "se_total": 0.1265,
     "age_months": 5.0,
-    "delta": 0.022,
+    "delta": 0.023,
     "rev_score": 9.82,
     "cross_sigma": 1.401,
     "approval": 94.7,
@@ -16251,8 +16251,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.944,
-        8.44
+        7.945,
+        8.441
       ]
     },
     "cultural": {
@@ -16378,12 +16378,12 @@
     "peak_adj": 0.1052,
     "preset_scores": {
       "curator": {
-        "cqi": 8.192,
-        "cqi_rank": 8.141,
-        "delta": 0.022,
+        "cqi": 8.193,
+        "cqi_rank": 8.142,
+        "delta": 0.023,
         "ci_95": [
-          7.944,
-          8.44
+          7.945,
+          8.441
         ],
         "calibrated_base": 8.073,
         "west_share": 0.35,
@@ -16485,12 +16485,12 @@
     "curatorial_compression": -0.0179,
     "edt": {
       "expectation_e": 7.52,
-      "perceived_p": 8.192,
-      "disconfirmation_d": 0.672,
-      "disconfirmation_z": 1.481,
+      "perceived_p": 8.193,
+      "disconfirmation_d": 0.673,
+      "disconfirmation_z": 1.485,
       "edt_regime": "POSITIVE_DISCONFIRMATION",
       "edt_delta": 0.168,
-      "edt_score": 8.36,
+      "edt_score": 8.361,
       "status_badge": "Скрытый триумф (Топ-12% сверх ожиданий)",
       "delight_index": 0.68
     },
@@ -16507,7 +16507,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 8.17,
-      "final_cqi": 8.192,
+      "final_cqi": 8.193,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -16560,22 +16560,22 @@
         },
         {
           "feature": "Поправка на возраст / остывание",
-          "impact": -0.005,
-          "running_total": 8.192,
+          "impact": -0.004,
+          "running_total": 8.193,
           "type": "negative",
           "description": "Эмпирическое остывание нового релиза (возраст 5.0 мес.)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 8.192,
-          "running_total": 8.192,
+          "impact": 8.193,
+          "running_total": 8.193,
           "type": "total",
-          "description": "Честная точечная оценка качества: 8.192 (Ранг-скор: 8.141)"
+          "description": "Честная точечная оценка качества: 8.193 (Ранг-скор: 8.142)"
         }
       ]
     },
     "topology": {
-      "x": -62.53,
+      "x": -62.54,
       "y": 13.59,
       "z": -12.2,
       "cluster_id": "hidden_gems",
@@ -22745,7 +22745,7 @@
     "episodes_aired": 7,
     "episodes_total": 7,
     "status": "Finished Airing",
-    "studio": "Unknown Studio",
+    "studio": "Laftel",
     "genres": [
       "Comedy",
       "Romance",
@@ -28666,7 +28666,7 @@
         "passion_adj": 0.0399,
         "peak_adj": -0.0114,
         "niche_adj": 0.0009,
-        "curatorial_adj": 0.0293,
+        "curatorial_adj": 0.0294,
         "curatorial_compression": -0.0001,
         "b_seq": 0.07,
         "cooling_drift": 0.0,
@@ -28752,7 +28752,7 @@
     "rev_adj_raw": -0.127,
     "rev_shrink_w": 0.3177,
     "niche_adj": 0.0009,
-    "curatorial_adj": 0.0293,
+    "curatorial_adj": 0.0294,
     "curatorial_compression": -0.0001,
     "edt": {
       "expectation_e": 8.06,
@@ -30116,8 +30116,8 @@
         "passion_adj": 0.115,
         "peak_adj": 0.0049,
         "niche_adj": -0.0027,
-        "curatorial_adj": 0.1142,
-        "curatorial_compression": -0.0029,
+        "curatorial_adj": 0.1143,
+        "curatorial_compression": -0.003,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
         "sigma_age": 0.1482,
@@ -32550,7 +32550,7 @@
         "passion_adj": 0.0722,
         "peak_adj": 0.0959,
         "niche_adj": -0.0035,
-        "curatorial_adj": 0.1566,
+        "curatorial_adj": 0.1567,
         "curatorial_compression": -0.0079,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -34686,7 +34686,7 @@
         "passion_adj": 0.0249,
         "peak_adj": -0.0475,
         "niche_adj": -0.0004,
-        "curatorial_adj": -0.023,
+        "curatorial_adj": -0.0229,
         "curatorial_compression": 0.0,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -34772,7 +34772,7 @@
     "rev_adj_raw": 0.0381,
     "rev_shrink_w": 0.0004,
     "niche_adj": -0.0004,
-    "curatorial_adj": -0.023,
+    "curatorial_adj": -0.0229,
     "curatorial_compression": 0.0,
     "edt": {
       "expectation_e": 7.62,
@@ -39147,7 +39147,7 @@
         "passion_adj": 0.1038,
         "peak_adj": -0.0428,
         "niche_adj": -0.0,
-        "curatorial_adj": 0.0605,
+        "curatorial_adj": 0.0606,
         "curatorial_compression": -0.0004,
         "b_seq": 0.0,
         "cooling_drift": 0.0,
@@ -40891,12 +40891,12 @@
         "count": 22
       }
     ],
-    "cqi": 7.487,
-    "cqi_rank": 7.428,
-    "cqi_lcb": 7.196,
+    "cqi": 7.488,
+    "cqi_rank": 7.429,
+    "cqi_lcb": 7.197,
     "ci_95": [
-      7.196,
-      7.778
+      7.197,
+      7.779
     ],
     "calibrated_base": 7.46,
     "rev_adj": -0.0036,
@@ -40905,7 +40905,7 @@
     "sigma_age": 0.1482,
     "se_total": 0.1484,
     "age_months": 3.0,
-    "delta": 0.017,
+    "delta": 0.018,
     "rev_score": 7.214,
     "cross_sigma": 1.391,
     "approval": 85.7,
@@ -40970,8 +40970,8 @@
       "empirical_coverage": 1.0,
       "method": "in_sample_residual_quantile",
       "parametric_ci_95": [
-        7.196,
-        7.778
+        7.197,
+        7.779
       ]
     },
     "cultural": {
@@ -41098,12 +41098,12 @@
     "peak_adj": -0.0419,
     "preset_scores": {
       "curator": {
-        "cqi": 7.487,
-        "cqi_rank": 7.428,
-        "delta": 0.017,
+        "cqi": 7.488,
+        "cqi_rank": 7.429,
+        "delta": 0.018,
         "ci_95": [
-          7.196,
-          7.778
+          7.197,
+          7.779
         ],
         "calibrated_base": 7.46,
         "west_share": 0.35,
@@ -41205,12 +41205,12 @@
     "curatorial_compression": -0.0001,
     "edt": {
       "expectation_e": 7.84,
-      "perceived_p": 7.487,
-      "disconfirmation_d": -0.353,
-      "disconfirmation_z": -1.712,
+      "perceived_p": 7.488,
+      "disconfirmation_d": -0.352,
+      "disconfirmation_z": -1.709,
       "edt_regime": "CONFIRMATION",
       "edt_delta": 0.0,
-      "edt_score": 7.487,
+      "edt_score": 7.488,
       "status_badge": "Соответствует ожиданиям",
       "delight_index": 0.5
     },
@@ -41227,7 +41227,7 @@
     "gem_bonus": 0.0,
     "shap": {
       "base_value": 7.47,
-      "final_cqi": 7.487,
+      "final_cqi": 7.488,
       "waterfall_steps": [
         {
           "feature": "Исходный рейтинг MAL",
@@ -41266,22 +41266,22 @@
         },
         {
           "feature": "Лифт нишевых шедевров (Δ_niche, центр.)",
-          "impact": -0.004,
-          "running_total": 7.487,
+          "impact": -0.003,
+          "running_total": 7.488,
           "type": "negative",
           "description": "Центрированный нишевый вклад относительно глобальной аудитории (корень: 46,322)"
         },
         {
           "feature": "Итоговый CQI",
-          "impact": 7.487,
-          "running_total": 7.487,
+          "impact": 7.488,
+          "running_total": 7.488,
           "type": "total",
-          "description": "Честная точечная оценка качества: 7.487 (Ранг-скор: 7.428)"
+          "description": "Честная точечная оценка качества: 7.488 (Ранг-скор: 7.429)"
         }
       ]
     },
     "topology": {
-      "x": -48.59,
+      "x": -48.6,
       "y": -7.97,
       "z": -10.96,
       "cluster_id": "evergreen_comfort",

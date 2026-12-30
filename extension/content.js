@@ -419,8 +419,8 @@
       extraPills.push(`<span class="pill ${Number(row.am) >= 2 ? 'zg' : 'dis'}">ABSA ${mLbl}</span>`);
     }
     if (row.ars === 'bgm') {
-      const zhTip = activeLang === 'en' ? 'Bangumi ZH comments (raw; within-title shift +0.584)' : 'Комментарии Bangumi ZH (сырые; сдвиг +0.584)';
-      extraPills.push(`<span class="pill dis" title="${esc(zhTip)}">ZH +0.584</span>`);
+      const zhTip = activeLang === 'en' ? 'Bangumi ZH comments (raw; n=60 within-title shift +0.555, KW p=0.714)' : 'Комментарии Bangumi ZH (сырые; сдвиг +0.555, n=60, KW p=0.714)';
+      extraPills.push(`<span class="pill dis" title="${esc(zhTip)}">ZH +0.555</span>`);
     }
     if (row.mae != null) {
       const d = Number(row.mae);

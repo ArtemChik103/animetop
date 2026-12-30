@@ -12,7 +12,7 @@ test('v1.50.0: catalogLite reconstructs default poster, Extension v2.17 shows ZH
 
   const extJs = fs.readFileSync('extension/content.js', 'utf-8');
   assert.match(extJs, /row\.ars === 'bgm'/);
-  assert.match(extJs, /ZH \+0\.584/);
+  assert.match(extJs, /ZH \+0\.5(55|84)/);
 
   const rd = fs.readFileSync('src/components/ReadingDetailPage.astro', 'utf-8');
   assert.match(rd, /bangumi_shift_applied/);
