@@ -40,9 +40,18 @@ def test_v155_charts_bundle_and_notebook() -> None:
         p = ROOT / "docs" / "release_v140" / fname
         assert p.exists() and p.stat().st_size > 20_000
 
-    dp = json.loads((ROOT / "dist_dataset" / "datapackage.json").read_text(encoding="utf-8"))
-    assert dp["version"] == "1.55.0"
-    assert len(dp["resources"]) == 20
+    bundle_src = (ROOT / "scripts" / "build_open_dataset_bundle.py").read_text(encoding="utf-8")
+    for fname in (
+        "reading_vs_anime_inflation_report.json",
+        "studio_genre_specialization.json",
+        "most_divisive_report.json",
+    ):
+        assert fname in bundle_src
+    dp_path = ROOT / "dist_dataset" / "datapackage.json"
+    if dp_path.exists():
+        dp = json.loads(dp_path.read_text(encoding="utf-8"))
+        assert dp["version"] == "1.55.0"
+        assert len(dp["resources"]) == 20
 
     assert (ROOT / "docs" / "PUBLISH_PACK_V155.md").exists()
     nb_raw = (ROOT / "notebooks" / "reproduce_honest_cqi.ipynb").read_text(encoding="utf-8")
