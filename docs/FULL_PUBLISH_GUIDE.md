@@ -34,7 +34,7 @@
 4. Заполните поля (они же лежат в `.zenodo.json`):
    - **Resource type:** Dataset
    - **Title:** `AnimeTop — Honest CQI: Cross-Platform Anime & Reading Quality Audit (1960–2026)`
-   - **Creators:** `ArtemChik103` (или ваше имя)
+   - **Creators:** `pechkurofff` (`Independent researcher`)
    - **License:** Creative Commons Attribution 4.0 International (`CC-BY-4.0`)
    - **Keywords:** `anime`, `manga`, `recommendation-systems`, `debiasing`, `empirical-bayes`, `llm-absa`, `cross-cultural-ratings`
    - **Description:**
