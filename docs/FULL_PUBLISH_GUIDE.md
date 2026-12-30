@@ -6,7 +6,7 @@
 - **Релиз со всеми архивами:** https://github.com/ArtemChik103/animetop/releases/latest
 - **Датасет (`dist_dataset/`):** 20 файлов, 6.02 МБ, лицензия CC-BY-4.0, DOI: https://doi.org/10.5281/zenodo.25789759, Hugging Face: https://huggingface.co/datasets/pechkurofff/animetop-honest-cqi
 - **Расширение (`v2.18.0`):** `animetop-extension-v2.18.0.zip` и `animetop-extension-firefox-v2.18.0.zip` в корне репозитория
-- **Юзерскрипт:** `extension/animetop-honest-cqi.user.js`
+- **Юзерскрипт:** `extension/animetop-honest-cqi.user.js` · Greasy Fork: https://greasyfork.org/ru/scripts/613818-animetop-honest-cqi-overlay
 - **Графика для магазинов:** `docs/store/`
 - **Графики для статей (12 штук, 1200×675):** `docs/release_v140/`
 
