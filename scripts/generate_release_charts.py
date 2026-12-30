@@ -37,7 +37,7 @@ def _base_canvas(tag: str, title: str, subtitle: str, accent: tuple[int, int, in
         t_font = _font(t_size, True)
     draw.text((64, 98), title, font=t_font, fill=(248, 250, 252))
     draw.text((64, 152), subtitle, font=_font(22), fill=(148, 163, 184))
-    draw.text((64, 608), "AnimeTop Honest CQI v1.50  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
+    draw.text((64, 608), "AnimeTop Honest CQI v1.51  •  artemchik103.github.io/animetop", font=_font(16), fill=(100, 116, 139))
     return img, draw
 
 
@@ -415,7 +415,8 @@ def build_bangumi_within_title_chart() -> None:
         draw.text((bx + 14, 530), f"{mv:.3f}", font=_font(24, True), fill=mc)
 
     # Right panel: By-category within-title shifts
-    draw.text((648, 212), "Within-Title Shift by Format (n=8 each)", font=_font(20, True), fill=(226, 232, 240))
+    per_cat_n = next(iter((wt.get("by_category_shift") or {}).values()), {}).get("n", 8)
+    draw.text((648, 212), f"Within-Title Shift by Format (n={per_cat_n} each)", font=_font(20, True), fill=(226, 232, 240))
     cats = wt.get("by_category_shift") or {}
     rx_zero = 1090
     draw.line([(rx_zero, 250), (rx_zero, 540)], fill=(100, 116, 139), width=2)
@@ -431,7 +432,9 @@ def build_bangumi_within_title_chart() -> None:
         draw.text((648, y + 6), ck.replace("_", " ").title(), font=_font(18), fill=(226, 232, 240))
         draw.rounded_rectangle([rx_zero - bw, y, rx_zero, y + 32], radius=6, fill=col)
         draw.text((rx_zero - bw - 74, y + 5), f"{val:+.3f}", font=_font(17, True), fill=col)
-    draw.text((64, 580), f"External validity (n={aud['external_validity']['n_vs_bgm_score']}): ρ vs Bangumi = {aud['external_validity']['spearman_vs_bgm_score']:.3f}  •  ρ(Q,G) = {aud['inter_model_2m']['spearman_rho']:.3f}  •  All-pool ρ vs ref: 0.384 raw vs 0.339 aligned", font=_font(14), fill=(148, 163, 184))
+    kw = wt.get("kruskal_wallis_by_category") or {}
+    kw_txt = f"  •  KW H={kw['h_statistic']:.2f}, p={kw['p_value']:.3f}" if kw.get("p_value") is not None else ""
+    draw.text((64, 580), f"External ρ vs BGM = {aud['external_validity']['spearman_vs_bgm_score']:.3f}  •  ρ(Q,G) = {aud['inter_model_2m']['spearman_rho']:.3f}{kw_txt}  •  All-pool: raw vs shifted", font=_font(14), fill=(148, 163, 184))
     img.save(OUT_DIR / "09_bangumi_within_title_shift.png", optimize=True)
 
 

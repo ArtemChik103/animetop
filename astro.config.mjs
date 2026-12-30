@@ -377,6 +377,7 @@ function optimizeDistAssets() {
                   reading_creators: `${urlBase}/api/v1/reading-creators.json`,
                   adaptation_paradox: `${urlBase}/api/v1/adaptation-paradox.json`,
                   retro_2026: `${urlBase}/api/v1/retro-2026.json`,
+                  retro_2026_final: `${urlBase}/api/v1/retro-2026-final.json`,
                   mal_sort_bias: `${urlBase}/api/v1/mal-sort-bias.json`,
                   reading_absa_calibration: `${urlBase}/api/v1/reading-absa-calibration.json`,
                   reading_reaction_weights: `${urlBase}/api/v1/reading-reaction-weights.json`,
@@ -465,6 +466,7 @@ function optimizeDistAssets() {
             ['adaptation_2027_eval_report.json', 'adaptation-2027-eval.json'],
             ['reading_bangumi_absa_audit.json', 'reading-bangumi-absa-audit.json'],
             ['reading_bangumi_within_title_audit.json', 'reading-bangumi-within-title.json'],
+            ['retro_2026_final_snapshot.json', 'retro-2026-final.json'],
             ['reaction_cqi_ablation_report.json', 'reaction-cqi-ablation.json'],
             ['reading_absa_cross_corpus_calibration.json', 'reading-cross-corpus-calibration.json'],
           ]) {
@@ -562,6 +564,7 @@ function optimizeDistAssets() {
               '/api/v1/reading-cross-corpus-calibration.json': { get: { summary: '5-fold CV calibration audit removing the -1.164 raw cross-corpus shift between Reading and Anime ABSA', responses: { '200': { description: 'JSON cross-corpus calibration report' } } } },
               '/api/v1/reading-bangumi-absa-audit.json': { get: { summary: 'Blind 2-model ABSA audit of Reading entries backed by real Bangumi ZH reader comments', responses: { '200': { description: 'JSON Bangumi ZH ABSA audit' } } } },
               '/api/v1/reading-bangumi-within-title.json': { get: { summary: 'Stratified within-title shift calibration (Bangumi ZH ABSA vs MAL/AniList ABSA on the exact same titles with 95% bootstrap CI and 5-fold CV)', responses: { '200': { description: 'JSON within-title Bangumi calibration audit' } } } },
+              '/api/v1/retro-2026-final.json': { get: { summary: 'SHA-256 frozen End-of-Year 2026 Final Snapshot', responses: { '200': { description: 'JSON frozen 2026 snapshot' } } } },
               '/api/v1/spring-2027-audit.json': { get: { summary: 'Non-destructive studio & prequel audit companion to immutable Spring 2027 t0 forecast', responses: { '200': { description: 'JSON Spring 2027 audit' } } } },
               '/api/v1/ranking-sensitivity.json': { get: { summary: 'Pairwise Top-100 overlap, Jaccard & Spearman rho across 6 ranking lenses', responses: { '200': { description: 'JSON ranking sensitivity matrix' } } } },
               '/api/v1/absa-arbitration-list.json': { get: { summary: 'Enriched list of all 308 3-model blind arbitrated disputes', responses: { '200': { description: 'JSON arbitration disputes list' } } } },

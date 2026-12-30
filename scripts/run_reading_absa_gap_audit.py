@@ -336,7 +336,7 @@ def main() -> None:
             "raw_spearman_vs_ref_all": round(float(_spr(raw_ref_x, ref_sc_y).statistic), 4) if len(raw_ref_x) >= 20 else None,
             "aligned_spearman_vs_ref_all": round(float(_spr(aln_ref_x, ref_sc_y).statistic), 4) if len(aln_ref_x) >= 20 else None,
             "bgm_subset_rho_vs_bgm_score": round(float(_spr(raw_all_means, bgm_sc_y).statistic), 4) if len(bgm_sc_y) >= 10 else None,
-            "note": "Raw blind aspects are preserved untouched; aspects_aligned applies the validated 40-title within-title shift (+0.584) strictly to Bangumi ZH entries.",
+            "note": f"Raw blind aspects are preserved untouched; aspects_aligned applies the validated within-title shift (+{wt_shift:.3f}) strictly to Bangumi ZH entries.",
         }
 
     inter_model = _compute_inter_model(r_absa)

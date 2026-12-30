@@ -1,6 +1,6 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **137** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **138** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
 ## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (70)
 
@@ -131,7 +131,7 @@ Auto-generated index of **137** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (23)
+## Build, Packaging, Export & Utilities (24)
 
 | Script | Purpose |
 | --- | --- |
@@ -148,6 +148,7 @@ Auto-generated index of **137** top-level Python scripts. Regenerate with `pytho
 | `extend_all_time_pool.py` | Extends data/candidates/candidates_all_time.json beyond 410 entries (toward 550+ verified |
 | `fix_rounded_mal_scores.py` | Fixes rounded AniList integer scores masquerading as mal_score in annual candidate pools |
 | `fix_unknown_studios.py` | Backfills missing / 'Unknown' anime studio metadata from authentic AniList GraphQL |
+| `freeze_retro_2026_final.py` | Freeze the official End-of-Year 2026 Final Snapshot (`public/data/retro_2026_final_snapshot.json`) |
 | `generate_scripts_index.py` | Generate docs/SCRIPTS_INDEX.md categorizing every script in scripts/. |
 | `generate_store_assets.py` | Generate Chrome Web Store / Firefox AMO branding assets into docs/store/: |
 | `optimize_dist_posters.py` | Link active dist/posters/*.webp straight from committed public/posters/*.webp (zero re-encoding). |

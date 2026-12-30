@@ -1,62 +1,160 @@
 {
   "schema": "reading_bangumi_within_title_audit_v1",
-  "n_pairs": 40,
+  "n_pairs": 60,
   "stopped_reason": "completed",
-  "within_title_shift_bgm_minus_mal_al": -0.584,
+  "within_title_shift_bgm_minus_mal_al": -0.555,
   "ci95_shift": [
-    -0.826,
-    -0.332
+    -0.78,
+    -0.331
   ],
-  "spearman_bgm_vs_mal_al_absa": 0.5414,
-  "spearman_bgm_absa_vs_bgm_score": 0.6034,
+  "spearman_bgm_vs_mal_al_absa": 0.5626,
+  "spearman_bgm_absa_vs_bgm_score": 0.668,
   "oof_mae": {
-    "raw": 0.802,
-    "mean_shift": 0.646,
-    "affine": 0.626
+    "raw": 0.85,
+    "mean_shift": 0.723,
+    "affine": 0.686
   },
   "by_axis_shift": {
     "plot": {
-      "n": 40,
-      "mean_shift": -0.624
+      "n": 60,
+      "mean_shift": -0.616
     },
     "art": {
-      "n": 17,
-      "mean_shift": -0.6
+      "n": 27,
+      "mean_shift": -0.474
     },
     "worldbuilding": {
-      "n": 28,
-      "mean_shift": -0.559
+      "n": 41,
+      "mean_shift": -0.478
     },
     "characters": {
-      "n": 40,
-      "mean_shift": -0.539
+      "n": 59,
+      "mean_shift": -0.451
     },
     "pacing": {
-      "n": 34,
-      "mean_shift": -0.501
+      "n": 50,
+      "mean_shift": -0.548
     }
   },
   "by_category_shift": {
     "manga": {
-      "n": 8,
-      "mean_shift": -0.707
+      "n": 12,
+      "mean_shift": -0.472
     },
     "light_novel": {
-      "n": 8,
-      "mean_shift": -0.75
+      "n": 12,
+      "mean_shift": -0.766
     },
     "manhwa": {
-      "n": 8,
-      "mean_shift": -0.281
+      "n": 12,
+      "mean_shift": -0.505
     },
     "manhua": {
-      "n": 8,
-      "mean_shift": -0.745
+      "n": 12,
+      "mean_shift": -0.842
     },
     "web_novel": {
-      "n": 8,
-      "mean_shift": -0.435
+      "n": 12,
+      "mean_shift": -0.188
     }
+  },
+  "kruskal_wallis_by_category": {
+    "h_statistic": 2.1171,
+    "p_value": 0.7142,
+    "significant_p05": false,
+    "verdict": "GLOBAL_SHIFT_CONSISTENT",
+    "pairwise_bootstrap_ci95": [
+      {
+        "pair": "manga_minus_light_novel",
+        "diff": 0.294,
+        "ci95": [
+          -0.187,
+          0.784
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "manga_minus_manhwa",
+        "diff": 0.033,
+        "ci95": [
+          -0.553,
+          0.548
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "manga_minus_manhua",
+        "diff": 0.37,
+        "ci95": [
+          -0.388,
+          1.089
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "manga_minus_web_novel",
+        "diff": -0.284,
+        "ci95": [
+          -1.022,
+          0.505
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "light_novel_minus_manhwa",
+        "diff": -0.261,
+        "ci95": [
+          -0.838,
+          0.284
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "light_novel_minus_manhua",
+        "diff": 0.076,
+        "ci95": [
+          -0.679,
+          0.853
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "light_novel_minus_web_novel",
+        "diff": -0.578,
+        "ci95": [
+          -1.344,
+          0.122
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "manhwa_minus_manhua",
+        "diff": 0.337,
+        "ci95": [
+          -0.445,
+          1.105
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "manhwa_minus_web_novel",
+        "diff": -0.317,
+        "ci95": [
+          -1.106,
+          0.394
+        ],
+        "excludes_zero": false
+      },
+      {
+        "pair": "manhua_minus_web_novel",
+        "diff": -0.654,
+        "ci95": [
+          -1.548,
+          0.278
+        ],
+        "excludes_zero": false
+      }
+    ]
   },
   "recommendation": "APPLY_SHIFT_ALIGNMENT",
   "pairs": [
@@ -133,6 +231,42 @@
       "bgm_score": 8.2
     },
     {
+      "id": "86218",
+      "cat": "manga",
+      "en": "Bloom Into You",
+      "bgm_absa": 9.033,
+      "mal_al_absa": 9.125,
+      "diff_bgm_minus_mal": -0.092,
+      "bgm_score": 8.6
+    },
+    {
+      "id": "86082",
+      "cat": "manga",
+      "en": "Delicious in Dungeon",
+      "bgm_absa": 8.78,
+      "mal_al_absa": 8.85,
+      "diff_bgm_minus_mal": -0.07,
+      "bgm_score": 8.5
+    },
+    {
+      "id": "30013",
+      "cat": "manga",
+      "en": "One Piece",
+      "bgm_absa": 9.0,
+      "mal_al_absa": 8.3,
+      "diff_bgm_minus_mal": 0.7,
+      "bgm_score": 8.8
+    },
+    {
+      "id": "87395",
+      "cat": "manga",
+      "en": "Grand Blue Dreaming",
+      "bgm_absa": 8.45,
+      "mal_al_absa": 9.0,
+      "diff_bgm_minus_mal": -0.55,
+      "bgm_score": 8.6
+    },
+    {
       "id": "85470",
       "cat": "light_novel",
       "en": "Mushoku Tensei: Jobless Reincarnation",
@@ -205,6 +339,42 @@
       "bgm_score": 6.9
     },
     {
+      "id": "51479",
+      "cat": "light_novel",
+      "en": "Sword Art Online",
+      "bgm_absa": 7.75,
+      "mal_al_absa": 10.0,
+      "diff_bgm_minus_mal": -2.25,
+      "bgm_score": 7.2
+    },
+    {
+      "id": "94970",
+      "cat": "light_novel",
+      "en": "Classroom of the Elite",
+      "bgm_absa": 7.5,
+      "mal_al_absa": 7.5,
+      "diff_bgm_minus_mal": 0.0,
+      "bgm_score": 6.9
+    },
+    {
+      "id": "46816",
+      "cat": "light_novel",
+      "en": "Durarara!!",
+      "bgm_absa": 7.162,
+      "mal_al_absa": 7.5,
+      "diff_bgm_minus_mal": -0.338,
+      "bgm_score": 8.2
+    },
+    {
+      "id": "78399",
+      "cat": "light_novel",
+      "en": "No Game No Life",
+      "bgm_absa": 7.45,
+      "mal_al_absa": 8.062,
+      "diff_bgm_minus_mal": -0.612,
+      "bgm_score": 7.9
+    },
+    {
       "id": "105398",
       "cat": "manhwa",
       "en": "Solo Leveling",
@@ -274,6 +444,42 @@
       "bgm_absa": 7.38,
       "mal_al_absa": 6.5,
       "diff_bgm_minus_mal": 0.88,
+      "bgm_score": 6.8
+    },
+    {
+      "id": "107521",
+      "cat": "manhwa",
+      "en": "Who Made Me a Princess",
+      "bgm_absa": 6.92,
+      "mal_al_absa": 8.1,
+      "diff_bgm_minus_mal": -1.18,
+      "bgm_score": 7.2
+    },
+    {
+      "id": "188781",
+      "cat": "manhwa",
+      "en": "Ctrl+Alt+Resign",
+      "bgm_absa": 7.98,
+      "mal_al_absa": 7.688,
+      "diff_bgm_minus_mal": 0.292,
+      "bgm_score": 7.4
+    },
+    {
+      "id": "139640",
+      "cat": "manhwa",
+      "en": "Like Mother, Like Daughter",
+      "bgm_absa": 8.05,
+      "mal_al_absa": 9.375,
+      "diff_bgm_minus_mal": -1.325,
+      "bgm_score": 7.7
+    },
+    {
+      "id": "128963",
+      "cat": "manhwa",
+      "en": "Surviving Romance",
+      "bgm_absa": 7.4,
+      "mal_al_absa": 9.0,
+      "diff_bgm_minus_mal": -1.6,
       "bgm_score": 6.8
     },
     {
@@ -349,6 +555,42 @@
       "bgm_score": 6.7
     },
     {
+      "id": "102196",
+      "cat": "manhua",
+      "en": "Xi Xing Ji",
+      "bgm_absa": 6.7,
+      "mal_al_absa": 8.45,
+      "diff_bgm_minus_mal": -1.75,
+      "bgm_score": 7.4
+    },
+    {
+      "id": "120288",
+      "cat": "manhua",
+      "en": "Spare Me, Great Lord!",
+      "bgm_absa": 6.6,
+      "mal_al_absa": 5.2,
+      "diff_bgm_minus_mal": 1.4,
+      "bgm_score": 6.1
+    },
+    {
+      "id": "111485",
+      "cat": "manhua",
+      "en": "Song of the Sky Pacers",
+      "bgm_absa": 7.25,
+      "mal_al_absa": 8.15,
+      "diff_bgm_minus_mal": -0.9,
+      "bgm_score": 7.2
+    },
+    {
+      "id": "86558",
+      "cat": "manhua",
+      "en": "Soul Land 2: The Unrivaled Tang Sect",
+      "bgm_absa": 5.1,
+      "mal_al_absa": 8.0,
+      "diff_bgm_minus_mal": -2.9,
+      "bgm_score": 5.1
+    },
+    {
       "id": "wn_116479",
       "cat": "web_novel",
       "en": "Shinsekai yori",
@@ -419,6 +661,42 @@
       "mal_al_absa": 6.562,
       "diff_bgm_minus_mal": 0.904,
       "bgm_score": 7.7
+    },
+    {
+      "id": "wn_119167",
+      "cat": "web_novel",
+      "en": "Doupo Cangqiong",
+      "bgm_absa": 7.875,
+      "mal_al_absa": 7.083,
+      "diff_bgm_minus_mal": 0.792,
+      "bgm_score": 6.4
+    },
+    {
+      "id": "wn_120616",
+      "cat": "web_novel",
+      "en": "Urasekai Picnic",
+      "bgm_absa": 8.0,
+      "mal_al_absa": 8.312,
+      "diff_bgm_minus_mal": -0.312,
+      "bgm_score": 7.7
+    },
+    {
+      "id": "wn_113830",
+      "cat": "web_novel",
+      "en": "Hibike! Euphonium",
+      "bgm_absa": 6.7,
+      "mal_al_absa": 7.25,
+      "diff_bgm_minus_mal": -0.55,
+      "bgm_score": 7.2
+    },
+    {
+      "id": "wn_118243",
+      "cat": "web_novel",
+      "en": "Another: Episode S",
+      "bgm_absa": 6.625,
+      "mal_al_absa": 5.333,
+      "diff_bgm_minus_mal": 1.292,
+      "bgm_score": 6.0
     }
   ]
 }

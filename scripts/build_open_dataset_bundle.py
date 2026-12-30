@@ -31,7 +31,8 @@ ARTIFACTS = [
     ("conformal_calibration_report.json", "Conformal prediction interval calibration"),
     ("adaptation_2027_predictions_t0.json", "SHA-256 frozen Winter/Spring 2027 adaptation forecast"),
     ("reading_bangumi_absa_audit.json", "Blind 2-model ABSA audit of Bangumi ZH Reading comments"),
-    ("reading_bangumi_within_title_audit.json", "Stratified 40-title within-title shift calibration (Bangumi ZH vs MAL/AniList ABSA)"),
+    ("reading_bangumi_within_title_audit.json", "Stratified within-title shift calibration & Kruskal-Wallis format audit"),
+    ("retro_2026_final_snapshot.json", "SHA-256 frozen End-of-Year 2026 Final Snapshot"),
 ]
 
 

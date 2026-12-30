@@ -1,0 +1,59 @@
+name: Release Open Dataset
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing git tag to attach dataset bundle to (optional)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  bundle-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Build Open Dataset bundle & tarball
+        env:
+          REL_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          python scripts/build_open_dataset_bundle.py
+          tar -czf "animetop-dataset-${REL_TAG}.tar.gz" -C dist_dataset .
+          cp dist_dataset/SHA256SUMS.txt "SHA256SUMS-${REL_TAG}.txt"
+          cp dist_dataset/datapackage.json "datapackage-${REL_TAG}.json"
+          ls -lh "animetop-dataset-${REL_TAG}.tar.gz" "SHA256SUMS-${REL_TAG}.txt" "datapackage-${REL_TAG}.json"
+
+      - name: Upload dataset workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: animetop-dataset
+          path: |
+            animetop-dataset-*.tar.gz
+            SHA256SUMS-*.txt
+            datapackage-*.json
+
+      - name: Attach dataset bundle to GitHub Release (on v* tag push)
+        if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REL_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$REL_TAG" >/dev/null 2>&1; then
+            gh release upload "$REL_TAG" "animetop-dataset-${REL_TAG}.tar.gz" "SHA256SUMS-${REL_TAG}.txt" "datapackage-${REL_TAG}.json" --clobber
+          else
+            gh release create "$REL_TAG" "animetop-dataset-${REL_TAG}.tar.gz" "SHA256SUMS-${REL_TAG}.txt" "datapackage-${REL_TAG}.json" \
+              --title "AnimeTop $REL_TAG" \
+              --notes "Open dataset bundle (Parquet/CSV/JSON audits, CC-BY-4.0) with SHA-256 checksums and Frictionless datapackage.json." \
+              --generate-notes
+          fi

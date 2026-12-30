@@ -178,6 +178,14 @@
               </div>
             {/if}
           </div>
+          {#if bangumiWithinTitle?.kruskal_wallis_by_category?.p_value != null}
+            {@const kw = bangumiWithinTitle.kruskal_wallis_by_category}
+            <p class="text-[10px] font-mono text-cyan-200/90 border-t border-amber-800/40 pt-2">
+              {isEn
+                ? `Format heterogeneity (Kruskal–Wallis across 5 formats): H=${kw.h_statistic}, p=${kw.p_value} → ${kw.significant_p05 ? 'format-specific shifts differ significantly' : 'consistent with one global shift'}.`
+                : `Различия между 5 форматами (Kruskal–Wallis): H=${kw.h_statistic}, p=${kw.p_value} → ${kw.significant_p05 ? 'сдвиги статистически различаются' : 'согласуются с единым глобальным сдвигом'}.`}
+            </p>
+          {/if}
           {#if bangumiAlignment?.raw_spearman_vs_ref_all != null}
             <p class="text-[10px] font-mono text-amber-200/85 border-t border-amber-800/40 pt-2">
               {isEn

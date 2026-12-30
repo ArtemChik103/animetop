@@ -267,6 +267,48 @@ def main() -> None:
             aff_err.append(abs((icpt + slp * x) - y))
 
     bgm_pairs = [(p["bgm_absa"], p["bgm_score"]) for p in pairs if p["bgm_score"] is not None]
+    # Format heterogeneity test: Kruskal-Wallis across the 5 categories + pairwise bootstrap CI
+    cat_order = ("manga", "light_novel", "manhwa", "manhua", "web_novel")
+    cat_groups = {
+        c: [p["diff_bgm_minus_mal"] for p in pairs if p["cat"] == c]
+        for c in cat_order
+        if any(p["cat"] == c for p in pairs)
+    }
+    kw_result: Dict[str, Any] = {}
+    if len(cat_groups) >= 2 and all(len(v) >= 2 for v in cat_groups.values()):
+        from scipy.stats import kruskal as _kruskal
+
+        stat, pval = _kruskal(*cat_groups.values())
+        rng_p = random.Random(42)
+        pair_diffs: List[Dict[str, Any]] = []
+        keys = list(cat_groups.keys())
+        for i_c in range(len(keys)):
+            for j_c in range(i_c + 1, len(keys)):
+                a_k, b_k = keys[i_c], keys[j_c]
+                ga, gb = cat_groups[a_k], cat_groups[b_k]
+                obs_d = statistics.mean(ga) - statistics.mean(gb)
+                boots = sorted(
+                    statistics.mean(rng_p.choice(ga) for _ in range(len(ga)))
+                    - statistics.mean(rng_p.choice(gb) for _ in range(len(gb)))
+                    for _ in range(1000)
+                )
+                lo_d, hi_d = round(boots[25], 3), round(boots[975], 3)
+                pair_diffs.append(
+                    {
+                        "pair": f"{a_k}_minus_{b_k}",
+                        "diff": round(obs_d, 3),
+                        "ci95": [lo_d, hi_d],
+                        "excludes_zero": bool(lo_d > 0.0 or hi_d < 0.0),
+                    }
+                )
+        kw_result = {
+            "h_statistic": round(float(stat), 4),
+            "p_value": round(float(pval), 4),
+            "significant_p05": bool(float(pval) < 0.05),
+            "verdict": "FORMAT_SPECIFIC_SHIFT" if float(pval) < 0.05 else "GLOBAL_SHIFT_CONSISTENT",
+            "pairwise_bootstrap_ci95": pair_diffs,
+        }
+
     report = {
         "schema": "reading_bangumi_within_title_audit_v1",
         "n_pairs": len(pairs),
@@ -289,9 +331,10 @@ def main() -> None:
                 "n": sum(1 for p in pairs if p["cat"] == c),
                 "mean_shift": round(statistics.mean(p["diff_bgm_minus_mal"] for p in pairs if p["cat"] == c), 3),
             }
-            for c in ("manga", "light_novel", "manhwa", "manhua", "web_novel")
+            for c in cat_order
             if any(p["cat"] == c for p in pairs)
         },
+        "kruskal_wallis_by_category": kw_result,
         "recommendation": (
             "APPLY_SHIFT_ALIGNMENT"
             if (shift_err and raw_err and statistics.mean(shift_err) < statistics.mean(raw_err) - 0.08)

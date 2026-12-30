@@ -1,58 +1,58 @@
 {
-  "n_paired_titles": 324,
-  "n_axis_observations": 988,
-  "global_raw_offset_anime_minus_source": -1.065,
-  "global_mean_cqi_adaptation_delta": -0.175,
-  "residual_unexplained_scale_bias": -0.89,
+  "n_paired_titles": 323,
+  "n_axis_observations": 985,
+  "global_raw_offset_anime_minus_source": -1.066,
+  "global_mean_cqi_adaptation_delta": -0.174,
+  "residual_unexplained_scale_bias": -0.892,
   "validity_vs_cqi_delta": {
-    "rho_raw_axis_delta": 0.1468,
-    "rho_mean_shift_axis_delta": 0.1467,
-    "rho_within_corpus_z_delta": 0.3192,
-    "mean_abs_error_raw_vs_cqi_delta": 1.142,
-    "mean_abs_error_shifted_vs_cqi_delta": 0.683
+    "rho_raw_axis_delta": 0.1491,
+    "rho_mean_shift_axis_delta": 0.149,
+    "rho_within_corpus_z_delta": 0.3193,
+    "mean_abs_error_raw_vs_cqi_delta": 1.145,
+    "mean_abs_error_shifted_vs_cqi_delta": 0.682
   },
   "per_axis": {
     "plot_vs_plot": {
-      "n_pairs": 318,
+      "n_pairs": 317,
       "source_corpus_mean": 8.06,
       "anime_corpus_mean": 7.03,
       "corpus_offset_anime_minus_source": -1.03,
       "paired_mean_anime_minus_source": -1.028,
-      "raw_mae": 1.2608,
-      "oof_mean_shift_mae": 0.7434,
-      "oof_affine_mae": 0.2932,
+      "raw_mae": 1.2621,
+      "oof_mean_shift_mae": 0.7401,
+      "oof_affine_mae": 0.291,
       "affine_slope": 0.079,
-      "affine_intercept": 6.539,
-      "rho_raw_delta_vs_cqi_delta": 0.1359,
-      "rho_z_delta_vs_cqi_delta": 0.3278
+      "affine_intercept": 6.54,
+      "rho_raw_delta_vs_cqi_delta": 0.137,
+      "rho_z_delta_vs_cqi_delta": 0.3285
     },
     "characters_vs_characters": {
-      "n_pairs": 302,
+      "n_pairs": 301,
       "source_corpus_mean": 8.31,
-      "anime_corpus_mean": 7.002,
-      "corpus_offset_anime_minus_source": -1.307,
-      "paired_mean_anime_minus_source": -1.375,
-      "raw_mae": 1.5166,
-      "oof_mean_shift_mae": 0.6431,
-      "oof_affine_mae": 0.2791,
+      "anime_corpus_mean": 7.003,
+      "corpus_offset_anime_minus_source": -1.306,
+      "paired_mean_anime_minus_source": -1.38,
+      "raw_mae": 1.5216,
+      "oof_mean_shift_mae": 0.6387,
+      "oof_affine_mae": 0.279,
       "affine_slope": 0.116,
-      "affine_intercept": 6.174,
-      "rho_raw_delta_vs_cqi_delta": 0.1121,
-      "rho_z_delta_vs_cqi_delta": 0.3174
+      "affine_intercept": 6.173,
+      "rho_raw_delta_vs_cqi_delta": 0.1153,
+      "rho_z_delta_vs_cqi_delta": 0.3211
     },
     "pacing_vs_pacing": {
-      "n_pairs": 228,
+      "n_pairs": 227,
       "source_corpus_mean": 7.564,
-      "anime_corpus_mean": 7.116,
-      "corpus_offset_anime_minus_source": -0.447,
-      "paired_mean_anime_minus_source": -0.548,
-      "raw_mae": 0.9329,
-      "oof_mean_shift_mae": 0.7706,
-      "oof_affine_mae": 0.2728,
-      "affine_slope": 0.05,
-      "affine_intercept": 6.83,
-      "rho_raw_delta_vs_cqi_delta": 0.0679,
-      "rho_z_delta_vs_cqi_delta": 0.1716
+      "anime_corpus_mean": 7.117,
+      "corpus_offset_anime_minus_source": -0.446,
+      "paired_mean_anime_minus_source": -0.547,
+      "raw_mae": 0.9333,
+      "oof_mean_shift_mae": 0.7668,
+      "oof_affine_mae": 0.2696,
+      "affine_slope": 0.049,
+      "affine_intercept": 6.837,
+      "rho_raw_delta_vs_cqi_delta": 0.0668,
+      "rho_z_delta_vs_cqi_delta": 0.1685
     },
     "animation_vs_art": {
       "n_pairs": 140,
@@ -69,5 +69,5 @@
       "rho_z_delta_vs_cqi_delta": 0.1153
     }
   },
-  "verdict": "Raw Reading-vs-Anime ABSA scores contain a systematic rubric/corpus shift (~-1.06 vs CQI Δ -0.17). Always interpret SourceVsAnime comparisons using within-corpus z-scores or mean-shifted deltas."
+  "verdict": "Raw Reading-vs-Anime ABSA scores contain a systematic rubric/corpus shift (~-1.07 vs CQI Δ -0.17). Always interpret SourceVsAnime comparisons using within-corpus z-scores or mean-shifted deltas."
 }
