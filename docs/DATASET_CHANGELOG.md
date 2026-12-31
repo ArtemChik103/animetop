@@ -1,14 +1,14 @@
 # Dataset Changelog
 
-Latest snapshot: **v1.62.0** (2026-12-31). Regenerate with `python scripts/build_dataset_changelog.py`.
+Latest snapshot: **v1.63.0** (2026-12-31). Regenerate with `python scripts/build_dataset_changelog.py`.
 
 | Metric | Current | Change vs Previous |
 | --- | ---: | ---: |
 | Anime titles | 3837 | +0 |
-| Anime high confidence | 2007 | +1 |
-| Anime low confidence | 186 | -1 |
-| Anime 5D LLM ABSA | 3668 | +1 |
-| Anime canonical RU titles | 3734 | -1 |
+| Anime high confidence | 2010 | +3 |
+| Anime low confidence | 186 | +0 |
+| Anime 5D LLM ABSA | 3668 | +0 |
+| Anime canonical RU titles | 3734 | +0 |
 | Reading Edition titles | 1024 | +0 |
 | Reading w/ Bangumi score | 897 | +0 |
 | Reading w/ MangaDex score | 618 | +0 |

@@ -1,4 +1,4 @@
-# AnimeTop — Honest CQI (v1.62.0)
+# AnimeTop — Honest CQI (v1.63.0)
 
 **Language:** **EN** · [RU (README.md)](README.md)
 
@@ -6,17 +6,18 @@
 
 Open-source static statistical audit and web dashboard for **Anime (1960–2026)** and **Reading Edition**. Reading covers manga, light novels, manhwa, manhua, and web novels. It calibrates real observed scores from MyAnimeList, AniList, Bangumi, AniDB, Filmarks, Shikimori, and MangaDex. It adds review retention, franchise funnel attrition, Empirical Bayes shrinkage, and blind two-model 5D LLM-ABSA. It uses zero synthetic scores and zero fabricated reviews.
 
-## Current Dataset Metrics (`v1.62.0`)
+## Current Dataset Metrics (`v1.63.0`)
 - **Anime Archive:** `3,837` unique titles in `83` collections (`5,222` ranked slots, `1960–2026`).
-- **Studio & Confidence Coverage:** `0` `"Unknown"` studios. Tiers: `2,007` `high`, `1,644` `medium`, `186` `low`. Platforms: `864` `5/5`, `1,448` `4/5`, `1,133` `3/5`, `392` `2/5`.
+- **Studio & Confidence Coverage:** `0` `"Unknown"` studios. Tiers: `2,010` `high`, `1,641` `medium`, `186` `low`. Platforms: `895` `5/5`, `1,432` `4/5`, `1,128` `3/5`, `382` `2/5`.
 - **Annual Pool Coverage:** `2006–2026` all reach `>=3x` candidates (`modern_under_3x_count = 0`). Years `<=2005` reflect AniList's `pop >= 500` ceiling.
-- **Bangumi & Filmarks:** JP/CN native Bangumi search added `+42` matches (`35` `low_conf`) in `v1.62.0`, including `Slam Dunk` (`9,534` votes) and `The Idol Master` (`9,023` votes).
+- **Bangumi & Filmarks:** Mega-hit Bangumi backfill (`v1.63.0`) updated `55` titles (`16` newly gained Bangumi in catalog, `mean ΔCQI = -0.0385`), and Filmarks movie recovery reached `2,272 / 3,961` valid scores (`+38`). Audit: [bangumi_jp_impact_report.json](public/data/bangumi_jp_impact_report.json).
 - **Reading Edition:** `1,024` titles (`manga`, `light_novel`, `manhwa`, `manhua`, `web_novel`), `986` multi-platform, `897` Bangumi scores (`914` matched `bgm_id` ceiling), `332` anime adaptations linked.
 - **Open Dataset Bundle:** `30` CC-BY-4.0 resources (`6.10 MB`) with SHA-256 checksums and Frictionless `datapackage.json`.
   - GitHub Release download: [releases/latest](https://github.com/ArtemChik103/animetop/releases/latest)
   - Automated Hugging Face sync on every `v*` tag via `HF_TOKEN` in [release-dataset.yml](.github/workflows/release-dataset.yml).
 
 ## Recent Releases
+- **v1.63.0:** Added [backfill_bangumi_top_missing.py](scripts/backfill_bangumi_top_missing.py) and `6` manual probes (`+18` Bangumi mega-hits, `5/5: 864` to `895`, `obs=2: 392` to `382`, `high: 2,007` to `2,010`). Recovered `+38` valid Filmarks movie scores (`2,272 / 3,961`), compacted [fetch_filmarks_cache.py](scripts/fetch_filmarks_cache.py), published [bangumi_jp_impact_report.json](public/data/bangumi_jp_impact_report.json) and `/api/v1/bangumi-jp-impact.json`, refreshed `spring_2027_radar.json` (`40` titles), synced `refresh-data.yml` and `e2e.yml`, and updated [DATASET_CARD.md](docs/DATASET_CARD.md).
 - **v1.62.0:** Added [backfill_bangumi_jp_native.py](scripts/backfill_bangumi_jp_native.py) (`+42` matches, `low: 187->186`, `obs=2: 398->392`, `5/5: 862->864`). Shared one `ProcessPoolExecutor` across giant collections (`727.6s` to `556.4s`). Added `no_mean_rev` ablation (`2022–2023`: `em_std=1.294`, `nomr_rho=0.5145`), [check_api_v1_schema.py](scripts/check_api_v1_schema.py) in CI, extension ZIP cleanup, refreshed `winter_2027_radar.json`, and updated [reproduce_honest_cqi.ipynb](notebooks/reproduce_honest_cqi.ipynb).
 - **v1.61.0:** Split giant `all-time` and `era-*` pools across `ProcessPoolExecutor` (`727.6s` to `580.0s`). Verified `2001–2005` AniList `pop >= 500` cap (`modern_under_3x_count = 0`). Added `4` exact Bangumi matches and `26` MAL reviews (`Baki Hanma +20`, `KENGAN ASHURA S2 +6`). Added [rating_decay_oot_2022_2023.json](public/data/rating_decay_oot_2022_2023.json), [reading_format_calibration_report.json](public/data/reading_format_calibration_report.json), charts `19–20`, full `/api/v1/` report mirrors, and **Extension / Userscript `v2.22.0`** (`Fall 2027` link, era pills, `0` `innerHTML`).
 - **v1.60.0:** Backfilled `2006–2008` to `300+` candidates, `Filmarks 2020–2026`, and `103` newcomer MAL reviews. Added `fall_2027_radar.json`, charts `17–18`, `/api/v1/` science endpoints, and executed [animetop_honest_cqi_eda.ipynb](notebooks/animetop_honest_cqi_eda.ipynb). Enabled automatic Hugging Face sync on release tags.
@@ -24,12 +25,12 @@ Open-source static statistical audit and web dashboard for **Anime (1960–2026)
 - **v1.58.0:** Set English as default at `/`, moved Russian to `/ru/`, and kept canonical `/en/*` redirects via `RedirectStub.astro`.
 
 ## Key Scientific Findings
-- **LOPO Ablation (Anime `5/5`, `n=862`):** Removing `Filmarks` changes Top-50 most (`churn=14%`, `rho=0.9860`). Across all `3,837` titles, `Bangumi` drives the largest shift (`churn=22%`, `rho=0.9533`).
+- **LOPO Ablation (Anime `5/5`, `n=895`):** Removing `Filmarks` changes Top-50 most (`churn=16%`, `rho=0.9836`). Across all `3,837` titles, `Bangumi` drives the largest shift (`churn=24%`, `rho=0.9531`).
 - **LOPO Ablation (Reading `3+`, `n=759`):** Removing `Bangumi` causes the largest change (`churn=24%`, `rho=0.9428`).
-- **Era Calibration Stability (`n=3,837`):** Old-era relief decreases monotonically: `pre_2001 +0.497`, `2001–2009 +0.372`, `2010–2019 +0.210`, `2020–2026 -0.137`.
-- **2–4Y Rating Decay OOT:** Clean `2006–2019` Ridge (`N=826`, `OOT=231`): `RMSE=0.8869` vs zero `0.9898`, `rho=0.3773`, centered `rho=0.3914`. On `2022–2023` (`n=44`, matured end-2026), raw drift jumps `+0.6197` (`centered +0.6791`, `centered rho=0.8021`) because MAL global review means shift under `sort=newest`.
-- **Reading Format Calibration (`n=1,024`, 2,000x bootstrap):** `AniList - Bangumi` is `+0.7215` overall `[0.662, 0.781]`: manga `+0.373`, light novel `+0.850`, manhua `+0.812`, manhwa `+1.217`. Adaptation delta (`Anime - Source CQI`) averages `-0.1790` (`n=332`).
-- **Sequel Decay (`n=561` pairs):** Within the same IP, `MAL` rises `+0.078` while `CQI` drops `-0.209` (`-0.134` without funnel discount).
+- **Era Calibration Stability (`n=3,837`):** Old-era relief decreases monotonically: `pre_2001 +0.496`, `2001–2009 +0.374`, `2010–2019 +0.209`, `2020–2026 -0.139`.
+- **2–4Y Rating Decay OOT:** Clean `2016–2019` Ridge (`OOT=231`): `RMSE=0.8866` vs zero `0.9898`, `rho=0.3770`, centered `rho=0.3823`. On `2022–2023` (`n=44`, matured end-2026), raw drift jumps `+0.6197` (`centered +0.6791`, `centered rho=0.8031`, `no_mean_rev rho=0.5101`) because MAL global review means shift under `sort=newest`.
+- **Reading Format Calibration (`n=1,024`, 2,000x bootstrap):** `AniList - Bangumi` is `+0.7215` overall `[0.6645, 0.7773]`. Adaptation delta (`Anime - Source CQI`) averages `-0.1790` (`n=332`).
+- **Sequel Decay (`n=562` pairs):** Within the same IP, `MAL` rises `+0.078` while `CQI` drops `-0.212` (`-0.137` without funnel discount).
 
 ## Main Routes
 | Section | English | Russian |

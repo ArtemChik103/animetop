@@ -67,6 +67,7 @@ jobs:
       - name: Polite Bangumi backfill (bounded per weekly run)
         run: |
           python scripts/backfill_priority_gaps.py --limit 20 || true
+          python scripts/backfill_bangumi_jp_native.py --limit 40 --report-path data/bangumi_jp_cron_report.json || true
           python scripts/fetch_bangumi_cache.py --limit 30 || true
 
       - name: Polite Reading Edition refresh, MangaDex RU & web novel deep enrichment (non-destructive)
@@ -79,6 +80,7 @@ jobs:
       - name: Refresh Winter 2027 radar & evaluate frozen t0 vs v2_t0 if aired
         run: |
           python scripts/fetch_winter_2027_radar.py || true
+          python scripts/fetch_fall_2027_radar.py || true
           python scripts/evaluate_winter_2027_predictions.py --checkpoint auto || true
 
       - name: Rebuild rating timeline cache (only when historical parquet is present)
@@ -148,6 +150,8 @@ jobs:
           python scripts/build_bootstrap_ci_report.py || true
           python scripts/build_studio_adaptation_index.py || true
           python scripts/build_rating_decay_model.py || true
+          python scripts/build_rating_decay_oot_2022_2023.py || true
+          python scripts/build_reading_format_calibration.py || true
           python scripts/build_adaptation_2027_t0.py || true
           python scripts/evaluate_adaptation_2027_predictions.py || true
           python scripts/build_disagreement_explorer_data.py || true

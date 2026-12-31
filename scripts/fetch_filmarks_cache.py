@@ -70,7 +70,7 @@ def _load_json(path: str, default: Any) -> Any:
 def _save_cache(cache: Dict[str, Any]) -> None:
     tmp = CACHE_PATH + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(cache, f, ensure_ascii=False, indent=2)
+        json.dump(cache, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, CACHE_PATH)
 
 

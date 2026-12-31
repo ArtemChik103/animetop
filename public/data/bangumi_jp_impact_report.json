@@ -1,0 +1,167 @@
+{
+  "schema": "v163_east_backfill_impact_v1",
+  "total_before": 3837,
+  "total_after": 3837,
+  "obs_before": {
+    "2": 392,
+    "3": 1133,
+    "4": 1448,
+    "5": 864
+  },
+  "obs_after": {
+    "2": 382,
+    "3": 1128,
+    "4": 1432,
+    "5": 895
+  },
+  "conf_before": {
+    "high": 2007,
+    "medium": 1644,
+    "low": 186
+  },
+  "conf_after": {
+    "high": 2010,
+    "medium": 1641,
+    "low": 186
+  },
+  "newly_gained_platforms_titles": 55,
+  "newly_gained_bangumi_titles": 16,
+  "mean_cqi_delta_on_updated": -0.0385,
+  "top_bangumi_shifts": [
+    {
+      "mal_id": "49918",
+      "en": "My Hero Academia Season 6",
+      "cqi_before": 8.061,
+      "cqi_after": 7.647,
+      "delta_cqi": -0.414,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "61967",
+      "en": "Black Clover Season 2",
+      "cqi_before": 8.551,
+      "cqi_after": 8.295,
+      "delta_cqi": -0.256,
+      "obs_before": 2,
+      "obs_after": 3
+    },
+    {
+      "mal_id": "54789",
+      "en": "My Hero Academia Season 7",
+      "cqi_before": 7.838,
+      "cqi_after": 7.589,
+      "delta_cqi": -0.249,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "36456",
+      "en": "My Hero Academia Season 3",
+      "cqi_before": 7.817,
+      "cqi_after": 7.634,
+      "delta_cqi": -0.183,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "16894",
+      "en": "Kuroko's Basketball 2",
+      "cqi_before": 7.975,
+      "cqi_after": 7.81,
+      "delta_cqi": -0.165,
+      "obs_before": 2,
+      "obs_after": 3
+    },
+    {
+      "mal_id": "40046",
+      "en": "ID: INVADED",
+      "cqi_before": 7.807,
+      "cqi_after": 7.941,
+      "delta_cqi": 0.134,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "24415",
+      "en": "Kuroko's Basketball 3",
+      "cqi_before": 8.24,
+      "cqi_after": 8.109,
+      "delta_cqi": -0.131,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "37972",
+      "en": "Stars Align",
+      "cqi_before": 7.676,
+      "cqi_after": 7.776,
+      "delta_cqi": 0.1,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "384",
+      "en": "Gantz",
+      "cqi_before": 7.228,
+      "cqi_after": 7.327,
+      "delta_cqi": 0.099,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "2251",
+      "en": "Baccano!",
+      "cqi_before": 8.555,
+      "cqi_after": 8.485,
+      "delta_cqi": -0.07,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "53913",
+      "en": "Reincarnated as a Sword Season 2",
+      "cqi_before": 7.331,
+      "cqi_after": 7.395,
+      "delta_cqi": 0.064,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "3572",
+      "en": "Macross Frontier",
+      "cqi_before": 8.001,
+      "cqi_after": 8.059,
+      "delta_cqi": 0.058,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "5040",
+      "en": "One Outs",
+      "cqi_before": 8.463,
+      "cqi_after": 8.41,
+      "delta_cqi": -0.053,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "51009",
+      "en": "JUJUTSU KAISEN Season 2",
+      "cqi_before": 8.102,
+      "cqi_after": 8.058,
+      "delta_cqi": -0.044,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "58567",
+      "en": "Solo Leveling Season 2 -Arise from the Shadow-",
+      "cqi_before": 8.112,
+      "cqi_after": 8.081,
+      "delta_cqi": -0.031,
+      "obs_before": 4,
+      "obs_after": 5
+    }
+  ]
+}

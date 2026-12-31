@@ -109,6 +109,9 @@ jobs:
       - name: Automated axe-core WCAG 2.1 AA audit
         run: python scripts/audit_a11y.py --fail-on serious
 
+      - name: API v1 JSON & OpenAPI integrity guard
+        run: python scripts/check_api_v1_schema.py dist/api/v1
+
       - name: Lighthouse Desktop & Mobile 4-category audit (gzip)
         run: |
           npm install -g lighthouse --no-audit --no-fund

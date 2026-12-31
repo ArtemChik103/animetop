@@ -144,6 +144,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=200)
     ap.add_argument("--low-only", action="store_true")
+    ap.add_argument("--skip-low", action="store_true")
+    ap.add_argument("--report-path", default="")
     args = ap.parse_args()
 
     catalog: List[Dict[str, Any]] = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
@@ -166,9 +168,11 @@ def main() -> None:
             continue
         if args.low_only and it.get("confidence_tier") != "low":
             continue
+        if args.skip_low and it.get("confidence_tier") == "low":
+            continue
         todo.append(it)
 
-    todo.sort(key=lambda x: (0 if x.get("confidence_tier") == "low" else 1, -int(x.get("members") or 0)))
+    todo.sort(key=lambda x: (0 if (not args.skip_low and x.get("confidence_tier") == "low") else 1, -int(x.get("members") or 0)))
     targets = todo[: args.limit]
     print(f"Bangumi JP/CN native backfill: targeting {len(targets)}/{len(todo)} missing-BGM anime (used_bids={len(used_bids)})", flush=True)
 
@@ -213,6 +217,10 @@ def main() -> None:
             used_bids.add(bid)
             added.append({"mal_id": mid, "en": it.get("en"), "conf": it.get("confidence_tier"), **ent})
             print(f"  + [{len(added)}] [{idx+1}/{len(targets)}] {mid} {str(it.get('en'))[:34]} ({year}) -> bgm={bid} {ent['score']} (v={ent['votes']})", flush=True)
+            if len(added) % 15 == 0:
+                tmp_ck = BGM_CACHE_PATH.with_suffix(".json.tmp")
+                tmp_ck.write_text(json.dumps(bgm_cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                os.replace(tmp_ck, BGM_CACHE_PATH)
         elif (idx + 1) % 25 == 0:
             print(f"  [{idx+1}/{len(targets)}] matched={len(added)}", flush=True)
 
@@ -228,8 +236,9 @@ def main() -> None:
         "low_conf_matched": sum(1 for a in added if a.get("conf") == "low"),
         "items": added,
     }
-    REPORT_PATH.write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[DONE] searched={len(targets)}, matched={len(added)} (low_conf={rep['low_conf_matched']}), stop={rep['stopped_reason']}", flush=True)
+    out_rep = Path(args.report_path) if args.report_path else REPORT_PATH
+    out_rep.write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[DONE] searched={len(targets)}, matched={len(added)} (low_conf={rep['low_conf_matched']}), stop={rep['stopped_reason']}, report={out_rep}", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **163** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **164** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (88)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (92)
 
 | Script | Purpose |
 | --- | --- |
@@ -12,6 +12,7 @@ Auto-generated index of **163** top-level Python scripts. Regenerate with `pytho
 | `audit_reaction_weights.py` | Empirical audit of MAL 7-bucket reaction weighting schemes on real dated reviews. |
 | `audit_reading_reactions_and_bias.py` | Empirical audit of MAL 7-bucket reaction weighting schemes on Reading Edition |
 | `audit_spring_2027.py` | Non-destructive audit for the SHA-256 frozen Spring 2027 t0 forecast. |
+| `backfill_bangumi_jp_native.py` | Strict JP/CN/Romaji native-title Bangumi backfill (`api.bgm.tv/v0/search/subjects`) |
 | `backfill_priority_gaps.py` | High-ROI targeted backfill strictly for top_priority_gaps in public/data/data_health_matrix.json. |
 | `backfill_reading_mangadex_search.py` | Polite MangaDex title-search backfill for Reading Edition entries lacking a mangadex_id UUID |
 | `backfill_reading_ru_mangadex.py` | Polite batched Russian title backfill for Reading Edition via MangaDex API. |
@@ -35,8 +36,10 @@ Auto-generated index of **163** top-level Python scripts. Regenerate with `pytho
 | `build_open_dataset_bundle.py` | Prepare an Open Dataset release bundle (`dist_dataset/`) ready for 1-click upload |
 | `build_ranking_sensitivity_matrix.py` | Build Ranking Sensitivity Matrix across Honest CQI lenses (Curator, EB-Shrink, LCB -90%, Critics, Hall of Fame |
 | `build_rating_decay_model.py` | Out-of-Time (OOT) Recency Hype Decay / 2-Year Rating Aging Model (`public/data/rating_decay_report.json`). |
+| `build_rating_decay_oot_2022_2023.py` | Strict Out-of-Time (OOT) extension audit of the clean 2006-2019 Rating Decay Ridge model |
 | `build_rating_timeline_cache.py` | Builds data/rating_timeline_cache.json ('Time Machine') from real timestamped reviews: |
 | `build_reading_era_evolution.py` | Build cross-media Reading vs Anime Era Evolution report from existing catalogs (0 API calls!). |
+| `build_reading_format_calibration.py` | Cross-format calibration & bootstrap 95% CI audit for Reading Edition (JP / KR / CN): |
 | `build_reading_vs_anime_inflation.py` | Cross-Era Score Inflation: Reading Edition (1980s-2020s) vs Anime (1960s-2020s). |
 | `build_staff_search.py` | Builds a compact public/data/staff_search.json index for the global Ctrl+K Command Palette |
 | `build_studio_adaptation_index.py` | Build Studio & Director Adaptation Index (`public/data/studio_adaptation_index.json`). |
@@ -55,6 +58,7 @@ Auto-generated index of **163** top-level Python scripts. Regenerate with `pytho
 | `export_dataset_tables.py` | Exports flat CSV and Parquet tables from public/data/catalog_index.json for |
 | `export_reading_tables.py` | Exports flat researcher-friendly tables for Reading Edition (`1,019` rows): |
 | `fetch_bangumi_cache.py` | Fetch and cache real Bangumi scores and vote counts for all 12 collections via api.bgm.tv. |
+| `fetch_fall_2027_radar.py` | Fetch Fall 2027 upcoming anime slate from live AniList GraphQL (read-only, single polite batch) |
 | `fetch_filmarks_cache.py` | Polite, resumable Filmarks (filmarks.com) anime score fetcher. |
 | `fetch_mal_manga_reviews_direct.py` | Polite, resumable direct fetcher for public MyAnimeList MANGA/LN/Manhwa/Manhua reviews. |
 | `fetch_mal_reviews_direct.py` | Polite, resumable direct fetcher for public MyAnimeList anime reviews. |
@@ -112,12 +116,12 @@ Auto-generated index of **163** top-level Python scripts. Regenerate with `pytho
 | `run_reading_bangumi_impact_audit.py` | Audit the real before-vs-after impact of merging +271 Bangumi ratings into Reading Edition |
 | `verify_winter_2027_readiness.py` | Pre-flight readiness guard for Winter 2027 (starts 2027-01-15) and Spring 2027 pre-registered baselines. |
 
-## Backfill, Scraping & LLM Pipelines (38)
+## Backfill, Scraping & LLM Pipelines (37)
 
 | Script | Purpose |
 | --- | --- |
 | `backfill_2020s_low_conf.py` | Targeted safe backfill for 2020s low-confidence anime (71 titles = 35% of all low-conf items). |
-| `backfill_bangumi_jp_native.py` | Strict JP/CN/Romaji native-title Bangumi backfill (`api.bgm.tv/v0/search/subjects`) |
+| `backfill_bangumi_top_missing.py` | High-precision Bangumi matcher for high-popularity anime missing from data/bangumi_cache.json. |
 | `backfill_reading_bangumi_multi.py` | Polite Bangumi type=1 backfill targeting ALL Reading Edition `manhua` and `manhwa` |
 | `backfill_reading_bangumi_search.py` | Strict, polite Bangumi subject-search backfill (`api.bgm.tv/v0/search/subjects`) |
 | `backfill_reading_gaps.py` | Targeted polite backfill for Reading Edition coverage gaps: |
@@ -133,7 +137,6 @@ Auto-generated index of **163** top-level Python scripts. Regenerate with `pytho
 | `fetch_anilist_staff_cache.py` | Polite AniList GraphQL batch fetcher for creators/staff (Director, Series Composition, Music). |
 | `fetch_anilist_tags_cache.py` | Polite batch fetcher for AniList media tags & synonyms (Item #3 & #11). |
 | `fetch_bgm_expansion.py` | Strict, single-threaded Bangumi backfill with 7s timeouts and wall-clock budget. |
-| `fetch_fall_2027_radar.py` | Fetch Fall 2027 upcoming anime slate from live AniList GraphQL (read-only, single polite batch) |
 | `fetch_jikan_reviews_supplement.py` | Polite resumable supplement fetcher for Jikan v4 (MAL) authored reviews. |
 | `fetch_last_reading_authors.py` | Targeted polite author backfill for the final 25 Reading Edition titles missing authors |
 | `fetch_mal_statistics_cache.py` | Fetch and cache real MAL 1-10 score histograms from public MyAnimeList /stats pages. |
@@ -155,7 +158,7 @@ Auto-generated index of **163** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (25)
+## Build, Packaging, Export & Utilities (23)
 
 | Script | Purpose |
 | --- | --- |
@@ -165,9 +168,7 @@ Auto-generated index of **163** top-level Python scripts. Regenerate with `pytho
 | `build_clean_candidate_pools.py` | — |
 | `build_era_evolution_report.py` | Build multi-decade historical anime evolution dataset (1970–2026) from catalog_index.json. |
 | `build_historical_reviews_cache.py` | Extract compact per-title MAL historical reviews cache from data/real_mal_reviews.parquet for active candidate |
-| `build_rating_decay_oot_2022_2023.py` | Strict Out-of-Time (OOT) extension audit of the clean 2006-2019 Rating Decay Ridge model |
 | `build_reading_absa_cache.py` | Blind 2-model ABSA pipeline for Reading Edition (manga, light novels, manhwa, manhua, web novels). |
-| `build_reading_format_calibration.py` | Cross-format calibration & bootstrap 95% CI audit for Reading Edition (JP / KR / CN): |
 | `build_real_reviews_database.py` | Builds authentic data/full_aggregated_reviews.json using STRICTLY REAL MyAnimeList data. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |

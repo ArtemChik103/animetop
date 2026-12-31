@@ -1,165 +1,165 @@
 {
   "schema": "franchise_sequel_decay_v1",
   "franchises_count": 214,
-  "paired_sequels_count": 563,
+  "paired_sequels_count": 562,
   "overall_paired": {
-    "n_pairs": 563,
-    "mean_d_cqi": -0.21,
+    "n_pairs": 562,
+    "mean_d_cqi": -0.212,
     "d_cqi_ci95": [
-      -0.242,
-      -0.175
+      -0.245,
+      -0.176
     ],
     "mean_funnel_discount": 0.075,
-    "mean_d_cqi_ex_discount": -0.135,
+    "mean_d_cqi_ex_discount": -0.137,
     "d_cqi_ex_discount_ci95": [
-      -0.169,
-      -0.101
+      -0.171,
+      -0.102
     ],
     "mean_d_mal": 0.078,
     "d_mal_ci95": [
-      0.045,
-      0.11
+      0.044,
+      0.111
     ],
-    "mean_d_bias": -0.287,
+    "mean_d_bias": -0.29,
     "d_bias_ci95": [
-      -0.308,
-      -0.267
+      -0.31,
+      -0.27
     ],
-    "pct_beat_root_cqi": 31.8,
-    "pct_beat_root_mal": 61.5
+    "pct_beat_root_cqi": 31.3,
+    "pct_beat_root_mal": 61.4
   },
   "by_step": [
     {
       "step": "S2 (d=1)",
       "n_pairs": 214,
-      "mean_d_cqi": -0.134,
+      "mean_d_cqi": -0.135,
       "d_cqi_ci95": [
-        -0.191,
+        -0.19,
         -0.079
       ],
       "mean_funnel_discount": 0.053,
-      "mean_d_cqi_ex_discount": -0.08,
+      "mean_d_cqi_ex_discount": -0.081,
       "d_cqi_ex_discount_ci95": [
-        -0.136,
-        -0.026
+        -0.135,
+        -0.025
       ],
       "mean_d_mal": 0.09,
       "d_mal_ci95": [
-        0.043,
-        0.141
+        0.04,
+        0.144
       ],
-      "mean_d_bias": -0.224,
+      "mean_d_bias": -0.225,
       "d_bias_ci95": [
-        -0.254,
-        -0.195
+        -0.255,
+        -0.196
       ],
-      "mean_d_ew": -0.171,
+      "mean_d_ew": -0.174,
       "mean_d_ret": 5.63,
       "median_mem_ratio": 0.404,
       "pct_beat_root_cqi": 40.7,
       "pct_beat_root_mal": 65.0,
       "abs_root_cqi_mean": 8.124,
-      "abs_seq_cqi_mean": 7.99,
+      "abs_seq_cqi_mean": 7.989,
       "abs_root_mal_mean": 8.04,
       "abs_seq_mal_mean": 8.131
     },
     {
       "step": "S3 (d=2)",
       "n_pairs": 130,
-      "mean_d_cqi": -0.198,
+      "mean_d_cqi": -0.201,
       "d_cqi_ci95": [
         -0.27,
-        -0.125
+        -0.128
       ],
       "mean_funnel_discount": 0.073,
-      "mean_d_cqi_ex_discount": -0.125,
+      "mean_d_cqi_ex_discount": -0.128,
       "d_cqi_ex_discount_ci95": [
-        -0.195,
-        -0.056
+        -0.198,
+        -0.058
       ],
       "mean_d_mal": 0.085,
       "d_mal_ci95": [
-        0.013,
-        0.156
+        0.014,
+        0.153
       ],
-      "mean_d_bias": -0.283,
+      "mean_d_bias": -0.286,
       "d_bias_ci95": [
-        -0.323,
-        -0.245
+        -0.325,
+        -0.247
       ],
-      "mean_d_ew": -0.202,
+      "mean_d_ew": -0.206,
       "mean_d_ret": 5.71,
       "median_mem_ratio": 0.317,
-      "pct_beat_root_cqi": 33.1,
+      "pct_beat_root_cqi": 31.5,
       "pct_beat_root_mal": 60.0,
       "abs_root_cqi_mean": 8.171,
-      "abs_seq_cqi_mean": 7.973,
+      "abs_seq_cqi_mean": 7.97,
       "abs_root_mal_mean": 8.039,
       "abs_seq_mal_mean": 8.124
     },
     {
       "step": "S4+ (d≥3)",
-      "n_pairs": 219,
-      "mean_d_cqi": -0.291,
+      "n_pairs": 218,
+      "mean_d_cqi": -0.295,
       "d_cqi_ci95": [
-        -0.349,
-        -0.233
+        -0.353,
+        -0.238
       ],
-      "mean_funnel_discount": 0.097,
-      "mean_d_cqi_ex_discount": -0.194,
+      "mean_funnel_discount": 0.098,
+      "mean_d_cqi_ex_discount": -0.197,
       "d_cqi_ex_discount_ci95": [
-        -0.252,
-        -0.133
+        -0.253,
+        -0.136
       ],
       "mean_d_mal": 0.061,
       "d_mal_ci95": [
-        0.001,
-        0.121
+        0.003,
+        0.12
       ],
-      "mean_d_bias": -0.352,
+      "mean_d_bias": -0.356,
       "d_bias_ci95": [
-        -0.386,
-        -0.318
+        -0.389,
+        -0.321
       ],
-      "mean_d_ew": -0.302,
-      "mean_d_ret": 6.27,
-      "median_mem_ratio": 0.226,
-      "pct_beat_root_cqi": 22.4,
-      "pct_beat_root_mal": 58.9,
-      "abs_root_cqi_mean": 8.196,
-      "abs_seq_cqi_mean": 7.905,
-      "abs_root_mal_mean": 8.034,
-      "abs_seq_mal_mean": 8.095
+      "mean_d_ew": -0.309,
+      "mean_d_ret": 6.3,
+      "median_mem_ratio": 0.225,
+      "pct_beat_root_cqi": 22.0,
+      "pct_beat_root_mal": 58.7,
+      "abs_root_cqi_mean": 8.197,
+      "abs_seq_cqi_mean": 7.902,
+      "abs_root_mal_mean": 8.035,
+      "abs_seq_mal_mean": 8.096
     }
   ],
   "by_funnel_survival": [
     {
       "bucket": "<35% survive",
       "n": 312,
-      "mean_d_cqi": -0.378,
+      "mean_d_cqi": -0.381,
       "mean_d_mal": -0.051,
-      "mean_d_bias": -0.326
+      "mean_d_bias": -0.33
     },
     {
       "bucket": "35–60%",
-      "n": 147,
-      "mean_d_cqi": -0.098,
-      "mean_d_mal": 0.141,
+      "n": 146,
+      "mean_d_cqi": -0.097,
+      "mean_d_mal": 0.142,
       "mean_d_bias": -0.239
     },
     {
       "bucket": "60–85%",
       "n": 55,
-      "mean_d_cqi": 0.11,
+      "mean_d_cqi": 0.106,
       "mean_d_mal": 0.333,
-      "mean_d_bias": -0.223
+      "mean_d_bias": -0.227
     },
     {
       "bucket": "85%+",
       "n": 49,
-      "mean_d_cqi": 0.165,
+      "mean_d_cqi": 0.163,
       "mean_d_mal": 0.422,
-      "mean_d_bias": -0.257
+      "mean_d_bias": -0.259
     }
   ],
   "top_rising_franchises": [
@@ -215,9 +215,9 @@
         "en": "Umamusume: Pretty Derby - Beginning of a New Era",
         "ru": "Девушки-пони: Славное дерби — Начало новой эры",
         "depth": 1,
-        "cqi": 8.541,
+        "cqi": 8.54,
         "mal": 8.63,
-        "d_cqi": 1.013,
+        "d_cqi": 1.012,
         "d_mal": 1.33
       },
       "worst_sequel": {
@@ -447,15 +447,15 @@
       "sequel_count": 3,
       "mean_d_cqi": 0.486,
       "mean_d_mal": 0.813,
-      "mean_d_bias": -0.327,
+      "mean_d_bias": -0.328,
       "best_sequel": {
         "mal_id": 49721,
         "en": "Teasing Master Takagi-san Season 3",
         "ru": "Озорная Такаги 3",
         "depth": 2,
-        "cqi": 8.353,
+        "cqi": 8.352,
         "mal": 8.35,
-        "d_cqi": 0.626,
+        "d_cqi": 0.625,
         "d_mal": 0.95
       },
       "worst_sequel": {
@@ -716,12 +716,12 @@
       "root_ru": "Космический линкор Ямато 2199",
       "root_year": 2012,
       "root_members": 70085,
-      "root_cqi": 8.508,
+      "root_cqi": 8.507,
       "root_mal": 8.32,
       "sequel_count": 1,
-      "mean_d_cqi": -0.961,
+      "mean_d_cqi": -0.96,
       "mean_d_mal": -0.82,
-      "mean_d_bias": -0.141,
+      "mean_d_bias": -0.14,
       "best_sequel": {
         "mal_id": 33064,
         "en": "Star Blazers: Space Battleship Yamato 2202",
@@ -729,7 +729,7 @@
         "depth": 1,
         "cqi": 7.547,
         "mal": 7.5,
-        "d_cqi": -0.961,
+        "d_cqi": -0.96,
         "d_mal": -0.82
       },
       "worst_sequel": {
@@ -739,7 +739,7 @@
         "depth": 1,
         "cqi": 7.547,
         "mal": 7.5,
-        "d_cqi": -0.961,
+        "d_cqi": -0.96,
         "d_mal": -0.82
       }
     },
@@ -854,12 +854,12 @@
       "root_ru": "Мобильный воин Гандам",
       "root_year": 1979,
       "root_members": 109927,
-      "root_cqi": 8.246,
+      "root_cqi": 8.245,
       "root_mal": 7.79,
       "sequel_count": 16,
-      "mean_d_cqi": -0.535,
+      "mean_d_cqi": -0.534,
       "mean_d_mal": -0.229,
-      "mean_d_bias": -0.306,
+      "mean_d_bias": -0.305,
       "best_sequel": {
         "mal_id": 85,
         "en": "Mobile Suit Zeta Gundam",
@@ -867,7 +867,7 @@
         "depth": 3,
         "cqi": 8.452,
         "mal": 7.92,
-        "d_cqi": 0.206,
+        "d_cqi": 0.207,
         "d_mal": 0.13
       },
       "worst_sequel": {
@@ -877,7 +877,7 @@
         "depth": 4,
         "cqi": 6.506,
         "mal": 6.74,
-        "d_cqi": -1.74,
+        "d_cqi": -1.739,
         "d_mal": -1.05
       }
     },
@@ -1171,9 +1171,9 @@
         "en": "Owarimonogatari Second Season",
         "ru": "История финала 2",
         "depth": 9,
-        "cqi": 8.821,
+        "cqi": 8.82,
         "mal": 8.86,
-        "d_cqi": 0.312,
+        "d_cqi": 0.311,
         "d_mal": 0.54
       },
       "worst_sequel": {
