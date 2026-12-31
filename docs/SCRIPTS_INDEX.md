@@ -1,18 +1,20 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **167** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **171** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (93)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (96)
 
 | Script | Purpose |
 | --- | --- |
 | `archive_rank_history.py` | Archive weekly top-250 Honest CQI rank snapshots into data/history/YYYY-WW.json |
 | `audit_a11y.py` | Automated WCAG accessibility audit using Playwright + pinned local axe-core. |
 | `audit_absa_v2.py` | Audit calibration of balanced_v2 LLM-ABSA profiles (data/absa_llm_cache.json): |
+| `audit_dedup_anime_bangumi.py` | Audit and deduplicate shared `bangumi_id` collisions in `data/bangumi_cache.json`. |
 | `audit_reaction_weights.py` | Empirical audit of MAL 7-bucket reaction weighting schemes on real dated reviews. |
 | `audit_reading_reactions_and_bias.py` | Empirical audit of MAL 7-bucket reaction weighting schemes on Reading Edition |
 | `audit_spring_2027.py` | Non-destructive audit for the SHA-256 frozen Spring 2027 t0 forecast. |
 | `backfill_bangumi_jp_native.py` | Strict JP/CN/Romaji native-title Bangumi backfill (`api.bgm.tv/v0/search/subjects`) |
+| `backfill_filmarks_obs4.py` | Targeted high-precision Filmarks recovery for obs=4 anime missing Filmarks in |
 | `backfill_priority_gaps.py` | High-ROI targeted backfill strictly for top_priority_gaps in public/data/data_health_matrix.json. |
 | `backfill_reading_mangadex_search.py` | Polite MangaDex title-search backfill for Reading Edition entries lacking a mangadex_id UUID |
 | `backfill_reading_ru_mangadex.py` | Polite batched Russian title backfill for Reading Edition via MangaDex API. |
@@ -47,6 +49,7 @@ Auto-generated index of **167** top-level Python scripts. Regenerate with `pytho
 | `build_userscript.py` | Single-source-of-truth generator: builds extension/animetop-honest-cqi.user.js |
 | `build_v127_science_reports.py` | Generate v1.27.0 scientific & analytics datasets: |
 | `build_winter_2027_v2.py` | Build a calibrated Winter 2027 v2 pre-season expectation forecast alongside the |
+| `build_year_2026_post_audit_diff.py` | Read-only comparison of the immutable frozen `public/data/retro_2026_final_snapshot.json` |
 | `build_year_2026_summary.py` | Generate docs/YEAR_2026_SUMMARY.md from the frozen 2026 Final Snapshot and retro_2026_report.json. |
 | `check_api_v1_schema.py` | CI schema & integrity guard for static JSON endpoints in dist/api/v1/. |
 | `check_dist_budget.py` | CI Dist Size & Performance Budget Guard for GitHub Pages (1 GB soft limit). |
@@ -100,12 +103,11 @@ Auto-generated index of **167** top-level Python scripts. Regenerate with `pytho
 | `update_rank_snapshot.py` | Maintains data/rank_snapshot.json and emits public/data/rank_diff.json |
 | `verify_all_requirements.py` | — |
 
-## Audits, Reports & Charts (13)
+## Audits, Reports & Charts (12)
 
 | Script | Purpose |
 | --- | --- |
 | `audit_absa_inter_model.py` | Inter-model blind ABSA reliability audit: Qwen (balanced_v2) vs Gemini 3.5 Flash Lite. |
-| `audit_dedup_anime_bangumi.py` | Audit and deduplicate shared `bangumi_id` collisions in `data/bangumi_cache.json`. |
 | `audit_dedup_reading_bangumi.py` | Audit and deduplicate shared `bgm_id` collisions in `data/reading_raw_cache.json["bangumi"]`. |
 | `audit_mobile.py` | Headless Chrome mobile (390x844) layout & overflow audit against dist/. |
 | `audit_perf.py` | Performance & asset-weight audit against built Astro dist/ using headless Chrome. |
@@ -118,13 +120,12 @@ Auto-generated index of **167** top-level Python scripts. Regenerate with `pytho
 | `run_reading_bangumi_impact_audit.py` | Audit the real before-vs-after impact of merging +271 Bangumi ratings into Reading Edition |
 | `verify_winter_2027_readiness.py` | Pre-flight readiness guard for Winter 2027 (starts 2027-01-15) and Spring 2027 pre-registered baselines. |
 
-## Backfill, Scraping & LLM Pipelines (37)
+## Backfill, Scraping & LLM Pipelines (36)
 
 | Script | Purpose |
 | --- | --- |
 | `backfill_2020s_low_conf.py` | Targeted safe backfill for 2020s low-confidence anime (71 titles = 35% of all low-conf items). |
 | `backfill_bangumi_top_missing.py` | High-precision Bangumi matcher for high-popularity anime missing from data/bangumi_cache.json. |
-| `backfill_filmarks_obs4.py` | Targeted high-precision Filmarks recovery for obs=4 anime missing Filmarks in |
 | `backfill_reading_bangumi_multi.py` | Polite Bangumi type=1 backfill targeting ALL Reading Edition `manhua` and `manhwa` |
 | `backfill_reading_bangumi_search.py` | Strict, polite Bangumi subject-search backfill (`api.bgm.tv/v0/search/subjects`) |
 | `backfill_reading_gaps.py` | Targeted polite backfill for Reading Edition coverage gaps: |
@@ -160,7 +161,7 @@ Auto-generated index of **167** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (24)
+## Build, Packaging, Export & Utilities (27)
 
 | Script | Purpose |
 | --- | --- |
@@ -173,6 +174,8 @@ Auto-generated index of **167** top-level Python scripts. Regenerate with `pytho
 | `build_reading_absa_cache.py` | Blind 2-model ABSA pipeline for Reading Edition (manga, light novels, manhwa, manhua, web novels). |
 | `build_real_reviews_database.py` | Builds authentic data/full_aggregated_reviews.json using STRICTLY REAL MyAnimeList data. |
 | `build_v165_chart21.py` | Generate Chart 21 (`docs/release_v140/21_v164_dedup_and_coverage.png`): |
+| `build_v167_chart22.py` | Generate Chart 22 (`docs/release_v140/22_v167_absa_and_year2026_diff.png`): |
+| `build_v167_impact_report.py` | Build paired before-vs-after audit impact report for v1.67.0. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |
 | `extend_all_time_pool.py` | Extends data/candidates/candidates_all_time.json beyond 410 entries (toward 550+ verified |
@@ -183,6 +186,7 @@ Auto-generated index of **167** top-level Python scripts. Regenerate with `pytho
 | `pilot_reading_bangumi_reviews.py` | Polite, bounded pilot probing Bangumi (api.bgm.tv / bgm.tv) for real reader comments |
 | `prepare_fall_posters.py` | — |
 | `rebuild_and_sanitize_candidate_pools.py` | Full Candidate Pool Sanitizer and Backfill Engine for AnimeTop. |
+| `recover_absa_0m_v167.py` | Targeted blind 2-model ABSA recovery for v1.67.0: |
 | `recover_reading_1m_absa.py` | Targeted recovery pass for Reading Edition entries where absa_active_models == 1 |
 | `refresh_fall_2026_metadata.py` | Polite AniList metadata refresher for the active Fall 2026 season (and 2026 carryovers). |
 | `resolve_all_posters.py` | — |

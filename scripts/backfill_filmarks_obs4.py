@@ -125,6 +125,10 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=120)
     ap.add_argument("--delay", type=float, default=1.0)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--all-missing", action="store_true", help="Target all titles missing Filmarks (not only obs=4)")
+    ap.add_argument("--year-min", type=int, default=0)
+    ap.add_argument("--year-max", type=int, default=0)
+    ap.add_argument("--report-path", type=str, default=str(REPORT_PATH))
     args = ap.parse_args()
 
     cat = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
@@ -135,14 +139,25 @@ def main() -> None:
         if isinstance(v, dict) and float(v.get("score") or 0) > 0 and v.get("url")
     }
 
-    todo = [
-        x for x in cat
-        if len((x.get("cultural") or {}).get("observed_platforms") or []) == 4
-        and "filmarks" not in ((x.get("cultural") or {}).get("observed_platforms") or [])
-    ]
+    def _keep(x: Dict[str, Any]) -> bool:
+        obs = (x.get("cultural") or {}).get("observed_platforms") or []
+        if "filmarks" in obs:
+            return False
+        if not args.all_missing and len(obs) != 4:
+            return False
+        yr = int(x.get("year") or 0)
+        if args.year_min and yr < args.year_min:
+            return False
+        if args.year_max and yr > args.year_max:
+            return False
+        return True
+
+    todo = [x for x in cat if _keep(x)]
     todo.sort(key=lambda x: -int(x.get("members") or 0))
     targets = todo[: args.limit] if args.limit > 0 else todo
-    print(f"Filmarks obs=4 recovery: {len(targets)}/{len(todo)} targets (used_urls={len(used_urls)}, apply={args.apply})", flush=True)
+    mode_lbl = "all-missing" if args.all_missing else "obs=4"
+    yr_lbl = f" years={args.year_min or '*'}-{args.year_max or '*'}" if (args.year_min or args.year_max) else ""
+    print(f"Filmarks {mode_lbl}{yr_lbl} recovery: {len(targets)}/{len(todo)} targets (used_urls={len(used_urls)}, apply={args.apply})", flush=True)
 
     sess = requests.Session()
     sess.headers.update(HEADERS)
@@ -274,7 +289,7 @@ def main() -> None:
         elif idx % 20 == 0:
             print(f"  [{idx}/{len(targets)}] hits={len(hits)}", flush=True)
 
-    REPORT_PATH.write_text(json.dumps({"targets": len(targets), "matched": len(hits), "stopped": stopped or "completed", "applied": args.apply, "items": hits}, ensure_ascii=False, indent=2), encoding="utf-8")
+    Path(args.report_path).write_text(json.dumps({"targets": len(targets), "matched": len(hits), "stopped": stopped or "completed", "applied": args.apply, "items": hits}, ensure_ascii=False, indent=2), encoding="utf-8")
     if args.apply and hits:
         _save_fm(fm)
     valid = sum(1 for v in fm.values() if isinstance(v, dict) and float(v.get("score") or 0) > 0)

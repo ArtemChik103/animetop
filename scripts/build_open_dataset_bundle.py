@@ -52,6 +52,8 @@ ARTIFACTS = [
     ("v164_audit_impact_report.json", "Paired before-vs-after impact of v1.64.0 dedup + Bangumi/Filmarks/AniDB backfill"),
     ("v165_audit_impact_report.json", "Paired before-vs-after impact of v1.65.0 obs=4 Bangumi/Filmarks/AniDB backfill"),
     ("v166_audit_impact_report.json", "Paired before-vs-after impact of v1.66.0 AniDB obs=4 priority & Bangumi/Filmarks/pros_cons_en backfill"),
+    ("year_2026_post_audit_diff.json", "Read-only Top-10 diff of audited year_2026 vs immutable retro_2026_final_snapshot.json"),
+    ("v167_audit_impact_report.json", "Paired before-vs-after impact of v1.67.0 blind 2M ABSA gap recovery & 2020-2026 Filmarks pass"),
 ]
 
 

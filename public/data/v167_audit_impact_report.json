@@ -1,0 +1,321 @@
+{
+  "schema": "v167_audit_impact_v1",
+  "total_before": 3838,
+  "total_after": 3838,
+  "obs_before": {
+    "2": 443,
+    "3": 965,
+    "4": 1190,
+    "5": 1240
+  },
+  "obs_after": {
+    "2": 443,
+    "3": 959,
+    "4": 1197,
+    "5": 1239
+  },
+  "conf_before": {
+    "high": 2098,
+    "low": 201,
+    "medium": 1539
+  },
+  "conf_after": {
+    "high": 2112,
+    "low": 196,
+    "medium": 1530
+  },
+  "absa_2m_before": 3604,
+  "absa_2m_after": 3646,
+  "absa_0m_before": 234,
+  "absa_0m_after": 192,
+  "absa_1m_after": 0,
+  "no_wl_before": 181,
+  "no_wl_after": 168,
+  "no_wl_en_before": 182,
+  "no_wl_en_after": 168,
+  "ensemble_dual_model_titles": 3796,
+  "ensemble_mean_aligned_mae": 0.725,
+  "newly_gained_2m_absa_titles": 44,
+  "newly_gained_filmarks_titles": 10,
+  "newly_gained_anidb_titles": 0,
+  "anidb_cooldown_note": "Skipped live AniDB calls in v1.67.0 (cool-down after upstream HTTP 500 banned in v1.66.0).",
+  "updated_titles_count": 381,
+  "mean_cqi_delta_on_updated": -0.0046,
+  "top_shifts": [
+    {
+      "mal_id": "64266",
+      "en": "Takopii no Genzai: Arigatou, Mata Ashita",
+      "cqi_before": 7.88,
+      "cqi_after": 8.371,
+      "delta_cqi": 0.491,
+      "obs_before": 2,
+      "obs_after": 3,
+      "absa_before": 0,
+      "absa_after": 0
+    },
+    {
+      "mal_id": "65323",
+      "en": "Spirit Circle",
+      "cqi_before": 8.164,
+      "cqi_after": 7.958,
+      "delta_cqi": -0.206,
+      "obs_before": 3,
+      "obs_after": 4,
+      "absa_before": 0,
+      "absa_after": 0
+    },
+    {
+      "mal_id": "59841",
+      "en": "Solo Leveling -ReAwakening-",
+      "cqi_before": 7.728,
+      "cqi_after": 7.901,
+      "delta_cqi": 0.173,
+      "obs_before": 2,
+      "obs_after": 3,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "61323",
+      "en": "Blue Box Season 2",
+      "cqi_before": 7.694,
+      "cqi_after": 7.834,
+      "delta_cqi": 0.14,
+      "obs_before": 3,
+      "obs_after": 4,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "51367",
+      "en": "JoJo's Bizarre Adventure: STONE OCEAN Part 2",
+      "cqi_before": 7.892,
+      "cqi_after": 7.999,
+      "delta_cqi": 0.107,
+      "obs_before": 3,
+      "obs_after": 4,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "2799",
+      "en": "Hello! Sandybell",
+      "cqi_before": 6.41,
+      "cqi_after": 6.31,
+      "delta_cqi": -0.1,
+      "obs_before": 3,
+      "obs_after": 3,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "52747",
+      "en": "PSYCHO-PASS: Providence",
+      "cqi_before": 7.518,
+      "cqi_after": 7.613,
+      "delta_cqi": 0.095,
+      "obs_before": 3,
+      "obs_after": 4,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "41168",
+      "en": "A Whisker Away",
+      "cqi_before": 7.343,
+      "cqi_after": 7.261,
+      "delta_cqi": -0.082,
+      "obs_before": 3,
+      "obs_after": 4,
+      "absa_before": 0,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "63396",
+      "en": "Playing Sister",
+      "cqi_before": 7.505,
+      "cqi_after": 7.567,
+      "delta_cqi": 0.062,
+      "obs_before": 3,
+      "obs_after": 3,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "52364",
+      "en": "Hirano to Kagiura",
+      "cqi_before": 7.595,
+      "cqi_after": 7.655,
+      "delta_cqi": 0.06,
+      "obs_before": 3,
+      "obs_after": 4,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "2221",
+      "en": "Aishite Knight",
+      "cqi_before": 7.13,
+      "cqi_after": 7.07,
+      "delta_cqi": -0.06,
+      "obs_before": 3,
+      "obs_after": 3,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "7786",
+      "en": "Arabian Nights: Sinbad's Adventures",
+      "cqi_before": 6.229,
+      "cqi_after": 6.169,
+      "delta_cqi": -0.06,
+      "obs_before": 4,
+      "obs_after": 4,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "46",
+      "en": "Rurouni Kenshin The Movie",
+      "cqi_before": 6.892,
+      "cqi_after": 6.833,
+      "delta_cqi": -0.059,
+      "obs_before": 3,
+      "obs_after": 3,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "4052",
+      "en": "Medabots Spirits",
+      "cqi_before": 6.891,
+      "cqi_after": 6.834,
+      "delta_cqi": -0.057,
+      "obs_before": 3,
+      "obs_after": 3,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "3021",
+      "en": "Wingman",
+      "cqi_before": 7.008,
+      "cqi_after": 6.968,
+      "delta_cqi": -0.04,
+      "obs_before": 3,
+      "obs_after": 3,
+      "absa_before": 0,
+      "absa_after": 0
+    },
+    {
+      "mal_id": "2793",
+      "en": "Hi no Tori 2772: Ai no CosmoZone",
+      "cqi_before": 7.058,
+      "cqi_after": 7.021,
+      "delta_cqi": -0.037,
+      "obs_before": 4,
+      "obs_after": 4,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "55855",
+      "en": "Black Butler: Public School Arc",
+      "cqi_before": 7.546,
+      "cqi_after": 7.581,
+      "delta_cqi": 0.035,
+      "obs_before": 4,
+      "obs_after": 4,
+      "absa_before": 0,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "298",
+      "en": ".hack//Legend Of The Twilight",
+      "cqi_before": 7.093,
+      "cqi_after": 7.06,
+      "delta_cqi": -0.033,
+      "obs_before": 4,
+      "obs_after": 4,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "1731",
+      "en": "Tales of Symphonia: The Animation - Sylvarant Arc",
+      "cqi_before": 7.319,
+      "cqi_after": 7.289,
+      "delta_cqi": -0.03,
+      "obs_before": 3,
+      "obs_after": 3,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "5041",
+      "en": "Guin Saga",
+      "cqi_before": 7.306,
+      "cqi_after": 7.276,
+      "delta_cqi": -0.03,
+      "obs_before": 4,
+      "obs_after": 4,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "2766",
+      "en": "Super Doll★Licca-chan",
+      "cqi_before": 7.105,
+      "cqi_after": 7.075,
+      "delta_cqi": -0.03,
+      "obs_before": 3,
+      "obs_after": 3,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "1894",
+      "en": "Yu-Gi-Oh! The Movie: Pyramid of Light",
+      "cqi_before": 7.094,
+      "cqi_after": 7.064,
+      "delta_cqi": -0.03,
+      "obs_before": 4,
+      "obs_after": 4,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "1618",
+      "en": "Soreyuke! Uchuu Senkan Yamamoto Youko (1999)",
+      "cqi_before": 7.043,
+      "cqi_after": 7.013,
+      "delta_cqi": -0.03,
+      "obs_before": 4,
+      "obs_after": 4,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "1952",
+      "en": "Night Warriors: Darkstalkers' Revenge",
+      "cqi_before": 7.042,
+      "cqi_after": 7.012,
+      "delta_cqi": -0.03,
+      "obs_before": 3,
+      "obs_after": 3,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "341",
+      "en": "Spiral: Bond of Reasoning",
+      "cqi_before": 6.969,
+      "cqi_after": 6.939,
+      "delta_cqi": -0.03,
+      "obs_before": 3,
+      "obs_after": 3,
+      "absa_before": 2,
+      "absa_after": 2
+    }
+  ]
+}

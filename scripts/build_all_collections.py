@@ -559,7 +559,7 @@ def main(argv: Optional[List[str]] = None) -> None:
 
     manifest_data_path = os.path.join(base_dir, "data", "collections_manifest.json")
     manifest_pub_path = os.path.join(base_dir, "public", "data", "collections_manifest.json")
-    dump_json_fast(manifest_data_path, manifest, pretty=True)
+    dump_json_fast(manifest_data_path, manifest, pretty=False)
     dump_json_fast(manifest_pub_path, manifest, pretty=True)
 
     build_catalog_indices(base_dir, worker_specs, public_coll_dir)

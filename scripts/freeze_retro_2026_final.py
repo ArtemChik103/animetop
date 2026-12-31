@@ -20,6 +20,9 @@ OUT = PUB / "retro_2026_final_snapshot.json"
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    if OUT.exists() and "--force" not in sys.argv:
+        print(f"[SKIP] {OUT.relative_to(ROOT)} is already frozen (pass --force only to recreate baseline).")
+        return
     retro = json.loads((PUB / "retro_2026_report.json").read_text(encoding="utf-8"))
     yr26 = json.loads((PUB / "collections" / "year_2026.json").read_text(encoding="utf-8"))
     payload = {

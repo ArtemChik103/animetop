@@ -27,6 +27,7 @@ def test_anilist_tags_cache_schema() -> None:
 def test_bangumi_cache_schema() -> None:
     bgm = _load("bangumi_cache.json")
     assert isinstance(bgm, dict) and len(bgm) > 2500
+    seen_bgm_ids: dict[int, str] = {}
     for k, v in bgm.items():
         assert isinstance(v, dict), f"bangumi_cache[{k}] must be dict, got {type(v).__name__}"
         assert "bgm_id" not in v, f"bangumi_cache[{k}] uses deprecated key 'bgm_id' instead of 'bangumi_id'"
@@ -35,6 +36,10 @@ def test_bangumi_cache_schema() -> None:
             assert 1.0 <= float(v["score"]) <= 10.0, f"bangumi_cache[{k}].score out of range"
         if v.get("votes") is not None:
             assert isinstance(v["votes"], int) and v["votes"] >= 0, f"bangumi_cache[{k}].votes invalid"
+        if v.get("bangumi_id") is not None:
+            bid = int(v["bangumi_id"])
+            assert bid not in seen_bgm_ids, f"Duplicate anime bangumi_id {bid}: {seen_bgm_ids[bid]} vs {k}"
+            seen_bgm_ids[bid] = str(k)
     # Guard verified 2025 BL ONA Quiet Please! against 1945 Tom & Jerry collision (bgm 132372)
     assert "62419" not in bgm or bgm["62419"].get("bangumi_id") != 132372
 
@@ -55,8 +60,12 @@ def test_filmarks_cache_schema_no_dupes() -> None:
             continue
         url = str(v.get("url") or "").strip().rstrip("/")
         if url:
+            assert "/vod" not in url.lower(), f"Filmarks URL contains /vod subpage for {k}: {url}"
             assert url not in seen_urls, f"Duplicate Filmarks URL {url}: {seen_urls[url]} vs {k}"
             seen_urls[url] = str(k)
+        if not v.get("miss") and v.get("score") is not None and float(v["score"]) > 0:
+            votes = int(v.get("votes") or 0)
+            assert votes > 0, f"Filmarks valid entry {k} ({url}) has zero/missing votes"
 
 
 def test_reading_bangumi_cache_no_shared_bgm_ids() -> None:

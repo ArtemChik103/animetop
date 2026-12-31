@@ -2,8 +2,8 @@
 // @name         AnimeTop — Honest CQI Overlay
 // @name:ru      AnimeTop — Honest CQI (честный рейтинг аниме и манги)
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.22.0
-// @description  Honest CQI v2.22 overlay: safe DOM rendering (0 innerHTML), HIGH/LOW confidence, SEQ/ERA & SRC pills, Winter/Fall 2027 radar, EN-default links.
+// @version      2.23.0
+// @description  Honest CQI v2.23 overlay: safe DOM rendering (0 innerHTML), HIGH/LOW confidence, SEQ/ERA & SRC pills, Winter/Fall 2027 radar, EN-default links.
 // @description:ru Оценки Honest CQI, 5D-разбор отзывов, метка Bangumi ZH (+0.555), прогноз на 2–4 года и предупреждение Sort Bias на MAL, Shikimori, AniList, Bangumi, AniDB, Filmarks, MangaDex, RanobeDB и NovelUpdates.
 // @author       pechkurofff
 // @license      MIT

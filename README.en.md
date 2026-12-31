@@ -1,4 +1,4 @@
-# AnimeTop — Honest CQI (v1.66.0)
+# AnimeTop — Honest CQI (v1.67.0)
 
 **Language:** **EN** · [RU (README.md)](README.md)
 
@@ -6,17 +6,19 @@
 
 Open-source static statistical audit and web dashboard for **Anime (1960–2026)** and **Reading Edition**. Reading covers manga, light novels, manhwa, manhua, and web novels. It calibrates real observed scores from MyAnimeList, AniList, Bangumi, AniDB, Filmarks, Shikimori, and MangaDex. It adds review retention, franchise funnel attrition, Empirical Bayes shrinkage, and blind two-model 5D LLM-ABSA. It uses zero synthetic scores and zero fabricated reviews.
 
-## Current Dataset Metrics (`v1.66.0`)
+## Current Dataset Metrics (`v1.67.0`)
 - **Anime Archive:** `3,838` unique titles in `83` collections (`5,222` ranked slots, `1960–2026`).
-- **Studio & Confidence Coverage:** `0` `"Unknown"` studios. Tiers: `2,098` `high`, `1,539` `medium`, `201` `low`. Platforms: `1,240` `5/5`, `1,190` `4/5`, `965` `3/5`, `443` `2/5`.
+- **Studio & Confidence Coverage:** `0` `"Unknown"` studios. Tiers: `2,112` `high`, `1,530` `medium`, `196` `low`. Platforms: `1,239` `5/5`, `1,197` `4/5`, `959` `3/5`, `443` `2/5`.
+- **Blind 2-Model ABSA:** `3,646` catalog titles (`0M: 192`, `1M: 0`, `3,796` ensemble keys, `MAE = 0.725`, `no_wl: 168`, `100%` `pros_cons_en`).
 - **Annual Pool Coverage:** `2006–2026` all reach `>=3x` candidates (`modern_under_3x_count = 0`). Years `<=2005` reflect AniList's `pop >= 500` ceiling.
-- **Bangumi, Filmarks & AniDB:** `v1.66.0` holds `3,362` unique Bangumi IDs (`0` duplicates), `2,467` valid Filmarks scores (`0` `/vod`, `0` zero-vote), and `1,740` valid AniDB scores (`0` duplicates). Audits: [anime_bangumi_dedup_report.json](public/data/anime_bangumi_dedup_report.json), [v164_audit_impact_report.json](public/data/v164_audit_impact_report.json), [v165_audit_impact_report.json](public/data/v165_audit_impact_report.json), [v166_audit_impact_report.json](public/data/v166_audit_impact_report.json).
+- **Bangumi, Filmarks & AniDB:** `v1.67.0` holds `3,362` unique Bangumi IDs (`0` duplicates), `2,477` valid Filmarks scores (`0` `/vod`, `0` zero-vote), and `1,740` valid AniDB scores (`0` duplicates, cool-down active after HTTP `500: banned`). Audits: [anime_bangumi_dedup_report.json](public/data/anime_bangumi_dedup_report.json), [v164_audit_impact_report.json](public/data/v164_audit_impact_report.json), [v165_audit_impact_report.json](public/data/v165_audit_impact_report.json), [v166_audit_impact_report.json](public/data/v166_audit_impact_report.json), [v167_audit_impact_report.json](public/data/v167_audit_impact_report.json), [year_2026_post_audit_diff.json](public/data/year_2026_post_audit_diff.json).
 - **Reading Edition:** `1,024` titles (`manga`, `light_novel`, `manhwa`, `manhua`, `web_novel`), `986` multi-platform, `897` Bangumi scores (`914` matched `bgm_id` ceiling), `332` anime adaptations linked.
-- **Open Dataset Bundle:** `35` CC-BY-4.0 resources (`6.14 MB`) with SHA-256 checksums and Frictionless `datapackage.json`.
+- **Open Dataset Bundle:** `37` CC-BY-4.0 resources (`6.16 MB`) with SHA-256 checksums and Frictionless `datapackage.json`.
   - GitHub Release download: [releases/latest](https://github.com/ArtemChik103/animetop/releases/latest)
   - Automated Hugging Face sync on every `v*` tag via `HF_TOKEN` in [release-dataset.yml](.github/workflows/release-dataset.yml).
 
 ## Recent Releases
+- **v1.67.0:** Fetched `+236` direct MAL `sort=newest` reviews (`20/42` titles). Recovered blind 2-model ABSA via [recover_absa_0m_v167.py](scripts/recover_absa_0m_v167.py) (`2M`: `3,604` to `3,646`, `0M`: `234` to `192`, `no_wl`: `181` to `168`, ensemble `3,796`, `MAE = 0.725`). Added `+10` exact `2020–2026` Filmarks matches (`2,467` to `2,477`; AniDB stayed in cool-down). Published read-only [year_2026_post_audit_diff.json](public/data/year_2026_post_audit_diff.json) (`#1` unchanged, `5/10` shifted, *Black Clover S2* at `#18`, *Takopii no Genzai* at `#8`). Guarded [freeze_retro_2026_final.py](scripts/freeze_retro_2026_final.py). Added anime Bangumi uniqueness and Filmarks `/vod` and zero-vote guards to [test_cache_schemas.py](tests/test_cache_schemas.py). Wired dedup, Filmarks, and diff steps into [refresh-data.yml](.github/workflows/refresh-data.yml). Minified `8` `data/*.json` files (`-129.3 KB`), synced **Extension / Userscript `v2.23.0`** (`0` `innerHTML`), and added chart `22` ([22_v167_absa_and_year2026_diff.png](docs/release_v140/22_v167_absa_and_year2026_diff.png)). Expanded the bundle to `37` resources (`6.16 MB`, `high`: `2,098` to `2,112`).
 - **v1.66.0:** Added `--prefer-obs4` to [fetch_anidb_cache.py](scripts/fetch_anidb_cache.py) (`+92` blockbuster AniDB ratings before HTTP `500: banned` stop, `1,740` valid). Added `Dr. STONE: STONE WARS` on Filmarks (`21,064` marks). Translated `52/52` missing `pros_cons_en` entries (`3,887` keys). Minified `8` `data/*.json` files (`-925.1 KB`). Verified Winter 2027 dry-run (`40` tracked, `1` rated). Updated [animetop_honest_cqi_eda.ipynb](notebooks/animetop_honest_cqi_eda.ipynb) and expanded the bundle to `35` resources (`5/5`: `1,146` to `1,240`; `high`: `2,096` to `2,098`).
 - **v1.65.0:** Closed `26` `obs=4` Bangumi gaps (`3,362` unique IDs). Added [backfill_filmarks_obs4.py](scripts/backfill_filmarks_obs4.py) (`+80` verified Filmarks blockbusters, `6310` votes fixed to `169`, `0` zero-vote). Added `+99` AniDB scores (`1,648`, compacted cache `-110.8 KB`) and set `SKIP_OG: '1'` in `e2e.yml`. Added chart `21` ([21_v164_dedup_and_coverage.png](docs/release_v140/21_v164_dedup_and_coverage.png)) and re-ran [reproduce_honest_cqi.ipynb](notebooks/reproduce_honest_cqi.ipynb). Expanded the bundle to `34` resources (`5/5`: `1,002` to `1,146`; `high`: `2,037` to `2,096`).
 - **v1.64.0:** Added [audit_dedup_anime_bangumi.py](scripts/audit_dedup_anime_bangumi.py) (`170` shared groups, `182` duplicates removed, `0` remaining), recovered `+48` unique Bangumi matches (incl. `Vivy`, *Demon Slayer Mugen Train Movie*, *Spice and Wolf II*, *Higurashi Kai*), `+114` Filmarks movies (repaired `40/40` `/vod` URL vote bugs), and `+98` AniDB scores (`5/5`: `895` to `1,002`, `high`: `2,010` to `2,037`). Aligned `spring_2027_radar.json` (`fetched_at`, `source`), verified Winter 2027 readiness (`1/12` adaptation pairs aired, `hash_ok=True`), expanded dataset bundle to `33` resources (`6.13 MB`), and updated [WINTER_2027_LAUNCH_RUNBOOK.md](docs/WINTER_2027_LAUNCH_RUNBOOK.md).
@@ -49,13 +51,13 @@ Open-source static statistical audit and web dashboard for **Anime (1960–2026)
 
 Legacy `/en/*` URLs redirect to the root English routes and keep query strings and hashes.
 
-## Browser Extension & Userscript (`v2.22.0`)
+## Browser Extension & Userscript (`v2.23.0`)
 Overlays Honest CQI scores, confidence tiers, era cohort pills, `SRC` deltas, and `2–4Y` decay forecasts. It also adds `3M Arb` links, `Sort Bias` notes, and Reading tooltips across nine supported sites. Built from [extension/content.js](extension/content.js) with zero `innerHTML` sinks.
 - Userscript: [Greasy Fork](https://greasyfork.org/ru/scripts/613818-animetop-honest-cqi-overlay)
 - Chrome & Firefox MV3 ZIPs: [releases/latest](https://github.com/ArtemChik103/animetop/releases/latest)
 
 ## Charts, Notebooks & API v1
-- **Charts:** `21` dark-theme PNG figures in `docs/release_v140/` (`01` through `21`).
+- **Charts:** `22` dark-theme PNG figures in `docs/release_v140/` (`01` through `22`).
 - **Notebooks:** [reproduce_honest_cqi.ipynb](notebooks/reproduce_honest_cqi.ipynb) and [animetop_honest_cqi_eda.ipynb](notebooks/animetop_honest_cqi_eda.ipynb) (loads Hugging Face Parquet with local fallback).
 - **API v1 & Tables:** `/api/v1/index.json`, `/api/v1/openapi.json`, `/api/v1/summary.json`, `/api/v1/catalog.parquet`, `/api/v1/catalog.csv`, `/api/v1/reading.parquet`, `/api/v1/reading.csv`, `/api/v1/anime/{mal_id}.json`, and `/llms.txt`.
 - **Winter 2027 Runbook:** [docs/WINTER_2027_LAUNCH_RUNBOOK.md](docs/WINTER_2027_LAUNCH_RUNBOOK.md) · **Dataset Card:** [docs/DATASET_CARD.md](docs/DATASET_CARD.md) · **Citation:** [CITATION.cff](CITATION.cff)

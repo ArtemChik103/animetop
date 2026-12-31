@@ -158,7 +158,7 @@ def main() -> None:
         "titles": titles_out,
     }
     tmp = OUT_PATH.with_suffix(".tmp")
-    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     tmp.replace(OUT_PATH)
     modes_map = {k: v["mode"] for k, v in axis_cal.items()}
     print(

@@ -53,6 +53,7 @@ jobs:
         run: |
           python scripts/fetch_filmarks_cache.py --limit "${{ github.event.inputs.filmarks_limit || '25' }}" --delay 1.2 || true
           python scripts/fetch_filmarks_cache.py --backfill-votes --limit "${{ github.event.inputs.filmarks_limit || '30' }}" --delay 1.2 || true
+          python scripts/backfill_filmarks_obs4.py --limit 30 --delay 1.2 --apply || true
           python scripts/dedup_filmarks_cache.py || true
 
       - name: Polite direct-MAL missing-only review backfill (manual flag; public Jikan v4 discontinued Oct 2026)
@@ -69,6 +70,7 @@ jobs:
           python scripts/backfill_priority_gaps.py --limit 20 || true
           python scripts/backfill_bangumi_jp_native.py --limit 40 --report-path data/bangumi_jp_cron_report.json || true
           python scripts/fetch_bangumi_cache.py --limit 30 || true
+          python scripts/audit_dedup_anime_bangumi.py --apply || true
 
       - name: Polite Reading Edition refresh, MangaDex RU & web novel deep enrichment (non-destructive)
         run: |
@@ -139,6 +141,7 @@ jobs:
           python scripts/build_2026_retro_report.py || true
           python scripts/freeze_retro_2026_final.py || true
           python scripts/build_year_2026_summary.py || true
+          python scripts/build_year_2026_post_audit_diff.py || true
           python scripts/build_decade_inflation_report.py || true
           python scripts/build_reading_vs_anime_inflation.py || true
           python scripts/build_studio_genre_specialization.py || true

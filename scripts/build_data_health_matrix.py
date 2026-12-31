@@ -241,7 +241,10 @@ def main() -> None:
     for out_p in (OUT_DATA, OUT_PUB):
         tmp = out_p + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
+            if out_p == OUT_DATA:
+                json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+            else:
+                json.dump(payload, f, ensure_ascii=False, indent=2)
         os.replace(tmp, out_p)
 
     print(f"[OK] Data health matrix written for {len(rows)} collections -> {OUT_PUB}")

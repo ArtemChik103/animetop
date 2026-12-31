@@ -1,0 +1,247 @@
+{
+  "schema": "year_2026_post_audit_diff_v1",
+  "compared_at": "2027-01-01",
+  "current_version": "1.67.0",
+  "frozen_snapshot_file": "public/data/retro_2026_final_snapshot.json",
+  "frozen_at": "2026-12-30",
+  "frozen_snapshot_sha256": "34b76249bd6e89f89c9b96ab74b2e86df1a628e536795ccb58cc4b29f2d2edd9",
+  "frozen_year_2026_count": 100,
+  "current_year_2026_count": 100,
+  "top1_unchanged": true,
+  "top10_positions_changed": 5,
+  "top10_entries_count": 1,
+  "top10_exits_count": 1,
+  "summary_note": "Immutable retro_2026_final_snapshot.json is preserved unmodified. Shifts reflect v1.63-v1.67 East-platform deduplication (182 shared bangumi_id links removed), new unique Bangumi/Filmarks/AniDB observations, and refreshed blind 2-model ABSA.",
+  "current_top10_vs_frozen": [
+    {
+      "current_rank": 1,
+      "frozen_rank": 1,
+      "rank_delta": 0,
+      "status": "unchanged",
+      "mal_id": 58788,
+      "en": "Journal with Witch",
+      "current_cqi_rank": 8.639,
+      "frozen_cqi_rank": 8.638,
+      "cqi_delta": 0.001,
+      "mal_score": 8.7,
+      "confidence_tier": "high",
+      "observed_platforms": [
+        "mal",
+        "anilist",
+        "bangumi",
+        "anidb",
+        "filmarks"
+      ],
+      "audit_flags": []
+    },
+    {
+      "current_rank": 2,
+      "frozen_rank": 2,
+      "rank_delta": 0,
+      "status": "unchanged",
+      "mal_id": 60568,
+      "en": "False Memory (2026)",
+      "current_cqi_rank": 8.567,
+      "frozen_cqi_rank": 8.56,
+      "cqi_delta": 0.007,
+      "mal_score": 8.71,
+      "confidence_tier": "medium",
+      "observed_platforms": [
+        "mal",
+        "anilist",
+        "bangumi"
+      ],
+      "audit_flags": []
+    },
+    {
+      "current_rank": 3,
+      "frozen_rank": 3,
+      "rank_delta": 0,
+      "status": "unchanged",
+      "mal_id": 61316,
+      "en": "Re:ZERO -Starting Life in Another World- Season 4",
+      "current_cqi_rank": 8.562,
+      "frozen_cqi_rank": 8.554,
+      "cqi_delta": 0.008,
+      "mal_score": 9.04,
+      "confidence_tier": "high",
+      "observed_platforms": [
+        "mal",
+        "anilist",
+        "bangumi",
+        "anidb",
+        "filmarks"
+      ],
+      "audit_flags": []
+    },
+    {
+      "current_rank": 4,
+      "frozen_rank": 5,
+      "rank_delta": 1,
+      "status": "shifted",
+      "mal_id": 62896,
+      "en": "Cosmic Princess Kaguya!",
+      "current_cqi_rank": 8.473,
+      "frozen_cqi_rank": 8.469,
+      "cqi_delta": 0.004,
+      "mal_score": 8.43,
+      "confidence_tier": "high",
+      "observed_platforms": [
+        "mal",
+        "anilist",
+        "bangumi",
+        "anidb"
+      ],
+      "audit_flags": []
+    },
+    {
+      "current_rank": 5,
+      "frozen_rank": 6,
+      "rank_delta": 1,
+      "status": "shifted",
+      "mal_id": 59193,
+      "en": "Mushoku Tensei: Jobless Reincarnation Season 3",
+      "current_cqi_rank": 8.466,
+      "frozen_cqi_rank": 8.468,
+      "cqi_delta": -0.002,
+      "mal_score": 8.65,
+      "confidence_tier": "high",
+      "observed_platforms": [
+        "mal",
+        "anilist",
+        "bangumi",
+        "anidb",
+        "filmarks"
+      ],
+      "audit_flags": []
+    },
+    {
+      "current_rank": 6,
+      "frozen_rank": 7,
+      "rank_delta": 1,
+      "status": "shifted",
+      "mal_id": 63832,
+      "en": "You and I Are Polar Opposites Season 2",
+      "current_cqi_rank": 8.4,
+      "frozen_cqi_rank": 8.399,
+      "cqi_delta": 0.001,
+      "mal_score": 8.5,
+      "confidence_tier": "high",
+      "observed_platforms": [
+        "mal",
+        "anilist",
+        "bangumi",
+        "anidb",
+        "filmarks"
+      ],
+      "audit_flags": []
+    },
+    {
+      "current_rank": 7,
+      "frozen_rank": 8,
+      "rank_delta": 1,
+      "status": "shifted",
+      "mal_id": 63019,
+      "en": "Love Through A Prism",
+      "current_cqi_rank": 8.399,
+      "frozen_cqi_rank": 8.394,
+      "cqi_delta": 0.005,
+      "mal_score": 8.44,
+      "confidence_tier": "high",
+      "observed_platforms": [
+        "mal",
+        "anilist",
+        "bangumi",
+        "anidb",
+        "filmarks"
+      ],
+      "audit_flags": []
+    },
+    {
+      "current_rank": 8,
+      "frozen_rank": null,
+      "rank_delta": null,
+      "status": "new_entry",
+      "mal_id": 64266,
+      "en": "Takopii no Genzai: Arigatou, Mata Ashita",
+      "current_cqi_rank": 8.371,
+      "frozen_cqi_rank": null,
+      "cqi_delta": null,
+      "mal_score": 7.5,
+      "confidence_tier": "low",
+      "observed_platforms": [
+        "mal",
+        "anilist",
+        "filmarks"
+      ],
+      "audit_flags": [
+        "filmarks_v167_backfill"
+      ]
+    },
+    {
+      "current_rank": 9,
+      "frozen_rank": 9,
+      "rank_delta": 0,
+      "status": "unchanged",
+      "mal_id": 60636,
+      "en": "Bleach: Thousand-Year Blood War – The Calamity",
+      "current_cqi_rank": 8.351,
+      "frozen_cqi_rank": 8.342,
+      "cqi_delta": 0.009,
+      "mal_score": 8.76,
+      "confidence_tier": "high",
+      "observed_platforms": [
+        "mal",
+        "anilist",
+        "bangumi",
+        "anidb",
+        "filmarks"
+      ],
+      "audit_flags": []
+    },
+    {
+      "current_rank": 10,
+      "frozen_rank": 10,
+      "rank_delta": 0,
+      "status": "unchanged",
+      "mal_id": 62277,
+      "en": "Gintama the Movie 2026: Yoshiwara in Flames",
+      "current_cqi_rank": 8.345,
+      "frozen_cqi_rank": 8.341,
+      "cqi_delta": 0.004,
+      "mal_score": 8.76,
+      "confidence_tier": "high",
+      "observed_platforms": [
+        "mal",
+        "anilist",
+        "bangumi",
+        "anidb",
+        "filmarks"
+      ],
+      "audit_flags": [
+        "filmarks_v165_backfill"
+      ]
+    }
+  ],
+  "exited_from_top10": [
+    {
+      "frozen_rank": 4,
+      "current_rank": 18,
+      "rank_delta": -14,
+      "mal_id": 61967,
+      "en": "Black Clover Season 2",
+      "frozen_cqi_rank": 8.55,
+      "current_cqi_rank": 8.271,
+      "cqi_delta": -0.279,
+      "observed_platforms": [
+        "mal",
+        "anilist",
+        "bangumi",
+        "filmarks"
+      ],
+      "audit_flags": [
+        "filmarks_v167_backfill"
+      ]
+    }
+  ]
+}
