@@ -1,5 +1,5 @@
 {
-  "n_titles": 3837,
+  "n_titles": 3838,
   "top_k": 100,
   "lenses": [
     {
@@ -42,31 +42,31 @@
           "key": "reviews_first",
           "overlap_100": 72,
           "jaccard_100": 0.562,
-          "spearman_rho": 0.9088
+          "spearman_rho": 0.9089
         },
         {
           "key": "safe_lcb",
           "overlap_100": 98,
           "jaccard_100": 0.961,
-          "spearman_rho": 0.9963
+          "spearman_rho": 0.9964
         },
         {
           "key": "critics",
-          "overlap_100": 89,
-          "jaccard_100": 0.802,
+          "overlap_100": 90,
+          "jaccard_100": 0.818,
           "spearman_rho": 0.9937
         },
         {
           "key": "hall_of_fame",
           "overlap_100": 77,
           "jaccard_100": 0.626,
-          "spearman_rho": 0.9571
+          "spearman_rho": 0.9575
         },
         {
           "key": "mal_raw",
           "overlap_100": 54,
           "jaccard_100": 0.37,
-          "spearman_rho": 0.7912
+          "spearman_rho": 0.7947
         }
       ]
     },
@@ -78,7 +78,7 @@
           "key": "curator",
           "overlap_100": 72,
           "jaccard_100": 0.562,
-          "spearman_rho": 0.9088
+          "spearman_rho": 0.9089
         },
         {
           "key": "reviews_first",
@@ -90,25 +90,25 @@
           "key": "safe_lcb",
           "overlap_100": 70,
           "jaccard_100": 0.538,
-          "spearman_rho": 0.9034
+          "spearman_rho": 0.9039
         },
         {
           "key": "critics",
           "overlap_100": 73,
           "jaccard_100": 0.575,
-          "spearman_rho": 0.9127
+          "spearman_rho": 0.9133
         },
         {
           "key": "hall_of_fame",
-          "overlap_100": 59,
-          "jaccard_100": 0.418,
-          "spearman_rho": 0.8831
+          "overlap_100": 60,
+          "jaccard_100": 0.429,
+          "spearman_rho": 0.8828
         },
         {
           "key": "mal_raw",
           "overlap_100": 43,
           "jaccard_100": 0.274,
-          "spearman_rho": 0.7735
+          "spearman_rho": 0.7745
         }
       ]
     },
@@ -120,13 +120,13 @@
           "key": "curator",
           "overlap_100": 98,
           "jaccard_100": 0.961,
-          "spearman_rho": 0.9963
+          "spearman_rho": 0.9964
         },
         {
           "key": "reviews_first",
           "overlap_100": 70,
           "jaccard_100": 0.538,
-          "spearman_rho": 0.9034
+          "spearman_rho": 0.9039
         },
         {
           "key": "safe_lcb",
@@ -138,19 +138,19 @@
           "key": "critics",
           "overlap_100": 90,
           "jaccard_100": 0.818,
-          "spearman_rho": 0.9888
+          "spearman_rho": 0.9889
         },
         {
           "key": "hall_of_fame",
           "overlap_100": 76,
           "jaccard_100": 0.613,
-          "spearman_rho": 0.9567
+          "spearman_rho": 0.957
         },
         {
           "key": "mal_raw",
-          "overlap_100": 53,
-          "jaccard_100": 0.361,
-          "spearman_rho": 0.7927
+          "overlap_100": 54,
+          "jaccard_100": 0.37,
+          "spearman_rho": 0.796
         }
       ]
     },
@@ -160,21 +160,21 @@
       "cells": [
         {
           "key": "curator",
-          "overlap_100": 89,
-          "jaccard_100": 0.802,
+          "overlap_100": 90,
+          "jaccard_100": 0.818,
           "spearman_rho": 0.9937
         },
         {
           "key": "reviews_first",
           "overlap_100": 73,
           "jaccard_100": 0.575,
-          "spearman_rho": 0.9127
+          "spearman_rho": 0.9133
         },
         {
           "key": "safe_lcb",
           "overlap_100": 90,
           "jaccard_100": 0.818,
-          "spearman_rho": 0.9888
+          "spearman_rho": 0.9889
         },
         {
           "key": "critics",
@@ -184,15 +184,15 @@
         },
         {
           "key": "hall_of_fame",
-          "overlap_100": 67,
-          "jaccard_100": 0.504,
-          "spearman_rho": 0.9251
+          "overlap_100": 68,
+          "jaccard_100": 0.515,
+          "spearman_rho": 0.9256
         },
         {
           "key": "mal_raw",
-          "overlap_100": 46,
-          "jaccard_100": 0.299,
-          "spearman_rho": 0.7393
+          "overlap_100": 47,
+          "jaccard_100": 0.307,
+          "spearman_rho": 0.7432
         }
       ]
     },
@@ -204,25 +204,25 @@
           "key": "curator",
           "overlap_100": 77,
           "jaccard_100": 0.626,
-          "spearman_rho": 0.9571
+          "spearman_rho": 0.9575
         },
         {
           "key": "reviews_first",
-          "overlap_100": 59,
-          "jaccard_100": 0.418,
-          "spearman_rho": 0.8831
+          "overlap_100": 60,
+          "jaccard_100": 0.429,
+          "spearman_rho": 0.8828
         },
         {
           "key": "safe_lcb",
           "overlap_100": 76,
           "jaccard_100": 0.613,
-          "spearman_rho": 0.9567
+          "spearman_rho": 0.957
         },
         {
           "key": "critics",
-          "overlap_100": 67,
-          "jaccard_100": 0.504,
-          "spearman_rho": 0.9251
+          "overlap_100": 68,
+          "jaccard_100": 0.515,
+          "spearman_rho": 0.9256
         },
         {
           "key": "hall_of_fame",
@@ -234,7 +234,7 @@
           "key": "mal_raw",
           "overlap_100": 64,
           "jaccard_100": 0.471,
-          "spearman_rho": 0.8942
+          "spearman_rho": 0.8956
         }
       ]
     },
@@ -246,31 +246,31 @@
           "key": "curator",
           "overlap_100": 54,
           "jaccard_100": 0.37,
-          "spearman_rho": 0.7912
+          "spearman_rho": 0.7947
         },
         {
           "key": "reviews_first",
           "overlap_100": 43,
           "jaccard_100": 0.274,
-          "spearman_rho": 0.7735
+          "spearman_rho": 0.7745
         },
         {
           "key": "safe_lcb",
-          "overlap_100": 53,
-          "jaccard_100": 0.361,
-          "spearman_rho": 0.7927
+          "overlap_100": 54,
+          "jaccard_100": 0.37,
+          "spearman_rho": 0.796
         },
         {
           "key": "critics",
-          "overlap_100": 46,
-          "jaccard_100": 0.299,
-          "spearman_rho": 0.7393
+          "overlap_100": 47,
+          "jaccard_100": 0.307,
+          "spearman_rho": 0.7432
         },
         {
           "key": "hall_of_fame",
           "overlap_100": 64,
           "jaccard_100": 0.471,
-          "spearman_rho": 0.8942
+          "spearman_rho": 0.8956
         },
         {
           "key": "mal_raw",
@@ -286,39 +286,49 @@
       "mal_id": "11981",
       "en": "Puella Magi Madoka Magica the Movie -Rebellion-",
       "conf": "medium",
-      "curator_rank": 149,
-      "lcb_rank": 235,
-      "rank_delta": -86,
+      "curator_rank": 146,
+      "lcb_rank": 234,
+      "rank_delta": -88,
       "cqi": 8.492,
       "lcb_90": 7.973
     },
     {
-      "mal_id": "46654",
-      "en": "IDOLiSH7 Third BEAT! Part 2",
+      "mal_id": "6864",
+      "en": "xxxHOLiC Rou",
       "conf": "medium",
-      "curator_rank": 179,
-      "lcb_rank": 262,
+      "curator_rank": 196,
+      "lcb_rank": 279,
       "rank_delta": -83,
-      "cqi": 8.469,
-      "lcb_90": 7.95
+      "cqi": 8.454,
+      "lcb_90": 7.935
     },
     {
       "mal_id": "21899",
       "en": "Gintama: Yorinuki Gintama-san on Theater 2D",
       "conf": "medium",
-      "curator_rank": 163,
-      "lcb_rank": 242,
-      "rank_delta": -79,
+      "curator_rank": 159,
+      "lcb_rank": 241,
+      "rank_delta": -82,
       "cqi": 8.484,
       "lcb_90": 7.965
+    },
+    {
+      "mal_id": "46654",
+      "en": "IDOLiSH7 Third BEAT! Part 2",
+      "conf": "medium",
+      "curator_rank": 183,
+      "lcb_rank": 265,
+      "rank_delta": -82,
+      "cqi": 8.466,
+      "lcb_90": 7.947
     },
     {
       "mal_id": "2449",
       "en": "Ghost in the Shell: Stand Alone Complex - The Laughing Man",
       "conf": "medium",
-      "curator_rank": 126,
-      "lcb_rank": 204,
-      "rank_delta": -78,
+      "curator_rank": 121,
+      "lcb_rank": 202,
+      "rank_delta": -81,
       "cqi": 8.523,
       "lcb_90": 8.004
     },
@@ -326,83 +336,73 @@
       "mal_id": "2448",
       "en": "Ghost in the Shell: S.A.C. 2nd GIG - Individual Eleven",
       "conf": "medium",
-      "curator_rank": 170,
-      "lcb_rank": 245,
-      "rank_delta": -75,
-      "cqi": 8.478,
-      "lcb_90": 7.959
-    },
-    {
-      "mal_id": "17739",
-      "en": "Hidamari Sketch Sae & Hiro Graduation",
-      "conf": "medium",
-      "curator_rank": 112,
-      "lcb_rank": 185,
-      "rank_delta": -73,
-      "cqi": 8.543,
-      "lcb_90": 8.024
+      "curator_rank": 168,
+      "lcb_rank": 247,
+      "rank_delta": -79,
+      "cqi": 8.477,
+      "lcb_90": 7.958
     }
   ],
   "lcb_most_promoted": [
     {
-      "mal_id": "2251",
-      "en": "Baccano!",
+      "mal_id": "1486",
+      "en": "Kodocha",
       "conf": "high",
-      "curator_rank": 165,
-      "lcb_rank": 159,
+      "curator_rank": 184,
+      "lcb_rank": 178,
       "rank_delta": 6,
-      "cqi": 8.483,
-      "lcb_90": 8.046
+      "cqi": 8.465,
+      "lcb_90": 8.028
     },
     {
-      "mal_id": "1519",
-      "en": "Black Lagoon: The Second Barrage",
+      "mal_id": "12355",
+      "en": "Wolf Children",
       "conf": "high",
-      "curator_rank": 164,
-      "lcb_rank": 158,
+      "curator_rank": 185,
+      "lcb_rank": 179,
       "rank_delta": 6,
-      "cqi": 8.483,
-      "lcb_90": 8.046
+      "cqi": 8.464,
+      "lcb_90": 8.027
     },
     {
-      "mal_id": "387",
-      "en": "Haibane Renmei",
+      "mal_id": "32843",
+      "en": "Symphogear XV",
       "conf": "high",
-      "curator_rank": 166,
-      "lcb_rank": 160,
+      "curator_rank": 186,
+      "lcb_rank": 180,
       "rank_delta": 6,
-      "cqi": 8.481,
-      "lcb_90": 8.044
+      "cqi": 8.464,
+      "lcb_90": 8.027
     },
     {
-      "mal_id": "543",
-      "en": "Vampire Hunter D: Bloodlust",
+      "mal_id": "535",
+      "en": "The Slayers Next",
       "conf": "high",
-      "curator_rank": 167,
-      "lcb_rank": 161,
+      "curator_rank": 187,
+      "lcb_rank": 181,
       "rank_delta": 6,
-      "cqi": 8.48,
-      "lcb_90": 8.043
+      "cqi": 8.464,
+      "lcb_90": 8.027
     },
     {
-      "mal_id": "50160",
-      "en": "Kingdom Season 4",
+      "mal_id": "5258",
+      "en": "Hajime no Ippo: The Fighting! New Challenger",
       "conf": "high",
-      "curator_rank": 169,
-      "lcb_rank": 163,
+      "curator_rank": 189,
+      "lcb_rank": 183,
       "rank_delta": 6,
-      "cqi": 8.479,
-      "lcb_90": 8.042
+      "cqi": 8.461,
+      "lcb_90": 8.024
     },
     {
-      "mal_id": "4081",
-      "en": "Natsume's Book of Friends Season 1",
+      "mal_id": "4789",
+      "en": "ef ~ A Tale of Melodies",
       "conf": "high",
-      "curator_rank": 168,
-      "lcb_rank": 162,
+      "curator_rank": 188,
+      "lcb_rank": 182,
       "rank_delta": 6,
-      "cqi": 8.479,
-      "lcb_90": 8.042
+      "cqi": 8.461,
+      "lcb_90": 8.024
     }
   ]
 }

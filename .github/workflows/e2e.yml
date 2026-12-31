@@ -100,7 +100,7 @@ jobs:
 
       - name: Build normal root bundle for Playwright E2E tests
         env:
-          OG_SMOKE: '1'
+          SKIP_OG: '1'
         run: pnpm run astro:build
 
       - name: Run Playwright browser & extension E2E tests

@@ -1,4 +1,4 @@
-# AnimeTop — Honest CQI (v1.64.0)
+# AnimeTop — Honest CQI (v1.65.0)
 
 **Language:** **EN** · [RU (README.md)](README.md)
 
@@ -6,17 +6,18 @@
 
 Open-source static statistical audit and web dashboard for **Anime (1960–2026)** and **Reading Edition**. Reading covers manga, light novels, manhwa, manhua, and web novels. It calibrates real observed scores from MyAnimeList, AniList, Bangumi, AniDB, Filmarks, Shikimori, and MangaDex. It adds review retention, franchise funnel attrition, Empirical Bayes shrinkage, and blind two-model 5D LLM-ABSA. It uses zero synthetic scores and zero fabricated reviews.
 
-## Current Dataset Metrics (`v1.64.0`)
-- **Anime Archive:** `3,837` unique titles in `83` collections (`5,222` ranked slots, `1960–2026`).
-- **Studio & Confidence Coverage:** `0` `"Unknown"` studios. Tiers: `2,037` `high`, `1,589` `medium`, `211` `low`. Platforms: `1,002` `5/5`, `1,388` `4/5`, `994` `3/5`, `453` `2/5`.
+## Current Dataset Metrics (`v1.65.0`)
+- **Anime Archive:** `3,838` unique titles in `83` collections (`5,222` ranked slots, `1960–2026`).
+- **Studio & Confidence Coverage:** `0` `"Unknown"` studios. Tiers: `2,096` `high`, `1,541` `medium`, `201` `low`. Platforms: `1,146` `5/5`, `1,283` `4/5`, `964` `3/5`, `445` `2/5`.
 - **Annual Pool Coverage:** `2006–2026` all reach `>=3x` candidates (`modern_under_3x_count = 0`). Years `<=2005` reflect AniList's `pop >= 500` ceiling.
-- **Bangumi, Filmarks & AniDB:** `v1.64.0` removed `182` shared `bangumi_id` duplicates and recovered `+48` unique matches (`3,336` unique IDs). Filmarks added `+114` movies (`2,386 / 3,961`, `0` `/vod` URLs). AniDB added `+98` scores (`1,549 / 1,601`). Audits: [anime_bangumi_dedup_report.json](public/data/anime_bangumi_dedup_report.json), [v164_audit_impact_report.json](public/data/v164_audit_impact_report.json).
+- **Bangumi, Filmarks & AniDB:** `v1.65.0` holds `3,362` unique Bangumi IDs (`0` duplicates), `2,466` valid Filmarks scores (`0` `/vod`, `0` zero-vote), and `1,648` valid AniDB scores (`0` duplicates). Audits: [anime_bangumi_dedup_report.json](public/data/anime_bangumi_dedup_report.json), [v164_audit_impact_report.json](public/data/v164_audit_impact_report.json), [v165_audit_impact_report.json](public/data/v165_audit_impact_report.json).
 - **Reading Edition:** `1,024` titles (`manga`, `light_novel`, `manhwa`, `manhua`, `web_novel`), `986` multi-platform, `897` Bangumi scores (`914` matched `bgm_id` ceiling), `332` anime adaptations linked.
-- **Open Dataset Bundle:** `33` CC-BY-4.0 resources (`6.13 MB`) with SHA-256 checksums and Frictionless `datapackage.json`.
+- **Open Dataset Bundle:** `34` CC-BY-4.0 resources (`6.13 MB`) with SHA-256 checksums and Frictionless `datapackage.json`.
   - GitHub Release download: [releases/latest](https://github.com/ArtemChik103/animetop/releases/latest)
   - Automated Hugging Face sync on every `v*` tag via `HF_TOKEN` in [release-dataset.yml](.github/workflows/release-dataset.yml).
 
 ## Recent Releases
+- **v1.65.0:** Closed `26` `obs=4` Bangumi gaps (`3,362` unique IDs). Added [backfill_filmarks_obs4.py](scripts/backfill_filmarks_obs4.py) (`+80` verified Filmarks blockbusters, `6310` votes fixed to `169`, `0` zero-vote). Added `+99` AniDB scores (`1,648`, compacted cache `-110.8 KB`) and set `SKIP_OG: '1'` in `e2e.yml`. Added chart `21` ([21_v164_dedup_and_coverage.png](docs/release_v140/21_v164_dedup_and_coverage.png)) and re-ran [reproduce_honest_cqi.ipynb](notebooks/reproduce_honest_cqi.ipynb). Expanded the bundle to `34` resources (`5/5`: `1,002` to `1,146`; `high`: `2,037` to `2,096`).
 - **v1.64.0:** Added [audit_dedup_anime_bangumi.py](scripts/audit_dedup_anime_bangumi.py) (`170` shared groups, `182` duplicates removed, `0` remaining), recovered `+48` unique Bangumi matches (incl. `Vivy`, *Demon Slayer Mugen Train Movie*, *Spice and Wolf II*, *Higurashi Kai*), `+114` Filmarks movies (repaired `40/40` `/vod` URL vote bugs), and `+98` AniDB scores (`5/5`: `895` to `1,002`, `high`: `2,010` to `2,037`). Aligned `spring_2027_radar.json` (`fetched_at`, `source`), verified Winter 2027 readiness (`1/12` adaptation pairs aired, `hash_ok=True`), expanded dataset bundle to `33` resources (`6.13 MB`), and updated [WINTER_2027_LAUNCH_RUNBOOK.md](docs/WINTER_2027_LAUNCH_RUNBOOK.md).
 - **v1.63.0:** Added [backfill_bangumi_top_missing.py](scripts/backfill_bangumi_top_missing.py) and `6` manual probes (`+18` Bangumi mega-hits, `5/5: 864` to `895`, `obs=2: 392` to `382`, `high: 2,007` to `2,010`). Recovered `+38` valid Filmarks movie scores (`2,272 / 3,961`), compacted [fetch_filmarks_cache.py](scripts/fetch_filmarks_cache.py), published [bangumi_jp_impact_report.json](public/data/bangumi_jp_impact_report.json) and `/api/v1/bangumi-jp-impact.json`, refreshed `spring_2027_radar.json` (`40` titles), synced `refresh-data.yml` and `e2e.yml`, and updated [DATASET_CARD.md](docs/DATASET_CARD.md).
 - **v1.62.0:** Added [backfill_bangumi_jp_native.py](scripts/backfill_bangumi_jp_native.py) (`+42` matches, `low: 187->186`, `obs=2: 398->392`, `5/5: 862->864`). Shared one `ProcessPoolExecutor` across giant collections (`727.6s` to `556.4s`). Added `no_mean_rev` ablation (`2022–2023`: `em_std=1.294`, `nomr_rho=0.5145`), [check_api_v1_schema.py](scripts/check_api_v1_schema.py) in CI, extension ZIP cleanup, refreshed `winter_2027_radar.json`, and updated [reproduce_honest_cqi.ipynb](notebooks/reproduce_honest_cqi.ipynb).
@@ -26,12 +27,12 @@ Open-source static statistical audit and web dashboard for **Anime (1960–2026)
 - **v1.58.0:** Set English as default at `/`, moved Russian to `/ru/`, and kept canonical `/en/*` redirects via `RedirectStub.astro`.
 
 ## Key Scientific Findings
-- **LOPO Ablation (Anime `5/5`, `n=1,002`):** Removing `Filmarks` changes Top-50 most (`churn=16%`, `rho=0.9833`). Across all `3,837` titles, `Bangumi` drives the largest shift (`churn=24%`, `rho=0.9630`).
+- **LOPO Ablation (Anime `5/5`, `n=1,146`):** Removing `Filmarks` changes Top-50 most (`churn=18%`, `rho=0.9847`). Across all `3,838` titles, `Bangumi` drives the largest shift (`churn=22%`, `rho=0.9648`).
 - **LOPO Ablation (Reading `3+`, `n=759`):** Removing `Bangumi` causes the largest change (`churn=24%`, `rho=0.9428`).
-- **Era Calibration Stability (`n=3,837`):** Old-era relief decreases monotonically: `pre_2001 +0.475`, `2001–2009 +0.353`, `2010–2019 +0.185`, `2020–2026 -0.141`.
-- **2–4Y Rating Decay OOT:** Clean `2016–2019` Ridge (`OOT=232`): `RMSE=0.8855` vs zero `0.9876`, `rho=0.3759`, centered `rho=0.3806`. On `2022–2023` (`n=44`, matured end-2026), raw drift jumps `+0.6197` (`centered +0.6791`, `centered rho=0.8009`, `no_mean_rev rho=0.5079`) because MAL global review means shift under `sort=newest`.
+- **Era Calibration Stability (`n=3,838`):** Old-era relief decreases monotonically: `pre_2001 +0.471`, `2001–2009 +0.356`, `2010–2019 +0.184`, `2020–2026 -0.141`.
+- **2–4Y Rating Decay OOT:** Clean `2016–2019` Ridge (`OOT=231`): `RMSE=0.8811` vs zero `0.9828`, `rho=0.3782`, centered `rho=0.3827`. On `2022–2023` (`n=44`, matured end-2026), raw drift jumps `+0.6197` (`centered +0.6791`, `centered rho=0.8036`, `no_mean_rev rho=0.5062`) because MAL global review means shift under `sort=newest`.
 - **Reading Format Calibration (`n=1,024`, 2,000x bootstrap):** `AniList - Bangumi` is `+0.7215` overall `[0.6645, 0.7773]`. Adaptation delta (`Anime - Source CQI`) averages `-0.1790` (`n=332`).
-- **Sequel Decay (`n=560` pairs):** Within the same IP, `MAL` rises `+0.080` while `CQI` drops `-0.208` (`-0.133` without funnel discount).
+- **Sequel Decay (`n=564` pairs):** Within the same IP, `MAL` rises `+0.080` while `CQI` drops `-0.207` (`-0.132` without funnel discount).
 
 ## Main Routes
 | Section | English | Russian |
@@ -53,7 +54,7 @@ Overlays Honest CQI scores, confidence tiers, era cohort pills, `SRC` deltas, an
 - Chrome & Firefox MV3 ZIPs: [releases/latest](https://github.com/ArtemChik103/animetop/releases/latest)
 
 ## Charts, Notebooks & API v1
-- **Charts:** `20` dark-theme PNG figures in `docs/release_v140/` (`01` through `20`).
+- **Charts:** `21` dark-theme PNG figures in `docs/release_v140/` (`01` through `21`).
 - **Notebooks:** [reproduce_honest_cqi.ipynb](notebooks/reproduce_honest_cqi.ipynb) and [animetop_honest_cqi_eda.ipynb](notebooks/animetop_honest_cqi_eda.ipynb) (loads Hugging Face Parquet with local fallback).
 - **API v1 & Tables:** `/api/v1/index.json`, `/api/v1/openapi.json`, `/api/v1/summary.json`, `/api/v1/catalog.parquet`, `/api/v1/catalog.csv`, `/api/v1/reading.parquet`, `/api/v1/reading.csv`, `/api/v1/anime/{mal_id}.json`, and `/llms.txt`.
 - **Winter 2027 Runbook:** [docs/WINTER_2027_LAUNCH_RUNBOOK.md](docs/WINTER_2027_LAUNCH_RUNBOOK.md) · **Dataset Card:** [docs/DATASET_CARD.md](docs/DATASET_CARD.md) · **Citation:** [CITATION.cff](CITATION.cff)

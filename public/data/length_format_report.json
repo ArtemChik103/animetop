@@ -1,47 +1,47 @@
 {
   "schema": "length_format_effect_v1",
-  "total_titles": 3837,
+  "total_titles": 3838,
   "by_format": [
     {
       "bucket": "tv_series",
-      "n": 2650,
-      "cqi_mean": 7.674,
+      "n": 2653,
+      "cqi_mean": 7.672,
       "mal_mean": 7.367,
-      "delta_mean": 0.307,
-      "ew_gap_mean": 0.501,
-      "retention_mean": 90.733,
+      "delta_mean": 0.306,
+      "ew_gap_mean": 0.499,
+      "retention_mean": 90.728,
       "sequel_share_pct": 13.5,
-      "high_conf_pct": 59.7
+      "high_conf_pct": 60.7
     },
     {
       "bucket": "movie_special",
-      "n": 918,
-      "cqi_mean": 7.636,
-      "mal_mean": 7.443,
+      "n": 915,
+      "cqi_mean": 7.637,
+      "mal_mean": 7.444,
       "delta_mean": 0.193,
       "ew_gap_mean": 0.41,
       "retention_mean": 97.957,
       "sequel_share_pct": 18.0,
-      "high_conf_pct": 39.1
+      "high_conf_pct": 42.3
     },
     {
       "bucket": "ona_series",
-      "n": 231,
-      "cqi_mean": 7.762,
-      "mal_mean": 7.836,
-      "delta_mean": -0.073,
-      "ew_gap_mean": -0.021,
-      "retention_mean": 93.33,
-      "sequel_share_pct": 49.4,
-      "high_conf_pct": 38.1
+      "n": 232,
+      "cqi_mean": 7.76,
+      "mal_mean": 7.834,
+      "delta_mean": -0.074,
+      "ew_gap_mean": -0.022,
+      "retention_mean": 93.295,
+      "sequel_share_pct": 48.7,
+      "high_conf_pct": 39.7
     },
     {
       "bucket": "tv_ongoing",
       "n": 15,
-      "cqi_mean": 7.758,
+      "cqi_mean": 7.76,
       "mal_mean": 7.979,
-      "delta_mean": -0.221,
-      "ew_gap_mean": -0.215,
+      "delta_mean": -0.22,
+      "ew_gap_mean": -0.214,
       "retention_mean": 94.313,
       "sequel_share_pct": 66.7,
       "high_conf_pct": 13.3
@@ -52,7 +52,7 @@
       "cqi_mean": 8.066,
       "mal_mean": 7.974,
       "delta_mean": 0.092,
-      "ew_gap_mean": 0.005,
+      "ew_gap_mean": 0.004,
       "retention_mean": 82.408,
       "sequel_share_pct": 25.0,
       "high_conf_pct": 41.7
@@ -63,7 +63,7 @@
       "cqi_mean": 7.737,
       "mal_mean": 8.009,
       "delta_mean": -0.272,
-      "ew_gap_mean": -0.381,
+      "ew_gap_mean": -0.38,
       "retention_mean": 91.855,
       "sequel_share_pct": 72.7,
       "high_conf_pct": 0.0
@@ -72,104 +72,104 @@
   "by_length_bucket": [
     {
       "bucket": "Movie / 1-ep Special",
-      "n": 918,
-      "cqi_mean": 7.636,
-      "mal_mean": 7.443,
+      "n": 915,
+      "cqi_mean": 7.637,
+      "mal_mean": 7.444,
       "delta_mean": 0.193,
       "ew_gap_mean": 0.41,
       "retention_mean": 97.957,
       "sequel_share_pct": 18.0,
-      "high_conf_pct": 39.1
+      "high_conf_pct": 42.3
     },
     {
       "bucket": "1 ep",
       "n": 281,
-      "cqi_mean": 7.144,
+      "cqi_mean": 7.142,
       "mal_mean": 6.718,
-      "delta_mean": 0.425,
-      "ew_gap_mean": 0.784,
+      "delta_mean": 0.424,
+      "ew_gap_mean": 0.782,
       "retention_mean": 98.19,
       "sequel_share_pct": 10.3,
-      "high_conf_pct": 14.9
+      "high_conf_pct": 15.3
     },
     {
       "bucket": "2-6 ep",
       "n": 442,
-      "cqi_mean": 7.425,
+      "cqi_mean": 7.426,
       "mal_mean": 7.042,
-      "delta_mean": 0.383,
-      "ew_gap_mean": 0.719,
+      "delta_mean": 0.384,
+      "ew_gap_mean": 0.723,
       "retention_mean": 93.735,
       "sequel_share_pct": 9.5,
-      "high_conf_pct": 29.0
+      "high_conf_pct": 29.9
     },
     {
       "bucket": "7-13 ep (1 cour)",
-      "n": 1049,
+      "n": 1051,
       "cqi_mean": 7.829,
-      "mal_mean": 7.661,
-      "delta_mean": 0.168,
-      "ew_gap_mean": 0.288,
-      "retention_mean": 91.585,
-      "sequel_share_pct": 25.4,
-      "high_conf_pct": 78.8
+      "mal_mean": 7.659,
+      "delta_mean": 0.17,
+      "ew_gap_mean": 0.289,
+      "retention_mean": 91.574,
+      "sequel_share_pct": 25.1,
+      "high_conf_pct": 79.4
     },
     {
       "bucket": "14-26 ep (2 cour)",
-      "n": 639,
-      "cqi_mean": 7.782,
-      "mal_mean": 7.56,
-      "delta_mean": 0.222,
-      "ew_gap_mean": 0.388,
-      "retention_mean": 88.988,
-      "sequel_share_pct": 16.1,
-      "high_conf_pct": 68.5
+      "n": 641,
+      "cqi_mean": 7.78,
+      "mal_mean": 7.558,
+      "delta_mean": 0.223,
+      "ew_gap_mean": 0.39,
+      "retention_mean": 88.981,
+      "sequel_share_pct": 16.2,
+      "high_conf_pct": 69.4
     },
     {
       "bucket": "27-52 ep",
       "n": 347,
-      "cqi_mean": 7.74,
+      "cqi_mean": 7.735,
       "mal_mean": 7.365,
-      "delta_mean": 0.375,
-      "ew_gap_mean": 0.569,
+      "delta_mean": 0.37,
+      "ew_gap_mean": 0.563,
       "retention_mean": 86.439,
       "sequel_share_pct": 10.7,
-      "high_conf_pct": 45.5
+      "high_conf_pct": 47.8
     },
     {
       "bucket": "53+ ep",
       "n": 153,
-      "cqi_mean": 7.853,
+      "cqi_mean": 7.828,
       "mal_mean": 7.515,
-      "delta_mean": 0.338,
-      "ew_gap_mean": 0.517,
+      "delta_mean": 0.313,
+      "ew_gap_mean": 0.473,
       "retention_mean": 83.83,
       "sequel_share_pct": 9.2,
-      "high_conf_pct": 52.3
+      "high_conf_pct": 54.9
     }
   ],
   "standalone_vs_sequel": {
     "standalone": {
       "bucket": "Standalone / Entry",
-      "n": 3179,
-      "cqi_mean": 7.626,
-      "mal_mean": 7.287,
-      "delta_mean": 0.339,
-      "ew_gap_mean": 0.553,
-      "retention_mean": 91.909,
+      "n": 3181,
+      "cqi_mean": 7.624,
+      "mal_mean": 7.286,
+      "delta_mean": 0.338,
+      "ew_gap_mean": 0.55,
+      "retention_mean": 91.901,
       "sequel_share_pct": 0.0,
-      "high_conf_pct": 51.3
+      "high_conf_pct": 52.7
     },
     "sequel": {
       "bucket": "Sequel / Continuation",
-      "n": 658,
+      "n": 657,
       "cqi_mean": 7.896,
-      "mal_mean": 8.062,
-      "delta_mean": -0.166,
-      "ew_gap_mean": -0.068,
-      "retention_mean": 95.991,
+      "mal_mean": 8.063,
+      "delta_mean": -0.167,
+      "ew_gap_mean": -0.07,
+      "retention_mean": 95.97,
       "sequel_share_pct": 100.0,
-      "high_conf_pct": 61.7
+      "high_conf_pct": 63.8
     }
   },
   "tv_episodes_by_decade": [
@@ -199,20 +199,20 @@
     },
     {
       "decade": "2000s",
-      "n": 759,
-      "mean_episodes": 23.75,
+      "n": 760,
+      "mean_episodes": 23.76,
       "median_episodes": 22.0
     },
     {
       "decade": "2010s",
-      "n": 685,
-      "mean_episodes": 15.58,
+      "n": 687,
+      "mean_episodes": 15.57,
       "median_episodes": 12.0
     },
     {
       "decade": "2020s",
       "n": 406,
-      "mean_episodes": 14.19,
+      "mean_episodes": 14.22,
       "median_episodes": 12.0
     }
   ]

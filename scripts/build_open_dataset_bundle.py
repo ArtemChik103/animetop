@@ -50,6 +50,7 @@ ARTIFACTS = [
     ("bangumi_jp_impact_report.json", "Paired before-vs-after impact of v1.63.0 mega-hit Bangumi JP/CN and Filmarks movie recovery"),
     ("anime_bangumi_dedup_report.json", "Deduplication audit of shared bangumi_id collisions in data/bangumi_cache.json (v1.64.0)"),
     ("v164_audit_impact_report.json", "Paired before-vs-after impact of v1.64.0 dedup + Bangumi/Filmarks/AniDB backfill"),
+    ("v165_audit_impact_report.json", "Paired before-vs-after impact of v1.65.0 obs=4 Bangumi/Filmarks/AniDB backfill"),
 ]
 
 

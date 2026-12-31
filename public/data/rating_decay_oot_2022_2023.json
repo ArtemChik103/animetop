@@ -17,61 +17,61 @@
   "cohorts": {
     "clean_2016_2019": {
       "cohort": "2016-2019 (clean OOT)",
-      "n": 232,
-      "mean_early": 7.793,
+      "n": 231,
+      "mean_early": 7.796,
       "early_mean_std": 0.852,
-      "mean_late": 7.751,
-      "mean_drift_raw": -0.0344,
+      "mean_late": 7.764,
+      "mean_drift_raw": -0.025,
       "drift_raw_ci95": [
-        -0.1667,
-        0.1022
+        -0.149,
+        0.098
       ],
-      "mean_drift_centered": -0.1587,
+      "mean_drift_centered": -0.1483,
       "drift_centered_ci95": [
-        -0.2909,
-        -0.0259
+        -0.2708,
+        -0.023
       ],
-      "pct_dropped_raw": 0.487,
-      "pct_dropped_centered": 0.547,
-      "ridge_rmse_raw": 0.8855,
-      "zero_rmse_raw": 0.9876,
-      "const_rmse_raw": 1.015,
-      "ridge_mae_raw": 0.6735,
-      "spearman_rho_raw": 0.3759,
-      "ridge_rmse_centered": 0.8933,
-      "zero_rmse_centered": 1.0105,
-      "spearman_rho_centered": 0.3806,
-      "no_mean_rev_rho_centered": 0.1454,
-      "no_mean_rev_rmse_centered": 1.0112
+      "pct_dropped_raw": 0.485,
+      "pct_dropped_centered": 0.545,
+      "ridge_rmse_raw": 0.8811,
+      "zero_rmse_raw": 0.9828,
+      "const_rmse_raw": 1.0128,
+      "ridge_mae_raw": 0.6675,
+      "spearman_rho_raw": 0.3782,
+      "ridge_rmse_centered": 0.8853,
+      "zero_rmse_centered": 1.0025,
+      "spearman_rho_centered": 0.3827,
+      "no_mean_rev_rho_centered": 0.1363,
+      "no_mean_rev_rmse_centered": 1.0034
     },
     "post_2020_2021": {
       "cohort": "2020-2021 (+2..4y, mixed sort)",
-      "n": 63,
-      "mean_early": 7.498,
-      "early_mean_std": 0.945,
-      "mean_late": 7.668,
-      "mean_drift_raw": 0.1645,
+      "n": 65,
+      "mean_early": 7.485,
+      "early_mean_std": 0.946,
+      "mean_late": 7.651,
+      "mean_drift_raw": 0.1603,
       "drift_raw_ci95": [
-        -0.1467,
-        0.4622
+        -0.1507,
+        0.4505
       ],
-      "mean_drift_centered": 0.1275,
+      "mean_drift_centered": 0.1228,
       "drift_centered_ci95": [
-        -0.1812,
-        0.4376
+        -0.1816,
+        0.4441
       ],
-      "pct_dropped_raw": 0.381,
-      "pct_dropped_centered": 0.444,
-      "ridge_rmse_raw": 1.0631,
-      "zero_rmse_raw": 1.2485,
-      "const_rmse_raw": 1.3121,
-      "ridge_mae_raw": 0.8397,
-      "spearman_rho_raw": 0.5333,
-      "ridge_rmse_centered": 1.0702,
-      "zero_rmse_centered": 1.261,
-      "spearman_rho_centered": 0.5338,
-      "no_mean_rev_rho_centered": 0.2624,
-      "no_mean_rev_rmse_centered": 1.2406
+      "pct_dropped_raw": 0.385,
+      "pct_dropped_centered": 0.446,
+      "ridge_rmse_raw": 1.0502,
+      "zero_rmse_raw": 1.2367,
+      "const_rmse_raw": 1.2999,
+      "ridge_mae_raw": 0.8276,
+      "spearman_rho_raw": 0.5439,
+      "ridge_rmse_centered": 1.0587,
+      "zero_rmse_centered": 1.2508,
+      "spearman_rho_centered": 0.546,
+      "no_mean_rev_rho_centered": 0.2768,
+      "no_mean_rev_rmse_centered": 1.2312
     },
     "new_2022_2023": {
       "cohort": "2022-2023 (+2..4y, matured 2026)",
@@ -81,55 +81,55 @@
       "mean_late": 7.605,
       "mean_drift_raw": 0.6197,
       "drift_raw_ci95": [
-        0.1504,
-        1.0684
+        0.1806,
+        1.0654
       ],
       "mean_drift_centered": 0.6791,
       "drift_centered_ci95": [
-        0.2494,
-        1.1059
+        0.2285,
+        1.0941
       ],
       "pct_dropped_raw": 0.273,
       "pct_dropped_centered": 0.25,
-      "ridge_rmse_raw": 1.1912,
+      "ridge_rmse_raw": 1.1913,
       "zero_rmse_raw": 1.6121,
       "const_rmse_raw": 1.7344,
-      "ridge_mae_raw": 0.9375,
-      "spearman_rho_raw": 0.7806,
-      "ridge_rmse_centered": 1.2029,
+      "ridge_mae_raw": 0.9377,
+      "spearman_rho_raw": 0.783,
+      "ridge_rmse_centered": 1.2031,
       "zero_rmse_centered": 1.6394,
-      "spearman_rho_centered": 0.8009,
-      "no_mean_rev_rho_centered": 0.5079,
-      "no_mean_rev_rmse_centered": 1.5817
+      "spearman_rho_centered": 0.8036,
+      "no_mean_rev_rho_centered": 0.5062,
+      "no_mean_rev_rmse_centered": 1.5825
     },
     "all_2020_2023": {
       "cohort": "2020-2023 (all post-2020)",
-      "n": 107,
-      "mean_early": 7.286,
-      "early_mean_std": 1.126,
-      "mean_late": 7.642,
-      "mean_drift_raw": 0.3517,
+      "n": 109,
+      "mean_early": 7.282,
+      "early_mean_std": 1.122,
+      "mean_late": 7.632,
+      "mean_drift_raw": 0.3458,
       "drift_raw_ci95": [
-        0.1107,
-        0.6066
+        0.0829,
+        0.5945
       ],
-      "mean_drift_centered": 0.3543,
+      "mean_drift_centered": 0.3474,
       "drift_centered_ci95": [
-        0.0897,
-        0.6155
+        0.0885,
+        0.6019
       ],
-      "pct_dropped_raw": 0.336,
-      "pct_dropped_centered": 0.364,
-      "ridge_rmse_raw": 1.1176,
-      "zero_rmse_raw": 1.4094,
-      "const_rmse_raw": 1.5002,
-      "ridge_mae_raw": 0.8799,
-      "spearman_rho_raw": 0.6444,
-      "ridge_rmse_centered": 1.1266,
-      "zero_rmse_centered": 1.4288,
-      "spearman_rho_centered": 0.66,
-      "no_mean_rev_rho_centered": 0.3957,
-      "no_mean_rev_rmse_centered": 1.3911
+      "pct_dropped_raw": 0.339,
+      "pct_dropped_centered": 0.367,
+      "ridge_rmse_raw": 1.1093,
+      "zero_rmse_raw": 1.4004,
+      "const_rmse_raw": 1.4906,
+      "ridge_mae_raw": 0.872,
+      "spearman_rho_raw": 0.6502,
+      "ridge_rmse_centered": 1.1192,
+      "zero_rmse_centered": 1.4205,
+      "spearman_rho_centered": 0.6657,
+      "no_mean_rev_rho_centered": 0.4031,
+      "no_mean_rev_rmse_centered": 1.3838
     }
   },
   "by_t0_year": [
@@ -141,26 +141,26 @@
       "mean_late": 7.863,
       "mean_drift_raw": -0.0043,
       "drift_raw_ci95": [
-        -0.2814,
-        0.2591
+        -0.2782,
+        0.2547
       ],
       "mean_drift_centered": 0.1207,
       "drift_centered_ci95": [
-        -0.1378,
-        0.3781
+        -0.1346,
+        0.3906
       ],
       "pct_dropped_raw": 0.453,
       "pct_dropped_centered": 0.422,
-      "ridge_rmse_raw": 0.9024,
+      "ridge_rmse_raw": 0.9029,
       "zero_rmse_raw": 1.0745,
       "const_rmse_raw": 1.1071,
-      "ridge_mae_raw": 0.7086,
-      "spearman_rho_raw": 0.4245,
-      "ridge_rmse_centered": 0.914,
+      "ridge_mae_raw": 0.7098,
+      "spearman_rho_raw": 0.4265,
+      "ridge_rmse_centered": 0.9147,
       "zero_rmse_centered": 1.0727,
-      "spearman_rho_centered": 0.4312,
-      "no_mean_rev_rho_centered": 0.1276,
-      "no_mean_rev_rmse_centered": 1.0676
+      "spearman_rho_centered": 0.4326,
+      "no_mean_rev_rho_centered": 0.1216,
+      "no_mean_rev_rmse_centered": 1.0679
     },
     {
       "cohort": "2017",
@@ -170,113 +170,113 @@
       "mean_late": 7.771,
       "mean_drift_raw": 0.0132,
       "drift_raw_ci95": [
-        -0.196,
-        0.2182
+        -0.1964,
+        0.2189
       ],
       "mean_drift_centered": -0.078,
       "drift_centered_ci95": [
-        -0.2874,
-        0.1266
+        -0.2817,
+        0.1239
       ],
       "pct_dropped_raw": 0.446,
       "pct_dropped_centered": 0.538,
-      "ridge_rmse_raw": 0.7546,
+      "ridge_rmse_raw": 0.7544,
       "zero_rmse_raw": 0.8522,
       "const_rmse_raw": 0.8983,
-      "ridge_mae_raw": 0.5447,
-      "spearman_rho_raw": 0.4688,
-      "ridge_rmse_centered": 0.7594,
+      "ridge_mae_raw": 0.5448,
+      "spearman_rho_raw": 0.4717,
+      "ridge_rmse_centered": 0.7592,
       "zero_rmse_centered": 0.8537,
-      "spearman_rho_centered": 0.4568,
-      "no_mean_rev_rho_centered": 0.1027,
-      "no_mean_rev_rmse_centered": 0.8591
+      "spearman_rho_centered": 0.4591,
+      "no_mean_rev_rho_centered": 0.1006,
+      "no_mean_rev_rmse_centered": 0.8587
     },
     {
       "cohort": "2018",
-      "n": 52,
-      "mean_early": 7.759,
+      "n": 51,
+      "mean_early": 7.776,
       "early_mean_std": 0.866,
-      "mean_late": 7.586,
-      "mean_drift_raw": -0.1453,
+      "mean_late": 7.616,
+      "mean_drift_raw": -0.1327,
       "drift_raw_ci95": [
-        -0.4676,
-        0.1495
+        -0.4629,
+        0.169
       ],
-      "mean_drift_centered": -0.4417,
+      "mean_drift_centered": -0.4282,
       "drift_centered_ci95": [
-        -0.7346,
-        -0.1481
+        -0.7374,
+        -0.1356
       ],
-      "pct_dropped_raw": 0.5,
-      "pct_dropped_centered": 0.654,
-      "ridge_rmse_raw": 1.0302,
-      "zero_rmse_raw": 1.1084,
-      "const_rmse_raw": 1.106,
-      "ridge_mae_raw": 0.7704,
-      "spearman_rho_raw": 0.3071,
-      "ridge_rmse_centered": 1.0404,
-      "zero_rmse_centered": 1.157,
-      "spearman_rho_centered": 0.3024,
-      "no_mean_rev_rho_centered": -0.0497,
-      "no_mean_rev_rmse_centered": 1.1615
+      "pct_dropped_raw": 0.49,
+      "pct_dropped_centered": 0.647,
+      "ridge_rmse_raw": 1.0313,
+      "zero_rmse_raw": 1.1138,
+      "const_rmse_raw": 1.1145,
+      "ridge_mae_raw": 0.7678,
+      "spearman_rho_raw": 0.3287,
+      "ridge_rmse_centered": 1.0349,
+      "zero_rmse_centered": 1.1576,
+      "spearman_rho_centered": 0.3236,
+      "no_mean_rev_rho_centered": -0.0657,
+      "no_mean_rev_rmse_centered": 1.1622
     },
     {
       "cohort": "2019",
       "n": 51,
-      "mean_early": 7.774,
-      "early_mean_std": 0.628,
-      "mean_late": 7.754,
-      "mean_drift_raw": -0.0198,
+      "mean_early": 7.771,
+      "early_mean_std": 0.627,
+      "mean_late": 7.779,
+      "mean_drift_raw": 0.008,
       "drift_raw_ci95": [
-        -0.2673,
-        0.2312
+        -0.2213,
+        0.262
       ],
-      "mean_drift_centered": -0.3239,
+      "mean_drift_centered": -0.2956,
       "drift_centered_ci95": [
-        -0.5712,
-        -0.0797
+        -0.5304,
+        -0.055
       ],
       "pct_dropped_raw": 0.569,
       "pct_dropped_centered": 0.608,
-      "ridge_rmse_raw": 0.8587,
-      "zero_rmse_raw": 0.9,
-      "const_rmse_raw": 0.9342,
-      "ridge_mae_raw": 0.6949,
-      "spearman_rho_raw": 0.3146,
-      "ridge_rmse_centered": 0.8618,
-      "zero_rmse_centered": 0.9526,
-      "spearman_rho_centered": 0.3068,
-      "no_mean_rev_rho_centered": 0.1729,
-      "no_mean_rev_rmse_centered": 0.9512
+      "ridge_rmse_raw": 0.8395,
+      "zero_rmse_raw": 0.8718,
+      "const_rmse_raw": 0.9153,
+      "ridge_mae_raw": 0.6703,
+      "spearman_rho_raw": 0.2876,
+      "ridge_rmse_centered": 0.8332,
+      "zero_rmse_centered": 0.916,
+      "spearman_rho_centered": 0.2791,
+      "no_mean_rev_rho_centered": 0.1553,
+      "no_mean_rev_rmse_centered": 0.9157
     },
     {
       "cohort": "2020",
-      "n": 39,
-      "mean_early": 7.689,
-      "early_mean_std": 0.844,
-      "mean_late": 7.626,
-      "mean_drift_raw": -0.0628,
+      "n": 41,
+      "mean_early": 7.659,
+      "early_mean_std": 0.856,
+      "mean_late": 7.6,
+      "mean_drift_raw": -0.0584,
       "drift_raw_ci95": [
-        -0.4439,
-        0.3073
+        -0.4201,
+        0.3293
       ],
-      "mean_drift_centered": -0.1492,
+      "mean_drift_centered": -0.1432,
       "drift_centered_ci95": [
-        -0.5193,
-        0.2169
+        -0.5123,
+        0.2459
       ],
-      "pct_dropped_raw": 0.487,
-      "pct_dropped_centered": 0.59,
-      "ridge_rmse_raw": 1.0936,
-      "zero_rmse_raw": 1.2101,
-      "const_rmse_raw": 1.2263,
-      "ridge_mae_raw": 0.8974,
-      "spearman_rho_raw": 0.3715,
-      "ridge_rmse_centered": 1.1,
-      "zero_rmse_centered": 1.2204,
-      "spearman_rho_centered": 0.3427,
-      "no_mean_rev_rho_centered": -0.0457,
-      "no_mean_rev_rmse_centered": 1.2202
+      "pct_dropped_raw": 0.488,
+      "pct_dropped_centered": 0.585,
+      "ridge_rmse_raw": 1.0719,
+      "zero_rmse_raw": 1.1925,
+      "const_rmse_raw": 1.2099,
+      "ridge_mae_raw": 0.875,
+      "spearman_rho_raw": 0.3986,
+      "ridge_rmse_centered": 1.0805,
+      "zero_rmse_centered": 1.2057,
+      "spearman_rho_centered": 0.3772,
+      "no_mean_rev_rho_centered": -0.0037,
+      "no_mean_rev_rmse_centered": 1.2056
     },
     {
       "cohort": "2021",
@@ -286,26 +286,26 @@
       "mean_late": 7.737,
       "mean_drift_raw": 0.534,
       "drift_raw_ci95": [
-        0.0465,
-        0.982
+        0.0269,
+        0.9912
       ],
       "mean_drift_centered": 0.5773,
       "drift_centered_ci95": [
-        0.0821,
-        1.0453
+        0.0841,
+        1.0523
       ],
       "pct_dropped_raw": 0.208,
       "pct_dropped_centered": 0.208,
-      "ridge_rmse_raw": 1.0116,
+      "ridge_rmse_raw": 1.012,
       "zero_rmse_raw": 1.3086,
       "const_rmse_raw": 1.4406,
-      "ridge_mae_raw": 0.7459,
+      "ridge_mae_raw": 0.7466,
       "spearman_rho_raw": 0.6365,
-      "ridge_rmse_centered": 1.0198,
+      "ridge_rmse_centered": 1.0202,
       "zero_rmse_centered": 1.3242,
       "spearman_rho_centered": 0.6339,
-      "no_mean_rev_rho_centered": 0.0287,
-      "no_mean_rev_rmse_centered": 1.2731
+      "no_mean_rev_rho_centered": 0.0209,
+      "no_mean_rev_rmse_centered": 1.2736
     },
     {
       "cohort": "2022",
@@ -325,16 +325,16 @@
       ],
       "pct_dropped_raw": 0.292,
       "pct_dropped_centered": 0.25,
-      "ridge_rmse_raw": 1.1617,
+      "ridge_rmse_raw": 1.1614,
       "zero_rmse_raw": 1.5113,
       "const_rmse_raw": 1.6437,
-      "ridge_mae_raw": 0.9158,
+      "ridge_mae_raw": 0.9156,
       "spearman_rho_raw": 0.6697,
-      "ridge_rmse_centered": 1.1803,
+      "ridge_rmse_centered": 1.1802,
       "zero_rmse_centered": 1.5516,
       "spearman_rho_centered": 0.6923,
-      "no_mean_rev_rho_centered": 0.391,
-      "no_mean_rev_rmse_centered": 1.4841
+      "no_mean_rev_rho_centered": 0.3857,
+      "no_mean_rev_rmse_centered": 1.4848
     },
     {
       "cohort": "2023",
@@ -344,26 +344,26 @@
       "mean_late": 7.533,
       "mean_drift_raw": 0.6015,
       "drift_raw_ci95": [
-        -0.1271,
-        1.2672
+        -0.1853,
+        1.3
       ],
       "mean_drift_centered": 0.6408,
       "drift_centered_ci95": [
-        -0.0978,
-        1.3153
+        -0.1273,
+        1.3238
       ],
       "pct_dropped_raw": 0.25,
       "pct_dropped_centered": 0.25,
-      "ridge_rmse_raw": 1.2257,
+      "ridge_rmse_raw": 1.2263,
       "zero_rmse_raw": 1.7253,
       "const_rmse_raw": 1.8374,
-      "ridge_mae_raw": 0.9636,
+      "ridge_mae_raw": 0.9643,
       "spearman_rho_raw": 0.8597,
-      "ridge_rmse_centered": 1.2294,
+      "ridge_rmse_centered": 1.23,
       "zero_rmse_centered": 1.7389,
       "spearman_rho_centered": 0.8672,
       "no_mean_rev_rho_centered": 0.6093,
-      "no_mean_rev_rmse_centered": 1.6915
+      "no_mean_rev_rmse_centered": 1.6923
     },
     {
       "cohort": "2024",
@@ -383,16 +383,16 @@
       ],
       "pct_dropped_raw": 0.438,
       "pct_dropped_centered": 0.375,
-      "ridge_rmse_raw": 0.7521,
+      "ridge_rmse_raw": 0.7525,
       "zero_rmse_raw": 1.1628,
       "const_rmse_raw": 1.2911,
-      "ridge_mae_raw": 0.5644,
+      "ridge_mae_raw": 0.5643,
       "spearman_rho_raw": 0.8294,
-      "ridge_rmse_centered": 0.78,
+      "ridge_rmse_centered": 0.7807,
       "zero_rmse_centered": 1.2035,
       "spearman_rho_centered": 0.8294,
       "no_mean_rev_rho_centered": 0.4882,
-      "no_mean_rev_rmse_centered": 1.1476
+      "no_mean_rev_rmse_centered": 1.1484
     }
   ],
   "confounding_note": "Raw 2020-2023 drifts shift upward because MAL global review means jump in 2025-2026 (sort=newest replaces contrarian sort=suggested). Secular year-centering removes the global mean shift and tests whether frozen 2006-2019 rank-order weights still hold."

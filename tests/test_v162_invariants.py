@@ -29,5 +29,5 @@ def test_v162_shared_pool_api_guard_and_docs() -> None:
     pkg_ext = (ROOT / "scripts" / "package_extension.py").read_text(encoding="utf-8")
     assert "os.remove" in pkg_ext
     nb_txt = (ROOT / "notebooks" / "reproduce_honest_cqi.ipynb").read_text(encoding="utf-8")
-    assert re.search(r"v1\.62", nb_txt)
+    assert re.search(r"v1\.6[2-9]", nb_txt)
     assert "rating_decay_oot_2022_2023.json" in nb_txt

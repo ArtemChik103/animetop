@@ -1,0 +1,214 @@
+{
+  "schema": "v165_audit_impact_v1",
+  "total_before": 3837,
+  "total_after": 3838,
+  "obs_before": {
+    "2": 453,
+    "3": 994,
+    "4": 1388,
+    "5": 1002
+  },
+  "obs_after": {
+    "2": 445,
+    "3": 964,
+    "4": 1283,
+    "5": 1146
+  },
+  "conf_before": {
+    "high": 2037,
+    "medium": 1589,
+    "low": 211
+  },
+  "conf_after": {
+    "high": 2096,
+    "medium": 1541,
+    "low": 201
+  },
+  "newly_gained_bangumi_titles": 22,
+  "newly_gained_filmarks_titles": 77,
+  "newly_gained_anidb_titles": 88,
+  "updated_titles_count": 251,
+  "mean_cqi_delta_on_updated": -0.0291,
+  "top_shifts": [
+    {
+      "mal_id": "12295",
+      "en": "Tabako to Hai",
+      "cqi_before": 5.597,
+      "cqi_after": 6.397,
+      "delta_cqi": 0.8,
+      "obs_before": 2,
+      "obs_after": 3
+    },
+    {
+      "mal_id": "29777",
+      "en": "Baka Baka Baka na Sekai",
+      "cqi_before": 4.886,
+      "cqi_after": 5.575,
+      "delta_cqi": 0.689,
+      "obs_before": 2,
+      "obs_after": 3
+    },
+    {
+      "mal_id": "11471",
+      "en": "Dororo (Pilot)",
+      "cqi_before": 5.889,
+      "cqi_after": 6.569,
+      "delta_cqi": 0.68,
+      "obs_before": 2,
+      "obs_after": 3
+    },
+    {
+      "mal_id": "5760",
+      "en": "Dororo",
+      "cqi_before": 7.156,
+      "cqi_after": 7.705,
+      "delta_cqi": 0.549,
+      "obs_before": 2,
+      "obs_after": 3
+    },
+    {
+      "mal_id": "1445",
+      "en": "Speed Racer",
+      "cqi_before": 7.552,
+      "cqi_after": 7.054,
+      "delta_cqi": -0.498,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "4439",
+      "en": "Judo Boy",
+      "cqi_before": 6.39,
+      "cqi_after": 6.878,
+      "delta_cqi": 0.488,
+      "obs_before": 2,
+      "obs_after": 3
+    },
+    {
+      "mal_id": "3356",
+      "en": "Mahoutsukai Sally",
+      "cqi_before": 7.729,
+      "cqi_after": 7.259,
+      "delta_cqi": -0.47,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "2836",
+      "en": "Vicky the Viking",
+      "cqi_before": 7.456,
+      "cqi_after": 7.002,
+      "delta_cqi": -0.454,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "1337",
+      "en": "Dororon Enma-kun",
+      "cqi_before": 7.605,
+      "cqi_after": 7.169,
+      "delta_cqi": -0.436,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "15051",
+      "en": "Love Live! School Idol Project",
+      "cqi_before": 8.27,
+      "cqi_after": 7.838,
+      "delta_cqi": -0.432,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "4044",
+      "en": "Humanoid Monster Bem",
+      "cqi_before": 7.597,
+      "cqi_after": 7.165,
+      "delta_cqi": -0.432,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "3285",
+      "en": "Himitsu no Akko-chan",
+      "cqi_before": 7.325,
+      "cqi_after": 6.894,
+      "delta_cqi": -0.431,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "8394",
+      "en": "Cyborg 009",
+      "cqi_before": 7.377,
+      "cqi_after": 6.947,
+      "delta_cqi": -0.43,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "8234",
+      "en": "Moomin",
+      "cqi_before": 7.496,
+      "cqi_after": 7.078,
+      "delta_cqi": -0.418,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "2565",
+      "en": "Jungle Taitei: Susume Leo!",
+      "cqi_before": 7.258,
+      "cqi_after": 6.868,
+      "delta_cqi": -0.39,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "1537",
+      "en": "Ryu the Primitive Boy",
+      "cqi_before": 6.4,
+      "cqi_after": 6.79,
+      "delta_cqi": 0.39,
+      "obs_before": 2,
+      "obs_after": 3
+    },
+    {
+      "mal_id": "2892",
+      "en": "Bob in the Bottle",
+      "cqi_before": 7.101,
+      "cqi_after": 6.711,
+      "delta_cqi": -0.39,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "3388",
+      "en": "Witch Girl Meg",
+      "cqi_before": 7.579,
+      "cqi_after": 7.211,
+      "delta_cqi": -0.368,
+      "obs_before": 3,
+      "obs_after": 4
+    },
+    {
+      "mal_id": "96",
+      "en": "Mobile Fighter G Gundam",
+      "cqi_before": 8.283,
+      "cqi_after": 7.931,
+      "delta_cqi": -0.352,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "8857",
+      "en": "Nichijou - My Ordinary Life: Episode 0",
+      "cqi_before": 8.268,
+      "cqi_after": 7.923,
+      "delta_cqi": -0.345,
+      "obs_before": 3,
+      "obs_after": 4
+    }
+  ]
+}

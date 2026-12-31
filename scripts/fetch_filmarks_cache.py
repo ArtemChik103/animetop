@@ -14,6 +14,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 from typing import Any, Dict, List, Optional
 
@@ -79,16 +80,14 @@ def _norm(s: str) -> str:
         "Ⅰ": "i", "Ⅱ": "ii", "Ⅲ": "iii", "Ⅳ": "iv", "Ⅴ": "v",
         "Ⅵ": "vi", "Ⅶ": "vii", "Ⅷ": "viii", "Ⅸ": "ix", "Ⅹ": "x",
     }
+    t = unicodedata.normalize("NFKC", s or "")
     out = []
-    for ch in s or "":
-        code = ord(ch)
-        if 0xFF01 <= code <= 0xFF5E:
-            out.append(chr(code - 0xFEE0))
-        elif ch in roman_map:
+    for ch in t:
+        if ch in roman_map:
             out.append(roman_map[ch])
         else:
             out.append(ch)
-    return re.sub(r"[\s\-:：!！?？・〜~()（）\[\]【】『』「」/／'\".,。、]+", "", "".join(out).lower())
+    return re.sub(r"[\s\-‐‑‒–—―−:：!！?？・〜~()（）\[\]【】『』「」/／'\".,。、×]+", "", "".join(out).lower())
 
 
 def _collect_targets() -> List[Dict[str, Any]]:
@@ -127,7 +126,7 @@ def _fetch_detail_votes(detail_url: str, delay: float = DELAY_SECONDS) -> tuple[
         return st, 0
     if "cf-challenge" in body.lower() or "captcha" in body.lower():
         return "BLOCKED_CAPTCHA", 0
-    mid_m = re.search(r"/(?:movies|animes)/(\d+)", detail_url)
+    mid_m = re.search(r"/(?:movies|animes)(?:/\d+)?/(\d+)", detail_url)
     target_id = mid_m.group(1) if mid_m else ""
     fallback_cnt = 0
     for m in re.finditer(r'data-mark="([^"]+)"', body):
@@ -136,7 +135,13 @@ def _fetch_detail_votes(detail_url: str, delay: float = DELAY_SECONDS) -> tuple[
             cnt = int(payload.get("count") or 0)
             if cnt <= 0:
                 continue
-            item_id = str(payload.get("movie_id") or payload.get("anime_id") or payload.get("id") or "")
+            item_id = str(
+                payload.get("anime_season_id")
+                or payload.get("movie_id")
+                or payload.get("anime_id")
+                or payload.get("id")
+                or ""
+            )
             if target_id and item_id == target_id:
                 return "OK", cnt
             if fallback_cnt == 0:

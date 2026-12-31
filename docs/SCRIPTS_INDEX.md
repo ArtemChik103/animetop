@@ -1,6 +1,6 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **165** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **167** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
 ## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (93)
 
@@ -118,12 +118,13 @@ Auto-generated index of **165** top-level Python scripts. Regenerate with `pytho
 | `run_reading_bangumi_impact_audit.py` | Audit the real before-vs-after impact of merging +271 Bangumi ratings into Reading Edition |
 | `verify_winter_2027_readiness.py` | Pre-flight readiness guard for Winter 2027 (starts 2027-01-15) and Spring 2027 pre-registered baselines. |
 
-## Backfill, Scraping & LLM Pipelines (36)
+## Backfill, Scraping & LLM Pipelines (37)
 
 | Script | Purpose |
 | --- | --- |
 | `backfill_2020s_low_conf.py` | Targeted safe backfill for 2020s low-confidence anime (71 titles = 35% of all low-conf items). |
 | `backfill_bangumi_top_missing.py` | High-precision Bangumi matcher for high-popularity anime missing from data/bangumi_cache.json. |
+| `backfill_filmarks_obs4.py` | Targeted high-precision Filmarks recovery for obs=4 anime missing Filmarks in |
 | `backfill_reading_bangumi_multi.py` | Polite Bangumi type=1 backfill targeting ALL Reading Edition `manhua` and `manhwa` |
 | `backfill_reading_bangumi_search.py` | Strict, polite Bangumi subject-search backfill (`api.bgm.tv/v0/search/subjects`) |
 | `backfill_reading_gaps.py` | Targeted polite backfill for Reading Edition coverage gaps: |
@@ -159,7 +160,7 @@ Auto-generated index of **165** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (23)
+## Build, Packaging, Export & Utilities (24)
 
 | Script | Purpose |
 | --- | --- |
@@ -171,6 +172,7 @@ Auto-generated index of **165** top-level Python scripts. Regenerate with `pytho
 | `build_historical_reviews_cache.py` | Extract compact per-title MAL historical reviews cache from data/real_mal_reviews.parquet for active candidate |
 | `build_reading_absa_cache.py` | Blind 2-model ABSA pipeline for Reading Edition (manga, light novels, manhwa, manhua, web novels). |
 | `build_real_reviews_database.py` | Builds authentic data/full_aggregated_reviews.json using STRICTLY REAL MyAnimeList data. |
+| `build_v165_chart21.py` | Generate Chart 21 (`docs/release_v140/21_v164_dedup_and_coverage.png`): |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |
 | `extend_all_time_pool.py` | Extends data/candidates/candidates_all_time.json beyond 410 entries (toward 550+ verified |
