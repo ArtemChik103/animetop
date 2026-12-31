@@ -1,0 +1,137 @@
+---
+import postAuditDiff from '../../public/data/year_2026_post_audit_diff.json';
+
+interface Props {
+  lang?: 'ru' | 'en';
+  basePrefix?: string;
+}
+
+const { lang = 'en', basePrefix = '' } = Astro.props;
+const isEn = lang === 'en';
+const lp = isEn ? '' : '/ru';
+const rows = postAuditDiff.current_top10_vs_frozen || [];
+const exited = postAuditDiff.exited_from_top10 || [];
+
+const flagLabel = (f: string): string => {
+  if (f === 'filmarks_v167_backfill') return isEn ? 'Filmarks v1.67' : 'Filmarks v1.67';
+  if (f === 'filmarks_v165_backfill') return isEn ? 'Filmarks v1.65' : 'Filmarks v1.65';
+  if (f === 'bangumi_dedup_unlinked') return isEn ? 'BGM dedup' : 'BGM dedup';
+  return f;
+};
+---
+
+<section
+  id="post-audit-diff"
+  aria-labelledby="post-audit-diff-heading"
+  class="rounded-3xl border border-slate-800 bg-slate-900/75 p-5 sm:p-6 shadow-xl space-y-4"
+>
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="space-y-1">
+      <h2 id="post-audit-diff-heading" class="text-base sm:text-lg font-black text-white tracking-tight">
+        {isEn ? 'Post-Audit Top-10 Diff (vs Frozen Snapshot)' : 'Сдвиги Топ-10 после аудита (vs замороженный снимок)'}
+      </h2>
+      <p class="text-xs text-slate-400 max-w-3xl">
+        {isEn
+          ? `Read-only comparison against immutable retro_2026_final_snapshot.json (${postAuditDiff.frozen_at}). #1 stays unchanged; ${postAuditDiff.top10_positions_changed}/10 positions moved after East-platform deduplication and Filmarks backfills.`
+          : `Сравнение с неизменным снимком retro_2026_final_snapshot.json (${postAuditDiff.frozen_at}). Лидер #1 не изменился; ${postAuditDiff.top10_positions_changed}/10 позиций сдвинулись после дедупликации Bangumi и добора Filmarks.`}
+      </p>
+    </div>
+    <a
+      href={`${basePrefix}/api/v1/year-2026-post-audit-diff.json`}
+      class="inline-flex items-center rounded-xl border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1.5 text-[11px] font-mono font-semibold text-cyan-300 transition"
+    >
+      JSON ↗
+    </a>
+  </div>
+
+  <div class="overflow-x-auto rounded-2xl border border-slate-800/90 bg-slate-950/60">
+    <table class="w-full text-left border-collapse text-xs">
+      <thead>
+        <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+          <th class="py-2.5 px-3 font-bold">#</th>
+          <th class="py-2.5 px-3 font-bold">{isEn ? 'Frozen' : 'Снимок'}</th>
+          <th class="py-2.5 px-3 font-bold">{isEn ? 'Title' : 'Тайтл'}</th>
+          <th class="py-2.5 px-3 font-bold text-right">CQI</th>
+          <th class="py-2.5 px-3 font-bold text-right">MAL</th>
+          <th class="py-2.5 px-3 font-bold">{isEn ? 'Audit Note' : 'Причина'}</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-800/70">
+        {rows.map((r: any) => {
+          const deltaTxt = r.status === 'new_entry'
+            ? (isEn ? 'NEW' : 'НОВ.')
+            : r.rank_delta > 0
+              ? `▲${r.rank_delta}`
+              : r.rank_delta < 0
+                ? `▼${Math.abs(r.rank_delta)}`
+                : '—';
+          const deltaCls = r.status === 'new_entry'
+            ? 'text-amber-300'
+            : r.rank_delta > 0
+              ? 'text-emerald-400'
+              : r.rank_delta < 0
+                ? 'text-rose-400'
+                : 'text-slate-500';
+          return (
+            <tr class="hover:bg-slate-900/60 transition">
+              <td class="py-2 px-3 font-mono font-bold text-white">#{r.current_rank}</td>
+              <td class="py-2 px-3 font-mono">
+                <span class="text-slate-400">{r.frozen_rank ? `#${r.frozen_rank}` : '—'}</span>
+                <span class={`ml-1.5 font-bold ${deltaCls}`}>{deltaTxt}</span>
+              </td>
+              <td class="py-2 px-3">
+                <a href={`${basePrefix}${lp}/anime/${r.mal_id}/`} class="font-semibold text-slate-100 hover:text-cyan-300 transition">
+                  {r.en}
+                </a>
+              </td>
+              <td class="py-2 px-3 font-mono font-bold text-emerald-400 text-right">{Number(r.current_cqi_rank).toFixed(3)}</td>
+              <td class="py-2 px-3 font-mono text-slate-300 text-right">{Number(r.mal_score).toFixed(2)}</td>
+              <td class="py-2 px-3">
+                {(r.audit_flags || []).length > 0 ? (
+                  <div class="flex flex-wrap gap-1">
+                    {r.audit_flags.map((f: string) => (
+                      <span class="inline-flex items-center rounded-md border border-cyan-500/35 bg-cyan-950/60 px-1.5 py-0.5 text-[10px] font-mono text-cyan-200">
+                        {flagLabel(f)}
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <span class="text-slate-600">—</span>
+                )}
+              </td>
+            </tr>
+          );
+        })}
+        {exited.map((e: any) => (
+          <tr class="bg-rose-950/15 hover:bg-rose-950/25 transition">
+            <td class="py-2 px-3 font-mono font-bold text-rose-300">#{e.current_rank}</td>
+            <td class="py-2 px-3 font-mono">
+              <span class="text-slate-400">#{e.frozen_rank}</span>
+              <span class="ml-1.5 font-bold text-rose-400">{isEn ? 'OUT' : 'ВЫБ.'}</span>
+            </td>
+            <td class="py-2 px-3">
+              <a href={`${basePrefix}${lp}/anime/${e.mal_id}/`} class="font-semibold text-rose-200 hover:text-white transition">
+                {e.en}
+              </a>
+            </td>
+            <td class="py-2 px-3 font-mono font-bold text-rose-300 text-right">{e.current_cqi_rank != null ? Number(e.current_cqi_rank).toFixed(3) : '—'}</td>
+            <td class="py-2 px-3 font-mono text-slate-400 text-right">—</td>
+            <td class="py-2 px-3">
+              {(e.audit_flags || []).length > 0 ? (
+                <div class="flex flex-wrap gap-1">
+                  {e.audit_flags.map((f: string) => (
+                    <span class="inline-flex items-center rounded-md border border-rose-500/35 bg-rose-950/60 px-1.5 py-0.5 text-[10px] font-mono text-rose-200">
+                      {flagLabel(f)}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <span class="text-slate-600">—</span>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

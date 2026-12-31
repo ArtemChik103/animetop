@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **171** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **174** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (96)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (97)
 
 | Script | Purpose |
 | --- | --- |
@@ -33,6 +33,7 @@ Auto-generated index of **171** top-level Python scripts. Regenerate with `pytho
 | `build_franchise_sequel_decay_report.py` | Build Within-Franchise Sequel Decay Report (1960-2026) from strictly observed catalog data. |
 | `build_length_format_report.py` | Build Length & Format Effect Report (1960-2026) from strictly observed catalog data. |
 | `build_mal_sort_bias_report.py` | Deterministic bias audit comparing MAL page-1 `sort=suggested` vs `sort=newest` |
+| `build_missing_platform_bias_report.py` | Missing-Platform Observation Bias Audit (obs=2/3 vs obs=4/5 + per-missing-platform impact). |
 | `build_monday_cron_digest.py` | Generate weekly Monday cron drift & Winter 2027 pre-flight health digest. |
 | `build_most_divisive_report.py` | Most Divisive & Culturally Polarizing Anime (1960-2026). |
 | `build_open_dataset_bundle.py` | Prepare an Open Dataset release bundle (`dist_dataset/`) ready for 1-click upload |
@@ -161,7 +162,7 @@ Auto-generated index of **171** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (27)
+## Build, Packaging, Export & Utilities (29)
 
 | Script | Purpose |
 | --- | --- |
@@ -176,6 +177,8 @@ Auto-generated index of **171** top-level Python scripts. Regenerate with `pytho
 | `build_v165_chart21.py` | Generate Chart 21 (`docs/release_v140/21_v164_dedup_and_coverage.png`): |
 | `build_v167_chart22.py` | Generate Chart 22 (`docs/release_v140/22_v167_absa_and_year2026_diff.png`): |
 | `build_v167_impact_report.py` | Build paired before-vs-after audit impact report for v1.67.0. |
+| `build_v168_chart23.py` | Generate Chart 23 (`docs/release_v140/23_v168_missing_platform_bias.png`): |
+| `build_v168_impact_report.py` | Build paired before-vs-after audit impact report for v1.68.0. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |
 | `extend_all_time_pool.py` | Extends data/candidates/candidates_all_time.json beyond 410 entries (toward 550+ verified |

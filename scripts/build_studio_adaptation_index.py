@@ -290,7 +290,7 @@ def main() -> None:
         "top_dropped_adaptations": top_dropped,
     }
     tmp = OUT_PATH.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     os.replace(tmp, OUT_PATH)
     print(
         f"[OK] Studio Adaptation Index: pairs={len(pairs)}, global_mean_delta={global_mean_delta:+.3f}, "

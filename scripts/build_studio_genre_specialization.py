@@ -118,7 +118,7 @@ def main() -> None:
         "heatmap_genres": top_matrix_genres,
         "heatmap": heatmap,
     }
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"[OK] Studio x Genre Specialization: studios={len(studios_out)}, pairs={len(flat_pairs)}")
     for s in studios_out[:5]:
         print(f"  {s['studio']:22s} (n={s['total_titles']:3d}, CQI={s['studio_mean_cqi']:.2f}) -> best={s['signature_genre']['genre']} ({s['signature_genre']['eb_specialization']:+.3f}) | weak={s['weakest_genre']['genre']} ({s['weakest_genre']['eb_specialization']:+.3f})")

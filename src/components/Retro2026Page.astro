@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Retro2026Panel from './Retro2026Panel.svelte';
+import Retro2026PostAuditDiff from './Retro2026PostAuditDiff.astro';
 import Retro2026ShareBar from './Retro2026ShareBar.svelte';
 import RatingDecayPanel from './RatingDecayPanel.svelte';
 import StudioAdaptationPanel from './StudioAdaptationPanel.svelte';
@@ -88,6 +89,7 @@ const dec1990 = (decadeInf.rows || []).find((r: any) => r.decade === '1990s');
     </header>
 
     <Retro2026Panel client:load report={retro2026} {lang} {basePrefix} />
+    <Retro2026PostAuditDiff {lang} {basePrefix} />
     <RatingDecayPanel client:visible report={decayReport} {lang} {basePrefix} />
     <StudioAdaptationPanel client:visible report={adaptIdx} {lang} {basePrefix} />
   </main>

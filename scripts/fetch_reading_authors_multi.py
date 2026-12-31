@@ -202,7 +202,7 @@ def main() -> None:
     report = build_report(reading, cache)
     tmp_r = OUT_PATH + ".tmp"
     with open(tmp_r, "w", encoding="utf-8") as f:
-        json.dump(report, f, ensure_ascii=False, indent=2)
+        json.dump(report, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp_r, OUT_PATH)
     print(
         f"[OK] Multi-source authors done: shiki=+{shiki_hits}, md=+{md_hits}, bgm=+{bgm_hits} | "

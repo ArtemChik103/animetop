@@ -1,158 +1,158 @@
 {
   "schema": "franchise_sequel_decay_v1",
-  "franchises_count": 215,
+  "franchises_count": 216,
   "paired_sequels_count": 563,
   "overall_paired": {
     "n_pairs": 563,
-    "mean_d_cqi": -0.2,
+    "mean_d_cqi": -0.198,
     "d_cqi_ci95": [
-      -0.236,
-      -0.164
+      -0.235,
+      -0.165
     ],
     "mean_funnel_discount": 0.075,
-    "mean_d_cqi_ex_discount": -0.125,
+    "mean_d_cqi_ex_discount": -0.124,
     "d_cqi_ex_discount_ci95": [
-      -0.161,
+      -0.159,
       -0.09
     ],
-    "mean_d_mal": 0.08,
+    "mean_d_mal": 0.082,
     "d_mal_ci95": [
-      0.046,
-      0.113
+      0.049,
+      0.115
     ],
-    "mean_d_bias": -0.279,
+    "mean_d_bias": -0.28,
     "d_bias_ci95": [
-      -0.299,
-      -0.259
+      -0.3,
+      -0.261
     ],
-    "pct_beat_root_cqi": 33.2,
-    "pct_beat_root_mal": 61.6
+    "pct_beat_root_cqi": 33.6,
+    "pct_beat_root_mal": 61.8
   },
   "by_step": [
     {
       "step": "S2 (d=1)",
-      "n_pairs": 214,
-      "mean_d_cqi": -0.116,
+      "n_pairs": 215,
+      "mean_d_cqi": -0.114,
       "d_cqi_ci95": [
-        -0.17,
+        -0.171,
         -0.058
       ],
       "mean_funnel_discount": 0.053,
-      "mean_d_cqi_ex_discount": -0.063,
+      "mean_d_cqi_ex_discount": -0.061,
       "d_cqi_ex_discount_ci95": [
-        -0.123,
-        -0.009
+        -0.118,
+        -0.005
       ],
-      "mean_d_mal": 0.095,
+      "mean_d_mal": 0.097,
       "d_mal_ci95": [
-        0.049,
-        0.146
+        0.05,
+        0.145
       ],
       "mean_d_bias": -0.211,
       "d_bias_ci95": [
         -0.237,
-        -0.185
+        -0.184
       ],
       "mean_d_ew": -0.161,
-      "mean_d_ret": 5.61,
-      "median_mem_ratio": 0.412,
-      "pct_beat_root_cqi": 44.4,
-      "pct_beat_root_mal": 65.4,
-      "abs_root_cqi_mean": 8.106,
-      "abs_seq_cqi_mean": 7.99,
-      "abs_root_mal_mean": 8.035,
-      "abs_seq_mal_mean": 8.131
+      "mean_d_ret": 5.62,
+      "median_mem_ratio": 0.413,
+      "pct_beat_root_cqi": 45.1,
+      "pct_beat_root_mal": 65.6,
+      "abs_root_cqi_mean": 8.102,
+      "abs_seq_cqi_mean": 7.988,
+      "abs_root_mal_mean": 8.033,
+      "abs_seq_mal_mean": 8.13
     },
     {
       "step": "S3 (d=2)",
       "n_pairs": 128,
-      "mean_d_cqi": -0.194,
+      "mean_d_cqi": -0.196,
       "d_cqi_ci95": [
-        -0.269,
+        -0.271,
         -0.127
       ],
       "mean_funnel_discount": 0.072,
-      "mean_d_cqi_ex_discount": -0.122,
+      "mean_d_cqi_ex_discount": -0.124,
       "d_cqi_ex_discount_ci95": [
-        -0.19,
-        -0.051
+        -0.193,
+        -0.055
       ],
       "mean_d_mal": 0.09,
       "d_mal_ci95": [
         0.023,
-        0.155
+        0.156
       ],
-      "mean_d_bias": -0.285,
+      "mean_d_bias": -0.286,
       "d_bias_ci95": [
-        -0.325,
-        -0.244
+        -0.327,
+        -0.247
       ],
-      "mean_d_ew": -0.211,
+      "mean_d_ew": -0.212,
       "mean_d_ret": 5.68,
       "median_mem_ratio": 0.319,
       "pct_beat_root_cqi": 32.0,
       "pct_beat_root_mal": 60.9,
       "abs_root_cqi_mean": 8.164,
-      "abs_seq_cqi_mean": 7.97,
+      "abs_seq_cqi_mean": 7.968,
       "abs_root_mal_mean": 8.044,
       "abs_seq_mal_mean": 8.134
     },
     {
       "step": "S4+ (d≥3)",
-      "n_pairs": 221,
-      "mean_d_cqi": -0.284,
+      "n_pairs": 220,
+      "mean_d_cqi": -0.282,
       "d_cqi_ci95": [
-        -0.345,
-        -0.226
+        -0.341,
+        -0.22
       ],
       "mean_funnel_discount": 0.098,
-      "mean_d_cqi_ex_discount": -0.186,
+      "mean_d_cqi_ex_discount": -0.184,
       "d_cqi_ex_discount_ci95": [
-        -0.24,
-        -0.127
+        -0.239,
+        -0.126
       ],
-      "mean_d_mal": 0.058,
+      "mean_d_mal": 0.062,
       "d_mal_ci95": [
-        0.001,
-        0.112
+        0.004,
+        0.123
       ],
-      "mean_d_bias": -0.343,
+      "mean_d_bias": -0.344,
       "d_bias_ci95": [
-        -0.373,
+        -0.378,
         -0.311
       ],
-      "mean_d_ew": -0.289,
-      "mean_d_ret": 6.25,
-      "median_mem_ratio": 0.223,
-      "pct_beat_root_cqi": 23.1,
-      "pct_beat_root_mal": 58.4,
+      "mean_d_ew": -0.292,
+      "mean_d_ret": 6.27,
+      "median_mem_ratio": 0.225,
+      "pct_beat_root_cqi": 23.2,
+      "pct_beat_root_mal": 58.6,
       "abs_root_cqi_mean": 8.18,
-      "abs_seq_cqi_mean": 7.896,
-      "abs_root_mal_mean": 8.032,
-      "abs_seq_mal_mean": 8.091
+      "abs_seq_cqi_mean": 7.898,
+      "abs_root_mal_mean": 8.03,
+      "abs_seq_mal_mean": 8.092
     }
   ],
   "by_funnel_survival": [
     {
       "bucket": "<35% survive",
-      "n": 311,
-      "mean_d_cqi": -0.369,
-      "mean_d_mal": -0.05,
-      "mean_d_bias": -0.319
+      "n": 310,
+      "mean_d_cqi": -0.368,
+      "mean_d_mal": -0.047,
+      "mean_d_bias": -0.321
     },
     {
       "bucket": "35–60%",
-      "n": 147,
-      "mean_d_cqi": -0.083,
-      "mean_d_mal": 0.143,
-      "mean_d_bias": -0.226
+      "n": 148,
+      "mean_d_cqi": -0.081,
+      "mean_d_mal": 0.145,
+      "mean_d_bias": -0.225
     },
     {
       "bucket": "60–85%",
       "n": 55,
-      "mean_d_cqi": 0.109,
+      "mean_d_cqi": 0.108,
       "mean_d_mal": 0.333,
-      "mean_d_bias": -0.224
+      "mean_d_bias": -0.225
     },
     {
       "bucket": "85%+",
@@ -238,12 +238,12 @@
       "root_ru": "Кланнад",
       "root_year": 2007,
       "root_members": 683247,
-      "root_cqi": 8.344,
+      "root_cqi": 8.343,
       "root_mal": 7.99,
       "sequel_count": 1,
-      "mean_d_cqi": 0.766,
+      "mean_d_cqi": 0.767,
       "mean_d_mal": 0.94,
-      "mean_d_bias": -0.174,
+      "mean_d_bias": -0.173,
       "best_sequel": {
         "mal_id": 4181,
         "en": "Clannad: After Story",
@@ -251,7 +251,7 @@
         "depth": 1,
         "cqi": 9.11,
         "mal": 8.93,
-        "d_cqi": 0.766,
+        "d_cqi": 0.767,
         "d_mal": 0.94
       },
       "worst_sequel": {
@@ -261,7 +261,7 @@
         "depth": 1,
         "cqi": 9.11,
         "mal": 8.93,
-        "d_cqi": 0.766,
+        "d_cqi": 0.767,
         "d_mal": 0.94
       }
     },
@@ -293,9 +293,9 @@
         "en": "World Trigger 2nd Season",
         "ru": "Импульс мира 2",
         "depth": 1,
-        "cqi": 8.167,
+        "cqi": 8.166,
         "mal": 8.04,
-        "d_cqi": 0.621,
+        "d_cqi": 0.62,
         "d_mal": 0.45
       }
     },
@@ -411,17 +411,17 @@
       "root_cqi": 7.818,
       "root_mal": 7.86,
       "sequel_count": 5,
-      "mean_d_cqi": 0.58,
+      "mean_d_cqi": 0.579,
       "mean_d_mal": 0.786,
-      "mean_d_bias": -0.206,
+      "mean_d_bias": -0.207,
       "best_sequel": {
         "mal_id": 40682,
         "en": "Kingdom Season 3",
         "ru": "Царство 3",
         "depth": 2,
-        "cqi": 8.739,
+        "cqi": 8.738,
         "mal": 8.85,
-        "d_cqi": 0.921,
+        "d_cqi": 0.92,
         "d_mal": 0.99
       },
       "worst_sequel": {
@@ -635,9 +635,9 @@
         "en": "One Piece Film: Red",
         "ru": "Ван-Пис: Красный",
         "depth": 2,
-        "cqi": 7.473,
+        "cqi": 7.472,
         "mal": 7.82,
-        "d_cqi": -1.478,
+        "d_cqi": -1.479,
         "d_mal": -0.9
       }
     },
@@ -927,7 +927,7 @@
       "sequel_count": 12,
       "mean_d_cqi": -0.458,
       "mean_d_mal": -0.127,
-      "mean_d_bias": -0.33,
+      "mean_d_bias": -0.331,
       "best_sequel": {
         "mal_id": 28977,
         "en": "Gintama Season 3",
@@ -943,9 +943,9 @@
         "en": "Gintama - The Movie",
         "ru": "Гинтама: Сказание о Бэнидзакуре",
         "depth": 1,
-        "cqi": 7.997,
+        "cqi": 7.996,
         "mal": 8.52,
-        "d_cqi": -0.98,
+        "d_cqi": -0.981,
         "d_mal": -0.41
       }
     },
@@ -1045,9 +1045,9 @@
         "en": "Attack On Titan: The Final Season Specials",
         "ru": "Атака титанов: Финал — Спецвыпуски",
         "depth": 6,
-        "cqi": 7.47,
+        "cqi": 7.471,
         "mal": 7.67,
-        "d_cqi": -1.132,
+        "d_cqi": -1.131,
         "d_mal": -0.89
       }
     },

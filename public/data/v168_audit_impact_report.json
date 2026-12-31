@@ -1,0 +1,191 @@
+{
+  "schema": "v168_audit_impact_v1",
+  "total_before": 3838,
+  "total_after": 3838,
+  "obs_before": {
+    "2": 443,
+    "3": 959,
+    "4": 1197,
+    "5": 1239
+  },
+  "obs_after": {
+    "2": 443,
+    "3": 952,
+    "4": 1203,
+    "5": 1240
+  },
+  "conf_before": {
+    "high": 2112,
+    "low": 196,
+    "medium": 1530
+  },
+  "conf_after": {
+    "high": 2118,
+    "low": 188,
+    "medium": 1532
+  },
+  "absa_2m_before": 3646,
+  "absa_2m_after": 3652,
+  "absa_0m_before": 192,
+  "absa_0m_after": 186,
+  "no_wl_before": 168,
+  "no_wl_after": 160,
+  "ensemble_dual_model_titles": 3800,
+  "ensemble_mean_aligned_mae": 0.724,
+  "newly_gained_2m_absa_titles": 3,
+  "newly_gained_filmarks_titles": 6,
+  "newly_gained_anidb_titles": 0,
+  "anidb_cooldown_note": "AniDB kept in cool-down in v1.68.0 after upstream HTTP 500 banned in v1.66.0.",
+  "reading_before": {
+    "total": 1024,
+    "with_bgm": 897,
+    "with_md": 618,
+    "with_ru": 752,
+    "with_absa": 877,
+    "low_conf": 42
+  },
+  "reading_after": {
+    "total": 1024,
+    "with_bgm": 897,
+    "with_md": 618,
+    "with_ru": 752,
+    "with_absa": 877,
+    "low_conf": 42
+  },
+  "updated_titles_count": 12,
+  "mean_cqi_delta_on_updated": -0.0133,
+  "top_shifts": [
+    {
+      "mal_id": "57993",
+      "en": "Oomuro-ke: dear friends",
+      "cqi_before": 7.73,
+      "cqi_after": 7.613,
+      "delta_cqi": -0.117,
+      "obs_before": 3,
+      "obs_after": 4,
+      "absa_before": 0,
+      "absa_after": 0
+    },
+    {
+      "mal_id": "38731",
+      "en": "Ace of the Diamond act II",
+      "cqi_before": 8.274,
+      "cqi_after": 8.214,
+      "delta_cqi": -0.06,
+      "obs_before": 5,
+      "obs_after": 5,
+      "absa_before": 0,
+      "absa_after": 0
+    },
+    {
+      "mal_id": "62518",
+      "en": "Milky☆Subway: The Galactic Limited Express – the Movie",
+      "cqi_before": 7.847,
+      "cqi_after": 7.906,
+      "delta_cqi": 0.059,
+      "obs_before": 3,
+      "obs_after": 4,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "59688",
+      "en": "Gintama on Theater 2D: Kintama-hen",
+      "cqi_before": 7.562,
+      "cqi_after": 7.619,
+      "delta_cqi": 0.057,
+      "obs_before": 3,
+      "obs_after": 4,
+      "absa_before": 0,
+      "absa_after": 0
+    },
+    {
+      "mal_id": "59980",
+      "en": "Doraemon: Nobita no E Sekai Monogatari",
+      "cqi_before": 7.9,
+      "cqi_after": 7.862,
+      "delta_cqi": -0.038,
+      "obs_before": 3,
+      "obs_after": 4,
+      "absa_before": 0,
+      "absa_after": 0
+    },
+    {
+      "mal_id": "40861",
+      "en": "Pokémon: Twilight Wings",
+      "cqi_before": 7.905,
+      "cqi_after": 7.877,
+      "delta_cqi": -0.028,
+      "obs_before": 5,
+      "obs_after": 5,
+      "absa_before": 0,
+      "absa_after": 0
+    },
+    {
+      "mal_id": "37379",
+      "en": "Chihayafuru 3",
+      "cqi_before": 8.323,
+      "cqi_after": 8.306,
+      "delta_cqi": -0.017,
+      "obs_before": 5,
+      "obs_after": 5,
+      "absa_before": 0,
+      "absa_after": 0
+    },
+    {
+      "mal_id": "58915",
+      "en": "The Last Blossom",
+      "cqi_before": 7.616,
+      "cqi_after": 7.606,
+      "delta_cqi": -0.01,
+      "obs_before": 3,
+      "obs_after": 4,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "5538",
+      "en": "Letter Bee: Light and Blue Night Fantasy",
+      "cqi_before": 7.071,
+      "cqi_after": 7.068,
+      "delta_cqi": -0.003,
+      "obs_before": 2,
+      "obs_after": 2,
+      "absa_before": 0,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "27601",
+      "en": "Love, Chunibyo & Other Delusions - Heart Throb -: The Rikka Wars/ Apocalypse of the Wicked Lord Shingan Reborn",
+      "cqi_before": 7.48,
+      "cqi_after": 7.478,
+      "delta_cqi": -0.002,
+      "obs_before": 2,
+      "obs_after": 2,
+      "absa_before": 0,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "60159",
+      "en": "Love Live! Nijigasaki Gakuen School Idol Doukoukai: Kanketsu-hen 2",
+      "cqi_before": 7.68,
+      "cqi_after": 7.68,
+      "delta_cqi": 0.0,
+      "obs_before": 3,
+      "obs_after": 4,
+      "absa_before": 2,
+      "absa_after": 2
+    },
+    {
+      "mal_id": "2143",
+      "en": "Saiyuuki RELOAD: burial",
+      "cqi_before": 7.036,
+      "cqi_after": 7.036,
+      "delta_cqi": 0.0,
+      "obs_before": 2,
+      "obs_after": 2,
+      "absa_before": 0,
+      "absa_after": 2
+    }
+  ]
+}

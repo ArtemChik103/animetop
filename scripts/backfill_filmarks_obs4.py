@@ -123,6 +123,7 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=120)
+    ap.add_argument("--offset", type=int, default=0, help="Skip first N sorted targets")
     ap.add_argument("--delay", type=float, default=1.0)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--all-missing", action="store_true", help="Target all titles missing Filmarks (not only obs=4)")
@@ -154,10 +155,12 @@ def main() -> None:
 
     todo = [x for x in cat if _keep(x)]
     todo.sort(key=lambda x: -int(x.get("members") or 0))
-    targets = todo[: args.limit] if args.limit > 0 else todo
+    sliced = todo[args.offset :] if args.offset > 0 else todo
+    targets = sliced[: args.limit] if args.limit > 0 else sliced
     mode_lbl = "all-missing" if args.all_missing else "obs=4"
     yr_lbl = f" years={args.year_min or '*'}-{args.year_max or '*'}" if (args.year_min or args.year_max) else ""
-    print(f"Filmarks {mode_lbl}{yr_lbl} recovery: {len(targets)}/{len(todo)} targets (used_urls={len(used_urls)}, apply={args.apply})", flush=True)
+    off_lbl = f" offset={args.offset}" if args.offset > 0 else ""
+    print(f"Filmarks {mode_lbl}{yr_lbl}{off_lbl} recovery: {len(targets)}/{len(todo)} targets (used_urls={len(used_urls)}, apply={args.apply})", flush=True)
 
     sess = requests.Session()
     sess.headers.update(HEADERS)
@@ -246,7 +249,14 @@ def main() -> None:
                     conf = 0.0
                     if n_jp and c_norm == n_jp:
                         conf = 100.0
-                    elif n_jp_base and len(n_jp_base) >= 3 and c_base == n_jp_base and (yr and cy and yr == cy):
+                    elif (
+                        n_jp_base
+                        and len(n_jp_base) >= 4
+                        and c_base == n_jp_base
+                        and len(n_jp) <= len(n_jp_base) + 3
+                        and len(c_norm) <= len(c_base) + 2
+                        and (yr and cy and yr == cy)
+                    ):
                         conf = 95.0
                     elif n_en and len(n_en) >= 5 and c_norm == n_en:
                         conf = 90.0

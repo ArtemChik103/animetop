@@ -27,8 +27,8 @@ test('v1.23.0 components, scripts, and slim anime_to_reading dataset exist', () 
 });
 
 test('extension v2.2.0 and userscript share Era Percentile (e.cqi + y) and Compare with Source', () => {
-  const astroCfg = fs.readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf-8');
-  assert.match(astroCfg, /y:\s*it\.year\s*\|\|\s*null/);
+  const apiEmitter = fs.readFileSync(path.join(ROOT, 'scripts/emit_api_v1.mjs'), 'utf-8');
+  assert.match(apiEmitter, /y:\s*it\.year\s*\|\|\s*null/);
   for (const rel of ['extension/content.js', 'extension/animetop-honest-cqi.user.js']) {
     const txt = fs.readFileSync(path.join(ROOT, rel), 'utf-8');
     assert.match(txt, /Number\(e\.cqi \|\| 0\)/, `${rel} must read e.cqi for decade percentile`);
