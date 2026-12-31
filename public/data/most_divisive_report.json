@@ -1,8 +1,8 @@
 {
   "schema": "most_divisive_v1",
-  "total_eligible": 3393,
+  "total_eligible": 3395,
   "notable_members_min": 25000,
-  "notable_count": 1891,
+  "notable_count": 1893,
   "east_cult_classics": [
     {
       "mal_id": 366,
@@ -20,23 +20,6 @@
       "absa_mae": 0.4,
       "divisiveness_index": 1.207,
       "obs_platforms": 3
-    },
-    {
-      "mal_id": 225,
-      "en": "Dragon Ball GT",
-      "ru": "Драконий жемчуг БП",
-      "year": 1996,
-      "studio": "Toei Animation",
-      "members": 292419,
-      "mal_score": 6.53,
-      "cqi_rank": 7.847,
-      "delta_cqi_mal": 1.317,
-      "east_minus_west": 1.626,
-      "z_east": 1.147,
-      "z_west": -0.479,
-      "absa_mae": 0.523,
-      "divisiveness_index": 1.24,
-      "obs_platforms": 4
     },
     {
       "mal_id": 143,
@@ -99,7 +82,7 @@
       "mal_score": 6.54,
       "cqi_rank": 7.705,
       "delta_cqi_mal": 1.165,
-      "east_minus_west": 1.446,
+      "east_minus_west": 1.447,
       "z_east": 0.931,
       "z_west": -0.515,
       "absa_mae": 0.64,
@@ -207,6 +190,23 @@
       "absa_mae": 0.778,
       "divisiveness_index": 1.094,
       "obs_platforms": 4
+    },
+    {
+      "mal_id": 101,
+      "en": "Air",
+      "ru": "Высь",
+      "year": 2005,
+      "studio": "Kyoto Animation",
+      "members": 118804,
+      "mal_score": 7.27,
+      "cqi_rank": 8.187,
+      "delta_cqi_mal": 0.917,
+      "east_minus_west": 1.26,
+      "z_east": 1.304,
+      "z_west": 0.044,
+      "absa_mae": 1.118,
+      "divisiveness_index": 1.211,
+      "obs_platforms": 4
     }
   ],
   "west_favored_outliers": [
@@ -220,11 +220,11 @@
       "mal_score": 9.05,
       "cqi_rank": 8.655,
       "delta_cqi_mal": -0.395,
-      "east_minus_west": -1.851,
+      "east_minus_west": -1.85,
       "z_east": 1.257,
       "z_west": 3.107,
       "absa_mae": 0.517,
-      "divisiveness_index": 1.384,
+      "divisiveness_index": 1.383,
       "obs_platforms": 5
     },
     {
@@ -241,7 +241,7 @@
       "z_east": 1.796,
       "z_west": 3.435,
       "absa_mae": 1.627,
-      "divisiveness_index": 1.635,
+      "divisiveness_index": 1.634,
       "obs_platforms": 5
     },
     {
@@ -252,13 +252,13 @@
       "studio": "WHITE FOX",
       "members": 381878,
       "mal_score": 9.04,
-      "cqi_rank": 8.553,
-      "delta_cqi_mal": -0.487,
+      "cqi_rank": 8.552,
+      "delta_cqi_mal": -0.488,
       "east_minus_west": -1.625,
       "z_east": 1.36,
       "z_west": 2.985,
       "absa_mae": 1.927,
-      "divisiveness_index": 1.731,
+      "divisiveness_index": 1.73,
       "obs_platforms": 5
     },
     {
@@ -271,11 +271,11 @@
       "mal_score": 8.63,
       "cqi_rank": 8.119,
       "delta_cqi_mal": -0.511,
-      "east_minus_west": -1.533,
+      "east_minus_west": -1.532,
       "z_east": 0.403,
       "z_west": 1.935,
       "absa_mae": 0.778,
-      "divisiveness_index": 1.269,
+      "divisiveness_index": 1.268,
       "obs_platforms": 4
     },
     {
@@ -288,8 +288,8 @@
       "mal_score": 8.65,
       "cqi_rank": 8.03,
       "delta_cqi_mal": -0.62,
-      "east_minus_west": -1.406,
-      "z_east": 0.444,
+      "east_minus_west": -1.405,
+      "z_east": 0.445,
       "z_west": 1.85,
       "absa_mae": 0.551,
       "divisiveness_index": 1.106,
@@ -309,7 +309,7 @@
       "z_east": 0.864,
       "z_west": 2.265,
       "absa_mae": 3.423,
-      "divisiveness_index": 2.109,
+      "divisiveness_index": 2.108,
       "obs_platforms": 5
     },
     {
@@ -322,8 +322,8 @@
       "mal_score": 9.04,
       "cqi_rank": 8.619,
       "delta_cqi_mal": -0.421,
-      "east_minus_west": -1.319,
-      "z_east": 1.589,
+      "east_minus_west": -1.318,
+      "z_east": 1.59,
       "z_west": 2.908,
       "absa_mae": 1.215,
       "divisiveness_index": 1.282,
@@ -337,10 +337,10 @@
       "studio": "Studio LAN, Pb Animation",
       "members": 184820,
       "mal_score": 8.61,
-      "cqi_rank": 8.115,
-      "delta_cqi_mal": -0.495,
+      "cqi_rank": 8.117,
+      "delta_cqi_mal": -0.493,
       "east_minus_west": -1.308,
-      "z_east": 0.605,
+      "z_east": 0.606,
       "z_west": 1.914,
       "absa_mae": 0.517,
       "divisiveness_index": 1.031,
@@ -356,7 +356,7 @@
       "mal_score": 8.93,
       "cqi_rank": 8.613,
       "delta_cqi_mal": -0.317,
-      "east_minus_west": -1.306,
+      "east_minus_west": -1.305,
       "z_east": 1.135,
       "z_west": 2.441,
       "absa_mae": 0.7,
@@ -373,8 +373,8 @@
       "mal_score": 8.4,
       "cqi_rank": 7.89,
       "delta_cqi_mal": -0.51,
-      "east_minus_west": -1.272,
-      "z_east": 0.211,
+      "east_minus_west": -1.271,
+      "z_east": 0.212,
       "z_west": 1.483,
       "absa_mae": 0.768,
       "divisiveness_index": 1.095,
@@ -391,7 +391,7 @@
       "cqi_rank": 8.758,
       "delta_cqi_mal": -0.162,
       "east_minus_west": -1.269,
-      "z_east": 1.373,
+      "z_east": 1.374,
       "z_west": 2.643,
       "absa_mae": 2.278,
       "divisiveness_index": 1.622,
@@ -424,10 +424,10 @@
       "studio": "Studio 4°C",
       "members": 88530,
       "mal_score": 8.08,
-      "cqi_rank": 8.367,
-      "delta_cqi_mal": 0.287,
+      "cqi_rank": 8.37,
+      "delta_cqi_mal": 0.29,
       "east_minus_west": 0.524,
-      "z_east": 1.266,
+      "z_east": 1.267,
       "z_west": 0.743,
       "absa_mae": 7.278,
       "divisiveness_index": 2.888,
@@ -441,14 +441,14 @@
       "studio": "MADHOUSE",
       "members": 1219468,
       "mal_score": 8.03,
-      "cqi_rank": 8.133,
-      "delta_cqi_mal": 0.103,
-      "east_minus_west": 0.506,
-      "z_east": 1.267,
+      "cqi_rank": 8.106,
+      "delta_cqi_mal": 0.076,
+      "east_minus_west": 0.477,
+      "z_east": 1.238,
       "z_west": 0.761,
       "absa_mae": 7.258,
-      "divisiveness_index": 2.869,
-      "obs_platforms": 4
+      "divisiveness_index": 2.85,
+      "obs_platforms": 5
     },
     {
       "mal_id": 36838,
@@ -481,7 +481,7 @@
       "z_east": 0.864,
       "z_west": 2.265,
       "absa_mae": 3.423,
-      "divisiveness_index": 2.109,
+      "divisiveness_index": 2.108,
       "obs_platforms": 5
     },
     {
@@ -528,11 +528,11 @@
       "mal_score": 7.69,
       "cqi_rank": 8.369,
       "delta_cqi_mal": 0.679,
-      "east_minus_west": 0.83,
-      "z_east": 1.442,
+      "east_minus_west": 0.831,
+      "z_east": 1.443,
       "z_west": 0.612,
       "absa_mae": 3.778,
-      "divisiveness_index": 1.862,
+      "divisiveness_index": 1.863,
       "obs_platforms": 5
     },
     {
@@ -562,7 +562,7 @@
       "mal_score": 8.72,
       "cqi_rank": 8.951,
       "delta_cqi_mal": 0.231,
-      "east_minus_west": -0.607,
+      "east_minus_west": -0.606,
       "z_east": 1.575,
       "z_west": 2.181,
       "absa_mae": 3.877,
@@ -577,13 +577,13 @@
       "studio": "WHITE FOX",
       "members": 381878,
       "mal_score": 9.04,
-      "cqi_rank": 8.553,
-      "delta_cqi_mal": -0.487,
+      "cqi_rank": 8.552,
+      "delta_cqi_mal": -0.488,
       "east_minus_west": -1.625,
       "z_east": 1.36,
       "z_west": 2.985,
       "absa_mae": 1.927,
-      "divisiveness_index": 1.731,
+      "divisiveness_index": 1.73,
       "obs_platforms": 5
     },
     {
@@ -594,8 +594,8 @@
       "studio": "PIERROT FILMS",
       "members": 207108,
       "mal_score": 8.76,
-      "cqi_rank": 8.336,
-      "delta_cqi_mal": -0.424,
+      "cqi_rank": 8.337,
+      "delta_cqi_mal": -0.423,
       "east_minus_west": -1.194,
       "z_east": 1.122,
       "z_west": 2.316,
@@ -638,23 +638,6 @@
       "obs_platforms": 3
     },
     {
-      "mal_id": 4382,
-      "en": "The Melancholy of Haruhi Suzumiya (2009)",
-      "ru": "Меланхолия Харухи Судзумии 2",
-      "year": 2009,
-      "studio": "Kyoto Animation",
-      "members": 270534,
-      "mal_score": 7.24,
-      "cqi_rank": 7.869,
-      "delta_cqi_mal": 0.629,
-      "east_minus_west": 1.143,
-      "z_east": 1.342,
-      "z_west": 0.199,
-      "absa_mae": 2.577,
-      "divisiveness_index": 1.645,
-      "obs_platforms": 4
-    },
-    {
       "mal_id": 357,
       "en": "Bludgeoning Angel Dokuro-chan",
       "ru": "Убойный ангел Докуро",
@@ -670,6 +653,23 @@
       "absa_mae": 2.222,
       "divisiveness_index": 1.645,
       "obs_platforms": 4
+    },
+    {
+      "mal_id": 52991,
+      "en": "Frieren: Beyond Journey’s End",
+      "ru": "Провожающая в последний путь Фрирен",
+      "year": 2023,
+      "studio": "MADHOUSE",
+      "members": 1556681,
+      "mal_score": 9.24,
+      "cqi_rank": 8.801,
+      "delta_cqi_mal": -0.439,
+      "east_minus_west": -1.639,
+      "z_east": 1.796,
+      "z_west": 3.435,
+      "absa_mae": 1.627,
+      "divisiveness_index": 1.634,
+      "obs_platforms": 5
     }
   ],
   "highest_absa_disagreement": [
@@ -681,10 +681,10 @@
       "studio": "Studio 4°C",
       "members": 88530,
       "mal_score": 8.08,
-      "cqi_rank": 8.367,
-      "delta_cqi_mal": 0.287,
+      "cqi_rank": 8.37,
+      "delta_cqi_mal": 0.29,
       "east_minus_west": 0.524,
-      "z_east": 1.266,
+      "z_east": 1.267,
       "z_west": 0.743,
       "absa_mae": 7.278,
       "divisiveness_index": 2.888,
@@ -698,14 +698,14 @@
       "studio": "MADHOUSE",
       "members": 1219468,
       "mal_score": 8.03,
-      "cqi_rank": 8.133,
-      "delta_cqi_mal": 0.103,
-      "east_minus_west": 0.506,
-      "z_east": 1.267,
+      "cqi_rank": 8.106,
+      "delta_cqi_mal": 0.076,
+      "east_minus_west": 0.477,
+      "z_east": 1.238,
       "z_west": 0.761,
       "absa_mae": 7.258,
-      "divisiveness_index": 2.869,
-      "obs_platforms": 4
+      "divisiveness_index": 2.85,
+      "obs_platforms": 5
     },
     {
       "mal_id": 36838,
@@ -749,14 +749,14 @@
       "studio": "Studio Pierrot",
       "members": 324506,
       "mal_score": 7.8,
-      "cqi_rank": 7.692,
-      "delta_cqi_mal": -0.108,
-      "east_minus_west": -0.168,
-      "z_east": 0.469,
+      "cqi_rank": 7.71,
+      "delta_cqi_mal": -0.09,
+      "east_minus_west": -0.136,
+      "z_east": 0.5,
       "z_west": 0.636,
       "absa_mae": 4.278,
-      "divisiveness_index": 1.606,
-      "obs_platforms": 4
+      "divisiveness_index": 1.586,
+      "obs_platforms": 5
     },
     {
       "mal_id": 49052,
@@ -768,11 +768,11 @@
       "mal_score": 8.15,
       "cqi_rank": 8.193,
       "delta_cqi_mal": 0.043,
-      "east_minus_west": 0.099,
+      "east_minus_west": 0.1,
       "z_east": 1.156,
       "z_west": 1.057,
       "absa_mae": 4.077,
-      "divisiveness_index": 1.491,
+      "divisiveness_index": 1.492,
       "obs_platforms": 5
     },
     {
@@ -785,7 +785,7 @@
       "mal_score": 8.72,
       "cqi_rank": 8.951,
       "delta_cqi_mal": 0.231,
-      "east_minus_west": -0.607,
+      "east_minus_west": -0.606,
       "z_east": 1.575,
       "z_west": 2.181,
       "absa_mae": 3.877,
@@ -819,11 +819,11 @@
       "mal_score": 7.69,
       "cqi_rank": 8.369,
       "delta_cqi_mal": 0.679,
-      "east_minus_west": 0.83,
-      "z_east": 1.442,
+      "east_minus_west": 0.831,
+      "z_east": 1.443,
       "z_west": 0.612,
       "absa_mae": 3.778,
-      "divisiveness_index": 1.862,
+      "divisiveness_index": 1.863,
       "obs_platforms": 5
     },
     {
@@ -836,11 +836,11 @@
       "mal_score": 8.01,
       "cqi_rank": 7.838,
       "delta_cqi_mal": -0.172,
-      "east_minus_west": -0.111,
-      "z_east": 0.815,
+      "east_minus_west": -0.11,
+      "z_east": 0.816,
       "z_west": 0.926,
       "absa_mae": 3.668,
-      "divisiveness_index": 1.356,
+      "divisiveness_index": 1.355,
       "obs_platforms": 5
     },
     {
@@ -871,10 +871,10 @@
       "cqi_rank": 8.13,
       "delta_cqi_mal": -0.18,
       "east_minus_west": 0.188,
-      "z_east": 1.427,
+      "z_east": 1.428,
       "z_west": 1.239,
       "absa_mae": 3.627,
-      "divisiveness_index": 1.391,
+      "divisiveness_index": 1.392,
       "obs_platforms": 5
     }
   ],
@@ -885,17 +885,17 @@
       "year": 2008,
       "ew": 0.524,
       "mae": 7.278,
-      "cqi": 8.367,
+      "cqi": 8.37,
       "div": 2.888
     },
     {
       "mal_id": 19815,
       "en": "No Game, No Life",
       "year": 2014,
-      "ew": 0.506,
+      "ew": 0.477,
       "mae": 7.258,
-      "cqi": 8.133,
-      "div": 2.869
+      "cqi": 8.106,
+      "div": 2.85
     },
     {
       "mal_id": 2460,
@@ -976,7 +976,7 @@
       "ew": -1.401,
       "mae": 3.423,
       "cqi": 8.396,
-      "div": 2.109
+      "div": 2.108
     },
     {
       "mal_id": 2528,
@@ -1063,10 +1063,10 @@
       "mal_id": 477,
       "en": "ARIA The ANIMATION",
       "year": 2005,
-      "ew": 0.83,
+      "ew": 0.831,
       "mae": 3.778,
       "cqi": 8.369,
-      "div": 1.862
+      "div": 1.863
     },
     {
       "mal_id": 4540,
@@ -1128,7 +1128,7 @@
       "year": 1991,
       "ew": 1.058,
       "mae": 3.127,
-      "cqi": 7.515,
+      "cqi": 7.522,
       "div": 1.782
     },
     {
@@ -1171,7 +1171,7 @@
       "mal_id": 21,
       "en": "ONE PIECE",
       "year": 1999,
-      "ew": -0.607,
+      "ew": -0.606,
       "mae": 3.877,
       "cqi": 8.951,
       "div": 1.751
@@ -1200,8 +1200,8 @@
       "year": 2026,
       "ew": -1.625,
       "mae": 1.927,
-      "cqi": 8.553,
-      "div": 1.731
+      "cqi": 8.552,
+      "div": 1.73
     },
     {
       "mal_id": 838,
@@ -1216,10 +1216,10 @@
       "mal_id": 4044,
       "en": "Humanoid Monster Bem",
       "year": 1968,
-      "ew": 1.073,
+      "ew": 1.074,
       "mae": 2.847,
-      "cqi": 7.154,
-      "div": 1.694
+      "cqi": 7.155,
+      "div": 1.695
     },
     {
       "mal_id": 60636,
@@ -1227,7 +1227,7 @@
       "year": 2026,
       "ew": -1.194,
       "mae": 2.611,
-      "cqi": 8.336,
+      "cqi": 8.337,
       "div": 1.69
     },
     {
@@ -1252,7 +1252,7 @@
       "mal_id": 3488,
       "en": "Genji Monogatari",
       "year": 1987,
-      "ew": 1.082,
+      "ew": 1.083,
       "mae": 2.777,
       "cqi": 7.417,
       "div": 1.676
@@ -1303,6 +1303,15 @@
       "div": 1.653
     },
     {
+      "mal_id": 6383,
+      "en": "Chargeman Ken",
+      "year": 1974,
+      "ew": 1.997,
+      "mae": 1.0,
+      "cqi": 6.216,
+      "div": 1.648
+    },
+    {
       "mal_id": 286,
       "en": "B't X",
       "year": 1996,
@@ -1310,24 +1319,6 @@
       "mae": 2.34,
       "cqi": 7.793,
       "div": 1.647
-    },
-    {
-      "mal_id": 6383,
-      "en": "Chargeman Ken",
-      "year": 1974,
-      "ew": 1.996,
-      "mae": 1.0,
-      "cqi": 6.216,
-      "div": 1.647
-    },
-    {
-      "mal_id": 4382,
-      "en": "The Melancholy of Haruhi Suzumiya (2009)",
-      "year": 2009,
-      "ew": 1.143,
-      "mae": 2.577,
-      "cqi": 7.869,
-      "div": 1.645
     },
     {
       "mal_id": 357,
@@ -1345,7 +1336,7 @@
       "ew": -1.639,
       "mae": 1.627,
       "cqi": 8.801,
-      "div": 1.635
+      "div": 1.634
     },
     {
       "mal_id": 42938,
@@ -1360,10 +1351,10 @@
       "mal_id": 31433,
       "en": "Legend of the Galactic Heroes: Die Neue These",
       "year": 2018,
-      "ew": 0.755,
+      "ew": 0.757,
       "mae": 3.227,
-      "cqi": 8.047,
-      "div": 1.62
+      "cqi": 8.057,
+      "div": 1.622
     },
     {
       "mal_id": 1271,
@@ -1396,19 +1387,10 @@
       "mal_id": 6855,
       "en": "Uproar in Heaven",
       "year": 1964,
-      "ew": 1.806,
+      "ew": 1.807,
       "mae": 1.242,
       "cqi": 7.767,
       "div": 1.609
-    },
-    {
-      "mal_id": 16870,
-      "en": "The Last: Naruto the Movie",
-      "year": 2014,
-      "ew": -0.168,
-      "mae": 4.278,
-      "cqi": 7.692,
-      "div": 1.606
     },
     {
       "mal_id": 51039,
@@ -1418,6 +1400,24 @@
       "mae": 0.85,
       "cqi": 7.649,
       "div": 1.6
+    },
+    {
+      "mal_id": 1529,
+      "en": "De:vadasy",
+      "year": 2000,
+      "ew": 1.691,
+      "mae": 1.422,
+      "cqi": 6.195,
+      "div": 1.597
+    },
+    {
+      "mal_id": 16870,
+      "en": "The Last: Naruto the Movie",
+      "year": 2014,
+      "ew": -0.136,
+      "mae": 4.278,
+      "cqi": 7.71,
+      "div": 1.586
     }
   ]
 }

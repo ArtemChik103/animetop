@@ -42,7 +42,7 @@
           "key": "reviews_first",
           "overlap_100": 72,
           "jaccard_100": 0.562,
-          "spearman_rho": 0.9089
+          "spearman_rho": 0.9097
         },
         {
           "key": "safe_lcb",
@@ -60,13 +60,13 @@
           "key": "hall_of_fame",
           "overlap_100": 77,
           "jaccard_100": 0.626,
-          "spearman_rho": 0.9575
+          "spearman_rho": 0.9574
         },
         {
           "key": "mal_raw",
           "overlap_100": 54,
           "jaccard_100": 0.37,
-          "spearman_rho": 0.7947
+          "spearman_rho": 0.7957
         }
       ]
     },
@@ -78,7 +78,7 @@
           "key": "curator",
           "overlap_100": 72,
           "jaccard_100": 0.562,
-          "spearman_rho": 0.9089
+          "spearman_rho": 0.9097
         },
         {
           "key": "reviews_first",
@@ -90,25 +90,25 @@
           "key": "safe_lcb",
           "overlap_100": 70,
           "jaccard_100": 0.538,
-          "spearman_rho": 0.9039
+          "spearman_rho": 0.9047
         },
         {
           "key": "critics",
           "overlap_100": 73,
           "jaccard_100": 0.575,
-          "spearman_rho": 0.9133
+          "spearman_rho": 0.914
         },
         {
           "key": "hall_of_fame",
           "overlap_100": 60,
           "jaccard_100": 0.429,
-          "spearman_rho": 0.8828
+          "spearman_rho": 0.8831
         },
         {
           "key": "mal_raw",
           "overlap_100": 43,
           "jaccard_100": 0.274,
-          "spearman_rho": 0.7745
+          "spearman_rho": 0.7746
         }
       ]
     },
@@ -126,7 +126,7 @@
           "key": "reviews_first",
           "overlap_100": 70,
           "jaccard_100": 0.538,
-          "spearman_rho": 0.9039
+          "spearman_rho": 0.9047
         },
         {
           "key": "safe_lcb",
@@ -150,7 +150,7 @@
           "key": "mal_raw",
           "overlap_100": 54,
           "jaccard_100": 0.37,
-          "spearman_rho": 0.796
+          "spearman_rho": 0.7971
         }
       ]
     },
@@ -168,7 +168,7 @@
           "key": "reviews_first",
           "overlap_100": 73,
           "jaccard_100": 0.575,
-          "spearman_rho": 0.9133
+          "spearman_rho": 0.914
         },
         {
           "key": "safe_lcb",
@@ -186,13 +186,13 @@
           "key": "hall_of_fame",
           "overlap_100": 68,
           "jaccard_100": 0.515,
-          "spearman_rho": 0.9256
+          "spearman_rho": 0.9255
         },
         {
           "key": "mal_raw",
           "overlap_100": 47,
           "jaccard_100": 0.307,
-          "spearman_rho": 0.7432
+          "spearman_rho": 0.7441
         }
       ]
     },
@@ -204,13 +204,13 @@
           "key": "curator",
           "overlap_100": 77,
           "jaccard_100": 0.626,
-          "spearman_rho": 0.9575
+          "spearman_rho": 0.9574
         },
         {
           "key": "reviews_first",
           "overlap_100": 60,
           "jaccard_100": 0.429,
-          "spearman_rho": 0.8828
+          "spearman_rho": 0.8831
         },
         {
           "key": "safe_lcb",
@@ -222,7 +222,7 @@
           "key": "critics",
           "overlap_100": 68,
           "jaccard_100": 0.515,
-          "spearman_rho": 0.9256
+          "spearman_rho": 0.9255
         },
         {
           "key": "hall_of_fame",
@@ -234,7 +234,7 @@
           "key": "mal_raw",
           "overlap_100": 64,
           "jaccard_100": 0.471,
-          "spearman_rho": 0.8956
+          "spearman_rho": 0.8964
         }
       ]
     },
@@ -246,31 +246,31 @@
           "key": "curator",
           "overlap_100": 54,
           "jaccard_100": 0.37,
-          "spearman_rho": 0.7947
+          "spearman_rho": 0.7957
         },
         {
           "key": "reviews_first",
           "overlap_100": 43,
           "jaccard_100": 0.274,
-          "spearman_rho": 0.7745
+          "spearman_rho": 0.7746
         },
         {
           "key": "safe_lcb",
           "overlap_100": 54,
           "jaccard_100": 0.37,
-          "spearman_rho": 0.796
+          "spearman_rho": 0.7971
         },
         {
           "key": "critics",
           "overlap_100": 47,
           "jaccard_100": 0.307,
-          "spearman_rho": 0.7432
+          "spearman_rho": 0.7441
         },
         {
           "key": "hall_of_fame",
           "overlap_100": 64,
           "jaccard_100": 0.471,
-          "spearman_rho": 0.8956
+          "spearman_rho": 0.8964
         },
         {
           "key": "mal_raw",
@@ -293,6 +293,16 @@
       "lcb_90": 7.973
     },
     {
+      "mal_id": "46654",
+      "en": "IDOLiSH7 Third BEAT! Part 2",
+      "conf": "medium",
+      "curator_rank": 183,
+      "lcb_rank": 266,
+      "rank_delta": -83,
+      "cqi": 8.466,
+      "lcb_90": 7.947
+    },
+    {
       "mal_id": "6864",
       "en": "xxxHOLiC Rou",
       "conf": "medium",
@@ -313,16 +323,6 @@
       "lcb_90": 7.965
     },
     {
-      "mal_id": "46654",
-      "en": "IDOLiSH7 Third BEAT! Part 2",
-      "conf": "medium",
-      "curator_rank": 183,
-      "lcb_rank": 265,
-      "rank_delta": -82,
-      "cqi": 8.466,
-      "lcb_90": 7.947
-    },
-    {
       "mal_id": "2449",
       "en": "Ghost in the Shell: Stand Alone Complex - The Laughing Man",
       "conf": "medium",
@@ -336,17 +336,17 @@
       "mal_id": "2448",
       "en": "Ghost in the Shell: S.A.C. 2nd GIG - Individual Eleven",
       "conf": "medium",
-      "curator_rank": 168,
+      "curator_rank": 169,
       "lcb_rank": 247,
-      "rank_delta": -79,
+      "rank_delta": -78,
       "cqi": 8.477,
       "lcb_90": 7.958
     }
   ],
   "lcb_most_promoted": [
     {
-      "mal_id": "1486",
-      "en": "Kodocha",
+      "mal_id": "12355",
+      "en": "Wolf Children",
       "conf": "high",
       "curator_rank": 184,
       "lcb_rank": 178,
@@ -355,14 +355,14 @@
       "lcb_90": 8.028
     },
     {
-      "mal_id": "12355",
-      "en": "Wolf Children",
+      "mal_id": "1486",
+      "en": "Kodocha",
       "conf": "high",
       "curator_rank": 185,
       "lcb_rank": 179,
       "rank_delta": 6,
-      "cqi": 8.464,
-      "lcb_90": 8.027
+      "cqi": 8.465,
+      "lcb_90": 8.028
     },
     {
       "mal_id": "32843",

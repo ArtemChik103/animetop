@@ -4,129 +4,129 @@
   "paired_sequels_count": 564,
   "overall_paired": {
     "n_pairs": 564,
-    "mean_d_cqi": -0.207,
+    "mean_d_cqi": -0.2,
     "d_cqi_ci95": [
-      -0.24,
-      -0.173
+      -0.235,
+      -0.165
     ],
     "mean_funnel_discount": 0.075,
-    "mean_d_cqi_ex_discount": -0.132,
+    "mean_d_cqi_ex_discount": -0.125,
     "d_cqi_ex_discount_ci95": [
-      -0.165,
-      -0.097
+      -0.159,
+      -0.088
     ],
-    "mean_d_mal": 0.08,
+    "mean_d_mal": 0.081,
     "d_mal_ci95": [
       0.048,
-      0.113
+      0.116
     ],
-    "mean_d_bias": -0.287,
+    "mean_d_bias": -0.281,
     "d_bias_ci95": [
-      -0.306,
-      -0.268
+      -0.299,
+      -0.262
     ],
-    "pct_beat_root_cqi": 32.6,
+    "pct_beat_root_cqi": 33.3,
     "pct_beat_root_mal": 61.7
   },
   "by_step": [
     {
       "step": "S2 (d=1)",
-      "n_pairs": 215,
-      "mean_d_cqi": -0.12,
+      "n_pairs": 216,
+      "mean_d_cqi": -0.118,
       "d_cqi_ci95": [
-        -0.175,
-        -0.066
+        -0.17,
+        -0.064
       ],
       "mean_funnel_discount": 0.053,
-      "mean_d_cqi_ex_discount": -0.068,
+      "mean_d_cqi_ex_discount": -0.065,
       "d_cqi_ex_discount_ci95": [
-        -0.122,
-        -0.015
+        -0.119,
+        -0.014
       ],
-      "mean_d_mal": 0.097,
+      "mean_d_mal": 0.094,
       "d_mal_ci95": [
-        0.052,
-        0.145
+        0.048,
+        0.143
       ],
-      "mean_d_bias": -0.217,
+      "mean_d_bias": -0.212,
       "d_bias_ci95": [
-        -0.246,
-        -0.192
+        -0.239,
+        -0.186
       ],
-      "mean_d_ew": -0.171,
-      "mean_d_ret": 5.62,
-      "median_mem_ratio": 0.413,
-      "pct_beat_root_cqi": 43.7,
-      "pct_beat_root_mal": 65.6,
-      "abs_root_cqi_mean": 8.107,
-      "abs_seq_cqi_mean": 7.987,
-      "abs_root_mal_mean": 8.033,
-      "abs_seq_mal_mean": 8.13
+      "mean_d_ew": -0.162,
+      "mean_d_ret": 5.63,
+      "median_mem_ratio": 0.412,
+      "pct_beat_root_cqi": 44.4,
+      "pct_beat_root_mal": 65.3,
+      "abs_root_cqi_mean": 8.102,
+      "abs_seq_cqi_mean": 7.984,
+      "abs_root_mal_mean": 8.034,
+      "abs_seq_mal_mean": 8.128
     },
     {
       "step": "S3 (d=2)",
-      "n_pairs": 129,
-      "mean_d_cqi": -0.205,
+      "n_pairs": 128,
+      "mean_d_cqi": -0.195,
       "d_cqi_ci95": [
-        -0.28,
-        -0.135
+        -0.27,
+        -0.127
       ],
-      "mean_funnel_discount": 0.073,
-      "mean_d_cqi_ex_discount": -0.132,
+      "mean_funnel_discount": 0.072,
+      "mean_d_cqi_ex_discount": -0.122,
       "d_cqi_ex_discount_ci95": [
-        -0.203,
-        -0.06
+        -0.189,
+        -0.048
       ],
-      "mean_d_mal": 0.082,
+      "mean_d_mal": 0.09,
       "d_mal_ci95": [
-        0.012,
-        0.151
+        0.021,
+        0.155
       ],
-      "mean_d_bias": -0.287,
+      "mean_d_bias": -0.285,
       "d_bias_ci95": [
         -0.324,
-        -0.25
+        -0.247
       ],
-      "mean_d_ew": -0.218,
-      "mean_d_ret": 5.66,
-      "median_mem_ratio": 0.318,
-      "pct_beat_root_cqi": 31.8,
-      "pct_beat_root_mal": 60.5,
-      "abs_root_cqi_mean": 8.168,
-      "abs_seq_cqi_mean": 7.963,
-      "abs_root_mal_mean": 8.046,
-      "abs_seq_mal_mean": 8.129
+      "mean_d_ew": -0.21,
+      "mean_d_ret": 5.68,
+      "median_mem_ratio": 0.319,
+      "pct_beat_root_cqi": 32.0,
+      "pct_beat_root_mal": 60.9,
+      "abs_root_cqi_mean": 8.164,
+      "abs_seq_cqi_mean": 7.97,
+      "abs_root_mal_mean": 8.044,
+      "abs_seq_mal_mean": 8.134
     },
     {
       "step": "S4+ (d≥3)",
       "n_pairs": 220,
-      "mean_d_cqi": -0.292,
+      "mean_d_cqi": -0.284,
       "d_cqi_ci95": [
-        -0.355,
-        -0.231
+        -0.344,
+        -0.222
       ],
       "mean_funnel_discount": 0.098,
-      "mean_d_cqi_ex_discount": -0.194,
+      "mean_d_cqi_ex_discount": -0.186,
       "d_cqi_ex_discount_ci95": [
-        -0.248,
-        -0.136
+        -0.242,
+        -0.126
       ],
       "mean_d_mal": 0.062,
       "d_mal_ci95": [
-        0.005,
-        0.12
+        0.003,
+        0.123
       ],
-      "mean_d_bias": -0.354,
+      "mean_d_bias": -0.346,
       "d_bias_ci95": [
-        -0.386,
-        -0.321
+        -0.379,
+        -0.314
       ],
-      "mean_d_ew": -0.305,
+      "mean_d_ew": -0.294,
       "mean_d_ret": 6.27,
       "median_mem_ratio": 0.225,
-      "pct_beat_root_cqi": 22.3,
+      "pct_beat_root_cqi": 23.2,
       "pct_beat_root_mal": 58.6,
-      "abs_root_cqi_mean": 8.188,
+      "abs_root_cqi_mean": 8.18,
       "abs_seq_cqi_mean": 7.896,
       "abs_root_mal_mean": 8.03,
       "abs_seq_mal_mean": 8.092
@@ -136,30 +136,30 @@
     {
       "bucket": "<35% survive",
       "n": 311,
-      "mean_d_cqi": -0.38,
-      "mean_d_mal": -0.05,
-      "mean_d_bias": -0.329
+      "mean_d_cqi": -0.37,
+      "mean_d_mal": -0.049,
+      "mean_d_bias": -0.321
     },
     {
       "bucket": "35–60%",
       "n": 148,
-      "mean_d_cqi": -0.084,
+      "mean_d_cqi": -0.082,
       "mean_d_mal": 0.145,
-      "mean_d_bias": -0.229
+      "mean_d_bias": -0.226
     },
     {
       "bucket": "60–85%",
       "n": 55,
-      "mean_d_cqi": 0.105,
+      "mean_d_cqi": 0.108,
       "mean_d_mal": 0.333,
-      "mean_d_bias": -0.228
+      "mean_d_bias": -0.225
     },
     {
       "bucket": "85%+",
       "n": 50,
-      "mean_d_cqi": 0.166,
+      "mean_d_cqi": 0.168,
       "mean_d_mal": 0.421,
-      "mean_d_bias": -0.255
+      "mean_d_bias": -0.253
     }
   ],
   "top_rising_franchises": [
@@ -170,12 +170,12 @@
       "root_ru": "Индекс волшебства",
       "root_year": 2008,
       "root_members": 432438,
-      "root_cqi": 7.23,
+      "root_cqi": 7.196,
       "root_mal": 7.33,
       "sequel_count": 3,
-      "mean_d_cqi": 0.84,
+      "mean_d_cqi": 0.83,
       "mean_d_mal": 0.6,
-      "mean_d_bias": 0.24,
+      "mean_d_bias": 0.23,
       "best_sequel": {
         "mal_id": 38481,
         "en": "A Certain Scientific Railgun T",
@@ -183,7 +183,7 @@
         "depth": 3,
         "cqi": 8.242,
         "mal": 8.14,
-        "d_cqi": 1.012,
+        "d_cqi": 1.046,
         "d_mal": 0.81
       },
       "worst_sequel": {
@@ -191,9 +191,9 @@
         "en": "A Certain Scientific Railgun",
         "ru": "Некий научный Рейлган",
         "depth": 1,
-        "cqi": 7.895,
+        "cqi": 7.781,
         "mal": 7.65,
-        "d_cqi": 0.665,
+        "d_cqi": 0.585,
         "d_mal": 0.32
       }
     },
@@ -207,9 +207,9 @@
       "root_cqi": 7.528,
       "root_mal": 7.3,
       "sequel_count": 5,
-      "mean_d_cqi": 0.776,
+      "mean_d_cqi": 0.777,
       "mean_d_mal": 1.096,
-      "mean_d_bias": -0.32,
+      "mean_d_bias": -0.319,
       "best_sequel": {
         "mal_id": 57647,
         "en": "Umamusume: Pretty Derby - Beginning of a New Era",
@@ -225,9 +225,9 @@
         "en": "Umamusume: Pretty Derby - Road to the Top",
         "ru": "Девушки-пони: Славное дерби — Дорога к вершине",
         "depth": 1,
-        "cqi": 7.962,
+        "cqi": 7.965,
         "mal": 7.78,
-        "d_cqi": 0.434,
+        "d_cqi": 0.437,
         "d_mal": 0.48
       }
     },
@@ -266,18 +266,52 @@
       }
     },
     {
+      "franchise_id": "20729",
+      "root_mal_id": 24405,
+      "root_en": "World Trigger",
+      "root_ru": "Импульс мира",
+      "root_year": 2014,
+      "root_members": 274012,
+      "root_cqi": 7.546,
+      "root_mal": 7.59,
+      "sequel_count": 2,
+      "mean_d_cqi": 0.722,
+      "mean_d_mal": 0.55,
+      "mean_d_bias": 0.172,
+      "best_sequel": {
+        "mal_id": 44940,
+        "en": "World Trigger 3rd Season",
+        "ru": "Импульс мира 3",
+        "depth": 2,
+        "cqi": 8.37,
+        "mal": 8.24,
+        "d_cqi": 0.824,
+        "d_mal": 0.65
+      },
+      "worst_sequel": {
+        "mal_id": 40907,
+        "en": "World Trigger 2nd Season",
+        "ru": "Импульс мира 2",
+        "depth": 1,
+        "cqi": 8.166,
+        "mal": 8.04,
+        "d_cqi": 0.62,
+        "d_mal": 0.45
+      }
+    },
+    {
       "franchise_id": "173295",
       "root_mal_id": 57810,
       "root_en": "SHOSHIMIN: How to Become Ordinary",
       "root_ru": "Маленький гражданин",
       "root_year": 2024,
       "root_members": 130328,
-      "root_cqi": 7.397,
+      "root_cqi": 7.401,
       "root_mal": 7.34,
       "sequel_count": 1,
-      "mean_d_cqi": 0.696,
+      "mean_d_cqi": 0.692,
       "mean_d_mal": 0.72,
-      "mean_d_bias": -0.024,
+      "mean_d_bias": -0.028,
       "best_sequel": {
         "mal_id": 59828,
         "en": "SHOSHIMIN: How to become Ordinary Season 2",
@@ -285,7 +319,7 @@
         "depth": 1,
         "cqi": 8.093,
         "mal": 8.06,
-        "d_cqi": 0.696,
+        "d_cqi": 0.692,
         "d_mal": 0.72
       },
       "worst_sequel": {
@@ -295,7 +329,7 @@
         "depth": 1,
         "cqi": 8.093,
         "mal": 8.06,
-        "d_cqi": 0.696,
+        "d_cqi": 0.692,
         "d_mal": 0.72
       }
     },
@@ -306,12 +340,12 @@
       "root_ru": "Меланхолия Харухи Судзумии",
       "root_year": 2006,
       "root_members": 454196,
-      "root_cqi": 8.089,
+      "root_cqi": 8.071,
       "root_mal": 7.82,
       "sequel_count": 1,
-      "mean_d_cqi": 0.622,
+      "mean_d_cqi": 0.64,
       "mean_d_mal": 0.77,
-      "mean_d_bias": -0.148,
+      "mean_d_bias": -0.13,
       "best_sequel": {
         "mal_id": 7311,
         "en": "The Disappearance of Haruhi Suzumiya",
@@ -319,7 +353,7 @@
         "depth": 1,
         "cqi": 8.711,
         "mal": 8.59,
-        "d_cqi": 0.622,
+        "d_cqi": 0.64,
         "d_mal": 0.77
       },
       "worst_sequel": {
@@ -329,7 +363,7 @@
         "depth": 1,
         "cqi": 8.711,
         "mal": 8.59,
-        "d_cqi": 0.622,
+        "d_cqi": 0.64,
         "d_mal": 0.77
       }
     },
@@ -436,40 +470,6 @@
       }
     },
     {
-      "franchise_id": "20729",
-      "root_mal_id": 24405,
-      "root_en": "World Trigger",
-      "root_ru": "Импульс мира",
-      "root_year": 2014,
-      "root_members": 274012,
-      "root_cqi": 7.739,
-      "root_mal": 7.59,
-      "sequel_count": 2,
-      "mean_d_cqi": 0.529,
-      "mean_d_mal": 0.55,
-      "mean_d_bias": -0.021,
-      "best_sequel": {
-        "mal_id": 44940,
-        "en": "World Trigger 3rd Season",
-        "ru": "Импульс мира 3",
-        "depth": 2,
-        "cqi": 8.37,
-        "mal": 8.24,
-        "d_cqi": 0.631,
-        "d_mal": 0.65
-      },
-      "worst_sequel": {
-        "mal_id": 40907,
-        "en": "World Trigger 2nd Season",
-        "ru": "Импульс мира 2",
-        "depth": 1,
-        "cqi": 8.166,
-        "mal": 8.04,
-        "d_cqi": 0.427,
-        "d_mal": 0.45
-      }
-    },
-    {
       "franchise_id": "99468",
       "root_mal_id": 35860,
       "root_en": "Teasing Master Takagi-san",
@@ -497,9 +497,9 @@
         "en": "Teasing Master Takagi-san Season 2",
         "ru": "Озорная Такаги 2",
         "depth": 1,
-        "cqi": 8.13,
+        "cqi": 8.131,
         "mal": 7.9,
-        "d_cqi": 0.403,
+        "d_cqi": 0.404,
         "d_mal": 0.5
       }
     }
@@ -546,12 +546,12 @@
       "root_ru": "Гуррен-Лаганн, пронзающий небеса",
       "root_year": 2007,
       "root_members": 1716275,
-      "root_cqi": 8.915,
+      "root_cqi": 8.916,
       "root_mal": 8.64,
       "sequel_count": 1,
-      "mean_d_cqi": -1.067,
+      "mean_d_cqi": -1.068,
       "mean_d_mal": -0.45,
-      "mean_d_bias": -0.617,
+      "mean_d_bias": -0.618,
       "best_sequel": {
         "mal_id": 4107,
         "en": "Gurren Lagann The Movie: Childhood's End",
@@ -559,7 +559,7 @@
         "depth": 1,
         "cqi": 7.848,
         "mal": 8.19,
-        "d_cqi": -1.067,
+        "d_cqi": -1.068,
         "d_mal": -0.45
       },
       "worst_sequel": {
@@ -569,7 +569,7 @@
         "depth": 1,
         "cqi": 7.848,
         "mal": 8.19,
-        "d_cqi": -1.067,
+        "d_cqi": -1.068,
         "d_mal": -0.45
       }
     },
@@ -580,12 +580,12 @@
       "root_ru": "Крэйон Син-чан",
       "root_year": 2026,
       "root_members": 96245,
-      "root_cqi": 8.2,
+      "root_cqi": 8.201,
       "root_mal": 7.83,
       "sequel_count": 11,
-      "mean_d_cqi": -1.052,
+      "mean_d_cqi": -1.053,
       "mean_d_mal": -0.518,
-      "mean_d_bias": -0.534,
+      "mean_d_bias": -0.535,
       "best_sequel": {
         "mal_id": 2450,
         "en": "Crayon Shin-chan: Fierceness That Invites Storm! The Adult Empire Strikes Back",
@@ -593,7 +593,7 @@
         "depth": 8,
         "cqi": 7.859,
         "mal": 7.96,
-        "d_cqi": -0.341,
+        "d_cqi": -0.342,
         "d_mal": 0.13
       },
       "worst_sequel": {
@@ -603,7 +603,7 @@
         "depth": 6,
         "cqi": 6.304,
         "mal": 6.8,
-        "d_cqi": -1.896,
+        "d_cqi": -1.897,
         "d_mal": -1.03
       }
     },
@@ -857,9 +857,9 @@
       "root_cqi": 8.244,
       "root_mal": 7.79,
       "sequel_count": 16,
-      "mean_d_cqi": -0.546,
+      "mean_d_cqi": -0.545,
       "mean_d_mal": -0.229,
-      "mean_d_bias": -0.317,
+      "mean_d_bias": -0.316,
       "best_sequel": {
         "mal_id": 85,
         "en": "Mobile Suit Zeta Gundam",
@@ -875,9 +875,9 @@
         "en": "Mobile Suit Gundam ZZ",
         "ru": "Мобильный воин Гандам Зета Два",
         "depth": 4,
-        "cqi": 6.506,
+        "cqi": 6.516,
         "mal": 6.74,
-        "d_cqi": -1.738,
+        "d_cqi": -1.728,
         "d_mal": -1.05
       }
     },
@@ -956,12 +956,12 @@
       "root_ru": "Крэйон Син-чан",
       "root_year": 2026,
       "root_members": 96245,
-      "root_cqi": 8.2,
+      "root_cqi": 8.201,
       "root_mal": 7.83,
       "sequel_count": 11,
-      "mean_d_cqi": -1.052,
+      "mean_d_cqi": -1.053,
       "mean_d_mal": -0.518,
-      "mean_d_bias": -0.534,
+      "mean_d_bias": -0.535,
       "best_sequel": {
         "mal_id": 2450,
         "en": "Crayon Shin-chan: Fierceness That Invites Storm! The Adult Empire Strikes Back",
@@ -969,7 +969,7 @@
         "depth": 8,
         "cqi": 7.859,
         "mal": 7.96,
-        "d_cqi": -0.341,
+        "d_cqi": -0.342,
         "d_mal": 0.13
       },
       "worst_sequel": {
@@ -979,7 +979,7 @@
         "depth": 6,
         "cqi": 6.304,
         "mal": 6.8,
-        "d_cqi": -1.896,
+        "d_cqi": -1.897,
         "d_mal": -1.03
       }
     },
@@ -993,9 +993,9 @@
       "root_cqi": 8.478,
       "root_mal": 8.3,
       "sequel_count": 10,
-      "mean_d_cqi": -0.261,
+      "mean_d_cqi": -0.26,
       "mean_d_mal": 0.135,
-      "mean_d_bias": -0.396,
+      "mean_d_bias": -0.395,
       "best_sequel": {
         "mal_id": 55823,
         "en": "Natsume's Book of Friends Season 7",
@@ -1027,9 +1027,9 @@
       "root_cqi": 8.602,
       "root_mal": 8.56,
       "sequel_count": 9,
-      "mean_d_cqi": -0.339,
+      "mean_d_cqi": -0.338,
       "mean_d_mal": -0.022,
-      "mean_d_bias": -0.317,
+      "mean_d_bias": -0.316,
       "best_sequel": {
         "mal_id": 38524,
         "en": "Attack on Titan Season 3 Part 2",
@@ -1061,9 +1061,9 @@
       "root_cqi": 8.393,
       "root_mal": 8.36,
       "sequel_count": 9,
-      "mean_d_cqi": -0.701,
+      "mean_d_cqi": -0.7,
       "mean_d_mal": -0.41,
-      "mean_d_bias": -0.291,
+      "mean_d_bias": -0.29,
       "best_sequel": {
         "mal_id": 186,
         "en": "Initial D 2nd Stage",
@@ -1129,9 +1129,9 @@
       "root_cqi": 8.428,
       "root_mal": 8.27,
       "sequel_count": 8,
-      "mean_d_cqi": -0.289,
+      "mean_d_cqi": -0.288,
       "mean_d_mal": 0.045,
-      "mean_d_bias": -0.334,
+      "mean_d_bias": -0.333,
       "best_sequel": {
         "mal_id": 11741,
         "en": "Fate/Zero Season 2",

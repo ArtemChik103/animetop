@@ -181,6 +181,11 @@ def main() -> None:
         default=JITTER_SECONDS,
         help="Extra random uniform jitter in seconds (0..jitter)",
     )
+    parser.add_argument(
+        "--prefer-obs4",
+        action="store_true",
+        help="Prioritize catalog anime with 4/5 platforms missing AniDB (sorted by members DESC)",
+    )
     args = parser.parse_args()
     delay = max(MIN_DELAY_SECONDS, float(args.delay))
     jitter = max(0.0, float(args.jitter))
@@ -188,6 +193,17 @@ def main() -> None:
     cache: Dict[str, Any] = _load_json(CACHE_PATH, {})
     mapping = _load_mal_to_anidb()
     targets = _collect_target_items()
+    if args.prefer_obs4:
+        cat_path = os.path.join(BASE_DIR, "public", "data", "catalog_index.json")
+        cat = _load_json(cat_path, [])
+        obs4_ids = {
+            str(x.get("mal_id")): int(x.get("members") or 0)
+            for x in cat
+            if len((x.get("cultural") or {}).get("observed_platforms") or []) == 4
+            and "anidb" not in ((x.get("cultural") or {}).get("observed_platforms") or [])
+        }
+        targets.sort(key=lambda t: (0 if str(t["mal_id"]) in obs4_ids else 1, -obs4_ids.get(str(t["mal_id"]), 0)))
+        print(f"Prioritizing {len(obs4_ids)} obs=4 missing-AniDB targets by members DESC.")
     print(f"Loaded {len(mapping)} MAL->AniDB mappings, {len(targets)} target titles, {len(cache)} already cached.")
 
     pending = filter_pending_targets(targets, mapping, cache, limit=max(0, args.limit))

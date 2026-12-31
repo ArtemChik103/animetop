@@ -4,26 +4,26 @@
   "seed_policy": "deterministic seeded percentile bootstrap (2.5%, 97.5%)",
   "claims": {
     "standalone_vs_sequel_delta_cqi_minus_mal": {
-      "n_a": 3181,
-      "n_b": 657,
-      "mean_a": 0.3379,
-      "mean_b": -0.1671,
-      "diff": 0.505,
+      "n_a": 3182,
+      "n_b": 656,
+      "mean_a": 0.3365,
+      "mean_b": -0.1668,
+      "diff": 0.5032,
       "ci95": [
-        0.4832,
-        0.529
+        0.4799,
+        0.5266
       ],
       "significant_95": true
     },
     "tv_vs_ona_delta_cqi_minus_mal": {
-      "n_a": 2653,
-      "n_b": 232,
-      "mean_a": 0.3055,
-      "mean_b": -0.0736,
-      "diff": 0.3791,
+      "n_a": 2654,
+      "n_b": 231,
+      "mean_a": 0.3038,
+      "mean_b": -0.0722,
+      "diff": 0.376,
       "ci95": [
-        0.3293,
-        0.4279
+        0.3288,
+        0.4227
       ],
       "significant_95": true
     },
@@ -49,47 +49,47 @@
     },
     "within_franchise_sequel_d_cqi": {
       "n": 564,
-      "mean": -0.207,
+      "mean": -0.2,
       "ci95": [
-        -0.24,
-        -0.173
+        -0.235,
+        -0.165
       ],
       "source": "franchise_sequel_decay_report.json"
     },
     "within_franchise_sequel_d_cqi_ex_discount": {
       "n": 564,
-      "mean": -0.132,
+      "mean": -0.125,
       "ci95": [
-        -0.165,
-        -0.097
+        -0.159,
+        -0.088
       ],
       "source": "franchise_sequel_decay_report.json"
     },
     "within_franchise_sequel_d_mal": {
       "n": 564,
-      "mean": 0.08,
+      "mean": 0.081,
       "ci95": [
         0.048,
-        0.113
+        0.116
       ],
       "source": "franchise_sequel_decay_report.json"
     },
     "absa_animation_beta_on_ew_gap": {
       "n": 1308,
-      "beta_std": -0.1452,
+      "beta_std": -0.1456,
       "ci95": [
-        -0.1833,
-        -0.1071
+        -0.1807,
+        -0.1067
       ],
       "significant_95": true,
       "source": "absa_impact_report.json"
     },
     "absa_animation_beta_on_delta_mal": {
-      "n": 1418,
-      "beta_std": -0.0874,
+      "n": 1417,
+      "beta_std": -0.0879,
       "ci95": [
-        -0.1102,
-        -0.0634
+        -0.1131,
+        -0.0642
       ],
       "significant_95": true,
       "source": "absa_impact_report.json"

@@ -1,0 +1,214 @@
+{
+  "schema": "v166_audit_impact_v1",
+  "total_before": 3838,
+  "total_after": 3838,
+  "obs_before": {
+    "2": 445,
+    "3": 964,
+    "4": 1283,
+    "5": 1146
+  },
+  "obs_after": {
+    "2": 443,
+    "3": 965,
+    "4": 1190,
+    "5": 1240
+  },
+  "conf_before": {
+    "high": 2096,
+    "medium": 1541,
+    "low": 201
+  },
+  "conf_after": {
+    "high": 2098,
+    "medium": 1539,
+    "low": 201
+  },
+  "newly_gained_bangumi_titles": 0,
+  "newly_gained_filmarks_titles": 1,
+  "newly_gained_anidb_titles": 92,
+  "updated_titles_count": 93,
+  "mean_cqi_delta_on_updated": -0.051,
+  "top_shifts": [
+    {
+      "mal_id": "225",
+      "en": "Dragon Ball GT",
+      "cqi_before": 7.85,
+      "cqi_after": 7.435,
+      "delta_cqi": -0.415,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "4382",
+      "en": "The Melancholy of Haruhi Suzumiya (2009)",
+      "cqi_before": 7.872,
+      "cqi_after": 7.594,
+      "delta_cqi": -0.278,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "1292",
+      "en": "Afro Samurai",
+      "cqi_before": 7.834,
+      "cqi_after": 7.623,
+      "delta_cqi": -0.211,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "10161",
+      "en": "No.6",
+      "cqi_before": 7.782,
+      "cqi_after": 7.574,
+      "delta_cqi": -0.208,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "24405",
+      "en": "World Trigger",
+      "cqi_before": 7.743,
+      "cqi_after": 7.55,
+      "delta_cqi": -0.193,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "14131",
+      "en": "Girls und Panzer",
+      "cqi_before": 8.158,
+      "cqi_after": 7.967,
+      "delta_cqi": -0.191,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "10495",
+      "en": "YuruYuri",
+      "cqi_before": 7.939,
+      "cqi_after": 7.788,
+      "delta_cqi": -0.151,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "16417",
+      "en": "Tamako Market",
+      "cqi_before": 7.977,
+      "cqi_after": 7.829,
+      "delta_cqi": -0.148,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "59",
+      "en": "Chobits",
+      "cqi_before": 8.048,
+      "cqi_after": 7.92,
+      "delta_cqi": -0.128,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "6033",
+      "en": "Dragon Ball Z Kai",
+      "cqi_before": 8.245,
+      "cqi_after": 8.123,
+      "delta_cqi": -0.122,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "10793",
+      "en": "Guilty Crown",
+      "cqi_before": 7.562,
+      "cqi_after": 7.44,
+      "delta_cqi": -0.122,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "1482",
+      "en": "D.Gray-man",
+      "cqi_before": 8.199,
+      "cqi_after": 8.08,
+      "delta_cqi": -0.119,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "31859",
+      "en": "Grimgar of Fantasy and Ash",
+      "cqi_before": 8.128,
+      "cqi_after": 8.011,
+      "delta_cqi": -0.117,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "6213",
+      "en": "A Certain Scientific Railgun",
+      "cqi_before": 7.897,
+      "cqi_after": 7.783,
+      "delta_cqi": -0.114,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "9919",
+      "en": "Blue Exorcist",
+      "cqi_before": 7.51,
+      "cqi_after": 7.4,
+      "delta_cqi": -0.11,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "18671",
+      "en": "Love, Chunibyo & Other Delusions - Heart Throb -",
+      "cqi_before": 7.877,
+      "cqi_after": 7.77,
+      "delta_cqi": -0.107,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "22319",
+      "en": "Tokyo Ghoul",
+      "cqi_before": 8.009,
+      "cqi_after": 7.908,
+      "delta_cqi": -0.101,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "17729",
+      "en": "The Fruit of Grisaia",
+      "cqi_before": 7.822,
+      "cqi_after": 7.721,
+      "delta_cqi": -0.101,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "14713",
+      "en": "Kamisama Kiss",
+      "cqi_before": 8.34,
+      "cqi_after": 8.242,
+      "delta_cqi": -0.098,
+      "obs_before": 4,
+      "obs_after": 5
+    },
+    {
+      "mal_id": "8675",
+      "en": "Seitokai Yakuindomo",
+      "cqi_before": 7.705,
+      "cqi_after": 7.611,
+      "delta_cqi": -0.094,
+      "obs_before": 4,
+      "obs_after": 5
+    }
+  ]
+}
