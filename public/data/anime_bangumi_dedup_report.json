@@ -1,0 +1,348 @@
+{
+  "schema": "anime_bangumi_dedup_v1",
+  "shared_groups_audited": 170,
+  "entries_removed": 182,
+  "cache_entries_after": 3288,
+  "top_examples": [
+    {
+      "bangumi_id": 350764,
+      "subject_name": "鬼滅の刃 無限列車編",
+      "kept_mal_id": "49926",
+      "kept_en": "Demon Slayer: Kimetsu no Yaiba Mugen Train Arc",
+      "removed": [
+        {
+          "mal_id": "40456",
+          "en": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
+          "reason": "exact_title,yr±1,s=1"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 278826,
+      "subject_name": "Re:ゼロから始める異世界生活 2nd season",
+      "kept_mal_id": "39587",
+      "kept_en": "Re:ZERO -Starting Life in Another World- Season 2",
+      "removed": [
+        {
+          "mal_id": "42203",
+          "en": "Re:ZERO -Starting Life in Another World- Season 2 Part 2",
+          "reason": "ov=0.82,yr±1,s=2,sub_cour:part 2"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 269918,
+      "subject_name": "ハイキュー!! TO THE TOP",
+      "kept_mal_id": "38883",
+      "kept_en": "HAIKYU!! TO THE TOP",
+      "removed": [
+        {
+          "mal_id": "40776",
+          "en": "HAIKYU!! TO THE TOP Part 2",
+          "reason": "ov=0.93,exact_yr,s_mismatch:2!=1,sub_cour:part 2"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 278031,
+      "subject_name": "転生したらスライムだった件 第2期",
+      "kept_mal_id": "39551",
+      "kept_en": "That Time I Got Reincarnated as a Slime Season 2",
+      "removed": [
+        {
+          "mal_id": "41487",
+          "en": "That Time I Got Reincarnated as a Slime Season 2 Part 2",
+          "reason": "ov=0.76,exact_yr,s=2,sub_cour:part 2"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 181354,
+      "subject_name": "斉木楠雄のΨ難",
+      "kept_mal_id": "33255",
+      "kept_en": "The Disastrous Life of Saiki K.",
+      "removed": [
+        {
+          "mal_id": "34612",
+          "en": "The Disastrous Life of Saiki K. Season 2",
+          "reason": "ov=0.86,yr_diff=2,s_mismatch:2!=1"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 282,
+      "subject_name": "狼と香辛料",
+      "kept_mal_id": "2966",
+      "kept_en": "Spice and Wolf",
+      "removed": [
+        {
+          "mal_id": "5341",
+          "en": "Spice and Wolf II",
+          "reason": "ov=0.71,yr±1,s_mismatch:2!=1"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 273843,
+      "subject_name": "BEASTARS",
+      "kept_mal_id": "39195",
+      "kept_en": "BEASTARS",
+      "removed": [
+        {
+          "mal_id": "40935",
+          "en": "BEASTARS Season 2",
+          "reason": "ov=0.73,yr_diff=2,s_mismatch:2!=1"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 332261,
+      "subject_name": "ジョジョの奇妙な冒険 ストーンオーシャン",
+      "kept_mal_id": "48661",
+      "kept_en": "JoJo's Bizarre Adventure: STONE OCEAN",
+      "removed": [
+        {
+          "mal_id": "51367",
+          "en": "JoJo's Bizarre Adventure: STONE OCEAN Part 2",
+          "reason": "ov=0.83,exact_yr,s_mismatch:2!=1,sub_cour:part 2"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 331692,
+      "subject_name": "ヴァニタスの手記",
+      "kept_mal_id": "48580",
+      "kept_en": "The Case Study of Vanitas",
+      "removed": [
+        {
+          "mal_id": "49114",
+          "en": "The Case Study of Vanitas Part 2",
+          "reason": "ov=0.67,yr±1,s_mismatch:2!=1,sub_cour:part 2"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 55770,
+      "subject_name": "進撃の巨人",
+      "kept_mal_id": "16498",
+      "kept_en": "Attack on Titan",
+      "removed": [
+        {
+          "mal_id": "18397",
+          "en": "Attack on Titan OVA",
+          "reason": "ov=0.62,exact_yr,s=1,spinoff:ova"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 120445,
+      "subject_name": "GATE 自衛隊 彼の地にて、斯く戦えり",
+      "kept_mal_id": "28907",
+      "kept_en": "Gate",
+      "removed": [
+        {
+          "mal_id": "31637",
+          "en": "Gate 2",
+          "reason": "ov=0.77,yr±1,s_mismatch:2!=1"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 92705,
+      "subject_name": "蟲師 続章",
+      "kept_mal_id": "21939",
+      "kept_en": "MUSHI-SHI The Next Passage",
+      "removed": [
+        {
+          "mal_id": "24701",
+          "en": "MUSHI-SHI The Next Passage 2",
+          "reason": "ov=0.80,exact_yr,s_mismatch:2!=1"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 471578,
+      "subject_name": "Dr.STONE SCIENCE FUTURE",
+      "kept_mal_id": "57592",
+      "kept_en": "Dr. STONE SCIENCE FUTURE",
+      "removed": [
+        {
+          "mal_id": "61322",
+          "en": "Dr. STONE SCIENCE FUTURE Cour 2",
+          "reason": "ov=0.83,exact_yr,s_mismatch:2!=1,sub_cour:cour 2"
+        },
+        {
+          "mal_id": "62568",
+          "en": "Dr. STONE SCIENCE FUTURE Cour 3",
+          "reason": "ov=0.83,yr±1,s_mismatch:3!=1,sub_cour:cour 3"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 239816,
+      "subject_name": "転生したらスライムだった件",
+      "kept_mal_id": "37430",
+      "kept_en": "That Time I Got Reincarnated as a Slime",
+      "removed": [
+        {
+          "mal_id": "38793",
+          "en": "That Time I Got Reincarnated as a Slime OAD",
+          "reason": "ov=0.81,yr±1,s=1,spinoff:ova"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 220312,
+      "subject_name": "ヲタクに恋は難しい",
+      "kept_mal_id": "35968",
+      "kept_en": "Wotakoi: Love is Hard for Otaku",
+      "removed": [
+        {
+          "mal_id": "38349",
+          "en": "Wotaku ni Koi wa Muzukashii OVA",
+          "reason": "ov=0.75,yr±1,s=1,spinoff:ova"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 232884,
+      "subject_name": "銀魂. 銀ノ魂篇",
+      "kept_mal_id": "36838",
+      "kept_en": "Gintama.: Silver Soul Arc",
+      "removed": [
+        {
+          "mal_id": "37491",
+          "en": "Gintama.: Silver Soul Arc - Second Half War",
+          "reason": "ov=0.86,exact_yr,s=1"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 325585,
+      "subject_name": "無職転生 ～異世界行ったら本気だす～ 第2クール",
+      "kept_mal_id": "45576",
+      "kept_en": "Mushoku Tensei: Jobless Reincarnation Cour 2",
+      "removed": [
+        {
+          "mal_id": "50360",
+          "en": "Mushoku Tensei: Jobless Reincarnation Cour 2 - Eris the Goblin Slayer",
+          "reason": "ov=0.67,yr±1,s_mismatch:2!=1"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 289,
+      "subject_name": "ひぐらしのなく頃に",
+      "kept_mal_id": "934",
+      "kept_en": "When They Cry",
+      "removed": [
+        {
+          "mal_id": "1889",
+          "en": "When They Cry Kai",
+          "reason": "ov=0.90,yr±1,s=1"
+        },
+        {
+          "mal_id": "2899",
+          "en": "Higurashi no Naku Koro ni: Nekogoroshi-hen",
+          "reason": "ov=0.69,yr±1,s=1,spinoff:猫殺し"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 127563,
+      "subject_name": "ワンパンマン",
+      "kept_mal_id": "30276",
+      "kept_en": "One-Punch Man",
+      "removed": [
+        {
+          "mal_id": "31772",
+          "en": "One-Punch Man OVA",
+          "reason": "ov=0.67,exact_yr,s=1,spinoff:ova"
+        },
+        {
+          "mal_id": "39705",
+          "en": "One-Punch Man Season 2 OVA",
+          "reason": "ov=0.60,yr_diff=4,s_mismatch:2!=1,spinoff:ova"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 120925,
+      "subject_name": "Charlotte",
+      "kept_mal_id": "28999",
+      "kept_en": "Charlotte",
+      "removed": [
+        {
+          "mal_id": "31553",
+          "en": "Charlotte: Strong People",
+          "reason": "ov=0.64,yr±1,s=1"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 72941,
+      "subject_name": "キルラキル",
+      "kept_mal_id": "18679",
+      "kept_en": "Kill la Kill",
+      "removed": [
+        {
+          "mal_id": "21659",
+          "en": "Kill la Kill: GOODBYE AGAIN",
+          "reason": "ov=0.62,yr±1,s=1"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 10339,
+      "subject_name": "青の祓魔師",
+      "kept_mal_id": "9919",
+      "kept_en": "Blue Exorcist",
+      "removed": [
+        {
+          "mal_id": "11737",
+          "en": "Blue Exorcist: The Movie",
+          "reason": "ov=0.62,yr±1,s=1"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 140001,
+      "subject_name": "Re:ゼロから始める異世界生活",
+      "kept_mal_id": "31240",
+      "kept_en": "Re:ZERO -Starting Life in Another World-",
+      "removed": [
+        {
+          "mal_id": "36286",
+          "en": "Re:ZERO -Starting Life in Another World- OVAs",
+          "reason": "ov=0.82,yr_diff=2,s=1,spinoff:ova"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 20359,
+      "subject_name": "劇場版 NARUTO -ナルト- 疾風伝",
+      "kept_mal_id": "2472",
+      "kept_en": "Naruto Shippuden the Movie",
+      "removed": [
+        {
+          "mal_id": "4437",
+          "en": "Naruto Shippuden the Movie: Bonds",
+          "reason": "ov=0.94,yr±1,s=1"
+        }
+      ]
+    },
+    {
+      "bangumi_id": 199423,
+      "subject_name": "魔道祖师",
+      "kept_mal_id": "37208",
+      "kept_en": "The Founder of Diabolism",
+      "removed": [
+        {
+          "mal_id": "38450",
+          "en": "The Founder of Diabolism 2",
+          "reason": "ov=0.57,yr±1,s_mismatch:2!=1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "schema": "v164_audit_impact_v1",
+  "total_before": 3837,
+  "total_after": 3837,
+  "obs_before": {
+    "2": 382,
+    "3": 1128,
+    "4": 1432,
+    "5": 895
+  },
+  "obs_after": {
+    "2": 453,
+    "3": 994,
+    "4": 1388,
+    "5": 1002
+  },
+  "conf_before": {
+    "high": 2010,
+    "medium": 1641,
+    "low": 186
+  },
+  "conf_after": {
+    "high": 2037,
+    "medium": 1589,
+    "low": 211
+  },
+  "dedup_shared_groups": 170,
+  "dedup_entries_removed": 182,
+  "newly_gained_bangumi_titles": 13,
+  "honestly_unlinked_duplicate_bangumi_titles": 113,
+  "newly_gained_filmarks_titles": 113,
+  "newly_gained_anidb_titles": 97,
+  "updated_titles_count": 316,
+  "mean_cqi_delta_on_updated": -0.1762,
+  "top_shifts": [
+    {
+      "mal_id": "2520",
+      "en": "Dragon Ball Specials",
+      "cqi_before": 8.292,
+      "cqi_after": 6.55,
+      "delta_cqi": -1.742,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "7902",
+      "en": "Fullmetal Alchemist: Brotherhood: 4-Koma Theater",
+      "cqi_before": 8.541,
+      "cqi_after": 7.255,
+      "delta_cqi": -1.286,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "5458",
+      "en": "Yu☆Gi☆Oh! Duel Monsters: Battle City Special",
+      "cqi_before": 8.272,
+      "cqi_after": 7.045,
+      "delta_cqi": -1.227,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "2071",
+      "en": "Hana Yori Dango (Movie)",
+      "cqi_before": 7.312,
+      "cqi_after": 6.093,
+      "delta_cqi": -1.219,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "6209",
+      "en": "Macross 7 Plus",
+      "cqi_before": 7.846,
+      "cqi_after": 6.651,
+      "delta_cqi": -1.195,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "2305",
+      "en": "Kidou Senshi SD Gundam Mk-III",
+      "cqi_before": 6.84,
+      "cqi_after": 5.718,
+      "delta_cqi": -1.122,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "6291",
+      "en": "Full Metal Panic! The Second Raid: Zenyasai - Scene 00",
+      "cqi_before": 8.24,
+      "cqi_after": 7.128,
+      "delta_cqi": -1.112,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "1162",
+      "en": "MAZE",
+      "cqi_before": 7.065,
+      "cqi_after": 5.983,
+      "delta_cqi": -1.082,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "7578",
+      "en": "Neighborhood Story The Movie",
+      "cqi_before": 7.555,
+      "cqi_after": 6.509,
+      "delta_cqi": -1.046,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "3760",
+      "en": "The Golden Bird",
+      "cqi_before": 6.819,
+      "cqi_after": 7.847,
+      "delta_cqi": 1.028,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "22695",
+      "en": "Dragon Ball Z: Kyokugen Battle!! Sandai Super Saiyajin Special",
+      "cqi_before": 7.281,
+      "cqi_after": 6.256,
+      "delta_cqi": -1.025,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "20381",
+      "en": "Jungle Taitei Movie",
+      "cqi_before": 7.34,
+      "cqi_after": 6.327,
+      "delta_cqi": -1.013,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "3089",
+      "en": "The Sky Crawlers",
+      "cqi_before": 7.263,
+      "cqi_after": 8.261,
+      "delta_cqi": 0.998,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "644",
+      "en": "Honey and Clover Specials",
+      "cqi_before": 8.386,
+      "cqi_after": 7.424,
+      "delta_cqi": -0.962,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "1957",
+      "en": "Wedding Peach DX",
+      "cqi_before": 7.554,
+      "cqi_after": 6.604,
+      "delta_cqi": -0.95,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "2470",
+      "en": "Space Pirate Captain Harlock: Riddle of the Arcadia Episode",
+      "cqi_before": 7.689,
+      "cqi_after": 6.808,
+      "delta_cqi": -0.881,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "2029",
+      "en": "Sea Prince and the Fire Child",
+      "cqi_before": 6.704,
+      "cqi_after": 7.584,
+      "delta_cqi": 0.88,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "4182",
+      "en": "Darker than Black: Beneath Cherry Blossoms in Full Bloom",
+      "cqi_before": 8.36,
+      "cqi_after": 7.482,
+      "delta_cqi": -0.878,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "3861",
+      "en": "Shaman King Tokubetsu Soushuuhen",
+      "cqi_before": 7.823,
+      "cqi_after": 6.981,
+      "delta_cqi": -0.842,
+      "obs_before": 0,
+      "obs_after": 0
+    },
+    {
+      "mal_id": "1880",
+      "en": "Midnight Eye Goku II",
+      "cqi_before": 7.01,
+      "cqi_after": 6.222,
+      "delta_cqi": -0.788,
+      "obs_before": 0,
+      "obs_after": 0
+    }
+  ]
+}

@@ -6,6 +6,7 @@ Writes public/data/spring_2027_radar.json.
 
 from __future__ import annotations
 
+import datetime
 import json
 import os
 import sys
@@ -166,6 +167,8 @@ def main() -> None:
     payload = {
         "season": "SPRING",
         "year": 2027,
+        "fetched_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": "AniList GraphQL",
         "count": len(rows),
         "items": rows,
     }

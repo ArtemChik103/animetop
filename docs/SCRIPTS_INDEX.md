@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **164** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **165** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (92)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (93)
 
 | Script | Purpose |
 | --- | --- |
@@ -64,6 +64,7 @@ Auto-generated index of **164** top-level Python scripts. Regenerate with `pytho
 | `fetch_mal_reviews_direct.py` | Polite, resumable direct fetcher for public MyAnimeList anime reviews. |
 | `fetch_ru_titles_cache.py` | Polite batch fetcher for canonical Russian anime titles from Shikimori REST API. |
 | `fetch_season_candidates.py` | Zero-touch seasonal candidate generator via AniList GraphQL. |
+| `fetch_spring_2027_radar.py` | Fetch Spring 2027 upcoming anime slate from live AniList GraphQL (read-only, single polite batch) |
 | `fetch_winter_2027_live.py` | Read-only live checkpoint collector for Winter 2027 (starts 2027-01-15). |
 | `fetch_winter_2027_radar.py` | Fetch Winter 2027 upcoming anime slate from live AniList GraphQL (read-only, polite single batch) |
 | `freeze_retro_2026_final.py` | Freeze the official End-of-Year 2026 Final Snapshot (`public/data/retro_2026_final_snapshot.json`) |
@@ -99,11 +100,12 @@ Auto-generated index of **164** top-level Python scripts. Regenerate with `pytho
 | `update_rank_snapshot.py` | Maintains data/rank_snapshot.json and emits public/data/rank_diff.json |
 | `verify_all_requirements.py` | — |
 
-## Audits, Reports & Charts (12)
+## Audits, Reports & Charts (13)
 
 | Script | Purpose |
 | --- | --- |
 | `audit_absa_inter_model.py` | Inter-model blind ABSA reliability audit: Qwen (balanced_v2) vs Gemini 3.5 Flash Lite. |
+| `audit_dedup_anime_bangumi.py` | Audit and deduplicate shared `bangumi_id` collisions in `data/bangumi_cache.json`. |
 | `audit_dedup_reading_bangumi.py` | Audit and deduplicate shared `bgm_id` collisions in `data/reading_raw_cache.json["bangumi"]`. |
 | `audit_mobile.py` | Headless Chrome mobile (390x844) layout & overflow audit against dist/. |
 | `audit_perf.py` | Performance & asset-weight audit against built Astro dist/ using headless Chrome. |
@@ -116,7 +118,7 @@ Auto-generated index of **164** top-level Python scripts. Regenerate with `pytho
 | `run_reading_bangumi_impact_audit.py` | Audit the real before-vs-after impact of merging +271 Bangumi ratings into Reading Edition |
 | `verify_winter_2027_readiness.py` | Pre-flight readiness guard for Winter 2027 (starts 2027-01-15) and Spring 2027 pre-registered baselines. |
 
-## Backfill, Scraping & LLM Pipelines (37)
+## Backfill, Scraping & LLM Pipelines (36)
 
 | Script | Purpose |
 | --- | --- |
@@ -148,7 +150,6 @@ Auto-generated index of **164** top-level Python scripts. Regenerate with `pytho
 | `fetch_reading_catalog.py` | Polite multi-platform fetcher & builder for Honest CQI — Reading Edition: |
 | `fetch_reading_mal_newest_capped.py` | Polite direct fetcher for MAL `sort=newest` reviews strictly on the capped (==20) |
 | `fetch_reading_reviews_anilist.py` | Polite AniList GraphQL review fetcher for Reading Edition (type: MANGA). |
-| `fetch_spring_2027_radar.py` | Fetch Spring 2027 upcoming anime slate from live AniList GraphQL (read-only, single polite batch) |
 | `fetch_summer_2027_radar.py` | Fetch Summer 2027 upcoming anime slate from live AniList GraphQL (read-only, single polite batch) |
 | `fetch_web_novels_shiki.py` | Augments Reading Edition with real novel / web-novel records from Shikimori /api/ranobe |
 | `fetch_year_candidates.py` | Reusable annual candidate pool fetcher via AniList GraphQL -> data/candidates/candidates_{year}_year.json. |

@@ -18,7 +18,8 @@ def test_reading_and_anime_bangumi_v152_coverage() -> None:
     assert man["multi_platform_titles"] >= 980
 
     bgm_anime = json.loads((ROOT / "data" / "bangumi_cache.json").read_text(encoding="utf-8"))
-    assert len(bgm_anime) >= 3340
+    # v1.64.0 removed 182 shared bangumi_id duplicates and recovered +48 unique IDs (3,336 unique entries)
+    assert len(bgm_anime) >= 3330
     assert (ROOT / "data" / "bangumi_cache.json").stat().st_size < 600_000
 
 

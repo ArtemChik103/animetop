@@ -121,21 +121,29 @@ def _fetch_detail_votes(detail_url: str, delay: float = DELAY_SECONDS) -> tuple[
     """Extracts exact mark count from Filmarks anime or movie detail page data-mark JSON."""
     if not detail_url or ("filmarks.com/animes/" not in detail_url and "filmarks.com/movies/" not in detail_url):
         return "SKIP", 0
+    detail_url = re.sub(r"/vod/?$", "", detail_url.rstrip("/"))
     st, body = _http_get_text(detail_url, delay=delay, timeout=12)
     if st != "OK":
         return st, 0
     if "cf-challenge" in body.lower() or "captcha" in body.lower():
         return "BLOCKED_CAPTCHA", 0
-    m = re.search(r'data-mark="([^"]+)"', body)
-    if m:
+    mid_m = re.search(r"/(?:movies|animes)/(\d+)", detail_url)
+    target_id = mid_m.group(1) if mid_m else ""
+    fallback_cnt = 0
+    for m in re.finditer(r'data-mark="([^"]+)"', body):
         try:
             payload = json.loads(_html.unescape(m.group(1)))
             cnt = int(payload.get("count") or 0)
-            if cnt > 0:
+            if cnt <= 0:
+                continue
+            item_id = str(payload.get("movie_id") or payload.get("anime_id") or payload.get("id") or "")
+            if target_id and item_id == target_id:
                 return "OK", cnt
+            if fallback_cnt == 0:
+                fallback_cnt = cnt
         except Exception:
             pass
-    return "OK", 0
+    return "OK", fallback_cnt
 
 
 def _search_filmarks(
@@ -229,7 +237,7 @@ def _search_filmarks(
         if conf > best_score and conf >= 90.0:
             best_score = conf
             raw_href = link_el.get("href") if link_el else ""
-            href = raw_href if isinstance(raw_href, str) else ""
+            href = re.sub(r"/vod/?$", "", (raw_href if isinstance(raw_href, str) else "").rstrip("/"))
             best_entry = {
                 "score": round(score, 2),
                 "votes": marks,

@@ -80,6 +80,7 @@ jobs:
       - name: Refresh Winter 2027 radar & evaluate frozen t0 vs v2_t0 if aired
         run: |
           python scripts/fetch_winter_2027_radar.py || true
+          python scripts/fetch_spring_2027_radar.py || true
           python scripts/fetch_fall_2027_radar.py || true
           python scripts/evaluate_winter_2027_predictions.py --checkpoint auto || true
 

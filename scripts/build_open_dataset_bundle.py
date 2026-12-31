@@ -47,6 +47,9 @@ ARTIFACTS = [
     ("dataset_changelog.json", "Structured dataset version delta metrics for Hugging Face & Zenodo releases"),
     ("rating_decay_oot_2022_2023.json", "Strict OOT extension of clean 2006-2019 Rating Decay Ridge weights on 2020-2023 cohorts"),
     ("reading_format_calibration_report.json", "Cross-format calibration & 2,000x bootstrap 95% CIs across 5 Reading Edition formats (JP/KR/CN)"),
+    ("bangumi_jp_impact_report.json", "Paired before-vs-after impact of v1.63.0 mega-hit Bangumi JP/CN and Filmarks movie recovery"),
+    ("anime_bangumi_dedup_report.json", "Deduplication audit of shared bangumi_id collisions in data/bangumi_cache.json (v1.64.0)"),
+    ("v164_audit_impact_report.json", "Paired before-vs-after impact of v1.64.0 dedup + Bangumi/Filmarks/AniDB backfill"),
 ]
 
 

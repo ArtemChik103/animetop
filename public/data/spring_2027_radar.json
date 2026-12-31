@@ -1,6 +1,8 @@
 {
   "season": "SPRING",
   "year": 2027,
+  "fetched_at": "2026-12-31T07:54:11Z",
+  "source": "AniList GraphQL",
   "count": 40,
   "items": [
     {
@@ -164,7 +166,7 @@
       "prequel": {
         "en": "Mobile Suit Gundam",
         "mal_id": 80,
-        "cqi_rank": 8.246,
+        "cqi_rank": 8.245,
         "mal_score": 7.79
       },
       "eb_expectation": 7.8,
@@ -367,7 +369,7 @@
           "name": "Keiichirou Oochi",
           "role": "Series Composition",
           "works": 9,
-          "avg_cqi": 7.93
+          "avg_cqi": 7.9
         }
       ],
       "prequel": null,
@@ -392,6 +394,31 @@
       "prequel": null,
       "eb_expectation": 7.7,
       "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213655-DVYMaIH4YtEV.jpg"
+    },
+    {
+      "anilist_id": 200927,
+      "mal_id": 62841,
+      "en": "The Apothecary Diaries Season 3 Cour 2",
+      "jp": "薬屋のひとりごと 第3期 第2クール",
+      "format": "TV",
+      "episodes": 12,
+      "popularity": 22323,
+      "genres": [
+        "Drama",
+        "Mystery"
+      ],
+      "studio": "OLM",
+      "studio_works": 68,
+      "studio_avg_cqi": 7.62,
+      "staff_hits": [],
+      "prequel": {
+        "en": "The Apothecary Diaries Season 3",
+        "mal_id": 61987,
+        "cqi_rank": 8.177,
+        "mal_score": 8.58
+      },
+      "eb_expectation": 7.68,
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200927-8YuuHUNauU45.jpg"
     },
     {
       "anilist_id": 184072,
@@ -450,7 +477,7 @@
       ],
       "studio": "TMS Entertainment",
       "studio_works": 102,
-      "studio_avg_cqi": 7.75,
+      "studio_avg_cqi": 7.76,
       "staff_hits": [],
       "prequel": {
         "en": "Aoashi Season 2",
@@ -495,31 +522,6 @@
       "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx98476-humj2ScdtAj3.jpg"
     },
     {
-      "anilist_id": 200927,
-      "mal_id": 62841,
-      "en": "The Apothecary Diaries Season 3 Cour 2",
-      "jp": "薬屋のひとりごと 第3期 第2クール",
-      "format": "TV",
-      "episodes": 12,
-      "popularity": 22323,
-      "genres": [
-        "Drama",
-        "Mystery"
-      ],
-      "studio": "OLM",
-      "studio_works": 68,
-      "studio_avg_cqi": 7.61,
-      "staff_hits": [],
-      "prequel": {
-        "en": "The Apothecary Diaries Season 3",
-        "mal_id": 61987,
-        "cqi_rank": 8.177,
-        "mal_score": 8.58
-      },
-      "eb_expectation": 7.67,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200927-8YuuHUNauU45.jpg"
-    },
-    {
       "anilist_id": 210945,
       "mal_id": 63958,
       "en": "Majo to Youhei",
@@ -533,13 +535,13 @@
       ],
       "studio": "8-bit",
       "studio_works": 22,
-      "studio_avg_cqi": 7.73,
+      "studio_avg_cqi": 7.74,
       "staff_hits": [
         {
           "name": "Daishirou Tanimura",
           "role": "Series Composition",
           "works": 6,
-          "avg_cqi": 8.12
+          "avg_cqi": 8.07
         },
         {
           "name": "Shingo Irie",
@@ -901,7 +903,7 @@
       ],
       "studio": "8-bit",
       "studio_works": 22,
-      "studio_avg_cqi": 7.73,
+      "studio_avg_cqi": 7.74,
       "staff_hits": [],
       "prequel": {
         "en": "That Time I Got Reincarnated as a Slime",
@@ -996,7 +998,7 @@
       ],
       "studio": "Studio Hibari",
       "studio_works": 10,
-      "studio_avg_cqi": 7.67,
+      "studio_avg_cqi": 7.68,
       "staff_hits": [],
       "prequel": null,
       "eb_expectation": 7.55,

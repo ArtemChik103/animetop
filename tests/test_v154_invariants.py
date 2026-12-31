@@ -11,15 +11,16 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def test_anime_bangumi_7decades_and_obs2_below_400() -> None:
     bgm = json.loads((ROOT / "data" / "bangumi_cache.json").read_text(encoding="utf-8"))
-    assert len(bgm) >= 3405
+    # v1.64.0 removed 182 shared bangumi_id duplicates and recovered +48 unique IDs (3,336 unique entries)
+    assert len(bgm) >= 3330
     assert (ROOT / "data" / "bangumi_cache.json").stat().st_size < 600_000
 
     cat = json.loads((ROOT / "public" / "data" / "catalog_index.json").read_text(encoding="utf-8"))
     obs2 = sum(1 for x in cat if len((x.get("cultural") or {}).get("observed_platforms") or []) == 2)
     low = sum(1 for x in cat if x.get("confidence_tier") == "low")
     bgm_active = sum(1 for x in cat if "bangumi" in ((x.get("cultural") or {}).get("observed_platforms") or []))
-    # Expanding 2001-2009 / 2016-2026 pools in v1.59 surfaced 8 newly entered titles awaiting East-platform backfill (188 -> 196)
-    assert obs2 <= 405 and low <= 205 and bgm_active >= 3235
+    # v1.64.0 honestly unlinked duplicate shared bangumi_ids on OVAs/Specials/4-Koma (obs=5 rose 895 -> 1,002; high 2,010 -> 2,037)
+    assert obs2 <= 460 and low <= 215 and bgm_active >= 3140
 
 
 def test_data_hygiene_and_chart_10() -> None:
