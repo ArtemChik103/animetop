@@ -1,0 +1,87 @@
+---
+import ew from '../../public/data/east_west_decade_shift.json';
+
+interface Props {
+  lang?: 'ru' | 'en';
+  basePrefix?: string;
+}
+
+const { lang = 'en', basePrefix = '' } = Astro.props;
+const isEn = lang === 'en';
+const shiftAll = ew.shift_2020s_vs_1990s_all;
+const shiftSa = ew.shift_2020s_vs_1990s_standalone;
+const shiftObs5 = ew.shift_2020s_vs_1990s_obs5;
+---
+
+<section class="space-y-4">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <p class="text-xs text-slate-300 max-w-3xl">
+      {isEn
+        ? `Across ${ew.total_titles_with_ew} anime with both East and West scores (2,000× bootstrap CIs), the mean (z_east − z_west) gap flipped from +${Number(ew.by_decade[0].all.mean).toFixed(3)} in the 1960s (${Number(ew.by_decade[0].east_higher_pct).toFixed(1)}% East higher) to ${Number(ew.by_decade[ew.by_decade.length - 1].all.mean).toFixed(3)} in the 2020s (${Number(ew.by_decade[ew.by_decade.length - 1].east_higher_pct).toFixed(1)}%). Shift 2020s−1990s: all=${Number(shiftAll.diff).toFixed(3)} [${Number(shiftAll.ci95[0]).toFixed(3)}, ${Number(shiftAll.ci95[1]).toFixed(3)}], standalone=${Number(shiftSa.diff).toFixed(3)}, obs=5=${Number(shiftObs5.diff).toFixed(3)}.`
+        : `По ${ew.total_titles_with_ew} тайтлам с оценками Востока и Запада (бутстрэп 2 000×) средний разрыв (z_east − z_west) развернулся с +${Number(ew.by_decade[0].all.mean).toFixed(3)} в 1960-х (Восток выше в ${Number(ew.by_decade[0].east_higher_pct).toFixed(1)}%) до ${Number(ew.by_decade[ew.by_decade.length - 1].all.mean).toFixed(3)} в 2020-х (${Number(ew.by_decade[ew.by_decade.length - 1].east_higher_pct).toFixed(1)}%). Сдвиг 2020s−1990s: все=${Number(shiftAll.diff).toFixed(3)} [${Number(shiftAll.ci95[0]).toFixed(3)}, ${Number(shiftAll.ci95[1]).toFixed(3)}], standalone=${Number(shiftSa.diff).toFixed(3)}, obs=5=${Number(shiftObs5.diff).toFixed(3)}.`}
+    </p>
+    <a
+      href={`${basePrefix}/api/v1/east-west-decade-shift.json`}
+      class="inline-flex items-center rounded-xl border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1.5 text-[11px] font-mono font-semibold text-cyan-300 transition"
+    >
+      JSON ↗
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/60">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+            <th class="py-2 px-3">{isEn ? 'Decade' : 'Десятилетие'}</th>
+            <th class="py-2 px-3 text-right">n</th>
+            <th class="py-2 px-3 text-right">{isEn ? 'All (95% CI)' : 'Все (95% CI)'}</th>
+            <th class="py-2 px-3 text-right">obs=5</th>
+            <th class="py-2 px-3 text-right">{isEn ? 'East ↑' : 'Вост. ↑'}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70 font-mono">
+          {(ew.by_decade || []).map((r: any) => (
+            <tr class="hover:bg-slate-900/60 transition">
+              <td class="py-1.5 px-3 font-sans font-bold text-white">{r.decade}</td>
+              <td class="py-1.5 px-3 text-right text-slate-300">{r.n}</td>
+              <td class={`py-1.5 px-3 text-right font-bold ${r.all.mean >= 0 ? 'text-emerald-400' : 'text-rose-300'}`}>
+                {r.all.mean >= 0 ? '+' : ''}{Number(r.all.mean).toFixed(3)}
+                <span class="block text-[9px] text-slate-400 font-normal">
+                  [{Number(r.all.ci95[0]).toFixed(3)}, {Number(r.all.ci95[1]).toFixed(3)}]
+                </span>
+              </td>
+              <td class="py-1.5 px-3 text-right text-slate-300">
+                {r.obs5.mean >= 0 ? '+' : ''}{Number(r.obs5.mean).toFixed(3)}
+              </td>
+              <td class="py-1.5 px-3 text-right text-cyan-300">{Number(r.east_higher_pct).toFixed(1)}%</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/60 self-start">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+            <th class="py-2 px-3">{isEn ? 'Core Genre' : 'Жанр'}</th>
+            <th class="py-2 px-3 text-right">1990s</th>
+            <th class="py-2 px-3 text-right">2020s</th>
+            <th class="py-2 px-3 text-right">Δ</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70 font-mono">
+          {(ew.genre_shifts_1990s_to_2020s || []).map((g: any) => (
+            <tr class="hover:bg-slate-900/60 transition">
+              <td class="py-2 px-3 font-sans font-bold text-white">{g.genre}</td>
+              <td class="py-2 px-3 text-right text-emerald-400">{g.mean_1990s >= 0 ? '+' : ''}{Number(g.mean_1990s).toFixed(2)}</td>
+              <td class="py-2 px-3 text-right text-rose-300">{g.mean_2020s >= 0 ? '+' : ''}{Number(g.mean_2020s).toFixed(2)}</td>
+              <td class="py-2 px-3 text-right font-bold text-cyan-300">{Number(g.shift_2020s_minus_1990s.diff).toFixed(2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

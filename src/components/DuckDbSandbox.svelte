@@ -166,6 +166,36 @@ HAVING COUNT(*) >= 4
 ORDER BY avg_delta DESC
 LIMIT 20;`,
     },
+    {
+      id: 'ew_flip_by_decade',
+      labelRu: 'Переворот Восток−Запад по эпохам',
+      labelEn: 'East−West Flip by Decade',
+      sql: `SELECT (FLOOR(year / 10) * 10)::INT || 's' AS decade,
+       COUNT(*) AS n,
+       ROUND(AVG(z_east - z_west), 3) AS mean_ew,
+       ROUND(AVG(CASE WHEN is_sequel = false THEN z_east - z_west END), 3) AS standalone_ew,
+       ROUND(100.0 * AVG(CASE WHEN z_east > z_west THEN 1.0 ELSE 0.0 END), 1) AS east_higher_pct
+FROM anime
+WHERE year >= 1960 AND z_east IS NOT NULL AND z_west IS NOT NULL
+GROUP BY 1
+ORDER BY 1 ASC;`,
+    },
+    {
+      id: 'genre_adaptation_delta',
+      labelRu: 'Δ экранизаций по жанрам',
+      labelEn: 'Adaptation Delta by Genre',
+      sql: `SELECT a.primary_genre AS genre,
+       COUNT(*) AS n_pairs,
+       ROUND(AVG(r.cqi_rank), 3) AS avg_src_cqi,
+       ROUND(AVG(a.cqi_rank), 3) AS avg_anime_cqi,
+       ROUND(AVG(a.cqi_rank - r.cqi_rank), 3) AS mean_delta
+FROM reading r
+JOIN anime a ON CAST(r.anime_mal_id AS VARCHAR) = CAST(a.mal_id AS VARCHAR)
+WHERE r.anime_mal_id IS NOT NULL AND a.primary_genre IS NOT NULL AND a.primary_genre != ''
+GROUP BY 1
+HAVING COUNT(*) >= 6
+ORDER BY mean_delta DESC;`,
+    },
   ];
 
   let status = $state('idle'); // 'idle' | 'loading' | 'ready' | 'error'

@@ -64,6 +64,8 @@ ARTIFACTS = [
     ("v171_audit_impact_report.json", "Paired before-vs-after impact of v1.71.0 Bangumi mismatch repairs, blockbuster recovery, and 0M ABSA sweep"),
     ("east_west_decade_shift.json", "60-year East-West cultural Z-gap reversal audit (1960s-2020s) with standalone, sequel, obs=5, and genre controls"),
     ("v172_audit_impact_report.json", "Paired before-vs-after impact of v1.72.0 Bangumi blockbuster wave, 1M ABSA closure, and East-West decade shift audit"),
+    ("east_west_absa_drivers.json", "Blind 5D ABSA Ridge drivers of the East-West cultural Z-gap across eras (1960s-2020s, 2000x bootstrap CIs)"),
+    ("v173_audit_impact_report.json", "Paired before-vs-after impact of v1.73.0 Filmarks/Bangumi/ABSA backfills and East-West ABSA drivers audit"),
 ]
 
 

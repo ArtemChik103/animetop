@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **188** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **192** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (101)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (102)
 
 | Script | Purpose |
 | --- | --- |
@@ -31,6 +31,7 @@ Auto-generated index of **188** top-level Python scripts. Regenerate with `pytho
 | `build_dataset_changelog.py` | Generate structured dataset changelog (`public/data/dataset_changelog.json` and `docs/DATASET_CHANGELOG.md`) |
 | `build_decade_inflation_report.py` | Compute decade-level score inflation across MAL, AniList, Bangumi, AniDB, Filmarks vs Honest CQI. |
 | `build_disagreement_explorer_data.py` | Build compact JSON payload for lazy-loaded DisagreementExplorer.svelte (cuts ~1.29 MB inline HTML from /lab/). |
+| `build_east_west_absa_drivers.py` | Build East-West ABSA drivers by era audit (v1.73.0). |
 | `build_east_west_decade_shift.py` | East-West Cultural Gap Decade-Shift Audit (`public/data/east_west_decade_shift.json`). |
 | `build_franchise_sequel_decay_report.py` | Build Within-Franchise Sequel Decay Report (1960-2026) from strictly observed catalog data. |
 | `build_genre_adaptation_matrix.py` | Genre & Source-Category Adaptation Matrix (`public/data/genre_adaptation_matrix.json`). |
@@ -166,7 +167,7 @@ Auto-generated index of **188** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (39)
+## Build, Packaging, Export & Utilities (42)
 
 | Script | Purpose |
 | --- | --- |
@@ -191,6 +192,8 @@ Auto-generated index of **188** top-level Python scripts. Regenerate with `pytho
 | `build_v171_impact_report.py` | Build paired before-vs-after audit impact report for v1.71.0. |
 | `build_v172_chart27.py` | Generate Chart 27 (`docs/release_v140/27_v172_east_west_decade_flip.png`): |
 | `build_v172_impact_report.py` | Build paired before-vs-after audit impact report for v1.72.0. |
+| `build_v173_chart28.py` | Build Chart 28: East-West ABSA 5D drivers by era (v1.73.0). |
+| `build_v173_impact_report.py` | Build paired before-vs-after audit impact report for v1.73.0. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |
 | `extend_all_time_pool.py` | Extends data/candidates/candidates_all_time.json beyond 410 entries (toward 550+ verified |
@@ -206,6 +209,7 @@ Auto-generated index of **188** top-level Python scripts. Regenerate with `pytho
 | `recover_reading_1m_absa.py` | Targeted recovery pass for Reading Edition entries where absa_active_models == 1 |
 | `refresh_fall_2026_metadata.py` | Polite AniList metadata refresher for the active Fall 2026 season (and 2026 carryovers). |
 | `release_charts_common.py` | Shared canvas and font helpers for AnimeTop release PNG charts. |
+| `release_charts_part2.py` | Charts 12-20 extracted from generate_release_charts.py (v1.73.0 refactor). |
 | `resolve_all_posters.py` | — |
 | `resolve_missing_data_anilist.py` | Fetches authentic 2026 seasonal anime catalogs and resolves all missing posters |
 | `slim_unused_posters.py` | Reports (and optionally archives) unreferenced candidate poster JPGs in public/posters/. |

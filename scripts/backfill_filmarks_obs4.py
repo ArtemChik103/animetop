@@ -127,6 +127,7 @@ def main() -> None:
     ap.add_argument("--delay", type=float, default=1.0)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--all-missing", action="store_true", help="Target all titles missing Filmarks (not only obs=4)")
+    ap.add_argument("--only-uncached", action="store_true", help="Restrict to titles not yet present in filmarks_cache.json")
     ap.add_argument("--year-min", type=int, default=0)
     ap.add_argument("--year-max", type=int, default=0)
     ap.add_argument("--report-path", type=str, default=str(REPORT_PATH))
@@ -143,6 +144,8 @@ def main() -> None:
     def _keep(x: Dict[str, Any]) -> bool:
         obs = (x.get("cultural") or {}).get("observed_platforms") or []
         if "filmarks" in obs:
+            return False
+        if args.only_uncached and str(x.get("mal_id")) in fm:
             return False
         if not args.all_missing and len(obs) != 4:
             return False

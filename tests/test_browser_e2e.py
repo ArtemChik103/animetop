@@ -395,12 +395,17 @@ def test_e2e_mobile_viewport_390x844(static_site_url):
     """Verify zero horizontal overflow and responsive navigation/modals on a 390x844 mobile viewport."""
     console_errors = []
     page_errors = []
+    failed_requests = []
 
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome", headless=True)
         page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
         page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
         page.on("pageerror", lambda err: page_errors.append(str(err)))
+        page.on(
+            "requestfailed",
+            lambda req: failed_requests.append(f"{req.url} -> {req.failure}"),
+        )
 
         for route in ("", "catalog/", "insights/", "versus/?a=820&b=5114"):
             page.goto(f"{static_site_url}{route}", wait_until="networkidle")
@@ -414,5 +419,7 @@ def test_e2e_mobile_viewport_390x844(static_site_url):
         page.keyboard.press("Escape")
         browser.close()
 
-    assert console_errors == [], f"Unexpected mobile console errors: {console_errors}"
+    assert console_errors == [], (
+        f"Unexpected mobile console errors: {console_errors}; failed_requests={failed_requests}"
+    )
     assert page_errors == [], f"Unexpected mobile page errors: {page_errors}"

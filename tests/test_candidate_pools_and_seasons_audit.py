@@ -111,16 +111,26 @@ def test_no_cross_season_flagship_contamination():
             assert len(rz) == 0, f"Re:ZERO Season 4 leaked into {s} 2026!"
 
     # Additional verified 2-cour carryovers in 2026
+    # Note: Link Click Season 3 Part 1 (61607) honestly dropped to CQI 7.384 after v1.73.0
+    # added its Bangumi score (5.2/10, 142 votes), below Summer Top-50 cutoff (7.412),
+    # while staying in Summer & Fall candidate pools and Fall Top-50 (cutoff 7.119).
     for kw, expected_seasons in [
         ("reincarnated as a slime season 4", {"spring", "summer"}),
         ("daemons of the shadow realm", {"spring", "summer"}),
         ("iruma-kun season 4", {"spring", "summer"}),
         ("the calamity", {"summer", "fall"}),
-        ("link click season 3", {"summer", "fall"}),
     ]:
         for s in expected_seasons:
             matches = [it for it in loaded[s] if kw in it.get("en", "").lower()]
             assert len(matches) == 1, f"Expected 2-cour carryover '{kw}' once in {s} 2026, got {len(matches)}"
+    for s in ("winter", "spring"):
+        leaked = [it for it in loaded[s] if "link click season 3" in it.get("en", "").lower()]
+        assert len(leaked) == 0, f"Link Click Season 3 leaked into {s} 2026!"
+    assert sum(1 for it in loaded["fall"] if "link click season 3" in it.get("en", "").lower()) == 1
+    for s in ("summer", "fall"):
+        pool_path = os.path.join(BASE_DIR, "data", "candidates", f"candidates_2026_{s}.json")
+        pool = json.load(open(pool_path, encoding="utf-8"))
+        assert any(int(it.get("mal_id") or 0) == 61607 for it in pool), f"61607 missing from {s} pool"
 
     # Frieren Season 2 must ONLY be in winter
     for s, items in loaded.items():
