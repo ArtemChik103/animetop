@@ -42,7 +42,7 @@ test('v1.33.0 adds /movers/ digest, API v1 mirrors, honest absa_active_models, a
   assert.match(fs.readFileSync(path.join(ROOT, 'src/components/Navbar.svelte'), 'utf-8'), /\/movers\//);
   const sitemapSrc = fs.readFileSync(path.join(ROOT, 'src/pages/sitemap.xml.ts'), 'utf-8');
   assert.match(sitemapSrc, /\/movers\//);
-  const astroCfg = fs.readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf-8');
+  const astroCfg = fs.readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf-8') + '\n' + fs.readFileSync(path.join(ROOT, 'scripts/api_v1_manifest.mjs'), 'utf-8');
   assert.match(astroCfg, /reading-reaction-weights\.json/);
   assert.match(astroCfg, /reading-mal-sort-bias\.json/);
 

@@ -1,6 +1,6 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **214** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **215** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
 ## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (111)
 
@@ -177,7 +177,7 @@ Auto-generated index of **214** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (54)
+## Build, Packaging, Export & Utilities (55)
 
 | Script | Purpose |
 | --- | --- |
@@ -215,6 +215,7 @@ Auto-generated index of **214** top-level Python scripts. Regenerate with `pytho
 | `build_v177_chart32.py` | Build Chart 32: v2.0 Shadow rev_adj Gate, Studio/Length Controls, Adaptation Gap & obs_gain Natural Experiment |
 | `build_v178_chart33.py` | Build Chart 33: Platform Composition Decomposition, OLM/TMS LOFO & v2.0 Shadow Churn (v1.78.0). |
 | `build_v179_chart34.py` | Build Chart 34: Bangumi Missingness Taxonomy, Reading Platform Composition & newest-vs-helpful Gradient (v1.79 |
+| `build_v180_chart35.py` | Build Chart 35: Powered 3-5y sort=newest Check, v1.80 Verified Bangumi Recovery & v1.75-v1.80 Arc Summary. |
 | `candidate_pool_queries.py` | AniList GraphQL query strings and retry helper extracted from fetch_and_build_candidate_pools.py. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |

@@ -42,8 +42,9 @@ def test_v178_extension_tables_synced_and_api_mirrors() -> None:
     )
     assert res.returncode == 0, res.stderr or res.stdout
 
-    astro = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
-    assert astro.count("\n") < 640
+    astro_only = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro = astro_only + "\n" + (ROOT / "scripts" / "api_v1_manifest.mjs").read_text(encoding="utf-8")
+    assert astro_only.count("\n") < 640
     for fn in (
         "platform_composition_audit.json",
         "studio_olm_lofo_audit.json",

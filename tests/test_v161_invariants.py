@@ -32,7 +32,7 @@ def test_v161_parallel_split_api_bundle_and_extension() -> None:
     dhm = json.loads((ROOT / "public" / "data" / "data_health_matrix.json").read_text(encoding="utf-8"))
     assert dhm["modern_under_3x_count"] == 0
 
-    astro_cfg = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro_cfg = (ROOT / "astro.config.mjs").read_text(encoding="utf-8") + "\n" + (ROOT / "scripts" / "api_v1_manifest.mjs").read_text(encoding="utf-8")
     for ep in (
         "rating-decay-oot-2022-2023.json",
         "reading-format-calibration.json",

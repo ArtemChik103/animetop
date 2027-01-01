@@ -42,11 +42,12 @@ def test_v168_bias_audit_chart23_and_ui_diff() -> None:
 
 def test_v168_api_emitter_minified_notebooks_and_bundle() -> None:
     assert (ROOT / "scripts" / "emit_api_v1.mjs").exists()
-    astro = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro_only = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro = astro_only + "\n" + (ROOT / "scripts" / "api_v1_manifest.mjs").read_text(encoding="utf-8")
     assert "emitApiV1" in astro
     assert "missing-platform-bias.json" in astro
     assert "v168-audit-impact.json" in astro
-    assert astro.count("\n") < 640
+    assert astro_only.count("\n") < 640
 
     for fn in (
         "studio_genre_specialization.json",

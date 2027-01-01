@@ -19,7 +19,7 @@ test('v1.53.0: Ext v2.18.0 ZH +0.555, CI workflow sync, reading-bangumi-impact A
   assert.match(wf, /freeze_retro_2026_final\.py/);
   assert.match(wf, /build_year_2026_summary\.py/);
 
-  const astroCfg = fs.readFileSync('astro.config.mjs', 'utf-8');
+  const astroCfg = fs.readFileSync('astro.config.mjs', 'utf-8') + '\n' + fs.readFileSync('scripts/api_v1_manifest.mjs', 'utf-8');
   assert.match(astroCfg, /reading-bangumi-impact\.json/);
 
   const adp = fs.readFileSync('src/components/AnimeDetailPage.astro', 'utf-8');

@@ -42,10 +42,11 @@ def test_v174_ui_presets_ext_and_refactor() -> None:
 
 
 def test_v174_api_workflow_bundle_and_notebooks() -> None:
-    astro = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro_only = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro = astro_only + "\n" + (ROOT / "scripts" / "api_v1_manifest.mjs").read_text(encoding="utf-8")
     assert "reading-status-and-decade-shift.json" in astro
     assert "v174-audit-impact.json" in astro
-    assert astro.count("\n") < 680
+    assert astro_only.count("\n") < 680
 
     wf = (ROOT / ".github" / "workflows" / "refresh-data.yml").read_text(encoding="utf-8")
     assert "build_reading_status_and_decade_shift.py" in wf

@@ -2,6 +2,21 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.80.0] — 2027-01-02 (Powered 3–5y sort=newest Check, Disjoint Overlap Fix, +9/+5 Verified Bangumi Matches, api_v1_manifest Split, Story Chapter 05 & Chart 35)
+
+### Powered `sort=newest` Review Check & Self-Overlap Bug Fix (`scripts/audits/rev_newest_cause.py`)
+- **`3–5y (2022–2024)` Sample Nearly Tripled (`n: 13 → 37`, total `920 → 944`):** Fetched `sort=newest` (1 page, `+490` MAL reviews across `25/25` titles) and mirrored all `24` `len==20` keys into `data/mal_reviews_newest_cache.json.gz` (`1,027 → 1,051`; raw `jikan_reviews_supplement.json` cleanly removed). Pooled `3–5y` `newest − MAL` drops to **`−0.799★ [−1.047, −0.547]`** (original `n=13`: `−0.473★`; targeted top-`|rev_adj|` `n=24`: `−0.975★`, e.g. *Solo Leveling* `−2.62★`, *Re:ZERO S3* `−2.66★`).
+- **Disjoint-Username `newest − helpful` Fix:** Removed the `helpful_count >= 5` self-overlap fallback inside `rev_newest_cause.py` that recycled contrarian rants from `sort=newest` itself (which falsely spiked `3–5y` to `+1.363★`). Under strict disjoint usernames, `3–5y` shifts to **`−0.231★` (`h_n=5`)**, `6–10y` **`+0.038★` (`h_n=118`)**, `11–15y` **`−0.084★` (`h_n=205`)**, and `16+y` **`−0.383★` (`h_n=490`)**.
+
+### Verified Bangumi Closure (`+9` Anime, `+5` Reading — Zero Duplicates)
+- **Anime (`bangumi_cache.json`: `3,583 → 3,592` unique; active `3,342 → 3,351`):** Manually verified type, year, episode count, and uniqueness before adding `37936` (*Fog Hill of Five Elements*, `305515`), `60108` (*One Piece Log: Fish-Man Island Saga*, `518603`), `50672` (*Sasaki and Miyano OVA*, `366566`), `27947` (*Lupin the 3rd Part IV*, `115661`), `27663` (*Baby Steps 2*, `113906`), `137` (*Hunter x Hunter: Yorknew City*, `10356`), `2355` (*Devilman: The Demon Bird*, `24154`), `1316` (*Idaten Jump*, `47534`), and `5306` (*Tales of Symphonia: Tethe'alla Arc*, `4480`). Rejected `10370` (*Metal Fury* 2011 vs *Baku* 2010 mismatch). Rebuilt all `83` collections (`unk_studios=0`, `no_ru=0`, `miss_pc=0`, `miss_wl_en=0`, `obs=4: 1,266 → 1,275`, `obs=3: 977 → 968`, `high: 2,161 → 2,165`, missing Bangumi `496 → 487`, true unmatched `69 → 60`).
+- **Reading Edition (`902/1,024` Bangumi, `+5`):** Added verified `bgm_id` entries for *JoJo* Parts `3` (`52967`), `4` (`52968`), `5` (`52969`), `9` (`347031`), and *Killing Slimes for 300 Years* light novel (`208489`, rejecting manga `218425`). Rejected *Umineko EP1* manga collision (`92958`), *NieR* guidebooks, and *JoJo Part 1/2* mismatch; skipped ambiguous *Steins;Gate* combined novel (`40575`).
+
+### Architecture, Story Arc Wrap-Up & Readiness Guards
+- **Extracted `scripts/api_v1_manifest.mjs` (`astro.config.mjs`: `623 → 206` lines):** Moved `indexEndpoints`, `apiMirrorPairs`, `openapiPaths`, and `summaryLinks` into a single declarative module and updated all referencing tests while keeping the `<640`-line guard strictly on `astro.config.mjs`. Converted `appCollectionLoader.js` helpers to `async function` (`pnpm run check`: `0 errors, 0 warnings, 0 hints`).
+- **Chart `35`, Story Chapter `05` & Dynamic Lab Header:** Added visually verified `docs/release_v140/35_v180_newest_cause_powered_and_arc_summary.png`, mounted Chapter `05` (`#arc-summary`) in `src/components/StoryPage.astro` (EN & RU, linking `docs/V2_SPEC_RFC.md` and `/lab/#v179-audits`), and replaced hardcoded `496` in `V179SciencePanel.astro` with live `{bt.missing_bangumi_total}`.
+- **Readiness & Bundle:** Expanded `scripts/verify_winter_2027_readiness.py` to enforce `astro.config.mjs < 640` and `sync_ext_offline_tables.py --check`. Refreshed `v1.76`–`v1.79` audits, published `v180_audit_impact_report.json` (`/api/v1/v180-audit-impact.json`), executed both notebooks through `v1.80`, and expanded `dist_dataset/` to **`76` resources (`6.12 MB`)**. Frozen `v1.x` formula and all `9` baseline files remain untouched (`Winter 2027 T−6d`).
+
 ## [v1.79.0] — 2027-01-02 (Bangumi 496 Missingness Taxonomy, Reading Composition, newest-vs-helpful Cause, Chart 34, eastern_combo UI/Ext v2.28.0, +3 DuckDB, +2 MCP & Rehearsal)
 
 ### Scientific Audits & Chart `34` (`scripts/build_v179_audits.py`)

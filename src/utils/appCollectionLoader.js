@@ -8,13 +8,11 @@
  * @param {string} fullUrl
  * @returns {Promise<Array<any>>}
  */
-export function fetchLiteOrFullCollection(liteUrl, fullUrl) {
-  return fetch(liteUrl)
-    .then((res) => (res.ok ? res : fetch(fullUrl)))
-    .then((res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    });
+export async function fetchLiteOrFullCollection(liteUrl, fullUrl) {
+  const res = await fetch(liteUrl);
+  const finalRes = res.ok ? res : await fetch(fullUrl);
+  if (!finalRes.ok) throw new Error(`HTTP ${finalRes.status}`);
+  return finalRes.json();
 }
 
 /**
@@ -23,8 +21,11 @@ export function fetchLiteOrFullCollection(liteUrl, fullUrl) {
  * @param {string} mid
  * @returns {Promise<any>}
  */
-export function fetchAnimeDetailJson(basePrefix, mid) {
-  return fetch(`${basePrefix}/api/v1/anime/${mid}.json`)
-    .then((r) => (r.ok ? r.json() : null))
-    .catch(() => null);
+export async function fetchAnimeDetailJson(basePrefix, mid) {
+  try {
+    const r = await fetch(`${basePrefix}/api/v1/anime/${mid}.json`);
+    return r.ok ? await r.json() : null;
+  } catch {
+    return null;
+  }
 }

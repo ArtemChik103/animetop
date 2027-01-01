@@ -47,7 +47,7 @@ test('v1.26.0 scripts, components, routes, and EB paradox/retro reports exist', 
 test('v1.26.0 fixes reading badge interpolation, wires Top Movers, dist slim, and Ext v2.4.0', () => {
   const rd = fs.readFileSync(path.join(ROOT, 'src/components/ReadingDetailPage.astro'), 'utf-8');
   assert.ok(!rd.includes('px-2.5 py-0.5 {item.confidence_tier'), 'Uninterpolated class in ReadingDetailPage.astro');
-  const astroCfg = fs.readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf-8');
+  const astroCfg = fs.readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf-8') + '\n' + fs.readFileSync(path.join(ROOT, 'scripts/api_v1_manifest.mjs'), 'utf-8');
   assert.match(astroCfg, /retro-2026\.json/);
   assert.match(astroCfg, /winter-2027-lookup\.json/);
   assert.match(astroCfg, /reading-creators\.json/);

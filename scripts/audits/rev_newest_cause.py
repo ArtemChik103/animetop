@@ -48,13 +48,13 @@ def build_rev_newest_vs_suggested(catalog: List[Dict[str, Any]]) -> Dict[str, An
         if len(n_scores) < 3:
             continue
         s_revs = supp.get(mid) or []
-        # Helpful/suggested subset = reviews NOT in newest set or with helpful_count >= 5
+        # Strictly disjoint helpful/suggested subset: exclude ALL usernames in n_revs (zero self-overlap)
         n_users = {str(r.get("username") or "") for r in n_revs}
         h_scores = [
             float(r["score"]) for r in s_revs
             if r.get("score") is not None
             and 1 <= float(r["score"]) <= 10
-            and (str(r.get("username") or "") not in n_users or int(r.get("helpful_count") or 0) >= 5)
+            and str(r.get("username") or "") not in n_users
         ]
         if len(h_scores) < 3:
             # Fallback: all reviews inside newest vs MAL headline score (pure recency gap!)

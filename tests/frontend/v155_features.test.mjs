@@ -26,7 +26,7 @@ test('v1.55.0: DuckDB-WASM sandbox, V155SciencePanels, API v1 mirrors, charts 11
   assert.match(ins, /V155SciencePanels/);
   assert.match(ins, /reading_vs_anime_inflation_report\.json/);
 
-  const astro = fs.readFileSync('astro.config.mjs', 'utf-8');
+  const astro = fs.readFileSync('astro.config.mjs', 'utf-8') + '\n' + fs.readFileSync('scripts/api_v1_manifest.mjs', 'utf-8');
   assert.match(astro, /reading-vs-anime-inflation\.json/);
   assert.match(astro, /studio-genre-specialization\.json/);
   assert.match(astro, /most-divisive\.json/);

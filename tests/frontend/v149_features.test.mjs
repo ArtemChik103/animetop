@@ -20,7 +20,7 @@ test('v1.49.0: reading_text sidecar merge, ZH chip, Lab within-title card, API m
   assert.match(lab, /bangumi-zh-audit/);
   assert.match(lab, /within_title_shift_bgm_minus_mal_al/);
 
-  const astroCfg = fs.readFileSync('astro.config.mjs', 'utf-8');
+  const astroCfg = fs.readFileSync('astro.config.mjs', 'utf-8') + '\n' + fs.readFileSync('scripts/api_v1_manifest.mjs', 'utf-8');
   assert.match(astroCfg, /reading-bangumi-within-title\.json/);
 
   const wf = fs.readFileSync('.github/workflows/refresh-data.yml', 'utf-8');

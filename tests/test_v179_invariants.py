@@ -38,8 +38,9 @@ def test_v179_mcp_extension_refactors_and_mirrors() -> None:
     pl = mcp.explain_missing_platforms("11741")
     assert pl["bangumi_verified_merged"] is True
 
-    astro = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
-    assert astro.count("\n") < 640
+    astro_only = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro = astro_only + "\n" + (ROOT / "scripts" / "api_v1_manifest.mjs").read_text(encoding="utf-8")
+    assert astro_only.count("\n") < 640
     for fn in (
         "bangumi_missingness_taxonomy.json",
         "reading_platform_composition.json",

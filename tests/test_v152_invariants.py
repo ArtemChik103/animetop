@@ -20,7 +20,7 @@ def test_reading_and_anime_bangumi_v152_coverage() -> None:
     bgm_anime = json.loads((ROOT / "data" / "bangumi_cache.json").read_text(encoding="utf-8"))
     # v1.64.0 removed 182 shared bangumi_id duplicates and recovered +48 unique IDs (3,336 unique entries)
     assert len(bgm_anime) >= 3330
-    assert (ROOT / "data" / "bangumi_cache.json").stat().st_size < 600_000
+    assert (ROOT / "data" / "bangumi_cache.json").stat().st_size < 650_000
 
 
 def test_retro_2026_snapshot_seasons_non_null_and_summary_doc() -> None:

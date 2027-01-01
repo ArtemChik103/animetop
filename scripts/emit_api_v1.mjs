@@ -1,7 +1,7 @@
 /**
  * Static JSON API v1, SVG badge, lookup, OpenAPI 3.1.0, and summary.json emitter.
  * Extracted from astro.config.mjs so the Astro config remains declarative and readable.
- * The declarative endpoint registry arrays stay in astro.config.mjs as the single source of truth.
+ * The declarative endpoint registry arrays live in scripts/api_v1_manifest.mjs as the single source of truth.
  */
 
 import fs from 'node:fs';

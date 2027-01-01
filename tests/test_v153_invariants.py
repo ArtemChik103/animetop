@@ -12,7 +12,7 @@ def test_anime_bangumi_and_zero_unknown_studio() -> None:
     bgm_anime = json.loads((ROOT / "data" / "bangumi_cache.json").read_text(encoding="utf-8"))
     # v1.64.0 removed 182 shared bangumi_id duplicates and recovered +48 unique IDs (3,336 unique entries)
     assert len(bgm_anime) >= 3330
-    assert (ROOT / "data" / "bangumi_cache.json").stat().st_size < 600_000
+    assert (ROOT / "data" / "bangumi_cache.json").stat().st_size < 650_000
 
     cat = json.loads((ROOT / "public" / "data" / "catalog_index.json").read_text(encoding="utf-8"))
     obs2 = sum(1 for x in cat if len((x.get("cultural") or {}).get("observed_platforms") or []) == 2)

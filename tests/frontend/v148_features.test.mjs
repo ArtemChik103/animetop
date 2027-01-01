@@ -7,7 +7,7 @@ test('v1.48.0: ReadingDetailPage shows Bangumi ZH badge, API mirrors v1.48 repor
   assert.match(rd, /absa_review_source/);
   assert.match(rd, /Bangumi comments/);
 
-  const astroCfg = fs.readFileSync('astro.config.mjs', 'utf-8');
+  const astroCfg = fs.readFileSync('astro.config.mjs', 'utf-8') + '\n' + fs.readFileSync('scripts/api_v1_manifest.mjs', 'utf-8');
   assert.match(astroCfg, /adaptation-2027-eval\.json/);
   assert.match(astroCfg, /reading-bangumi-absa-audit\.json/);
 

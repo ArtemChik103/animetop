@@ -58,10 +58,11 @@ def test_v170_extension_refactor_notebooks_and_bundle() -> None:
     assert (ROOT / "scripts" / "release_charts_common.py").exists()
     assert "from release_charts_common import" in (ROOT / "scripts" / "generate_release_charts.py").read_text(encoding="utf-8")
 
-    astro = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro_only = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro = astro_only + "\n" + (ROOT / "scripts" / "api_v1_manifest.mjs").read_text(encoding="utf-8")
     assert "studio-source-selection-bias.json" in astro
     assert "v170-audit-impact.json" in astro
-    assert astro.count("\n") < 640
+    assert astro_only.count("\n") < 640
 
     bundle = (ROOT / "scripts" / "build_open_dataset_bundle.py").read_text(encoding="utf-8")
     assert "studio_source_selection_bias.json" in bundle

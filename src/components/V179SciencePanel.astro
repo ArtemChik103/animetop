@@ -20,7 +20,7 @@ const pe = rc.platform_presence_hc3;
     <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2">
         <h3 class="text-sm font-black text-white">
-          {isEn ? `1. 496 Missing Bangumi (${bt.structural_share_pct}% Structural)` : `1. Таксономия 496 пропусков Bangumi (${bt.structural_share_pct}% структурных)`}
+          {isEn ? `1. ${bt.missing_bangumi_total} Missing Bangumi (${bt.structural_share_pct}% Structural)` : `1. Таксономия ${bt.missing_bangumi_total} пропусков Bangumi (${bt.structural_share_pct}% структурных)`}
         </h3>
         <a href={`${cleanBase}/api/v1/bangumi-missingness-taxonomy.json`} class="text-[11px] font-mono text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
       </div>

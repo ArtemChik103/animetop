@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -128,16 +129,33 @@ def rehearse_week2_isolated() -> Dict[str, Any]:
     return {"t0": m_t0, "v2_t0": m_v2, "leader": leader}
 
 
+def verify_repo_guards() -> Dict[str, Any]:
+    astro_path = BASE_DIR / "astro.config.mjs"
+    astro_lines = astro_path.read_text(encoding="utf-8").count("\n")
+    assert astro_lines < 640, f"astro.config.mjs exceeded 640 lines ({astro_lines})"
+    res = subprocess.run(
+        [sys.executable, str(BASE_DIR / "scripts" / "sync_ext_offline_tables.py"), "--check"],
+        cwd=str(BASE_DIR),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res.returncode == 0, f"sync_ext_offline_tables.py --check failed: {res.stdout}\n{res.stderr}"
+    return {"astro_config_lines": astro_lines, "ext_offline_tables_synced": True}
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     hashes = verify_frozen_baselines()
     ics_n = verify_ics(BASE_DIR / "dist" / "winter-2027.ics")
     reh = rehearse_week2_isolated()
+    guards = verify_repo_guards()
     print("[OK] Winter/Spring 2027 readiness check PASSED:")
     for k, v in hashes.items():
         print(f"  {k:12s}: OK ({v['sha256'][:12]}…, {v['bytes']} B)")
     print(f"  ICS events  : {ics_n} (dist/winter-2027.ics)")
+    print(f"  Repo guards : astro.config.mjs={guards['astro_config_lines']}L (<640), ext offline tables synced=OK")
     print(f"  Week2 dry   : t0 RMSE={reh['t0']['rmse']} ρ={reh['t0']['spearman_rho']} τ={reh['t0']['kendall_tau']} vs v2_t0 RMSE={reh['v2_t0']['rmse']} ρ={reh['v2_t0']['spearman_rho']} τ={reh['v2_t0']['kendall_tau']} (leader={reh['leader']})")
 
 

@@ -15,7 +15,7 @@ test('v1.56.0: Length & Format panel, Reading-vs-Anime SVG, DuckDB share/Markdow
   assert.match(panels, /animeBgmPts/);
   assert.match(panels, /readBgmPts/);
 
-  const astro = fs.readFileSync('astro.config.mjs', 'utf-8');
+  const astro = fs.readFileSync('astro.config.mjs', 'utf-8') + '\n' + fs.readFileSync('scripts/api_v1_manifest.mjs', 'utf-8');
   const optAssets = fs.readFileSync('scripts/optimize_dist_assets.mjs', 'utf-8');
   assert.match(astro, /length-format\.json/);
   assert.match(astro, /externalizeAstroIslandRuntime/);

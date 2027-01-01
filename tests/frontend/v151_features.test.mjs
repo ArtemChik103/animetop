@@ -11,7 +11,7 @@ test('v1.51.0: Release Open Dataset workflow, Kruskal-Wallis in Lab UI, retro-20
   assert.match(lab, /kruskal_wallis_by_category/);
   assert.match(lab, /Kruskal–Wallis/);
 
-  const astroCfg = fs.readFileSync('astro.config.mjs', 'utf-8');
+  const astroCfg = fs.readFileSync('astro.config.mjs', 'utf-8') + '\n' + fs.readFileSync('scripts/api_v1_manifest.mjs', 'utf-8');
   assert.match(astroCfg, /retro-2026-final\.json/);
 
   const bundle = fs.readFileSync('scripts/build_open_dataset_bundle.py', 'utf-8');

@@ -35,7 +35,7 @@ test('v1.25.0 UI wiring, OpenAPI endpoints, and PR Winter 2027 summary', () => {
   const api = fs.readFileSync(path.join(ROOT, 'src/components/ApiExplorer.svelte'), 'utf-8');
   assert.match(api, /adaptation-paradox\.json/);
   assert.match(api, /reading-lite\.json/);
-  const cfg = fs.readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf-8');
+  const cfg = fs.readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf-8') + '\n' + fs.readFileSync(path.join(ROOT, 'scripts/api_v1_manifest.mjs'), 'utf-8');
   assert.match(cfg, /\/api\/v1\/reading-lite\.json/);
   assert.match(cfg, /\/api\/v1\/adaptation-paradox\.json/);
   const pr = fs.readFileSync(path.join(ROOT, 'scripts/generate_pr_summary.py'), 'utf-8');

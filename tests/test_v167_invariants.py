@@ -65,7 +65,7 @@ def test_v167_hygiene_extension_chart22_and_bundle() -> None:
     assert ver_parts >= (2, 23, 0)
     assert not re.search(r"\.(innerHTML|outerHTML|insertAdjacentHTML)\b", (ROOT / "extension" / "content.js").read_text(encoding="utf-8"))
 
-    astro = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro = (ROOT / "astro.config.mjs").read_text(encoding="utf-8") + "\n" + (ROOT / "scripts" / "api_v1_manifest.mjs").read_text(encoding="utf-8")
     assert "v167-audit-impact.json" in astro
     assert "year-2026-post-audit-diff.json" in astro
 

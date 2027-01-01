@@ -7,6 +7,11 @@ import rdCtrl from '../../public/data/reading_status_controlled.json';
 import lenFmt from '../../public/data/length_format_report.json';
 import mnar from '../../public/data/mnar_sensitivity_bounds.json';
 import revVal from '../../public/data/rev_adj_oot_validation.json';
+import platComp from '../../public/data/platform_composition_audit.json';
+import rdPlatComp from '../../public/data/reading_platform_composition.json';
+import olmLofo from '../../public/data/studio_olm_lofo_audit.json';
+import revNewest from '../../public/data/rev_adj_newest_vs_suggested.json';
+import bgmTax from '../../public/data/bangumi_missingness_taxonomy.json';
 import RevAdjAgeCurveChart from './RevAdjAgeCurveChart.svelte';
 import EraScoreTranslator from './EraScoreTranslator.svelte';
 
@@ -60,6 +65,11 @@ const epPts = lenFmt.tv_episodes_by_decade.map((d: any, i: number) => ({
 }));
 
 const inter = ewCtrl.interaction_2020s_vs_pre2000 as Record<string, any>;
+const olmRow = olmLofo.studios.find((s: any) => s.studio === 'OLM') as any;
+const olmExPoke = olmRow?.lofo_top_franchises?.find((x: any) => String(x.label).toLowerCase().includes('pok'));
+const bonesRow = olmLofo.studios.find((s: any) => s.studio === 'bones') as any;
+const bonesExBsd = bonesRow?.lofo_top_franchises?.find((x: any) => !x.still_sig);
+const rev35 = revNewest.buckets.find((b: any) => String(b.bucket).startsWith('3–5y')) as any;
 const axesOrder = ['characters', 'animation', 'plot', 'sound', 'pacing'] as const;
 const axisLabel = (a: string) =>
   isEn
@@ -256,6 +266,41 @@ const axisLabel = (a: string) =>
       <div class="flex flex-wrap gap-3 pt-2">
         <a href={`${basePrefix}${lp}/catalog/`} class="ad-nav border-cyan-500/60 bg-cyan-950/50 hover:bg-cyan-900/60 text-cyan-100">{isEn ? 'Try rev_adj ON/OFF in Catalog →' : 'Попробовать rev_adj ВКЛ/ВЫКЛ в каталоге →'}</a>
         <a href={`${basePrefix}${lp}/lab/#controlled-audits`} class="ad-nav border-emerald-500/60 bg-emerald-950/50 hover:bg-emerald-900/60 text-emerald-100">{isEn ? 'Inspect full statistical tables →' : 'Полные таблицы аудитов в Lab →'}</a>
+      </div>
+    </section>
+
+    <!-- Chapter 5: v1.75–v1.80 Arc Synthesis -->
+    <section id="arc-summary" class="story-step space-y-4">
+      <div class="space-y-1">
+        <div class="text-xs font-mono font-bold text-emerald-400">05 / {isEn ? 'WHAT SURVIVED BEFORE WINTER 2027' : 'ЧТО ВЫДЕРЖАЛО ПРОВЕРКИ ПЕРЕД ЗИМОЙ 2027'}</div>
+        <h2 class="text-2xl font-black text-white">{isEn ? 'Closing the v1.x Arc: Real Signals vs Artifacts' : 'Итог арки v1.x: реальные эффекты против артефактов'}</h2>
+        <p class="text-sm text-slate-300">
+          {isEn
+            ? `Across v1.75–v1.80, we kept the v1.x CQI formula frozen while testing every headline claim against HC3 controls, leave-one-franchise-out drops, and fresh MAL review sorts. The East–West reversal survived platform-composition controls (${platComp.era_2020s_vs_pre2000_check.before_platform_controls.toFixed(3)} → ${platComp.era_2020s_vs_pre2000_check.after_platform_controls.toFixed(3)}*). Missing Bangumi scores (${bgmTax.missing_bangumi_total}, ${bgmTax.structural_share_pct}% structural/filtered) drive an asymmetric anime level shift (+${platComp.platform_presence_hc3.has_bangumi.coef.toFixed(3)}*), whereas Reading stays nearly flat (${rdPlatComp.platform_presence_hc3.has_bangumi.coef.toFixed(3)}).`
+            : `В версиях v1.75–v1.80 формула v1.x оставалась замороженной, пока каждый главный тезис проверялся HC3-контролями, исключением топ-франшиз (LOFO) и свежими отзывами MAL. Разворот Восток–Запад полностью выдержал контроль состава платформ (${platComp.era_2020s_vs_pre2000_check.before_platform_controls.toFixed(3)} → ${platComp.era_2020s_vs_pre2000_check.after_platform_controls.toFixed(3)}*). Пропуски Bangumi (${bgmTax.missing_bangumi_total}, из них ${bgmTax.structural_share_pct}% структурные/отфильтрованные) создают сдвиг уровня в аниме (+${platComp.platform_presence_hc3.has_bangumi.coef.toFixed(3)}*), тогда как в Reading эффект почти нулевой (${rdPlatComp.platform_presence_hc3.has_bangumi.coef.toFixed(3)}).`}
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 font-mono text-xs">
+        <div class="rounded-2xl border border-emerald-500/35 bg-emerald-950/20 p-4 space-y-1">
+          <div class="text-[10px] uppercase text-emerald-300 font-sans font-bold">{isEn ? 'Survived: OLM Premium' : 'Устояло: премия OLM'}</div>
+          <div class="text-lg font-black text-white">+{olmExPoke ? olmExPoke.coef_without.toFixed(3) : olmRow?.base_hc3.coef.toFixed(3)}*</div>
+          <div class="text-[11px] font-sans text-slate-300">{isEn ? `Significant even without Pokémon (winsor +${olmRow?.winsorized_2p5_97p5.coef.toFixed(3)}*).` : `Значима даже без Pokémon (winsor +${olmRow?.winsorized_2p5_97p5.coef.toFixed(3)}*).`}</div>
+        </div>
+        <div class="rounded-2xl border border-amber-500/35 bg-amber-950/20 p-4 space-y-1">
+          <div class="text-[10px] uppercase text-amber-300 font-sans font-bold">{isEn ? 'Fragile: bones Effect' : 'Неустойчиво: эффект bones'}</div>
+          <div class="text-lg font-black text-white">{bonesExBsd ? bonesExBsd.coef_without.toFixed(3) : bonesRow?.base_hc3.coef.toFixed(3)} ns</div>
+          <div class="text-[11px] font-sans text-slate-300">{isEn ? `Loses significance once ${bonesExBsd?.label || 'top franchise'} is dropped.` : `Теряет значимость при исключении ${bonesExBsd?.label || 'топ-франшизы'}.`}</div>
+        </div>
+        <div class="rounded-2xl border border-rose-500/35 bg-rose-950/20 p-4 space-y-1">
+          <div class="text-[10px] uppercase text-rose-300 font-sans font-bold">{isEn ? 'Mechanism: 3–5y sort=newest' : 'Механизм: 3–5y sort=newest'}</div>
+          <div class="text-lg font-black text-white">{rev35 ? rev35.mean_newest_minus_mal.toFixed(3) : '—'}★</div>
+          <div class="text-[11px] font-sans text-slate-300">{isEn ? `n=${rev35?.n_newest_vs_mal ?? 0} titles in 2022–2024; guides shadow v2.0 age gate.` : `n=${rev35?.n_newest_vs_mal ?? 0} тайтлов 2022–2024; основа возрастного гейта v2.0.`}</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a href="https://github.com/ArtemChik103/animetop/blob/master/docs/V2_SPEC_RFC.md" target="_blank" rel="noopener noreferrer" class="ad-nav border-indigo-500/60 bg-indigo-950/50 hover:bg-indigo-900/60 text-indigo-100">{isEn ? 'Read V2_SPEC_RFC.md ↗' : 'Читать V2_SPEC_RFC.md ↗'}</a>
+        <a href={`${basePrefix}${lp}/lab/#v179-audits`} class="ad-nav border-cyan-500/60 bg-cyan-950/50 hover:bg-cyan-900/60 text-cyan-100">{isEn ? 'Inspect v1.79–v1.80 Audits →' : 'Аудиты v1.79–v1.80 в Lab →'}</a>
+        <a href={`${basePrefix}${lp}/winter-2027/`} class="ad-nav border-emerald-500/60 bg-emerald-950/50 hover:bg-emerald-900/60 text-emerald-100">{isEn ? 'Winter 2027 Live Tracker →' : 'Трекер Зима 2027 →'}</a>
       </div>
     </section>
   </main>

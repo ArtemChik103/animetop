@@ -89,9 +89,10 @@ ARTIFACTS = [
     ("platform_composition_audit.json", "Platform presence HC3 decomposition (Bangumi vs Filmarks vs AniDB) and era attenuation check"),
     ("studio_olm_lofo_audit.json", "Leave-one-franchise-out (LOFO) and winsorized robustness audit for OLM, TMS, Toei, bones"),
     ("v2_shadow_catalog_diff.json", "Full catalog v1.x vs v2.0-shadow diff (half_under_6, ramp_4_7, half_plus_plat)"),
-    ("bangumi_missingness_taxonomy.json", "Taxonomy of all 496 missing Bangumi scores (merged/structural vs OVA/special vs tail)"),
+    ("bangumi_missingness_taxonomy.json", "Taxonomy of all missing Bangumi scores (merged/structural vs OVA/special vs tail)"),
     ("reading_platform_composition.json", "Reading Edition platform-presence HC3 decomposition across 1,024 titles"),
     ("rev_adj_newest_vs_suggested.json", "Causal sort=newest vs helpful/suggested MAL review score audit by release age"),
+    ("v180_audit_impact_report.json", "v1.80.0 pre-Winter-2027 powered newest-review check, verified Bangumi closure, and v1.x arc wrap-up"),
 ]
 
 

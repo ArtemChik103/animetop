@@ -40,8 +40,9 @@ def test_v177_scientific_audits_and_chart32() -> None:
 
 
 def test_v177_api_mirrors_extension_and_refactors() -> None:
-    astro = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
-    assert astro.count("\n") < 640
+    astro_only = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro = astro_only + "\n" + (ROOT / "scripts" / "api_v1_manifest.mjs").read_text(encoding="utf-8")
+    assert astro_only.count("\n") < 640
     for fn in (
         "rev_adj_v2_shadow_age_gate.json",
         "studio_length_controlled.json",

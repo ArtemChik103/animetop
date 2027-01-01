@@ -18,7 +18,7 @@ test('v1.41.0 ships dispute odds ratios, Guess-Who-Agreed quiz, API v1 mirrors, 
   const arb = readFileSync('src/components/ArbitrationExplorer.svelte', 'utf8');
   assert.ok(arb.includes('guess-who-agreed') && arb.includes('disputeRates'));
 
-  const astroCfg = readFileSync('astro.config.mjs', 'utf8');
+  const astroCfg = readFileSync('astro.config.mjs', 'utf8') + '\n' + readFileSync('scripts/api_v1_manifest.mjs', 'utf8');
   for (const ep of ['ranking-sensitivity.json', 'absa-arbitration-list.json', 'absa-arbitration-lookup.json', 'absa-dispute-rates.json']) {
     assert.ok(astroCfg.includes(ep), `Missing ${ep} in astro.config.mjs`);
   }

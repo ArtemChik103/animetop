@@ -37,7 +37,7 @@ test('v1.57.0: insights panels, DuckDB DOI/recipes, Movers SHA badges, and API m
   const movers = fs.readFileSync(path.join(ROOT, 'src/components/MoversPage.astro'), 'utf-8');
   assert.match(movers, /t0 sha256:/);
 
-  const astroCfg = fs.readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf-8');
+  const astroCfg = fs.readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf-8') + '\n' + fs.readFileSync(path.join(ROOT, 'scripts/api_v1_manifest.mjs'), 'utf-8');
   for (const ep of ['franchise-sequel-decay.json', 'absa-impact.json', 'cron-health-digest.json']) {
     assert.ok(astroCfg.includes(ep), `Missing ${ep} in astro.config.mjs`);
   }

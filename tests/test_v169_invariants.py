@@ -50,10 +50,11 @@ def test_v169_sensitivity_chart24_and_ui() -> None:
 
 
 def test_v169_api_workflow_bundle_and_notebooks() -> None:
-    astro = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro_only = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro = astro_only + "\n" + (ROOT / "scripts" / "api_v1_manifest.mjs").read_text(encoding="utf-8")
     assert "v169-audit-impact.json" in astro
     assert "rev-sensitivity-classic-gaps.json" in astro
-    assert astro.count("\n") < 640
+    assert astro_only.count("\n") < 640
 
     wf = (ROOT / ".github" / "workflows" / "refresh-data.yml").read_text(encoding="utf-8")
     assert "build_classic_gap_and_rev_sensitivity.py" in wf

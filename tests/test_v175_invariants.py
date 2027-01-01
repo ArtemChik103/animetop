@@ -117,7 +117,7 @@ def test_v175_ablation_ceiling_impact_and_audits_split() -> None:
 
     assert (ROOT / "docs" / "release_v140" / "30_v175_controlled_audits_and_mnar.png").exists()
 
-    astro_cfg = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro_cfg = (ROOT / "astro.config.mjs").read_text(encoding="utf-8") + "\n" + (ROOT / "scripts" / "api_v1_manifest.mjs").read_text(encoding="utf-8")
     for fn in (
         "rev_adj_2020s_ablation.json",
         "absa_ceiling_report.json",

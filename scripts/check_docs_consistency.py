@@ -81,8 +81,8 @@ def main() -> None:
         if tok in cl:
             errors.append(f"CHANGELOG.md contains banned boilerplate token: {tok!r}")
 
-    # Verify v1.75+ audit & scientific reports are mirrored in astro.config.mjs /api/v1/
-    astro_cfg = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    # Verify v1.75+ audit & scientific reports are mirrored in api_v1_manifest.mjs /api/v1/
+    astro_cfg = (ROOT / "astro.config.mjs").read_text(encoding="utf-8") + "\n" + (ROOT / "scripts" / "api_v1_manifest.mjs").read_text(encoding="utf-8")
     for fn in (
         "east_west_absa_controlled.json",
         "reading_status_controlled.json",
@@ -108,6 +108,7 @@ def main() -> None:
         "bangumi_missingness_taxonomy.json",
         "reading_platform_composition.json",
         "rev_adj_newest_vs_suggested.json",
+        "v180_audit_impact_report.json",
     ):
         if fn not in astro_cfg:
             errors.append(f"astro.config.mjs missing /api/v1/ mirror for {fn}")

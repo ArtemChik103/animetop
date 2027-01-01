@@ -69,8 +69,9 @@ def test_v176_controlled_audits_and_chart31() -> None:
     assert (ROOT / "docs" / "release_v140" / "31_v176_sequel_remake_and_rev_age.png").exists()
     assert (ROOT / "scripts" / "candidate_pool_queries.py").exists()
 
-    astro = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
-    assert astro.count("\n") < 640
+    astro_only = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro = astro_only + "\n" + (ROOT / "scripts" / "api_v1_manifest.mjs").read_text(encoding="utf-8")
+    assert astro_only.count("\n") < 640
     for fn in (
         "franchise_sequel_controlled.json",
         "remake_comparison_audit.json",

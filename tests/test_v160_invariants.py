@@ -24,7 +24,7 @@ def test_v160_charts_17_18_and_eda_notebook() -> None:
 
 
 def test_v160_api_v1_llms_and_parallel_builder() -> None:
-    astro_cfg = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")
+    astro_cfg = (ROOT / "astro.config.mjs").read_text(encoding="utf-8") + "\n" + (ROOT / "scripts" / "api_v1_manifest.mjs").read_text(encoding="utf-8")
     for ep in ("lopo-ablation.json", "era-calibration-stability.json", "bootstrap-ci.json", "summer-2027-t0.json", "dataset-changelog.json"):
         assert ep in astro_cfg, f"Missing {ep} in astro.config.mjs API v1"
 
