@@ -1,7 +1,9 @@
 <script>
   import RatingTimelineChart from '../RatingTimelineChart.svelte';
+  import { getEasternCombo } from '../../utils/easternCombo.js';
   let { anime, lang = 'ru' } = $props();
   const isEn = $derived(lang === 'en');
+  const eastCombo = $derived.by(() => getEasternCombo(anime));
 
   const LABELS = { mal: 'MAL', anilist: 'AniList', bangumi: 'Bangumi', anidb: 'AniDB', filmarks: 'Filmarks' };
   const observedList = $derived((anime.cultural?.observed_platforms || []).map((k) => LABELS[k] || k));
@@ -18,9 +20,14 @@
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
       <h3 class="text-base font-bold text-white">{isEn ? 'Cross-Platform Consensus (Observed-Only)' : 'Кросс-платформенный консенсус (Observed-Only)'}</h3>
       {#if observedList.length > 0}
-        <span class="rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-mono font-semibold px-2 py-0.5 border border-emerald-500/30">
-          {isEn ? 'Observed' : 'Наблюдаемо'}: {observedList.join(', ')}{missingList.length ? ` • ${isEn ? 'Missing' : 'Нет данных'}: ${missingList.join(', ')}` : ''}
-        </span>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class={`rounded text-[10px] font-mono font-bold px-2 py-0.5 border ${eastCombo.isVerifiedMerged ? 'bg-amber-950/40 text-amber-200 border-amber-500/45' : eastCombo.isWestOnly ? 'bg-rose-950/40 text-rose-200 border-rose-500/45' : 'bg-indigo-950/40 text-indigo-200 border-indigo-500/40'}`}>
+            {eastCombo.isVerifiedMerged ? 'Merged BGM' : eastCombo.combo}
+          </span>
+          <span class="rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-mono font-semibold px-2 py-0.5 border border-emerald-500/30">
+            {isEn ? 'Observed' : 'Наблюдаемо'}: {observedList.join(', ')}{missingList.length ? ` • ${isEn ? 'Missing' : 'Нет данных'}: ${missingList.join(', ')}` : ''}
+          </span>
+        </div>
       {/if}
     </div>
     <p class="text-xs text-slate-400 mb-3">

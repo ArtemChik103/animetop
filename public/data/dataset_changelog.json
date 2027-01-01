@@ -1,7 +1,7 @@
 {
   "schema": "dataset_changelog_v1",
   "current": {
-    "version": "1.78.0",
+    "version": "1.79.0",
     "date": "2027-01-02",
     "anime_titles": 3838,
     "anime_high_conf": 2161,
@@ -15,9 +15,9 @@
     "collections_count": 83,
     "modern_under_3x": 0,
     "boundary_truncated": 1,
-    "dataset_resources": 72
+    "dataset_resources": 75
   },
-  "previous_version": "1.77.0",
+  "previous_version": "1.78.0",
   "deltas": {
     "anime_titles": 0,
     "anime_high_conf": 0,
@@ -31,7 +31,7 @@
     "collections_count": 0,
     "modern_under_3x": 0,
     "boundary_truncated": 0,
-    "dataset_resources": 3
+    "dataset_resources": 0
   },
-  "history_count": 20
+  "history_count": 21
 }

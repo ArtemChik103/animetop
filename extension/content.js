@@ -154,6 +154,28 @@
     if (!detail) return;
     const cult = detail.cultural || {};
     const extraPills = [];
+    // v2.28 eastern_combo transparency pill (merged Bangumi IDs flagged honestly)
+    const obsArr = Array.isArray(cult.observed_platforms) ? cult.observed_platforms : [];
+    if (obsArr.length > 0) {
+      const eParts = [];
+      if (obsArr.includes('bangumi')) eParts.push('BGM');
+      if (obsArr.includes('filmarks')) eParts.push('FM');
+      if (obsArr.includes('anidb')) eParts.push('ADB');
+      const mergedBgmIds = { '11741': 1, '10863': 1, '37095': 1, '50360': 1 };
+      const isMerged = Boolean(mergedBgmIds[String(detail.mal_id || detail.id || '')]);
+      const comboLbl = isMerged ? 'Merged BGM' : (eParts.length ? eParts.join('+') : 'WEST ONLY');
+      extraPills.push(mkEl('a', {
+        class: `pill ${isMerged ? 'dis' : (eParts.length ? (obsArr.includes('bangumi') ? 'gem' : 'zg') : 'cn')}`,
+        style: 'text-decoration:none',
+        href: `${SITE_BASE}/lab/#v2-rfc`,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        title: isMerged
+          ? 'Verified parent-merged Bangumi subject (never duplicated). See v2.0 RFC.'
+          : (eParts.length ? `Observed Eastern platforms: ${comboLbl}` : 'No active Eastern platform observed (WEST_ONLY). Bangumi presence shifts CQI−MAL +0.384*.'),
+        text: comboLbl,
+      }));
+    }
     const zgVal = detail.genre_z ?? null;
     if (zgVal != null) {
       extraPills.push(mkEl('span', { class: 'pill zg', text: `z_genre ${Number(zgVal) >= 0 ? '+' : ''}${Number(zgVal).toFixed(2)}` }));

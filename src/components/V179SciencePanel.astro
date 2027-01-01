@@ -1,0 +1,107 @@
+---
+import bt from '../../public/data/bangumi_missingness_taxonomy.json';
+import rc from '../../public/data/reading_platform_composition.json';
+import rv from '../../public/data/rev_adj_newest_vs_suggested.json';
+
+interface Props {
+  lang?: 'ru' | 'en';
+  basePrefix?: string;
+}
+
+const { lang = 'en', basePrefix = '' } = Astro.props;
+const isEn = lang === 'en';
+const cleanBase = (basePrefix || '').replace(/\/+$/, '');
+const pe = rc.platform_presence_hc3;
+---
+
+<div class="space-y-6 text-xs text-slate-300">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <!-- 1. Bangumi Missingness Taxonomy -->
+    <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm font-black text-white">
+          {isEn ? `1. 496 Missing Bangumi (${bt.structural_share_pct}% Structural)` : `1. Таксономия 496 пропусков Bangumi (${bt.structural_share_pct}% структурных)`}
+        </h3>
+        <a href={`${cleanBase}/api/v1/bangumi-missingness-taxonomy.json`} class="text-[11px] font-mono text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
+      </div>
+      <div class="space-y-1 font-mono text-[10.5px]">
+        {Object.entries(bt.by_reason).map(([k, v]: [string, any]) => (
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-300 truncate">{k}</span>
+            <span class="text-cyan-300 font-bold">{v}</span>
+          </div>
+        ))}
+      </div>
+      <p class="text-[11px] text-slate-400">
+        {isEn
+          ? 'Split-cours and OVAs sharing a parent Bangumi ID (e.g. Fate/Zero S2 #11741) are intentionally left un-duplicated.'
+          : 'Сплит-куры и OVA с общей карточкой Bangumi (например, Fate/Zero S2 #11741) намеренно не дублируются.'}
+      </p>
+    </div>
+
+    <!-- 2. Reading Platform Composition -->
+    <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm font-black text-white">
+          {isEn ? `2. Reading Platform Composition (n=${rc.n_titles})` : `2. Состав платформ Reading (n=${rc.n_titles})`}
+        </h3>
+        <a href={`${cleanBase}/api/v1/reading-platform-composition.json`} class="text-[11px] font-mono text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
+      </div>
+      <p class="text-[11px] text-slate-400">
+        {isEn
+          ? `Unlike anime (+0.384*), Reading shows near-zero platform-flag distortion: Bangumi ${pe.has_bangumi.coef.toFixed(3)}, Shikimori ${pe.has_shikimori.coef.toFixed(3)}, MangaDex ${pe.has_mangadex.coef >= 0 ? '+' : ''}${pe.has_mangadex.coef.toFixed(3)} (adj R² ${rc.model_fit.no_platform_adj_r2} → ${rc.model_fit.with_platform_adj_r2}).`
+          : `В отличие от аниме (+0.384*), в Reading искажение от состава платформ почти нулевое: Bangumi ${pe.has_bangumi.coef.toFixed(3)}, Shikimori ${pe.has_shikimori.coef.toFixed(3)}, MangaDex ${pe.has_mangadex.coef >= 0 ? '+' : ''}${pe.has_mangadex.coef.toFixed(3)} (adj R² ${rc.model_fit.no_platform_adj_r2} → ${rc.model_fit.with_platform_adj_r2}).`}
+      </p>
+      <div class="grid grid-cols-3 gap-2 font-mono text-[10.5px]">
+        <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-2">
+          <div class="text-[10px] text-slate-400">Bangumi</div>
+          <div class="text-sm font-black text-rose-300">{pe.has_bangumi.coef >= 0 ? '+' : ''}{pe.has_bangumi.coef.toFixed(3)}</div>
+        </div>
+        <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-2">
+          <div class="text-[10px] text-slate-400">Shikimori</div>
+          <div class="text-sm font-black text-slate-200">{pe.has_shikimori.coef >= 0 ? '+' : ''}{pe.has_shikimori.coef.toFixed(3)}</div>
+        </div>
+        <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-2">
+          <div class="text-[10px] text-slate-400">MangaDex</div>
+          <div class="text-sm font-black text-indigo-300">{pe.has_mangadex.coef >= 0 ? '+' : ''}{pe.has_mangadex.coef.toFixed(3)}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. sort=newest vs helpful gradient -->
+  <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-2">
+    <div class="flex items-center justify-between gap-2">
+      <h3 class="text-sm font-black text-white">
+        {isEn ? `3. Causal Check: sort=newest vs helpful (n=${rv.matched_catalog_titles})` : `3. Причинная проверка: sort=newest vs helpful (n=${rv.matched_catalog_titles})`}
+      </h3>
+      <a href={`${cleanBase}/api/v1/rev-adj-newest-vs-suggested.json`} class="text-[11px] font-mono text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left font-mono text-[10.5px]">
+        <thead class="text-[10px] uppercase text-slate-400 border-b border-slate-800">
+          <tr>
+            <th class="py-1.5 pr-3">{isEn ? 'Age Bucket' : 'Возраст'}</th>
+            <th class="py-1.5 pr-3">n</th>
+            <th class="py-1.5 pr-3">newest − MAL</th>
+            <th class="py-1.5 pr-3">newest − helpful</th>
+            <th class="py-1.5">≤5★ share</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/60">
+          {rv.buckets.map((b: any) => (
+            <tr>
+              <td class="py-1.5 pr-3 text-slate-200">{b.bucket}</td>
+              <td class="py-1.5 pr-3 text-slate-400">{b.n_newest_vs_mal}</td>
+              <td class={`py-1.5 pr-3 font-bold ${b.mean_newest_minus_mal <= -0.4 ? 'text-rose-300' : 'text-slate-300'}`}>{b.mean_newest_minus_mal >= 0 ? '+' : ''}{b.mean_newest_minus_mal.toFixed(3)}</td>
+              <td class={`py-1.5 pr-3 font-bold ${b.mean_newest_minus_helpful > 0.15 ? 'text-emerald-300' : b.mean_newest_minus_helpful < -0.1 ? 'text-amber-300' : 'text-slate-300'}`}>
+                {b.mean_newest_minus_helpful != null ? `${b.mean_newest_minus_helpful >= 0 ? '+' : ''}${b.mean_newest_minus_helpful.toFixed(3)} (n=${b.n_paired_helpful})` : '—'}
+              </td>
+              <td class="py-1.5 text-slate-400">{b.mean_low_review_pct_le5}%</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

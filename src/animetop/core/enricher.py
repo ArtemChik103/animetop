@@ -612,18 +612,6 @@ def enrich_dataset(
     return finalize_enriched_cohort(enriched, _is_mega_franchise)
 
 
+from .enricher_output import strip_heavy_frontend_fields  # noqa: F401
+
 enrich_dataset_to_cqi3 = enrich_dataset
-
-
-def strip_heavy_frontend_fields(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Returns a lean UI-ready copy dropping raw review text arrays."""
-    drop_keys = {"reviews", "bayesian_core"}
-    lean_items: List[Dict[str, Any]] = []
-    for item in items:
-        obj = {
-            k: copy.deepcopy(v) if isinstance(v, (dict, list)) else v
-            for k, v in item.items()
-            if k not in drop_keys
-        }
-        lean_items.append(obj)
-    return lean_items

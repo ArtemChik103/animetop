@@ -252,4 +252,43 @@ WHERE year >= 2020 AND rev_adj < -0.05 AND z_east IS NOT NULL
 ORDER BY rev_adj ASC
 LIMIT 15;`,
   },
+  {
+    id: 'platform_composition',
+    labelRu: 'Состав платформ (BGM vs WEST)',
+    labelEn: 'Platform Composition (BGM vs WEST)',
+    sql: `SELECT
+  CASE WHEN observed_platforms LIKE '%bangumi%' THEN 'HAS_BGM' ELSE 'NO_BGM' END AS bgm_grp,
+  CASE WHEN observed_platforms LIKE '%anidb%' THEN 'HAS_ADB' ELSE 'NO_ADB' END AS adb_grp,
+  COUNT(*) AS n,
+  ROUND(AVG(cqi_rank - mal_score), 3) AS mean_delta,
+  ROUND(AVG(year), 1) AS mean_year
+FROM anime
+GROUP BY 1, 2
+ORDER BY mean_delta DESC;`,
+  },
+  {
+    id: 'studio_olm_vs_tms',
+    labelRu: 'OLM vs TMS vs Toei vs bones',
+    labelEn: 'OLM vs TMS vs Toei vs bones',
+    sql: `SELECT studio, COUNT(*) AS n,
+       ROUND(AVG(cqi_rank - mal_score), 3) AS raw_delta,
+       ROUND(SUM(CASE WHEN observed_platforms LIKE '%bangumi%' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 1) AS bgm_pct,
+       ROUND(SUM(CASE WHEN observed_platforms LIKE '%anidb%' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 1) AS adb_pct
+FROM anime
+WHERE studio IN ('OLM', 'TMS Entertainment', 'Toei Animation', 'bones')
+GROUP BY 1
+ORDER BY raw_delta DESC;`,
+  },
+  {
+    id: 'v2_shadow_top_movers',
+    labelRu: 'v2.0 half<6y топ сдвигов',
+    labelEn: 'v2.0 half<6y Top Movers',
+    sql: `SELECT title_en, year, ROUND(cqi_rank, 3) AS v1_cqi,
+       ROUND(cqi_rank - CASE WHEN year >= 2022 THEN 0.5 * rev_adj ELSE 0.0 END, 3) AS v2_half_under_6,
+       ROUND(-CASE WHEN year >= 2022 THEN 0.5 * rev_adj ELSE 0.0 END, 3) AS shift
+FROM anime
+WHERE year >= 2022 AND ABS(rev_adj) >= 0.05
+ORDER BY ABS(rev_adj) DESC
+LIMIT 15;`,
+  },
 ];

@@ -424,7 +424,69 @@ def _run_mcp_server() -> None:
         """Audit a local MyAnimeList XML export offline for E-W lean, rev_adj impacts, gems, and Reading picks."""
         return audit_mal_xml(xml_path, limit=limit)
 
+    @mcp.tool()
+    def tool_compare_v1_vs_v2(mal_id: str) -> Dict[str, Any]:
+        """Compare frozen v1.x Honest CQI vs v2.0 shadow age-gated variants (half_under_6, ramp_4_7) for one title."""
+        return compare_v1_vs_v2(mal_id)
+
+    @mcp.tool()
+    def tool_explain_missing_platforms(mal_id: str) -> Dict[str, Any]:
+        """Explain observed vs missing platforms (and Bangumi merged/structural status) for one anime."""
+        return explain_missing_platforms(mal_id)
+
     mcp.run(transport="stdio")
+
+
+def compare_v1_vs_v2(mal_id: str) -> Dict[str, Any]:
+    row = next((r for r in load_anime_rows() if str(r.get("mal_id") or r.get("id")) == str(mal_id)), None)
+    if row is None:
+        return {"error": f"MAL ID {mal_id} not found"}
+    yr = int(row.get("year") or 0)
+    age = max(0, 2027 - yr) if yr > 0 else 10
+    v1 = _safe_float(row.get("cqi_rank") if row.get("cqi_rank") is not None else row.get("cqi"))
+    ra = _safe_float(row.get("rev_adj"), 0.0)
+    w_half = 1.0 if age >= 6 else 0.5
+    w_ramp = max(0.0, min(1.0, (age - 4.0) / 3.0))
+    return {
+        "mal_id": str(mal_id),
+        "en": _title_en(row),
+        "year": yr,
+        "age": age,
+        "rev_adj_v1": round(ra, 4),
+        "cqi_v1_frozen": round(v1, 3),
+        "cqi_v2_half_under_6": round(v1 + (w_half - 1.0) * ra, 3),
+        "delta_half_under_6": round((w_half - 1.0) * ra, 4),
+        "cqi_v2_ramp_4_7": round(v1 + (w_ramp - 1.0) * ra, 3),
+        "delta_ramp_4_7": round((w_ramp - 1.0) * ra, 4),
+    }
+
+
+def explain_missing_platforms(mal_id: str) -> Dict[str, Any]:
+    row = next((r for r in load_anime_rows() if str(r.get("mal_id") or r.get("id")) == str(mal_id)), None)
+    if row is None:
+        return {"error": f"MAL ID {mal_id} not found"}
+    raw_obs = (row.get("cultural") or {}).get("observed_platforms") if isinstance(row.get("cultural"), dict) else row.get("observed_platforms")
+    if isinstance(raw_obs, str):
+        obs = [x for x in raw_obs.split("|") if x]
+    else:
+        obs = list(raw_obs or [])
+    all_plats = ["mal", "anilist", "bangumi", "filmarks", "anidb"]
+    missing = [p for p in all_plats if p not in obs]
+    combo = "+".join(tag for k, tag in (("bangumi", "BGM"), ("filmarks", "FM"), ("anidb", "ADB")) if k in obs) or "WEST_ONLY"
+    merged_ids = {"11741", "10863", "37095", "50360"}
+    return {
+        "mal_id": str(mal_id),
+        "en": _title_en(row),
+        "observed_platforms": obs,
+        "missing_platforms": missing,
+        "eastern_combo": combo,
+        "bangumi_verified_merged": str(mal_id) in merged_ids,
+        "note": (
+            "Verified parent-merged Bangumi subject (never duplicated)."
+            if str(mal_id) in merged_ids
+            else ("No active Eastern platforms observed (WEST_ONLY)." if combo == "WEST_ONLY" else "Active Eastern consensus observed.")
+        ),
+    }
 
 
 def main(argv: Optional[List[str]] = None) -> None:
@@ -469,6 +531,12 @@ def main(argv: Optional[List[str]] = None) -> None:
     p_au.add_argument("xml_path")
     p_au.add_argument("--limit", type=int, default=8)
 
+    p_sh = sub.add_parser("shadow-diff", help="Compare frozen v1.x vs v2.0 shadow age gates")
+    p_sh.add_argument("mal_id")
+
+    p_pl = sub.add_parser("platforms", help="Explain observed vs missing platforms for one anime")
+    p_pl.add_argument("mal_id")
+
     sub.add_parser("stats", help="Show dataset summary stats")
 
     args = ap.parse_args(argv)
@@ -491,6 +559,10 @@ def main(argv: Optional[List[str]] = None) -> None:
         res = search_reading(args.query, args.category, args.adapted_only, args.limit)
     elif args.cmd == "audit":
         res = audit_mal_xml(args.xml_path, limit=args.limit)
+    elif args.cmd == "shadow-diff":
+        res = compare_v1_vs_v2(args.mal_id)
+    elif args.cmd == "platforms":
+        res = explain_missing_platforms(args.mal_id)
     else:
         res = dataset_stats()
     print(json.dumps(res, ensure_ascii=False, indent=2))

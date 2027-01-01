@@ -51,6 +51,7 @@ import ControlledAuditsPanel from './ControlledAuditsPanel.astro';
 import V176SciencePanel from './V176SciencePanel.astro';
 import V177SciencePanel from './V177SciencePanel.astro';
 import V178SciencePanel from './V178SciencePanel.astro';
+import V179SciencePanel from './V179SciencePanel.astro';
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -410,6 +411,16 @@ const ciRows = [
         </summary>
         <div class="px-4 pb-5 pt-1">
           <V178SciencePanel {lang} {basePrefix} />
+        </div>
+      </details>
+
+      <details id="v179-audits" open class="group rounded-2xl border border-amber-700/50 bg-slate-900/75 open:bg-slate-900/90 overflow-hidden scroll-mt-20">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? 'v1.79 Audits: 496 Bangumi Missingness, Reading Composition & newest-vs-helpful Cause' : 'Аудиты v1.79: таксономия 496 пропусков Bangumi, состав Reading и newest-vs-helpful'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1">
+          <V179SciencePanel {lang} {basePrefix} />
         </div>
       </details>
     </div>

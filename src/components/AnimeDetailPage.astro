@@ -5,6 +5,7 @@ import AnimeDetailSections from './AnimeDetailSections.astro';
 import { resolvePosterUrl } from '../utils/imageFallback.js';
 import { getSimilarTitles } from '../utils/animeSimilar.js';
 import { computeEraEquivalent } from '../utils/eraEquivalent.js';
+import { getEasternCombo } from '../utils/easternCombo.js';
 import {
   getAnimeVerLabel,
   getDecayInfo,
@@ -43,6 +44,7 @@ const cqi = Number(anime.cqi ?? cqiRank);
 const mal = Number(anime.mal_score ?? 0);
 const delta = Number(anime.delta ?? (cqiRank - mal));
 const eraEq = computeEraEquivalent(mal, Number(anime.year || 0));
+const eastCombo = getEasternCombo(anime);
 const siteOrigin = (import.meta.env.SITE || 'https://artemchik103.github.io').replace(/\/+$/, '');
 const publicBase = basePrefix || (siteOrigin.includes('github.io') ? '/animetop' : '');
 const poster = String(anime.poster || '');
@@ -252,7 +254,20 @@ const jsonLd = {
       </div>
 
       <section class="ad-sec">
-        <h2 class="ad-h2">{isEn ? 'Scores Across Platforms' : 'Оценки на платформах'}</h2>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="ad-h2">{isEn ? 'Scores Across Platforms' : 'Оценки на платформах'}</h2>
+          <a
+            href={`${basePrefix}${lp}/lab/#v2-rfc`}
+            class={`rounded-md border px-2 py-0.5 text-[10px] font-mono font-bold transition ${eastCombo.isVerifiedMerged ? 'border-amber-500/50 bg-amber-950/40 text-amber-200' : eastCombo.isWestOnly ? 'border-rose-500/50 bg-rose-950/40 text-rose-200' : eastCombo.hasBangumi ? 'border-emerald-500/40 bg-emerald-950/35 text-emerald-200' : 'border-cyan-500/40 bg-cyan-950/35 text-cyan-200'}`}
+            title={eastCombo.isVerifiedMerged
+              ? (isEn ? 'Parent-merged Bangumi subject (intentionally not duplicated)' : 'Склеенная карточка на Bangumi (намеренно не дублируется)')
+              : eastCombo.isWestOnly
+                ? (isEn ? 'No active Eastern platform observed (see v2.0 RFC platform composition)' : 'Нет активных восточных платформ (см. аудит состава платформ в Lab)')
+                : (isEn ? 'Observed Eastern platform combination' : 'Наблюдаемый состав восточных платформ')}
+          >
+            {eastCombo.isVerifiedMerged ? 'Merged BGM' : eastCombo.combo}
+          </a>
+        </div>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
           {platforms.map(([lbl, val]) => (
             <div class="ad-plat">

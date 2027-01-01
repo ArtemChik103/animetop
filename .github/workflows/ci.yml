@@ -60,6 +60,9 @@ jobs:
       - name: Docs & CHANGELOG consistency guard
         run: python scripts/check_docs_consistency.py
 
+      - name: Extension offline lookup sync guard
+        run: python scripts/sync_ext_offline_tables.py --check
+
       - name: Python unit & dist integrity tests
         run: pytest -n auto -q -m "not e2e" --ignore=tests/test_browser_e2e.py --ignore=tests/test_extension_e2e.py
 

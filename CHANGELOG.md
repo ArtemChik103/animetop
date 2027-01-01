@@ -2,6 +2,24 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.79.0] — 2027-01-02 (Bangumi 496 Missingness Taxonomy, Reading Composition, newest-vs-helpful Cause, Chart 34, eastern_combo UI/Ext v2.28.0, +3 DuckDB, +2 MCP & Rehearsal)
+
+### Scientific Audits & Chart `34` (`scripts/build_v179_audits.py`)
+- **`496` Missing `Bangumi` Taxonomy (`bangumi_missingness_taxonomy.json`):** Classified every title lacking an active Bangumi score: **`103` (`20.8%`)** are structural/merged/filtered (`4` verified parent-merged IDs `11741`/`10863`/`37095`/`50360`, `20` likely merged split-cours/OVAs, `30` `<10` votes, `49` cached filtered), **`163`** standalone OVA/special gaps, **`161`** western-only archive tail (`obs=2`), and only **`69`** true unmatched series (`1.8%` of catalog).
+- **Reading Edition Platform Composition (`reading_platform_composition.json`, `n=1,024`):** Unlike anime (`Bangumi +0.3835*`), Reading shows near-zero platform-flag distortion: `Bangumi` **`−0.0592`**, `Shikimori` **`−0.0016`**, `MangaDex` **`+0.0231`** (`adj R²: 0.3173 → 0.3193`).
+- **Causal `sort=newest` vs `helpful` Gradient (`rev_adj_newest_vs_suggested.json`, `n=920`):** Direct cache comparison reveals a monotonic age gradient in `newest − helpful` (`0–2y: +0.429`, `3–5y: +0.287`, `6–10y: +0.121`, `11–15y: +0.012`, `16+y: −0.190`), while **`3–5y (2022–2024)`** hits the steepest negative `newest − MAL` gap (**`−0.472` stars**).
+- **Chart `34` & SSR Lab Panel:** Generated `docs/release_v140/34_v179_bangumi_taxonomy_reading_comp_and_rev_cause.png` (visually verified) and mounted `V179SciencePanel.astro` on `/lab/#v179-audits`.
+
+### Product, DuckDB, MCP & Extension `v2.28.0`
+- **`eastern_combo` Transparency Badges (`src/utils/easternCombo.js`):** Added live `BGM+FM+ADB` / `WEST_ONLY` / **`Merged BGM`** pills linking to `/lab/#v2-rfc` on `/anime/[id]/` and inside `ModalCulturalTab.svelte` (`v2.0` RFC §2.2, zero formula mutation).
+- **`+3` DuckDB-WASM Presets (`src/utils/duckDbPresets.js`):** Added `platform_composition`, `studio_olm_vs_tms`, and `v2_shadow_top_movers`.
+- **`+2` Offline CLI/MCP Tools (`scripts/animetop_mcp.py`):** Added `shadow-diff <mal_id>` (`tool_compare_v1_vs_v2`) and `platforms <mal_id>` (`tool_explain_missing_platforms`).
+- **Extension / Userscript `v2.28.0` (`0` `innerHTML`, `SCHEMA_VERSION=18`):** Added `eastern_combo` / `Merged BGM` pills and popup links to `/lab/#v2-rfc` and `/lab/#v179-audits`.
+
+### CI, Winter 2027 Rehearsal & Refactoring
+- **CI Guard & Rehearsal:** Added `python scripts/sync_ext_offline_tables.py --check` to `.github/workflows/ci.yml`, wired `build_v179_audits.py` into `.github/workflows/refresh-data.yml`, and added `tests/test_winter_2027_switch_rehearsal.py` covering all `v1.75–v1.79` scripts and all `6` frozen baseline SHA-256 digests.
+- **Decomposition:** Extracted `src/utils/exportListCards.js` (`exportCard.js`: `674 → 475` lines), `src/animetop/core/enricher_output.py` (from `enricher.py`), and `src/utils/appCollectionLoader.js` (from `App.svelte`). Executed both notebooks through `v1.79` and mirrored `3` new `/api/v1/` reports (`75` resources, `6.12 MB`).
+
 ## [v1.78.0] — 2027-01-02 (Platform Composition Audit, OLM/TMS LOFO Robustness, v2.0 RFC Shadow Diff Explorer, Chart 33, Synced Ext Tables, MAL XML E2E & Mobile FCP Trim)
 
 ### Scientific Audits, `v2.0` RFC & Chart `33` (`scripts/build_v178_audits.py`)

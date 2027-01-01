@@ -13,6 +13,7 @@
     filterSeasonalLongRunning,
   } from '../utils/appRankHelpers.js';
   import { mergeModalDetailWithPreset, resolveCollectionUrls } from '../utils/appStateHelpers.js';
+  import { fetchLiteOrFullCollection, fetchAnimeDetailJson } from '../utils/appCollectionLoader.js';
   import { copyTextSafe } from '../utils/clientActionHelpers.js';
   import {
     DEFAULT_COLLECTION_FALLBACK,
@@ -132,12 +133,7 @@
     if (pendingPrefetches.has(id)) return pendingPrefetches.get(id);
 
     const { liteUrl, fullUrl } = resolveCollectionUrls(manifest, id, basePrefix);
-    const p = fetch(liteUrl)
-      .then((res) => (res.ok ? res : fetch(fullUrl)))
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
+    const p = fetchLiteOrFullCollection(liteUrl, fullUrl)
       .then((data) => {
         collectionsCache[id] = data;
         hydratedCollections[id] = true;
@@ -178,15 +174,12 @@
   function hydrateModalDetail(item) {
     const mid = String(item?.mal_id || item?.id || '');
     if (!mid || item?._detailHydrated) return;
-    fetch(`${basePrefix}/api/v1/anime/${mid}.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((detail) => {
-        if (!detail || !inspectedAnime) return;
-        const curMid = String(inspectedAnime.mal_id || inspectedAnime.id || '');
-        if (curMid !== mid) return;
-        inspectedAnime = mergeModalDetailWithPreset(inspectedAnime, detail, activePreset);
-      })
-      .catch(() => {});
+    fetchAnimeDetailJson(basePrefix, mid).then((detail) => {
+      if (!detail || !inspectedAnime) return;
+      const curMid = String(inspectedAnime.mal_id || inspectedAnime.id || '');
+      if (curMid !== mid) return;
+      inspectedAnime = mergeModalDetailWithPreset(inspectedAnime, detail, activePreset);
+    });
   }
 
   let shareToastTimer = null;

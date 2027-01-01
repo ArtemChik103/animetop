@@ -402,6 +402,7 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         page.locator("#v176-audits").wait_for(state="visible", timeout=5000)
         page.locator("#v177-audits").wait_for(state="visible", timeout=5000)
         page.locator("#v2-rfc").wait_for(state="visible", timeout=5000)
+        page.locator("#v179-audits").wait_for(state="visible", timeout=5000)
         page.get_by_role("button", name="v2: ramp 4–7y").click()
         assert page.get_by_role("button", name="v2: ramp 4–7y").get_attribute("aria-pressed") == "true"
 
