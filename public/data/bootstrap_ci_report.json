@@ -4,26 +4,26 @@
   "seed_policy": "deterministic seeded percentile bootstrap (2.5%, 97.5%)",
   "claims": {
     "standalone_vs_sequel_delta_cqi_minus_mal": {
-      "n_a": 3182,
+      "n_a": 3181,
       "n_b": 657,
-      "mean_a": 0.3495,
-      "mean_b": -0.163,
-      "diff": 0.5126,
+      "mean_a": 0.352,
+      "mean_b": -0.1599,
+      "diff": 0.5119,
       "ci95": [
-        0.4901,
-        0.5364
+        0.489,
+        0.5349
       ],
       "significant_95": true
     },
     "tv_vs_ona_delta_cqi_minus_mal": {
-      "n_a": 2656,
+      "n_a": 2655,
       "n_b": 231,
-      "mean_a": 0.3142,
+      "mean_a": 0.3157,
       "mean_b": -0.0736,
-      "diff": 0.3878,
+      "diff": 0.3893,
       "ci95": [
-        0.3381,
-        0.4391
+        0.3378,
+        0.4395
       ],
       "significant_95": true
     },

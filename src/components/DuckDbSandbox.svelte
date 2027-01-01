@@ -226,6 +226,32 @@ GROUP BY 1, 2
 HAVING COUNT(*) >= 5
 ORDER BY medium ASC, status ASC;`,
     },
+    {
+      id: 'mnar_bounds',
+      labelRu: 'MNAR: пропуски Востока',
+      labelEn: 'MNAR: Missing East Bounds',
+      sql: `SELECT (LENGTH(observed_platforms) - LENGTH(REPLACE(observed_platforms, '|', '')) + 1) AS obs_count,
+       COUNT(*) AS n,
+       ROUND(AVG(cqi_rank), 3) AS mean_cqi,
+       ROUND(AVG(cqi_rank) + 0.65 * (5 - AVG(LENGTH(observed_platforms) - LENGTH(REPLACE(observed_platforms, '|', '')) + 1)) / 3.0 * -0.35, 3) AS mnar_minus_half_sd,
+       ROUND(AVG(cqi_rank) + 0.65 * (5 - AVG(LENGTH(observed_platforms) - LENGTH(REPLACE(observed_platforms, '|', '')) + 1)) / 3.0 * 0.35, 3) AS mnar_plus_half_sd
+FROM anime
+WHERE observed_platforms IS NOT NULL AND observed_platforms != ''
+GROUP BY 1
+ORDER BY 1 ASC;`,
+    },
+    {
+      id: 'rev_adj_2020s_drag',
+      labelRu: 'rev_adj просадки 2020-х',
+      labelEn: 'rev_adj 2020s Drag vs East',
+      sql: `SELECT title_en, year, ROUND(mal_score, 2) AS mal, ROUND(cqi_rank, 3) AS cqi_on,
+       ROUND(cqi_rank - rev_adj, 3) AS cqi_off, ROUND(rev_adj, 3) AS rev_adj,
+       ROUND(z_east, 2) AS z_east
+FROM anime
+WHERE year >= 2020 AND rev_adj < -0.05 AND z_east IS NOT NULL
+ORDER BY rev_adj ASC
+LIMIT 15;`,
+    },
   ];
 
   let status = $state('idle'); // 'idle' | 'loading' | 'ready' | 'error'
@@ -326,8 +352,8 @@ ORDER BY medium ASC, status ASC;`,
       connInstance = conn;
       status = 'ready';
       engineNote = isEn
-        ? 'Loaded: anime (3,835 × 56) & reading (1,024 × 47)'
-        : 'Загружено: anime (3 835 × 56) и reading (1 024 × 47)';
+        ? 'Loaded: anime (3,838 × 56) & reading (1,024 × 47)'
+        : 'Загружено: anime (3 838 × 56) и reading (1 024 × 47)';
       await runQuery();
       return true;
     } catch (err) {

@@ -2,8 +2,8 @@
 // @name         AnimeTop — Honest CQI Overlay
 // @name:ru      AnimeTop — Honest CQI (честный рейтинг аниме и манги)
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.25.0
-// @description  Honest CQI v2.25 overlay: safe DOM rendering (0 innerHTML), Lab EW flip & ABSA drivers links, HIGH/LOW confidence, SEQ/ERA & SRC pills, Winter/Fall 2027.
+// @version      2.26.0
+// @description  Honest CQI v2.26 overlay: safe DOM rendering (0 innerHTML), 2020s rev_adj drift warning, /story/ data essay link, HIGH/LOW confidence, SEQ/ERA & SRC pills, Winter/Fall 2027.
 // @description:ru Оценки Honest CQI, 5D-разбор отзывов, метка Bangumi ZH (+0.555), прогноз на 2–4 года и предупреждение Sort Bias на MAL, Shikimori, AniList, Bangumi, AniDB, Filmarks, MangaDex, RanobeDB и NovelUpdates.
 // @author       pechkurofff
 // @license      MIT
@@ -232,11 +232,27 @@
     }
     const revVal = detail.rev_adj ?? null;
     if (revVal != null && Number.isFinite(Number(revVal))) {
+      const revNum = Number(revVal);
+      const yrNum = Number(detail.year || 0);
+      const is2020sDrift = yrNum >= 2020 && revNum < -0.05;
       extraPills.push(mkEl('span', {
-        class: `pill ${Number(revVal) >= 0 ? 'gem' : 'cn'}`,
-        title: 'Mean-centered review sentiment lift',
-        text: `rev ${Number(revVal) >= 0 ? '+' : ''}${Number(revVal).toFixed(2)}`,
+        class: `pill ${revNum >= 0 ? 'gem' : 'cn'}`,
+        title: is2020sDrift
+          ? 'Mean-centered review lift. Caution: in 2020s titles rev_adj flips weakly against East consensus (see /story/).'
+          : 'Mean-centered review sentiment lift',
+        text: `rev ${revNum >= 0 ? '+' : ''}${revNum.toFixed(2)}`,
       }));
+      if (is2020sDrift) {
+        extraPills.push(mkEl('a', {
+          class: 'pill dis',
+          style: 'text-decoration:none',
+          href: 'https://artemchik103.github.io/animetop/story/',
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          title: '2020s rev_adj drift: negative recent review lift reduces agreement with East consensus. Toggle rev_adj OFF on / or /catalog/.',
+          text: '⚠ 2020s drift · Story ↗',
+        }));
+      }
     }
     const ebW = detail.rev_shrink_w ?? null;
     const ebRaw = detail.rev_adj_raw ?? null;

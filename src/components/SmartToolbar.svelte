@@ -10,6 +10,7 @@
     selectedTier = $bindable('all'),
     selectedConf = $bindable('all'),
     onePerFranchise = $bindable(false),
+    includeRevAdj = $bindable(true),
     newOnly = $bindable(false),
     hideMvShorts = $bindable(false),
     isSeasonalCollection = false,
@@ -208,6 +209,20 @@
           : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'}"
       >
         {tr(lang, 'onePerFranchise')}
+      </button>
+
+      <button
+        type="button"
+        aria-pressed={!includeRevAdj}
+        onclick={() => (includeRevAdj = !includeRevAdj)}
+        title={isEn
+          ? 'Toggle review-sentiment adjustment (rev_adj). Off removes noisy recent 2020s review drift.'
+          : 'Переключить поправку на рецензии (rev_adj). Выключение убирает шумный дрейф свежих отзывов 2020-х.'}
+        class="rounded-lg border px-2.5 py-1.5 text-xs font-mono font-medium transition cursor-pointer whitespace-nowrap {!includeRevAdj
+          ? 'border-amber-500/70 bg-amber-500/20 text-amber-200'
+          : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'}"
+      >
+        {includeRevAdj ? 'rev_adj: ON' : 'rev_adj: OFF'}
       </button>
 
       {#if isSeasonalCollection}

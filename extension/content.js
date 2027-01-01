@@ -179,11 +179,27 @@
     }
     const revVal = detail.rev_adj ?? null;
     if (revVal != null && Number.isFinite(Number(revVal))) {
+      const revNum = Number(revVal);
+      const yrNum = Number(detail.year || 0);
+      const is2020sDrift = yrNum >= 2020 && revNum < -0.05;
       extraPills.push(mkEl('span', {
-        class: `pill ${Number(revVal) >= 0 ? 'gem' : 'cn'}`,
-        title: 'Mean-centered review sentiment lift',
-        text: `rev ${Number(revVal) >= 0 ? '+' : ''}${Number(revVal).toFixed(2)}`,
+        class: `pill ${revNum >= 0 ? 'gem' : 'cn'}`,
+        title: is2020sDrift
+          ? 'Mean-centered review lift. Caution: in 2020s titles rev_adj flips weakly against East consensus (see /story/).'
+          : 'Mean-centered review sentiment lift',
+        text: `rev ${revNum >= 0 ? '+' : ''}${revNum.toFixed(2)}`,
       }));
+      if (is2020sDrift) {
+        extraPills.push(mkEl('a', {
+          class: 'pill dis',
+          style: 'text-decoration:none',
+          href: 'https://artemchik103.github.io/animetop/story/',
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          title: '2020s rev_adj drift: negative recent review lift reduces agreement with East consensus. Toggle rev_adj OFF on / or /catalog/.',
+          text: '⚠ 2020s drift · Story ↗',
+        }));
+      }
     }
     const ebW = detail.rev_shrink_w ?? null;
     const ebRaw = detail.rev_adj_raw ?? null;

@@ -420,6 +420,11 @@ def main(argv: Optional[List[str]] = None) -> None:
         help="Optional comma-separated collection IDs for incremental rebuild (reuses untouched collection JSONs).",
     )
     parser.add_argument(
+        "--incremental",
+        action="store_true",
+        help="Automatically skip collections whose candidate file, core code, and upstream caches match the last build hash.",
+    )
+    parser.add_argument(
         "--workers",
         type=int,
         default=max(1, min(6, (os.cpu_count() or 2) - 1)),
@@ -448,9 +453,48 @@ def main(argv: Optional[List[str]] = None) -> None:
     results_by_id: Dict[str, Dict[str, Any]] = {}
     reused_count = 0
     active_specs: List[tuple[Any, ...]] = []
+    cache_manifest_path = os.path.join(base_dir, ".astro", "collections_build_cache.json")
+    prev_hashes: Dict[str, str] = load_json_fast(cache_manifest_path) if (args.incremental and os.path.exists(cache_manifest_path)) else {}
+    global_sig = ""
+    if args.incremental:
+        h_g = hashlib.sha256()
+        core_dir = os.path.join(src_dir, "animetop", "core")
+        for root_d in (core_dir,):
+            if os.path.isdir(root_d):
+                for fn in sorted(os.listdir(root_d)):
+                    if fn.endswith(".py"):
+                        st = os.stat(os.path.join(root_d, fn))
+                        h_g.update(f"{fn}:{st.st_size}:{int(st.st_mtime)}".encode())
+        for cache_name in (
+            "bangumi_cache.json", "filmarks_cache.json", "anidb_cache.json",
+            "absa_ensemble_cache.json", "absa_llm_cache.json", "anilist_metadata_cache.json",
+            "anilist_tags_cache.json", "mal_statistics_cache.json", "ru_titles_cache.json",
+        ):
+            cp = os.path.join(base_dir, "data", cache_name)
+            if os.path.exists(cp):
+                st = os.stat(cp)
+                h_g.update(f"{cache_name}:{st.st_size}:{int(st.st_mtime)}".encode())
+        global_sig = h_g.hexdigest()
+    new_hashes: Dict[str, str] = {}
+
     for ws in worker_specs:
         cid = ws[0]["id"]
-        if target_ids and cid not in target_ids:
+        spec_sig = ""
+        if args.incremental:
+            hs = hashlib.sha256(global_sig.encode())
+            hs.update(repr(ws[0]).encode("utf-8", errors="ignore"))
+            cfile = CANDIDATE_FILE_MAP.get(cid)
+            if cfile:
+                cfp = os.path.join(cand_dir, cfile)
+                if os.path.exists(cfp):
+                    st = os.stat(cfp)
+                    hs.update(f"{cfile}:{st.st_size}:{int(st.st_mtime)}".encode())
+            spec_sig = hs.hexdigest()
+            new_hashes[cid] = spec_sig
+
+        skip_by_ids = bool(target_ids and cid not in target_ids)
+        skip_by_hash = bool(args.incremental and not target_ids and prev_hashes.get(cid) == spec_sig)
+        if skip_by_ids or skip_by_hash:
             existing_sum = _summary_from_existing(ws[0], data_coll_dir)
             pub_ok = os.path.exists(os.path.join(public_coll_dir, ws[0]["file_name"]))
             if existing_sum is not None and pub_ok:
@@ -459,7 +503,7 @@ def main(argv: Optional[List[str]] = None) -> None:
                 continue
         active_specs.append(ws)
 
-    if target_ids:
+    if target_ids or args.incremental:
         unknown = sorted(target_ids - {ws[0]["id"] for ws in worker_specs})
         if unknown:
             print(f"[WARN] Unknown --ids ignored: {', '.join(unknown)}")
@@ -563,6 +607,10 @@ def main(argv: Optional[List[str]] = None) -> None:
     dump_json_fast(manifest_pub_path, manifest, pretty=False)
 
     build_catalog_indices(base_dir, worker_specs, public_coll_dir)
+
+    if args.incremental and new_hashes:
+        os.makedirs(os.path.dirname(cache_manifest_path), exist_ok=True)
+        dump_json_fast(cache_manifest_path, new_hashes, pretty=False)
 
     total_built = sum(item["items_count"] for item in manifest)
     elapsed_s = time.perf_counter() - t_start

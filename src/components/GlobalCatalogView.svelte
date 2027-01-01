@@ -6,6 +6,13 @@
   import { downloadChecklistCardPng } from '../utils/exportCard.js';
   import { loadLang, tr } from '../utils/i18n.js';
   import { hydrateCatalogLite, mergeCatalogText } from '../utils/catalogLite.js';
+  import {
+    ERA_BUCKETS,
+    TROPE_LABELS,
+    TROPE_LABELS_EN,
+    buildCatalogBackupPayload,
+    restoreCatalogBackup,
+  } from '../utils/catalogHelpers.js';
   import AnimeDnaPanel from './AnimeDnaPanel.svelte';
   import GemRouletteWidget from './GemRouletteWidget.svelte';
   import GlobalCatalogGrid from './GlobalCatalogGrid.svelte';
@@ -186,17 +193,6 @@
     return { seen, total, pct: Math.round((seen / total) * 100) };
   });
 
-  const ERA_BUCKETS = [
-    { id: 'all-time', ru: 'Топ-250', en: 'Top-250' },
-    { id: 'era-classic', ru: 'Классика', en: 'Classic' },
-    { id: 'era-2000s', ru: '2000-е', en: '2000s' },
-    { id: 'era-2010s', ru: '2010-е', en: '2010s' },
-    { id: '2026-year', ru: '2026', en: '2026' },
-    { id: 'movies-top', ru: 'Фильмы', en: 'Movies' },
-    { id: 'niche-gems', ru: 'Ниша', en: 'Niche' },
-    { id: 'donghua-top', ru: 'Дунхуа', en: 'Donghua' },
-  ];
-
   let showEraBars = $state(false);
   let eraProgress = $derived.by(() => {
     return ERA_BUCKETS.map((b) => {
@@ -215,15 +211,7 @@
 
   function exportCatalogBackup() {
     try {
-      const payload = {
-        app: 'animetop',
-        schema: 1,
-        exportedAt: new Date().toISOString(),
-        watchlist: JSON.parse(localStorage.getItem('animetop_watchlist') || '{"entries":{}}'),
-        bookmarks: JSON.parse(localStorage.getItem('animetop_bookmarks') || '[]'),
-        lang: localStorage.getItem('animetop_lang') || lang,
-        versusBestStreak: Number(localStorage.getItem('animetop_versus_best_streak') || '0'),
-      };
+      const payload = buildCatalogBackupPayload(lang);
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -246,77 +234,20 @@
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      try {
-        const data = JSON.parse(String(reader.result || '{}'));
-        if (data?.app !== 'animetop' && !data?.watchlist) {
-          pickToast = lang === 'en' ? 'Invalid backup file' : 'Неверный файл бэкапа';
-          setTimeout(() => { pickToast = ''; }, 2400);
-          return;
-        }
-        const entries = data.watchlist?.entries || {};
-        localStorage.setItem('animetop_watchlist', JSON.stringify({ entries, updatedAt: data.watchlist?.updatedAt || new Date().toISOString() }));
-        if (Array.isArray(data.bookmarks)) localStorage.setItem('animetop_bookmarks', JSON.stringify(data.bookmarks));
-        if (data.lang === 'en' || data.lang === 'ru') localStorage.setItem('animetop_lang', data.lang);
-        if (Number.isFinite(Number(data.versusBestStreak)) && Number(data.versusBestStreak) > 0) {
-          localStorage.setItem('animetop_versus_best_streak', String(Math.floor(Number(data.versusBestStreak))));
-        }
-        const next = new Set();
-        for (const [k, v] of Object.entries(entries)) {
-          if (v && v.status !== 'Plan to Watch') next.add(String(k));
-        }
-        watchedSet = next;
-        pickToast = lang === 'en' ? `Restored ${next.size} watched!` : `Восстановлено: ${next.size}`;
+      const res = restoreCatalogBackup(String(reader.result || '{}'));
+      if (!res.ok) {
+        pickToast = res.reason === 'invalid'
+          ? (lang === 'en' ? 'Invalid backup file' : 'Неверный файл бэкапа')
+          : (lang === 'en' ? 'Parse error' : 'Ошибка чтения JSON');
         setTimeout(() => { pickToast = ''; }, 2400);
-      } catch {
-        pickToast = lang === 'en' ? 'Parse error' : 'Ошибка чтения JSON';
-        setTimeout(() => { pickToast = ''; }, 2400);
+        return;
       }
+      watchedSet = res.watchedSet;
+      pickToast = lang === 'en' ? `Restored ${res.watchedSet.size} watched!` : `Восстановлено: ${res.watchedSet.size}`;
+      setTimeout(() => { pickToast = ''; }, 2400);
     };
     reader.readAsText(file, 'utf-8');
   }
-
-  const TROPE_LABELS = {
-    time_loop: 'Таймлуп',
-    political_drama: 'Политика и интриги',
-    coming_of_age: 'Взросление',
-    iyashikei_comfort: 'Уют / ияшикей',
-    philosophical: 'Философия',
-    found_family: 'Обретённая семья',
-    historical_epic: 'Исторический эпос',
-    anti_hero: 'Антигерой',
-    mystery_detective: 'Детектив',
-    grounded_sports: 'Реалистичный спорт',
-    workplace_adult: 'Взрослые герои / работа',
-    surreal_comedy: 'Сюрреализм / мета-юмор',
-    war_military: 'Военная драма',
-    cultivation_donghua: 'Культивация',
-    isekai_cheat: 'Исекай',
-    harem_fanservice: 'Гарем / этти',
-    magic_school: 'Магическая академия',
-    edgy_grimdark: 'Гримдарк',
-    dense_protagonist: 'Наивный ГГ',
-  };
-  const TROPE_LABELS_EN = {
-    time_loop: 'Time Loop',
-    political_drama: 'Politics & Intrigue',
-    coming_of_age: 'Coming of Age',
-    iyashikei_comfort: 'Iyashikei / Comfort',
-    philosophical: 'Philosophical',
-    found_family: 'Found Family',
-    historical_epic: 'Historical Epic',
-    anti_hero: 'Anti-Hero',
-    mystery_detective: 'Mystery / Detective',
-    grounded_sports: 'Grounded Sports',
-    workplace_adult: 'Adult Cast / Workplace',
-    surreal_comedy: 'Surreal / Meta Comedy',
-    war_military: 'War / Military',
-    cultivation_donghua: 'Cultivation',
-    isekai_cheat: 'Isekai',
-    harem_fanservice: 'Harem / Fanservice',
-    magic_school: 'Magic School',
-    edgy_grimdark: 'Grimdark',
-    dense_protagonist: 'Dense Protagonist',
-  };
 
   let query = $state('');
   let preset = $state('curator');
@@ -328,6 +259,7 @@
   let yearMax = $state(2026);
   let gemsOnly = $state(false);
   let standaloneOnly = $state(false);
+  let includeRevAdj = $state(true);
   let selectedTags = $state(/** @type {string[]} */ ([]));
   let sortBy = $state('cqi'); // 'cqi' | 'mal' | 'delta' | 'year' | 'rev'
   let visibleLimit = $state(60);
@@ -412,6 +344,7 @@
     yearMax = 2026;
     gemsOnly = false;
     standaloneOnly = false;
+    includeRevAdj = true;
     hideMvShorts = false;
     selectedTags = [];
     sortBy = 'cqi';
@@ -444,6 +377,7 @@
       watchedSet,
       sharedPickIds,
       customWeights,
+      includeRevAdj,
     })
   );
 </script>
@@ -621,6 +555,16 @@
         class="rounded-lg border px-2.5 py-1 text-xs font-semibold cursor-pointer {hideMvShorts ? 'border-cyan-500 bg-cyan-600/25 text-cyan-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
       >
         {tr(lang, 'hideMvShorts')}
+      </button>
+
+      <button
+        type="button"
+        aria-pressed={!includeRevAdj}
+        onclick={() => (includeRevAdj = !includeRevAdj)}
+        class="rounded-lg border px-2.5 py-1 text-xs font-semibold cursor-pointer {!includeRevAdj ? 'border-amber-500 bg-amber-600/25 text-amber-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
+        title={lang === 'en' ? 'Toggle review score adjustment (rev_adj). Off removes sort=newest review drift (2020s Δρ = -0.0088 vs East).' : 'Переключить поправку на рецензии (rev_adj). Выкл. убирает дрейф sort=newest (в 2020-х Δρ = -0.0088 к Востоку).'}
+      >
+        {includeRevAdj ? (lang === 'en' ? 'rev_adj: ON' : 'rev_adj: ВКЛ') : (lang === 'en' ? 'rev_adj: OFF' : 'rev_adj: ВЫКЛ')}
       </button>
 
       {#if hasCustomWeights(customWeights)}

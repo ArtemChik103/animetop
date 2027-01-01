@@ -68,6 +68,15 @@ ARTIFACTS = [
     ("v173_audit_impact_report.json", "Paired before-vs-after impact of v1.73.0 Filmarks/Bangumi/ABSA backfills and East-West ABSA drivers audit"),
     ("reading_status_and_decade_shift.json", "Reading Edition East-West decade shift and completion status bias audit (FINISHED vs RELEASING vs CANCELLED, 2000x bootstrap)"),
     ("v174_audit_impact_report.json", "Paired before-vs-after impact of v1.74.0 Bangumi non-OVA wave, Ext v2.25.0, and Reading status/EW audit"),
+    ("east_west_absa_controlled.json", "Controlled multivariate OLS audit of blind 5D ABSA drivers (HC3 SE, cluster bootstrap, Freedman-Lane permutation)"),
+    ("reading_status_controlled.json", "Reading Edition Simpson paradox and right-censoring decomposition (RELEASING vs FINISHED & EW decade shift)"),
+    ("mnar_sensitivity_bounds.json", "IPW propensity weighting and MNAR +/-0.50 SD sensitivity bounds for missing Bangumi, Filmarks, and AniDB scores"),
+    ("rev_adj_oot_validation.json", "East-blind holdout evaluation of rev_adj ON/OFF/0.5x/era-centered across eras"),
+    ("rev_adj_2020s_ablation.json", "Six-variant ablation of rev_adj policies in 2020s vs pre-2020 with paired bootstrap 95% CIs"),
+    ("adaptation_2027_predictions_v3_shadow.json", "Shadow v3 empirical-Bayes genre adaptation forecast (frozen t0 untouched)"),
+    ("platform_pilot_report.json", "Cross-ID Wikidata P4086->P5732 adoption, AOD 2026-27 audit, and candidate platform pilot decisions"),
+    ("absa_ceiling_report.json", "Remaining real-data ceilings across Anime ABSA 0M, platform gaps, and Reading web_novel"),
+    ("v175_audit_impact_report.json", "Paired before-vs-after impact of v1.75.0 Wikidata Bangumi backfill, controlled audits, and Story Essay"),
 ]
 
 

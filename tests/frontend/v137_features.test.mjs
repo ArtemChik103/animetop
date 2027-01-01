@@ -31,7 +31,9 @@ test('v1.37.0 wires dual-queue pools, Boundary Truncation Check, Mondrian CI, 2M
   assert.match(ry, /run_llm_disagreement_root_cause\.py/);
   assert.match(ry, /freeze_spring_2027_t0\.py/);
   const astroCfg = read('astro.config.mjs');
-  assert.match(astroCfg, /PRESET_LITE_KEYS/);
+  const optAssets = read('scripts/optimize_dist_assets.mjs');
+  assert.match(astroCfg, /emitCollectionsLite/);
+  assert.match(optAssets, /PRESET_LITE_KEYS/);
   assert.match(read('src/components/modal/ModalMetrologyTab.svelte'), /getMondrianConformalBand/);
   assert.match(read('src/components/modal/ModalOverviewTab.svelte'), /2M disagree/);
   assert.match(read('src/components/AnimeDetailPage.astro'), /2M disagree/);

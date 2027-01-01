@@ -27,17 +27,18 @@ export function computeEbLogMembersWeight(item, k = 16.0) {
 }
 
 /**
- * Ranks items by the active preset (curator, curator_eb, critics, reviews_first, hall_of_fame)
- * and optional custom What-If slider weights.
+ * Ranks items by the active preset (curator, curator_eb, critics, reviews_first, hall_of_fame),
+ * optional custom What-If slider weights, and optional rev_adj toggle.
  * @param {Array<any>} animeList
  * @param {string} activePreset
  * @param {{ wRev: number, wCur: number, wSeq: number } | null} customWeights
  * @param {boolean} isPersonalized
  * @param {number} [ebK]
+ * @param {boolean} [includeRevAdj]
  */
-export function computePresetRankedList(animeList, activePreset, customWeights, isPersonalized, ebK = 16.0) {
+export function computePresetRankedList(animeList, activePreset, customWeights, isPersonalized, ebK = 16.0, includeRevAdj = true) {
   const applyCw = hasCustomWeights(customWeights);
-  if (isPersonalized || (activePreset === 'curator' && !applyCw)) {
+  if (isPersonalized || (activePreset === 'curator' && !applyCw && includeRevAdj)) {
     return animeList;
   }
   const basePreset = activePreset === 'curator_eb' || activePreset === 'safe_lcb' ? 'curator' : activePreset;
@@ -101,6 +102,15 @@ export function computePresetRankedList(animeList, activePreset, customWeights, 
       next.cqi = sc.cqi;
       next.cqi_rank = sc.cqi_rank;
       next.delta = sc.delta;
+    }
+
+    if (!includeRevAdj) {
+      const ra = Number(next.rev_adj ?? 0);
+      if (Number.isFinite(ra) && ra !== 0) {
+        next.cqi = Math.max(1.0, Math.min(10.0, Number((Number(next.cqi ?? 7.5) - ra).toFixed(3))));
+        next.cqi_rank = Math.max(1.0, Math.min(10.0, Number((Number(next.cqi_rank ?? next.cqi) - ra).toFixed(3))));
+        next.delta = Number((next.cqi_rank - Number(next.mal_score ?? 7.5)).toFixed(3));
+      }
     }
     return next;
   });

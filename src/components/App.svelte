@@ -3,11 +3,7 @@
   import { readUrlState, writeUrlState } from '../utils/urlState.js';
   import { loadWatchlist, saveWatchlist } from '../utils/watchlist.js';
   import { computePresetRankedList, filterLeaderboardItems } from '../utils/leaderboardFilter.js';
-  import {
-    loadCustomWeights,
-    saveCustomWeights,
-    clearCustomWeights,
-  } from '../utils/customPreset.js';
+  import { loadCustomWeights, saveCustomWeights, clearCustomWeights } from '../utils/customPreset.js';
   import { loadLang, saveLang } from '../utils/i18n.js';
   import { hydrateCatalogLite, mergeCatalogText } from '../utils/catalogLite.js';
   import {
@@ -29,6 +25,7 @@
   import AppModals from './AppModals.svelte';
   import AppStatusBanners from './AppStatusBanners.svelte';
   import AppHeroBanner from './AppHeroBanner.svelte';
+  import AppLazyViews from './AppLazyViews.svelte';
 
   let { initialData = [], manifest = [], initialRankDiff = null, initialLang = 'en' } = $props();
 
@@ -47,6 +44,7 @@
   let selectedTier = $state('all');
   let selectedConf = $state('all');
   let onePerFranchise = $state(false);
+  let includeRevAdj = $state(true);
   let newOnly = $state(true);
   let hideMvShorts = $state(false);
   let customWeights = $state(null); // { wRev, wCur, wSeq } | null
@@ -235,6 +233,7 @@
     if (initial.origin) selectedOrigin = initial.origin;
     if (initial.hideWatched) hideWatched = true;
     if (initial.hideMv) hideMvShorts = true;
+    if (initial.includeRevAdj === false) includeRevAdj = false;
     if (initial.newOnly) newOnly = true;
     const cw = resolveInitialCustomWeights(initial, loadCustomWeights, saveCustomWeights);
     if (cw) customWeights = cw;
@@ -281,6 +280,7 @@
       preset: activePreset,
       view: viewMode,
       dedup: onePerFranchise,
+      includeRevAdj,
       newOnly,
       hideWatched,
       hideMv: hideMvShorts,
@@ -303,6 +303,7 @@
       preset: activePreset,
       view: viewMode,
       dedup: onePerFranchise,
+      includeRevAdj,
       newOnly,
       hideWatched,
       hideMv: hideMvShorts,
@@ -435,9 +436,9 @@
   // Precompute lowercase search blobs once per collection instead of per keystroke
   let searchIndex = $derived.by(() => buildAnimeSearchIndex(animeList));
 
-  // Apply selected scoring preset (incl. experimental EB-Shrink) + optional custom What-If slider weights
+  // Apply selected scoring preset (incl. experimental EB-Shrink) + optional custom What-If slider weights + rev_adj toggle
   let presetRankedList = $derived.by(() =>
-    computePresetRankedList(animeList, activePreset, customWeights, isPersonalized)
+    computePresetRankedList(animeList, activePreset, customWeights, isPersonalized, 16.0, includeRevAdj)
   );
 
   // Reference rank maps for ▲/▼ rank-shift badges vs MAL and Hall of Fame
@@ -462,9 +463,18 @@
     const sourceList = isGlobal
       ? globalCatalog.map((it, idx) => {
           const ps = basePreset !== 'curator' ? it.preset_scores?.[basePreset] : null;
-          return ps
-            ? { ...it, cqi: ps.cqi ?? ps.cqi_rank, cqi_rank: ps.cqi_rank, delta: ps.delta, rank: it.global_rank || idx + 1 }
-            : { ...it, rank: it.global_rank || idx + 1 };
+          let cqiVal = Number(ps?.cqi ?? ps?.cqi_rank ?? it.cqi ?? it.cqi_rank ?? 0);
+          let cqiRankVal = Number(ps?.cqi_rank ?? it.cqi_rank ?? it.cqi ?? 0);
+          let deltaVal = Number(ps?.delta ?? it.delta ?? 0);
+          if (!includeRevAdj) {
+            const ra = Number(it.rev_adj ?? 0);
+            if (Number.isFinite(ra) && ra !== 0) {
+              cqiVal = Math.max(1, Math.min(10, Number((cqiVal - ra).toFixed(3))));
+              cqiRankVal = Math.max(1, Math.min(10, Number((cqiRankVal - ra).toFixed(3))));
+              deltaVal = Number((cqiRankVal - Number(it.mal_score ?? 0)).toFixed(3));
+            }
+          }
+          return { ...it, cqi: cqiVal, cqi_rank: cqiRankVal, delta: deltaVal, rank: it.global_rank || idx + 1 };
         })
       : presetRankedList;
     return filterLeaderboardItems({
@@ -531,6 +541,7 @@
       bind:selectedTier
       bind:selectedConf
       bind:onePerFranchise
+      bind:includeRevAdj
       bind:newOnly
       bind:hideMvShorts
       isSeasonalCollection={activeManifestItem.group === 'season_2026'}
@@ -634,122 +645,23 @@
           </div>
         </section>
       {/if}
-    {:else if viewMode === 'grid'}
-      {#await import('./AnimeGrid.svelte') then { default: AnimeGrid }}
-        <AnimeGrid
-          animeList={filteredList}
-          {density}
-          {lang}
-          {bookmarks}
-          {compareIds}
-          onSelectAnime={openAnimeDetail}
-          onToggleBookmark={toggleBookmark}
-          onToggleCompare={toggleCompare}
-          onResetFilters={resetFilters}
-        />
-      {:catch}
-        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          {lang === 'en' ? 'Failed to load grid view. Check your connection and reload.' : 'Не удалось загрузить модуль карточек. Проверьте соединение и обновите страницу.'}
-        </div>
-      {/await}
-    {:else if viewMode === 'gems'}
-      {#await import('./GemRadarView.svelte') then { default: GemRadarView }}
-        <GemRadarView
-          animeList={filteredList}
-          {compareIds}
-          {lang}
-          onSelectAnime={openAnimeDetail}
-          onToggleCompare={toggleCompare}
-        />
-      {:catch}
-        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          {lang === 'en' ? 'Failed to load Gem Radar. Reload the page.' : 'Не удалось загрузить «Радар находок». Обновите страницу.'}
-        </div>
-      {/await}
-    {:else if viewMode === 'clash'}
-      {#await import('./EastWestClashView.svelte') then { default: EastWestClashView }}
-        <EastWestClashView
-          animeList={presetRankedList}
-          {globalCatalog}
-          {compareIds}
-          {lang}
-          onSelectAnime={openAnimeDetail}
-          onToggleCompare={toggleCompare}
-        />
-      {:catch}
-        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          {lang === 'en' ? 'Failed to load East vs West view. Reload the page.' : 'Не удалось загрузить витрину «Восток vs Запад». Обновите страницу.'}
-        </div>
-      {/await}
-    {:else if viewMode === 'timetest'}
-      {#await import('./TimeTestView.svelte') then { default: TimeTestView }}
-        <TimeTestView
-          animeList={presetRankedList}
-          {globalCatalog}
-          {lang}
-          onSelectAnime={openAnimeDetail}
-        />
-      {:catch}
-        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          {lang === 'en' ? 'Failed to load Time Test view. Reload the page.' : 'Не удалось загрузить витрину «Проверка временем». Обновите страницу.'}
-        </div>
-      {/await}
-    {:else if viewMode === 'hyperadar'}
-      {#await import('./HypeRadarView.svelte') then { default: HypeRadarView }}
-        <HypeRadarView
-          animeList={presetRankedList}
-          {globalCatalog}
-          {lang}
-          onSelectAnime={openAnimeDetail}
-        />
-      {:catch}
-        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          {lang === 'en' ? 'Failed to load Hype Radar. Reload the page.' : 'Не удалось загрузить «Радар хайпа». Обновите страницу.'}
-        </div>
-      {/await}
-    {:else if viewMode === 'topology'}
-      {#await import('./TopologicalMap.svelte') then { default: TopologicalMap }}
-        <TopologicalMap
-          animeList={presetRankedList}
-          {lang}
-          onSelectAnime={openAnimeDetail}
-        />
-      {:catch}
-        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          {lang === 'en' ? 'Failed to load topological map. Reload the page.' : 'Не удалось загрузить топологическую карту. Обновите страницу.'}
-        </div>
-      {/await}
-    {:else if viewMode === 'whatif'}
-      {#await import('./WhatIfSimulator.svelte') then { default: WhatIfSimulator }}
-        <WhatIfSimulator
-          animeList={presetRankedList}
-          {activePreset}
-          {lang}
-          initialWeights={customWeights}
-          onSelectAnime={openAnimeDetail}
-          onApplyWeights={(w) => {
-            customWeights = w;
-            saveCustomWeights(w);
-            viewMode = 'table';
-          }}
-        />
-      {:catch}
-        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          {lang === 'en' ? 'Failed to load What-If simulator. Reload the page.' : 'Не удалось загрузить симулятор What-If. Обновите страницу.'}
-        </div>
-      {/await}
-    {:else if viewMode === 'analytics'}
-      {#await import('./StudioDecadeAnalytics.svelte') then { default: StudioDecadeAnalytics }}
-        <StudioDecadeAnalytics
-          animeList={presetRankedList}
-          {lang}
-          onSelectAnime={openAnimeDetail}
-        />
-      {:catch}
-        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-6 text-center text-xs text-rose-200">
-          {lang === 'en' ? 'Failed to load Analytics view. Reload the page.' : 'Не удалось загрузить вкладку аналитики. Обновите страницу.'}
-        </div>
-      {/await}
+    {:else}
+      <AppLazyViews
+        bind:viewMode
+        {filteredList}
+        {presetRankedList}
+        {globalCatalog}
+        {density}
+        {lang}
+        {bookmarks}
+        {compareIds}
+        {activePreset}
+        bind:customWeights
+        onSelectAnime={openAnimeDetail}
+        onToggleBookmark={toggleBookmark}
+        onToggleCompare={toggleCompare}
+        onResetFilters={resetFilters}
+      />
     {/if}
  </main>
 
@@ -791,6 +703,7 @@
      <nav aria-label={lang === 'en' ? 'Footer links' : 'Ссылки в подвале'} class="flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-400">
        <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/methodology/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'Methodology' : 'Методология'}</a>
        <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/lab/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'Lab' : 'Лаборатория'}</a>
+       <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/story/`} class="hover:text-slate-200 transition">{lang === 'en' ? '60Y Story' : 'История 60 лет'}</a>
        <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/developers/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'API' : 'API'}</a>
        <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/privacy/`} class="hover:text-slate-200 transition">{lang === 'en' ? 'Privacy' : 'Приватность'}</a>
        <a href="https://github.com/ArtemChik103/animetop" target="_blank" rel="noopener noreferrer" class="hover:text-slate-200 transition">GitHub</a>

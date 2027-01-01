@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **195** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **204** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (103)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (105)
 
 | Script | Purpose |
 | --- | --- |
@@ -14,6 +14,7 @@ Auto-generated index of **195** top-level Python scripts. Regenerate with `pytho
 | `audit_reading_reactions_and_bias.py` | Empirical audit of MAL 7-bucket reaction weighting schemes on Reading Edition |
 | `audit_spring_2027.py` | Non-destructive audit for the SHA-256 frozen Spring 2027 t0 forecast. |
 | `backfill_bangumi_jp_native.py` | Strict JP/CN/Romaji native-title Bangumi backfill (`api.bgm.tv/v0/search/subjects`) |
+| `backfill_bangumi_wikidata.py` | Zero-scraping cross-ID Bangumi resolver using Wikidata SPARQL (P4086 MAL <-> P5732 Bangumi) |
 | `backfill_filmarks_obs4.py` | Targeted high-precision Filmarks recovery for obs=4 anime missing Filmarks in |
 | `backfill_priority_gaps.py` | High-ROI targeted backfill strictly for top_priority_gaps in public/data/data_health_matrix.json. |
 | `backfill_reading_mangadex_search.py` | Polite MangaDex title-search backfill for Reading Edition entries lacking a mangadex_id UUID |
@@ -61,6 +62,7 @@ Auto-generated index of **195** top-level Python scripts. Regenerate with `pytho
 | `check_api_v1_schema.py` | CI schema & integrity guard for static JSON endpoints in dist/api/v1/. |
 | `check_dist_budget.py` | CI Dist Size & Performance Budget Guard for GitHub Pages (1 GB soft limit). |
 | `check_dist_links.py` | Fast internal link & asset integrity auditor across all built HTML pages in dist/. |
+| `check_docs_consistency.py` | CI Documentation & Release Metadata Consistency Guard. |
 | `dedup_filmarks_cache.py` | Deduplicate Filmarks cache entries sharing the exact same Filmarks URL (OVA/Special/Cour-2 collisions). |
 | `enrich_web_novels_deep.py` | Deep enrichment for Reading Edition web novels & prose novels via Shikimori /api/ranobe/{id} |
 | `evaluate_adaptation_2027_predictions.py` | Companion evaluator for SHA-256 frozen `public/data/adaptation_2027_predictions_t0.json`. |
@@ -110,7 +112,7 @@ Auto-generated index of **195** top-level Python scripts. Regenerate with `pytho
 | `update_rank_snapshot.py` | Maintains data/rank_snapshot.json and emits public/data/rank_diff.json |
 | `verify_all_requirements.py` | — |
 
-## Audits, Reports & Charts (12)
+## Audits, Reports & Charts (13)
 
 | Script | Purpose |
 | --- | --- |
@@ -125,6 +127,7 @@ Auto-generated index of **195** top-level Python scripts. Regenerate with `pytho
 | `run_all_audits.py` | Parallel DAG runner for the AnimeTop post-build audit & export suite. |
 | `run_bangumi_within_title_audit.py` | True WITHIN-TITLE calibration audit: Bangumi ZH comments ABSA vs MAL/AniList ABSA |
 | `run_reading_bangumi_impact_audit.py` | Audit the real before-vs-after impact of merging +271 Bangumi ratings into Reading Edition |
+| `run_rev_adj_2020s_ablation.py` | Ablation of rev_adj policies in the 2020s vs earlier eras (v1.75.0, zero formula mutation). |
 | `verify_winter_2027_readiness.py` | Pre-flight readiness guard for Winter 2027 (starts 2027-01-15) and Spring 2027 pre-registered baselines. |
 
 ## Backfill, Scraping & LLM Pipelines (36)
@@ -168,14 +171,18 @@ Auto-generated index of **195** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (44)
+## Build, Packaging, Export & Utilities (50)
 
 | Script | Purpose |
 | --- | --- |
+| `animetop_mcp.py` | AnimeTop Honest CQI — Local CLI & MCP Server (zero-scraping, offline-first). |
 | `apply_episodes_data_driven.py` | Data-driven updater for summer_2026_raw.json and full_aggregated_reviews.json. |
+| `build_absa_ceiling_report.py` | Generate public/data/absa_ceiling_report.json documenting the remaining real-data |
 | `build_absa_llm_cache.py` | Multi-key concurrent offline LLM ABSA pipeline -> data/absa_llm_cache.json. |
 | `build_adaptation_paradox_report.py` | Build 'Adaptation Paradox' studio AND director cross-media report from Reading Edition |
+| `build_adaptation_v3_shadow.py` | Shadow v3 Source-to-Anime Adaptation Model (v1.75.0 track B). |
 | `build_clean_candidate_pools.py` | — |
+| `build_controlled_audits.py` | Controlled scientific audits runner (modularized into scripts/audits/). |
 | `build_era_evolution_report.py` | Build multi-decade historical anime evolution dataset (1970–2026) from catalog_index.json. |
 | `build_historical_reviews_cache.py` | Extract compact per-title MAL historical reviews cache from data/real_mal_reviews.parquet for active candidate |
 | `build_reading_absa_cache.py` | Blind 2-model ABSA pipeline for Reading Edition (manga, light novels, manhwa, manhua, web novels). |
@@ -197,6 +204,8 @@ Auto-generated index of **195** top-level Python scripts. Regenerate with `pytho
 | `build_v173_impact_report.py` | Build paired before-vs-after audit impact report for v1.73.0. |
 | `build_v174_chart29.py` | Build Chart 29: Reading Edition East-West decade shift & completion status bias (v1.74.0). |
 | `build_v174_impact_report.py` | Build paired before-vs-after audit impact report for v1.74.0. |
+| `build_v175_audit_impact.py` | Build public/data/v175_audit_impact_report.json comparing git HEAD (v1.74.0) |
+| `build_v175_chart30.py` | Build Chart 30: Controlled 5D ABSA Drivers & rev_adj 2020s Trade-Off (v1.75.0). |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |
 | `extend_all_time_pool.py` | Extends data/candidates/candidates_all_time.json beyond 410 entries (toward 550+ verified |

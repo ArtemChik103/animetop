@@ -22,6 +22,7 @@ export function readUrlState() {
   if (p.get('newOnly') === '1') state.newOnly = true;
   if (p.get('hideWatched') === '1') state.hideWatched = true;
   if (p.get('hideMv') === '1') state.hideMv = true;
+  if (p.get('rev') === '0') state.includeRevAdj = false;
   const wRev = p.get('w_rev');
   if (wRev !== null && Number.isFinite(Number(wRev))) state.wRev = Math.max(0, Math.min(2.5, Number(wRev)));
   const wCur = p.get('w_cur');
@@ -64,6 +65,7 @@ export function writeUrlState(state) {
   if (state.newOnly) p.set('newOnly', '1');
   if (state.hideWatched) p.set('hideWatched', '1');
   if (state.hideMv) p.set('hideMv', '1');
+  if (state.includeRevAdj === false) p.set('rev', '0');
   if (state.wRev != null && Math.abs(Number(state.wRev) - 1.0) > 0.01) p.set('w_rev', Number(state.wRev).toFixed(2));
   if (state.wCur != null && Math.abs(Number(state.wCur) - 1.0) > 0.01) p.set('w_cur', Number(state.wCur).toFixed(2));
   if (state.wSeq != null && Math.abs(Number(state.wSeq) - 1.0) > 0.01) p.set('w_seq', Number(state.wSeq).toFixed(2));

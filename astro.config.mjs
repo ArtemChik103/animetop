@@ -6,6 +6,7 @@ import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { emitApiV1 } from './scripts/emit_api_v1.mjs';
+import { emitCollectionsLite, externalizeAstroIslandRuntime } from './scripts/optimize_dist_assets.mjs';
 
 const BASE = (process.env.ASTRO_BASE || '/').replace(/\/+$/, '');
 const BASE_PREFIX = BASE ? `${BASE}` : '';
@@ -195,6 +196,15 @@ function optimizeDistAssets() {
         v173_audit_impact: `${urlBase}/api/v1/v173-audit-impact.json`,
         reading_status_and_decade_shift: `${urlBase}/api/v1/reading-status-and-decade-shift.json`,
         v174_audit_impact: `${urlBase}/api/v1/v174-audit-impact.json`,
+        east_west_absa_controlled: `${urlBase}/api/v1/east-west-absa-controlled.json`,
+        reading_status_controlled: `${urlBase}/api/v1/reading-status-controlled.json`,
+        mnar_sensitivity_bounds: `${urlBase}/api/v1/mnar-sensitivity-bounds.json`,
+        rev_adj_oot_validation: `${urlBase}/api/v1/rev-adj-oot-validation.json`,
+        rev_adj_2020s_ablation: `${urlBase}/api/v1/rev-adj-2020s-ablation.json`,
+        adaptation_2027_v3_shadow: `${urlBase}/api/v1/adaptation-2027-v3-shadow.json`,
+        platform_pilot_report: `${urlBase}/api/v1/platform-pilot-report.json`,
+        absa_ceiling_report: `${urlBase}/api/v1/absa-ceiling-report.json`,
+        v175_audit_impact: `${urlBase}/api/v1/v175-audit-impact.json`,
           absa_disagreement: `${urlBase}/api/v1/absa-disagreement.json`,
           absa_affine_calibration: `${urlBase}/api/v1/absa-affine-calibration.json`,
           absa_weight_sweep: `${urlBase}/api/v1/absa-weight-sweep.json`,
@@ -308,6 +318,15 @@ function optimizeDistAssets() {
     ['v173_audit_impact_report.json', 'v173-audit-impact.json'],
     ['reading_status_and_decade_shift.json', 'reading-status-and-decade-shift.json'],
     ['v174_audit_impact_report.json', 'v174-audit-impact.json'],
+    ['east_west_absa_controlled.json', 'east-west-absa-controlled.json'],
+    ['reading_status_controlled.json', 'reading-status-controlled.json'],
+    ['mnar_sensitivity_bounds.json', 'mnar-sensitivity-bounds.json'],
+    ['rev_adj_oot_validation.json', 'rev-adj-oot-validation.json'],
+    ['rev_adj_2020s_ablation.json', 'rev-adj-2020s-ablation.json'],
+    ['adaptation_2027_predictions_v3_shadow.json', 'adaptation-2027-v3-shadow.json'],
+    ['platform_pilot_report.json', 'platform-pilot-report.json'],
+    ['absa_ceiling_report.json', 'absa-ceiling-report.json'],
+    ['v175_audit_impact_report.json', 'v175-audit-impact.json'],
           ['absa_disagreement_report.json', 'absa-disagreement.json'],
           ['absa_affine_calibration_report.json', 'absa-affine-calibration.json'],
           ['absa_weight_sweep_report.json', 'absa-weight-sweep.json'],
@@ -407,6 +426,15 @@ function optimizeDistAssets() {
     '/api/v1/v173-audit-impact.json': { get: { summary: 'v1.73 audit impact report', responses: { '200': { description: 'JSON report' } } } },
     '/api/v1/reading-status-and-decade-shift.json': { get: { summary: 'Reading Edition East-West decade shift and completion status bias audit (2000x bootstrap)', responses: { '200': { description: 'JSON report' } } } },
     '/api/v1/v174-audit-impact.json': { get: { summary: 'v1.74 audit impact report', responses: { '200': { description: 'JSON report' } } } },
+    '/api/v1/east-west-absa-controlled.json': { get: { summary: 'Controlled multivariate OLS audit of blind 5D ABSA drivers (HC3 + cluster bootstrap + permutation)', responses: { '200': { description: 'JSON report' } } } },
+    '/api/v1/reading-status-controlled.json': { get: { summary: 'Reading Edition Simpson paradox and right-censoring decomposition', responses: { '200': { description: 'JSON report' } } } },
+    '/api/v1/mnar-sensitivity-bounds.json': { get: { summary: 'IPW weighting and MNAR +/-0.50 SD sensitivity bounds for missing East platforms', responses: { '200': { description: 'JSON report' } } } },
+    '/api/v1/rev-adj-oot-validation.json': { get: { summary: 'East-blind holdout evaluation of rev_adj variants by era', responses: { '200': { description: 'JSON report' } } } },
+    '/api/v1/rev-adj-2020s-ablation.json': { get: { summary: 'Six-variant ablation of rev_adj policies in 2020s vs pre-2020', responses: { '200': { description: 'JSON report' } } } },
+    '/api/v1/adaptation-2027-v3-shadow.json': { get: { summary: 'Shadow v3 genre EB adaptation forecast (frozen t0 unchanged)', responses: { '200': { description: 'JSON forecast' } } } },
+    '/api/v1/platform-pilot-report.json': { get: { summary: 'Wikidata cross-ID adoption, AOD 2026-27 check, and platform pilot decisions', responses: { '200': { description: 'JSON report' } } } },
+    '/api/v1/absa-ceiling-report.json': { get: { summary: 'Remaining real-data ceilings across Anime ABSA 0M and Reading web_novel', responses: { '200': { description: 'JSON report' } } } },
+    '/api/v1/v175-audit-impact.json': { get: { summary: 'v1.75 audit impact report', responses: { '200': { description: 'JSON report' } } } },
           '/api/v1/absa-disagreement.json': { get: { summary: 'Blind Qwen vs Gemini ABSA disagreement audit', responses: { '200': { description: 'JSON report' } } } },
           '/api/v1/absa-affine-calibration.json': { get: { summary: 'Affine cross-model ABSA calibration report', responses: { '200': { description: 'JSON report' } } } },
           '/api/v1/absa-weight-sweep.json': { get: { summary: 'ABSA weight sensitivity sweep audit', responses: { '200': { description: 'JSON report' } } } },
@@ -475,6 +503,15 @@ function optimizeDistAssets() {
         v173_audit_impact: `${urlBase}/api/v1/v173-audit-impact.json`,
         reading_status_and_decade_shift: `${urlBase}/api/v1/reading-status-and-decade-shift.json`,
         v174_audit_impact: `${urlBase}/api/v1/v174-audit-impact.json`,
+        east_west_absa_controlled: `${urlBase}/api/v1/east-west-absa-controlled.json`,
+        reading_status_controlled: `${urlBase}/api/v1/reading-status-controlled.json`,
+        mnar_sensitivity_bounds: `${urlBase}/api/v1/mnar-sensitivity-bounds.json`,
+        rev_adj_oot_validation: `${urlBase}/api/v1/rev-adj-oot-validation.json`,
+        rev_adj_2020s_ablation: `${urlBase}/api/v1/rev-adj-2020s-ablation.json`,
+        adaptation_2027_v3_shadow: `${urlBase}/api/v1/adaptation-2027-v3-shadow.json`,
+        platform_pilot_report: `${urlBase}/api/v1/platform-pilot-report.json`,
+        absa_ceiling_report: `${urlBase}/api/v1/absa-ceiling-report.json`,
+        v175_audit_impact: `${urlBase}/api/v1/v175-audit-impact.json`,
         };
         emitApiV1({
           distDir,
@@ -493,72 +530,8 @@ function optimizeDistAssets() {
           console.log('[optimizeDistAssets] Excluded build-time catalog_index.json from dist/data/.');
         }
 
-        // Emit slim minified collections_lite/*.json for fast dashboard switching (modal-only fields hydrate lazily via /api/v1/anime/{id}.json)
-        const distCollDir = path.join(distDir, 'data', 'collections');
-        const distCollLiteDir = path.join(distDir, 'data', 'collections_lite');
-        if (fs.existsSync(distCollDir)) {
-          fs.mkdirSync(distCollLiteDir, { recursive: true });
-          const STRIP_KEYS = [
-            'shap',
-            'multicultural_quotes',
-            'score_histogram',
-            'bimodality',
-            'conformal_prediction',
-            'strategy_proof',
-            'pros',
-            'cons',
-            'similar_to',
-            'aspect_mentions',
-            'aspect_confidence',
-            'raw_reviews',
-            'reviews',
-          ];
-          let rawBytes = 0;
-          let liteBytes = 0;
-          let liteCount = 0;
-          for (const fname of fs.readdirSync(distCollDir)) {
-            if (!fname.endsWith('.json')) continue;
-            const fullPath = path.join(distCollDir, fname);
-            const rawBuf = fs.readFileSync(fullPath);
-            rawBytes += rawBuf.length;
-            const parsed = JSON.parse(rawBuf.toString('utf-8'));
-            if (!Array.isArray(parsed)) continue;
-            const PRESET_LITE_KEYS = ['cqi', 'cqi_rank', 'delta', 'ci_95', 'rev_adj', 'west_share', 'east_share'];
-            const slim = parsed.map((row) => {
-              if (!row || typeof row !== 'object') return row;
-              const copy = { ...row };
-              for (const k of STRIP_KEYS) delete copy[k];
-              if (copy.preset_scores && typeof copy.preset_scores === 'object') {
-                const slimPs = {};
-                for (const [pk, pv] of Object.entries(copy.preset_scores)) {
-                  if (pv && typeof pv === 'object') {
-                    const out = {};
-                    for (const f of PRESET_LITE_KEYS) {
-                      if (pv[f] !== undefined) out[f] = pv[f];
-                    }
-                    slimPs[pk] = out;
-                  }
-                }
-                copy.preset_scores = slimPs;
-              }
-              return copy;
-            });
-            const outStr = JSON.stringify(slim);
-            liteBytes += Buffer.byteLength(outStr, 'utf-8');
-            fs.writeFileSync(path.join(distCollLiteDir, fname), outStr, 'utf-8');
-            liteCount += 1;
-          }
-          if (liteCount > 0 && rawBytes > 0) {
-            const pct = (((rawBytes - liteBytes) / rawBytes) * 100).toFixed(1);
-            console.log(
-              `[optimizeDistAssets] Emitted ${liteCount} collections_lite/*.json (${(rawBytes / 1048576).toFixed(2)} MB -> ${(liteBytes / 1048576).toFixed(2)} MB, -${pct}%).`
-            );
-            // Strip full dist/data/collections/ (~52.6 MB): App.svelte loads collections_lite/,
-            // and Astro SSR / OG cards / feeds read public/data/collections/ at build time.
-            fs.rmSync(distCollDir, { recursive: true, force: true });
-            console.log('[optimizeDistAssets] Excluded duplicate full dist/data/collections/ from Pages bundle.');
-          }
-        }
+        // Emit slim minified collections_lite/*.json and exclude duplicate dist/data/collections/.
+        emitCollectionsLite(distDir);
 
         // Generate 1200x630 OpenGraph JPEG cards into dist/og/ (skippable via SKIP_OG=1 for intermediate subpath QA builds)
         if (process.env.SKIP_OG === '1') {
@@ -571,44 +544,8 @@ function optimizeDistAssets() {
           }
         }
 
-        // Deduplicate Astro's identical ~4.9 KB inline `astro-island` runtime across 11,054 HTML pages
-        // into one cacheable dist/_astro/astro-island-rt.js file (saves ~54 MB on GitHub Pages!).
-        const islandMarker = "customElements.define(`astro-island`,o)";
-        const islandMarkerAlt = 'customElements.define("astro-island",o)';
-        let islandScriptText = null;
-        let islandCount = 0;
-        let islandSavedBytes = 0;
-        const rtFileName = 'astro-island-rt.js';
-        const rtTag = `<script src="${BASE_PREFIX}/_astro/${rtFileName}"></script>`;
-        const islandWalk = (dirPath) => {
-          for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
-            const full = path.join(dirPath, entry.name);
-            if (entry.isDirectory()) {
-              islandWalk(full);
-            } else if (entry.name.endsWith('.html')) {
-              const html = fs.readFileSync(full, 'utf-8');
-              if (!html.includes(islandMarker) && !html.includes(islandMarkerAlt)) continue;
-              const next = html.replace(/<script>((?:(?!<\/script>)[\s\S])*?customElements\.define\([`"]astro-island[`"],o\)\}{1,3}\)\(\);)<\/script>/, (fullMatch, body) => {
-                if (islandScriptText === null) {
-                  islandScriptText = body;
-                } else if (islandScriptText !== body) {
-                  return fullMatch;
-                }
-                islandCount += 1;
-                islandSavedBytes += Buffer.byteLength(fullMatch, 'utf-8') - Buffer.byteLength(rtTag, 'utf-8');
-                return rtTag;
-              });
-              if (next !== html) fs.writeFileSync(full, next, 'utf-8');
-            }
-          }
-        };
-        islandWalk(distDir);
-        if (islandScriptText && islandCount > 0) {
-          const astroOutDir = path.join(distDir, '_astro');
-          fs.mkdirSync(astroOutDir, { recursive: true });
-          fs.writeFileSync(path.join(astroOutDir, rtFileName), islandScriptText, 'utf-8');
-          console.log(`[optimizeDistAssets] Externalized astro-island runtime across ${islandCount} HTML pages (-${(islandSavedBytes / 1048576).toFixed(2)} MB).`);
-        }
+        // Deduplicate Astro's identical inline `astro-island` runtime across HTML pages.
+        externalizeAstroIslandRuntime(distDir, BASE_PREFIX);
 
         // Note: sitemap.xml is generated dynamically by src/pages/sitemap.xml.ts (includes /retro-2026/ & /reading/[id]/).
       },

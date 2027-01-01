@@ -2,6 +2,413 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.75.0] — 2027-01-02 (Wikidata Bangumi +73, Controlled Audits, /story/ Essay, MCP Audit, Chart 30 & Ext v2.26.0)
+
+### Cross-ID Coverage & Ceiling Audits
+- **Wikidata Cross-ID Bangumi Backfill (`scripts/backfill_bangumi_wikidata.py`, `+73` verified IDs → `3,583` unique, `0` collisions):** Mapped `P4086 → P5732` and verified every hit against `api.bgm.tv/v0/subjects/{id}` (`type=2`, `|Δyear| <= 1`, uniqueness, `votes >= 5`), lifting active catalog coverage to `3,342` (`+27` newly gained active Bangumi scores, `42` updated titles, `mean ΔCQI = +0.2235`). Notable jumps: *GoShogun: The Time Étranger* (`+1.036`), *Doraemon: A Grandmother's Recollections* (`+0.822`), *Doraemon: The Day When I Was Born* (`+0.699`), *Zoids* (`+0.592`), *Mobile Suit Gundam ZZ* (`+0.574`), and *Crayon Shin-chan: The Adult Empire Strikes Back* (`+0.501`). Catalog stands at **`3,838` unique titles** (`removed: ['49733', '62856']`, `added: ['50672']`), `obs={2: 346, 3: 977, 4: 1,266, 5: 1,249}`, and `conf={high: 2,161, medium: 1,506, low: 171}` (`absa_0m: 165`, `no_wl: 144`).
+- **Platform Pilot & AOD `2026-27` Audit (`platform_pilot_report.json`, `absa_ceiling_report.json`):** Downloaded `manami-project/anime-offline-database` release `2026-27` (`59.44 MB`, `41,537` entries) and confirmed **zero** `bgm.tv`/`bangumi.tv` URLs across all `399` remaining missing-Bangumi entries. Kept `NO_NEW_RATING_PLATFORM_ADDED_USE_CROSS_ID` (Annict `401`, Anikore TLS timeout, Douban anti-bot, redundant Western trackers rejected). Classified the `165` `0M` ABSA titles (`20` with cached review keys, only `5` with `>=50K` members) and `Reading web_novel` (`84` total, `75` Bangumi, `0` AniList).
+
+### Controlled Scientific Audits & Chart `30`
+- **Modularized `scripts/audits/` package (`build_controlled_audits.py`: `745 → <60` lines):**
+  - `east_west_absa_controlled.json` (`n=1,342`, `adj R²: 0.131 → 0.574`): With era, format, sequel, `obs_count`, `log10(members)`, and genre controls, **Characters** loses significance (`p_perm=0.0849`, franchise-cluster CI crosses `0`); **Animation** remains borderline (`p_perm=0.0350`, standalone `-0.146*`).
+  - `reading_status_controlled.json` (`n=1,002`): Controlling for category and age compresses `RELEASING − FINISHED` from `-0.2245*` to **`-0.0589*`** (`adj R²=0.823`), while the `2020s` vs pre-2000 East–West shift intensifies from `-0.8936*` to **`-1.4356*`** (manga-only `-1.4107*`).
+  - `mnar_sensitivity_bounds.json`: Stabilized IPW shifts mean CQI mildly (`Bangumi 7.772→7.736`, `Filmarks 7.829→7.724`, `AniDB 7.943→7.688`); extreme `±0.50 SD` MNAR perturbations keep `ρ = 0.9931–0.9944` and **`92–96%` Top-100 overlap**.
+  - `rev_adj_oot_validation.json` & `rev_adj_2020s_ablation.json`: Six-variant East-blind ablation confirms a genuine era trade-off (`OFF` / `OFF 2020s` improve `2020s` agreement by **`+0.0087* [0.0009, 0.0173]`** with `3` Top-100 churn for `OFF 2020s`, yet lose `-0.0012*` overall; era-centering is worse on both). Frozen v1.x CQI stays unchanged while users gain toggles everywhere.
+- **Shadow v3 Adaptation Model & Full Report Refresh:** Added `adaptation_2027_predictions_v3_shadow.json` (leaving frozen `*_t0.json` untouched; 5-fold CV `v3_genre_eb_only RMSE=0.3895, ρ=0.5298`). Re-ran all `12` core scientific reports on the updated `3,838` catalog (`lopo_ablation`, `era_calibration_stability`, `decade_inflation`, `east_west_decade_shift`, `east_west_absa_drivers`, `length_format`, `genre_adaptation_matrix`, `reading_status_and_decade_shift`, `missing_platform_bias`, `rev_sensitivity_and_classic_gaps`, `studio_source_selection_bias`, `bootstrap_ci`).
+- **Chart `30`:** Published `docs/release_v140/30_v175_controlled_audits_and_mnar.png` via `scripts/build_v175_chart30.py` (visually audited for clean label clearance).
+
+### Interactive Tools, Performance, Hygiene & Extension `v2.26.0`
+- **60-Year Visual Essay & Era Score Translator:** Added `/story/` and `/ru/story/` (`StoryPage.astro`, CSS scroll-driven `animation-timeline: view()` with `prefers-reduced-motion`) and interactive **`EraScoreTranslator.svelte`** (native range slider + `<output>`, `@supports` progress fallback, real decade means). Mounted `ControlledAuditsPanel.astro` on `/lab/#controlled-audits`.
+- **`rev_adj: ON/OFF` Toggle Everywhere:** Exposed live `rev_adj` toggling on the main **`/`** dashboard (`SmartToolbar.svelte`, `leaderboardFilter.js`, `urlState.js` `?rev=0`, `App.svelte`), `/catalog/` (`globalCatalogFilter.js`), and CLI/MCP (`--no-rev-adj`). Also fixed the missing `saveCustomWeights` import in `App.svelte` that aborted `onMount` URL-state sync (caught by live browser QA).
+- **Offline CLI & MCP Server (`scripts/animetop_mcp.py`):** Added `audit <mal_export.xml>` subcommand and `tool_audit_mal_xml` MCP tool for local MAL XML shelf audits (E−W lean, `rev_adj` impacts, unwatched niche gems, Reading source picks). Added two DuckDB-WASM presets (`mnar_bounds`, `rev_adj_2020s_drag`) in `DuckDbSandbox.svelte`.
+- **Performance & Refactoring:** Slimmed `dist/` (`539.63 → 489.5 MB`, `-50.1 MB` via `public/no-poster.svg`, lazy share fetch, `.ad-*` classes, and `scripts/optimize_dist_assets.mjs` stripping `18` unused keys from `collections_lite`: `26.25 → 24.27 MB`), added `build_all_collections.py --incremental` (`597.8s → 4.04s` warm cache), and extracted `AppLazyViews.svelte` and `catalogHelpers.js`.
+- **CHANGELOG Backfill & CI Guards:** Hand-rewrote all `47` backfilled release sections (`v1.28.0..v1.74.0`) matching `v1.27.0` editorial quality (`0` boilerplate). Hardened `scripts/check_docs_consistency.py` to ban boilerplate tokens and require `/api/v1/` mirrors for all `9` new `v1.75.0` reports (`astro.config.mjs` & `build_open_dataset_bundle.py`).
+- **Extension / Userscript `v2.26.0`:** Added `⚠ 2020s drift · Story ↗` pill on `2020+` titles with `rev_adj < -0.05` and popup links to `/story/` & `/lab/#controlled-audits` (`0` `innerHTML`).
+
+## [v1.74.0] — 2027-01-02 (Bangumi +47 Classics, Reading Simpson Audit, Chart 29 & Ext v2.25.0)
+
+### Coverage & Data Quality
+- **Bangumi Classic Rescue (`+47` verified IDs → `3,510` unique, `0` collisions):** Added *Macross Frontier: Wings of Farewell*, *Astro Boy (2003)*, *Black Magic M-66*, *Hikaru no Go: Hokuto Cup*, *Rakugo Shinjuu Yotarou*, *Slam Dunk Movie 1/2*, *Tenchi Muyo! Ryo-Ohki S2/S3*, *LoGH Gaiden: Golden Wings*, *Emma S2*, *Dog of Flanders*, *Case Closed: Conan vs. Kid vs. Yaiba*, *Fights Break Sphere 3Y*, *A Will Eternal S2*, *All Saints Street 2/3/4*, *Lupin the 3rd Ep 0*, *Digimon Frontier Movie*, *Slayers Great*, and *Urusei Yatsura Movie 3*.
+- **Catalog Confidence Shifts (`v174_audit_impact_report.json`):** `obs=2` dropped **`394 → 363`**, `4/5` rose **`1,242 → 1,259`**, `high` rose **`2,153 → 2,158`**, and `low` fell **`175 → 173`** (`561` titles updated, `mean ΔCQI = +0.0387`).
+
+### Scientific Audits & Charts
+- **Reading Edition EW Reversal & Simpson's Paradox (`reading_status_and_decade_shift.json`, `n=1,024`, `ew=897`):** Confirmed the same East–West flip in Reading (**`2020s − 1990s = −0.7454 [−0.9514, −0.5338]*`**) and found that the pooled ongoing penalty (**`RELEASING − FINISHED CQI = −0.2243*`**) disappears within pure manga (**`+0.0330`**, non-significant).
+- **Chart `29`:** Published `docs/release_v140/29_v174_reading_status_and_ew.png` alongside generator `scripts/build_v174_chart29.py`.
+
+### Frontend, Tooling & Extension `v2.25.0`
+- Mounted pure SSR `EastWestAbsaDriversPanel.astro` on `/lab/#east-west-absa-drivers` and added two DuckDB-WASM SQL presets (`ew_absa_era_compare`, `reading_status_bias`).
+- Extracted pure initialization helpers into `src/utils/appBootHelpers.js` from `App.svelte`.
+- Shipped **Extension / Userscript `v2.25.0`** (`0` `innerHTML`), re-ran both notebooks (`14` and `20` cells), verified Winter 2027 pre-season readiness (`T−6`, `adaptation aired=1/12, hash_ok=True`), and expanded the open dataset bundle to **`51` resources (`6.01 MB`)**.
+
+## [v1.73.0] — 2027-01-02 (East–West ABSA Drivers, Bangumi +43, Filmarks +4 & Chart 28)
+
+### Scientific Audits & Charts
+- **East–West ABSA Driver Analysis (`east_west_absa_drivers.json`, `n=1,331`, 2,000× bootstrap):** Standardized Ridge (`λ=1.0`) showed the largest pre-2000 → 2020s slope shift on **Characters** (`−0.3564 → −0.0386`, `diff = +0.3178 [+0.0291, +0.6070]*`), while **Animation** tilted toward a West premium (`−0.0103 → −0.1730`) and **Plot** rose (`+0.0320 → +0.1451`). Published chart `docs/release_v140/28_v173_east_west_absa_drivers.png`.
+
+### Coverage & Blind 2M ABSA
+- **Bangumi (`+43` verified, `+42` active → `3,463` unique IDs):** Recovered *Kanon (2006)*, *Time of Eve*, *Kara no Kyoukai Ch. 5*, *Madoka Movie 2*, *YuruYuri S3*, *Ranma ½ S2*, *Gintama. Slip Arc*, *xxxHOLiC Movie*, *Cyber City Oedo 808*, *Link Click S3P1*, and classics.
+- **Filmarks (`+4` → `2,488` valid):** Added exact matches and reverted live-action false positive `12893` (2013 film). Confirmed `MangaDex RU` ceiling (`0/160` new hits).
+- **Direct MAL `sort=newest` Reviews & ABSA (`3,825` ensemble keys, `MAE = 0.724`):** Fetched **`+119`** reviews across `9/12` titles (`3,130` keys, confirming auto-`.gz` cleanup). Catalog reached **`3,839` titles**, `2M: 3,670 → 3,673` (`0M: 168 → 166`), `5/5: 1,247`, `high: 2,140 → 2,153`, `low: 177 → 175`, `obs=2: 417 → 394` (`296` updated).
+
+### Frontend, Refactoring & Dataset
+- Mounted pure SSR `EastWestDecadeShiftPanel.astro` on `/lab/#east-west-decade-shift`, added two DuckDB presets (`ew_flip_by_decade`, `genre_adaptation_delta`), and added `requestfailed` logging to mobile Playwright E2E.
+- Split `scripts/generate_release_charts.py` into `scripts/release_charts_part2.py` (`1,098 → 555` lines), refreshed both notebooks, added `tests/test_v173_invariants.py`, and grew the bundle to **`49` resources (`6.01 MB`)**.
+
+## [v1.72.0] — 2027-01-01 (60-Year East–West Flip, Bangumi +12 Wave & Chart 27)
+
+### Scientific Audits & Charts
+- **60-Year East–West Taste Reversal (`east_west_decade_shift.json`, `n=3,421`, 2,000× bootstrap):** Tracked the monotonic collapse from **`1960s +0.8940`** to **`2020s −0.1156`**: **`2020s − 1990s` = `−0.9141 [−0.9634, −0.8654]`** overall, **`−0.8235`** for standalone titles, and **`−0.5765`** on the `obs=5` slice. Published chart `docs/release_v140/27_v172_east_west_decade_flip.png`.
+
+### Coverage, Guards & UI
+- Added **`+12`** verified Bangumi IDs (`+11` active, `3,420` unique, `0` collisions) and closed **`+2`** `1M → 2M` blind ABSA titles (`3,821` ensemble keys, `MAE = 0.725`, catalog `2M: 3,668 → 3,670`, `0M: 170 → 168`, `high: 2,135 → 2,140`, `obs=2: 423 → 417`, `13` updated).
+- Mounted pure SSR `GenreAdaptationMatrixPanel.astro` (`0 KB` JS) on `/lab/#genre-adaptation-matrix`.
+- Added permanent `test_filmarks_year_mismatch_guard()` in `tests/test_cache_schemas.py` and automatic `.json.gz` cleanup (`compress_gz=True`) in `scripts/fetch_mal_reviews_direct.py`.
+- Published `public/data/v172_audit_impact_report.json`, updated both notebooks, and expanded the dataset bundle to **`47` resources (`6.00 MB`)**.
+
+## [v1.71.0] — 2027-01-01 (Bangumi 9 Collision Repairs, 27 Blockbusters & Genre Adaptation Matrix)
+
+### Bangumi Integrity & Backfill (`3,408` unique IDs)
+- Audited `34` suspicious bindings (`match_conf < 80` or `|Δyear| ≥ 2`) and repaired **`9` season/OVA/film collisions** (*Cencoroll 2*, *DanMachi S2*, *Sailor Moon Crystal S3*, *Papa no Iukoto OVA*, *Squid Girl OVA/S2*, *RADIANT S2*, *Senyuu. 2*, *MHA: Heroes Rising*), removing wrong IDs `43683`, `10020`, and `2303` (`−1.181` max shift).
+- Recovered **`27` missing blockbusters**: *Re:ZERO S2P2*, *Tensura S2P2*, *Steins;Gate Movie*, *Madoka Rebellion*, *JoJo Stone Ocean P2*, *Attack on Titan*, *Golden Kamuy S2–S4*, *Silver Spoon S1–S2*, *Kara no Kyoukai Ch. 1–4/7* (up to `+0.796`), *Love Live! S1–S2*, *OPM/Oregairu/KONOSUBA OVAs*, and *Fairy Tail Final*.
+- Added permanent `test_bangumi_year_mismatch_guard()` in `tests/test_cache_schemas.py`.
+
+### Blind ABSA, Genre Matrix & Tooling
+- Swept `63` unchecked `0M` titles (`+38` MAL reviews, `3,118` keys), lifting the blind ABSA ensemble to **`3,819`** (`MAE = 0.724`, catalog `2M: 3,659 → 3,668`, `0M: 179 → 170`, `no_wl: 157 → 145`). Confidence shifted to `high: 2,124 → 2,135`, `low: 186 → 177`, `5/5: 1,243 → 1,246`, `obs=2: 436 → 423` (`1,238` updated).
+- Published `public/data/genre_adaptation_matrix.json` (**`Music +0.0090`** vs **`Horror −0.4571`**), chart `docs/release_v140/26_v171_genre_adaptation_matrix.png`, pure SSR `StudioSourceSelectionPanel.astro` on `/lab/#studio-source-selection`, and two DuckDB presets (`pre2000_classic_gaps`, `studio_adaptation_pairs`).
+- Minified `5` reports and `2` writers, re-ran both notebooks, and expanded the bundle to **`45` resources (`5.99 MB`)**.
+
+## [v1.70.0] — 2027-01-01 (Pre-2000 Bangumi Rescues, Pom Poko Filmarks, Source-Selection Audit & Ext v2.24.0)
+
+### Coverage & Blind ABSA Recovery
+- Closed `1M`-cached ABSA gaps with `scripts/recover_absa_1m_pairs.py` (`gem_ok=3, qwen_ok=1`), lifting ensemble **`3,804 → 3,807`** (`MAE = 0.724`, catalog `2M: 3,656 → 3,659`, `0M: 182 → 179`).
+- Manually fixed **`2` Bangumi collisions** (`4664` → `45` *Rurouni Kenshin* `bgm=2712`, `1095` → `9979` / `324` → `8484` *Patlabor*) and rescued **`+17` active classics** (*Gunbuster*, *Diebuster* `+0.806`, *The Ideon: Be Invoked*, *Sailor Moon R Movie*, *YAWARA!*, and `8` *Initial D* stages → **`3,379` unique IDs**, `0` collisions).
+- Recovered *Pom Poko* (`94,254` marks) from `1960–1999 obs=4` Filmarks (`2,484` valid). Overall: **`5/5: 1,240 → 1,243`**, **`high: 2,118 → 2,124`**, **`obs=2: 443 → 436`**.
+
+### Audits, Refactoring & Extension `v2.24.0`
+- Published `public/data/studio_source_selection_bias.json` (`dedup_n=293`, `OLS slope = −0.0046`, `ρ(src,anime) = 0.5330`, top studio `Bones +0.230`) and chart `docs/release_v140/25_v170_studio_source_selection.png`.
+- Mounted SSR `RevAdjSensitivityPanel.astro` on `/lab/#rev-adj-sensitivity`, extracted `scripts/release_charts_common.py`, shipped **Extension / Userscript `v2.24.0`** (`0` `innerHTML`), normalized notebook cell IDs, minified `7` report writers, verified Winter 2027 dry-run (`rated=2/40`), and expanded the bundle to **`43` resources (`5.99 MB`)**.
+
+## [v1.69.0] — 2027-01-01 (rev_adj Sensitivity Audit, Chart 24, Classic ABSA & Cache Minification)
+
+### Coverage Ceilings & Classic ABSA
+- Checked `86/86` `2000–2019 obs=4` Filmarks targets (`0` new matches — platform ceiling confirmed). Switched `dedup_filmarks_cache.py` to minified output (`594.6 → 427.3 KB`, `0` dupes) and minified `collections_manifest.json`.
+- Checked `60` Bangumi JP targets (`+1` cached `6209 Macross 7 Plus`, `v=5` below threshold, `3,363` unique IDs). Aborted AniDB cleanly after canary returned `200` and request `1/45` hit `500: banned`.
+- Fetched **`+12`** classic MAL `sort=newest` reviews (`8/40`, `1,026` keys) and raised blind ABSA to **`3,804`** (`MAE = 0.724`, catalog `2M: 3,652 → 3,656`, `0M: 186 → 182`, `no_wl: 160 → 157`, `low: 188 → 186`, translated `1886` `why_loved_en`).
+
+### Audits, Lab UI & Dataset
+- Published `public/data/rev_sensitivity_and_classic_gaps.json` (`rev_adj` ON vs OFF `ρ = 0.9965`, Top-100 churn `17/100`, `900` pre-2000 gaps) and chart `docs/release_v140/24_v169_rev_sensitivity_and_classic_gaps.png`.
+- Mounted pure SSR `MissingPlatformBiasPanel.astro` (`0 KB` JS) on `/lab/#missing-platform-bias`, added two DuckDB presets (`missing_platform_ci`, `divisive_2020_2026`), updated both notebooks, and grew the bundle to **`41` resources (`6.02 MB`)**.
+
+## [v1.68.0] — 2027-01-01 (Filmarks 2020–2026 Tail, ABSA 3,800, Retro Diff UI & Missing-Platform Bias)
+
+### Coverage & Blind ABSA Milestone
+- Finished the `118`-title `2020–2026` Filmarks tail sweep (**`+6`** exact JP matches incl. *Milky☆Subway* `14,869`, *Doraemon* `17,082`, *The Last Blossom* `7,078`; reverted false positive `59807` and tightened `n_jp_base` matching → **`2,483` valid**).
+- Fetched **`+161`** direct MAL `sort=newest` reviews (`19/35` titles, `986` keys), crossing **`3,800`** blind ABSA ensembles (`MAE = 0.724`, catalog `2M: 3,646 → 3,652`, `0M: 192 → 186`, `no_wl: 168 → 160`, `high: 2,118`, `low: 188`, `5/5: 1,240`).
+- Confirmed Reading Edition MangaDex and Bangumi ceilings (`897/1,024` scores, `914` unique `bgm_id`), `candidates_2026_year` (`431`), and refreshed all three `2027` radars on `2027-01-01`.
+
+### Audits, Refactoring & Bundle
+- Published `public/data/missing_platform_bias_report.json` (`CI obs2/obs5 = 1.382×`), `public/data/v168_audit_impact_report.json`, and chart `docs/release_v140/23_v168_missing_platform_bias.png`.
+- Added read-only `Retro2026PostAuditDiff.astro` (`0 KB` JS) on `/retro-2026/`, extracted static `/api/v1/` generation into `scripts/emit_api_v1.mjs` (`astro.config.mjs`: `901 → 589` lines), minified `4` `public/data/*.json` files, updated both notebooks, and expanded the bundle to **`39` resources (`6.00 MB`)**.
+
+## [v1.67.0] — 2027-01-01 (Blind 2M ABSA +44, Filmarks +10, Retro 2026 Diff & Ext v2.23.0)
+
+### Coverage & Integrity Guards
+- Fetched **`+236`** direct MAL `sort=newest` reviews (`20/42` titles) and ran `scripts/recover_absa_0m_v167.py`: catalog `2M: 3,604 → 3,646`, `0M: 234 → 192`, `no_wl: 181 → 168`, ensemble **`3,796`** (`MAE = 0.725`, `100%` `pros_cons_en`).
+- Added **`+10`** exact `2020–2026` Filmarks matches (`2,467 → 2,477`, incl. *A Whisker Away*, *JoJo Stone Ocean Cour 2*, *PSYCHO-PASS: Providence*, *Blue Box S2*, *Takopii no Genzai*, *Black Clover S2*). AniDB remained in cool-down.
+- Added permanent anime Bangumi uniqueness and Filmarks `/vod`/zero-vote guards to `tests/test_cache_schemas.py`, guarded `scripts/freeze_retro_2026_final.py` with `--force`, and wired dedup/Filmarks/diff steps into `.github/workflows/refresh-data.yml`.
+
+### Audits, Extension `v2.23.0` & Hygiene
+- Published read-only `public/data/year_2026_post_audit_diff.json` (`#1` unchanged, `5/10` shifted, *Black Clover S2* `#4 → #18`, *Takopii no Genzai* entered at `#8`), `v167_audit_impact_report.json` (`high: 2,098 → 2,112`), and chart `docs/release_v140/22_v167_absa_and_year2026_diff.png`.
+- Minified `8` `data/*.json` files (`−129.3 KB`), shipped **Extension / Userscript `v2.23.0`** (`0` `innerHTML`), and expanded the bundle to **`37` resources (`6.16 MB`)**.
+
+## [v1.66.0] — 2026-12-31 (AniDB obs=4 +92, 5/5=1,240, 100% pros_cons_en & −925 KB Minification)
+
+### Coverage & Localization
+- Added `--prefer-obs4` to `scripts/fetch_anidb_cache.py`, recovering **`+92`** blockbuster AniDB ratings (*Tokyo Ghoul*, *Akame ga Kill!*, *No Game, No Life*, *Seven Deadly Sins*, *Fate/stay night UBW*, *Haruhi*, *Spice and Wolf*, *Ergo Proxy*, *Monogatari*, *Claymore*, *Shiki*, *FMP!*, *Texhnolyze*) before cleanly stopping on HTTP `500: banned` (`1,740` valid).
+- Added *Dr. STONE: STONE WARS* on Filmarks (`21,064` marks, `2,467` valid) and lifted **`5/5: 1,146 → 1,240 (+94)`**, **`high: 2,096 → 2,098`**.
+- Translated **`52/52`** remaining missing `pros_cons_en` entries (`3,887` keys — **`100%`** coverage).
+
+### Hygiene & Dataset
+- Minified `8` large `data/*.json` files (**`−925.1 KB`**), verified Winter 2027 dry-run (`40` tracked, `1` rated), re-ran `notebooks/animetop_honest_cqi_eda.ipynb` (`7` cells, `81 KB`), published `v166_audit_impact_report.json`, and grew the bundle to **`35` resources (`6.14 MB`)**.
+
+## [v1.65.0] — 2026-12-31 (obs=4 Sweep: +26 BGM, +80 Filmarks, +99 AniDB → 5/5=1,146)
+
+### Coverage Surge (`high: 2,037 → 2,096`, `5/5: 1,002 → 1,146`)
+- Closed **`26`** `obs=4` Bangumi gaps (`3,362` unique IDs, `0` dupes; rebound `bgm=203387` from OVA to *Natsume S6*).
+- Added `scripts/backfill_filmarks_obs4.py` (`+80` verified blockbusters: *The Boy and the Heron*, *Conan*, *Mirai*, *AoT S2*, *MHA S2/S3/S6/S7*, *Orb*, *SPY×FAMILY Cour 2*, *Promare*, *Mob Psycho 100 III*; fixed `6310` `votes: 0 → 169` → `0` zero-vote, `2,466 / 3,963`).
+- Added **`+99`** AniDB scores (`1,648 / 1,701`, compacted cache `−110.8 KB`).
+
+### CI, Charts & Dataset
+- Set `SKIP_OG: '1'` in `.github/workflows/e2e.yml` for faster E2E runs, published chart `docs/release_v140/21_v164_dedup_and_coverage.png` and `v165_audit_impact_report.json`, re-ran `notebooks/reproduce_honest_cqi.ipynb`, and grew the bundle to **`34` resources (`6.13 MB`)**.
+
+## [v1.64.0] — 2026-12-31 (Bangumi Dedup −182, Filmarks /vod Fix +114, AniDB +98 → 5/5=1,002)
+
+### Deduplication & Recovery (`5/5: 895 → 1,002`, `high: 2,010 → 2,037`)
+- Created `scripts/audit_dedup_anime_bangumi.py`: resolved `170` shared groups, removed **`182` duplicate `bangumi_id` bindings** (`0` remaining), and recovered **`+48`** unique matches (incl. *Vivy*, *Demon Slayer Mugen Train Movie*, *Spice and Wolf II*, *Higurashi Kai*, *Gundam 00*, *Saekano S2*, *MUSHI-SHI Next Passage 2*, *Dr. STONE Cour 2/3*, *Takagi-san S2*, *Honey and Clover II*, *Space Dandy 2* → `3,336` unique IDs).
+- Fixed the `/vod` URL vote-scraping bug across **`40/40`** Filmarks entries in `scripts/fetch_filmarks_cache.py` and recovered **`+114`** movies (`2,386 / 3,961`, `0` `/vod`).
+- Added **`+98`** AniDB scores (`1,549 / 1,601`) and assigned `2645` to *Shin-Ei Animation* (`0` `Unknown` studios).
+
+### Winter 2027 & Dataset
+- Verified Winter 2027 readiness (`1/12` adaptation pairs aired, `hash_ok=True`, `rmse=0.178`), aligned `spring_2027_radar.json` metadata (`fetched_at`, `source`), updated `docs/WINTER_2027_LAUNCH_RUNBOOK.md` and `docs/WINTER_2027_POSTMORTEM_TEMPLATE.md`, published `anime_bangumi_dedup_report.json` and `v164_audit_impact_report.json`, and expanded the bundle to **`33` resources (`6.13 MB`)**.
+
+## [v1.63.0] — 2026-12-31 (Mega-Hit Bangumi JP/CN +18, Filmarks +38 Movies & Impact Audit)
+
+- Added `scripts/backfill_bangumi_top_missing.py` plus `6` manual probes, recovering **`+18`** Bangumi mega-hits (*JUJUTSU KAISEN S2*, *Baccano!*, *Solo Leveling S2*, *MHA S2–S4/S6/S7*, *Kuroko 2/3*, *ID: INVADED*, *Black Clover S2*, *Gantz*, *Hajime no Ippo*) → **`5/5: 864 → 895`**, **`obs=2: 392 → 382`**, **`high: 2,007 → 2,010`**.
+- Recovered **`+38`** valid Filmarks movie scores (`2,272 / 3,961`) and enabled compact JSON output in `scripts/fetch_filmarks_cache.py`.
+- Published `public/data/bangumi_jp_impact_report.json` (`55` updated titles, `16` newly active Bangumi scores, `mean ΔCQI = −0.0385`, mirrored at `/api/v1/bangumi-jp-impact.json`).
+- Refreshed `spring_2027_radar.json` (`40` titles), synced `.github/workflows/refresh-data.yml` and `e2e.yml` with `check_api_v1_schema.py`, and updated `docs/DATASET_CARD.md`.
+
+## [v1.62.0] — 2026-12-31 (JP/CN Bangumi +42, Shared Worker Pool, Decay Ablation & API Guard)
+
+- Added `scripts/backfill_bangumi_jp_native.py` (**`+42`** matches, `low_conf=35`: *Slam Dunk* `8.6 / 9,534`, *The Idol Master* `8.3 / 9,023`, *Takagi-san S3* `8.0 / 8,723`, *A Whisker Away*, *BELLE*, *Spirit Circle*, *BAKI-DOU*) → **`low: 187 → 186`**, **`obs=2: 398 → 392`**, **`5/5: 862 → 864`**.
+- Shared a single persistent `ProcessPoolExecutor` across the giant `all-time` and `era-*` pools (`727.6s → 556.4s` full rebuild).
+- Added `no_mean_rev` ablation to the `2022–2023` decay OOT benchmark (`em_std=1.294`, `nomr_rho=0.5145`), added `scripts/check_api_v1_schema.py` to `.github/workflows/ci.yml`, enabled stale ZIP cleanup in `scripts/package_extension.py`, minified `filmarks_cache.json` (`−161.9 KB`), refreshed `winter_2027_radar.json`, and updated `notebooks/reproduce_honest_cqi.ipynb` (`13` cells).
+
+## [v1.61.0] — 2026-12-31 (Parallel Builds, 2022–2023 Decay OOT, Reading Format Calibration & Ext v2.22.0)
+
+### Performance & Pool Verification
+- Parallelized giant `all-time` and `era-*` enrichment across item-level `ProcessPoolExecutor` (`727.6s → 580.0s`).
+- Empirically verified AniList's `pop ≥ 500` ceiling for `2001–2005` (`modern_under_3x_count = 0`, `boundary_truncated_count = 1`).
+- Added `4` exact Bangumi matches (*Baki Hanma*, *KENGAN ASHURA S2*, *Aoashi S2*, *Ranma ½ (2024) S3*, `3,411` cached) and **`+26`** direct MAL reviews (*Baki Hanma +20*, *KENGAN ASHURA S2 +6*).
+
+### Audits, Charts, CI & Extension `v2.22.0`
+- Published `public/data/rating_decay_oot_2022_2023.json` (`n=44`), `public/data/reading_format_calibration_report.json` (`JP/KR/CN`), charts `19_rating_decay_2022_2023_oot.png` and `20_reading_format_calibration.png`, and full `/api/v1/` mirrors plus `openapi.json` entries.
+- Serialized tag-triggered release workflows (`c4252ddf`) with GitHub Actions `concurrency` groups to prevent duplicate releases.
+- Shipped **Extension / Userscript `v2.22.0`** (`Fall 2027` link, era cohort pills, `0` `innerHTML`) and expanded the bundle to **`30` resources**.
+
+## [v1.60.0] — 2026-12-31 (2006–2008 3× Backfill, Fall 2027 Radar, Charts 17–18 & HF EDA Notebook)
+
+- Backfilled `2006–2008` annual pools to `300+` candidates (`≥3×`), extended `Filmarks 2020–2026`, and collected **`+103`** newcomer MAL reviews.
+- Added `public/data/fall_2027_radar.json` (`scripts/fetch_fall_2027_radar.py`), charts `17_lopo_ablation.png` and `18_era_calibration_stability.png`, and `/api/v1/` mirrors for `lopo-ablation.json`, `era-calibration-stability.json`, `bootstrap-ci.json`, `summer-2027-t0.json`, and `dataset-changelog.json`.
+- Created and executed `notebooks/animetop_honest_cqi_eda.ipynb` (loading Hugging Face Parquet with local fallback) and enabled automatic Hugging Face sync on `v*` release tags via `HF_TOKEN` in `.github/workflows/release-dataset.yml`.
+
+## [v1.59.0] — 2026-12-31 (Summer 2027 t0, LOPO & Era Stability, WebP OG Cards & Ext v2.21.0)
+
+- Froze **Summer 2027 `t0`** (`public/data/summer_2027_predictions_t0.json`, SHA-256 `5f0aa79919ad…`), completed Winter 2027 rehearsal, backfilled `2001–2009`/boundary pools, and fixed Reading ABSA cache clobbering during weekly cron runs.
+- Added `scripts/run_lopo_ablation.py`, `scripts/run_era_calibration_stability.py`, `scripts/build_bootstrap_ci_report.py`, and `scripts/build_dataset_changelog.py` (`docs/DATASET_CHANGELOG.md`, `public/data/dataset_changelog.json`).
+- Converted per-title OG cards to WebP `840×441 q=48` (**`og=90.9 MB`**, **`−51.7 MB`** vs JPEG, `dist=539.6/720 MB`).
+- Fixed Desktop `/catalog/` font-swap CLS (`17c2bf64`) by applying `font-display: optional` to Latin *Plus Jakarta Sans*.
+- Shipped **Extension / Userscript `v2.21.0`** (EN-default links, `HIGH`/`LOW`/`SRC` pills, Winter 2027 popup pulse, `0` `innerHTML`).
+
+## [v1.58.0] — 2026-12-31 (English Default Root /, Russian /ru/ & Legacy /en/* Redirects)
+
+- Promoted **English** to the default root across all `22` routes (`5,527` pages, `hreflang="en"` and `x-default`), moved the full **Russian** dashboard to `/ru/*` (`hreflang="ru"`, `RU / EN` toggle in navigation), and preserved every legacy external `/en/*` URL (Reddit, Dev.to, Firefox AMO, Zenodo, Hugging Face, Greasy Fork) via lightweight `src/components/RedirectStub.astro` stubs (`<meta refresh>` + `canonical` + `location.replace` preserving query strings and hashes, `0` 404s).
+- Updated `src/utils/i18n.js`, `src/layouts/Layout.astro`, `sitemap.xml.ts`, `llms.txt.ts`, `feed.xml.ts`, `feed-gems.xml.ts`, `public/sw.js`, `scripts/audit_a11y.py`, `tests/test_browser_e2e.py`, and shipped **Extension / Userscript `v2.20.0`**.
+
+## [v1.57.0] — 2026-12-30 (Within-Franchise Sequel Decay, 5D ABSA Ridge, OG 840×441 & Ext v2.19.0)
+
+### Scientific Audits & Charts (`15–16`)
+- **Within-Franchise Sequel Decay (`build_franchise_sequel_decay_report.py`, `franchise_sequel_decay_report.json`):** Across `216` franchises / `560` paired sequels vs `S1`, **`ΔMAL = +0.080 [+0.047, +0.113]`** while **`ΔCQI = −0.207 [−0.241, −0.171]`** (still `−0.132` even without the funnel discount; `S4+` beats `S1` on MAL `58.7%` of the time vs `22.9%` on CQI).
+- **5D ABSA Impact Decomposition (`build_absa_impact_report.py`, `absa_impact_report.json`):** Ridge (`λ=1.0`) + bootstrap CIs showed **Animation** drives the Western premium in `E−W` (`n=1,327, CV-R²=0.123, β = −0.156*`) and the MAL bonus in `CQI−MAL` (`n=1,422, CV-R²=0.085, β = −0.098*`), while **Pacing** leans East in the notable `≥25K` slice (`+0.047*`).
+- Published charts `15_franchise_sequel_decay.png` and `16_absa_impact_decomposition.png`, added `/insights/` panels, DuckDB recipes (`Sequel vs Own S1`, `Sakuga West Lift`), a `Cite (DOI)` button in `DuckDbSandbox.svelte`, and SHA-256 `t0/v2_t0` badges on `/movers/`.
+
+### Security, Dist Budget & Automation
+- **Extension / Userscript `v2.19.0`:** Removed **every `innerHTML` sink** from `content.js` and `popup.js` (pure DOM API), adding polarization chips (`East Cult`/`West Fav`), `Sequel S{n}`, and a `SQL` button.
+- Resized OG cards to `840×441 q=48` (`−18.2%`, `~−31 MB` across full build), added `scripts/check_dist_budget.py` to `.github/workflows/ci.yml`, `scripts/sync_hf_dataset.py` to `release-dataset.yml`, and `scripts/build_monday_cron_digest.py` (`cron_health_digest.json`) to `refresh-data.yml`.
+- Extracted `src/utils/appStateHelpers.js` from `App.svelte` and expanded `dist_dataset/` to **`23` resources**.
+
+## [v1.56.0] — 2026-12-30 (Length & Format Audit, Charts 13–14, DuckDB Share & astro-island Externalization)
+
+### Scientific Audits & DuckDB
+- **Length, Format & Sequel Audit (`build_length_format_report.py`, `length_format_report.json`, `/api/v1/length-format.json`):** Standalone entries (`n=3,175`: `CQI 7.667 vs MAL 7.287, Δ=+0.380, E−W=+0.601`) diverge sharply from sequels (`n=660`: `CQI 7.907 vs MAL 8.060, Δ=−0.153, E−W=−0.050`, **`−0.533` shift**). Mean TV length collapsed **`4.5×`** (`1960s: 64.3 eps → 2020s: 14.3 eps`).
+- Added a `Reading vs Anime` SVG chart to `V155SciencePanels.svelte`, published `13_reading_vs_anime_trends.png` and `14_length_and_format_effect.png`, and added `#sql=...` share links, `Copy Markdown`, and `+3` presets (`2026 Hype Drops`, `Top Adapted Pairs`, `Format Breakdown`) to `DuckDbSandbox.svelte`.
+
+### Deployment Hygiene & Docs
+- Externalized Astro's identical `4.9 KB` inline `astro-island` runtime across `~7,700` HTML pages into one cacheable `dist/_astro/astro-island-rt.js` (**`−35.86 MB`** deployed).
+- Re-verified `BGM 466006` (`207/207` Reading Bangumi cache HTTP 200), ran Winter 2027 dry-run (`40 tracked, 1 rated`), and grew `dist_dataset/` to **`21` resources (`6.02 MB`)**.
+- Preceding docs & publishing hygiene (`64bafc96`–`c734af75`): added Zenodo DOI `10.5281/zenodo.25789759`, Hugging Face dataset link & Viewer configs (`pechkurofff/animetop-honest-cqi`), Greasy Fork userscript metadata & link (`613818`), Firefox AMO `data_collection_permissions=[none]`, author metadata (`pechkurofff`), and skipped gitignored `dist_dataset/` in clean CI test runners.
+
+## [v1.55.0] — 2026-12-30 (Browser DuckDB-WASM SQL Sandbox, 3 New Science Reports & Charts 11–12)
+
+- **Browser SQL Sandbox (`src/components/DuckDbSandbox.svelte`):** Added a lazy client-side DuckDB-WASM sandbox on `/developers/` & `/en/developers/` (loaded from CDN only on click → **`0 KB`** initial bundle impact), with `5` ready SQL presets over `catalog.parquet` and `reading.parquet`, `Copy CSV`, and an accessible results table.
+- **Three New Cross-Domain Reports (`V155SciencePanels.svelte` on `/insights/` + `/api/v1/` mirrors):**
+  - *Reading vs Anime Score Trends* (`reading_vs_anime_inflation_report.json`, `n=1,016`): opposite 1990s → 2020s trends — Reading Bangumi **`−1.160`** (`slope −0.425/dec, ρ=−0.5260`), AniList `−0.322`, CQI `−0.477` vs. Anime Bangumi **`+0.321`**, AniList `+1.468`, CQI `+0.487`.
+  - *Studio × Genre Specialization Matrix* (`studio_genre_specialization.json`, `77` studios / `721` EB pairs, `k=4.0`, `Top CQI / Largest (n)` toggle).
+  - *Most Divisive & Culturally Polarizing* (`most_divisive_report.json`, `1,897` notable `≥25K` titles: `#1 div = No Game, No Life (2.887)`, `#1 East Cult = FMAB 4-Koma (+1.872)`, `#1 West Fav = Gintama: THE VERY FINAL (−1.872)`).
+- Published charts `11_studio_genre_specialization.png` and `12_most_divisive_1960_2026.png`, wired hooks in `refresh-data.yml`, hardened `release-extension.yml` against tag races (`5c2d574e`), and grew `dist_dataset/` to **`20` resources (`6.02 MB`)**.
+
+## [v1.54.0] — 2026-12-30 (100% 7-Decade Bangumi Sweep, Chart 10 & −1.50 MB Cache Hygiene)
+
+- **7-Decade Bangumi Sweep (`3,385 → 3,407` cached, `3,217 → 3,239 / 3,835` active):** Completed `1990s (155, +22!)`, `1980s (84)`, `1970s (14)`, and `1960s (29)` passes — cutting **`obs=2: 418 → 399 (−19)`** and **`low: 190 → 188`** (`obs=3: 1,126`, `obs=4: 1,449`, `obs=5: 861`, `high: 2,004`, `0` `Unknown` studios; `Studio Adaptation: 313 pairs, Δ = −0.215`).
+- **Chart `10` & Impact Panel:** Added `docs/release_v140/10_bangumi_plus271_impact.png` (`high: 620 → 759`, `low: 83 → 42`, `manhwa −62.5`) and `#bangumi-plus271-impact` inside `ReadingValidationLab.svelte` (`/lab/`).
+- **Ceiling Checks & Hygiene (`−1.50 MB` lossless):** Verified all `116` Reading items with `mal_id` missing Shikimori (`0` rated → ceiling `714/1,024`) and `wn_4639 Brave Story` (`body` field fix). Minified `pros_cons_en_cache.json` (`−288.8 KB`) and `anime_top50_enriched.json` (`−348.8 KB`), and gzipped `reading_reviews_anilist.json → .json.gz` (`1.43 MB → 576 KB`, updating all 5 readers).
+- Extracted `src/animetop/core/enricher_post.py` from `enricher.py`, added `docs/WINTER_2027_LAUNCH_RUNBOOK.md`, hardened `release-dataset.yml` against tag races (`be9e7237`), and re-ran `notebooks/reproduce_honest_cqi.ipynb` (`17` resources, `5.72 MB`).
+
+## [v1.53.0] — 2026-12-30 (0 Unknown Studios, Bangumi +43, Reading 2M ABSA 865/877 & Ext v2.18.0)
+
+- **Anime Bangumi (`2010s +19`, `2000s +24` → `+43`, `3,385` cached / `3,217` active):** Cut **`obs=2: 445 → 418 (−27)`** and **`low: 204 → 190`** (`high: 2,004`, `5/5: 861`). Resolved the final `5` `Unknown` studios directly in `data/candidates/` and `anime_top50_enriched.json` (`MAPPA`, `Toei Animation`, `Laftel`, `Shin-Ei Animation, Titan Industries`, `Studio LAN`) → true **`0` `Unknown`**.
+- **Reading MangaDex & `1M → 2M` ABSA:** `backfill_reading_mangadex_search.py --all-missing` added **`+28`** scores (`590 → 618 / 1,024`), and `scripts/recover_reading_1m_absa.py` recovered **`31/32`** (`qwen +16/17, gemini +15/15`), cutting `1M` entries `32 → 1` (`2M: 834 → 865 / 877`, `axes: 2,564 → 2,627`, cross-corpus `ρ(z): 0.3168 → 0.3312`).
+- **Paired `+271` Bangumi Impact Audit (`run_reading_bangumi_impact_audit.py`, `/api/v1/reading-bangumi-impact.json`):** `high: 620 → 759 (+22.4%)`, `low: 83 → 42 (−49.4%)`, global `ρ = 0.9793`, largest shift on manhwa (`n=74, BGM−ref = −1.289, ΔCQI = −0.0687, −62.5` ranks). Reading `rev_adj` ablation (`n=400`) confirmed `KEEP_DIAGNOSTIC_ONLY` (`EB Δρ = +0.0015, P=0.5265`).
+- Shipped **Extension / Userscript `v2.18.0`** (`ZH +0.555`, `n=60 KW p=0.714`, `5×2` popup with `2026 Summary` & `2026 JSON`), wired `merge_reading_bangumi_scores.py` / `freeze_retro_2026_final.py` / `build_year_2026_summary.py` into `refresh-data.yml`, extracted `src/utils/animeDetailData.ts` (`−79` lines from `AnimeDetailPage.astro`), and added `docs/PUBLISH_ARTICLE_2026_RU_EN.md`.
+
+## [v1.52.0] — 2026-12-30 (Reading Bangumi 626 → 897/1,024, Anime 2020s +12 & Year 2026 Summary)
+
+- **Reading & Anime Bangumi Surge:** Added **`+12`** Anime `2020s` matches (`3,330 → 3,342` cached, `3,164 → 3,174` active, `obs=2: 451 → 445`, `bangumi_cache.json` minified `721 → 559 KB`). Swept `298` Reading entries without `bgm_id` (`188` matches / `63.1%`, `171` scored, `914/914` unique `bgm_id`) and created `scripts/merge_reading_bangumi_scores.py` to merge **`+271`** Bangumi scores cleanly without losing ABSA/authors/reactions → **`with_bangumi: 626 → 897 / 1,024 (+43.3%)`**, **`multi_platform: 944 → 986 / 1,024 (96.3%)`**.
+- **2026 Year in Review Fixes & Summary:** Fixed `seasons_summary` (`top_title`/`top_new_title`, `0` nulls, SHA-256 `07130e14db2d…`) in `retro_2026_final_snapshot.json` and generated `docs/YEAR_2026_SUMMARY.md` via `scripts/build_year_2026_summary.py`.
+- Extracted `src/components/MethodologyCharts.astro` from `MethodologyPage.astro`, added the `Frozen Final Snapshot` badge on `/retro-2026/`, linked `1-Click Dataset Release (.tar.gz + SHA-256)` on `/developers/`, updated counts (`1,019 → 1,024`), and re-ran `notebooks/reproduce_honest_cqi.ipynb` (`16` resources, `5.71 MB`).
+
+## [v1.51.0] — 2026-12-30 (100% Filmarks Check, Frozen 2026 Snapshot, Kruskal–Wallis p=0.714 & Release Workflow)
+
+- **Coverage & Frozen 2026 Snapshot:** Checked all **`104`** remaining Filmarks titles (`2,220 → 2,226 / 3,941`, active `2,066 → 2,072`, `92` OVA/Special dupes filtered) and added **`+7`** `2020s` Bangumi matches (`3,323 → 3,330`) → `obs=2: 457 → 451`, `5/5: 861`, `high: 2,002`. Froze `public/data/retro_2026_final_snapshot.json` via `scripts/freeze_retro_2026_final.py` (`SHA-256: a6e6f0eb2540…`, `/api/v1/retro-2026-final.json`).
+- **Expanded Bangumi ZH Within-Title Test (`n=40 → 60`, `12` per category, `60/60` `Qwen + Gemini`):** Within-title shift **`−0.555 [−0.780, −0.331]`**, `ρ_vs_mal = 0.5626`, `ρ_vs_bgm = 0.6680`, `OOF MAE: 0.850 → 0.723 → 0.686`, **Kruskal–Wallis `H = 2.1171, p = 0.7142`** (`GLOBAL_SHIFT_CONSISTENT`, `0/10` pairwise CIs exclude zero). Updated `/lab/#bangumi-zh-audit` and chart `09_bangumi_within_title_shift.png`.
+- Added `.github/workflows/release-dataset.yml` to publish `animetop-dataset-vX.Y.Z.tar.gz`, `SHA256SUMS`, and `datapackage.json` on every `v*` tag (`16` resources, `5.69 MB`), minified `5` large `data/` caches (**`−2.07 MB`**), and extracted `src/animetop/core/validation_diagnostics.py` from `validation.py`.
+
+## [v1.50.0] — 2026-12-30 (113/113 Uniform Qwen+Gemini Bangumi ZH, aspects_aligned & Ext v2.17.0)
+
+- **Uniform `113/113` Bangumi ZH 2M ABSA:** Re-scored all `24/24` fallback slots (`gpt-oss-120b → gemini-3.5-flash-lite`, `0` fallbacks left) via `run_reading_bangumi_absa.py --recover-fallback` — **`Bangumi ZH ρ(Q,G): 0.8267 → 0.8768 (+0.0501)`**, **`MAE: 0.585 → 0.553`**. Overall Reading 2M ABSA hit **`834` active pairs** (`ρ = 0.8622`, `MAE = 0.4335`, `2,564` axes, `324` source↔anime pairs, `721` MAL reactions).
+- Added non-destructive `aspects_aligned` layer while preserving raw blind scores as canonical (full pool `n=877`: `raw ρ = 0.3841` vs `shifted 0.3394`) and published chart `docs/release_v140/09_bangumi_within_title_shift.png`.
+- Fetched **`+21`** MAL manga reviews (*Drama Queens +20*, *The Evil Ring +1*), **`+3`** 2026 Filmarks scores (`2,220 / 3,929`), ran Winter 2027 dry-run (`40 tracked, 1 rated`), added `docs/ZENODO_HF_CHECKLIST.md`, and re-ran `notebooks/reproduce_honest_cqi.ipynb`.
+- Shipped **Extension / Userscript `v2.17.0`** (`"ars":"bgm"` flag & `ZH +0.584` badge), stripped default `poster` from `catalog_lite.json` (`3,346.8 → 3,233.6 KB`, **`−113.2 KB`** reconstructed in `src/utils/catalogLite.js`), and extracted `src/animetop/core/enricher_media.py`.
+
+## [v1.49.0] — 2026-12-30 (Bangumi Search Backfill +137, Reading 877/1,024 ABSA & Within-Title Audit)
+
+- **Reading Bangumi Search (`scripts/backfill_reading_bangumi_search.py`):** Added **`137/190`** unique `bgm_id` links (`manhua: 98, light_novel: 14, manhwa: 13, web_novel: 11, manga: 1`), fetched **`+74`** comment threads (`207` cached, `100%` HTTP 200), and grew Bangumi ZH ABSA to **`113` titles** (`111` 2M pairs, `ρ(Q,G)=0.8267, MAE=0.585, ρ_vs_bgm=0.741`), lifting Reading ABSA to **`877/1,024 (85.6%)`** (`2M: 793 → 834`, `why_loved_en = 877`, `main_complaint_en = 860`, `paired: 321 → 323`).
+- **Within-Title Shift Audit (`scripts/run_bangumi_within_title_audit.py`, `n=40`, `8`/category):** Separated catalog composition (`47.5%` manhua mix) from genuine ZH rater strictness: naive `−1.113` vs true within-title **`−0.584 [−0.826, −0.332]`**, `5-fold OOF MAE: 0.802 → 0.646 (shift) → 0.626 (affine)`.
+- Added `/lab/#bangumi-zh-audit`, `/api/v1/reading-bangumi-within-title.json`, compact `ZH` badge in `ReadingCatalogView.svelte`, lazy `public/data/reading_text.json` split (`reading_lite.json`: **`1,012.8 → 745.7 KB`, `−26.4%`**), minified `data/reading_raw_cache.json` (`4.67 → 2.53 MB`), updated `docs/DATASET_CARD.md`, and extracted `src/components/AnimeDetailSections.astro` from `AnimeDetailPage.astro`.
+
+## [v1.48.0] — 2026-12-30 (Reading Bangumi Dedup, 70/70 2M ZH ABSA & Adaptation 2027 Evaluator)
+
+- Created `scripts/audit_dedup_reading_bangumi.py` to remove `40` wrong `bgm_id` sequel/adaptation bindings across `31` shared IDs (guard in `tests/test_cache_schemas.py`).
+- Collected **`70/70`** real Bangumi ZH threads (`scripts/fetch_reading_bangumi_reviews.py` → `reading_bangumi_reviews.json.gz`) and executed blind 2M ABSA (`scripts/run_reading_bangumi_absa.py` → `reading_bangumi_absa_audit.json`: **`70/70` pairs, `ρ(Q,G)=0.8811, MAE=0.543, ρ_vs_bgm=0.8147`**), raising Reading ABSA **`764 → 834 / 1,024`** (`2M: 723 → 793`, `paired: 300 → 321`) with a `Bangumi ZH` badge on `/reading/[id]/`.
+- Added `scripts/evaluate_adaptation_2027_predictions.py` (wired into `refresh-data.yml`, `0/12 hash_ok=True`), confirmed `3,629` Anime 2M ensembles as the cache ceiling, added `.zenodo.json`, `CITATION.cff`, HF YAML header + `reading.parquet`/`reading.csv` in `build_open_dataset_bundle.py` (`13` resources, `5.63 MB`), refreshed `docs/store/05_tierlist_maker.png` and `06_5d_similarity_graph.png`, and extracted `src/animetop/core/enricher_scoring.py`.
+
+## [v1.47.0] — 2026-12-30 (Slim AnimeModal −90.9%, 100% EN Pros/Cons, Bangumi Pilot & Sitemap Fix)
+
+- **Slim `AnimeModal.js` (`773.0 → 70.1 KB`, `−90.9%`):** Removed 4 static heavy JSON imports from `ModalOverviewTab.svelte` and served `pros_en`/`cons_en`, `arb_3m`, `decay_2_4y`, and `studio_adapt` lazily via `/api/v1/anime/{mid}.json`, guarded by a `< 180 KB` chunk cap in `tests/test_astro_build.py`.
+- Completed **`100%` English pros/cons** (`2,000 → 3,835 / 3,835`) and piloted Reading Bangumi ZH reviews (`scripts/pilot_reading_bangumi_reviews.py`: `48/48`, `490` rated comments, `34` reviews, flagging collisions `290411` & `118878`).
+- Added `README.en.md`, `Retro2026ShareBar.svelte` (Recap PNG + copy link), `#studio-adaptation-index` links on `ReadingDetailPage.astro`, `mc_en` in **Extension / Userscript `v2.16.0`**, refreshed `docs/store/` screenshots, and fixed **`sitemap.xml` (`7,705 → 9,754` URLs)** by restoring `/retro-2026/` and all `2,048` Reading pages.
+- Extracted `LabResearchAccordions.astro` from `LabPage.astro` and `src/animetop/core/cqi_models.py` from `cqi.py`, and confirmed AniList GraphQL schema via Winter 2027 dry-run.
+
+## [v1.46.0] — 2026-12-30 (De-Confounded 2–4Y Decay, Franchise-Dedup Studio Index & Ext v2.15.0)
+
+- **De-Confounded `2–4Y` Rating Decay (`scripts/build_rating_decay_model.py`):** Isolated `sort=suggested` vs `sort=newest` confounding by restricting to the clean **`2006–2019`** chronological cohort with `+2..4Y` horizon and calendar-year centering (**`N=826, OOT=230: RMSE=0.8842 vs zero=0.9895 / const=1.0176, ρ=0.3905, centered ρ=0.4063, metadata-only ρ=0.0366`**). Updated `docs/release_v140/08_recency_decay_forecast.png`.
+- Added franchise-deduplicated **`1 pair per franchise` (`292` pairs)** and per-axis Z-shift views to `studio_adaptation_index.json` (`Artland +0.201`, `ufotable +0.170`, `Studio Pierrot +0.153`, `Kyoto Animation +0.147`, `Hal Film Maker +0.147`, `Bones +0.146`), `StudioAdaptationPanel.svelte`, and chart `07_studio_adaptation_index.png`.
+- Wired `2–4Y` and `Adapt` chips into `AnimeDetailPage.astro`, `ModalOverviewTab.svelte`, and **Extension / Userscript `v2.15.0`**. Added `sitemap.xml.ts`, `robots.txt`, `retro-2026.jpg` OG banner, tag-triggered `e2e.yml`, `pros_en`/`cons_en` **`Top-2000`**, `backfill_reading_mal_ids.py` (`+5` `mal_id` / `+2` RU), and extracted `src/animetop/core/enricher_drift.py`.
+
+## [v1.45.0] — 2026-12-29 (Dynamic llms.txt, Studio Adaptation Index, /retro-2026/ & Adaptation 2027 t0)
+
+- Replaced static `public/llms.txt` with dynamic `src/pages/llms.txt.ts` and published **`public/data/studio_adaptation_index.json`** (`314` unique pairs, mean `Δ = −0.210`; EB leaders `david production +0.180`, `Studio Pierrot +0.170`, `Hal Film Maker +0.147`, `Kyoto Animation +0.146`, `Shaft +0.127`, `Bones +0.107`), `public/data/rating_decay_report.json` (`OOT=141: RMSE=0.9542 vs zero=1.3476, ρ=0.6961`), and charts `07–08`.
+- Launched **`/retro-2026/`** & **`/en/retro-2026/`** (`Retro2026Page.astro`), froze **`adaptation_2027_predictions_t0.json`** (`12` pairs, `SHA-256: 8b7ebcced725…`), scheduled automatic Winter 2027 switch in `refresh-data.yml` for **`2027-01-08`**, and added `4` `/api/v1/` mirrors.
+- Closed EN prose gaps (`754/754` Reading `main_complaint_en`, `3,650/3,650` Anime `main_complaint_en`, `1,000/1,000` `pros_en`/`cons_en`), added `+22` RU titles (`3,743`), **`+5` web novels (`79 → 84`, Reading `1,024`)**, ensemble `3,749 → 3,751` (`n=3,620, ρ=0.7686, ICC=0.7604, MAE=0.635`).
+- Created `docs/DATASET_CARD.md`, `CITATION.cff`, and `scripts/build_open_dataset_bundle.py` (`11` resources, `5.04 MB`); extracted `src/utils/exportSocialCards.js` and `src/animetop/core/validation_benchmarks.py`.
+
+## [v1.44.0] — 2026-12-29 (3-Pass UI/UX & a11y Audit, Decade Inflation, EN Formula Specs & Reading 2M 720)
+
+- Completed a 3-pass UI/UX and accessibility polish across `84` files (fixed `reading_lite.json` `platform_scores`, `_is_season_newcomer()` in Retro 2026, `/methodology/` empty cards, `/movers/` `rank_delta=0`, `/lab/` accordions, `/reading/creators/` pagination, EN labels across modals/views, `0px` mobile overflow at `390×844`, and `>=24px` touch targets from `7d9ee322` / `8b841419`).
+- Fully translated `src/data/formulaSpecs.js` and **`500/500`** Top-500 `pros_en`/`cons_en` (`data/pros_cons_en_cache.json`).
+- Published `public/data/decade_inflation_report.json` (`MAL 1960s→2020s: 6.443→7.969 (+1.526)`, `AniList +1.991`, `Honest CQI Δ: +0.555 → −0.105`) and charts `05_oof_routing_tradeoff.png` & `06_decade_inflation.png`.
+- Fixed Reading review masking (`1` short AniList review hiding rich MAL prose) → recovered `13/13` classic pairs (`2M: 708 → 720`, `299` cross-corpus pairs, `ρ=0.8354`).
+- Added `scripts/verify_winter_2027_readiness.py`, gzipped the last `2` raw review caches (**`−12.74 MB`**), and added `public/llms.txt` & `docs/SCRIPTS_INDEX.md`.
+
+## [v1.43.0] — 2026-12-29 (Slim /reading/ −94.2% HTML, OOF Routing Audit, Cache Guards & Ext v2.14.0)
+
+- Built singleton `src/utils/readingLiteLoader.js` so `4` Reading islands share one lazy `fetch('/data/reading_lite.json')` instead of 4× inline hydration: **`dist/reading/index.html` `6,910.5 → 400.3 KB` (`−94.2%`)**, SSR `308 → 11 ms`, **`dist/`: `667.32 → 654.64 MB`**.
+- Added `tests/test_cache_schemas.py` (`anilist_tags`, `bangumi` uniqueness & collision guard, `ru_titles`, `filmarks` unique URLs).
+- Arbitrated fresh `openai/gpt-oss-120b` disputes (`308 → 315` lookup) and added `scripts/run_arbitration_routing_oof.py`, proving a symmetric trade-off (`Pre-2010 → 2M / 2010+ → 3M`: `+0.0994*` vs `rev_adj` but `−0.0933*` vs `east_z`) → honest **`KEEP_2M_MEAN_IN_CATALOG`**.
+- Ran `scripts/backfill_2020s_low_conf.py` (`tags +9`, `+3` MAL `sort=newest` reviews), shipped **Extension / Userscript `v2.14.0`** (offline popup search & `#guess-who-agreed` link), extracted `src/components/AppHeroBanner.svelte`, and added Winter ↔ Spring 2027 readiness cards.
+
+## [v1.42.0] — 2026-12-29 (Lazy /lab/ Islands −77.7% HTML, Priority Backfill, 3M Slice Audit & Forest Plot)
+
+- Switched `DisagreementExplorer.svelte` and `ArbitrationExplorer.svelte` to lazy client fetch (`disagreement_explorer_data.json` `428.8 KB`, `absa_arbitration_list.json` `74.9 KB`), slashing **`dist/lab/index.html` `1,884.7 → 420.4 KB` (`−77.7%`)** and extracting interactive `src/components/RankTrajectoryChart.svelte` (Top-15 hover highlight).
+- Added `scripts/backfill_priority_gaps.py` (wired into `refresh-data.yml` with `|Δyear| <= 1` and gzip sync): **`+46`** direct MAL `sort=newest` reviews (`7/7`), lifted *BNA* (`40060`) `low → medium`, matched *Holy Knight Light* (`45574`, `obs=2: 459 → 458`), and blocked the *Tom & Jerry* `132372` collision.
+- Added `edge_item_type`/`edge_title` to all `13` `boundary_truncated_collections`, published `public/data/absa_arbitration_slice_audit.json` (`2M mean` vs `3M median`: `3M` lifts `rev_adj` on disputes/Horror/Ecchi/Mecha/2020s, while `2M` wins vs `east_z` everywhere `0.3952 vs 0.2232`), generated chart `docs/release_v140/04_dispute_odds_ratios.png` (forest plot), linked Top-3 disputes from `/methodology/`, and added `3M Arb → Gemini` assertion in `test_extension_e2e.py`.
+
+## [v1.41.0] — 2026-12-29 (high ≥ 2,002, all-time 9,028, 0 Unknown Studios, Dispute Odds Ratios & Ext v2.13.0)
+
+- Crossed three archive milestones: **`high` conf `1,999 → 2,002 / 3,835` (`52.2%`)**, unified **`all-time` pool `8,835 → 9,028`** (`+207` candidates across `2001–2005`, `2017/2021/2022/2024–2026`; `5/5: 858 → 860`, `obs=2: 465 → 459`, `Filmarks: 2,057 → 2,065`, `boundary_truncated: 15 → 13`), and **`0 / 3,835` `Unknown` studios** (`MAL 3098 → Sunrise`).
+- Published Fisher odds-ratio dispute audit `public/data/absa_dispute_rates.json` (baseline `8.44%`: **`Horror 14.12% (OR=1.88, p=0.0103*)`**, `Ecchi 12.80%`, `Mecha 11.33%`, **`2020s 11.11% (OR=1.48, p=0.0082*)`**) and added the **"Who did gpt-oss-120b agree with?"** quiz to `ArbitrationExplorer.svelte`.
+- Added `4` `/api/v1/` mirrors (`ranking-sensitivity`, `absa-arbitration-list`, `absa-arbitration-lookup`, `absa-dispute-rates`), `top_priority_gaps` (`50` popular gaps) in `data_health_matrix.json`, fixed `og:image` dimensions `1200×630 → 960×504` in `Layout.astro`, shipped **Extension / Userscript `v2.13.0`**, and verified `7/7` live routes `200 OK`.
+
+## [v1.40.0] — 2026-12-29 (Winter 2027 RSS/PR Alerts, Arbitration Explorer, Sensitivity Matrix & HTML −22 MB)
+
+- Added Winter 2027 checkpoint `DONE` / `Live Pulse` entries to `/feed.xml` (fixing regex & RSS link in `2ccc5e60`), head-to-head tables to `generate_pr_summary.py`, and `docs/WINTER_2027_POSTMORTEM_TEMPLATE.md`.
+- Upgraded `actions/upload-artifact@v4 → @v7` in `release-extension.yml`, compressed `mal_reviews_top500.csv → .csv.gz` (**`125.82 → 44.29 MB`, `−81.53 MB`**), and introduced shared `.ad-*` CSS classes for `/anime/[id]/` (**`−22.05 MB`**, `dist/: 691.13 → 669.39 MB`).
+- Recovered **`+4/19`** Gemini `qwen_only` ABSA entries (`3,746 → 3,749` ensemble, `qwen_only: 47 → 44`) and added **`+44`** `2006–2009` candidates (`all-time: 8,791 → 8,835`, fixing `keep_n` guard).
+- Shipped `ArbitrationExplorer.svelte` (`308` disputes), `RankingSensitivityPanel.svelte` (Top-100 overlap across `6` regimes: `LCB −90% 96%`, `Critics 89%`, `Hall of Fame 75%`, `Reviews-First 72%`, **`MAL Raw 52%`**), `2026 Recap PNG` in `AnimeDnaPanel.svelte`, and `3` PNG charts in `docs/release_v140/`.
+
+## [v1.39.0] — 2026-12-29 (Slim OG/Posters −166 MB, Qwen ABSA Recovery & 3M Arbitration UI)
+
+- Slashed deployment size **`~841 → 691.13 MB`**: `dist/og/` `250.6 → 172.43 MB` (`960×504 q=52`, **`−78.2 MB`**) and `dist/posters/` `168.6 → 80.24 MB` (`w≤320 q=72`, **`−88.4 MB`**, keeping full originals in `public/posters/`). Added unified `load_json_or_gz()` in `src/animetop/core/io_utils.py`, removed `4` uncompressed duplicate review JSON caches (`−133.20 MiB`), and bumped `public/sw.js` to `animetop-v1.39.0`.
+- Recovered **`+43/57`** Qwen null-ABSA titles → ensemble **`3,704 → 3,746`** (`2M: 3,583 → 3,625`, `qwen_only: 89 → 47`, `ρ=0.7689, MAE=0.6346`, sweep kept **`KEEP_BALANCED_50_50`**). Tightened exact-match Reading author coverage **`994 → 998 / 1,019` (`97.9%`)**.
+- Surfaced **3-Model Blind Arbitration (`gpt-oss-120b`)** in `ModalOverviewTab` and `ConformalReliabilityPanel` (`308` lookup entries), `50%..95%` nominal selector, `Raw CQI ↔ Z-aligned` toggle in `SourceVsAnimeScatter`, `review-backed` / `rating-only` pills on `/reading/`, `conf90 ± / LCB` on `/anime/[id]/`, `Live Pulse` on `/winter-2027/`, and E2E waits for lazy chunks (`5e3a5890`).
+
+## [v1.38.0] — 2026-12-29 (2001–2009 Pools +361, 0 Unknown Studios, 3M Arbitration & Ext v2.12.0)
+
+- Expanded `2001–2009` (`+313`) and `2017–2018` (`+48`) pools (**`+361`** candidates, `all-time: 8,433 → 8,791`, `boundary_truncated: 17 → 15`), archived `3,996` unused posters (`176.37 MB`) to `data/posters_archive/`, and reached **`0 / 3,834 Unknown` studios**.
+- Recovered **`+248/267`** Gemini ABSA entries (`2M: 3,381 → 3,583`, `qwen_only: 302 → 89`, ensemble **`3,704`**) and **`92/92`** empty `why_loved`/`why_loved_en` entries.
+- Ran blind **3rd-model arbitration (`openai/gpt-oss-120b`)** on `>1.5` disagreements (`306/307` anime + `8/8` Reading → `absa_arbitration_report.json`: vs `rev_adj`, `Gemini +0.1615`, `gpt-oss-120b +0.1488`, `Qwen −0.0733`, votes `Gemini 177 vs Qwen 127`; vs `east_z`, `2M mean +0.3947`).
+- Raised Reading authors **`725 → 994 / 1,019` (`97.5%`)**, published `reading_absa_cross_corpus_calibration.json` (`n=285, ρ(raw)=0.1738 → ρ(z)=0.3370`), EB-smoothed Mondrian `low` (`±0.343 → ±0.456`, OOF `90.25%`) with `LCB −90%` sort lens, added `reaction_cqi_ablation_report.json` (`promote=False`), `spring_2027_audit.json`, stripped full `dist/data/collections/` (**`−52.6 MB`**), launched **`/winter-2027.ics`**, and unified Extension + Userscript **`v2.12.0`** via `scripts/build_userscript.py`.
+
+## [v1.37.0] — 2026-12-29 (Dual-Queue 2010–2026 Pools +502, Boundary Check, Mondrian CI & W27 v2)
+
+- Added dual-queue **`Popularity + Score DESC`** scraping (`--score-tail-min`, `--pop-pages`) to `scripts/fetch_year_candidates.py` — **`+502`** candidates across `2010–2026` (`all-time: 7,981 → 8,433`; all `17` years `2010–2026` reached **`≥3.0×`**, `under_3x: 35 → 30`, `modern_under_3x: 14 → 9`, `8` new Top-100 entries, `720` unused posters archived).
+- Added **`Boundary Truncation Check`** to `data_health_matrix.json` (`2010–2015`: `0` truncation, headroom `21–129`; `17` flags in `2016–2026` tail).
+- Updated **Winter 2027 `v2`** (`Golden Kamuy → Brain's Base`, `0` Unknown studios, `#1 = 8.03`, frozen `t0`/`v2_t0` untouched), added **Mondrian OOF `90%` intervals** (`src/utils/conformalLookup.js`, `n=3,373: OOF 90%=90.04% ±0.487`), **`2M disagree`** badge (`|Q−G|>1.5`, `7.04%`), continuation hints (`ch`/`vol`/`st`) on `/anime/[id]/`, and compressed `preset_scores` inside `collections_lite/*.json` (`−50.3%` total).
+- Deduplicated `92` Filmarks OVA/Special URLs (`2,207/3,916`), added `docs/store/05_mal_reviews_sort_bias.png`, and synced `refresh-data.yml` & E2E tests.
+
+## [v1.36.0] — 2026-12-29 (collections_lite −41%, Spring 2027 t0 Freeze, Conformal Audit & Ext v2.11.0)
+
+- Introduced slim **`collections_lite/*.json`** (`−41%`) with lazy modal detail hydration from `/api/v1/anime/{id}.json` while keeping full `dist/data/collections/` intact.
+- Froze **`spring_2027_predictions_t0.json`** (`40` titles, `SHA-256: a37f0104c35e…`, canonical LF hash fixed in `73535b02`) as the second prospective benchmark alongside Winter 2027.
+- Published 5-fold OOF **`conformal_calibration_report.json`** (`n=3,377`: **`OOF 90%=90.1% (±0.480)`**, `95%=95.0% (±0.593)` vs parametric `ci_95=10.0%`), **`absa_disagreement_root_cause.json`** (Anime `mean=0.6795, >1.5: 7.05%` vs Reading `mean=0.3859, >1.5: 1.13%`), `ConformalReliabilityPanel.svelte` on `/lab/`, and quadrant `SourceVsAnimeScatter.svelte` on `/reading/` (`role="group"` a11y fixed in `73535b02`).
+- Added **`+73`** `2010–2020` candidates (`under_3x: 37 → 35`, `modern_under_3x: 16 → 14`, `214` posters archived), Filmarks OVA/Special auto-dedup (`2,055 → 2,062` active), hardened `fetch_anidb_cache.py` (`4.5s+jitter`, dedup), unified the last `3` `index`/`embed` page pairs, and shipped **Extension / Userscript `v2.11.0`** (`Sort Bias` banner on MAL `/reviews`).
+
+## [v1.35.0] — 2026-12-28 (761/761 2M Reading ABSA, 3,491 Anime Ensemble, 11 Unified Hubs & Bias Quiz)
+
+- Cleared the Groq Qwen backlog across **`274/274` Reading titles** (**`761/761 = 100%` 2M cache**, `web_novel 45/45`, `n=708, 2,123 axes: ρ=0.8337 (+0.0363), bias=+0.0143`, `285` source↔anime pairs) and added **`+421` Anime Qwen (`3,812`)**, **`+422` Gemini (`3,794`)**, and **`+378` `why_loved_en` (`3,605/3,605 = 100%`)** → ensemble **`3,491`** (`n=3,391: ρ=0.8011, ICC=0.7937, MAE=0.593`, `no_absa_plot: 368 → 235`).
+- Added **`+40`** `2011–2020` candidates (`under_3x: 38 → 37`, `180` posters archived), **`+52`** MAL reviews (`analysis_2x_no_meme ρ_east=0.4994`, `mal_sort_bias n=891: std −17.5%`).
+- Shipped `SpotTheBiasQuiz.svelte` (`/methodology/#spot-the-bias`), `Top Unadapted` filter on `/reading/`, `6` new `ApiExplorer.svelte` endpoints, **`11` unified RU/EN Astro hubs** (`22` thin wrappers; `data-i18n` & optional pandas test guards restored in `d7fbe5ab`), and `tests/test_reading_exports_and_audits.py`.
+
+## [v1.34.0] — 2026-12-27 (Reading sort=newest Reactions, reading.csv/parquet & Ext v2.10.0)
+
+- Switched Reading Edition `mal_reactions` to unbiased `sort=newest` (`159` titles `==20`) and ran 2,000× bootstrap `rev_adj` ablation (`n=387`: `EB Δρ = +0.0022 [−0.0274, +0.0320], P=0.564` → **`KEEP_DIAGNOSTIC_ONLY`**).
+- Exported open Reading tables **`reading.csv` (`313 KB`) & `reading.parquet` (`178 KB`, `1,019×47`)** mirrored in `/api/v1/`, added the Reading `−32.2%` dumbbell SVG (*Berserk*, *Solo Leveling*, *Vinland Saga*) on `/methodology/`, added `universe_capped` (`≤2,000`) to `data_health_matrix.json`, and eliminated `PytestConfigWarning` in `pyproject.toml`.
+- Fetched **`+52`** MAL reviews (`3,069` keys), saved `~147 KB` of RU/EN template duplication across `DevelopersPage`, `InsightsPage`, `ReadingDetailPage`, and `AnimeDetailPage`, added E2E coverage for modern hubs, and shipped **Extension / Userscript `v2.10.0`** (`ABSA 2M/1M/prose`, `MAE`, `/methodology/#sort-bias`).
+
+## [v1.33.0] — 2026-12-27 (Reading sort=newest Bias −32.2%, DisagreementExplorer, /movers/ & Unified Lab)
+
+- Independently confirmed MAL's engagement bias on **Reading Edition** (`159/159` `sort=newest`, `n=155` paired: **`std −32.2%`**, `0.9069 → 0.6151`; *Berserk* `6.15 → 8.45`, *Solo Leveling* `4.35 → 6.15`, *Vinland Saga* `7.30 → 9.05`) and reaction weights (`analysis_2x_no_meme 0.3356` vs `overall 0.3081` vs `funny_only 0.2936`).
+- Added truthful `absa_active_models` (`{2: 437, 1: 300, 0: 24}`), interactive `DisagreementExplorer.svelte` (Anime + Reading `Qwen↔Gemini`), **`/movers/` & `/en/movers/`** digest with Winter 2027 countdown (`T−19d`), unified RU/EN `MethodologyPage.astro` and `LabPage.astro` (restoring `#rank-trajectory` bump chart in `13a3124e`).
+- Added `/api/v1/reading-reaction-weights.json`, `/api/v1/reading-mal-sort-bias.json`, **`+89`** candidates (`2010–2023`, `under_3x: 42 → 38/83`), synced `refresh-data.yml`, and re-ran `notebooks/reproduce_honest_cqi.ipynb`.
+
+## [v1.32.0] — 2026-12-27 (Reading Qwen↔Gemini MAE Badge, Methodology SVG Charts & MangaDex Search)
+
+- Re-executed `notebooks/reproduce_honest_cqi.ipynb` for `v1.32` (`3,833` anime, `eb_log_members k=3.0`, `analysis_2x_no_meme`, `mal_sort_bias`, `5-Year Survival east_guard`, `1,019` Reading, `ρ=0.7974`).
+- Added per-title **`Qwen↔Gemini MAE`** (`absa_disagreement`) badge on `/reading/[id]/` and `/en/reading/[id]/`, `2` inline-SVG charts on `/methodology/` (dumbbell `sort=suggested → sort=newest` and `Raw Mean` / `Student-t IRLS` / `Median` bombing curves), and global `/methodology/` nav links.
+- Added `/api/v1/mal-sort-bias.json`, `/api/v1/reading-absa-calibration.json`, and polite title-search backfill `scripts/backfill_reading_mangadex_search.py`.
+
+## [v1.31.0] — 2026-12-27 (Synced Weekly CI, OG Cache Fix, /methodology/ Long-Read & Ext v2.9.0)
+
+- Synced `.github/workflows/refresh-data.yml` with all `v1.27–v1.30` scripts and removed `pkg_ver` from the cache key in `scripts/generate_og_cards.py` so version bumps stop invalidating all `4,852` OG cards.
+- Launched **`/methodology/` & `/en/methodology/`** ("Why Not Trust Raw MAL Scores?"), added **`+13`** Bangumi matches, updated `README.md` and `/developers/`, and shipped **Extension / Userscript `v2.9.0`** with **Reading Edition hover previews** (`RX`, 5D bars, `why_loved`, `anime_delta`).
+
+## [v1.30.0] — 2026-12-27 (Reading Affine CV, MAL Sort Bias −17.3%, MangaDex RU & Ext v2.8.0)
+
+- Ran 5-fold CV affine calibration for Reading ABSA (`n=437`, `ρ=0.7974`, `MAE raw=0.3895 → shift=0.4016 → affine=0.4057`, `bias=−0.075`) and audited **MAL `sort=suggested` vs `sort=newest`** (`n=892`, **`std −17.3%`**, `|d|>1: 172 → 133`, inspecting *Frieren*, *FLCL*, *Toradora!*, *Paprika*).
+- Added Reading coverage matrix to `data_health_matrix.json`, live `k_sweep` slider in `LabInteractiveSliders.svelte`, **`+34`** RU Reading titles via MangaDex `altTitles["ru"]` (`708 → 742/1,019`), **`100%` `why_loved_en` (`3,229/3,229`)**, slimmed `catalog_lite.json` (`3,680 → 3,343 KB`) and `reading_lookup.json v2` (`1,038 → 475.6 KB`, `−54.2%`).
+- Finished EN localization of `AnimeModal`, added `--qwen-only` to `build_reading_absa_cache.py`, added Winter 2027 `pending → done` transition test, and shipped **Extension / Userscript `v2.8.0`**.
+
+## [v1.29.0] — 2026-12-27 (5-Year Survival Audit, Moulin 2× Parity, Reading MAL Reactions & Ext v2.7.0)
+
+- Published the **5-Year Survival Audit (`N=1,205`)**: `mal + rev_adj ρ = 0.5419` vs `MAL 0.5248`; active `≥150K` slice: `EB rev_adj 0.6172` vs `0.5833`; `<100K/30+` guard: without EB `Δρ = −0.0314`.
+- Wired `analysis_2x_no_meme` parity into `strategy_proof_aggregation.py`, attached Reading MAL reactions (`717/1,019`), and ran the first Reading inter-model ABSA audit (`n=487`, `ρ=0.7974`, `MAE=0.3895`).
+- Surfaced `EB w_rev`, `Qwen↔Gemini MAE`, and reactions in `AnimeModal` & `/reading/[id]/`, added `.json.gz` cache guards, and shipped **Extension / Userscript `v2.7.0`**.
+
+## [v1.28.0] — 2026-12-27 (eb_log_members Shrinkage, Direct MAL Backfill, analysis_2x_no_meme & Ext v2.6.0)
+
+### Direct MAL Reviews & Bias Guard (Preceding `c27cb466` / `a6f124e1` & `3cc4fed3`)
+- Replaced discontinued public `api.jikan.moe` v4 (retired Oct 2026) with a polite direct public MAL reviews fetcher (`1.0s+jitter`, honest UA, lazy `requests` import for CI): captured **`31,414` `sort=suggested` reviews** (`30,180` w/ 7-bucket reactions, `316` meme-flagged) in `data/jikan_reviews_supplement.json.gz` and **`18,060` chronological `sort=newest` reviews** across all `903` `≥20`-review titles in `data/mal_reviews_newest_cache.json.gz`.
+- Lifted Anime MAL review coverage `778 → 3,688 / 3,832` (**`96.2%`**) and added direct MAL manga/LN/manhwa reviews (`820/820`, `724` w/ reviews, `+6,621` reviews in `reading_mal_reviews.json.gz`), raising Reading ABSA **`445 → 761 / 1,019` (`74.7%`)** + **`+34`** Bangumi books (`610`).
+
+### Statistical Core Promotion & Blind 2M ABSA
+- Promoted East-blind **`eb_log_members (k=3.0)`** shrinkage into Honest CQI `v1.28.0` (eliminating signal dilution: overall `Δρ −0.0135 → +0.0005`, High conf `+0.0031 P=0.991`, `3/3` East `+0.0127 P=1.000`, `150K–400K +0.0173 P=0.993`), keeping `rev_adj_raw` and `rev_shrink_w`.
+- Promoted **`analysis_2x_no_meme`** reaction weights (`n=1,850`, `+0.0228 ρ` vs `East_z` over overall `helpful_count`).
+- Anime blind 2M ABSA hit **`3,391` Qwen / `3,372` Gemini / `3,082` ensemble** (`n=2,990, ρ=0.8054, ICC=0.7976, MAE=0.597`, EN `3,293`, `why_loved` `3,229`, `mal_reactions` `2,881`).
+
+### Coverage, UI & Extension `v2.6.0`
+- Backfilled Filmarks votes (`213/213`, `0` dupes), Bangumi (`3,318`), RU (`+8`), tags (`+189`), and studios (`+3`); restored `public/posters/36704.webp` from archive.
+- Added the MAL 7-bucket reactions widget + anti-meme badge, `Qwen/Gemini` agreement badge & `/lab/` filter, `EB/Flat` toggle, Winter 2027 countdown banner, archive poster recovery guard, and **Extension / Userscript `v2.6.0`**.
+
 ## [v1.27.0] — 2026-12-26 (Unified Funnels, 1,019 Reading Edition, Science Lab & Ext v2.5.0)
 
 ### Candidate Funnels & Catalog Scale (`3 704 → 3 832` Anime, `777 → 1 019` Reading)

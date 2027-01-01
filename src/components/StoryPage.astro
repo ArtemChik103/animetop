@@ -1,0 +1,276 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ewDec from '../../public/data/east_west_decade_shift.json';
+import ewCtrl from '../../public/data/east_west_absa_controlled.json';
+import rdShift from '../../public/data/reading_status_and_decade_shift.json';
+import rdCtrl from '../../public/data/reading_status_controlled.json';
+import lenFmt from '../../public/data/length_format_report.json';
+import mnar from '../../public/data/mnar_sensitivity_bounds.json';
+import revVal from '../../public/data/rev_adj_oot_validation.json';
+import EraScoreTranslator from './EraScoreTranslator.svelte';
+
+interface Props {
+  lang?: 'ru' | 'en';
+}
+
+const { lang = 'en' } = Astro.props;
+const isEn = lang === 'en';
+const lp = isEn ? '' : '/ru';
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
+// SVG chart 1: Anime East-West decade shift (-0.3 to +1.1)
+const decW = 680;
+const decH = 220;
+const yToDec = (v: number) => 20 + ((1.15 - v) / 1.45) * 165;
+const xAt = (i: number, len: number) => 62 + (i / Math.max(1, len - 1)) * (decW - 102);
+
+const animePts = ewDec.by_decade.map((d: any, i: number) => ({
+  x: xAt(i, ewDec.by_decade.length),
+  yAll: yToDec(d.all.mean),
+  ySa: yToDec(d.standalone.mean),
+  yObs5: yToDec(d.obs5.mean),
+  decade: d.decade,
+  mean: d.all.mean,
+  n: d.n,
+  eastPct: d.east_higher_pct,
+}));
+const zeroY = yToDec(0);
+
+// SVG chart 2: Reading Edition East-West decade shift (-1.0 to +1.1)
+const rdY = (v: number) => 20 + ((1.1 - v) / 2.05) * 165;
+const rdPts = rdShift.ew_by_decade.map((d: any, i: number) => ({
+  x: xAt(i, rdShift.ew_by_decade.length),
+  yAll: rdY(d.ew_all.mean),
+  yManga: rdY(d.ew_manga_only.mean),
+  decade: d.decade,
+  mean: d.ew_all.mean,
+  mangaMean: d.ew_manga_only.mean,
+  eastPct: d.east_higher_pct,
+}));
+const rdZeroY = rdY(0);
+
+// SVG chart 3: TV Episode Length Collapse (0 to 70)
+const epPts = lenFmt.tv_episodes_by_decade.map((d: any, i: number) => ({
+  decade: d.decade,
+  mean: d.mean_episodes,
+  median: d.median_episodes,
+  h: Math.round((d.mean_episodes / 70) * 145),
+  x: 68 + i * 86,
+}));
+
+const inter = ewCtrl.interaction_2020s_vs_pre2000 as Record<string, any>;
+const axesOrder = ['characters', 'animation', 'plot', 'sound', 'pacing'] as const;
+const axisLabel = (a: string) =>
+  isEn
+    ? ({ characters: 'Characters', animation: 'Animation', plot: 'Plot', sound: 'Sound', pacing: 'Pacing' }[a] || a)
+    : ({ characters: 'Персонажи', animation: 'Анимация', plot: 'Сюжет', sound: 'Звук', pacing: 'Темп' }[a] || a);
+---
+
+<Layout
+  title={isEn ? '60 Years of Taste: How East & West Flipped (1960–2026) | AnimeTop' : '60 лет вкуса: как Восток и Запад поменялись местами (1960–2026) | AnimeTop'}
+  description={isEn
+    ? 'Data essay built strictly on real AnimeTop Honest CQI observations: East–West rating reversal across anime & manga, controlled ABSA regressions, episode collapse, and MNAR bounds.'
+    : 'Визуальное исследование на реальных данных AnimeTop Honest CQI: разворот оценок Восток–Запад в аниме и манге, контролируемая регрессия ABSA, сокращение сериалов и границы MNAR.'}
+  ogImage={`${basePrefix}/og/home.jpg`}
+  lang={isEn ? 'en' : 'ru'}
+  alternates={{ en: `${basePrefix}/story/`, ru: `${basePrefix}/ru/story/` }}
+>
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-14">
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href={`${basePrefix}${lp}/`} class="ad-nav border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200">{isEn ? '← Dashboard' : '← В дашборд'}</a>
+        <a href={`${basePrefix}${lp}/catalog/`} class="ad-nav border-cyan-800/60 bg-cyan-950/40 hover:bg-cyan-900/50 text-cyan-200">{isEn ? 'Catalog' : 'Каталог'}</a>
+        <a href={`${basePrefix}${lp}/lab/`} class="ad-nav border-emerald-700/60 bg-emerald-950/40 hover:bg-emerald-900/50 text-emerald-200">{isEn ? 'Validation Lab' : 'Лаборатория'}</a>
+      </div>
+      <a href={`${basePrefix}${isEn ? '/ru' : ''}/story/`} class="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 font-mono font-bold text-slate-200">{isEn ? 'RU' : 'EN'}</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="story-step rounded-3xl border border-slate-800/90 bg-gradient-to-br from-slate-900 via-indigo-950/35 to-slate-950 p-7 sm:p-10 shadow-2xl space-y-4">
+      <span class="inline-flex items-center rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 text-[11px] font-mono font-bold text-emerald-300">
+        {isEn ? 'OBSERVED DATA ESSAY • 1960–2026 • ZERO SYNTHETICS' : 'ИССЛЕДОВАНИЕ НА РЕАЛЬНЫХ ДАННЫХ • 1960–2026 • БЕЗ СИНТЕТИКИ'}
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.08]">
+        {isEn ? '60 Years of Taste: How East & West Flipped' : '60 лет вкуса: как Восток и Запад поменялись местами'}
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+        {isEn
+          ? `In the 1960s–1990s, East Asian connoisseurs (Bangumi, Filmarks, AniDB) scored anime dramatically higher than Western audiences (MAL, AniList) — over 95% of classics leaned East. By the 2020s, the sign reversed to ${ewDec.by_decade[ewDec.by_decade.length - 1].all.mean.toFixed(3)} z-units. This visual essay traces the flip across ${ewDec.total_titles_with_ew.toLocaleString('en-US')} anime and ${rdShift.titles_with_ew} reading works — and tests which popular explanations actually survive statistical controls.`
+          : `В 1960–1990-х восточные платформы (Bangumi, Filmarks, AniDB) оценивали аниме заметно выше западных (MAL, AniList) — более 95% классики шло с плюсом на Востоке. К 2020-м знак развернулся до ${ewDec.by_decade[ewDec.by_decade.length - 1].all.mean.toFixed(3)} z-единиц. Ниже — разбор сдвига на ${ewDec.total_titles_with_ew.toLocaleString('ru-RU')} аниме и ${rdShift.titles_with_ew} книгах/манге с проверкой, какие объяснения выдерживают строгие контроли.`}
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 font-mono">
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
+          <div class="text-[10px] uppercase text-slate-400 font-sans">{isEn ? 'Anime E−W Flip' : 'Разворот аниме'}</div>
+          <div class="text-xl font-black text-rose-300">{ewDec.shift_2020s_vs_1990s_all.diff.toFixed(3)}</div>
+          <div class="text-[10px] text-slate-500">2020s − 1990s</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
+          <div class="text-[10px] uppercase text-slate-400 font-sans">{isEn ? 'Manga-Only Flip' : 'Сдвиг манги'}</div>
+          <div class="text-xl font-black text-amber-300">{rdCtrl.ew_decade_shift_decomposition.manga_only_2020s_vs_pre2000.coef_2020s_vs_pre2000.toFixed(3)}</div>
+          <div class="text-[10px] text-slate-500">2020s − pre-2000</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
+          <div class="text-[10px] uppercase text-slate-400 font-sans">{isEn ? 'TV Length' : 'Длина TV'}</div>
+          <div class="text-xl font-black text-cyan-300">64 → 14</div>
+          <div class="text-[10px] text-slate-500">{isEn ? 'mean episodes' : 'средн. серий'}</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
+          <div class="text-[10px] uppercase text-slate-400 font-sans">{isEn ? 'MNAR ±0.5 SD' : 'MNAR ±0.5 SD'}</div>
+          <div class="text-xl font-black text-emerald-300">92–96%</div>
+          <div class="text-[10px] text-slate-500">{isEn ? 'Top-100 overlap' : 'совпад. Топ-100'}</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Chapter 1: Anime 60Y Flip -->
+    <section class="story-step space-y-4">
+      <div class="space-y-1">
+        <div class="text-xs font-mono font-bold text-indigo-400">01 / {isEn ? 'THE ANIME REVERSAL' : 'РАЗВОРОТ В АНИМЕ'}</div>
+        <h2 class="text-2xl font-black text-white">{isEn ? 'From 97% East-Favored to 43%' : 'От 97% перевеса Востока к 43%'}</h2>
+        <p class="text-sm text-slate-300">
+          {isEn
+            ? `Across ${ewDec.total_titles_with_ew} anime with both East and West z-scores, the gap stays high through the 1990s (+0.804), narrows in the 2010s (+0.310), and turns negative in the 2020s (−0.118). Crucially, it persists in standalone works (${ewDec.shift_2020s_vs_1990s_standalone.diff.toFixed(3)}) and in titles present on all 5 platforms (${ewDec.shift_2020s_vs_1990s_obs5.diff.toFixed(3)}).`
+            : `По ${ewDec.total_titles_with_ew} аниме с оценками обоих кластеров разрыв держится высоким до 1990-х (+0.804), сжимается в 2010-х (+0.310) и уходит в минус в 2020-х (−0.118). Важно, что сдвиг сохраняется и в самостоятельных тайтлах (${ewDec.shift_2020s_vs_1990s_standalone.diff.toFixed(3)}), и на всех 5/5 платформах (${ewDec.shift_2020s_vs_1990s_obs5.diff.toFixed(3)}).`}
+        </p>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 overflow-x-auto">
+        <svg viewBox={`0 0 ${decW} ${decH}`} class="w-full min-w-[520px] h-auto" role="img" aria-label={isEn ? 'Anime East minus West z-score by decade' : 'Разрыв East минус West по десятилетиям'}>
+          <line x1="52" y1={zeroY} x2={decW - 24} y2={zeroY} stroke="#475569" stroke-dasharray="5 5" stroke-width="1.5" />
+          <text x="46" y={zeroY + 4} fill="#94a3b8" font-size="11" text-anchor="end" font-family="monospace">0.0</text>
+          <text x="46" y={yToDec(1.0) + 4} fill="#94a3b8" font-size="11" text-anchor="end" font-family="monospace">+1.0</text>
+          <text x="46" y={yToDec(0.5) + 4} fill="#64748b" font-size="10" text-anchor="end" font-family="monospace">+0.5</text>
+          <polyline fill="none" stroke="#818cf8" stroke-width="3" stroke-linejoin="round" points={animePts.map((p) => `${p.x.toFixed(1)},${p.yAll.toFixed(1)}`).join(' ')} />
+          <polyline fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="4 3" points={animePts.map((p) => `${p.x.toFixed(1)},${p.yObs5.toFixed(1)}`).join(' ')} />
+          {animePts.map((p) => (
+            <g>
+              <circle cx={p.x} cy={p.yAll} r="5" fill={p.mean >= 0 ? '#818cf8' : '#fb7185'} />
+              <text x={p.x} y={p.yObs5 < p.yAll ? p.yAll + 17 : p.yAll - 11} fill="#e2e8f0" font-size="10" text-anchor="middle" font-family="monospace">{p.mean >= 0 ? '+' : ''}{p.mean.toFixed(2)}</text>
+              <text x={p.x} y={decH - 18} fill="#cbd5e1" font-size="11" text-anchor="middle" font-family="monospace">{p.decade}</text>
+              <text x={p.x} y={decH - 5} fill="#64748b" font-size="9" text-anchor="middle" font-family="monospace">{p.eastPct.toFixed(0)}% E&gt;W</text>
+            </g>
+          ))}
+        </svg>
+        <div class="flex flex-wrap gap-4 text-[11px] text-slate-400 pt-2 font-mono">
+          <span><span class="inline-block w-3 h-0.5 bg-indigo-400 align-middle mr-1"></span>{isEn ? 'All titles' : 'Все тайтлы'}</span>
+          <span><span class="inline-block w-3 h-0.5 border-t-2 border-dashed border-emerald-400 align-middle mr-1"></span>{isEn ? '5/5 platforms only' : 'Только 5/5 платформ'}</span>
+        </div>
+      </div>
+    </section>
+
+    <EraScoreTranslator client:visible lang={lang} />
+
+    <!-- Chapter 2: Reading Edition Flip + Simpson Decomposition -->
+    <section class="story-step space-y-4">
+      <div class="space-y-1">
+        <div class="text-xs font-mono font-bold text-amber-400">02 / {isEn ? 'IT ALSO HAPPENED IN READING' : 'ТО ЖЕ САМОЕ ПРОИЗОШЛО В МАНГЕ И КНИГАХ'}</div>
+        <h2 class="text-2xl font-black text-white">{isEn ? 'Not Just a Manhwa/Manhua Artifact' : 'Не только артефакт манхвы и маньхуа'}</h2>
+        <p class="text-sm text-slate-300">
+          {isEn
+            ? `One obvious hypothesis is that 2010s–2020s Reading Edition adds manhwa and manhua, pulling East−West down. Controlling for format proves the opposite: the 2020s vs pre-2000 drop intensifies from ${rdCtrl.ew_decade_shift_decomposition.raw_2020s_vs_pre2000.coef_2020s_vs_pre2000.toFixed(3)} to ${rdCtrl.ew_decade_shift_decomposition.cat_controlled_2020s_vs_pre2000.coef_2020s_vs_pre2000.toFixed(3)}*, and pure manga shifts ${rdCtrl.ew_decade_shift_decomposition.manga_only_2020s_vs_pre2000.coef_2020s_vs_pre2000.toFixed(3)}*. Meanwhile, the apparent RELEASING penalty (−0.225*) shrinks to −0.059* once category and age are controlled.`
+            : `Очевидная гипотеза — будто в 2010–2020-х сдвиг создают манхва и маньхуа. Но контроль на категорию доказывает обратное: падение 2020s vs до 2000 даже усиливается с ${rdCtrl.ew_decade_shift_decomposition.raw_2020s_vs_pre2000.coef_2020s_vs_pre2000.toFixed(3)} до ${rdCtrl.ew_decade_shift_decomposition.cat_controlled_2020s_vs_pre2000.coef_2020s_vs_pre2000.toFixed(3)}*, а внутри одной манги равно ${rdCtrl.ew_decade_shift_decomposition.manga_only_2020s_vs_pre2000.coef_2020s_vs_pre2000.toFixed(3)}*. Зато штраф онгоингов RELEASING (−0.225*) после контроля категории и возраста сжимается почти в 4 раза до −0.059*.`}
+        </p>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 overflow-x-auto">
+        <svg viewBox={`0 0 ${decW} ${decH}`} class="w-full min-w-[520px] h-auto" role="img" aria-label={isEn ? 'Reading Edition East minus West z-score by decade' : 'Reading Edition разрыв Восток минус Запад'}>
+          <line x1="52" y1={rdZeroY} x2={decW - 24} y2={rdZeroY} stroke="#475569" stroke-dasharray="5 5" stroke-width="1.5" />
+          <text x="46" y={rdZeroY + 4} fill="#94a3b8" font-size="11" text-anchor="end" font-family="monospace">0.0</text>
+          <text x="46" y={rdY(1.0) + 4} fill="#94a3b8" font-size="11" text-anchor="end" font-family="monospace">+1.0</text>
+          <text x="46" y={rdY(-0.8) + 4} fill="#94a3b8" font-size="11" text-anchor="end" font-family="monospace">-0.8</text>
+          <polyline fill="none" stroke="#f59e0b" stroke-width="3" points={rdPts.map((p) => `${p.x.toFixed(1)},${p.yAll.toFixed(1)}`).join(' ')} />
+          <polyline fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="5 3" points={rdPts.map((p) => `${p.x.toFixed(1)},${p.yManga.toFixed(1)}`).join(' ')} />
+          {rdPts.map((p) => (
+            <g>
+              <circle cx={p.x} cy={p.yAll} r="4.5" fill="#f59e0b" />
+              <circle cx={p.x} cy={p.yManga} r="4" fill="#22d3ee" />
+              <text x={p.x} y={decH - 18} fill="#cbd5e1" font-size="11" text-anchor="middle" font-family="monospace">{p.decade}</text>
+              <text x={p.x} y={decH - 5} fill="#64748b" font-size="9" text-anchor="middle" font-family="monospace">{p.eastPct.toFixed(0)}% E&gt;W</text>
+            </g>
+          ))}
+        </svg>
+        <div class="flex flex-wrap gap-4 text-[11px] text-slate-400 pt-2 font-mono">
+          <span><span class="inline-block w-3 h-0.5 bg-amber-400 align-middle mr-1"></span>{isEn ? 'All Reading formats' : 'Все форматы Reading'}</span>
+          <span><span class="inline-block w-3 h-0.5 border-t-2 border-dashed border-cyan-400 align-middle mr-1"></span>{isEn ? 'Manga only' : 'Только манга'}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Controlled ABSA drivers -->
+    <section class="story-step space-y-4">
+      <div class="space-y-1">
+        <div class="text-xs font-mono font-bold text-rose-400">03 / {isEn ? 'WHAT ACTUALLY SURVIVES CONTROLS' : 'ЧТО ВЫЖИВАЕТ ПОСЛЕ КОНТРОЛЕЙ'}</div>
+        <h2 class="text-2xl font-black text-white">{isEn ? 'Characters Was a Confound; Animation Borderline Holds' : 'Персонажи оказались конфаундером; анимация на грани'}</h2>
+        <p class="text-sm text-slate-300">
+          {isEn
+            ? `Without controls, Characters looked like the main shifted ABSA driver (+0.309*). Adding era, format, sequel status, log(members), obs count, and genre raises adj R² from ${ewCtrl.models.raw_aspects_only.adj_r2} to ${ewCtrl.models.controlled_additive.adj_r2}. The biggest drivers are simply modern era (−0.558*), audience size (−0.200*), and sequels (−0.172*). Characters loses significance (p_perm=${inter.characters.p_perm_freedman_lane}), while Animation retains a borderline West-leaning shift (p_perm=${inter.animation.p_perm_freedman_lane}, standalone ${inter.animation.standalone_diff}*).`
+            : `Без контролей главным драйвером сдвига казались «персонажи» (+0.309*). После добавления эпохи, формата, сиквелов, log(аудитории), числа платформ и жанра adj R² вырастает с ${ewCtrl.models.raw_aspects_only.adj_r2} до ${ewCtrl.models.controlled_additive.adj_r2}. Главный вклад — эпоха 2020-х (−0.558*), масштаб аудитории (−0.200*) и сиквелы (−0.172*). «Персонажи» теряют значимость (p_perm=${inter.characters.p_perm_freedman_lane}), тогда как «анимация» держится на грани (p_perm=${inter.animation.p_perm_freedman_lane}, standalone ${inter.animation.standalone_diff}*).`}
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {axesOrder.map((ax) => {
+          const r = inter[ax];
+          const wPct = Math.min(100, Math.abs(r.diff_2020s_vs_pre2000) * 520);
+          return (
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-white">{axisLabel(ax)}</span>
+                <span class={`font-mono font-bold ${r.p_perm_freedman_lane < 0.05 ? 'text-amber-300' : 'text-slate-400'}`}>
+                  Δβ {r.diff_2020s_vs_pre2000 >= 0 ? '+' : ''}{r.diff_2020s_vs_pre2000.toFixed(3)} · p={r.p_perm_freedman_lane}
+                </span>
+              </div>
+              <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div class={`h-full rounded-full ${r.diff_2020s_vs_pre2000 >= 0 ? 'bg-emerald-400' : 'bg-rose-400'}`} style={`width:${Math.max(4, wPct)}%`} />
+              </div>
+              <div class="text-[11px] font-mono text-slate-400">
+                cluster CI95 [{r.ci95_cluster_boot[0].toFixed(3)}, {r.ci95_cluster_boot[1].toFixed(3)}]
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Chapter 4: Structural shift — Episode Length + rev_adj + MNAR -->
+    <section class="story-step space-y-4">
+      <div class="space-y-1">
+        <div class="text-xs font-mono font-bold text-cyan-400">04 / {isEn ? 'HOW FORMAT & REVIEWS CHANGED' : 'КАК ИЗМЕНИЛИСЬ ФОРМАТ И РЕЦЕНЗИИ'}</div>
+        <h2 class="text-2xl font-black text-white">{isEn ? 'Shorter Shows, Noisier Recent Reviews, Stable Top-100' : 'Короткие сезоны, шумные свежие отзывы и устойчивый Топ-100'}</h2>
+        <p class="text-sm text-slate-300">
+          {isEn
+            ? `Mean TV length collapsed from ${lenFmt.tv_episodes_by_decade[0].mean_episodes} episodes (1960s) to ${lenFmt.tv_episodes_by_decade[6].mean_episodes} (2020s). At the same time, review adjustment (rev_adj) slightly helps overall agreement with East (${revVal.overall.delta_rho_on_vs_off >= 0 ? '+' : ''}${revVal.overall.delta_rho_on_vs_off.toFixed(4)}*) yet hurts in the 2020s (${revVal.by_era[3].delta_rho_on_vs_off.toFixed(4)}*). Even under extreme ±0.50 SD MNAR missingness shifts, ${mnar.mnar_bounds[0].top100_overlap_pct}–${mnar.mnar_bounds[4].top100_overlap_pct}% of the Top-100 stays intact.`
+            : `Средняя длина TV-сериалов упала с ${lenFmt.tv_episodes_by_decade[0].mean_episodes} серий (1960-е) до ${lenFmt.tv_episodes_by_decade[6].mean_episodes} (2020-е). Одновременно поправка на рецензии (rev_adj) чуть помогает в среднем (${revVal.overall.delta_rho_on_vs_off >= 0 ? '+' : ''}${revVal.overall.delta_rho_on_vs_off.toFixed(4)}*), но ухудшает согласие с Востоком в 2020-х (${revVal.by_era[3].delta_rho_on_vs_off.toFixed(4)}*). При этом даже при жёстком MNAR-сдвиге ±0.50 SD в Топ-100 остаётся ${mnar.mnar_bounds[0].top100_overlap_pct}–${mnar.mnar_bounds[4].top100_overlap_pct}% тайтлов.`}
+        </p>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 overflow-x-auto">
+        <svg viewBox={`0 0 ${decW} 200`} class="w-full min-w-[520px] h-auto" role="img" aria-label={isEn ? 'Mean TV anime episodes by decade' : 'Среднее число серий TV-аниме по десятилетиям'}>
+          {epPts.map((p) => (
+            <g>
+              <rect x={p.x - 24} y={168 - p.h} width="48" height={p.h} rx="8" fill="#22d3ee" fill-opacity="0.75" />
+              <text x={p.x} y={162 - p.h} fill="#e2e8f0" font-size="11" text-anchor="middle" font-family="monospace">{p.mean.toFixed(1)}</text>
+              <text x={p.x} y="186" fill="#cbd5e1" font-size="11" text-anchor="middle" font-family="monospace">{p.decade}</text>
+            </g>
+          ))}
+        </svg>
+      </div>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href={`${basePrefix}${lp}/catalog/`} class="ad-nav border-cyan-500/60 bg-cyan-950/50 hover:bg-cyan-900/60 text-cyan-100">{isEn ? 'Try rev_adj ON/OFF in Catalog →' : 'Попробовать rev_adj ВКЛ/ВЫКЛ в каталоге →'}</a>
+        <a href={`${basePrefix}${lp}/lab/#controlled-audits`} class="ad-nav border-emerald-500/60 bg-emerald-950/50 hover:bg-emerald-900/60 text-emerald-100">{isEn ? 'Inspect full statistical tables →' : 'Полные таблицы аудитов в Lab →'}</a>
+      </div>
+    </section>
+  </main>
+
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+        .story-step {
+          animation: story-reveal linear both;
+          animation-timeline: view();
+          animation-range: entry 5% cover 25%;
+        }
+        @keyframes story-reveal {
+          from { opacity: 0.35; translate: 0 18px; }
+          to { opacity: 1; translate: 0 0; }
+        }
+      }
+    }
+  </style>
+</Layout>

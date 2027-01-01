@@ -1,11 +1,20 @@
 <script>
   import { downloadAnimeCardPng } from '../utils/exportCard.js';
-  let { anime, lang = 'ru' } = $props();
+  let { anime = null, malId = '', lang = 'ru' } = $props();
+  const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
   let busy = $state(false);
   async function handleClick() {
     busy = true;
     try {
-      await downloadAnimeCardPng(anime, lang);
+      let payload = anime;
+      if (!payload && malId) {
+        const res = await fetch(`${basePrefix}/api/v1/anime/${encodeURIComponent(String(malId))}.json`);
+        if (res.ok) {
+          payload = await res.json();
+          if (payload && !payload.poster) payload.poster = `${basePrefix}/posters/${malId}.webp`;
+        }
+      }
+      if (payload) await downloadAnimeCardPng(payload, lang);
     } finally {
       busy = false;
     }

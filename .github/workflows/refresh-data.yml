@@ -67,6 +67,7 @@ jobs:
 
       - name: Polite Bangumi backfill (bounded per weekly run)
         run: |
+          python scripts/backfill_bangumi_wikidata.py --apply || true
           python scripts/backfill_priority_gaps.py --limit 20 || true
           python scripts/backfill_bangumi_jp_native.py --limit 40 --report-path data/bangumi_jp_cron_report.json || true
           python scripts/fetch_bangumi_cache.py --limit 30 || true

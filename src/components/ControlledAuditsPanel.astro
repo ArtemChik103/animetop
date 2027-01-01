@@ -1,0 +1,234 @@
+---
+import ewCtrl from '../../public/data/east_west_absa_controlled.json';
+import rdCtrl from '../../public/data/reading_status_controlled.json';
+import mnar from '../../public/data/mnar_sensitivity_bounds.json';
+import revVal from '../../public/data/rev_adj_oot_validation.json';
+import v3Shadow from '../../public/data/adaptation_2027_predictions_v3_shadow.json';
+
+interface Props {
+  lang?: 'ru' | 'en';
+  basePrefix?: string;
+}
+
+const { lang = 'en', basePrefix = '' } = Astro.props;
+const isEn = lang === 'en';
+const axes = ['characters', 'animation', 'plot', 'sound', 'pacing'] as const;
+const axisLabels: Record<string, string> = {
+  characters: isEn ? 'Characters' : 'Персонажи',
+  animation: isEn ? 'Animation' : 'Анимация',
+  plot: isEn ? 'Plot' : 'Сюжет',
+  sound: isEn ? 'Sound' : 'Звук',
+  pacing: isEn ? 'Pacing' : 'Темп',
+};
+const inter = ewCtrl.interaction_2020s_vs_pre2000 as Record<string, any>;
+const rdT = rdCtrl.targets;
+const ewDec = rdCtrl.ew_decade_shift_decomposition;
+const cv = v3Shadow.cv_results as Record<string, { rmse: number; mae: number; spearman_rho: number; bias: number }>;
+---
+
+<section class="space-y-6">
+  <!-- 1. Controlled East-West ABSA regression -->
+  <div class="space-y-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300">
+        {isEn
+          ? `1. Controlled East−West ABSA Shift (n=${ewCtrl.n}, ${ewCtrl.unique_franchises} franchises, adj R²: ${ewCtrl.models.raw_aspects_only.adj_r2} → ${ewCtrl.models.controlled_additive.adj_r2})`
+          : `1. Контролируемая регрессия East−West ABSA (n=${ewCtrl.n}, ${ewCtrl.unique_franchises} франшиз, adj R²: ${ewCtrl.models.raw_aspects_only.adj_r2} → ${ewCtrl.models.controlled_additive.adj_r2})`}
+      </h3>
+      <a href={`${basePrefix}/data/east_west_absa_controlled.json`} class="text-[10px] font-mono text-cyan-300 hover:underline">JSON ↗</a>
+    </div>
+    <p class="text-xs text-slate-300">
+      {isEn
+        ? 'Controlling for era, format, sequel status, platform count, log(members), and genre (HC3 SE, 600× franchise-cluster bootstrap, 1,000× Freedman–Lane permutation) overturns the raw Characters shift (p_perm = 0.111). Animation keeps a borderline West premium shift (p_perm = 0.037, standalone −0.146*).'
+        : 'После контроля на эпоху, формат, сиквелы, число платформ, log(аудитории) и жанр (HC3 SE, кластерный бутстрэп 600× по франшизам, пермутационный тест 1 000×) сырой сдвиг персонажей исчезает (p_perm = 0.111). Анимация сохраняет пограничный сдвиг в пользу Запада (p_perm = 0.037, standalone −0.146*).'}
+    </p>
+    <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/60">
+      <table class="w-full text-left border-collapse text-xs font-mono">
+        <thead>
+          <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400 font-sans">
+            <th class="py-2 px-3">{isEn ? 'Axis (2020s − pre-2000)' : 'Ось (2020s − до 2000)'}</th>
+            <th class="py-2 px-3 text-right">Δβ</th>
+            <th class="py-2 px-3 text-right">Cluster CI95</th>
+            <th class="py-2 px-3 text-right">p (HC3 / perm)</th>
+            <th class="py-2 px-3 text-right">Standalone</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70">
+          {axes.map((ax) => {
+            const r = inter[ax];
+            return (
+              <tr>
+                <td class="py-1.5 px-3 font-sans font-semibold text-white">{axisLabels[ax]}</td>
+                <td class={`py-1.5 px-3 text-right ${r.diff_2020s_vs_pre2000 >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+                  {r.diff_2020s_vs_pre2000 >= 0 ? '+' : ''}{Number(r.diff_2020s_vs_pre2000).toFixed(4)}
+                </td>
+                <td class="py-1.5 px-3 text-right text-slate-300">
+                  [{Number(r.ci95_cluster_boot[0]).toFixed(3)}, {Number(r.ci95_cluster_boot[1]).toFixed(3)}]{r.survives_cluster_boot ? '*' : ''}
+                </td>
+                <td class="py-1.5 px-3 text-right text-slate-300">{Number(r.p_hc3).toFixed(3)} / {Number(r.p_perm_freedman_lane).toFixed(3)}</td>
+                <td class={`py-1.5 px-3 text-right ${r.standalone_sig_95 ? 'text-amber-300 font-bold' : 'text-slate-400'}`}>
+                  {r.standalone_diff >= 0 ? '+' : ''}{Number(r.standalone_diff).toFixed(3)}{r.standalone_sig_95 ? '*' : ''}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. Reading Edition Simpson decomposition -->
+  <div class="space-y-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">
+        {isEn
+          ? `2. Reading Edition Status & EW Decomposition (n=${rdCtrl.n_dated_fin_rel})`
+          : `2. Декомпозиция парадокса Симпсона в Reading Edition (n=${rdCtrl.n_dated_fin_rel})`}
+      </h3>
+      <a href={`${basePrefix}/data/reading_status_controlled.json`} class="text-[10px] font-mono text-cyan-300 hover:underline">JSON ↗</a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+      <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3 space-y-1">
+        <div class="font-bold text-slate-200">{isEn ? 'RELEASING − FINISHED (CQI_rank)' : 'RELEASING − FINISHED (CQI_rank)'}</div>
+        <div class="font-mono text-slate-300">
+          raw: <span class="text-rose-300">{rdT.cqi_rank.raw.releasing_coef}</span> → cat: <span class="text-amber-200">{rdT.cqi_rank.cat.releasing_coef}</span> → full: <span class="text-emerald-300 font-bold">{rdT.cqi_rank.full.releasing_coef}*</span> (adj R² {rdT.cqi_rank.full.adj_r2})
+        </div>
+        <div class="font-mono text-slate-400 text-[11px]">
+          EW gap: {rdT.east_minus_west.raw.releasing_coef} → full: {rdT.east_minus_west.full.releasing_coef} (p={rdT.east_minus_west.full.p_hc3}, explained by age & category)
+        </div>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3 space-y-1">
+        <div class="font-bold text-slate-200">{isEn ? '2020s vs pre-2000 EW Shift (real, not composition)' : 'Сдвиг EW 2020s vs до 2000 (реальный, не состав)'}</div>
+        <div class="font-mono text-slate-300">
+          raw: {ewDec.raw_2020s_vs_pre2000.coef_2020s_vs_pre2000} → cat-ctrl: <span class="text-emerald-300 font-bold">{ewDec.cat_controlled_2020s_vs_pre2000.coef_2020s_vs_pre2000}*</span>
+        </div>
+        <div class="font-mono text-slate-400 text-[11px]">
+          manga-only (n={ewDec.manga_only_2020s_vs_pre2000.n}): {ewDec.manga_only_2020s_vs_pre2000.coef_2020s_vs_pre2000}*
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. MNAR sensitivity bounds & IPW -->
+  <div class="space-y-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">
+        {isEn ? '3. MNAR Sensitivity Bounds & IPW Missing-Platform Audit' : '3. Границы чувствительности MNAR и IPW для пропущенных платформ'}
+      </h3>
+      <a href={`${basePrefix}/data/mnar_sensitivity_bounds.json`} class="text-[10px] font-mono text-cyan-300 hover:underline">JSON ↗</a>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs font-mono">
+      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/60">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400 font-sans">
+              <th class="py-1.5 px-3">Platform</th>
+              <th class="py-1.5 px-3 text-right">Obs / Miss</th>
+              <th class="py-1.5 px-3 text-right">Naive → IPW</th>
+              <th class="py-1.5 px-3 text-right">Top-100 miss</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70">
+            {mnar.ipw_by_platform.map((p: any) => (
+              <tr>
+                <td class="py-1.5 px-3 font-sans capitalize text-white">{p.platform}</td>
+                <td class="py-1.5 px-3 text-right text-slate-300">{p.observed_n} / {p.missing_n}</td>
+                <td class="py-1.5 px-3 text-right text-slate-200">{p.naive_obs_mean_cqi.toFixed(3)} → {p.ipw_mean_cqi.toFixed(3)}</td>
+                <td class="py-1.5 px-3 text-right text-emerald-300">{(mnar.top100_missing_counts as Record<string, number>)[p.platform]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/60">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400 font-sans">
+              <th class="py-1.5 px-3">MNAR Δ (SD)</th>
+              <th class="py-1.5 px-3 text-right">Spearman ρ</th>
+              <th class="py-1.5 px-3 text-right">Top-100 overlap</th>
+              <th class="py-1.5 px-3 text-right">obs2−obs5</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70">
+            {mnar.mnar_bounds.map((b: any) => (
+              <tr>
+                <td class="py-1.5 px-3 text-white">{b.mnar_shift_sd >= 0 ? '+' : ''}{Number(b.mnar_shift_sd).toFixed(2)}</td>
+                <td class="py-1.5 px-3 text-right text-cyan-300">{Number(b.spearman_rho_vs_base).toFixed(4)}</td>
+                <td class="py-1.5 px-3 text-right text-emerald-300">{b.top100_overlap_pct}%</td>
+                <td class="py-1.5 px-3 text-right text-slate-300">{Number(b.obs2_minus_obs5_cqi).toFixed(3)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. rev_adj East-blind holdout + shadow v3 adaptation -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-300">
+          {isEn ? '4. rev_adj Holdout vs East (by Era)' : '4. Валидация rev_adj к Востоку (по эпохам)'}
+        </h3>
+        <a href={`${basePrefix}/data/rev_adj_oot_validation.json`} class="text-[10px] font-mono text-cyan-300 hover:underline">JSON ↗</a>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/60 text-xs font-mono">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400 font-sans">
+              <th class="py-1.5 px-3">Era</th>
+              <th class="py-1.5 px-3 text-right">n (active)</th>
+              <th class="py-1.5 px-3 text-right">Δρ ON−OFF</th>
+              <th class="py-1.5 px-3 text-right">0.5× ρ</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70">
+            {[revVal.overall, ...revVal.by_era].map((r: any) => (
+              <tr>
+                <td class="py-1.5 px-3 font-sans font-semibold text-white">{r.era}</td>
+                <td class="py-1.5 px-3 text-right text-slate-300">{r.n} ({r.active_pct}%)</td>
+                <td class={`py-1.5 px-3 text-right font-bold ${r.delta_rho_on_vs_off >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+                  {r.delta_rho_on_vs_off >= 0 ? '+' : ''}{Number(r.delta_rho_on_vs_off).toFixed(4)}
+                </td>
+                <td class="py-1.5 px-3 text-right text-slate-200">{Number(r.rho_mal_plus_rev_half).toFixed(4)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-purple-300">
+          {isEn ? `5. Shadow v3 Adaptation 2027 (5-fold CV, n=${v3Shadow.historical_pairs_n})` : `5. Теневая модель адаптаций v3 (5-fold CV, n=${v3Shadow.historical_pairs_n})`}
+        </h3>
+        <a href={`${basePrefix}/data/adaptation_2027_predictions_v3_shadow.json`} class="text-[10px] font-mono text-cyan-300 hover:underline">JSON ↗</a>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/60 text-xs font-mono">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400 font-sans">
+              <th class="py-1.5 px-3">Model</th>
+              <th class="py-1.5 px-3 text-right">RMSE</th>
+              <th class="py-1.5 px-3 text-right">MAE</th>
+              <th class="py-1.5 px-3 text-right">ρ</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70">
+            {Object.entries(cv).map(([k, m]) => (
+              <tr>
+                <td class="py-1.5 px-3 font-sans text-white">{k}</td>
+                <td class="py-1.5 px-3 text-right text-slate-200">{Number(m.rmse).toFixed(4)}</td>
+                <td class="py-1.5 px-3 text-right text-slate-300">{Number(m.mae).toFixed(4)}</td>
+                <td class="py-1.5 px-3 text-right text-cyan-300">{Number(m.spearman_rho).toFixed(4)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

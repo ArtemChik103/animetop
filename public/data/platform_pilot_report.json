@@ -1,0 +1,101 @@
+{
+  "schema": "platform_pilot_report_v1",
+  "generated_at": "2027-01-02",
+  "decision": "NO_NEW_RATING_PLATFORM_ADDED_USE_CROSS_ID",
+  "rationale": "Adding Western trackers (Kitsu, Anime-Planet, anime Shikimori) duplicates MAL/AniList (r > 0.93) without fixing obs=2 gaps. Adding a new East tracker with incomplete historical coverage risks new MNAR bias and breaks v1.x calibration stability. Cross-ID mapping via Wikidata P4086->P5732 closed 73 real Bangumi gaps safely with zero formula changes.",
+  "obs2_profile": {
+    "count_before_v175": 363,
+    "by_format": {
+      "tv_series": 219,
+      "movie_special": 109,
+      "ona_series": 31,
+      "ona_ongoing": 2,
+      "long_running": 1,
+      "tv_ongoing": 1
+    }
+  },
+  "filmarks_missing_ceiling": {
+    "missing_total": 1505,
+    "by_format": {
+      "tv_series": 850,
+      "movie_special": 485,
+      "ona_series": 150,
+      "ona_ongoing": 11,
+      "long_running": 6,
+      "tv_ongoing": 3
+    },
+    "note": "Filmarks historically covers theatrical films more strongly than older TV/OVA series; missing entries stay missing (never imputed)."
+  },
+  "cross_id_sources": [
+    {
+      "source": "Wikidata SPARQL (P4086 MAL -> P5732 Bangumi)",
+      "status": "ADOPTED",
+      "missing_checked": 471,
+      "candidates_found": 90,
+      "verified_added_to_bangumi_cache": 73,
+      "rejected_year_or_dup_or_low_votes": 18,
+      "bangumi_unique_ids_before": 3510,
+      "bangumi_unique_ids_after": 3583,
+      "note": "Verified via api.bgm.tv/v0/subjects/{id} with type=2, |bgm_year - target_year| <= 1, unique ID, votes >= 5."
+    },
+    {
+      "source": "Fribb/anime-lists (anime-list-full.json)",
+      "status": "NO_BANGUMI_KEY",
+      "entries": 40072,
+      "note": "Maps mal_id <-> anidb/anilist/kitsu/imdb/tmdb/tvdb, but has no bangumi_id field (0 hits)."
+    },
+    {
+      "source": "arm.haglund.dev/api/v2/ids",
+      "status": "NO_BANGUMI_KEY",
+      "note": "Same ID set as Fribb; no bangumi_id field."
+    },
+    {
+      "source": "manami-project/anime-offline-database",
+      "status": "AUDITED_NO_BANGUMI_KEY",
+      "latest_tag": "2026-27",
+      "entries": 41537,
+      "asset_mb": 59.44,
+      "missing_bgm_checked": 399,
+      "bangumi_hits": 0,
+      "note": "Downloaded release asset 2026-27 (59.44 MB, 41,537 entries); contains MAL, Anime-Planet, Kitsu, AniSearch, AniList, AniDB, Simkl, ANN, LiveChart — zero bgm.tv/bangumi.tv URLs."
+    }
+  ],
+  "candidate_rating_platforms": [
+    {
+      "platform": "Annict",
+      "cluster": "East (JP)",
+      "status": "REJECTED_PILOT_AUTH",
+      "observed_result": "REST API returned HTTP 401 without OAuth token; web search URL returned HTTP 404.",
+      "inclusion_criteria_met": false
+    },
+    {
+      "platform": "Anikore",
+      "cluster": "East (JP)",
+      "status": "REJECTED_PILOT_NETWORK",
+      "observed_result": "TLS handshake timed out on direct polite GET to public title page.",
+      "inclusion_criteria_met": false
+    },
+    {
+      "platform": "Douban (P4529)",
+      "cluster": "East (CN)",
+      "status": "DEFERRED_ANTIBOT",
+      "wikidata_mal_pairs_available": 3998,
+      "observed_result": "Strong coverage of classics/movies/donghua in Wikidata, but strict anti-bot/CAPTCHA enforcement prevents safe automated scraping; requires correlation check r(Douban, Bangumi).",
+      "inclusion_criteria_met": false
+    },
+    {
+      "platform": "Kitsu / Anime-Planet / LiveChart",
+      "cluster": "West",
+      "status": "REJECTED_REDUNDANT",
+      "observed_result": "Redundant with MAL + AniList (already 100% covered on all obs=2 titles); would double-count Western sentiment.",
+      "inclusion_criteria_met": false
+    },
+    {
+      "platform": "Shikimori (Anime)",
+      "cluster": "West",
+      "status": "REJECTED_MIRROR",
+      "observed_result": "Mirrors MyAnimeList scores; adding it would double-count MAL.",
+      "inclusion_criteria_met": false
+    }
+  ]
+}

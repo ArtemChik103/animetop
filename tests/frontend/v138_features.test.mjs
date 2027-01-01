@@ -33,10 +33,12 @@ test('v1.38.0 extension v2.13.0 ships conf90, 2M disagree badge, /manga/ Adaptat
 test('v1.38.0 ships Winter 2027 ICS route, stripped dist/data/collections, and new API endpoints', () => {
   const icsSrc = readFileSync('src/pages/winter-2027.ics.ts', 'utf8');
   const astroCfg = readFileSync('astro.config.mjs', 'utf8');
+  const optAssets = readFileSync('scripts/optimize_dist_assets.mjs', 'utf8');
   const winterPage = readFileSync('src/components/Winter2027Page.astro', 'utf8');
   assert.ok(icsSrc.includes('BEGIN:VCALENDAR'));
   assert.ok(winterPage.includes('winter-2027.ics'));
-  assert.ok(astroCfg.includes('Excluded duplicate full dist/data/collections/'));
+  assert.ok(astroCfg.includes('emitCollectionsLite'));
+  assert.ok(optAssets.includes('Excluded duplicate full dist/data/collections/'));
   assert.ok(astroCfg.includes('reaction-cqi-ablation.json'));
   assert.ok(astroCfg.includes('spring-2027-audit.json'));
 });

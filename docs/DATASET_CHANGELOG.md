@@ -1,14 +1,14 @@
 # Dataset Changelog
 
-Latest snapshot: **v1.74.0** (2027-01-02). Regenerate with `python scripts/build_dataset_changelog.py`.
+Latest snapshot: **v1.75.0** (2027-01-02). Regenerate with `python scripts/build_dataset_changelog.py`.
 
 | Metric | Current | Change vs Previous |
 | --- | ---: | ---: |
-| Anime titles | 3839 | +0 |
-| Anime high confidence | 2158 | +5 |
-| Anime low confidence | 173 | -2 |
+| Anime titles | 3838 | -1 |
+| Anime high confidence | 2161 | +3 |
+| Anime low confidence | 171 | -2 |
 | Anime 5D LLM ABSA | 3694 | +0 |
-| Anime canonical RU titles | 3731 | +0 |
+| Anime canonical RU titles | 3729 | -2 |
 | Reading Edition titles | 1024 | +0 |
 | Reading w/ Bangumi score | 897 | +0 |
 | Reading w/ MangaDex score | 618 | +0 |
@@ -16,6 +16,6 @@ Latest snapshot: **v1.74.0** (2027-01-02). Regenerate with `python scripts/build
 | Collections | 83 | +0 |
 | Modern years <3x pool | 0 | +0 |
 | Boundary-truncated years | 1 | +0 |
-| Bundled dataset resources | 51 | +2 |
+| Bundled dataset resources | 60 | +9 |
 
 Use this table in Zenodo new-version release notes and Hugging Face dataset updates.

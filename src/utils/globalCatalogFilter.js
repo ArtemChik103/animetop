@@ -25,6 +25,7 @@ import { hasCustomWeights, computeCustomPresetScore } from './customPreset.js';
  *   watchedSet?: Set<string>,
  *   sharedPickIds?: Set<string> | null,
  *   customWeights?: { wRev: number, wCur: number, wSeq: number } | null,
+ *   includeRevAdj?: boolean,
  * }} opts
  */
 export function filterAndSortGlobalCatalog(allItems, opts = {}) {
@@ -46,6 +47,7 @@ export function filterAndSortGlobalCatalog(allItems, opts = {}) {
     watchedSet = new Set(),
     sharedPickIds = null,
     customWeights = null,
+    includeRevAdj = true,
   } = opts;
 
   const q = query.trim().toLowerCase();
@@ -76,7 +78,7 @@ export function filterAndSortGlobalCatalog(allItems, opts = {}) {
       if (!blob.includes(q)) continue;
     }
     const ps = preset !== 'curator' ? it.preset_scores?.[preset] : null;
-    if (!ps && !(applyCw && customWeights)) {
+    if (!ps && !(applyCw && customWeights) && includeRevAdj) {
       out.push(it);
       continue;
     }
@@ -86,6 +88,13 @@ export function filterAndSortGlobalCatalog(allItems, opts = {}) {
       const sc = computeCustomPresetScore(ps ? { ...it, ...ps } : it, customWeights, preset);
       _cqiRank = sc.cqi_rank;
       _delta = sc.delta;
+    }
+    if (!includeRevAdj) {
+      const ra = Number(it.rev_adj ?? 0);
+      if (Number.isFinite(ra) && ra !== 0) {
+        _cqiRank = Math.max(1, Math.min(10, Number((_cqiRank - ra).toFixed(3))));
+        _delta = Number((_cqiRank - Number(it.mal_score ?? 0)).toFixed(3));
+      }
     }
     out.push({
       ...it,

@@ -36,6 +36,8 @@ const STATIC_ROUTES = [
   '/ru/explore/',
   '/developers/',
   '/ru/developers/',
+  '/story/',
+  '/ru/story/',
   '/privacy/',
   '/ru/privacy/',
 ];
