@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **209** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **212** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (108)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (109)
 
 | Script | Purpose |
 | --- | --- |
@@ -59,6 +59,7 @@ Auto-generated index of **209** top-level Python scripts. Regenerate with `pytho
 | `build_v127_science_reports.py` | Generate v1.27.0 scientific & analytics datasets: |
 | `build_v176_audits.py` | Build v1.76.0 controlled scientific audits (100% local, zero scraping, zero formula mutation): |
 | `build_v177_audits.py` | Build v1.77.0 controlled scientific audits (100% local/git-history, zero formula mutation): |
+| `build_v178_audits.py` | Build v1.78.0 pre-season RFC audits (100% local, zero mutation of frozen v1.x): |
 | `build_winter_2027_v2.py` | Build a calibrated Winter 2027 v2 pre-season expectation forecast alongside the |
 | `build_year_2026_post_audit_diff.py` | Read-only comparison of the immutable frozen `public/data/retro_2026_final_snapshot.json` |
 | `build_year_2026_summary.py` | Generate docs/YEAR_2026_SUMMARY.md from the frozen 2026 Final Snapshot and retro_2026_report.json. |
@@ -174,7 +175,7 @@ Auto-generated index of **209** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (52)
+## Build, Packaging, Export & Utilities (54)
 
 | Script | Purpose |
 | --- | --- |
@@ -210,6 +211,7 @@ Auto-generated index of **209** top-level Python scripts. Regenerate with `pytho
 | `build_v175_chart30.py` | Build Chart 30: Controlled 5D ABSA Drivers & rev_adj 2020s Trade-Off (v1.75.0). |
 | `build_v176_chart31.py` | Build Chart 31: Controlled Sequel Decay, Remake Audit & rev_adj Age Curve (v1.76.0). |
 | `build_v177_chart32.py` | Build Chart 32: v2.0 Shadow rev_adj Gate, Studio/Length Controls, Adaptation Gap & obs_gain Natural Experiment |
+| `build_v178_chart33.py` | Build Chart 33: Platform Composition Decomposition, OLM/TMS LOFO & v2.0 Shadow Churn (v1.78.0). |
 | `candidate_pool_queries.py` | AniList GraphQL query strings and retry helper extracted from fetch_and_build_candidate_pools.py. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |
@@ -230,3 +232,4 @@ Auto-generated index of **209** top-level Python scripts. Regenerate with `pytho
 | `resolve_all_posters.py` | — |
 | `resolve_missing_data_anilist.py` | Fetches authentic 2026 seasonal anime catalogs and resolves all missing posters |
 | `slim_unused_posters.py` | Reports (and optionally archives) unreferenced candidate poster JPGs in public/posters/. |
+| `sync_ext_offline_tables.py` | Synchronize offline lookup tables (DEC_MEANS & REMAKE_INDEX) inside extension/content.js |

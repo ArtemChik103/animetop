@@ -344,7 +344,9 @@
       const eraTip = `Era calibration cohort mean (Honest CQI − MAL) across 3,838 titles`;
       basePills.push(mkEl('span', { class: `pill ${yrNum >= 2020 ? 'cn' : 'zg'}`, title: eraTip, text: eraLbl }));
       // v2.27 offline era-equivalent MAL (real decade means from decade_inflation_report.json)
+      // BEGIN_SYNCED_DEC_MEANS
       const DEC_MEANS = { 1960: 6.443, 1970: 7.113, 1980: 6.734, 1990: 6.844, 2000: 7.356, 2010: 7.756, 2020: 7.968 };
+      // END_SYNCED_DEC_MEANS
       const srcDec = Math.min(2020, Math.max(1960, Math.floor(yrNum / 10) * 10));
       const tgtDec = srcDec >= 2010 ? 1990 : 2020;
       if (mal > 0 && DEC_MEANS[srcDec] != null && DEC_MEANS[tgtDec] != null) {
@@ -357,6 +359,7 @@
       }
     }
     // v2.27 offline paired Remake vs Original pill (16 verified pairs from remake_comparison_audit.json)
+    // BEGIN_SYNCED_REMAKE_INDEX
     const REMAKE_INDEX = {
       '2252': ['35120', 'remake', +1.03, +1.06], '35120': ['2252', 'orig', -1.03, -1.06],
       '270': ['777', 'remake', +0.84, +0.84], '777': ['270', 'orig', -0.84, -0.84],
@@ -375,6 +378,7 @@
       '45': ['50613', 'remake', -0.78, -0.64], '50613': ['45', 'orig', +0.78, +0.64],
       '820': ['31433', 'remake', -1.04, -1.52], '31433': ['820', 'orig', +1.04, +1.52],
     };
+    // END_SYNCED_REMAKE_INDEX
     const rmHit = REMAKE_INDEX[String(malId)];
     if (rmHit) {
       const [otherId, kind, dCqi, dMal] = rmHit;

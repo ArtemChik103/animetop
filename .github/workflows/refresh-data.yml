@@ -152,6 +152,7 @@ jobs:
           python scripts/build_controlled_audits.py || true
           python scripts/build_v176_audits.py || true
           python scripts/build_v177_audits.py || true
+          python scripts/build_v178_audits.py || true
           python scripts/build_reading_status_and_decade_shift.py || true
           python scripts/build_decade_inflation_report.py || true
           python scripts/build_reading_vs_anime_inflation.py || true

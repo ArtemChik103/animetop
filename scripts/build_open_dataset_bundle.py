@@ -86,6 +86,9 @@ ARTIFACTS = [
     ("adaptation_gap_controlled.json", "Controlled Anime-minus-Source adaptation gap decomposition across 330 matched pairs"),
     ("obs_gain_natural_experiment.json", "Quasi-experimental obs_count gain audit comparing v1.64.0 vs current catalog"),
     ("winter_2026_1yr_decay.json", "Read-only 2026 cohort 1-year recency and score decay audit"),
+    ("platform_composition_audit.json", "Platform presence HC3 decomposition (Bangumi vs Filmarks vs AniDB) and era attenuation check"),
+    ("studio_olm_lofo_audit.json", "Leave-one-franchise-out (LOFO) and winsorized robustness audit for OLM, TMS, Toei, bones"),
+    ("v2_shadow_catalog_diff.json", "Full catalog v1.x vs v2.0-shadow diff (half_under_6, ramp_4_7, half_plus_plat)"),
 ]
 
 

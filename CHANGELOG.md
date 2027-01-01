@@ -2,6 +2,21 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.78.0] — 2027-01-02 (Platform Composition Audit, OLM/TMS LOFO Robustness, v2.0 RFC Shadow Diff Explorer, Chart 33, Synced Ext Tables, MAL XML E2E & Mobile FCP Trim)
+
+### Scientific Audits, `v2.0` RFC & Chart `33` (`scripts/build_v178_audits.py`)
+- **Platform Composition Decomposition (`platform_composition_audit.json`, `n=3,838`):** Controlling for era, format, sequel status, and `log10(members)`, adding platform flags jumps `adj R²` from **`0.4067 → 0.5027`**. **`Bangumi`** presence shifts `CQI − MAL` by **`+0.3835*`** (`p < 0.0001`), while **`Filmarks`** (`+0.0132`) and **`AniDB`** (`−0.0074`) stay near zero. Crucially, the **`era_2020s − pre2000`** shift does **not** attenuate (**`−0.3826 → −0.3840`**, `Δ = −0.0014`), proving the historical taste flip is real while missing `Bangumi` (`n=496`) causes level bias (`WEST_ONLY` mean **`−0.0616`** vs `BGM` mean **`+0.4504`**).
+- **Studio Premium LOFO & Winsorized Audit (`studio_olm_lofo_audit.json`):** **`OLM` (`n=69`)** is **not** a *Pokémon* outlier (`HC3 = +0.235*`, `winsorized 2.5–97.5% = +0.232*`, ex-*Pokémon* **`+0.211*`**, `still_sig=True`). **`TMS Entertainment` (`n=102`)** stays robustly negative (`HC3 = −0.136*`), **`Toei Animation` (`n=277`)** holds (`−0.040*`), while **`bones` (`n=71`, `HC3 = −0.050*`)** drops below significance without *Bungo Stray Dogs* (`−0.0397`, `still_sig=False`).
+- **Full-Catalog `v2.0` Shadow Diff (`v2_shadow_catalog_diff.json`, `v1.x` frozen):** Computes exact rank/score churn for **`half_under_6`** (`ρ=0.99956`, `churn=1`, `3–5y Δρ=+0.0125`), **`ramp_4_7`** (`ρ=0.99853`, `churn=2`, `3–5y Δρ=+0.0185`), and exploratory **`half_plus_plat`** (`ρ=0.98776`, `churn=1`).
+- **`docs/V2_SPEC_RFC.md` & Chart `33`:** Published the formal `Honest CQI v2.0` specification RFC (promotion gated on `Winter 2027 T+30`) and visually verified `docs/release_v140/33_v178_platform_composition_and_olm_lofo.png`.
+
+### Product, Automation, Tests & Mobile Perf
+- **Interactive `v1.x ↔ v2.0-shadow` Explorer (`/lab/#v2-rfc`):** Mounted pure SSR `V178SciencePanel.astro` with `V2ShadowDiffExplorer.svelte` (variant switcher, `ρ`, Top-100 churn, risers/fallers with direct `/anime/[id]/` links).
+- **Synced Extension Offline Tables (`scripts/sync_ext_offline_tables.py`):** Wrapped `DEC_MEANS` and `REMAKE_INDEX` in `extension/content.js` with sync markers and added `--check` guards in both `tests/test_v178_invariants.py` and `tests/frontend/v178_features.test.mjs` so extension tables never drift from live JSON audits (`0` `innerHTML`).
+- **Real MAL XML Upload E2E (`tests/test_browser_e2e.py`):** Added full Playwright `set_input_files` test on `/dna/#mal-shelf-audit` verifying `E−W Lean` rendering and `.png` download of the `1200×630` Shelf Audit card.
+- **Mobile `/` Critical Payload Trim (`HomePage.astro`):** Stripped unused `description` / `description_en` prose (`17.2 KB` raw JSON) from the `ssrManifest` prop hydrated on `/` and `/ru/` (verified `0` Svelte consumers).
+- **Final `Filmarks` Tail & Notebooks:** Launched bounded `--offset 50 --only-uncached` tail pass to exhaust the remaining `42/92` uncached targets; executed both Jupyter notebooks through `v1.78`; mirrored all `3` new audits in `/api/v1/` (`astro.config.mjs` `598` lines `< 640`), `build_open_dataset_bundle.py` (`72` resources, `6.10 MB`), `check_docs_consistency.py`, and `.github/workflows/refresh-data.yml`.
+
 ## [v1.77.0] — 2027-01-02 (v2.0 Shadow rev_adj Gates, Studio/Length Controls, Adaptation Gap, obs_gain Experiment, Chart 32, /dna/ Shelf Audit & Ext v2.27.0)
 
 ### Scientific Audits & Chart `32` (`scripts/build_v177_audits.py`)

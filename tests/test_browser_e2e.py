@@ -397,12 +397,32 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         assert "Переводчик оценок между эпохами" in page.locator("body").inner_text()
         page.goto(f"{static_site_url}?rev=0", wait_until="networkidle")
         assert page.get_by_role("button", name="rev_adj: OFF").get_attribute("aria-pressed") == "true"
-        page.goto(f"{static_site_url}lab/#v176-audits", wait_until="networkidle")
+        page.goto(f"{static_site_url}lab/#v2-rfc", wait_until="networkidle")
         page.locator("#controlled-audits").wait_for(state="visible", timeout=5000)
         page.locator("#v176-audits").wait_for(state="visible", timeout=5000)
         page.locator("#v177-audits").wait_for(state="visible", timeout=5000)
+        page.locator("#v2-rfc").wait_for(state="visible", timeout=5000)
+        page.get_by_role("button", name="v2: ramp 4–7y").click()
+        assert page.get_by_role("button", name="v2: ramp 4–7y").get_attribute("aria-pressed") == "true"
+
         page.goto(f"{static_site_url}dna/#mal-shelf-audit", wait_until="networkidle")
         page.locator("#mal-shelf-audit").wait_for(state="visible", timeout=5000)
+        mal_xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            "<myanimelist>"
+            "<anime><series_animedb_id>820</series_animedb_id><my_score>10</my_score><my_status>Completed</my_status></anime>"
+            "<anime><series_animedb_id>5114</series_animedb_id><my_score>9</my_score><my_status>Completed</my_status></anime>"
+            "<anime><series_animedb_id>52991</series_animedb_id><my_score>9</my_score><my_status>Completed</my_status></anime>"
+            "</myanimelist>"
+        )
+        page.locator("#mal-shelf-audit input[type='file']").set_input_files(
+            {"name": "test_mal.xml", "mimeType": "text/xml", "buffer": mal_xml.encode("utf-8")}
+        )
+        page.locator("#mal-shelf-audit").get_by_text("E−W Lean").wait_for(state="visible", timeout=5000)
+        with page.expect_download(timeout=5000) as dl_png:
+            page.locator("#mal-shelf-audit").get_by_role("button", name="Audit PNG 1200×630").click()
+        assert dl_png.value.suggested_filename.endswith(".png")
+
         page.goto(f"{static_site_url}versus/?a=820&b=5114", wait_until="networkidle")
         page.get_by_role("button", name="rev_adj: ON").click()
         assert page.get_by_role("button", name="rev_adj: OFF").get_attribute("aria-pressed") == "true"

@@ -1,0 +1,97 @@
+---
+import platComp from '../../public/data/platform_composition_audit.json';
+import olmLofo from '../../public/data/studio_olm_lofo_audit.json';
+import V2ShadowDiffExplorer from './V2ShadowDiffExplorer.svelte';
+
+interface Props {
+  lang?: 'ru' | 'en';
+  basePrefix?: string;
+}
+
+const { lang = 'en', basePrefix = '' } = Astro.props;
+const isEn = lang === 'en';
+const cleanBase = (basePrefix || '').replace(/\/+$/, '');
+const pe = platComp.platform_presence_hc3;
+---
+
+<div class="space-y-6 text-xs text-slate-300">
+  <!-- 1. Platform Composition Decomposition -->
+  <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-sm font-black text-white">
+        {isEn
+          ? `1. Platform Composition Decomposition (n=${platComp.n_titles}, adj R² ${platComp.model_fit.no_platform_adj_r2} → ${platComp.model_fit.with_platform_adj_r2})`
+          : `1. Разложение состава платформ (n=${platComp.n_titles}, adj R² ${platComp.model_fit.no_platform_adj_r2} → ${platComp.model_fit.with_platform_adj_r2})`}
+      </h3>
+      <a href={`${cleanBase}/api/v1/platform-composition-audit.json`} class="text-[11px] font-mono text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
+    </div>
+    <p class="text-[11px] text-slate-400">
+      {isEn
+        ? `Bangumi presence shifts CQI−MAL by ${pe.has_bangumi.coef >= 0 ? '+' : ''}${pe.has_bangumi.coef.toFixed(3)}* while Filmarks (${pe.has_filmarks.coef >= 0 ? '+' : ''}${pe.has_filmarks.coef.toFixed(3)}) and AniDB (${pe.has_anidb.coef >= 0 ? '+' : ''}${pe.has_anidb.coef.toFixed(3)}) are near zero. The era_2020s−pre2000 reversal does NOT attenuate (${platComp.era_2020s_vs_pre2000_check.before_platform_controls.toFixed(3)} → ${platComp.era_2020s_vs_pre2000_check.after_platform_controls.toFixed(3)}).`
+        : `Присутствие Bangumi сдвигает CQI−MAL на ${pe.has_bangumi.coef >= 0 ? '+' : ''}${pe.has_bangumi.coef.toFixed(3)}*, тогда как Filmarks (${pe.has_filmarks.coef >= 0 ? '+' : ''}${pe.has_filmarks.coef.toFixed(3)}) и AniDB (${pe.has_anidb.coef >= 0 ? '+' : ''}${pe.has_anidb.coef.toFixed(3)}) близки к нулю. Разворот эпох 2020s−pre2000 не ослабевает (${platComp.era_2020s_vs_pre2000_check.before_platform_controls.toFixed(3)} → ${platComp.era_2020s_vs_pre2000_check.after_platform_controls.toFixed(3)}).`}
+    </p>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[10.5px]">
+      {platComp.by_eastern_combo.slice(0, 4).map((c: any) => (
+        <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-2">
+          <div class="text-[10px] text-slate-400">{c.eastern_combo} (n={c.n})</div>
+          <div class={`text-sm font-black ${c.eastern_combo === 'WEST_ONLY' ? 'text-rose-300' : 'text-emerald-300'}`}>
+            {c.mean_delta >= 0 ? '+' : ''}{c.mean_delta.toFixed(3)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- 2. Studio LOFO & Winsorized Check -->
+  <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-2">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-sm font-black text-white">
+        {isEn ? '2. Studio Premium LOFO & Winsorized Robustness' : '2. Устойчивость премий студий (LOFO и винзоризация)'}
+      </h3>
+      <a href={`${cleanBase}/api/v1/studio-olm-lofo-audit.json`} class="text-[11px] font-mono text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left font-mono text-[10.5px]">
+        <thead class="text-[10px] uppercase text-slate-400 border-b border-slate-800">
+          <tr>
+            <th class="py-1.5 pr-3">{isEn ? 'Studio' : 'Студия'}</th>
+            <th class="py-1.5 pr-3">n</th>
+            <th class="py-1.5 pr-3">HC3</th>
+            <th class="py-1.5 pr-3">Winsor</th>
+            <th class="py-1.5 pr-3">BGM / ADB</th>
+            <th class="py-1.5">{isEn ? 'Top LOFO drop' : 'Худший LOFO'}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/60">
+          {olmLofo.studios.map((s: any) => {
+            const wl = s.lofo_top_franchises[0];
+            return (
+              <tr>
+                <td class="py-1.5 pr-3 text-slate-200 font-sans font-semibold">{s.studio}</td>
+                <td class="py-1.5 pr-3 text-slate-400">{s.n}</td>
+                <td class={`py-1.5 pr-3 font-bold ${s.base_hc3.coef >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{s.base_hc3.coef >= 0 ? '+' : ''}{s.base_hc3.coef.toFixed(3)}</td>
+                <td class="py-1.5 pr-3 text-slate-300">{s.winsorized_2p5_97p5.coef >= 0 ? '+' : ''}{s.winsorized_2p5_97p5.coef.toFixed(3)}</td>
+                <td class="py-1.5 pr-3 text-slate-400">{s.bgm_coverage_pct}% / {s.anidb_coverage_pct}%</td>
+                <td class="py-1.5 text-slate-300">−{wl.label.slice(0, 18)}: {wl.coef_without >= 0 ? '+' : ''}{wl.coef_without.toFixed(3)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. Interactive v1.x vs v2.0-shadow Diff Explorer -->
+  <div class="rounded-xl border border-emerald-700/40 bg-slate-950/75 p-4 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-sm font-black text-white">
+        {isEn ? '3. Honest CQI v2.0 RFC — Interactive v1.x vs Shadow Diff' : '3. Honest CQI v2.0 RFC — интерактивный diff v1.x vs Shadow'}
+      </h3>
+      <div class="flex items-center gap-3 text-[11px] font-mono">
+        <a href="https://github.com/ArtemChik103/animetop/blob/master/docs/V2_SPEC_RFC.md" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:text-emerald-200 underline">V2_SPEC_RFC.md ↗</a>
+        <a href={`${cleanBase}/api/v1/v2-shadow-catalog-diff.json`} class="text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
+      </div>
+    </div>
+    <V2ShadowDiffExplorer client:visible {lang} basePrefix={cleanBase} />
+  </div>
+</div>
