@@ -115,6 +115,30 @@ WHERE members >= 50000 AND absa_animation >= 8.5 AND z_east IS NOT NULL AND z_we
 ORDER BY (z_east - z_west) ASC
 LIMIT 15;`,
     },
+    {
+      id: 'missing_platform_ci',
+      labelRu: 'ДИ и смещение по obs (2..5)',
+      labelEn: 'Missing-Platform CI (obs 2..5)',
+      sql: `SELECT (LENGTH(observed_platforms) - LENGTH(REPLACE(observed_platforms, '|', '')) + 1) AS obs_count,
+       COUNT(*) AS n, ROUND(AVG(cqi_rank), 3) AS avg_cqi,
+       ROUND(AVG(delta_vs_mal), 3) AS avg_delta,
+       ROUND(AVG(ci_95_high - ci_95_low), 4) AS avg_ci95_width
+FROM anime
+WHERE observed_platforms IS NOT NULL AND observed_platforms != ''
+GROUP BY 1
+ORDER BY 1 ASC;`,
+    },
+    {
+      id: 'divisive_2020_2026',
+      labelRu: 'Самые спорные 2020–2026',
+      labelEn: 'Most Divisive 2020–2026',
+      sql: `SELECT title_en, year, members, ROUND(z_east - z_west, 2) AS ew_gap,
+       ROUND(absa_disagreement, 2) AS absa_mae, ROUND(delta_vs_mal, 2) AS delta
+FROM anime
+WHERE year >= 2020 AND members >= 25000 AND z_east IS NOT NULL AND z_west IS NOT NULL AND absa_disagreement IS NOT NULL
+ORDER BY (ABS(z_east - z_west) * (1 + absa_disagreement)) DESC
+LIMIT 15;`,
+    },
   ];
 
   let status = $state('idle'); // 'idle' | 'loading' | 'ready' | 'error'

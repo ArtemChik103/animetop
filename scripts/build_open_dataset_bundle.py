@@ -56,6 +56,8 @@ ARTIFACTS = [
     ("v167_audit_impact_report.json", "Paired before-vs-after impact of v1.67.0 blind 2M ABSA gap recovery & 2020-2026 Filmarks pass"),
     ("missing_platform_bias_report.json", "2000x seeded bootstrap missing-platform observation bias audit (obs=2..5 & per-platform impact)"),
     ("v168_audit_impact_report.json", "Paired before-vs-after impact of v1.68.0 Filmarks tail, Reading refresh, 0M ABSA, and bias audit"),
+    ("rev_sensitivity_and_classic_gaps.json", "Review-retention (rev_adj) ON vs OFF sensitivity & Top-50 pre-2000 classics missing East platforms"),
+    ("v169_audit_impact_report.json", "Paired before-vs-after impact of v1.69.0 Filmarks 2000-2019 obs=4, Bangumi JP, and classic ABSA"),
 ]
 
 

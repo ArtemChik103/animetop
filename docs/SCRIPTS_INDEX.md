@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **174** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **177** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (97)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (98)
 
 | Script | Purpose |
 | --- | --- |
@@ -26,6 +26,7 @@ Auto-generated index of **174** top-level Python scripts. Regenerate with `pytho
 | `build_adaptation_2027_t0.py` | Pre-registered t0 Forecast for Winter & Spring 2027 Anime Adaptations |
 | `build_all_collections.py` | Master Build Script for AnimeTop All-Time Top-500, Multi-Season, Annual (2010-2026), |
 | `build_bootstrap_ci_report.py` | Consolidated Seeded Bootstrap 95% CI Audit for headline AnimeTop v1.57-v1.59 claims: |
+| `build_classic_gap_and_rev_sensitivity.py` | Build Review-Adjustment / ABSA Sensitivity & Pre-2000 Underrated Classics Gap Shortlist: |
 | `build_data_health_matrix.py` | Generates a per-collection Data Health & Coverage Matrix across all collections. |
 | `build_dataset_changelog.py` | Generate structured dataset changelog (`public/data/dataset_changelog.json` and `docs/DATASET_CHANGELOG.md`) |
 | `build_decade_inflation_report.py` | Compute decade-level score inflation across MAL, AniList, Bangumi, AniDB, Filmarks vs Honest CQI. |
@@ -162,7 +163,7 @@ Auto-generated index of **174** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (29)
+## Build, Packaging, Export & Utilities (31)
 
 | Script | Purpose |
 | --- | --- |
@@ -179,6 +180,8 @@ Auto-generated index of **174** top-level Python scripts. Regenerate with `pytho
 | `build_v167_impact_report.py` | Build paired before-vs-after audit impact report for v1.67.0. |
 | `build_v168_chart23.py` | Generate Chart 23 (`docs/release_v140/23_v168_missing_platform_bias.png`): |
 | `build_v168_impact_report.py` | Build paired before-vs-after audit impact report for v1.68.0. |
+| `build_v169_chart24.py` | Generate Chart 24 (`docs/release_v140/24_v169_rev_sensitivity_and_classic_gaps.png`): |
+| `build_v169_impact_report.py` | Build paired before-vs-after audit impact report for v1.69.0. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |
 | `extend_all_time_pool.py` | Extends data/candidates/candidates_all_time.json beyond 410 entries (toward 550+ verified |

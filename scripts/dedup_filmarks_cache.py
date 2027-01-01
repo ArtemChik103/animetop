@@ -61,7 +61,7 @@ def main() -> None:
             removed += 1
 
     tmp = FM_PATH.with_suffix(".tmp")
-    tmp.write_text(json.dumps(fm, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.write_text(json.dumps(fm, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     os.replace(tmp, FM_PATH)
     valid = sum(1 for v in fm.values() if isinstance(v, dict) and float(v.get("score") or 0) > 0)
     print(f"Cleaned {removed} duplicate Filmarks entries. Valid={valid}/{len(fm)}")

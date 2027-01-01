@@ -1,0 +1,102 @@
+---
+import mpb from '../../public/data/missing_platform_bias_report.json';
+
+interface Props {
+  lang?: 'ru' | 'en';
+  basePrefix?: string;
+}
+
+const { lang = 'en', basePrefix = '' } = Astro.props;
+const isEn = lang === 'en';
+const obsKeys = ['2', '3', '4', '5'];
+const platLabels: Record<string, string> = {
+  bangumi: 'Bangumi',
+  filmarks: 'Filmarks',
+  anidb: 'AniDB',
+};
+---
+
+<section class="space-y-4">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <p class="text-xs text-slate-300 max-w-3xl">
+      {isEn
+        ? `2,000x seeded bootstrap (seed=42, n=${mpb.total_titles}) comparing titles observed on 2–5 platforms. Titles with 2/5 platforms carry a ${mpb.obs2_vs_obs5_ci_width_ratio}x wider 95% confidence interval than 5/5 titles (zero synthetic imputation).`
+        : `Бутстрэп 2 000× (seed=42, n=${mpb.total_titles}) по числу наблюдаемых платформ (2–5). У тайтлов 2/5 доверительный интервал 95% в ${mpb.obs2_vs_obs5_ci_width_ratio}× шире, чем у 5/5 (синтетической подстановки оценок нет).`}
+    </p>
+    <a
+      href={`${basePrefix}/api/v1/missing-platform-bias.json`}
+      class="inline-flex items-center rounded-xl border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1.5 text-[11px] font-mono font-semibold text-cyan-300 transition"
+    >
+      JSON ↗
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/60">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+            <th class="py-2 px-3">{isEn ? 'Coverage' : 'Платформы'}</th>
+            <th class="py-2 px-3 text-right">n</th>
+            <th class="py-2 px-3 text-right">{isEn ? 'Mean CQI' : 'Ср. CQI'}</th>
+            <th class="py-2 px-3 text-right">Δ(CQI−MAL)</th>
+            <th class="py-2 px-3 text-right">CI-95 w</th>
+            <th class="py-2 px-3 text-right">Low</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70 font-mono">
+          {obsKeys.map((k) => {
+            const row = (mpb.by_obs_count as Record<string, any>)[k];
+            if (!row) return null;
+            return (
+              <tr class="hover:bg-slate-900/60 transition">
+                <td class="py-2 px-3 font-bold text-white">{k}/5</td>
+                <td class="py-2 px-3 text-right text-slate-300">{row.n}</td>
+                <td class="py-2 px-3 text-right text-emerald-400">{Number(row.cqi.mean).toFixed(3)}</td>
+                <td class={`py-2 px-3 text-right font-bold ${row.delta_vs_mal.mean >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+                  {row.delta_vs_mal.mean >= 0 ? '+' : ''}{Number(row.delta_vs_mal.mean).toFixed(3)}
+                </td>
+                <td class="py-2 px-3 text-right text-cyan-300">{Number(row.ci95_width.mean).toFixed(4)}</td>
+                <td class="py-2 px-3 text-right text-amber-300">{Number(row.low_conf_pct).toFixed(1)}%</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/60">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+            <th class="py-2 px-3">{isEn ? 'Missing Platform' : 'Без платформы'}</th>
+            <th class="py-2 px-3 text-right">{isEn ? 'Missing' : 'Пропуск'}</th>
+            <th class="py-2 px-3 text-right">{isEn ? 'All Δ diff' : 'Весь Δ'}</th>
+            <th class="py-2 px-3 text-right">2010+ Δ</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70 font-mono">
+          {(mpb.per_platform_missing_impact || []).map((p: any) => {
+            const dAll = Number(p.delta_diff_missing_minus_obs.diff);
+            const dMod = Number(p.modern_2010p_delta_diff.diff);
+            return (
+              <tr class="hover:bg-slate-900/60 transition">
+                <td class="py-2 px-3 font-sans font-bold text-white">{platLabels[p.platform] || p.platform}</td>
+                <td class="py-2 px-3 text-right text-slate-300">{p.missing_n} ({p.missing_pct}%)</td>
+                <td class={`py-2 px-3 text-right font-bold ${dAll >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+                  {dAll >= 0 ? '+' : ''}{dAll.toFixed(4)}
+                  <span class="block text-[9px] text-slate-400 font-normal">
+                    [{Number(p.delta_diff_missing_minus_obs.ci95[0]).toFixed(3)}, {Number(p.delta_diff_missing_minus_obs.ci95[1]).toFixed(3)}]
+                  </span>
+                </td>
+                <td class={`py-2 px-3 text-right font-bold ${dMod >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+                  {dMod >= 0 ? '+' : ''}{dMod.toFixed(4)}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

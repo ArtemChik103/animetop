@@ -24,8 +24,8 @@
           "aspect": "animation",
           "beta_std": -0.1484,
           "ci95": [
-            -0.186,
-            -0.1118
+            -0.1862,
+            -0.1127
           ],
           "spearman_rho": -0.3412,
           "significant_95": true
@@ -34,8 +34,8 @@
           "aspect": "characters",
           "beta_std": -0.0701,
           "ci95": [
-            -0.1113,
-            -0.0225
+            -0.1103,
+            -0.0231
           ],
           "spearman_rho": -0.1907,
           "significant_95": true
@@ -44,8 +44,8 @@
           "aspect": "sound",
           "beta_std": -0.0455,
           "ci95": [
-            -0.0778,
-            -0.0052
+            -0.0765,
+            -0.0071
           ],
           "spearman_rho": -0.2578,
           "significant_95": true
@@ -54,8 +54,8 @@
           "aspect": "plot",
           "beta_std": 0.0324,
           "ci95": [
-            -0.0168,
-            0.0819
+            -0.0185,
+            0.0868
           ],
           "spearman_rho": -0.1554,
           "significant_95": false
@@ -64,8 +64,8 @@
           "aspect": "pacing",
           "beta_std": 0.0176,
           "ci95": [
-            -0.0257,
-            0.0638
+            -0.0289,
+            0.0609
           ],
           "spearman_rho": -0.1773,
           "significant_95": false
@@ -78,8 +78,8 @@
       "n": 947,
       "is_model_target": false,
       "ridge_lambda": 1.0,
-      "cv5_r2": 0.0482,
-      "cv5_pearson": 0.2236,
+      "cv5_r2": 0.0503,
+      "cv5_pearson": 0.2274,
       "target_mean": 0.1785,
       "target_std": 0.4821,
       "aspects": [
@@ -87,8 +87,8 @@
           "aspect": "animation",
           "beta_std": -0.1204,
           "ci95": [
-            -0.1618,
-            -0.0798
+            -0.1626,
+            -0.0813
           ],
           "spearman_rho": -0.2387,
           "significant_95": true
@@ -97,8 +97,8 @@
           "aspect": "plot",
           "beta_std": 0.0337,
           "ci95": [
-            -0.0143,
-            0.0927
+            -0.0142,
+            0.0864
           ],
           "spearman_rho": -0.0113,
           "significant_95": false
@@ -108,7 +108,7 @@
           "beta_std": -0.0318,
           "ci95": [
             -0.0831,
-            0.0135
+            0.0136
           ],
           "spearman_rho": -0.04,
           "significant_95": false
@@ -117,8 +117,8 @@
           "aspect": "pacing",
           "beta_std": 0.0285,
           "ci95": [
-            -0.0208,
-            0.0735
+            -0.0221,
+            0.0727
           ],
           "spearman_rho": -0.0404,
           "significant_95": false
@@ -127,8 +127,8 @@
           "aspect": "sound",
           "beta_std": -0.0174,
           "ci95": [
-            -0.0547,
-            0.0251
+            -0.0549,
+            0.0257
           ],
           "spearman_rho": -0.1417,
           "significant_95": false
@@ -141,8 +141,8 @@
       "n": 1420,
       "is_model_target": false,
       "ridge_lambda": 1.0,
-      "cv5_r2": 0.0777,
-      "cv5_pearson": 0.279,
+      "cv5_r2": 0.0776,
+      "cv5_pearson": 0.2789,
       "target_mean": 0.2036,
       "target_std": 0.3688,
       "aspects": [
@@ -150,8 +150,8 @@
           "aspect": "animation",
           "beta_std": -0.0901,
           "ci95": [
-            -0.1144,
-            -0.0635
+            -0.1152,
+            -0.0629
           ],
           "spearman_rho": -0.2599,
           "significant_95": true
@@ -160,8 +160,8 @@
           "aspect": "sound",
           "beta_std": -0.0302,
           "ci95": [
-            -0.0554,
-            -0.0052
+            -0.0565,
+            -0.0066
           ],
           "spearman_rho": -0.1787,
           "significant_95": true
@@ -170,8 +170,8 @@
           "aspect": "characters",
           "beta_std": -0.0298,
           "ci95": [
-            -0.0646,
-            0.0038
+            -0.0631,
+            0.0035
           ],
           "spearman_rho": -0.0837,
           "significant_95": false
@@ -180,8 +180,8 @@
           "aspect": "plot",
           "beta_std": 0.0238,
           "ci95": [
-            -0.0133,
-            0.0664
+            -0.0132,
+            0.0667
           ],
           "spearman_rho": -0.059,
           "significant_95": false
@@ -190,8 +190,8 @@
           "aspect": "pacing",
           "beta_std": 0.0163,
           "ci95": [
-            -0.0169,
-            0.0461
+            -0.0148,
+            0.0459
           ],
           "spearman_rho": -0.0837,
           "significant_95": false
@@ -204,10 +204,10 @@
       "n": 130,
       "is_model_target": true,
       "ridge_lambda": 1.0,
-      "cv5_r2": 0.0613,
-      "cv5_pearson": 0.2644,
+      "cv5_r2": 0.0614,
+      "cv5_pearson": 0.2645,
       "target_mean": -0.1656,
-      "target_std": 0.1219,
+      "target_std": 0.122,
       "aspects": [
         {
           "aspect": "animation",

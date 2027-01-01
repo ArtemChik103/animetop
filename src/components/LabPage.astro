@@ -41,6 +41,7 @@ import RankingSensitivityPanel from './RankingSensitivityPanel.svelte';
 import RankTrajectoryChart from './RankTrajectoryChart.svelte';
 import ResearchExportBar from './ResearchExportBar.svelte';
 import LabResearchAccordions from './LabResearchAccordions.astro';
+import MissingPlatformBiasPanel from './MissingPlatformBiasPanel.astro';
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -300,6 +301,16 @@ const ciRows = [
         </summary>
         <div class="px-4 pb-5 pt-1">
           <RankingSensitivityPanel client:visible data={rankingSensitivity} {lang} {basePrefix} />
+        </div>
+      </details>
+
+      <details id="missing-platform-bias" class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden scroll-mt-20">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? 'Missing-Platform Observation Bias (2,000× Bootstrap)' : 'Смещение неполного наблюдения платформ (2 000× бутстрэп)'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1">
+          <MissingPlatformBiasPanel {lang} {basePrefix} />
         </div>
       </details>
     </div>

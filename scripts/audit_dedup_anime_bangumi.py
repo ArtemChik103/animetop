@@ -277,6 +277,10 @@ def main() -> None:
     for d in bad_keepers[:10]:
         print("  WARN:", d["bangumi_id"], d["subject_name"], d["kept"])
 
+    if not dups and DATA_REPORT_PATH.exists() and PUB_REPORT_PATH.exists():
+        print(f"[OK] 0 duplicate bangumi_id entries across {len(bgm)} cached entries; historical report preserved.", flush=True)
+        return
+
     report = {
         "schema": "anime_bangumi_dedup_v1",
         "shared_groups_audited": len(dups),
@@ -285,7 +289,7 @@ def main() -> None:
         "dropped_mal_ids": dropped_mids,
         "decisions": decisions,
     }
-    DATA_REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    DATA_REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     if args.apply:
         for mid in dropped_mids:
