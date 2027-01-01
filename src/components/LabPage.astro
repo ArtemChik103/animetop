@@ -46,6 +46,7 @@ import RevAdjSensitivityPanel from './RevAdjSensitivityPanel.astro';
 import StudioSourceSelectionPanel from './StudioSourceSelectionPanel.astro';
 import GenreAdaptationMatrixPanel from './GenreAdaptationMatrixPanel.astro';
 import EastWestDecadeShiftPanel from './EastWestDecadeShiftPanel.astro';
+import EastWestAbsaDriversPanel from './EastWestAbsaDriversPanel.astro';
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -355,6 +356,16 @@ const ciRows = [
         </summary>
         <div class="px-4 pb-5 pt-1">
           <EastWestDecadeShiftPanel {lang} {basePrefix} />
+        </div>
+      </details>
+
+      <details id="east-west-absa-drivers" class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden scroll-mt-20">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? 'Blind 5D ABSA Drivers of the East−West Flip' : 'Драйверы переворота Восток−Запад (слепой 5D ABSA)'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1">
+          <EastWestAbsaDriversPanel {lang} {basePrefix} />
         </div>
       </details>
     </div>

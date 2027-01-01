@@ -196,6 +196,36 @@ GROUP BY 1
 HAVING COUNT(*) >= 6
 ORDER BY mean_delta DESC;`,
     },
+    {
+      id: 'ew_absa_era_compare',
+      labelRu: 'ABSA 1990s vs 2020s (E−W)',
+      labelEn: 'ABSA 1990s vs 2020s (E−W)',
+      sql: `SELECT CASE WHEN year < 2000 THEN 'pre-2000' WHEN year >= 2020 THEN '2020s' ELSE '2000s-2010s' END AS era,
+       COUNT(*) AS n,
+       ROUND(AVG(z_east - z_west), 3) AS mean_ew,
+       ROUND(AVG(absa_animation), 2) AS avg_anim,
+       ROUND(AVG(absa_plot), 2) AS avg_plot,
+       ROUND(AVG(absa_characters), 2) AS avg_chars
+FROM anime
+WHERE z_east IS NOT NULL AND z_west IS NOT NULL AND absa_animation IS NOT NULL
+GROUP BY 1
+ORDER BY 1 ASC;`,
+    },
+    {
+      id: 'reading_status_bias',
+      labelRu: 'Reading: статус vs CQI',
+      labelEn: 'Reading: Status vs CQI',
+      sql: `SELECT status,
+       reading_category AS medium,
+       COUNT(*) AS n,
+       ROUND(AVG(cqi_rank), 3) AS avg_cqi,
+       ROUND(AVG(east_z - west_z), 3) AS mean_ew
+FROM reading
+WHERE status IN ('FINISHED', 'RELEASING', 'CANCELLED')
+GROUP BY 1, 2
+HAVING COUNT(*) >= 5
+ORDER BY medium ASC, status ASC;`,
+    },
   ];
 
   let status = $state('idle'); // 'idle' | 'loading' | 'ready' | 'error'

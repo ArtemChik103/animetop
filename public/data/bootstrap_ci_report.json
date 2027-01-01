@@ -6,24 +6,24 @@
     "standalone_vs_sequel_delta_cqi_minus_mal": {
       "n_a": 3182,
       "n_b": 657,
-      "mean_a": 0.3427,
-      "mean_b": -0.1627,
-      "diff": 0.5054,
+      "mean_a": 0.3495,
+      "mean_b": -0.163,
+      "diff": 0.5126,
       "ci95": [
-        0.4818,
-        0.5295
+        0.4901,
+        0.5364
       ],
       "significant_95": true
     },
     "tv_vs_ona_delta_cqi_minus_mal": {
       "n_a": 2656,
       "n_b": 231,
-      "mean_a": 0.3089,
-      "mean_b": -0.073,
-      "diff": 0.3818,
+      "mean_a": 0.3142,
+      "mean_b": -0.0736,
+      "diff": 0.3878,
       "ci95": [
-        0.3303,
-        0.4313
+        0.3381,
+        0.4391
       ],
       "significant_95": true
     },
@@ -49,10 +49,10 @@
     },
     "within_franchise_sequel_d_cqi": {
       "n": 563,
-      "mean": -0.201,
+      "mean": -0.202,
       "ci95": [
         -0.237,
-        -0.169
+        -0.168
       ],
       "source": "franchise_sequel_decay_report.json"
     },
@@ -61,7 +61,7 @@
       "mean": -0.127,
       "ci95": [
         -0.161,
-        -0.092
+        -0.093
       ],
       "source": "franchise_sequel_decay_report.json"
     },
@@ -69,27 +69,27 @@
       "n": 563,
       "mean": 0.08,
       "ci95": [
-        0.046,
+        0.047,
         0.115
       ],
       "source": "franchise_sequel_decay_report.json"
     },
     "absa_animation_beta_on_ew_gap": {
-      "n": 1332,
-      "beta_std": -0.1512,
+      "n": 1339,
+      "beta_std": -0.1527,
       "ci95": [
-        -0.1828,
-        -0.1138
+        -0.1887,
+        -0.1148
       ],
       "significant_95": true,
       "source": "absa_impact_report.json"
     },
     "absa_animation_beta_on_delta_mal": {
-      "n": 1420,
-      "beta_std": -0.0922,
+      "n": 1419,
+      "beta_std": -0.0944,
       "ci95": [
-        -0.1153,
-        -0.0661
+        -0.1171,
+        -0.0721
       ],
       "significant_95": true,
       "source": "absa_impact_report.json"

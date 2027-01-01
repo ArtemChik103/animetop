@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **192** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **195** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (102)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (103)
 
 | Script | Purpose |
 | --- | --- |
@@ -47,6 +47,7 @@ Auto-generated index of **192** top-level Python scripts. Regenerate with `pytho
 | `build_rating_timeline_cache.py` | Builds data/rating_timeline_cache.json ('Time Machine') from real timestamped reviews: |
 | `build_reading_era_evolution.py` | Build cross-media Reading vs Anime Era Evolution report from existing catalogs (0 API calls!). |
 | `build_reading_format_calibration.py` | Cross-format calibration & bootstrap 95% CI audit for Reading Edition (JP / KR / CN): |
+| `build_reading_status_and_decade_shift.py` | Build Reading Edition status bias & East-West decade shift audit (v1.74.0). |
 | `build_reading_vs_anime_inflation.py` | Cross-Era Score Inflation: Reading Edition (1980s-2020s) vs Anime (1960s-2020s). |
 | `build_staff_search.py` | Builds a compact public/data/staff_search.json index for the global Ctrl+K Command Palette |
 | `build_studio_adaptation_index.py` | Build Studio & Director Adaptation Index (`public/data/studio_adaptation_index.json`). |
@@ -167,7 +168,7 @@ Auto-generated index of **192** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (42)
+## Build, Packaging, Export & Utilities (44)
 
 | Script | Purpose |
 | --- | --- |
@@ -194,6 +195,8 @@ Auto-generated index of **192** top-level Python scripts. Regenerate with `pytho
 | `build_v172_impact_report.py` | Build paired before-vs-after audit impact report for v1.72.0. |
 | `build_v173_chart28.py` | Build Chart 28: East-West ABSA 5D drivers by era (v1.73.0). |
 | `build_v173_impact_report.py` | Build paired before-vs-after audit impact report for v1.73.0. |
+| `build_v174_chart29.py` | Build Chart 29: Reading Edition East-West decade shift & completion status bias (v1.74.0). |
+| `build_v174_impact_report.py` | Build paired before-vs-after audit impact report for v1.74.0. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |
 | `extend_all_time_pool.py` | Extends data/candidates/candidates_all_time.json beyond 410 entries (toward 550+ verified |

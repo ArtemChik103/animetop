@@ -50,10 +50,10 @@ def test_v170_source_selection_chart25_and_ui() -> None:
 
 def test_v170_extension_refactor_notebooks_and_bundle() -> None:
     mf = json.loads((ROOT / "extension" / "manifest.json").read_text(encoding="utf-8"))
-    assert mf["version"] == "2.24.0"
+    assert tuple(int(p) for p in mf["version"].split(".")) >= (2, 24, 0)
     assert not re.search(r"\.(innerHTML|outerHTML|insertAdjacentHTML)\b", (ROOT / "extension" / "content.js").read_text(encoding="utf-8"))
     us = (ROOT / "extension" / "animetop-honest-cqi.user.js").read_text(encoding="utf-8")
-    assert "@version      2.24.0" in us
+    assert f"@version      {mf['version']}" in us
 
     assert (ROOT / "scripts" / "release_charts_common.py").exists()
     assert "from release_charts_common import" in (ROOT / "scripts" / "generate_release_charts.py").read_text(encoding="utf-8")

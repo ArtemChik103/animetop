@@ -17,6 +17,12 @@
     filterSeasonalLongRunning,
   } from '../utils/appRankHelpers.js';
   import { mergeModalDetailWithPreset, resolveCollectionUrls } from '../utils/appStateHelpers.js';
+  import {
+    DEFAULT_COLLECTION_FALLBACK,
+    loadSavedBookmarks,
+    resolveInitialCustomWeights,
+    resolveInitialLang,
+  } from '../utils/appBootHelpers.js';
   import Navbar from './Navbar.svelte';
   import SmartToolbar from './SmartToolbar.svelte';
   import LeaderboardTable from './LeaderboardTable.svelte';
@@ -113,13 +119,7 @@
   }
 
   let activeManifestItem = $derived.by(() => {
-    return manifest.find(c => c.id === activeCollectionId) || {
-      id: '2026-summer',
-      label: 'Лето 2026',
-      group: 'season_2026',
-      status_badge: 'Канонический аудит',
-      description: 'Сезонный аудит Лета 2026: Re:ZERO 4, Steel Ball Run, Блич ТКВ: Бедствие, Неправильная память, Реинкарнация безработного 3 и Агент времени 3.'
-    };
+    return manifest.find(c => c.id === activeCollectionId) || DEFAULT_COLLECTION_FALLBACK;
   });
 
   let dppCount = $derived(animeList.filter(a => a.is_dpp_diverse_pick).length || 10);
@@ -211,12 +211,7 @@
   }
 
   onMount(async () => {
-    const qLangParam = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('lang') : null;
-    if (qLangParam === 'ru' || qLangParam === 'en') {
-      lang = qLangParam;
-    } else {
-      lang = initialLang === 'ru' ? 'ru' : 'en';
-    }
+    lang = resolveInitialLang(initialLang);
     if (typeof document !== 'undefined') document.documentElement.lang = lang;
     watchlist = loadWatchlist();
     if (typeof window !== 'undefined' && (window.location.hash || '').includes('taste=')) {
@@ -229,15 +224,8 @@
         .then((d) => { if (d && (d.risers?.length || d.fallers?.length)) rankDiff = d; })
         .catch(() => {});
     }
-    try {
-      const saved = localStorage.getItem('animetop_bookmarks');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) bookmarks = parsed;
-      }
-    } catch (e) {
-      console.warn("Could not load bookmarks from localStorage", e);
-    }
+    const savedBookmarks = loadSavedBookmarks();
+    if (savedBookmarks.length > 0) bookmarks = savedBookmarks;
     const initial = readUrlState();
     if (initial.preset) activePreset = initial.preset;
     if (initial.view) viewMode = initial.view;
@@ -248,17 +236,8 @@
     if (initial.hideWatched) hideWatched = true;
     if (initial.hideMv) hideMvShorts = true;
     if (initial.newOnly) newOnly = true;
-    if (initial.wRev != null || initial.wCur != null || initial.wSeq != null) {
-      customWeights = {
-        wRev: initial.wRev ?? 1.0,
-        wCur: initial.wCur ?? 1.0,
-        wSeq: initial.wSeq ?? 1.0,
-      };
-      saveCustomWeights(customWeights);
-    } else {
-      const savedCw = loadCustomWeights();
-      if (savedCw) customWeights = savedCw;
-    }
+    const cw = resolveInitialCustomWeights(initial, loadCustomWeights, saveCustomWeights);
+    if (cw) customWeights = cw;
     if (initial.col && initial.col !== activeCollectionId && manifest.some((c) => c.id === initial.col)) {
       await handleSelectCollection(initial.col);
     } else {
