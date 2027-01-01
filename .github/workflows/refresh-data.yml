@@ -146,6 +146,7 @@ jobs:
           python scripts/build_classic_gap_and_rev_sensitivity.py || true
           python scripts/build_studio_source_selection_bias.py || true
           python scripts/build_genre_adaptation_matrix.py || true
+          python scripts/build_east_west_decade_shift.py || true
           python scripts/build_decade_inflation_report.py || true
           python scripts/build_reading_vs_anime_inflation.py || true
           python scripts/build_studio_genre_specialization.py || true

@@ -85,8 +85,18 @@ def _load_json(path: str, default: Any) -> Any:
     return default
 
 
-def _save_cache(path: str, out: Dict[str, List[Dict[str, Any]]]) -> None:
+def _save_cache(path: str, out: Dict[str, List[Dict[str, Any]]], compress_gz: bool = False) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    if compress_gz and (os.path.exists(path + ".gz") or path.endswith("jikan_reviews_supplement.json")):
+        gz_path = path + ".gz"
+        tmp_gz = gz_path + ".tmp"
+        raw = json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        with gzip.open(tmp_gz, "wb", compresslevel=6) as gf:
+            gf.write(raw)
+        os.replace(tmp_gz, gz_path)
+        if os.path.exists(path):
+            os.remove(path)
+        return
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
@@ -498,7 +508,7 @@ def main() -> None:
                 _sleep_polite(safe_delay, safe_jitter)
     finally:
         if ok > 0:
-            _save_cache(out_path, out)
+            _save_cache(out_path, out, compress_gz=True)
 
     state = "STOPPED EARLY (blocked/challenge/errors)" if stopped_early else "Done"
     rel_out = os.path.relpath(out_path, BASE_DIR)

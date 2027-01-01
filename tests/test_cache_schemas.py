@@ -101,3 +101,23 @@ def test_bangumi_year_mismatch_guard() -> None:
             if abs(by - cy) >= 2:
                 bad.append((mid, x.get("en"), cy, by, v.get("bangumi_id")))
     assert not bad, f"Unexpected Bangumi |year_diff|>=2 mismatches: {bad}"
+
+
+def test_filmarks_year_mismatch_guard() -> None:
+    """Prevent silent movie/season year mismatches in data/filmarks_cache.json (exempt known ongoing broadcasts)."""
+    fm = _load("filmarks_cache.json")
+    cat = json.loads((DATA_DIR.parent / "public" / "data" / "catalog_index.json").read_text(encoding="utf-8"))
+    exempt = {"8687", "53876"}
+    bad = []
+    for x in cat:
+        mid = str(x.get("mal_id") or "")
+        if mid in exempt or mid not in fm:
+            continue
+        v = fm[mid]
+        if not isinstance(v, dict) or v.get("miss") or not v.get("score"):
+            continue
+        fy = v.get("year")
+        cy = int(x.get("year") or 0)
+        if fy and str(fy).isdigit() and cy > 0 and abs(int(fy) - cy) >= 2:
+            bad.append((mid, x.get("en"), cy, int(fy), v.get("url")))
+    assert not bad, f"Unexpected Filmarks |year_diff|>=2 mismatches: {bad}"

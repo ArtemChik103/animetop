@@ -44,6 +44,7 @@ import LabResearchAccordions from './LabResearchAccordions.astro';
 import MissingPlatformBiasPanel from './MissingPlatformBiasPanel.astro';
 import RevAdjSensitivityPanel from './RevAdjSensitivityPanel.astro';
 import StudioSourceSelectionPanel from './StudioSourceSelectionPanel.astro';
+import GenreAdaptationMatrixPanel from './GenreAdaptationMatrixPanel.astro';
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -333,6 +334,16 @@ const ciRows = [
         </summary>
         <div class="px-4 pb-5 pt-1">
           <StudioSourceSelectionPanel {lang} {basePrefix} />
+        </div>
+      </details>
+
+      <details id="genre-adaptation-matrix" class="group rounded-2xl border border-slate-800 bg-slate-900/60 open:bg-slate-900/85 overflow-hidden scroll-mt-20">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? 'Genre & Source-Medium Adaptation Matrix' : 'Матрица экранизаций по жанрам и форматам'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1">
+          <GenreAdaptationMatrixPanel {lang} {basePrefix} />
         </div>
       </details>
     </div>
