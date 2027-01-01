@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **207** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **209** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (105)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (108)
 
 | Script | Purpose |
 | --- | --- |
@@ -28,6 +28,7 @@ Auto-generated index of **207** top-level Python scripts. Regenerate with `pytho
 | `build_all_collections.py` | Master Build Script for AnimeTop All-Time Top-500, Multi-Season, Annual (2010-2026), |
 | `build_bootstrap_ci_report.py` | Consolidated Seeded Bootstrap 95% CI Audit for headline AnimeTop v1.57-v1.59 claims: |
 | `build_classic_gap_and_rev_sensitivity.py` | Build Review-Adjustment / ABSA Sensitivity & Pre-2000 Underrated Classics Gap Shortlist: |
+| `build_controlled_audits.py` | Controlled scientific audits runner (modularized into scripts/audits/). |
 | `build_data_health_matrix.py` | Generates a per-collection Data Health & Coverage Matrix across all collections. |
 | `build_dataset_changelog.py` | Generate structured dataset changelog (`public/data/dataset_changelog.json` and `docs/DATASET_CHANGELOG.md`) |
 | `build_decade_inflation_report.py` | Compute decade-level score inflation across MAL, AniList, Bangumi, AniDB, Filmarks vs Honest CQI. |
@@ -56,6 +57,8 @@ Auto-generated index of **207** top-level Python scripts. Regenerate with `pytho
 | `build_studio_source_selection_bias.py` | Studio Source-Selection Bias Audit (`public/data/studio_source_selection_bias.json`). |
 | `build_userscript.py` | Single-source-of-truth generator: builds extension/animetop-honest-cqi.user.js |
 | `build_v127_science_reports.py` | Generate v1.27.0 scientific & analytics datasets: |
+| `build_v176_audits.py` | Build v1.76.0 controlled scientific audits (100% local, zero scraping, zero formula mutation): |
+| `build_v177_audits.py` | Build v1.77.0 controlled scientific audits (100% local/git-history, zero formula mutation): |
 | `build_winter_2027_v2.py` | Build a calibrated Winter 2027 v2 pre-season expectation forecast alongside the |
 | `build_year_2026_post_audit_diff.py` | Read-only comparison of the immutable frozen `public/data/retro_2026_final_snapshot.json` |
 | `build_year_2026_summary.py` | Generate docs/YEAR_2026_SUMMARY.md from the frozen 2026 Final Snapshot and retro_2026_report.json. |
@@ -171,7 +174,7 @@ Auto-generated index of **207** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (53)
+## Build, Packaging, Export & Utilities (52)
 
 | Script | Purpose |
 | --- | --- |
@@ -182,7 +185,6 @@ Auto-generated index of **207** top-level Python scripts. Regenerate with `pytho
 | `build_adaptation_paradox_report.py` | Build 'Adaptation Paradox' studio AND director cross-media report from Reading Edition |
 | `build_adaptation_v3_shadow.py` | Shadow v3 Source-to-Anime Adaptation Model (v1.75.0 track B). |
 | `build_clean_candidate_pools.py` | — |
-| `build_controlled_audits.py` | Controlled scientific audits runner (modularized into scripts/audits/). |
 | `build_era_evolution_report.py` | Build multi-decade historical anime evolution dataset (1970–2026) from catalog_index.json. |
 | `build_historical_reviews_cache.py` | Extract compact per-title MAL historical reviews cache from data/real_mal_reviews.parquet for active candidate |
 | `build_reading_absa_cache.py` | Blind 2-model ABSA pipeline for Reading Edition (manga, light novels, manhwa, manhua, web novels). |
@@ -206,8 +208,8 @@ Auto-generated index of **207** top-level Python scripts. Regenerate with `pytho
 | `build_v174_impact_report.py` | Build paired before-vs-after audit impact report for v1.74.0. |
 | `build_v175_audit_impact.py` | Build public/data/v175_audit_impact_report.json comparing git HEAD (v1.74.0) |
 | `build_v175_chart30.py` | Build Chart 30: Controlled 5D ABSA Drivers & rev_adj 2020s Trade-Off (v1.75.0). |
-| `build_v176_audits.py` | Build v1.76.0 controlled scientific audits (100% local, zero scraping, zero formula mutation): |
 | `build_v176_chart31.py` | Build Chart 31: Controlled Sequel Decay, Remake Audit & rev_adj Age Curve (v1.76.0). |
+| `build_v177_chart32.py` | Build Chart 32: v2.0 Shadow rev_adj Gate, Studio/Length Controls, Adaptation Gap & obs_gain Natural Experiment |
 | `candidate_pool_queries.py` | AniList GraphQL query strings and retry helper extracted from fetch_and_build_candidate_pools.py. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |

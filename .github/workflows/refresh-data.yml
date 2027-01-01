@@ -149,6 +149,9 @@ jobs:
           python scripts/build_genre_adaptation_matrix.py || true
           python scripts/build_east_west_decade_shift.py || true
           python scripts/build_east_west_absa_drivers.py || true
+          python scripts/build_controlled_audits.py || true
+          python scripts/build_v176_audits.py || true
+          python scripts/build_v177_audits.py || true
           python scripts/build_reading_status_and_decade_shift.py || true
           python scripts/build_decade_inflation_report.py || true
           python scripts/build_reading_vs_anime_inflation.py || true

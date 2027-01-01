@@ -2,6 +2,27 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.77.0] — 2027-01-02 (v2.0 Shadow rev_adj Gates, Studio/Length Controls, Adaptation Gap, obs_gain Experiment, Chart 32, /dna/ Shelf Audit & Ext v2.27.0)
+
+### Scientific Audits & Chart `32` (`scripts/build_v177_audits.py`)
+- **`v2.0` Shadow `rev_adj` Age Gates (`rev_adj_v2_shadow_age_gate.json`, `v1.x` frozen):** Evaluated 6 age-gated alternatives against held-out East consensus (`z_east`, `1,000×` paired bootstrap, 5-fold CV). **`half_under_6`** (`0.5×` weight below age 6) lifts **`3–5y (2022–2024)`** by **`+0.0125`** and **`2020s`** by **`+0.0049`** while staying near-neutral overall (**`−0.0002`**) with **Top-100 churn = `1`**. **`smooth_ramp_4_to_7`** gains **`+0.0185`** in `3–5y` (`churn=2`). Frozen `v1.x` remains unchanged until `v2.0` RFC.
+- **Controlled Studio Premium & Season Length (`studio_length_controlled.json`, `n=3,838`, `adj R²=0.4692`):** After controlling for era, format, sequel status, `log10(members)`, `obs_count`, and season length with `500×` franchise-cluster bootstrap, only **`4/16`** major studios (`n>=25`) keep significant `CQI−MAL` effects: **`OLM` (`+0.2229*`)**, **`Toei Animation` (`−0.0440*`)**, **`bones` (`−0.0512*`)**, and **`TMS Entertainment` (`−0.1369*`)**. Relative to `1-cour (2–13 ep)`, `single` films/specials show **`+0.1107*`** while `14–26`, `27–52`, and `53+` run **`−0.1042*`**, **`−0.0778*`**, and **`−0.1209*`**.
+- **Controlled Adaptation Gap (`adaptation_gap_controlled.json`, `n=330`):** Decomposed `Anime CQI − Source CQI` (`adj R²=0.3005`): raw gap **`−0.2103`** deepens to **`−0.3644`** after equalizing observed platform counts between anime and reading entries.
+- **Quasi-Experimental `obs_gain` Audit (`obs_gain_natural_experiment.json`, `v1.64.0 → current`):** Across **`467`** titles that genuinely gained observed platforms, **`2→3+`** shifted **`+0.418`** (`n=108`), **`3→4+`** shifted **`−0.025`** (`n=122`), **`4→5`** shifted **`−0.035`** (`n=237`), and unchanged controls shifted **`+0.004`** (`n=3,354`). **`Top-100 overlap: 97.0%`**, empirically confirming `MNAR` stability bounds.
+- **2026 1-Year Cohort Audit (`winter_2026_1yr_decay.json`, read-only):** Logged **`148`** `2026` titles (`mean Δ(CQI−MAL) = −0.1913`, `mean E−W = −0.2275`) without touching frozen `retro_2026_final_snapshot.json`.
+- **Chart `32` & SSR Lab Panel:** Generated `docs/release_v140/32_v177_shadow_studio_adapt_and_obs_exp.png` (visually verified, zero legend overlaps) and mounted `V177SciencePanel.astro` on `/lab/#v177-audits`.
+
+### Product, UX, Notebooks & Extension `v2.27.0`
+- **Direct `/dna/#mal-shelf-audit` + Shareable PNG (`MalShelfAuditCard.svelte`, `src/utils/shelfAuditCard.js`):** Users can now upload MAL XML / Shikimori JSON directly on `/dna/` and download a `1200×630` browser-local Shelf Audit PNG (E−W lean, `You − CQI`, top `rev_adj` impacts, genre-matched unwatched gems).
+- **Interactive Science Widgets:** Added `RevAdjAgeCurveChart.svelte` on `/story/` & `/ru/story/` and `RemakeSequelExplorer.svelte` (filters + sort + direct `/versus/` links for all `16` remake pairs) inside `/lab/#v176-audits`.
+- **Extension / Userscript `v2.27.0` (`0` `innerHTML`, `SCHEMA_VERSION` stays `18`):** Added offline **era-equivalent MAL** badges (using exact `decade_inflation_report.json` means) and **paired Remake vs Original `ΔCQI / ΔMAL`** pills linking directly to `/versus/`, plus popup links to `#v176-audits`, `#v177-audits`, and `/dna/#mal-shelf-audit`.
+- **Notebooks Caught Up (`v1.74 → v1.77`):** Added executed `v1.75–v1.77` verification cells to both `notebooks/animetop_honest_cqi_eda.ipynb` and `notebooks/reproduce_honest_cqi.ipynb` (`nbconvert --execute --inplace`).
+
+### Engineering, Winter 2027 Readiness & API v1
+- **Data Gap Audit & Filmarks Hygiene:** Cataloged all `38` single-platform Reading Edition entries (`22` manhwa, `9` web_novel, `6` manhua, `1` light_novel) and ran a bounded `Filmarks` `--all-missing --only-uncached` pass while manually guarding against known live-action movie collisions (such as `12893`).
+- **E2E Reliability & Expanded A11y:** Added `daemon_threads = True` and `request_queue_size = 64` to `_ReusableServer` in `tests/test_browser_e2e.py` to eliminate Windows `ERR_CONNECTION_REFUSED` flakes; extended `scripts/audit_a11y.py` to cover `/story/`, `/ru/story/`, `/anime/820/`, and `/ru/anime/820/`; fixed `text-slate-500` contrast hints in `StoryPage.astro`.
+- **Refactoring & Automation:** Extracted `src/utils/malXmlExport.js` and `src/utils/shelfAuditCard.js` from `exportCard.js`, and `src/utils/clientActionHelpers.js` for `App.svelte` and `GlobalCatalogView.svelte`. Added `docs/WINTER_2027_RUNBOOK.md`, wired `build_controlled_audits.py`, `build_v176_audits.py`, and `build_v177_audits.py` into `.github/workflows/refresh-data.yml`, and mirrored all `5` new JSON reports in `/api/v1/` (`astro.config.mjs` `589` lines `< 640`), `build_open_dataset_bundle.py`, and `check_docs_consistency.py`.
+
 ## [v1.76.0] — 2027-01-02 (CI & Digest Fixes, Svelte no-undef Guard, Controlled Sequel/Remake/rev_adj-Age Audits, Chart 31 & Browser MAL Audit)
 
 ### Reliability, CI & Data Ceiling Fixes

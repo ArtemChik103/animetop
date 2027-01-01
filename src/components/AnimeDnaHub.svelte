@@ -12,6 +12,7 @@
   } from '../utils/profileBackup.js';
   import { downloadFriendCompareCardPng } from '../utils/exportCard.js';
   import AnimeDnaPanel from './AnimeDnaPanel.svelte';
+  import MalShelfAuditCard from './MalShelfAuditCard.svelte';
   import GemRouletteWidget from './GemRouletteWidget.svelte';
   import ReadingDnaRecommender from './ReadingDnaRecommender.svelte';
 
@@ -169,6 +170,8 @@
   {#if syncErr}<div class="text-xs font-mono text-rose-400 px-1">{syncErr}</div>{/if}
 
   <AnimeDnaPanel {pool} entries={watchlist?.entries || {}} {lang} onProfileRestored={() => { watchlist = loadWatchlist(); }} />
+
+  <MalShelfAuditCard {pool} entries={watchlist?.entries || {}} {lang} onImported={(parsed) => { watchlist = { entries: parsed.entries, updatedAt: parsed.updatedAt }; saveWatchlist(watchlist); }} />
 
   <!-- Local Reading Edition Progress & Unified Backup -->
   <section class="rounded-2xl border border-amber-800/50 bg-slate-900/90 p-5 space-y-3">

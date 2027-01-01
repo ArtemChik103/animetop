@@ -49,6 +49,7 @@ import EastWestDecadeShiftPanel from './EastWestDecadeShiftPanel.astro';
 import EastWestAbsaDriversPanel from './EastWestAbsaDriversPanel.astro';
 import ControlledAuditsPanel from './ControlledAuditsPanel.astro';
 import V176SciencePanel from './V176SciencePanel.astro';
+import V177SciencePanel from './V177SciencePanel.astro';
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -388,6 +389,16 @@ const ciRows = [
         </summary>
         <div class="px-4 pb-5 pt-1">
           <V176SciencePanel {lang} {basePrefix} />
+        </div>
+      </details>
+
+      <details id="v177-audits" open class="group rounded-2xl border border-emerald-700/50 bg-slate-900/75 open:bg-slate-900/90 overflow-hidden scroll-mt-20">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
+          <span>{isEn ? 'v1.77 Audits: v2.0 Shadow rev_adj Gates, Studio/Length Controls, Adaptation Gap & obs_gain Experiment' : 'Аудиты v1.77: Shadow v2.0 гейты rev_adj, премии студий, разрыв адаптаций и эксперимент obs_gain'}</span>
+          <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="px-4 pb-5 pt-1">
+          <V177SciencePanel {lang} {basePrefix} />
         </div>
       </details>
     </div>

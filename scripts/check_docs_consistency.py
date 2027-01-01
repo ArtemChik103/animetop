@@ -97,6 +97,11 @@ def main() -> None:
         "remake_comparison_audit.json",
         "rev_adj_age_curve.json",
         "reading_web_novel_ceiling.json",
+        "rev_adj_v2_shadow_age_gate.json",
+        "studio_length_controlled.json",
+        "adaptation_gap_controlled.json",
+        "obs_gain_natural_experiment.json",
+        "winter_2026_1yr_decay.json",
     ):
         if fn not in astro_cfg:
             errors.append(f"astro.config.mjs missing /api/v1/ mirror for {fn}")

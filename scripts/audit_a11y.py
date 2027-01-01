@@ -52,6 +52,10 @@ ROUTES = [
     "/ru/explore/",
     "/developers/",
     "/ru/developers/",
+    "/story/",
+    "/ru/story/",
+    "/anime/820/",
+    "/ru/anime/820/",
     "/privacy/",
     "/ru/privacy/",
 ]

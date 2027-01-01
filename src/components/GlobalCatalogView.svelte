@@ -13,6 +13,7 @@
     buildCatalogBackupPayload,
     restoreCatalogBackup,
   } from '../utils/catalogHelpers.js';
+  import { copyTextSafe, downloadJsonFile, computeEraProgress } from '../utils/clientActionHelpers.js';
   import AnimeDnaPanel from './AnimeDnaPanel.svelte';
   import GemRouletteWidget from './GemRouletteWidget.svelte';
   import GlobalCatalogGrid from './GlobalCatalogGrid.svelte';
@@ -178,8 +179,7 @@
   function shareCurrentTop10() {
     const ids = filtered.slice(0, 10).map((it) => String(it.mal_id || it.id)).join(',');
     if (!ids) return;
-    const url = `${window.location.origin}${window.location.pathname}#pick=${ids}`;
-    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).catch(() => {});
+    copyTextSafe(`${window.location.origin}${window.location.pathname}#pick=${ids}`);
     pickToast = lang === 'en' ? 'Top-10 link copied!' : 'Ссылка на подборку топ-10 скопирована!';
     setTimeout(() => { pickToast = ''; }, 2400);
   }
@@ -194,33 +194,11 @@
   });
 
   let showEraBars = $state(false);
-  let eraProgress = $derived.by(() => {
-    return ERA_BUCKETS.map((b) => {
-      let total = 0;
-      let seen = 0;
-      for (const it of allItems) {
-        const cols = Array.isArray(it.collections) ? it.collections : [];
-        if (cols.includes(b.id)) {
-          total++;
-          if (watchedSet.has(String(it.mal_id || it.id))) seen++;
-        }
-      }
-      return { ...b, total, seen, pct: total > 0 ? Math.round((seen / total) * 100) : 0 };
-    }).filter((b) => b.total > 0);
-  });
+  let eraProgress = $derived.by(() => computeEraProgress(allItems, ERA_BUCKETS, watchedSet));
 
   function exportCatalogBackup() {
     try {
-      const payload = buildCatalogBackupPayload(lang);
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `animetop_backup_${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      downloadJsonFile(buildCatalogBackupPayload(lang), `animetop_backup_${new Date().toISOString().slice(0, 10)}.json`);
       pickToast = lang === 'en' ? 'Backup JSON saved!' : 'Бэкап JSON сохранён!';
       setTimeout(() => { pickToast = ''; }, 2400);
     } catch {

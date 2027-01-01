@@ -1,0 +1,121 @@
+---
+import shadow from '../../public/data/rev_adj_v2_shadow_age_gate.json';
+import studioLen from '../../public/data/studio_length_controlled.json';
+import adaptGap from '../../public/data/adaptation_gap_controlled.json';
+import obsExp from '../../public/data/obs_gain_natural_experiment.json';
+import y26 from '../../public/data/winter_2026_1yr_decay.json';
+
+interface Props {
+  lang?: 'ru' | 'en';
+  basePrefix?: string;
+}
+
+const { lang = 'en', basePrefix = '' } = Astro.props;
+const isEn = lang === 'en';
+const cleanBase = (basePrefix || '').replace(/\/+$/, '');
+---
+
+<div class="space-y-6 text-xs text-slate-300">
+  <!-- 1. v2.0 Shadow rev_adj Age Gate -->
+  <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-sm font-black text-white">
+        {isEn
+          ? `1. v2.0 Shadow rev_adj Age Gates (v1.x Frozen, n=${shadow.n_paired})`
+          : `1. Shadow v2.0 возрастные гейты rev_adj (v1.x заморожен, n=${shadow.n_paired})`}
+      </h3>
+      <a href={`${cleanBase}/api/v1/rev-adj-v2-shadow-age-gate.json`} class="text-[11px] font-mono text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left font-mono text-[11px]">
+        <thead class="text-[10px] uppercase text-slate-400 border-b border-slate-800">
+          <tr>
+            <th class="py-1.5 pr-3">{isEn ? 'Variant' : 'Вариант'}</th>
+            <th class="py-1.5 pr-3">Δρ Overall</th>
+            <th class="py-1.5 pr-3">Δρ 3–5y</th>
+            <th class="py-1.5 pr-3">Δρ 2020s</th>
+            <th class="py-1.5">Top-100 Churn</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/60">
+          {shadow.variants.map((v: any) => (
+            <tr class={v.key === shadow.recommended_v2_candidate ? 'bg-emerald-950/20' : ''}>
+              <td class="py-1.5 pr-3 text-slate-200">{v.label}{v.key === shadow.recommended_v2_candidate ? ' ★' : ''}</td>
+              <td class={`py-1.5 pr-3 ${v.slices.overall.delta_vs_v1 >= 0 ? 'text-emerald-300' : 'text-slate-300'}`}>
+                {v.slices.overall.delta_vs_v1 >= 0 ? '+' : ''}{v.slices.overall.delta_vs_v1.toFixed(4)}
+              </td>
+              <td class={`py-1.5 pr-3 font-bold ${v.slices.age_3_5y.delta_vs_v1 > 0 ? 'text-emerald-300' : 'text-slate-300'}`}>
+                {v.slices.age_3_5y.delta_vs_v1 >= 0 ? '+' : ''}{v.slices.age_3_5y.delta_vs_v1.toFixed(4)}
+              </td>
+              <td class="py-1.5 pr-3 text-cyan-300">
+                {v.slices.era_2020s.delta_vs_v1 >= 0 ? '+' : ''}{v.slices.era_2020s.delta_vs_v1.toFixed(4)}
+              </td>
+              <td class="py-1.5 text-slate-400">{v.top100_churn}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. Studio Premium + Season Length Controls -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm font-black text-white">
+          {isEn ? `2. Controlled Studio Premium (${studioLen.studios_surviving_controls.length}/16 sig.)` : `2. Премия студий с контролями (${studioLen.studios_surviving_controls.length}/16 знач.)`}
+        </h3>
+        <a href={`${cleanBase}/api/v1/studio-length-controlled.json`} class="text-[11px] font-mono text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
+      </div>
+      <p class="text-[11px] text-slate-400">
+        {isEn
+          ? `After era, format, sequel, audience, obs_count & length controls (adj R²=${studioLen.model_fit.full_adj_r2}), only ${studioLen.studios_surviving_controls.join(', ')} survive cluster CIs.`
+          : `После контролей эпохи, формата, сиквелов, аудитории, obs_count и длины (adj R²=${studioLen.model_fit.full_adj_r2}) кластерный CI проходят только ${studioLen.studios_surviving_controls.join(', ')}.`}
+      </p>
+      <div class="space-y-1 font-mono text-[10.5px]">
+        {studioLen.season_lengths.map((l: any) => (
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-200">{l.label} (n={l.n})</span>
+            <span class={l.survives_controls ? (l.adj_coef >= 0 ? 'text-emerald-300 font-bold' : 'text-rose-300 font-bold') : 'text-slate-400'}>
+              {l.adj_coef >= 0 ? '+' : ''}{l.adj_coef.toFixed(3)}{l.survives_controls ? '*' : ''}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- 3. Controlled Adaptation Gap + obs_gain Natural Experiment -->
+    <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm font-black text-white">
+          {isEn ? `3. Adaptation Gap & obs_gain Experiment` : `3. Разрыв адаптаций и эксперимент obs_gain`}
+        </h3>
+        <a href={`${cleanBase}/api/v1/obs-gain-natural-experiment.json`} class="text-[11px] font-mono text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
+      </div>
+      <p class="text-[11px] text-slate-400">
+        {isEn
+          ? `Anime−Source (n=${adaptGap.n_pairs}): raw ${adaptGap.raw_mean_gap.toFixed(3)}, obs-equalized ${adaptGap.obs_equalized_mean_gap.toFixed(3)} (adj R²=${adaptGap.model_fit.adj_r2}).`
+          : `Аниме−Источник (n=${adaptGap.n_pairs}): сырой ${adaptGap.raw_mean_gap.toFixed(3)}, при равном obs ${adaptGap.obs_equalized_mean_gap.toFixed(3)} (adj R²=${adaptGap.model_fit.adj_r2}).`}
+        {' '}
+        <a href={`${cleanBase}/api/v1/adaptation-gap-controlled.json`} class="text-indigo-300 underline font-mono">adapt JSON</a>
+      </p>
+      <div class="grid grid-cols-2 gap-2 font-mono text-[10.5px]">
+        {Object.entries(obsExp.by_transition).map(([k, t]: [string, any]) => (
+          <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-2">
+            <div class="text-slate-400 text-[10px]">{k} (n={t.n})</div>
+            <div class={`text-sm font-black ${t.mean_d_cqi > 0.1 ? 'text-emerald-300' : 'text-slate-200'}`}>
+              {t.mean_d_cqi >= 0 ? '+' : ''}{t.mean_d_cqi.toFixed(3)}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="text-[10.5px] font-mono text-cyan-300">
+        {isEn
+          ? `${obsExp.baseline_tag} → curr Top-100 overlap: ${obsExp.top100_overlap_pct}% · 2026 cohort (n=${y26.n_2026_titles}) mean Δ=${y26.mean_delta_cqi_minus_mal.toFixed(3)}`
+          : `${obsExp.baseline_tag} → сейчас Топ-100 совп.: ${obsExp.top100_overlap_pct}% · 2026 (n=${y26.n_2026_titles}) Δ=${y26.mean_delta_cqi_minus_mal.toFixed(3)}`}
+        {' '}
+        <a href={`${cleanBase}/api/v1/winter-2026-1yr-decay.json`} class="text-indigo-300 underline">2026 JSON</a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -7,6 +7,7 @@ import rdCtrl from '../../public/data/reading_status_controlled.json';
 import lenFmt from '../../public/data/length_format_report.json';
 import mnar from '../../public/data/mnar_sensitivity_bounds.json';
 import revVal from '../../public/data/rev_adj_oot_validation.json';
+import RevAdjAgeCurveChart from './RevAdjAgeCurveChart.svelte';
 import EraScoreTranslator from './EraScoreTranslator.svelte';
 
 interface Props {
@@ -102,22 +103,22 @@ const axisLabel = (a: string) =>
         <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
           <div class="text-[10px] uppercase text-slate-400 font-sans">{isEn ? 'Anime E−W Flip' : 'Разворот аниме'}</div>
           <div class="text-xl font-black text-rose-300">{ewDec.shift_2020s_vs_1990s_all.diff.toFixed(3)}</div>
-          <div class="text-[10px] text-slate-500">2020s − 1990s</div>
+          <div class="text-[10px] text-slate-400">2020s − 1990s</div>
         </div>
         <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
           <div class="text-[10px] uppercase text-slate-400 font-sans">{isEn ? 'Manga-Only Flip' : 'Сдвиг манги'}</div>
           <div class="text-xl font-black text-amber-300">{rdCtrl.ew_decade_shift_decomposition.manga_only_2020s_vs_pre2000.coef_2020s_vs_pre2000.toFixed(3)}</div>
-          <div class="text-[10px] text-slate-500">2020s − pre-2000</div>
+          <div class="text-[10px] text-slate-400">2020s − pre-2000</div>
         </div>
         <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
           <div class="text-[10px] uppercase text-slate-400 font-sans">{isEn ? 'TV Length' : 'Длина TV'}</div>
           <div class="text-xl font-black text-cyan-300">64 → 14</div>
-          <div class="text-[10px] text-slate-500">{isEn ? 'mean episodes' : 'средн. серий'}</div>
+          <div class="text-[10px] text-slate-400">{isEn ? 'mean episodes' : 'средн. серий'}</div>
         </div>
         <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
           <div class="text-[10px] uppercase text-slate-400 font-sans">{isEn ? 'MNAR ±0.5 SD' : 'MNAR ±0.5 SD'}</div>
           <div class="text-xl font-black text-emerald-300">92–96%</div>
-          <div class="text-[10px] text-slate-500">{isEn ? 'Top-100 overlap' : 'совпад. Топ-100'}</div>
+          <div class="text-[10px] text-slate-400">{isEn ? 'Top-100 overlap' : 'совпад. Топ-100'}</div>
         </div>
       </div>
     </header>
@@ -251,6 +252,7 @@ const axisLabel = (a: string) =>
           ))}
         </svg>
       </div>
+      <RevAdjAgeCurveChart client:visible {lang} />
       <div class="flex flex-wrap gap-3 pt-2">
         <a href={`${basePrefix}${lp}/catalog/`} class="ad-nav border-cyan-500/60 bg-cyan-950/50 hover:bg-cyan-900/60 text-cyan-100">{isEn ? 'Try rev_adj ON/OFF in Catalog →' : 'Попробовать rev_adj ВКЛ/ВЫКЛ в каталоге →'}</a>
         <a href={`${basePrefix}${lp}/lab/#controlled-audits`} class="ad-nav border-emerald-500/60 bg-emerald-950/50 hover:bg-emerald-900/60 text-emerald-100">{isEn ? 'Inspect full statistical tables →' : 'Полные таблицы аудитов в Lab →'}</a>

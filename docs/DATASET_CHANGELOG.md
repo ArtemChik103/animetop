@@ -1,6 +1,6 @@
 # Dataset Changelog
 
-Latest snapshot: **v1.76.0** (2027-01-02). Regenerate with `python scripts/build_dataset_changelog.py`.
+Latest snapshot: **v1.77.0** (2027-01-02). Regenerate with `python scripts/build_dataset_changelog.py`.
 
 | Metric | Current | Change vs Previous |
 | --- | ---: | ---: |
@@ -16,6 +16,6 @@ Latest snapshot: **v1.76.0** (2027-01-02). Regenerate with `python scripts/build
 | Collections | 83 | +0 |
 | Modern years <3x pool | 0 | +0 |
 | Boundary-truncated years | 1 | +0 |
-| Bundled dataset resources | 64 | +4 |
+| Bundled dataset resources | 69 | +5 |
 
 Use this table in Zenodo new-version release notes and Hugging Face dataset updates.

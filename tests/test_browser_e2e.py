@@ -23,6 +23,8 @@ class _QuietStaticHandler(_StaticDashboardHandler):
 
 class _ReusableServer(http.server.ThreadingHTTPServer):
     allow_reuse_address = True
+    daemon_threads = True
+    request_queue_size = 64
 
 
 @pytest.fixture(scope="module")
@@ -398,6 +400,9 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         page.goto(f"{static_site_url}lab/#v176-audits", wait_until="networkidle")
         page.locator("#controlled-audits").wait_for(state="visible", timeout=5000)
         page.locator("#v176-audits").wait_for(state="visible", timeout=5000)
+        page.locator("#v177-audits").wait_for(state="visible", timeout=5000)
+        page.goto(f"{static_site_url}dna/#mal-shelf-audit", wait_until="networkidle")
+        page.locator("#mal-shelf-audit").wait_for(state="visible", timeout=5000)
         page.goto(f"{static_site_url}versus/?a=820&b=5114", wait_until="networkidle")
         page.get_by_role("button", name="rev_adj: ON").click()
         assert page.get_by_role("button", name="rev_adj: OFF").get_attribute("aria-pressed") == "true"

@@ -37,12 +37,12 @@ const {
   <h2 class="ad-h2">{isEn ? (hasStaticEmbed ? 'Embed Card / SVG Badge' : 'SVG Badge for README') : (hasStaticEmbed ? 'Встроить карточку / SVG-бейдж' : 'SVG-бейдж для README')}</h2>
   <div class={`grid grid-cols-1 ${hasStaticEmbed ? 'md:grid-cols-2' : ''} gap-3 text-[11px] font-mono`}>
     {hasStaticEmbed && (
-      <div class="ad-box">
+      <div class="ad-box" tabindex="0" role="region" aria-label="HTML Embed code">
         <div class="text-slate-400 font-sans text-[10px] uppercase font-bold">HTML Embed (iframe)</div>
         <code class="block text-indigo-300 whitespace-nowrap">{`<iframe src="${embedUrl}" width="460" height="128" style="border:0;border-radius:16px" loading="lazy"></iframe>`}</code>
       </div>
     )}
-    <div class="ad-box">
+    <div class="ad-box" tabindex="0" role="region" aria-label="Markdown SVG Badge code">
       <div class="flex items-center justify-between gap-2">
         <span class="text-slate-400 font-sans text-[10px] uppercase font-bold">Markdown SVG Badge</span>
         <img src={`${basePrefix}/badge/${mid}.svg`} alt={`Honest CQI ${cqiRank.toFixed(2)}`} height="20" class="h-5" />

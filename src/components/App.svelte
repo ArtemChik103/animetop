@@ -13,6 +13,7 @@
     filterSeasonalLongRunning,
   } from '../utils/appRankHelpers.js';
   import { mergeModalDetailWithPreset, resolveCollectionUrls } from '../utils/appStateHelpers.js';
+  import { copyTextSafe } from '../utils/clientActionHelpers.js';
   import {
     DEFAULT_COLLECTION_FALLBACK,
     loadSavedBookmarks,
@@ -272,9 +273,8 @@
     };
   });
 
-  $effect(() => {
-    if (!urlReady) return;
-    writeUrlState({
+  function buildCurrentUrlPayload() {
+    return {
       lang,
       col: activeCollectionId,
       preset: activePreset,
@@ -293,33 +293,16 @@
       origin: selectedOrigin,
       anime: inspectedAnime?.id || '',
       compare: isCompareOpen && compareIds.length === 2 ? compareIds : [],
-    });
+    };
+  }
+
+  $effect(() => {
+    if (!urlReady) return;
+    writeUrlState(buildCurrentUrlPayload());
   });
 
   function handleShareLink() {
-    const url = writeUrlState({
-      lang,
-      col: activeCollectionId,
-      preset: activePreset,
-      view: viewMode,
-      dedup: onePerFranchise,
-      includeRevAdj,
-      newOnly,
-      hideWatched,
-      hideMv: hideMvShorts,
-      wRev: customWeights?.wRev ?? null,
-      wCur: customWeights?.wCur ?? null,
-      wSeq: customWeights?.wSeq ?? null,
-      q: searchQuery.trim(),
-      genre: selectedGenre,
-      studio: selectedStudio,
-      origin: selectedOrigin,
-      anime: inspectedAnime?.id || '',
-      compare: isCompareOpen && compareIds.length === 2 ? compareIds : [],
-    });
-    if (navigator.clipboard?.writeText && url) {
-      navigator.clipboard.writeText(url).catch(() => {});
-    }
+    copyTextSafe(writeUrlState(buildCurrentUrlPayload()));
     shareToast = lang === 'en' ? 'Link copied!' : 'Ссылка скопирована!';
     if (shareToastTimer) clearTimeout(shareToastTimer);
     shareToastTimer = setTimeout(() => { shareToast = ''; }, 2400);

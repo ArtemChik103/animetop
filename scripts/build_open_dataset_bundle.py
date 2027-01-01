@@ -81,6 +81,11 @@ ARTIFACTS = [
     ("remake_comparison_audit.json", "Paired Remake vs Original audit across 16 iconic anime pairs on MAL, Honest CQI, and East-West Z-gap"),
     ("rev_adj_age_curve.json", "East-blind rev_adj age-bucket evaluation (0-2y..26+y) pinpointing 3-5y sort=newest drift"),
     ("reading_web_novel_ceiling.json", "Reading Edition web_novel (n=84) and no_absa (n=147) local coverage ceiling report"),
+    ("rev_adj_v2_shadow_age_gate.json", "v2.0 shadow ablation of age-gated rev_adj variants vs held-out z_east (v1.x frozen)"),
+    ("studio_length_controlled.json", "Controlled studio premium and season-length OLS HC3 with franchise-cluster bootstrap"),
+    ("adaptation_gap_controlled.json", "Controlled Anime-minus-Source adaptation gap decomposition across 330 matched pairs"),
+    ("obs_gain_natural_experiment.json", "Quasi-experimental obs_count gain audit comparing v1.64.0 vs current catalog"),
+    ("winter_2026_1yr_decay.json", "Read-only 2026 cohort 1-year recency and score decay audit"),
 ]
 
 

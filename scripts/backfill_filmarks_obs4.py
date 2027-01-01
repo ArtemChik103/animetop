@@ -34,6 +34,9 @@ CATALOG_PATH = ROOT / "public" / "data" / "catalog_index.json"
 FM_PATH = ROOT / "data" / "filmarks_cache.json"
 REPORT_PATH = ROOT / "data" / "filmarks_obs4_recovery_report.json"
 
+# Known live-action film collisions on Filmarks (must never be written into filmarks_cache.json)
+LIVE_ACTION_BLOCKLIST = {"12893"}  # Daily Lives of High School Boys live-action movie (movies/54286, 2.9/5)
+
 HEADERS = {
     "User-Agent": "AnimeTop/1.65 (+https://github.com/ArtemChik103/animetop)",
     "Accept-Language": "ja,en-US;q=0.7,en;q=0.3",
@@ -172,6 +175,8 @@ def main() -> None:
 
     for idx, it in enumerate(targets, 1):
         mid = str(it["mal_id"])
+        if mid in LIVE_ACTION_BLOCKLIST:
+            continue
         en = str(it.get("en") or "")
         jp = str(it.get("jp") or "")
         yr = int(it.get("year") or 0)
