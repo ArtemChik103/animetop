@@ -53,7 +53,7 @@ def test_v171_genre_matrix_chart26_and_ui() -> None:
     assert "StudioSourceSelectionPanel" in lab
     assert 'id="studio-source-selection"' in lab
 
-    duck = (ROOT / "src" / "components" / "DuckDbSandbox.svelte").read_text(encoding="utf-8")
+    duck = (ROOT / "src" / "components" / "DuckDbSandbox.svelte").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "utils" / "duckDbPresets.js").read_text(encoding="utf-8")
     assert "pre2000_classic_gaps" in duck
     assert "studio_adaptation_pairs" in duck
 

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 
 test('v1.56.0: Length & Format panel, Reading-vs-Anime SVG, DuckDB share/Markdown, astro-island externalizer, charts 13-14', () => {
-  const duck = fs.readFileSync('src/components/DuckDbSandbox.svelte', 'utf-8');
+  const duck = fs.readFileSync('src/components/DuckDbSandbox.svelte', 'utf-8') + '\n' + fs.readFileSync('src/utils/duckDbPresets.js', 'utf-8');
   assert.match(duck, /encodeSqlHash/);
   assert.match(duck, /copyMarkdown/);
   assert.match(duck, /hype_drops_2026/);

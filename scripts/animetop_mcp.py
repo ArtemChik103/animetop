@@ -306,8 +306,8 @@ def audit_mal_xml(xml_path: str, limit: int = 8) -> Dict[str, Any]:
         for g in _genres_text(row).split():
             if g:
                 genre_counts[g] = genre_counts.get(g, 0) + 1
-        ze = row.get("z_east")
-        zw = row.get("z_west")
+        ze = row.get("z_east") if row.get("z_east") is not None else (row.get("cultural") or {}).get("z_east")
+        zw = row.get("z_west") if row.get("z_west") is not None else (row.get("cultural") or {}).get("z_west")
         if ze is not None and zw is not None:
             ew_diffs.append(float(ze) - float(zw))
         cqi_val = _cqi_effective(row, include_rev_adj=True)

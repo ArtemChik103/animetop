@@ -29,7 +29,7 @@ def test_v173_ui_presets_e2e_and_refactor() -> None:
     assert "EastWestDecadeShiftPanel" in lab
     assert 'id="east-west-decade-shift"' in lab
 
-    dd = (ROOT / "src" / "components" / "DuckDbSandbox.svelte").read_text(encoding="utf-8")
+    dd = (ROOT / "src" / "components" / "DuckDbSandbox.svelte").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "utils" / "duckDbPresets.js").read_text(encoding="utf-8")
     assert "id: 'ew_flip_by_decade'" in dd
     assert "id: 'genre_adaptation_delta'" in dd
 

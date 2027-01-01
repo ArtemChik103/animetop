@@ -29,7 +29,7 @@ test('v1.57.0: insights panels, DuckDB DOI/recipes, Movers SHA badges, and API m
   assert.equal((panels.match(/id="within-franchise-sequel-decay"/g) || []).length, 1);
   assert.equal((panels.match(/id="absa-impact-decomposition"/g) || []).length, 1);
 
-  const duckdb = fs.readFileSync(path.join(ROOT, 'src/components/DuckDbSandbox.svelte'), 'utf-8');
+  const duckdb = fs.readFileSync(path.join(ROOT, 'src/components/DuckDbSandbox.svelte'), 'utf-8') + '\n' + fs.readFileSync(path.join(ROOT, 'src/utils/duckDbPresets.js'), 'utf-8');
   assert.match(duckdb, /sequel_vs_root_ip/);
   assert.match(duckdb, /sakuga_west_lift/);
   assert.match(duckdb, /10\.5281\/zenodo\.25789759/);

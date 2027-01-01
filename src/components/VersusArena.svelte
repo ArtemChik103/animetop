@@ -17,6 +17,14 @@
   let mode = $state('arena'); // 'arena' | 'studio' | 'shared' | 'quiz'
   let idA = $state(untrack(() => String(items[0]?.mal_id || items[0]?.id || '820')));
   let idB = $state(untrack(() => String(items[1]?.mal_id || items[1]?.id || '52991')));
+  let includeRevAdj = $state(true);
+  const effCqi = (it) => {
+    const base = Number(it?.cqi_rank ?? it?.cqi ?? 0);
+    if (includeRevAdj) return base;
+    const ra = Number(it?.rev_adj ?? 0);
+    return Number.isFinite(ra) ? Math.max(1, Math.min(10, base - ra)) : base;
+  };
+  const effDelta = (it) => Number((effCqi(it) - Number(it?.mal_score ?? 0)).toFixed(3));
   let studioA = $state('Kyoto Animation');
   let studioB = $state('Madhouse');
   let toast = $state('');
@@ -401,6 +409,14 @@
 
     {#if mode === 'arena'}
       <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button
+          type="button"
+          aria-pressed={!includeRevAdj}
+          onclick={() => (includeRevAdj = !includeRevAdj)}
+          class="rounded-xl border px-3 py-1.5 font-mono font-semibold cursor-pointer {!includeRevAdj ? 'border-amber-500/70 bg-amber-500/20 text-amber-200' : 'border-slate-700 bg-slate-950 text-slate-300 hover:text-white'}"
+        >
+          {includeRevAdj ? 'rev_adj: ON' : 'rev_adj: OFF'}
+        </button>
         <button type="button" onclick={exportArenaDuelPng} class="rounded-xl border border-emerald-500/50 bg-emerald-950/60 hover:bg-emerald-900/60 px-3 py-1.5 font-semibold text-emerald-200 cursor-pointer">
           {lang === 'en' ? 'Export PNG (1200×630)' : 'PNG 1200×630'}
         </button>
@@ -464,9 +480,9 @@
               <a href={`${basePrefix}${lang === 'en' ? '' : '/ru'}/anime/${s.item.mal_id || s.item.id}/`} class="text-lg font-black text-white hover:text-indigo-300 line-clamp-2 leading-tight block">{s.item.en}</a>
               <div class="text-xs text-slate-400">{s.item.studio} • {s.item.year || '—'}</div>
               <div class="flex flex-wrap gap-2 font-mono">
-                <span class="rounded-lg bg-emerald-950/70 border border-emerald-700/50 px-2.5 py-1 text-base font-black text-emerald-400">{Number(s.item.cqi_rank ?? 0).toFixed(2)}</span>
+                <span class="rounded-lg bg-emerald-950/70 border border-emerald-700/50 px-2.5 py-1 text-base font-black text-emerald-400">{effCqi(s.item).toFixed(2)}</span>
                 <span class="rounded-lg bg-slate-950 border border-slate-800 px-2 py-1 text-xs text-slate-300">MAL {Number(s.item.mal_score ?? 0).toFixed(2)}</span>
-                <span class="rounded-lg bg-slate-950 border border-slate-800 px-2 py-1 text-xs {Number(s.item.delta ?? 0) >= 0 ? 'text-emerald-300' : 'text-rose-400'}">Δ {Number(s.item.delta ?? 0) >= 0 ? '+' : ''}{Number(s.item.delta ?? 0).toFixed(2)}</span>
+                <span class="rounded-lg bg-slate-950 border border-slate-800 px-2 py-1 text-xs {effDelta(s.item) >= 0 ? 'text-emerald-300' : 'text-rose-400'}">Δ {effDelta(s.item) >= 0 ? '+' : ''}{effDelta(s.item).toFixed(2)}</span>
               </div>
               {#if lang === 'en' ? (s.item.why_loved_en || s.item.why_loved) : s.item.why_loved}
                 <p class="text-[11px] text-slate-300 line-clamp-3">{lang === 'en' ? (s.item.why_loved_en || s.item.why_loved) : s.item.why_loved}</p>

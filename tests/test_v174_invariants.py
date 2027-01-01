@@ -29,7 +29,7 @@ def test_v174_ui_presets_ext_and_refactor() -> None:
     assert "EastWestAbsaDriversPanel" in lab
     assert 'id="east-west-absa-drivers"' in lab
 
-    dd = (ROOT / "src" / "components" / "DuckDbSandbox.svelte").read_text(encoding="utf-8")
+    dd = (ROOT / "src" / "components" / "DuckDbSandbox.svelte").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "utils" / "duckDbPresets.js").read_text(encoding="utf-8")
     assert "id: 'ew_absa_era_compare'" in dd
     assert "id: 'reading_status_bias'" in dd
 

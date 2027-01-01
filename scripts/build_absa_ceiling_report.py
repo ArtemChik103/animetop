@@ -42,10 +42,12 @@ def main() -> None:
                 if v:
                     rev_keys.add(str(k).split("_")[0])
 
+    absa_llm = json.loads((ROOT / "data" / "absa_llm_cache.json").read_text(encoding="utf-8")) if (ROOT / "data" / "absa_llm_cache.json").exists() else {}
     absa_0 = [x for x in cat if len(x.get("absa_models") or []) == 0]
     absa_1 = [x for x in cat if len(x.get("absa_models") or []) == 1]
     no_wl = [x for x in cat if not x.get("why_loved")]
     with_cached_rev = [x for x in absa_0 if str(x.get("mal_id") or x.get("id")) in rev_keys]
+    in_absa_cache_sparse = [x for x in with_cached_rev if str(x.get("mal_id") or x.get("id")) in absa_llm]
 
     wn = [x for x in rd if x.get("reading_category") == "web_novel"]
     wn_bgm = sum(1 for x in wn if "bangumi" in (x.get("observed_platforms") or []))
@@ -61,6 +63,12 @@ def main() -> None:
         "anime_no_why_loved": len(no_wl),
         "absa_0m_breakdown": {
             "with_cached_review_key": len(with_cached_rev),
+            "in_absa_cache_but_sparse": len(in_absa_cache_sparse),
+            "sparse_diagnosis": (
+                "All 20 cached-review 0M entries are already present in data/absa_llm_cache.json (evaluated by Qwen), "
+                "which honestly returned null aspect axes because the underlying reviews are short, meta/lost-media, "
+                "or omit craft aspects (never imputed)."
+            ),
             "without_any_cached_review": len(absa_0) - len(with_cached_rev),
             "high_members_ge_50k": sum(1 for x in absa_0 if (x.get("members") or 0) >= 50000),
             "by_obs_count": {str(k): v for k, v in sorted(Counter(len((x.get("cultural") or {}).get("observed_platforms") or []) for x in absa_0).items())},

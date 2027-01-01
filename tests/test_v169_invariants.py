@@ -43,7 +43,7 @@ def test_v169_sensitivity_chart24_and_ui() -> None:
     assert "MissingPlatformBiasPanel" in lab
     assert 'id="missing-platform-bias"' in lab
 
-    duck = (ROOT / "src" / "components" / "DuckDbSandbox.svelte").read_text(encoding="utf-8")
+    duck = (ROOT / "src" / "components" / "DuckDbSandbox.svelte").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "utils" / "duckDbPresets.js").read_text(encoding="utf-8")
     assert "missing_platform_ci" in duck
     assert "divisive_2020_2026" in duck
     assert "observed_platforms" in duck

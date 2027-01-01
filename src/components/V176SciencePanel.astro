@@ -1,0 +1,133 @@
+---
+import seqCtrl from '../../public/data/franchise_sequel_controlled.json';
+import remakes from '../../public/data/remake_comparison_audit.json';
+import ageCurve from '../../public/data/rev_adj_age_curve.json';
+import wnCeil from '../../public/data/reading_web_novel_ceiling.json';
+
+interface Props {
+  lang?: 'ru' | 'en';
+  basePrefix?: string;
+}
+
+const { lang = 'en', basePrefix = '' } = Astro.props;
+const isEn = lang === 'en';
+const cleanBase = (basePrefix || '').replace(/\/+$/, '');
+const targets = seqCtrl.targets as Record<string, any>;
+const seqKeys = ['d_mal', 'd_cqi_no_rev', 'd_cqi_ex_funnel', 'd_cqi'] as const;
+const seqLabels: Record<string, string> = isEn
+  ? { d_mal: 'Δ MAL', d_cqi_no_rev: 'Δ CQI (no rev)', d_cqi_ex_funnel: 'Δ CQI (ex-funnel)', d_cqi: 'Δ CQI (full)' }
+  : { d_mal: 'Δ MAL', d_cqi_no_rev: 'Δ CQI (без rev)', d_cqi_ex_funnel: 'Δ CQI (без воронки)', d_cqi: 'Δ CQI (полн.)' };
+---
+
+<div class="space-y-6 text-xs text-slate-300">
+  <!-- 1. Controlled Sequel Decay -->
+  <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-sm font-black text-white">
+        {isEn
+          ? `1. Controlled Sequel Decay (n=${seqCtrl.n_pairs}, ${seqCtrl.unique_franchises} franchises)`
+          : `1. Контролируемый сдвиг сиквелов (n=${seqCtrl.n_pairs}, ${seqCtrl.unique_franchises} франшиз)`}
+      </h3>
+      <a href={`${cleanBase}/api/v1/franchise-sequel-controlled.json`} class="text-[11px] font-mono text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
+    </div>
+    <p class="text-[11px] text-slate-400">
+      {isEn
+        ? 'Even after controlling for obs_count gap, year gap, studio changes, episode length, and rev_adj with franchise-cluster bootstrap CIs, MAL rises on sequels while Honest CQI falls.'
+        : 'Даже после контроля на разницу числа платформ, разрыв лет, смену студии, длину сезона и rev_adj (кластерный bootstrap по франшизам) MAL растёт на сиквелах, а Honest CQI снижается.'}
+    </p>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 font-mono text-[11px]">
+      {seqKeys.map((k) => {
+        const t = targets[k];
+        return (
+          <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-2.5">
+            <div class="font-sans text-[10px] text-slate-400">{seqLabels[k]}</div>
+            <div class={`text-base font-black ${t.adj_mean_centered >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+              {t.adj_mean_centered >= 0 ? '+' : ''}{t.adj_mean_centered.toFixed(4)}
+            </div>
+            <div class="text-[10px] text-slate-400">CI [{t.adj_cluster_ci95[0].toFixed(3)}, {t.adj_cluster_ci95[1].toFixed(3)}]</div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+
+  <!-- 2. rev_adj Age Curve -->
+  <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-sm font-black text-white">
+        {isEn
+          ? `2. rev_adj Age Curve (crossover: ${ageCurve.crossover_bucket_positive})`
+          : `2. Возрастная кривая rev_adj (переход в плюс: ${ageCurve.crossover_bucket_positive})`}
+      </h3>
+      <a href={`${cleanBase}/api/v1/rev-adj-age-curve.json`} class="text-[11px] font-mono text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left font-mono text-[11px]">
+        <thead class="text-[10px] uppercase text-slate-400 border-b border-slate-800">
+          <tr>
+            <th class="py-1.5 pr-3">{isEn ? 'Age' : 'Возраст'}</th>
+            <th class="py-1.5 pr-3">n</th>
+            <th class="py-1.5 pr-3">Δρ (ON−OFF)</th>
+            <th class="py-1.5 pr-3">95% CI</th>
+            <th class="py-1.5">{isEn ? 'Mean rev_adj' : 'Средн. rev_adj'}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/60">
+          {ageCurve.buckets.map((b: any) => (
+            <tr>
+              <td class="py-1.5 pr-3 text-slate-200">{b.bucket}</td>
+              <td class="py-1.5 pr-3 text-slate-400">{b.n}</td>
+              <td class={`py-1.5 pr-3 font-bold ${b.hurts_sig ? 'text-rose-300' : b.delta_rho_on_minus_off > 0 ? 'text-emerald-300' : 'text-slate-300'}`}>
+                {b.delta_rho_on_minus_off >= 0 ? '+' : ''}{b.delta_rho_on_minus_off.toFixed(4)}{b.hurts_sig ? '*' : ''}
+              </td>
+              <td class="py-1.5 pr-3 text-slate-400">[{b.ci95_delta_rho[0].toFixed(4)}, {b.ci95_delta_rho[1].toFixed(4)}]</td>
+              <td class="py-1.5 text-slate-300">{b.mean_rev_adj_active >= 0 ? '+' : ''}{b.mean_rev_adj_active.toFixed(4)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. Remakes + Web Novel Ceiling -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm font-black text-white">
+          {isEn ? `3. Remake vs Original (n=${remakes.n_pairs})` : `3. Ремейки vs оригиналы (n=${remakes.n_pairs})`}
+        </h3>
+        <a href={`${cleanBase}/api/v1/remake-comparison-audit.json`} class="text-[11px] font-mono text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
+      </div>
+      <p class="text-[11px] text-slate-400">
+        {isEn
+          ? `Remakes win ${remakes.summary.remake_win_rate_mal_pct}% on MAL (mean ${remakes.summary.mean_d_mal >= 0 ? '+' : ''}${remakes.summary.mean_d_mal.toFixed(3)}) vs ${remakes.summary.remake_win_rate_cqi_pct}% on Honest CQI (${remakes.summary.mean_d_cqi.toFixed(3)}). Mean E−W shift: ${remakes.summary.mean_d_ew_gap.toFixed(3)}.`
+          : `Ремейки выигрывают ${remakes.summary.remake_win_rate_mal_pct}% на MAL (в среднем ${remakes.summary.mean_d_mal >= 0 ? '+' : ''}${remakes.summary.mean_d_mal.toFixed(3)}) против ${remakes.summary.remake_win_rate_cqi_pct}% на Honest CQI (${remakes.summary.mean_d_cqi.toFixed(3)}). Сдвиг E−W: ${remakes.summary.mean_d_ew_gap.toFixed(3)}.`}
+      </p>
+      <div class="space-y-1 font-mono text-[10.5px]">
+        {remakes.pairs.slice(0, 6).map((p: any) => (
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-200 truncate">{p.franchise} ({p.orig_year}→{p.remake_year})</span>
+            <span class={p.d_cqi >= 0 ? 'text-emerald-300' : 'text-rose-300'}>ΔCQI {p.d_cqi >= 0 ? '+' : ''}{p.d_cqi.toFixed(2)}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm font-black text-white">
+          {isEn ? '4. Reading web_novel & ABSA Ceiling' : '4. Потолок Reading web_novel и ABSA'}
+        </h3>
+        <a href={`${cleanBase}/api/v1/reading-web-novel-ceiling.json`} class="text-[11px] font-mono text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
+      </div>
+      <p class="text-[11px] text-slate-400">
+        {isEn
+          ? `web_novel has ${wnCeil.web_novel_count} entries (Bangumi ${wnCeil.web_novel_with_bangumi}/${wnCeil.web_novel_count}, AniList ${wnCeil.web_novel_with_anilist}/${wnCeil.web_novel_count}, ABSA ${wnCeil.web_novel_with_absa}/${wnCeil.web_novel_count}). All ${wnCeil.no_absa_total} Reading no_absa works have 0 cached reviews locally.`
+          : `В web_novel ${wnCeil.web_novel_count} тайтлов (Bangumi ${wnCeil.web_novel_with_bangumi}/${wnCeil.web_novel_count}, AniList ${wnCeil.web_novel_with_anilist}/${wnCeil.web_novel_count}, ABSA ${wnCeil.web_novel_with_absa}/${wnCeil.web_novel_count}). У всех ${wnCeil.no_absa_total} Reading no_absa — 0 кэшированных отзывов.`}
+      </p>
+      <div class="text-[10.5px] font-mono text-amber-300 pt-1">
+        {isEn ? 'Status: Honest local ceiling (no synthetics)' : 'Статус: честный локальный потолок (без синтетики)'}
+      </div>
+    </div>
+  </div>
+</div>

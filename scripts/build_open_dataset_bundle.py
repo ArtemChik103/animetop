@@ -77,6 +77,10 @@ ARTIFACTS = [
     ("platform_pilot_report.json", "Cross-ID Wikidata P4086->P5732 adoption, AOD 2026-27 audit, and candidate platform pilot decisions"),
     ("absa_ceiling_report.json", "Remaining real-data ceilings across Anime ABSA 0M, platform gaps, and Reading web_novel"),
     ("v175_audit_impact_report.json", "Paired before-vs-after impact of v1.75.0 Wikidata Bangumi backfill, controlled audits, and Story Essay"),
+    ("franchise_sequel_controlled.json", "Controlled within-franchise sequel decay OLS with HC3 SE and franchise-cluster bootstrap (n=563, 216 IPs)"),
+    ("remake_comparison_audit.json", "Paired Remake vs Original audit across 16 iconic anime pairs on MAL, Honest CQI, and East-West Z-gap"),
+    ("rev_adj_age_curve.json", "East-blind rev_adj age-bucket evaluation (0-2y..26+y) pinpointing 3-5y sort=newest drift"),
+    ("reading_web_novel_ceiling.json", "Reading Edition web_novel (n=84) and no_absa (n=147) local coverage ceiling report"),
 ]
 
 

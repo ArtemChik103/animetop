@@ -2,6 +2,27 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.76.0] — 2027-01-02 (CI & Digest Fixes, Svelte no-undef Guard, Controlled Sequel/Remake/rev_adj-Age Audits, Chart 31 & Browser MAL Audit)
+
+### Reliability, CI & Data Ceiling Fixes
+- **Fixed `AnimeTop CI` Linux Fallback (`scripts/animetop_mcp.py`):** Updated `audit_mal_xml` to read nested `row["cultural"]["z_east"]` / `row["cultural"]["z_west"]` when falling back from Parquet to `catalog_index.json`.
+- **Fixed `cron_health_digest.json` (`scripts/build_monday_cron_digest.py`):** Resolved the stale key mismatch (`multi_platform_count` → `multi_platform_titles`), restoring `reading_multi_platform: 0 → 986` and syncing version metadata.
+- **Diagnosed `20` Cached-Review `0M` ABSA Titles (`absa_ceiling_report.json`):** Confirmed all `20` titles (including *Ragna Crimson*, *To Every You I’ve Loved Before*, *JoJo: Phantom Blood*, and *Witch from Mercury - PROLOGUE*) are already evaluated in `data/absa_llm_cache.json` by Qwen, which honestly returned `null` craft axes on sparse or lost-media reviews.
+- **Added Zero-Dependency Svelte `no-undef` Guard (`scripts/check_svelte_undefs.mjs`):** Wired into `pnpm run check` using `svelte/compiler` AST traversal (skipping TypeScript type nodes) to catch missing imports and undefined callback arguments across all `83` components before browser QA.
+
+### Scientific Audits & Chart `31` (`scripts/build_v176_audits.py`)
+- **Controlled Within-Franchise Sequel Decay (`franchise_sequel_controlled.json`, `n=563`, `216` franchises):** After controlling for `obs_count`, year gap, studio changes, episode length, and `rev_adj` with franchise-cluster bootstrap (`1,000×`), `MAL` still rises (`+0.0799`) while `Honest CQI` drops (**`−0.1988 [−0.2488, −0.1396]*`**; ex-funnel **`−0.124`**, no-rev **`−0.176`**).
+- **Paired Remake vs Original Audit (`remake_comparison_audit.json`, `16` verified pairs):** Across iconic pairs (*Fullmetal Alchemist*, *Hunter x Hunter*, *Fruits Basket*, *Spice and Wolf*, *Rurouni Kenshin*, *Ranma ½*, *LoGH*, *Trigun*, *Dororo*, *Kanon*, *Hellsing*, *Evangelion*, *Kino's Journey*, *Dragon Quest: Dai*, *Devilman*, *Berserk*), `MAL` favors remakes (`+0.0906`, `56.2%` wins) whereas `Honest CQI` stays neutral (**`−0.0359 [−0.3449, +0.2840]`**, `50.0%` wins; mean `E−W` shift **`−0.2087`**).
+- **`rev_adj` Age Curve (`rev_adj_age_curve.json`):** Pinpointed the exact `sort=newest` drift window: **`3–5y (2022–2024)`** significantly hurts East consensus (**`Δρ = −0.0176 [−0.0328, −0.0036]*`**, `n=280`), crossing positive at **`6–10y (2017–2021)`** (`+0.0018`, `n=472`).
+- **Reading `web_novel` Ceiling (`reading_web_novel_ceiling.json`):** Confirmed `84` web novels (`75` Bangumi, `0` AniList, `71` ABSA) and `0` locally cached reviews across all `147` `Reading no_absa` entries.
+- **Chart `31` & Pure SSR Lab Panel:** Published `docs/release_v140/31_v176_sequel_remake_and_rev_age.png` (visually verified) and mounted `V176SciencePanel.astro` on `/lab/#v176-audits`.
+
+### Product, Winter 2027 Readiness & Refactoring
+- **Browser-Local MAL XML Shelf Audit (`src/utils/malShelfAudit.js`, `WatchlistDrawer.svelte`):** Displays East−West taste lean, `You − CQI`, top `rev_adj` impacts on watched titles, and genre-matched unwatched gems with zero server upload.
+- **Unified `rev_adj: ON/OFF` & Era Context:** Added `rev_adj` toggles to `CompareModal.svelte` and `VersusArena.svelte` (`/versus/`), plus a contextual decade-equivalent MAL badge (`src/utils/eraEquivalent.js`) on `/anime/[id]/` linking to `/story/#era-translator-title`.
+- **Winter 2027 Pre-Flight (`2027-01-08` auto-switch):** Ran isolated dry-run verification confirming all `5` frozen SHA-256 baselines stay untouched and surfaced `v3_shadow` alongside `t0` (`12/12` overlap) on `/winter-2027/`.
+- **Refactoring & API v1:** Extracted `src/utils/duckDbPresets.js` (`DuckDbSandbox.svelte`: `639 → ~390` lines) and `scripts/candidate_pool_queries.py` (`fetch_and_build_candidate_pools.py`: `703 → ~590` lines). Mirrored all `4` new reports in `astro.config.mjs` (`/api/v1/` & OpenAPI), `build_open_dataset_bundle.py` (`64` resources), and `check_docs_consistency.py`. Expanded `tests/test_browser_e2e.py` to cover `/story/`, `/ru/story/`, `/?rev=0`, `/lab/#v176-audits`, `/winter-2027/` `v3_shadow`, and `/versus/` `rev_adj`.
+
 ## [v1.75.0] — 2027-01-02 (Wikidata Bangumi +73, Controlled Audits, /story/ Essay, MCP Audit, Chart 30 & Ext v2.26.0)
 
 ### Cross-ID Coverage & Ceiling Audits

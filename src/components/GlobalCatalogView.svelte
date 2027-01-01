@@ -562,7 +562,7 @@
         aria-pressed={!includeRevAdj}
         onclick={() => (includeRevAdj = !includeRevAdj)}
         class="rounded-lg border px-2.5 py-1 text-xs font-semibold cursor-pointer {!includeRevAdj ? 'border-amber-500 bg-amber-600/25 text-amber-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
-        title={lang === 'en' ? 'Toggle review score adjustment (rev_adj). Off removes sort=newest review drift (2020s Δρ = -0.0088 vs East).' : 'Переключить поправку на рецензии (rev_adj). Выкл. убирает дрейф sort=newest (в 2020-х Δρ = -0.0088 к Востоку).'}
+        title={lang === 'en' ? 'Toggle review score adjustment (rev_adj). Off removes sort=newest review drift (2020s Δρ = -0.0087 vs East).' : 'Переключить поправку на рецензии (rev_adj). Выкл. убирает дрейф sort=newest (в 2020-х Δρ = -0.0087 к Востоку).'}
       >
         {includeRevAdj ? (lang === 'en' ? 'rev_adj: ON' : 'rev_adj: ВКЛ') : (lang === 'en' ? 'rev_adj: OFF' : 'rev_adj: ВЫКЛ')}
       </button>

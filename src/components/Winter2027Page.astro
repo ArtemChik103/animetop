@@ -11,6 +11,8 @@ import springEval from '../../public/data/spring_2027_eval_report.json';
 import springAudit from '../../public/data/spring_2027_audit.json';
 import summerEval from '../../public/data/summer_2027_eval_report.json';
 import adaptT0 from '../../public/data/adaptation_2027_predictions_t0.json';
+import adaptV3 from '../../public/data/adaptation_2027_predictions_v3_shadow.json';
+const v3ByMal = new Map((adaptV3.items || []).map((r: any) => [String(r.mal_id), r]));
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -188,18 +190,27 @@ const statusLabel = (st: string) => {
         </span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-        {(adaptT0.items || []).slice(0, 8).map((row: any) => (
-          <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2">
-            <div class="min-w-0">
-              <div class="font-semibold text-white truncate">{row.anime_en}</div>
-              <div class="text-[10px] text-slate-400 font-mono truncate">{row.season} · {row.studio || '—'} · Src {Number(row.source_cqi).toFixed(2)}</div>
+        {(adaptT0.items || []).slice(0, 12).map((row: any) => {
+          const v3 = v3ByMal.get(String(row.mal_id));
+          return (
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2">
+              <div class="min-w-0">
+                <div class="font-semibold text-white truncate">{row.anime_en}</div>
+                <div class="text-[10px] text-slate-400 font-mono truncate">{row.season} · {row.studio || '—'} · Src {Number(row.source_cqi).toFixed(2)}</div>
+              </div>
+              <div class="text-right font-mono shrink-0">
+                <div class="font-bold text-purple-300">
+                  t0 {Number(row.predicted_anime_cqi).toFixed(2)}
+                  {v3 && <span class="text-cyan-300 text-[10px] ml-1.5">v3 {Number(v3.v3_predicted_anime_cqi).toFixed(2)}</span>}
+                </div>
+                <div class="text-[10px] text-slate-400">
+                  Δ {Number(row.predicted_delta_vs_source) >= 0 ? '+' : ''}{Number(row.predicted_delta_vs_source).toFixed(2)}
+                  {v3 && <span class="text-slate-400 ml-1">({Number(v3.diff_v3_minus_t0) >= 0 ? '+' : ''}{Number(v3.diff_v3_minus_t0).toFixed(2)})</span>}
+                </div>
+              </div>
             </div>
-            <div class="text-right font-mono shrink-0">
-              <div class="font-bold text-purple-300">{Number(row.predicted_anime_cqi).toFixed(2)}</div>
-              <div class="text-[10px] text-slate-400">Δ {Number(row.predicted_delta_vs_source) >= 0 ? '+' : ''}{Number(row.predicted_delta_vs_source).toFixed(2)}</div>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   </main>

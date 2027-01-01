@@ -1,6 +1,6 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **204** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **207** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
 ## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (105)
 
@@ -171,7 +171,7 @@ Auto-generated index of **204** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (50)
+## Build, Packaging, Export & Utilities (53)
 
 | Script | Purpose |
 | --- | --- |
@@ -206,6 +206,9 @@ Auto-generated index of **204** top-level Python scripts. Regenerate with `pytho
 | `build_v174_impact_report.py` | Build paired before-vs-after audit impact report for v1.74.0. |
 | `build_v175_audit_impact.py` | Build public/data/v175_audit_impact_report.json comparing git HEAD (v1.74.0) |
 | `build_v175_chart30.py` | Build Chart 30: Controlled 5D ABSA Drivers & rev_adj 2020s Trade-Off (v1.75.0). |
+| `build_v176_audits.py` | Build v1.76.0 controlled scientific audits (100% local, zero scraping, zero formula mutation): |
+| `build_v176_chart31.py` | Build Chart 31: Controlled Sequel Decay, Remake Audit & rev_adj Age Curve (v1.76.0). |
+| `candidate_pool_queries.py` | AniList GraphQL query strings and retry helper extracted from fetch_and_build_candidate_pools.py. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |
 | `extend_all_time_pool.py` | Extends data/candidates/candidates_all_time.json beyond 410 entries (toward 550+ verified |

@@ -3,6 +3,7 @@
   import { computeTasteExtra, computeBacklogAdvice, buildFullBackupPayload, applyFullBackupPayload } from '../utils/watchlistActions.js';
   import { downloadPlanToWatchXml, downloadTasteCardPng, downloadBacklogCardPng } from '../utils/exportCard.js';
   import { encodeTasteHash, decodeTasteHash, computeTasteCompatibility } from '../utils/tasteShare.js';
+  import { computeMalShelfAudit } from '../utils/malShelfAudit.js';
   import { tr } from '../utils/i18n.js';
 
   let {
@@ -55,6 +56,7 @@
   let analysisPool = $derived(globalCatalog?.length > animeList.length ? globalCatalog : animeList);
   let entryCount = $derived(Object.keys(watchlist?.entries || {}).length);
   let stats = $derived.by(() => computePresetAlignment(analysisPool, watchlist?.entries || {}));
+  let shelfAudit = $derived.by(() => computeMalShelfAudit(analysisPool, watchlist?.entries || {}, 5));
   let fiveDimRecs = $derived.by(() => computeFiveDimRecommendations(analysisPool, watchlist?.entries || {}, 8));
   let tasteExtra = $derived.by(() => computeTasteExtra(analysisPool, watchlist?.entries || {}, lang));
   const DIM_LABELS = $derived(
@@ -342,6 +344,54 @@
       {/if}
 
       <!-- Preset Alignment -->
+      {#if shelfAudit}
+        <div class="rounded-xl border border-cyan-800/60 bg-cyan-950/20 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">
+              {isEn ? 'Local Shelf Audit (MAL XML)' : 'Локальный аудит полки (MAL XML)'}
+            </div>
+            <span class="rounded-full bg-slate-900 border border-slate-700 px-2 py-0.5 text-[10px] font-mono text-slate-200">
+              {shelfAudit.leanKey === 'east'
+                ? (isEn ? 'East-leaning' : 'Крен к Востоку')
+                : shelfAudit.leanKey === 'west'
+                  ? (isEn ? 'West-leaning' : 'Крен к Западу')
+                  : shelfAudit.leanKey === 'balanced'
+                    ? (isEn ? 'Balanced' : 'Баланс')
+                    : (isEn ? 'No E−W data' : 'Нет E−W данных')}
+              {#if shelfAudit.avgEw != null}
+                · {shelfAudit.avgEw >= 0 ? '+' : ''}{shelfAudit.avgEw.toFixed(2)}
+              {/if}
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-3 text-[11px] font-mono text-slate-300">
+            <span>{isEn ? 'Watched:' : 'Просмотрено:'} <strong class="text-white">{shelfAudit.watchedCount}</strong></span>
+            {#if shelfAudit.meanUserDelta != null}
+              <span>{isEn ? 'You − CQI:' : 'Вы − CQI:'} <strong class={shelfAudit.meanUserDelta >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{shelfAudit.meanUserDelta >= 0 ? '+' : ''}{shelfAudit.meanUserDelta.toFixed(2)}</strong></span>
+            {/if}
+            {#if shelfAudit.topGenres.length > 0}
+              <span class="font-sans text-slate-400">{shelfAudit.topGenres.join(' · ')}</span>
+            {/if}
+          </div>
+          {#if shelfAudit.revImpacts.length > 0}
+            <div class="space-y-1 pt-1 border-t border-slate-800/70">
+              <div class="text-[10px] font-semibold uppercase text-slate-400">{isEn ? 'Biggest rev_adj shifts on your list' : 'Главные сдвиги rev_adj на вашей полке'}</div>
+              {#each shelfAudit.revImpacts as ri (ri.mal_id)}
+                <button
+                  type="button"
+                  onclick={() => { onSelectAnime(ri.raw); onClose(); }}
+                  class="w-full flex items-center justify-between gap-2 text-[11px] rounded-lg px-2 py-1 hover:bg-slate-800/70 text-left cursor-pointer"
+                >
+                  <span class="truncate text-slate-200">{ri.en}</span>
+                  <span class="font-mono shrink-0 {ri.rev_adj >= 0 ? 'text-emerald-300' : 'text-amber-300'}">
+                    {ri.rev_adj >= 0 ? '+' : ''}{ri.rev_adj.toFixed(2)} ({ri.cqi_no_rev_adj.toFixed(2)} → {ri.cqi_rank.toFixed(2)})
+                  </span>
+                </button>
+              {/each}
+            </div>
+          {/if}
+        </div>
+      {/if}
+
       {#if stats.alignments.length > 0}
         <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-2.5">
           <div class="flex items-center justify-between">

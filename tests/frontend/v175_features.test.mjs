@@ -87,7 +87,7 @@ test('main dashboard rev_adj toggle, EraScoreTranslator, DuckDB presets, and ext
   const story = fs.readFileSync('src/components/StoryPage.astro', 'utf-8');
   assert.match(story, /EraScoreTranslator/);
 
-  const duck = fs.readFileSync('src/components/DuckDbSandbox.svelte', 'utf-8');
+  const duck = fs.readFileSync('src/components/DuckDbSandbox.svelte', 'utf-8') + '\n' + fs.readFileSync('src/utils/duckDbPresets.js', 'utf-8');
   assert.match(duck, /id: 'mnar_bounds'/);
   assert.match(duck, /id: 'rev_adj_2020s_drag'/);
 

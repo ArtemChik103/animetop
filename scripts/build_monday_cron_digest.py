@@ -67,7 +67,9 @@ def main() -> None:
             "risers_count": len(risers),
             "fallers_count": len(fallers),
             "reading_total": int(reading_mf.get("total_titles") or reading_mf.get("total") or 0),
-            "reading_multi_platform": int(reading_mf.get("multi_platform_count") or 0),
+            "reading_multi_platform": int(
+                reading_mf.get("multi_platform_titles") or reading_mf.get("multi_platform_count") or 0
+            ),
         },
         "winter_2027": {
             "status": winter_eval.get("status", "pending_airing"),

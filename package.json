@@ -1,7 +1,7 @@
 {
   "name": "animetop",
-  "version": "1.75.0",
-  "description": "MyAnimeList Season Audit & Honest CQI v1.75.0 Ranking System (Wikidata Bangumi +73, controlled ABSA/MNAR audits, rev_adj 2020s toggle & ablation, /story/ + Era Translator, CLI/MCP audit, Ext v2.26.0, chart 30)",
+  "version": "1.76.0",
+  "description": "MyAnimeList Season Audit & Honest CQI v1.76.0 Ranking System (CI/digest fixes, Svelte no-undef guard, controlled sequel/remake/rev-age audits + chart 31, browser MAL XML audit, Versus rev_adj, Winter 2027 v3_shadow)",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +12,7 @@
     "build:all": "python scripts/build_all_collections.py && python scripts/export_dataset_tables.py && astro build",
     "build:collections": "python scripts/build_all_collections.py",
     "astro:build": "astro build",
-    "check": "astro check && tsc --noEmit && svelte-check --tsconfig ./tsconfig.svelte.json --threshold error",
+    "check": "astro check && tsc --noEmit && svelte-check --tsconfig ./tsconfig.svelte.json --threshold error && node scripts/check_svelte_undefs.mjs",
     "typecheck": "tsc --noEmit",
     "test:frontend": "node --test tests/frontend/*.test.mjs",
     "preview": "astro preview --host 127.0.0.1 --port 4321",

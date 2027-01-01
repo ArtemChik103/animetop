@@ -6,6 +6,13 @@
 
   let { animeList = [], globalCatalog = [], compareIds = [], lang = 'en', onChangeCompare = null, onClose = null, onShareCompare = null } = $props();
   const isEn = $derived(lang === 'en');
+  let includeRevAdj = $state(true);
+  const effScore = (item, key = 'cqi_rank') => {
+    const base = Number(item?.[key] ?? item?.cqi ?? 0);
+    if (includeRevAdj) return base;
+    const ra = Number(item?.rev_adj ?? 0);
+    return Number.isFinite(ra) ? Math.max(1, Math.min(10, base - ra)) : base;
+  };
 
   let poolList = $derived(globalCatalog?.length > animeList.length ? globalCatalog : animeList);
   let animeA = $derived(poolList.find(a => String(a.id) === String(compareIds[0])) || animeList[0] || poolList[0]);
@@ -103,6 +110,16 @@
       <div class="text-center mb-6 pr-8 sm:pr-0">
         <h2 class="text-xl sm:text-2xl font-black text-white">{tr(lang, 'compareTitle')}</h2>
         <p class="text-xs text-slate-400 mt-1">{tr(lang, 'compareSubtitle')}</p>
+        <div class="mt-2.5">
+          <button
+            type="button"
+            aria-pressed={!includeRevAdj}
+            onclick={() => (includeRevAdj = !includeRevAdj)}
+            class="rounded-lg border px-2.5 py-1 text-[11px] font-mono font-semibold transition cursor-pointer {!includeRevAdj ? 'border-amber-500/70 bg-amber-500/20 text-amber-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'}"
+          >
+            {includeRevAdj ? 'rev_adj: ON' : 'rev_adj: OFF'}
+          </button>
+        </div>
       </div>
 
       <!-- Side-by-side Header with quick selectors -->
@@ -160,14 +177,14 @@
       <div class="mt-5 space-y-2.5">
         <!-- Honest CQI -->
         <div class="grid grid-cols-5 items-center rounded-xl bg-slate-950/60 p-3 border border-slate-800">
-          <div class="col-span-2 text-left font-mono text-base font-black {getWinner(animeA.cqi, animeB.cqi, true) === 1 ? 'text-emerald-400' : 'text-slate-300'}">
-            {animeA.cqi?.toFixed(2)}
+          <div class="col-span-2 text-left font-mono text-base font-black {getWinner(effScore(animeA, 'cqi'), effScore(animeB, 'cqi'), true) === 1 ? 'text-emerald-400' : 'text-slate-300'}">
+            {effScore(animeA, 'cqi').toFixed(2)}
           </div>
           <div class="col-span-1 text-center text-xs font-bold uppercase tracking-wider text-slate-400">
-            Прогноз Honest CQI
+            {includeRevAdj ? 'Honest CQI' : 'CQI (no rev)'}
           </div>
-          <div class="col-span-2 text-right font-mono text-base font-black {getWinner(animeA.cqi, animeB.cqi, true) === 2 ? 'text-emerald-400' : 'text-slate-300'}">
-            {animeB.cqi?.toFixed(2)}
+          <div class="col-span-2 text-right font-mono text-base font-black {getWinner(effScore(animeA, 'cqi'), effScore(animeB, 'cqi'), true) === 2 ? 'text-emerald-400' : 'text-slate-300'}">
+            {effScore(animeB, 'cqi').toFixed(2)}
           </div>
         </div>
 
@@ -212,20 +229,20 @@
 
         <!-- Temporal Rank Score & Age -->
         <div class="grid grid-cols-5 items-center rounded-xl bg-slate-950/60 p-3 border border-slate-800">
-          <div class="col-span-2 text-left font-mono font-bold {getWinner(animeA.cqi_rank ?? animeA.cqi, animeB.cqi_rank ?? animeB.cqi, true) === 1 ? 'text-emerald-400' : 'text-slate-300'}">
-            {(animeA.cqi_rank ?? animeA.cqi)?.toFixed(2)}
+          <div class="col-span-2 text-left font-mono font-bold {getWinner(effScore(animeA), effScore(animeB), true) === 1 ? 'text-emerald-400' : 'text-slate-300'}">
+            {effScore(animeA).toFixed(2)}
             {#if animeA.age_months != null}
               <span class="text-[10px] text-slate-500 font-normal">({animeA.age_months.toFixed(0)} м.)</span>
             {/if}
           </div>
           <div class="col-span-1 text-center text-xs font-semibold text-slate-400">
-            Ранг CQI
+            {isEn ? 'CQI Rank' : 'Ранг CQI'}
           </div>
-          <div class="col-span-2 text-right font-mono font-bold {getWinner(animeA.cqi_rank ?? animeA.cqi, animeB.cqi_rank ?? animeB.cqi, true) === 2 ? 'text-emerald-400' : 'text-slate-300'}">
+          <div class="col-span-2 text-right font-mono font-bold {getWinner(effScore(animeA), effScore(animeB), true) === 2 ? 'text-emerald-400' : 'text-slate-300'}">
             {#if animeB.age_months != null}
               <span class="text-[10px] text-slate-500 font-normal">({animeB.age_months.toFixed(0)} м.)</span>
             {/if}
-            {(animeB.cqi_rank ?? animeB.cqi)?.toFixed(2)}
+            {effScore(animeB).toFixed(2)}
           </div>
         </div>
 

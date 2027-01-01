@@ -384,6 +384,23 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
         page.locator("#conformal-audit").wait_for(state="visible", timeout=5000)
         page.goto(f"{static_site_url}winter-2027/", wait_until="networkidle")
         page.locator("#spring-2027-t0").wait_for(state="visible", timeout=5000)
+        assert "v3 " in page.locator("#adaptation-2027-t0").inner_text()
+
+        # v1.75/v1.76 Story essay, EraScoreTranslator, rev_adj ?rev=0, Controlled & v1.76 Lab audits
+        page.goto(f"{static_site_url}story/", wait_until="networkidle")
+        page.locator("#era-score-slider").wait_for(state="visible", timeout=5000)
+        page.locator("#era-score-slider").fill("9")
+        page.locator("#era-score-slider").dispatch_event("input")
+        page.goto(f"{static_site_url}ru/story/", wait_until="networkidle")
+        assert "Переводчик оценок между эпохами" in page.locator("body").inner_text()
+        page.goto(f"{static_site_url}?rev=0", wait_until="networkidle")
+        assert page.get_by_role("button", name="rev_adj: OFF").get_attribute("aria-pressed") == "true"
+        page.goto(f"{static_site_url}lab/#v176-audits", wait_until="networkidle")
+        page.locator("#controlled-audits").wait_for(state="visible", timeout=5000)
+        page.locator("#v176-audits").wait_for(state="visible", timeout=5000)
+        page.goto(f"{static_site_url}versus/?a=820&b=5114", wait_until="networkidle")
+        page.get_by_role("button", name="rev_adj: ON").click()
+        assert page.get_by_role("button", name="rev_adj: OFF").get_attribute("aria-pressed") == "true"
 
         browser.close()
 
