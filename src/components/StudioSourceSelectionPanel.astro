@@ -1,0 +1,88 @@
+---
+import ssb from '../../public/data/studio_source_selection_bias.json';
+
+interface Props {
+  lang?: 'ru' | 'en';
+  basePrefix?: string;
+}
+
+const { lang = 'en', basePrefix = '' } = Astro.props;
+const isEn = lang === 'en';
+const ols = ssb.ols_delta_on_source;
+const topStudios = (ssb.studios || []).slice(0, 6);
+const botStudios = (ssb.studios || []).slice(-4);
+const shownStudios = [...topStudios, ...botStudios];
+---
+
+<section class="space-y-4">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <p class="text-xs text-slate-300 max-w-3xl">
+      {isEn
+        ? `Across ${ssb.franchise_dedup_pairs} franchise-deduplicated Reading → Anime pairs, source quality predicts anime quality (ρ=${ols.spearman_source_vs_anime}), while OLS slope of Δ on source_cqi is ${ols.slope} (R²=${ols.r2}, ρ=${ols.spearman_source_vs_delta}) — flat across all 4 source quartiles.`
+        : `На ${ssb.franchise_dedup_pairs} дедуплицированных парах «первоисточник → аниме» качество источника предсказывает аниме (ρ=${ols.spearman_source_vs_anime}), но наклон OLS Δ по source_cqi равен ${ols.slope} (R²=${ols.r2}, ρ=${ols.spearman_source_vs_delta}) — разрыв стабилен во всех 4 квартилях.`}
+    </p>
+    <a
+      href={`${basePrefix}/api/v1/studio-source-selection-bias.json`}
+      class="inline-flex items-center rounded-xl border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1.5 text-[11px] font-mono font-semibold text-cyan-300 transition"
+    >
+      JSON ↗
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/60">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+            <th class="py-2 px-3">{isEn ? 'Source Quartile' : 'Квартиль источника'}</th>
+            <th class="py-2 px-3 text-right">n</th>
+            <th class="py-2 px-3 text-right">src CQI</th>
+            <th class="py-2 px-3 text-right">Δ (95% CI)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70 font-mono">
+          {(ssb.source_quartiles || []).map((q: any) => (
+            <tr class="hover:bg-slate-900/60 transition">
+              <td class="py-2 px-3 font-sans font-bold text-white">{q.quartile}</td>
+              <td class="py-2 px-3 text-right text-slate-300">{q.n}</td>
+              <td class="py-2 px-3 text-right text-cyan-300">{Number(q.mean_source_cqi).toFixed(3)}</td>
+              <td class="py-2 px-3 text-right text-rose-300 font-bold">
+                {q.mean_delta_cqi >= 0 ? '+' : ''}{Number(q.mean_delta_cqi).toFixed(3)}
+                <span class="block text-[9px] text-slate-400 font-normal">
+                  [{Number(q.delta_ci95[0]).toFixed(3)}, {Number(q.delta_ci95[1]).toFixed(3)}]
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/60">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+            <th class="py-2 px-3">{isEn ? 'Studio (n≥4 IP)' : 'Студия (n≥4 IP)'}</th>
+            <th class="py-2 px-3 text-right">n</th>
+            <th class="py-2 px-3 text-right">Sel.</th>
+            <th class="py-2 px-3 text-right">{isEn ? 'Adj. Lift' : 'Чист. лифт'}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70 font-mono">
+          {shownStudios.map((s: any) => (
+            <tr class="hover:bg-slate-900/60 transition">
+              <td class="py-2 px-3 font-sans font-semibold text-white">{s.studio}</td>
+              <td class="py-2 px-3 text-right text-slate-300">{s.n_franchises}</td>
+              <td class={`py-2 px-3 text-right ${s.selection_bias >= 0 ? 'text-cyan-300' : 'text-slate-400'}`}>
+                {s.selection_bias >= 0 ? '+' : ''}{Number(s.selection_bias).toFixed(2)}
+              </td>
+              <td class={`py-2 px-3 text-right font-bold ${s.selection_adjusted_lift >= 0 ? 'text-emerald-400' : 'text-rose-300'}`}>
+                {s.selection_adjusted_lift >= 0 ? '+' : ''}{Number(s.selection_adjusted_lift).toFixed(3)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

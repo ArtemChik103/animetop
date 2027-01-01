@@ -140,7 +140,7 @@ def main() -> None:
     }
     tmp = OUT_PATH + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, OUT_PATH)
     print(f"[OK] 2026 Retro report: {len(slim_yr)} titles, avg CQI={avg_yr_cqi} vs MAL={avg_yr_mal}, seasons={len(seasons_out)} -> {OUT_PATH}")
 

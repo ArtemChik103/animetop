@@ -139,6 +139,33 @@ WHERE year >= 2020 AND members >= 25000 AND z_east IS NOT NULL AND z_west IS NOT
 ORDER BY (ABS(z_east - z_west) * (1 + absa_disagreement)) DESC
 LIMIT 15;`,
     },
+    {
+      id: 'pre2000_classic_gaps',
+      labelRu: 'Классика <2000 без восточных платформ',
+      labelEn: 'Pre-2000 Classics w/ Gaps',
+      sql: `SELECT title_en, year, ROUND(cqi_rank, 3) AS cqi, ROUND(mal_score, 2) AS mal,
+       observed_platforms
+FROM anime
+WHERE year < 2000 AND (LENGTH(observed_platforms) - LENGTH(REPLACE(observed_platforms, '|', '')) + 1) < 5
+ORDER BY cqi_rank DESC
+LIMIT 20;`,
+    },
+    {
+      id: 'studio_adaptation_pairs',
+      labelRu: 'Лифт экранизаций по студиям',
+      labelEn: 'Adaptation Lift by Studio',
+      sql: `SELECT a.studio, COUNT(*) AS n_pairs,
+       ROUND(AVG(r.cqi_rank), 3) AS avg_src_cqi,
+       ROUND(AVG(a.cqi_rank), 3) AS avg_anime_cqi,
+       ROUND(AVG(a.cqi_rank - r.cqi_rank), 3) AS avg_delta
+FROM reading r
+JOIN anime a ON CAST(r.anime_mal_id AS VARCHAR) = CAST(a.mal_id AS VARCHAR)
+WHERE r.anime_mal_id IS NOT NULL AND a.studio != 'Unknown'
+GROUP BY a.studio
+HAVING COUNT(*) >= 4
+ORDER BY avg_delta DESC
+LIMIT 20;`,
+    },
   ];
 
   let status = $state('idle'); // 'idle' | 'loading' | 'ready' | 'error'

@@ -342,7 +342,7 @@ def main() -> None:
         ),
         "pairs": pairs,
     }
-    OUT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    OUT_PATH.write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"[DONE] within-title n={len(pairs)}, shift={mean_shift} {report['ci95_shift']}, rho_vs_mal={report['spearman_bgm_vs_mal_al_absa']}, rho_vs_bgm={report['spearman_bgm_absa_vs_bgm_score']}, oof_mae={report['oof_mae']}, rec={report['recommendation']}", flush=True)
 
 

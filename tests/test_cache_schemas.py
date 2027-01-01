@@ -79,3 +79,25 @@ def test_reading_bangumi_cache_no_shared_bgm_ids() -> None:
         bid = int(ent["bgm_id"])
         assert bid not in seen_bids, f"Duplicate Reading bgm_id {bid}: {seen_bids[bid]} vs {aid}"
         seen_bids[bid] = str(aid)
+
+
+def test_bangumi_year_mismatch_guard() -> None:
+    """Prevent silent season/OVA year mismatches in data/bangumi_cache.json (exempt known long-running broadcasts)."""
+    bgm = _load("bangumi_cache.json")
+    cat = json.loads((DATA_DIR.parent / "public" / "data" / "catalog_index.json").read_text(encoding="utf-8"))
+    exempt = {"966", "8687", "53876", "51836", "59953", "1951", "365"}
+    bad = []
+    for x in cat:
+        mid = str(x.get("mal_id") or "")
+        if mid in exempt or mid not in bgm:
+            continue
+        v = bgm[mid]
+        if not isinstance(v, dict) or not v.get("bangumi_id"):
+            continue
+        ds = str(v.get("date") or "")
+        cy = int(x.get("year") or 0)
+        if len(ds) >= 4 and ds[:4].isdigit() and cy > 0:
+            by = int(ds[:4])
+            if abs(by - cy) >= 2:
+                bad.append((mid, x.get("en"), cy, by, v.get("bangumi_id")))
+    assert not bad, f"Unexpected Bangumi |year_diff|>=2 mismatches: {bad}"

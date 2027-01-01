@@ -60,6 +60,8 @@ ARTIFACTS = [
     ("v169_audit_impact_report.json", "Paired before-vs-after impact of v1.69.0 Filmarks 2000-2019 obs=4, Bangumi JP, and classic ABSA"),
     ("studio_source_selection_bias.json", "2000x bootstrap studio source-selection bias vs execution lift audit across deduplicated IP pairs"),
     ("v170_audit_impact_report.json", "Paired before-vs-after impact of v1.70.0 1M->2M ABSA closure, pre-2000 East obs=4, and source-selection audit"),
+    ("genre_adaptation_matrix.json", "2000x bootstrap Reading->Anime adaptation delta matrix by anime genre and source medium"),
+    ("v171_audit_impact_report.json", "Paired before-vs-after impact of v1.71.0 Bangumi mismatch repairs, blockbuster recovery, and 0M ABSA sweep"),
 ]
 
 
