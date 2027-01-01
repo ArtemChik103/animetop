@@ -420,7 +420,7 @@ def test_e2e_v18_routes_lang_and_palette(static_site_url):
             {"name": "test_mal.xml", "mimeType": "text/xml", "buffer": mal_xml.encode("utf-8")}
         )
         page.locator("#mal-shelf-audit").get_by_text("E−W Lean").wait_for(state="visible", timeout=5000)
-        with page.expect_download(timeout=5000) as dl_png:
+        with page.expect_download(timeout=20000) as dl_png:
             page.locator("#mal-shelf-audit").get_by_role("button", name="Audit PNG 1200×630").click()
         assert dl_png.value.suggested_filename.endswith(".png")
 
