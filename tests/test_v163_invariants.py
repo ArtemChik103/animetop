@@ -45,4 +45,4 @@ def test_v163_workflow_sync_and_compact_filmarks_writer() -> None:
     assert 'separators=(",", ":")' in fm_src
 
     dc = (ROOT / "docs" / "DATASET_CARD.md").read_text(encoding="utf-8")
-    assert re.search(r"1\.6[2-9]\.", dc)
+    assert re.search(r"1\.(6[2-9]|[7-9]\d)\.", dc)

@@ -32,7 +32,7 @@ def _write_json(name: str, payload: Any) -> None:
     out_p = os.path.join(PUB_DIR, name)
     tmp = out_p + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, out_p)
 
 

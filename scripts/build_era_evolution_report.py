@@ -88,7 +88,7 @@ def main() -> None:
     }
     tmp = OUT_PATH + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, OUT_PATH)
     print(f"[OK] Era evolution report ({payload['span_min']}–{payload['span_max']}, {len(years)} years, {len(buckets)} 5y buckets) -> {OUT_PATH}")
 

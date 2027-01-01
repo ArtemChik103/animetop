@@ -265,7 +265,7 @@ def main() -> None:
         "top_declining_franchises": top_decliners,
         "longest_franchises": deepest,
     }
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"[OK] Franchise Sequel Decay: {valid_franchises} franchises, {total_paired_sequels} paired sequels")
     print(f"  Overall: dCQI={ov_dc:+.3f} (ex-disc={ov_dcx:+.3f}, mean_disc={out['overall_paired']['mean_funnel_discount']:.3f}) | dMAL={ov_dm:+.3f} | dBias={ov_db:+.3f}")
     for r in step_rows:

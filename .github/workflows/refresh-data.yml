@@ -144,6 +144,7 @@ jobs:
           python scripts/build_year_2026_post_audit_diff.py || true
           python scripts/build_missing_platform_bias_report.py || true
           python scripts/build_classic_gap_and_rev_sensitivity.py || true
+          python scripts/build_studio_source_selection_bias.py || true
           python scripts/build_decade_inflation_report.py || true
           python scripts/build_reading_vs_anime_inflation.py || true
           python scripts/build_studio_genre_specialization.py || true

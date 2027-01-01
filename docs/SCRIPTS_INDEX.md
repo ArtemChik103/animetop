@@ -1,8 +1,8 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **177** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **182** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
-## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (98)
+## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (99)
 
 | Script | Purpose |
 | --- | --- |
@@ -48,6 +48,7 @@ Auto-generated index of **177** top-level Python scripts. Regenerate with `pytho
 | `build_staff_search.py` | Builds a compact public/data/staff_search.json index for the global Ctrl+K Command Palette |
 | `build_studio_adaptation_index.py` | Build Studio & Director Adaptation Index (`public/data/studio_adaptation_index.json`). |
 | `build_studio_genre_specialization.py` | Studio × Genre Specialization Index (Empirical Bayes shrunk uplift vs global genre mean). |
+| `build_studio_source_selection_bias.py` | Studio Source-Selection Bias Audit (`public/data/studio_source_selection_bias.json`). |
 | `build_userscript.py` | Single-source-of-truth generator: builds extension/animetop-honest-cqi.user.js |
 | `build_v127_science_reports.py` | Generate v1.27.0 scientific & analytics datasets: |
 | `build_winter_2027_v2.py` | Build a calibrated Winter 2027 v2 pre-season expectation forecast alongside the |
@@ -163,7 +164,7 @@ Auto-generated index of **177** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (31)
+## Build, Packaging, Export & Utilities (35)
 
 | Script | Purpose |
 | --- | --- |
@@ -182,6 +183,8 @@ Auto-generated index of **177** top-level Python scripts. Regenerate with `pytho
 | `build_v168_impact_report.py` | Build paired before-vs-after audit impact report for v1.68.0. |
 | `build_v169_chart24.py` | Generate Chart 24 (`docs/release_v140/24_v169_rev_sensitivity_and_classic_gaps.png`): |
 | `build_v169_impact_report.py` | Build paired before-vs-after audit impact report for v1.69.0. |
+| `build_v170_chart25.py` | Generate Chart 25 (`docs/release_v140/25_v170_studio_source_selection.png`): |
+| `build_v170_impact_report.py` | Build paired before-vs-after audit impact report for v1.70.0. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |
 | `extend_all_time_pool.py` | Extends data/candidates/candidates_all_time.json beyond 410 entries (toward 550+ verified |
@@ -193,8 +196,10 @@ Auto-generated index of **177** top-level Python scripts. Regenerate with `pytho
 | `prepare_fall_posters.py` | — |
 | `rebuild_and_sanitize_candidate_pools.py` | Full Candidate Pool Sanitizer and Backfill Engine for AnimeTop. |
 | `recover_absa_0m_v167.py` | Targeted blind 2-model ABSA recovery for v1.67.0: |
+| `recover_absa_1m_pairs.py` | Targeted blind 1M -> 2M ABSA pair closer for v1.70.0. |
 | `recover_reading_1m_absa.py` | Targeted recovery pass for Reading Edition entries where absa_active_models == 1 |
 | `refresh_fall_2026_metadata.py` | Polite AniList metadata refresher for the active Fall 2026 season (and 2026 carryovers). |
+| `release_charts_common.py` | Shared canvas and font helpers for AnimeTop release PNG charts. |
 | `resolve_all_posters.py` | — |
 | `resolve_missing_data_anilist.py` | Fetches authentic 2026 seasonal anime catalogs and resolves all missing posters |
 | `slim_unused_posters.py` | Reports (and optionally archives) unreferenced candidate poster JPGs in public/posters/. |

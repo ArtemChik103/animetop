@@ -6,24 +6,24 @@
     "standalone_vs_sequel_delta_cqi_minus_mal": {
       "n_a": 3181,
       "n_b": 657,
-      "mean_a": 0.3355,
-      "mean_b": -0.1655,
-      "diff": 0.501,
+      "mean_a": 0.3357,
+      "mean_b": -0.1643,
+      "diff": 0.5,
       "ci95": [
-        0.4784,
-        0.5236
+        0.4774,
+        0.5226
       ],
       "significant_95": true
     },
     "tv_vs_ona_delta_cqi_minus_mal": {
       "n_a": 2653,
       "n_b": 232,
-      "mean_a": 0.3028,
+      "mean_a": 0.3036,
       "mean_b": -0.0725,
-      "diff": 0.3753,
+      "diff": 0.376,
       "ci95": [
-        0.3264,
-        0.4246
+        0.3269,
+        0.4261
       ],
       "significant_95": true
     },
@@ -49,19 +49,19 @@
     },
     "within_franchise_sequel_d_cqi": {
       "n": 563,
-      "mean": -0.198,
+      "mean": -0.197,
       "ci95": [
-        -0.235,
+        -0.233,
         -0.165
       ],
       "source": "franchise_sequel_decay_report.json"
     },
     "within_franchise_sequel_d_cqi_ex_discount": {
       "n": 563,
-      "mean": -0.124,
+      "mean": -0.123,
       "ci95": [
-        -0.159,
-        -0.09
+        -0.158,
+        -0.088
       ],
       "source": "franchise_sequel_decay_report.json"
     },
@@ -69,27 +69,27 @@
       "n": 563,
       "mean": 0.082,
       "ci95": [
-        0.049,
-        0.114
+        0.05,
+        0.115
       ],
       "source": "franchise_sequel_decay_report.json"
     },
     "absa_animation_beta_on_ew_gap": {
-      "n": 1311,
-      "beta_std": -0.1484,
+      "n": 1315,
+      "beta_std": -0.1491,
       "ci95": [
-        -0.1862,
-        -0.1127
+        -0.1852,
+        -0.1169
       ],
       "significant_95": true,
       "source": "absa_impact_report.json"
     },
     "absa_animation_beta_on_delta_mal": {
       "n": 1420,
-      "beta_std": -0.0901,
+      "beta_std": -0.0904,
       "ci95": [
-        -0.1152,
-        -0.0629
+        -0.1135,
+        -0.0658
       ],
       "significant_95": true,
       "source": "absa_impact_report.json"

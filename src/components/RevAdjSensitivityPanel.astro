@@ -1,0 +1,124 @@
+---
+import rev from '../../public/data/rev_sensitivity_and_classic_gaps.json';
+
+interface Props {
+  lang?: 'ru' | 'en';
+  basePrefix?: string;
+}
+
+const { lang = 'en', basePrefix = '' } = Astro.props;
+const isEn = lang === 'en';
+const eraLabels: Record<string, string> = {
+  pre_2001: '<2001',
+  '2001_2009': '2001–2009',
+  '2010_2019': '2010–2019',
+  '2020_2026': '2020–2026',
+};
+const platCode: Record<string, string> = { bangumi: 'BGM', filmarks: 'FIL', anidb: 'ANI' };
+const eraKeys = ['pre_2001', '2001_2009', '2010_2019', '2020_2026'];
+const topMovers = (rev.top_rev_adj_movers || []).slice(0, 10);
+const topGaps = (rev.classic_pre2000_missing_top50 || []).slice(0, 10);
+---
+
+<section class="space-y-4">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <p class="text-xs text-slate-300 max-w-3xl">
+      {isEn
+        ? `Disabling review retention (rev_adj) keeps global rank correlation at ρ=${rev.overall.spearman_rho}, yet reshuffles ${rev.overall.top_k_churn_count}/100 (${rev.overall.top_k_churn_pct}%) titles inside the Top-100. Active |rev_adj|≥0.01 applies to ${rev.overall.active_rev_adj_pct}% (${rev.overall.active_rev_adj_n}/${rev.total_titles}).`
+        : `Отключение поправки отзывов (rev_adj) сохраняет глобальную корреляцию ρ=${rev.overall.spearman_rho}, но переставляет ${rev.overall.top_k_churn_count}/100 (${rev.overall.top_k_churn_pct}%) позиций в Топ-100. Поправка |rev_adj|≥0.01 активна у ${rev.overall.active_rev_adj_pct}% (${rev.overall.active_rev_adj_n}/${rev.total_titles}).`}
+    </p>
+    <a
+      href={`${basePrefix}/api/v1/rev-sensitivity-classic-gaps.json`}
+      class="inline-flex items-center rounded-xl border border-slate-700 bg-slate-950 hover:bg-slate-800 px-3 py-1.5 text-[11px] font-mono font-semibold text-cyan-300 transition"
+    >
+      JSON ↗
+    </a>
+  </div>
+
+  <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/60">
+    <table class="w-full text-left border-collapse text-xs">
+      <thead>
+        <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+          <th class="py-2 px-3">{isEn ? 'Era' : 'Эпоха'}</th>
+          <th class="py-2 px-3 text-right">n</th>
+          <th class="py-2 px-3 text-right">ρ(ON, OFF)</th>
+          <th class="py-2 px-3 text-right">{isEn ? 'Top-100 churn' : 'Ротация Топ-100'}</th>
+          <th class="py-2 px-3 text-right">{isEn ? 'Active ≥0.01' : 'Активных ≥0.01'}</th>
+          <th class="py-2 px-3 text-right">Mean |rev_adj|</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-800/70 font-mono">
+        {eraKeys.map((k) => {
+          const r = (rev.by_era as Record<string, any>)[k];
+          if (!r) return null;
+          return (
+            <tr class="hover:bg-slate-900/60 transition">
+              <td class="py-2 px-3 font-sans font-bold text-white">{eraLabels[k]}</td>
+              <td class="py-2 px-3 text-right text-slate-300">{r.n}</td>
+              <td class="py-2 px-3 text-right text-emerald-400">{Number(r.spearman_rho).toFixed(4)}</td>
+              <td class="py-2 px-3 text-right text-amber-300">{Number(r.top_k_churn_pct).toFixed(1)}%</td>
+              <td class="py-2 px-3 text-right text-cyan-300">{Number(r.active_rev_adj_pct).toFixed(1)}%</td>
+              <td class="py-2 px-3 text-right text-slate-300">{Number(r.mean_abs_rev_adj).toFixed(4)}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/60">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+            <th class="py-2 px-3">{isEn ? 'Top |rev_adj| Movers' : 'Макс. сдвиг |rev_adj|'}</th>
+            <th class="py-2 px-3 text-right">ON</th>
+            <th class="py-2 px-3 text-right">OFF</th>
+            <th class="py-2 px-3 text-right">rev_adj</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70 font-mono">
+          {topMovers.map((m: any) => (
+            <tr class="hover:bg-slate-900/60 transition">
+              <td class="py-2 px-3 font-sans text-slate-200 max-w-[200px] truncate">
+                <a href={`${basePrefix}/anime/${m.mal_id}/`} class="hover:text-cyan-300 transition">{m.en}</a>
+                <span class="text-[10px] text-slate-500 ml-1">({m.year})</span>
+              </td>
+              <td class="py-2 px-3 text-right text-emerald-400">{Number(m.cqi_on).toFixed(3)}</td>
+              <td class="py-2 px-3 text-right text-slate-400">{Number(m.cqi_off).toFixed(3)}</td>
+              <td class={`py-2 px-3 text-right font-bold ${m.rev_adj >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+                {m.rev_adj >= 0 ? '+' : ''}{Number(m.rev_adj).toFixed(3)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/60">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+            <th class="py-2 px-3">{isEn ? `Pre-2000 Classics w/ Gaps (${rev.classic_pre2000_missing_count})` : `Классика до 2000 с пропусками (${rev.classic_pre2000_missing_count})`}</th>
+            <th class="py-2 px-3 text-right">CQI</th>
+            <th class="py-2 px-3 text-right">{isEn ? 'Missing' : 'Нет на'}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70 font-mono">
+          {topGaps.map((g: any) => (
+            <tr class="hover:bg-slate-900/60 transition">
+              <td class="py-2 px-3 font-sans text-slate-200 max-w-[200px] truncate">
+                <a href={`${basePrefix}/anime/${g.mal_id}/`} class="hover:text-cyan-300 transition">{g.en}</a>
+                <span class="text-[10px] text-slate-500 ml-1">({g.year})</span>
+              </td>
+              <td class="py-2 px-3 text-right text-emerald-400">{Number(g.cqi_rank).toFixed(3)}</td>
+              <td class="py-2 px-3 text-right text-amber-300">
+                {(g.missing_platforms || []).map((p: string) => platCode[p] || p).join('/')}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

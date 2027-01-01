@@ -58,6 +58,8 @@ ARTIFACTS = [
     ("v168_audit_impact_report.json", "Paired before-vs-after impact of v1.68.0 Filmarks tail, Reading refresh, 0M ABSA, and bias audit"),
     ("rev_sensitivity_and_classic_gaps.json", "Review-retention (rev_adj) ON vs OFF sensitivity & Top-50 pre-2000 classics missing East platforms"),
     ("v169_audit_impact_report.json", "Paired before-vs-after impact of v1.69.0 Filmarks 2000-2019 obs=4, Bangumi JP, and classic ABSA"),
+    ("studio_source_selection_bias.json", "2000x bootstrap studio source-selection bias vs execution lift audit across deduplicated IP pairs"),
+    ("v170_audit_impact_report.json", "Paired before-vs-after impact of v1.70.0 1M->2M ABSA closure, pre-2000 East obs=4, and source-selection audit"),
 ]
 
 

@@ -251,7 +251,7 @@ def main() -> None:
         "items": matched,
     }
     out_report = Path(args.report_path) if args.report_path else (ALL_REPORT_PATH if args.all_missing_bgm else REPORT_PATH)
-    out_report.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    out_report.write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"[DONE] searched={len(targets)}, matched={len(matched)}, by_cat={report['by_category']}, stop={report['stopped_reason']}, report={out_report}", flush=True)
 
 

@@ -345,7 +345,7 @@ def main() -> None:
         "by_mal_id": {r["mal_id"]: {"drift": r["predicted_2y_drift"], "band": r["band"]} for r in forecasts},
     }
     tmp = OUT_PATH.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     os.replace(tmp, OUT_PATH)
     m = out["oot_metrics"]
     print(

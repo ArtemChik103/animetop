@@ -61,7 +61,8 @@ def test_v167_hygiene_extension_chart22_and_bundle() -> None:
     assert chart.exists() and chart.stat().st_size > 25_000
 
     mf = json.loads((ROOT / "extension" / "manifest.json").read_text(encoding="utf-8"))
-    assert mf["version"] == "2.23.0"
+    ver_parts = tuple(int(x) for x in mf["version"].split("."))
+    assert ver_parts >= (2, 23, 0)
     assert not re.search(r"\.(innerHTML|outerHTML|insertAdjacentHTML)\b", (ROOT / "extension" / "content.js").read_text(encoding="utf-8"))
 
     astro = (ROOT / "astro.config.mjs").read_text(encoding="utf-8")

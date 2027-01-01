@@ -162,6 +162,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=80, help="0 = all eligible missing entries")
     ap.add_argument("--all-tiers", action="store_true", help="Include low tier entries too")
+    ap.add_argument("--year-max", type=int, default=0, help="Filter year <= year-max when > 0")
+    ap.add_argument("--prefer-obs4", action="store_true", help="Filter to obs=4 entries missing Bangumi")
+    ap.add_argument("--report-path", type=str, default="", help="Optional custom report path")
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
 
@@ -176,9 +179,12 @@ def main() -> None:
         and str(x.get("mal_id") or x.get("id")) not in bgm
         and str(x.get("mal_id") or x.get("id")).isdigit()
         and int(str(x.get("mal_id") or x.get("id"))) < 1_000_000
+        and (args.year_max <= 0 or int(x.get("year") or 9999) <= args.year_max)
+        and (not args.prefer_obs4 or len((x.get("cultural") or {}).get("observed_platforms") or []) == 4)
     ]
     todo.sort(key=lambda x: -int(x.get("members") or 0))
     targets = todo if args.limit <= 0 else todo[: args.limit]
+    report_path = Path(args.report_path) if args.report_path else REPORT_PATH
     print(f"Smart Bangumi top-missing search: {len(targets)}/{len(todo)} missing anime (apply={args.apply}, all_tiers={args.all_tiers})", flush=True)
 
     hits: List[Dict[str, Any]] = []
@@ -238,11 +244,11 @@ def main() -> None:
         elif idx % 25 == 0:
             print(f"  [{idx}/{len(targets)}] hits={len(hits)}", flush=True)
 
-    REPORT_PATH.write_text(json.dumps({"limit": len(targets), "matched": len(hits), "applied": args.apply, "items": hits}, ensure_ascii=False, indent=2), encoding="utf-8")
+    report_path.write_text(json.dumps({"limit": len(targets), "matched": len(hits), "applied": args.apply, "items": hits}, ensure_ascii=False, indent=2), encoding="utf-8")
     if args.apply and hits:
         _save_bgm(bgm)
         print(f"[APPLIED] Wrote +{len(hits)} matches to {BGM_CACHE_PATH.name} (total={len(bgm)})", flush=True)
-    print(f"[DONE] matched={len(hits)}/{len(targets)} -> {REPORT_PATH.name}", flush=True)
+    print(f"[DONE] matched={len(hits)}/{len(targets)} -> {report_path.name}", flush=True)
 
 
 if __name__ == "__main__":

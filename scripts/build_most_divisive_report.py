@@ -86,7 +86,7 @@ def main() -> None:
         # Top-60 highest divisiveness points for lightweight chart rendering
         "spotlight_scatter": sorted(scatter_pts, key=lambda p: -p["div"])[:60],
     }
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"[OK] Most Divisive Report: eligible={len(rows)}, notable={len(notable)}")
     print("  #1 East cult:", east_cult[0]["en"], f"E-W={east_cult[0]['east_minus_west']:+.3f}")
     print("  #1 West fav :", west_hype[0]["en"], f"E-W={west_hype[0]['east_minus_west']:+.3f}")
