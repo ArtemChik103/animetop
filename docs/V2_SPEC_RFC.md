@@ -1,8 +1,8 @@
-# Honest CQI v2.0 — Technical Specification RFC (v1.1)
+# Honest CQI v2.0 — Technical Specification RFC (v1.2)
 
 - **Status:** Draft RFC (shadow-only; **`v1.x` remains frozen** until Winter 2027 checkpoints conclude).
-- **Date:** 2027-01-02 (`v1.82.0`, updated from `v1.78.0`).
-- **Evidence base:** `v1.75.0`–`v1.82.0` controlled audits (`public/data/rev_adj_v2_shadow_age_gate.json`, `public/data/platform_composition_audit.json`, `public/data/studio_olm_lofo_audit.json`, `public/data/adaptation_gap_controlled.json`, `public/data/obs_gain_natural_experiment.json`, `public/data/v2_shadow_catalog_diff.json`, `public/data/rev_adj_newest_vs_suggested.json`, `public/data/review_sort_mechanics_v182.json`, `public/data/reading_absa_ceiling_v182.json`).
+- **Date:** 2027-01-02 (`v1.83.0`, updated from `v1.82.0`).
+- **Evidence base:** `v1.75.0`–`v1.83.0` controlled audits (`public/data/rev_adj_v2_shadow_age_gate.json`, `public/data/platform_composition_audit.json`, `public/data/studio_olm_lofo_audit.json`, `public/data/adaptation_gap_controlled.json`, `public/data/obs_gain_natural_experiment.json`, `public/data/v2_shadow_catalog_diff.json`, `public/data/rev_adj_newest_vs_suggested.json`, `public/data/review_sort_mechanics_v182.json`, `public/data/reading_absa_ceiling_v182.json`, `public/data/rev_adj_provenance_audit.json`).
 
 ## 1. Motivation
 Four empirical findings from the frozen `v1.x` catalog justify a clean `v2.0` revision rather than ad-hoc patches inside `v1.x`:
@@ -14,7 +14,22 @@ Four empirical findings from the frozen `v1.x` catalog justify a clean `v2.0` re
 
 ## 2. Proposed `v2.0` Changes (Shadow Tested)
 
-### 2.1 Age-Gated Review Adjustment (`rev_adj_v2`)
+### 2.1 Age-Gated Review Adjustment (`rev_adj_v2`) & Source-Provenance Control Matrix (`v1.83.0`)
+In frozen `v1.x`, review provenance shifts steeply across eras (`public/data/rev_adj_provenance_audit.json`, `2,988` non-empty keys in `rev_source_map.json`):
+- `<2000`: **`82.4%`** legacy Jikan (`supp_only`), **`0`** `newest_only`, `7.3%` `none`.
+- `2000–2014`: **`53.5%`** `supp_only`, `575` `both`, `8` `newest_only`, `7.3%` `none`.
+- `2015–2021`: **`31.0%`** `supp_only`, `213` `both`, `3` `newest_only`, `38.1%` `none`.
+- `2022–2026`: **`9.9%`** `supp_only`, `38` `both`, **`54`** `newest_only` (`+25` live in `v1.83`), **`73.0%`** `none`.
+
+On `97` triple-cached anime, mean review scores separate cleanly: **`live sort=newest 7.294★` > `legacy Jikan 7.000★` > `live sort=suggested 6.775★`** (`Jikan − suggested = +0.225★`). In Reading Edition (`24` live apples-to-apples pairs), `16+y` mega-classics show the exact same contrarian `sort=suggested` amplification (`newest − suggested = +0.817★*`, `≤4★: 8.1% → 19.0%`). Therefore `v2.0` must persist an explicit `rev_source` tag alongside every `rev_adj` value and gate `rev_adj` by release age:
+
+| Source class | `v2.0` rule |
+| :--- | :--- |
+| `supp_only` (legacy Jikan) | Retain `1.0×` for `age ≥ 6`; audit/re-fetch if `age < 6` |
+| `both_new_supp` | Use `newest` with `0.5×` gate when `age < 6`, `1.0×` otherwise |
+| `newest_only` (live HTML) | Apply `half_under_6` (`0.5×` for `age < 6`, `1.0×` for `age ≥ 6`) |
+| `none` (unreviewed) | `rev_adj = 0.0`, widened uncertainty pill (`Rev: None`) |
+
 Replace uniform `1.0× rev_adj` with an age-dependent gate based on `age = ref_year - release_year`:
 - **Primary candidate — `half_under_6`:** `w(age) = 0.5` for `age < 6`, `1.0` otherwise.
   - Effect vs frozen `v1.x`: **`ρ = 0.99956`**, **Top-100 churn = `1`**, `3–5y Δρ = +0.0125`, `2020s Δρ = +0.0049`, overall `Δρ = −0.0002` (noise-level).

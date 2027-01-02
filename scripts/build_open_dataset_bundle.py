@@ -98,6 +98,9 @@ ARTIFACTS = [
     ("review_sort_mechanics_v182.json", "Apples-to-apples live HTML MAL review-sort mechanics across 5 age buckets and cross-corpus Reading Edition"),
     ("reading_absa_ceiling_v182.json", "Honest local Reading Edition ABSA coverage ceiling audit (877/1,024)"),
     ("v182_audit_impact_report.json", "v1.82.0 review-sort mechanics, Reading ABSA ceiling, Story Ch.06, Promotion Gate Scorecard & Ext v2.30.0"),
+    ("rev_adj_provenance_audit.json", "Era-by-era rev_adj source-provenance audit, triple-source comparison & Reading live HTML check"),
+    ("rev_source_map.json", "Compact per-title MAL review-source map (S=legacy Jikan, B=both, N=live newest only)"),
+    ("v183_audit_impact_report.json", "v1.83.0 source-provenance audit, Reading live HTML check, 2022-26 fetch, ReviewSortExplorer & Ext v2.31.0"),
 ]
 
 

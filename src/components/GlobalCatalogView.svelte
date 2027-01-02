@@ -4,7 +4,7 @@
   import { loadCustomWeights, clearCustomWeights, hasCustomWeights } from '../utils/customPreset.js';
   import { filterAndSortGlobalCatalog } from '../utils/globalCatalogFilter.js';
   import { downloadChecklistCardPng } from '../utils/exportCard.js';
-  import { loadLang, tr } from '../utils/i18n.js';
+  import { loadLang } from '../utils/i18n.js';
   import { hydrateCatalogLite, mergeCatalogText } from '../utils/catalogLite.js';
   import {
     ERA_BUCKETS,

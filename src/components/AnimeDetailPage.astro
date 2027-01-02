@@ -6,6 +6,8 @@ import { resolvePosterUrl } from '../utils/imageFallback.js';
 import { getSimilarTitles } from '../utils/animeSimilar.js';
 import { computeEraEquivalent } from '../utils/eraEquivalent.js';
 import { getEasternCombo } from '../utils/easternCombo.js';
+import { describeRevSource } from '../utils/revSource.js';
+import revSourceMap from '../../public/data/rev_source_map.json';
 import {
   getAnimeVerLabel,
   getDecayInfo,
@@ -45,6 +47,7 @@ const mal = Number(anime.mal_score ?? 0);
 const delta = Number(anime.delta ?? (cqiRank - mal));
 const eraEq = computeEraEquivalent(mal, Number(anime.year || 0));
 const eastCombo = getEasternCombo(anime);
+const revSrcInfo = describeRevSource((revSourceMap as Record<string, string>)[mid] || '', lang);
 const animeAge = Number(anime.year || 0) > 0 ? Math.max(0, 2027 - Number(anime.year)) : 10;
 const v2HalfDelta = animeAge < 6 ? -0.5 * Number(anime.rev_adj || 0) : 0;
 const showV2ShadowBadge = animeAge < 6 && Math.abs(v2HalfDelta) >= 0.03;
@@ -271,6 +274,13 @@ const jsonLd = {
                 v2-shadow {v2HalfDelta >= 0 ? '+' : ''}{v2HalfDelta.toFixed(2)}
               </a>
             )}
+            <a
+              href={`${basePrefix}${lp}/methodology/#jikan-confound`}
+              class={`rounded-md border px-2 py-0.5 text-[10px] font-mono font-bold transition ${revSrcInfo.tone === 'amber' ? 'border-amber-500/50 bg-amber-950/40 text-amber-200' : revSrcInfo.tone === 'cyan' ? 'border-cyan-500/45 bg-cyan-950/40 text-cyan-200' : revSrcInfo.tone === 'emerald' ? 'border-emerald-500/40 bg-emerald-950/35 text-emerald-200' : 'border-slate-700 bg-slate-900/60 text-slate-400'}`}
+              title={revSrcInfo.title}
+            >
+              {revSrcInfo.short}
+            </a>
             <a
               href={`${basePrefix}${lp}/lab/#v2-rfc`}
               class={`rounded-md border px-2 py-0.5 text-[10px] font-mono font-bold transition ${eastCombo.isVerifiedMerged ? 'border-amber-500/50 bg-amber-950/40 text-amber-200' : eastCombo.isWestOnly ? 'border-rose-500/50 bg-rose-950/40 text-rose-200' : eastCombo.hasBangumi ? 'border-emerald-500/40 bg-emerald-950/35 text-emerald-200' : 'border-cyan-500/40 bg-cyan-950/35 text-cyan-200'}`}

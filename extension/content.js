@@ -192,6 +192,42 @@
         text: `v2-shadow ${v2d >= 0 ? '+' : ''}${v2d.toFixed(2)}`,
       }));
     }
+    // v2.31 rev_source provenance pill (lazy-loaded /api/v1/rev-source-map.json, safe DOM)
+    const rsmId = String(detail.mal_id || detail.id || '');
+    if (rsmId && window.__animetopRevSrc !== null) {
+      const applyRevSrc = (m) => {
+        if (!m || !card.isConnected) return;
+        const c = m[rsmId] || '';
+        const lbl = c === 'N' ? 'Rev: Newest' : c === 'B' ? 'Rev: Mixed' : c === 'S' ? 'Rev: Jikan' : '';
+        if (!lbl) return;
+        const pill = mkEl('a', {
+          class: `pill ${c === 'N' ? 'dis' : (c === 'B' ? 'zg' : 'gem')}`,
+          style: 'text-decoration:none',
+          href: `${SITE_BASE}/methodology/#jikan-confound`,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          title: c === 'N'
+            ? 'Live MAL HTML sort=newest only (zero legacy Jikan archive).'
+            : c === 'B'
+              ? 'Both legacy Jikan archive and live MAL sort=newest cache present.'
+              : 'Legacy Jikan archive only (warmer than live HTML sort=suggested; see v1.82–v1.83 confound audit).',
+          text: lbl,
+        });
+        const row = card.querySelector('.pills');
+        if (row && !row.querySelector('[href$="#jikan-confound"]')) row.appendChild(pill);
+      };
+      if (window.__animetopRevSrcMap) {
+        applyRevSrc(window.__animetopRevSrcMap);
+      } else if (!window.__animetopRevSrcPromise) {
+        window.__animetopRevSrcPromise = fetch(`${SITE_BASE}/api/v1/rev-source-map.json`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((m) => { window.__animetopRevSrcMap = m || {}; return window.__animetopRevSrcMap; })
+          .catch(() => { window.__animetopRevSrc = null; return null; });
+        window.__animetopRevSrcPromise.then(applyRevSrc);
+      } else {
+        window.__animetopRevSrcPromise.then(applyRevSrc);
+      }
+    }
     const zgVal = detail.genre_z ?? null;
     if (zgVal != null) {
       extraPills.push(mkEl('span', { class: 'pill zg', text: `z_genre ${Number(zgVal) >= 0 ? '+' : ''}${Number(zgVal).toFixed(2)}` }));

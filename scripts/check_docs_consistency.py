@@ -114,6 +114,9 @@ def main() -> None:
         "review_sort_mechanics_v182.json",
         "reading_absa_ceiling_v182.json",
         "v182_audit_impact_report.json",
+        "rev_adj_provenance_audit.json",
+        "rev_source_map.json",
+        "v183_audit_impact_report.json",
     ):
         if fn not in astro_cfg:
             errors.append(f"astro.config.mjs missing /api/v1/ mirror for {fn}")

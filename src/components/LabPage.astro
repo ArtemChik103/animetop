@@ -52,6 +52,7 @@ import V176SciencePanel from './V176SciencePanel.astro';
 import V177SciencePanel from './V177SciencePanel.astro';
 import V178SciencePanel from './V178SciencePanel.astro';
 import V179SciencePanel from './V179SciencePanel.astro';
+import ReviewSortExplorer from './ReviewSortExplorer.svelte';
 import V2PromotionGateScorecard from './V2PromotionGateScorecard.astro';
 
 interface Props {
@@ -412,6 +413,7 @@ const ciRows = [
         </summary>
         <div class="px-4 pb-5 pt-1 space-y-4">
           <V178SciencePanel {lang} {basePrefix} />
+          <ReviewSortExplorer client:visible {lang} />
           <V2PromotionGateScorecard {lang} />
         </div>
       </details>

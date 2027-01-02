@@ -38,7 +38,7 @@ def test_v182_review_mechanics_and_reading_ceiling() -> None:
 def test_v182_runner_rfc_extension_and_mirrors() -> None:
     assert (ROOT / "scripts" / "build_all_scientific_audits.py").exists()
     rfc = (ROOT / "docs" / "V2_SPEC_RFC.md").read_text(encoding="utf-8")
-    assert "RFC (v1.1)" in rfc
+    assert "RFC (v1." in rfc
     assert "scraper-era confound" in rfc
 
     manifest = (ROOT / "scripts" / "api_v1_manifest.mjs").read_text(encoding="utf-8")

@@ -28,7 +28,7 @@ configs:
         path: reading.parquet
 ---
 
-# AnimeTop — Honest CQI Dataset Card (v1.82.0)
+# AnimeTop — Honest CQI Dataset Card (v1.83.0)
 
 > Reproducible EDA notebook (loads `catalog.parquet` & `reading.parquet` from Hugging Face): [`notebooks/animetop_honest_cqi_eda.ipynb`](https://github.com/ArtemChik103/animetop/blob/master/notebooks/animetop_honest_cqi_eda.ipynb)
 
@@ -36,8 +36,9 @@ Open, reproducible cross-platform quality audit for **Anime (1960–2026: `3,838
 
 **1-Click Archive Download (CC-BY-4.0, `.tar.gz` + `SHA256SUMS`):** [github.com/ArtemChik103/animetop/releases/latest](https://github.com/ArtemChik103/animetop/releases/latest) · **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25789759.svg)](https://doi.org/10.5281/zenodo.25789759) · **Hugging Face:** [pechkurofff/animetop-honest-cqi](https://huggingface.co/datasets/pechkurofff/animetop-honest-cqi)
 
-## Coverage Highlights (`v1.82.0`)
-- **Anime (`3,838` titles):** **`0` unknown studios**, **`2,167` `high` / `1,500` `medium` / `171` `low`**, **`1,248` `5/5` platforms**, **`obs=2: 346`** (`obs=3: 965`, `obs=4: 1,279`). Blind 2-model ABSA covers **`3,673` catalog titles** (`0M: 165`, `1M: 0`, **`3,825` ensemble keys**, `MAE = 0.724`, `no_wl: 144`). Filmarks holds **`2,488` valid scores** (`0` `/vod`, `0` zero-vote, year-mismatch guard enabled, minified). AniDB holds **`1,740` valid scores** (`0` duplicates, cool-down after HTTP `500: banned`). Bangumi holds **`3,604` unique `bangumi_id` entries** (`0` duplicates, year-mismatch guard enabled, `3,354` active). Pool coverage has `modern_under_3x_count = 0` (`2001–2005` capped at AniList `pop >= 500`), across `81` CC-BY-4.0 resources (`6.13 MB`).
+## Coverage Highlights (`v1.83.0`)
+- **Anime (`3,838` titles):** **`0` unknown studios**, **`2,167` `high` / `1,500` `medium` / `171` `low`**, **`1,248` `5/5` platforms**, **`obs=2: 346`** (`obs=3: 965`, `obs=4: 1,279`). Blind 2-model ABSA covers **`3,673` catalog titles** (`0M: 165`, `1M: 0`, **`3,825` ensemble keys**, `MAE = 0.724`, `no_wl: 144`). Filmarks holds **`2,488` valid scores** (`0` `/vod`, `0` zero-vote, year-mismatch guard enabled, minified). AniDB holds **`1,740` valid scores** (`0` duplicates, cool-down after HTTP `500: banned`). Bangumi holds **`3,604` unique `bangumi_id` entries** (`0` duplicates, year-mismatch guard enabled, `3,354` active). Pool coverage has `modern_under_3x_count = 0` (`2001–2005` capped at AniList `pop >= 500`), across `84` CC-BY-4.0 resources (`6.17 MB`).
+- **v1.83.0 Provenance Audit & Live Probes:** `rev_adj_provenance_audit.json` (`<2000: 82.4% supp_only` vs `2022–2026: 73.0% none`; `newest_only Δρ = -0.0244` vs `supp_only Δρ = -0.0006`; `97` triple-cached anime `Jikan − live suggested = +0.225★`). `rev_source_map.json` (`2,988` keys). Added `25` live `2022–26` `sort=newest` caches (`1,096`) and `24` live Reading `sort=suggested` pairs (`16+y: +0.817★*`). Live `Reading no_absa` returned `0/134` AniList and `0/15` MAL manga reviews.
 - **v1.82.0 Review-Sort Mechanics & Ceiling:** `review_sort_mechanics_v182.json` (`115` live HTML pairs, zero Jikan mixing; `newest−suggested` stays `+0.245★` to `+0.699★`, `≤4★` share rises `12.5–13.5% → 21.2–25.8%`). `reading_absa_ceiling_v182.json` (`877/1,024`, `0/147` `no_absa` have `>=2` Bangumi comments). `v182_audit_impact_report.json` (`suggested_cache_keys = 149`, `Extension v2.30.0`).
 - **v1.81.0 Powered Audit & Ceiling:** `v181_audit_impact_report.json` (`868` disjoint pairs; `newest−suggested`: `0–2y +0.699★`, `3–5y +0.600★`, `16+y −0.383★`). `bangumi_ceiling_v181.json` (`+12` anime / `+4` Reading; `49` true unmatched anime, `906/1,024` Reading Bangumi).
 - **v1.80.0 Powered Check & Closure:** `v180_audit_impact_report.json` (`+9` anime / `+5` Reading verified Bangumi matches; `Reading 902/1,024`). `rev_adj_newest_vs_suggested.json` (`n=963`, `3–5y: n=37, newest−MAL: −0.799★`).

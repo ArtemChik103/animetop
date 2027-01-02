@@ -232,6 +232,20 @@ const quizCards = [
       </div>
     </details>
 
+    <section id="jikan-confound" class="rounded-2xl border border-purple-500/35 bg-purple-950/15 p-5 sm:p-6 space-y-2 scroll-mt-20">
+      <div class="text-xs font-mono text-purple-300 font-bold">{isEn ? 'Case Study • v1.82–v1.83 Self-Audit' : 'Кейс самопроверки • v1.82–v1.83'}</div>
+      <h2 class="text-lg font-black text-white">{isEn ? 'How We Caught the Jikan Scraper-Era Confound' : 'Как мы поймали артефакт смешения live HTML и Jikan'}</h2>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        {isEn
+          ? 'Comparing live MAL HTML sort=newest against legacy Jikan reviews created an apparent sign flip on 11–16+y classics. Re-fetching live HTML sort=suggested across all 5 age buckets (n=115 disjoint pairs) proved sort=suggested nearly doubles ≤4★ reviews everywhere (12.5–13.5% → 21.2–25.8%) and stays harsher than sort=newest in every era (+0.245★ to +0.699★). Per-title source flags are published in /api/v1/rev-source-map.json.'
+          : 'Сравнение живых HTML-отзывов sort=newest со старым архивом Jikan создавало иллюзию смены знака на классике 11–16+y. Повторный живой сбор sort=suggested по всем 5 корзинам (n=115 disjoint-пар) доказал: sort=suggested почти удваивает долю оценок ≤4★ везде (12.5–13.5% → 21.2–25.8%) и жёстче sort=newest в любой эпохе (+0.245★…+0.699★). Источник каждого тайтла опубликован в /api/v1/rev-source-map.json.'}
+      </p>
+      <div class="flex flex-wrap gap-3 text-[11px] font-mono">
+        <a href={`${basePrefix}${lp}/story/#review-sort-mechanics`} class="text-purple-300 underline hover:text-white">{isEn ? 'Interactive Explorer in /story/ →' : 'Интерактивный разбор в /ru/story/ →'}</a>
+        <a href={`${basePrefix}/api/v1/rev-adj-provenance-audit.json`} class="text-cyan-300 underline hover:text-white">rev-adj-provenance-audit.json</a>
+      </div>
+    </section>
+
     <footer class="rounded-2xl border border-emerald-800/40 bg-emerald-950/20 p-5 flex flex-wrap items-center justify-between gap-3 text-xs">
       <span class="text-slate-200">{isEn ? 'Inspect every bootstrap CI, formula slider, and CSV/Parquet export:' : 'Хотите проверить все доверительные интервалы, формулы и CSV/Parquet?'}</span>
       <div class="flex flex-wrap gap-2">

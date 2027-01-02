@@ -35,7 +35,7 @@ def main() -> None:
     args = ap.parse_args()
 
     scripts = (
-        ["scripts/build_v178_audits.py", "scripts/build_v179_audits.py", "scripts/build_v182_review_mechanics.py"]
+        ["scripts/build_v178_audits.py", "scripts/build_v179_audits.py", "scripts/build_v182_review_mechanics.py", "scripts/build_v183_provenance_audit.py"]
         if args.fast
         else [
             "scripts/build_v176_audits.py",
@@ -43,6 +43,7 @@ def main() -> None:
             "scripts/build_v178_audits.py",
             "scripts/build_v179_audits.py",
             "scripts/build_v182_review_mechanics.py",
+            "scripts/build_v183_provenance_audit.py",
         ]
     )
     for sc in scripts:

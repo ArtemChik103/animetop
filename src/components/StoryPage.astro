@@ -15,6 +15,7 @@ import revMech from '../../public/data/review_sort_mechanics_v182.json';
 import v181Imp from '../../public/data/v181_audit_impact_report.json';
 import bgmTax from '../../public/data/bangumi_missingness_taxonomy.json';
 import RevAdjAgeCurveChart from './RevAdjAgeCurveChart.svelte';
+import ReviewSortExplorer from './ReviewSortExplorer.svelte';
 import EraScoreTranslator from './EraScoreTranslator.svelte';
 
 interface Props {
@@ -320,6 +321,7 @@ const axisLabel = (a: string) =>
             : `В v1.81 смешение живых HTML-пар (0–5y) со старым архивом Jikan (6–16+y) создавало иллюзию смены знака newest−suggested (+0.699★ → −0.383★). Чистое сравнение одинаковым живым парсером HTML по всем 5 возрастным корзинам (n=${revMech.total_live_paired_anime} disjoint-пар) опровергло артефакт: newest−suggested положителен везде (${mech02 ? '+' + mech02.newest_minus_suggested.toFixed(3) : '—'}★ на 0–2y, ${mech16 ? '+' + mech16.newest_minus_suggested.toFixed(3) : '—'}★ на 16+y). Алгоритм sort=suggested поднимает острые разборы и почти удваивает долю оценок ≤4★ в любой эпохе (${mech02 ? mech02.newest_low4_pct : '—'}% → ${mech02 ? mech02.suggested_low4_pct : '—'}% на 0–2y; ${mech16 ? mech16.newest_low4_pct : '—'}% → ${mech16 ? mech16.suggested_low4_pct : '—'}% на 16+y). В Reading Edition (138 пар) разрыв плоский — около −0.28★ на 6–16+y. Значит, v2.0 должен именно гасить rev_adj для age < 6, а не переходить на sort=suggested.`}
         </p>
       </div>
+      <ReviewSortExplorer client:visible {lang} />
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
         {flagshipEx.map((ex) => (
           <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 space-y-1.5">

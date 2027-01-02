@@ -2,8 +2,8 @@
 // @name         AnimeTop — Honest CQI Overlay
 // @name:ru      AnimeTop — Honest CQI (честный рейтинг аниме и манги)
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.30.0
-// @description  Honest CQI v2.30 overlay: safe DOM (0 innerHTML), v2-shadow Δ (0–5y suggested & newest drift), eastern_combo, era-equivalent MAL, Remake ΔCQI.
+// @version      2.31.0
+// @description  Honest CQI v2.31 overlay: safe DOM (0 innerHTML), rev_source provenance pill, v2-shadow Δ, eastern_combo, era-equivalent MAL, Remake ΔCQI.
 // @description:ru Оценки Honest CQI, 5D-разбор отзывов, метка Bangumi ZH (+0.555), прогноз на 2–4 года и предупреждение Sort Bias на MAL, Shikimori, AniList, Bangumi, AniDB, Filmarks, MangaDex, RanobeDB и NovelUpdates.
 // @author       pechkurofff
 // @license      MIT
@@ -244,6 +244,42 @@
         title: 'Read-only v2.0 shadow (half_under_6): on 0–5y hits both sort=suggested and sort=newest run lower than MAL headline; v1.x stays frozen until Winter 2027 T+30.',
         text: `v2-shadow ${v2d >= 0 ? '+' : ''}${v2d.toFixed(2)}`,
       }));
+    }
+    // v2.31 rev_source provenance pill (lazy-loaded /api/v1/rev-source-map.json, safe DOM)
+    const rsmId = String(detail.mal_id || detail.id || '');
+    if (rsmId && window.__animetopRevSrc !== null) {
+      const applyRevSrc = (m) => {
+        if (!m || !card.isConnected) return;
+        const c = m[rsmId] || '';
+        const lbl = c === 'N' ? 'Rev: Newest' : c === 'B' ? 'Rev: Mixed' : c === 'S' ? 'Rev: Jikan' : '';
+        if (!lbl) return;
+        const pill = mkEl('a', {
+          class: `pill ${c === 'N' ? 'dis' : (c === 'B' ? 'zg' : 'gem')}`,
+          style: 'text-decoration:none',
+          href: `${SITE_BASE}/methodology/#jikan-confound`,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          title: c === 'N'
+            ? 'Live MAL HTML sort=newest only (zero legacy Jikan archive).'
+            : c === 'B'
+              ? 'Both legacy Jikan archive and live MAL sort=newest cache present.'
+              : 'Legacy Jikan archive only (warmer than live HTML sort=suggested; see v1.82–v1.83 confound audit).',
+          text: lbl,
+        });
+        const row = card.querySelector('.pills');
+        if (row && !row.querySelector('[href$="#jikan-confound"]')) row.appendChild(pill);
+      };
+      if (window.__animetopRevSrcMap) {
+        applyRevSrc(window.__animetopRevSrcMap);
+      } else if (!window.__animetopRevSrcPromise) {
+        window.__animetopRevSrcPromise = fetch(`${SITE_BASE}/api/v1/rev-source-map.json`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((m) => { window.__animetopRevSrcMap = m || {}; return window.__animetopRevSrcMap; })
+          .catch(() => { window.__animetopRevSrc = null; return null; });
+        window.__animetopRevSrcPromise.then(applyRevSrc);
+      } else {
+        window.__animetopRevSrcPromise.then(applyRevSrc);
+      }
     }
     const zgVal = detail.genre_z ?? null;
     if (zgVal != null) {

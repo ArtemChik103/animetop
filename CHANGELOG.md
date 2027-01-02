@@ -2,6 +2,21 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.83.0] — 2027-01-02 (rev_adj Source-Provenance Audit, Reading Live Apples-to-Apples Check, ReviewSortExplorer, rev_source Badges & Ext v2.31.0, BibTeX/APA, Cron Sync, T+7 Smoke Test, Helper Split & Chart 38)
+
+### `rev_adj` Source-Provenance Audit & Live Real-Data Expansion (`scripts/build_v183_provenance_audit.py`)
+- **Era Provenance Skew Mapped (`public/data/rev_adj_provenance_audit.json`, `rev_source_map.json`: `2,988` non-empty keys; `v1.x` catalog frozen):** `<2000` is **`82.4%`** legacy Jikan (`supp_only`, `0` `newest_only`), `2000–2014` **`53.5%`**, `2015–2021` **`31.0%`**, and `2022–2026` **`73.0%`** unreviewed (`none`). `newest_only` (`n=65`) carries **`mean rev_adj = −0.0502★`** and **`Δρ = −0.0244`** vs `z_east`, compared with `both_new_supp` (`n=941`, `Δρ = −0.0148`), `none` (`n=850`, `Δρ = −0.0025`), and `supp_only` (`n=1,982`, `Δρ = −0.0006`).
+- **Triple-Source Shift (`n=97` exact same anime):** `live sort=newest 7.294★` > `legacy Jikan 7.000★` > `live sort=suggested 6.775★` (`Jikan − live suggested = +0.225★`, `newest − Jikan = +0.294★`).
+- **Live MAL HTML & Reading Ceiling (`0` blocks, `0` synthetics):** Added **`+25`** top `2022–2026` anime `sort=newest` entries (`mal_reviews_newest_cache.json.gz`: `1,071 → 1,096` keys, leaving `jikan_reviews_supplement.json.gz` untouched so `v1.x` rankings stay frozen) and **`+24`** live Reading `sort=suggested` pairs (`data/reading_mal_reviews_suggested_live.json.gz`: `16+y n=8` shows `newest − suggested = +0.817★ [+0.157, +1.465]*`, `≤4★: 8.1% → 19.0%`). Confirmed `0/134` live AniList GraphQL reviews and `0/15` live MAL manga reviews on `Reading no_absa` (`877/1,024` honest ceiling).
+
+### Product Showcase, Transparency & `Ext v2.31.0`
+- **Interactive `ReviewSortExplorer.svelte` & Chart `38`:** Mounted tabbed SVG explorer (`Live vs Mixed`, `% ≤4★`, `Score Std`, `Helpful Votes`, `Reading Corpus`) on `/story/#review-sort-mechanics` and `/lab/#v2-rfc`, and visually verified `docs/release_v140/38_v183_rev_provenance_and_reading_apples.png`.
+- **Per-Title `rev_source` Pills & Citation Cards:** Added `src/utils/revSource.js` (`Rev: Jikan` / `Rev: Mixed` / `Rev: Newest`) on `/anime/[id]/` and lazily inside **Extension / Userscript `v2.31.0`** (`0` `innerHTML`, fetches `/api/v1/rev-source-map.json`), plus BibTeX/APA copy cards on `/developers/` and the `#jikan-confound` case study on `/methodology/`. Updated `docs/V2_SPEC_RFC.md` to `v1.2`.
+
+### Cron Automation, `T+7` Smoke Test & Helper Decomposition
+- **Weekly Cron & `T+7` Readiness:** Wired `build_all_scientific_audits.py --fast`, `build_v183_provenance_audit.py`, and `build_winter_2027_checkpoint_chart.py --dry-run` into `.github/workflows/refresh-data.yml`, and added `tests/test_winter_2027_t7_smoke.py` covering synthetic in-memory `rated > 0` (`matched_titles=12`) without touching frozen `*_t0.json`.
+- **Architecture Cleanup:** Extracted pure review/baseline/platform logic into `src/animetop/core/enricher_review_metrics.py` (`enricher_helpers.py: 632 → 464` lines), removed unused `tr` import in `GlobalCatalogView.svelte`, mirrored `3` new `/api/v1/` endpoints (`84` resources, `6.17 MB`), and executed both notebooks through `v1.83`.
+
 ## [v1.82.0] — 2027-01-02 (Apples-to-Apples Live Review-Sort Mechanics n=115, Reading ABSA Ceiling 877/1,024, Story Ch.06, Promotion Gate Scorecard, GlobalCatalogFilterBar, Ext v2.30.0 & Chart 37)
 
 ### Live HTML Review-Sort Mechanics & Scraper-Era Confound Discovery (`scripts/build_v182_review_mechanics.py`)
