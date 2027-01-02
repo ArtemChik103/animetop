@@ -1,6 +1,6 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **215** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **218** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
 ## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (111)
 
@@ -136,7 +136,7 @@ Auto-generated index of **215** top-level Python scripts. Regenerate with `pytho
 | `run_rev_adj_2020s_ablation.py` | Ablation of rev_adj policies in the 2020s vs earlier eras (v1.75.0, zero formula mutation). |
 | `verify_winter_2027_readiness.py` | Pre-flight readiness guard for Winter 2027 (starts 2027-01-15) and Spring 2027 pre-registered baselines. |
 
-## Backfill, Scraping & LLM Pipelines (36)
+## Backfill, Scraping & LLM Pipelines (37)
 
 | Script | Purpose |
 | --- | --- |
@@ -160,6 +160,7 @@ Auto-generated index of **215** top-level Python scripts. Regenerate with `pytho
 | `fetch_jikan_reviews_supplement.py` | Polite resumable supplement fetcher for Jikan v4 (MAL) authored reviews. |
 | `fetch_last_reading_authors.py` | Targeted polite author backfill for the final 25 Reading Edition titles missing authors |
 | `fetch_mal_statistics_cache.py` | Fetch and cache real MAL 1-10 score histograms from public MyAnimeList /stats pages. |
+| `fetch_mal_suggested_audit.py` | Polite, resumable fetcher for paired MAL sort=suggested vs sort=newest audit samples. |
 | `fetch_missing_al_meta.py` | Fetch missing AniList metadata entries (relations, score/status histograms, startDate) |
 | `fetch_missing_reviews_anilist.py` | Polite AniList GraphQL review fetcher targeting ONLY active catalog titles currently |
 | `fetch_reading_authors_anilist.py` | Polite AniList GraphQL author/artist fetcher for Reading Edition (type: MANGA). |
@@ -177,7 +178,7 @@ Auto-generated index of **215** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (55)
+## Build, Packaging, Export & Utilities (57)
 
 | Script | Purpose |
 | --- | --- |
@@ -216,6 +217,8 @@ Auto-generated index of **215** top-level Python scripts. Regenerate with `pytho
 | `build_v178_chart33.py` | Build Chart 33: Platform Composition Decomposition, OLM/TMS LOFO & v2.0 Shadow Churn (v1.78.0). |
 | `build_v179_chart34.py` | Build Chart 34: Bangumi Missingness Taxonomy, Reading Platform Composition & newest-vs-helpful Gradient (v1.79 |
 | `build_v180_chart35.py` | Build Chart 35: Powered 3-5y sort=newest Check, v1.80 Verified Bangumi Recovery & v1.75-v1.80 Arc Summary. |
+| `build_v181_chart36.py` | Build Chart 36: Powered Disjoint newest-vs-suggested Gradient (n=869), Blockbuster Critiques & Final Bangumi C |
+| `build_winter_2027_checkpoint_chart.py` | One-command checkpoint chart & summary generator for Winter 2027 (Week 2 / Week 6 / Final). |
 | `candidate_pool_queries.py` | AniList GraphQL query strings and retry helper extracted from fetch_and_build_candidate_pools.py. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |
 | `expand_catalog_pool.py` | Audit & optional polite metadata backfill script for expanding AnimeTop beyond 579 titles |

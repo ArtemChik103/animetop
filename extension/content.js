@@ -176,6 +176,22 @@
         text: comboLbl,
       }));
     }
+    // v2.29 read-only v2-shadow (half_under_6) delta pill for recent cohorts (age < 6, |Δ| >= 0.03)
+    const dYr = Number(detail.year || 0);
+    const dAge = dYr > 0 ? Math.max(0, 2027 - dYr) : 10;
+    const dRev = Number(detail.rev_adj || 0);
+    if (dAge < 6 && Number.isFinite(dRev) && Math.abs(-0.5 * dRev) >= 0.03) {
+      const v2d = -0.5 * dRev;
+      extraPills.push(mkEl('a', {
+        class: 'pill zg',
+        style: 'text-decoration:none',
+        href: `${SITE_BASE}/lab/#v2-rfc`,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        title: 'Read-only v2.0 shadow preview (half_under_6 age gate; v1.x stays frozen until Winter 2027 T+30)',
+        text: `v2-shadow ${v2d >= 0 ? '+' : ''}${v2d.toFixed(2)}`,
+      }));
+    }
     const zgVal = detail.genre_z ?? null;
     if (zgVal != null) {
       extraPills.push(mkEl('span', { class: 'pill zg', text: `z_genre ${Number(zgVal) >= 0 ? '+' : ''}${Number(zgVal).toFixed(2)}` }));
@@ -386,15 +402,15 @@
       '2252': ['35120', 'remake', +1.03, +1.06], '35120': ['2252', 'orig', -1.03, -1.06],
       '270': ['777', 'remake', +0.84, +0.84], '777': ['270', 'orig', -0.84, -0.84],
       '144': ['1530', 'remake', +0.75, +0.88], '1530': ['144', 'orig', -0.75, -0.88],
-      '121': ['5114', 'remake', +0.61, +0.99], '5114': ['121', 'orig', -0.61, -0.99],
+      '121': ['5114', 'remake', +0.60, +0.99], '5114': ['121', 'orig', -0.60, -0.99],
       '5760': ['37520', 'remake', +0.52, +0.96], '37520': ['5760', 'orig', -0.52, -0.96],
-      '136': ['11061', 'remake', +0.39, +0.60], '11061': ['136', 'orig', -0.39, -0.60],
+      '136': ['11061', 'remake', +0.40, +0.60], '11061': ['136', 'orig', -0.40, -0.60],
       '2229': ['40906', 'remake', +0.20, +0.13], '40906': ['2229', 'orig', -0.20, -0.13],
-      '120': ['38680', 'remake', +0.04, +0.51], '38680': ['120', 'orig', -0.04, -0.51],
+      '120': ['38680', 'remake', +0.05, +0.51], '38680': ['120', 'orig', -0.05, -0.51],
       '2966': ['51122', 'remake', -0.13, -0.08], '51122': ['2966', 'orig', +0.13, +0.08],
-      '210': ['59145', 'remake', -0.31, +0.17], '59145': ['210', 'orig', +0.31, -0.17],
-      '486': ['35079', 'remake', -0.59, -0.98], '35079': ['486', 'orig', +0.59, +0.98],
-      '33': ['52976', 'remake', -0.66, -0.71], '52976': ['33', 'orig', +0.66, +0.71],
+      '210': ['59145', 'remake', -0.32, +0.17], '59145': ['210', 'orig', +0.32, -0.17],
+      '486': ['35079', 'remake', -0.60, -0.98], '35079': ['486', 'orig', +0.60, +0.98],
+      '33': ['52976', 'remake', -0.67, -0.71], '52976': ['33', 'orig', +0.67, +0.71],
       '6': ['52093', 'remake', -0.72, -0.39], '52093': ['6', 'orig', +0.72, +0.39],
       '30': ['2759', 'remake', -0.73, -0.37], '2759': ['30', 'orig', +0.73, +0.37],
       '45': ['50613', 'remake', -0.78, -0.64], '50613': ['45', 'orig', +0.78, +0.64],

@@ -93,6 +93,8 @@ ARTIFACTS = [
     ("reading_platform_composition.json", "Reading Edition platform-presence HC3 decomposition across 1,024 titles"),
     ("rev_adj_newest_vs_suggested.json", "Causal sort=newest vs helpful/suggested MAL review score audit by release age"),
     ("v180_audit_impact_report.json", "v1.80.0 pre-Winter-2027 powered newest-review check, verified Bangumi closure, and v1.x arc wrap-up"),
+    ("bangumi_ceiling_v181.json", "Final Bangumi coverage ceiling audit across remaining anime and Reading Edition gaps"),
+    ("v181_audit_impact_report.json", "v1.81.0 powered disjoint newest-vs-suggested audit (n=869), final Bangumi sweep, and v2-shadow UI/Ext v2.29.0"),
 ]
 
 

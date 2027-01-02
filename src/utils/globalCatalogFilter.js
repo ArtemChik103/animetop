@@ -26,6 +26,7 @@ import { hasCustomWeights, computeCustomPresetScore } from './customPreset.js';
  *   sharedPickIds?: Set<string> | null,
  *   customWeights?: { wRev: number, wCur: number, wSeq: number } | null,
  *   includeRevAdj?: boolean,
+ *   v2ShadowMode?: boolean,
  * }} opts
  */
 export function filterAndSortGlobalCatalog(allItems, opts = {}) {
@@ -48,6 +49,7 @@ export function filterAndSortGlobalCatalog(allItems, opts = {}) {
     sharedPickIds = null,
     customWeights = null,
     includeRevAdj = true,
+    v2ShadowMode = false,
   } = opts;
 
   const q = query.trim().toLowerCase();
@@ -78,7 +80,7 @@ export function filterAndSortGlobalCatalog(allItems, opts = {}) {
       if (!blob.includes(q)) continue;
     }
     const ps = preset !== 'curator' ? it.preset_scores?.[preset] : null;
-    if (!ps && !(applyCw && customWeights) && includeRevAdj) {
+    if (!ps && !(applyCw && customWeights) && includeRevAdj && !v2ShadowMode) {
       out.push(it);
       continue;
     }
@@ -93,6 +95,13 @@ export function filterAndSortGlobalCatalog(allItems, opts = {}) {
       const ra = Number(it.rev_adj ?? 0);
       if (Number.isFinite(ra) && ra !== 0) {
         _cqiRank = Math.max(1, Math.min(10, Number((_cqiRank - ra).toFixed(3))));
+        _delta = Number((_cqiRank - Number(it.mal_score ?? 0)).toFixed(3));
+      }
+    } else if (v2ShadowMode) {
+      const age = yr > 0 ? Math.max(0, 2027 - yr) : 10;
+      const ra = Number(it.rev_adj ?? 0);
+      if (age < 6 && Number.isFinite(ra) && ra !== 0) {
+        _cqiRank = Math.max(1, Math.min(10, Number((_cqiRank - 0.5 * ra).toFixed(3))));
         _delta = Number((_cqiRank - Number(it.mal_score ?? 0)).toFixed(3));
       }
     }

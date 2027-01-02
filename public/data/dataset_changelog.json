@@ -1,37 +1,37 @@
 {
   "schema": "dataset_changelog_v1",
   "current": {
-    "version": "1.80.0",
+    "version": "1.81.0",
     "date": "2027-01-02",
     "anime_titles": 3838,
-    "anime_high_conf": 2165,
+    "anime_high_conf": 2167,
     "anime_low_conf": 171,
-    "anime_absa_llm": 3694,
-    "anime_ru_titles": 3729,
+    "anime_absa_llm": 3695,
+    "anime_ru_titles": 3730,
     "reading_titles": 1024,
-    "reading_bangumi": 902,
+    "reading_bangumi": 906,
     "reading_mangadex": 618,
     "reading_absa": 877,
     "collections_count": 83,
     "modern_under_3x": 0,
     "boundary_truncated": 1,
-    "dataset_resources": 76
+    "dataset_resources": 78
   },
-  "previous_version": "1.79.0",
+  "previous_version": "1.80.0",
   "deltas": {
     "anime_titles": 0,
-    "anime_high_conf": 4,
+    "anime_high_conf": 2,
     "anime_low_conf": 0,
-    "anime_absa_llm": 0,
-    "anime_ru_titles": 0,
+    "anime_absa_llm": 1,
+    "anime_ru_titles": 1,
     "reading_titles": 0,
-    "reading_bangumi": 5,
+    "reading_bangumi": 4,
     "reading_mangadex": 0,
     "reading_absa": 0,
     "collections_count": 0,
     "modern_under_3x": 0,
     "boundary_truncated": 0,
-    "dataset_resources": 1
+    "dataset_resources": 2
   },
-  "history_count": 22
+  "history_count": 23
 }

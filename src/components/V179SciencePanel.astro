@@ -71,12 +71,17 @@ const pe = rc.platform_presence_hc3;
 
   <!-- 3. sort=newest vs helpful gradient -->
   <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-2">
-    <div class="flex items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center justify-between gap-2">
       <h3 class="text-sm font-black text-white">
-        {isEn ? `3. Causal Check: sort=newest vs helpful (n=${rv.matched_catalog_titles})` : `3. Причинная проверка: sort=newest vs helpful (n=${rv.matched_catalog_titles})`}
+        {isEn ? `3. Causal Check: sort=newest vs suggested/helpful (n=${rv.matched_catalog_titles})` : `3. Причинная проверка: sort=newest vs suggested/helpful (n=${rv.matched_catalog_titles})`}
       </h3>
       <a href={`${cleanBase}/api/v1/rev-adj-newest-vs-suggested.json`} class="text-[11px] font-mono text-indigo-300 hover:text-indigo-200 underline">JSON ↗</a>
     </div>
+    <p class="text-[11px] text-slate-400">
+      {isEn
+        ? `Strictly disjoint usernames between sort=newest (${rv.newest_cache_keys} cached) and dedicated sort=suggested (${rv.suggested_cache_keys || 0}) / supplement caches.`
+        : `Строго непересекающиеся авторы между sort=newest (${rv.newest_cache_keys}) и отдельным кэшем sort=suggested (${rv.suggested_cache_keys || 0}) / supplement.`}
+    </p>
     <div class="overflow-x-auto">
       <table class="w-full text-left font-mono text-[10.5px]">
         <thead class="text-[10px] uppercase text-slate-400 border-b border-slate-800">
@@ -95,7 +100,7 @@ const pe = rc.platform_presence_hc3;
               <td class="py-1.5 pr-3 text-slate-400">{b.n_newest_vs_mal}</td>
               <td class={`py-1.5 pr-3 font-bold ${b.mean_newest_minus_mal <= -0.4 ? 'text-rose-300' : 'text-slate-300'}`}>{b.mean_newest_minus_mal >= 0 ? '+' : ''}{b.mean_newest_minus_mal.toFixed(3)}</td>
               <td class={`py-1.5 pr-3 font-bold ${b.mean_newest_minus_helpful > 0.15 ? 'text-emerald-300' : b.mean_newest_minus_helpful < -0.1 ? 'text-amber-300' : 'text-slate-300'}`}>
-                {b.mean_newest_minus_helpful != null ? `${b.mean_newest_minus_helpful >= 0 ? '+' : ''}${b.mean_newest_minus_helpful.toFixed(3)} (n=${b.n_paired_helpful})` : '—'}
+                {b.mean_newest_minus_helpful != null ? `${b.mean_newest_minus_helpful >= 0 ? '+' : ''}${b.mean_newest_minus_helpful.toFixed(3)} (n=${b.n_paired_helpful}${b.ci95_newest_minus_helpful ? `, [${b.ci95_newest_minus_helpful[0].toFixed(2)}, ${b.ci95_newest_minus_helpful[1].toFixed(2)}]` : ''})` : '—'}
               </td>
               <td class="py-1.5 text-slate-400">{b.mean_low_review_pct_le5}%</td>
             </tr>

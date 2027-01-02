@@ -82,6 +82,8 @@ export function buildApiV1Manifest(urlBase) {
     reading_platform_composition: `${urlBase}/api/v1/reading-platform-composition.json`,
     rev_adj_newest_vs_suggested: `${urlBase}/api/v1/rev-adj-newest-vs-suggested.json`,
     v180_audit_impact: `${urlBase}/api/v1/v180-audit-impact.json`,
+    bangumi_ceiling_v181: `${urlBase}/api/v1/bangumi-ceiling-v181.json`,
+    v181_audit_impact: `${urlBase}/api/v1/v181-audit-impact.json`,
     absa_disagreement: `${urlBase}/api/v1/absa-disagreement.json`,
     absa_affine_calibration: `${urlBase}/api/v1/absa-affine-calibration.json`,
     absa_weight_sweep: `${urlBase}/api/v1/absa-weight-sweep.json`,
@@ -221,6 +223,8 @@ export function buildApiV1Manifest(urlBase) {
     ['reading_platform_composition.json', 'reading-platform-composition.json'],
     ['rev_adj_newest_vs_suggested.json', 'rev-adj-newest-vs-suggested.json'],
     ['v180_audit_impact_report.json', 'v180-audit-impact.json'],
+    ['bangumi_ceiling_v181.json', 'bangumi-ceiling-v181.json'],
+    ['v181_audit_impact_report.json', 'v181-audit-impact.json'],
     ['absa_disagreement_report.json', 'absa-disagreement.json'],
     ['absa_affine_calibration_report.json', 'absa-affine-calibration.json'],
     ['absa_weight_sweep_report.json', 'absa-weight-sweep.json'],
@@ -335,6 +339,8 @@ export function buildApiV1Manifest(urlBase) {
     '/api/v1/rev-adj-age-curve.json': { get: { summary: 'East-blind rev_adj accuracy across release-age buckets (0-2y..26+y)', responses: { '200': { description: 'JSON report' } } } },
     '/api/v1/reading-web-novel-ceiling.json': { get: { summary: 'Reading Edition web_novel and no_absa local coverage ceiling', responses: { '200': { description: 'JSON report' } } } },
     '/api/v1/v180-audit-impact.json': { get: { summary: 'v1.80.0 powered newest-review check, verified Bangumi closure, and v1.x arc wrap-up', responses: { '200': { description: 'JSON report' } } } },
+    '/api/v1/bangumi-ceiling-v181.json': { get: { summary: 'Final Bangumi missingness ceiling audit across anime and Reading Edition', responses: { '200': { description: 'JSON report' } } } },
+    '/api/v1/v181-audit-impact.json': { get: { summary: 'v1.81.0 powered disjoint newest-vs-suggested audit (n=869), final Bangumi sweep, and v2-shadow UI/Ext v2.29.0', responses: { '200': { description: 'JSON report' } } } },
     '/api/v1/absa-disagreement.json': { get: { summary: 'Blind Qwen vs Gemini ABSA disagreement audit', responses: { '200': { description: 'JSON report' } } } },
     '/api/v1/absa-affine-calibration.json': { get: { summary: 'Affine cross-model ABSA calibration report', responses: { '200': { description: 'JSON report' } } } },
     '/api/v1/absa-weight-sweep.json': { get: { summary: 'ABSA weight sensitivity sweep audit', responses: { '200': { description: 'JSON report' } } } },
@@ -429,6 +435,8 @@ export function buildApiV1Manifest(urlBase) {
     reading_platform_composition: `${urlBase}/api/v1/reading-platform-composition.json`,
     rev_adj_newest_vs_suggested: `${urlBase}/api/v1/rev-adj-newest-vs-suggested.json`,
     v180_audit_impact: `${urlBase}/api/v1/v180-audit-impact.json`,
+    bangumi_ceiling_v181: `${urlBase}/api/v1/bangumi-ceiling-v181.json`,
+    v181_audit_impact: `${urlBase}/api/v1/v181-audit-impact.json`,
   };
 
   return { indexEndpoints, apiMirrorPairs, openapiPaths, summaryLinks };

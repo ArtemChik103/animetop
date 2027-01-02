@@ -121,3 +121,36 @@ def test_filmarks_year_mismatch_guard() -> None:
         if fy and str(fy).isdigit() and cy > 0 and abs(int(fy) - cy) >= 2:
             bad.append((mid, x.get("en"), cy, int(fy), v.get("url")))
     assert not bad, f"Unexpected Filmarks |year_diff|>=2 mismatches: {bad}"
+
+
+def test_mal_reviews_no_sort_collision() -> None:
+    """Guard separate MAL review sort caches so sort=newest and sort=suggested never collide."""
+    import gzip
+
+    newest_p = DATA_DIR / "mal_reviews_newest_cache.json.gz"
+    if newest_p.exists():
+        with gzip.open(newest_p, "rt", encoding="utf-8") as f:
+            newest = json.load(f)
+        assert isinstance(newest, dict) and len(newest) >= 1000
+        bad_n = [
+            (mid, r.get("sort"))
+            for mid, revs in newest.items()
+            if isinstance(revs, list)
+            for r in revs
+            if isinstance(r, dict) and r.get("sort") not in (None, "", "newest")
+        ]
+        assert not bad_n, f"Non-newest sort leaked into mal_reviews_newest_cache: {bad_n[:5]}"
+
+    sugg_p = DATA_DIR / "mal_reviews_suggested_cache.json.gz"
+    if sugg_p.exists():
+        with gzip.open(sugg_p, "rt", encoding="utf-8") as f:
+            sugg = json.load(f)
+        assert isinstance(sugg, dict)
+        bad_s = [
+            (mid, r.get("sort"))
+            for mid, revs in sugg.items()
+            if isinstance(revs, list)
+            for r in revs
+            if isinstance(r, dict) and r.get("sort") not in (None, "", "suggested")
+        ]
+        assert not bad_s, f"Non-suggested sort leaked into mal_reviews_suggested_cache: {bad_s[:5]}"

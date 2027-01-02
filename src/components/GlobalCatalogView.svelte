@@ -238,6 +238,7 @@
   let gemsOnly = $state(false);
   let standaloneOnly = $state(false);
   let includeRevAdj = $state(true);
+  let v2ShadowMode = $state(false);
   let selectedTags = $state(/** @type {string[]} */ ([]));
   let sortBy = $state('cqi'); // 'cqi' | 'mal' | 'delta' | 'year' | 'rev'
   let visibleLimit = $state(60);
@@ -323,6 +324,7 @@
     gemsOnly = false;
     standaloneOnly = false;
     includeRevAdj = true;
+    v2ShadowMode = false;
     hideMvShorts = false;
     selectedTags = [];
     sortBy = 'cqi';
@@ -356,6 +358,7 @@
       sharedPickIds,
       customWeights,
       includeRevAdj,
+      v2ShadowMode,
     })
   );
 </script>
@@ -543,6 +546,16 @@
         title={lang === 'en' ? 'Toggle review score adjustment (rev_adj). Off removes sort=newest review drift (2020s Δρ = -0.0087 vs East).' : 'Переключить поправку на рецензии (rev_adj). Выкл. убирает дрейф sort=newest (в 2020-х Δρ = -0.0087 к Востоку).'}
       >
         {includeRevAdj ? (lang === 'en' ? 'rev_adj: ON' : 'rev_adj: ВКЛ') : (lang === 'en' ? 'rev_adj: OFF' : 'rev_adj: ВЫКЛ')}
+      </button>
+
+      <button
+        type="button"
+        aria-pressed={v2ShadowMode}
+        onclick={() => { v2ShadowMode = !v2ShadowMode; if (v2ShadowMode) includeRevAdj = true; }}
+        class="rounded-lg border px-2.5 py-1 text-xs font-semibold cursor-pointer {v2ShadowMode ? 'border-purple-500 bg-purple-600/25 text-purple-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'}"
+        title={lang === 'en' ? 'Read-only v2.0 shadow preview (half_under_6 age gate; v1.x stays default and frozen until Winter 2027 T+30).' : 'Read-only превью v2.0 shadow (half_under_6; дефолтный v1.x заморожен до T+30 Зимы 2027).'}
+      >
+        {v2ShadowMode ? 'v2-shadow: ON' : 'v2-shadow: OFF'}
       </button>
 
       {#if hasCustomWeights(customWeights)}

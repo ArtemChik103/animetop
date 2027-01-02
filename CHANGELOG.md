@@ -2,6 +2,21 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.81.0] — 2027-01-02 (Powered Disjoint newest-vs-suggested n=868, Final Bangumi Ceiling +12/+4, v2-shadow UI/Ext v2.29.0, Winter Checkpoint Chart & Chart 36)
+
+### Powered Disjoint `sort=newest` vs `sort=suggested` Audit (`868` pairs)
+- **Dedicated `data/mal_reviews_suggested_cache.json.gz` (`scripts/fetch_mal_suggested_audit.py`):** Politely collected `sort=suggested` reviews (`+88`, total `89`) and `0–2y (2025–2026)` `sort=newest` reviews (`+20`, total `1,071`; `stopped=False`) into separate caches so sorts never collide. Added permanent guard `test_mal_reviews_no_sort_collision()` in `tests/test_cache_schemas.py`.
+- **Strictly Monotonic Reversal (`rev_adj_newest_vs_suggested.json`, `n=963` matched, `868` disjoint pairs):** `0–2y (h=23)`: **`+0.699★`**, `3–5y (h=32)`: **`+0.600★`**, `6–10y (h=118)`: **`+0.038★`**, `11–15y (h=205)`: **`−0.084★`**, `16+y (h=490)`: **`−0.383★`**. Added bootstrap 95% CIs and live display inside `V179SciencePanel.astro`.
+- **Why `0–5y` Reviews Sit Below MAL Headline:** Paired checks show MAL's `sort=suggested` feed runs **even harsher** than `sort=newest` on recent hits (`0–2y`: `newest − MAL = −0.966★`, `suggested − MAL = −1.636★`; `3–5y`: `−0.923★` vs `−1.523★`), e.g. *Solo Leveling* (`8.12 / 5.50 / 3.85`), *Re:ZERO S3* (`8.41 / 5.75 / 4.75`), *Frieren S2* (`8.83 / 7.95 / 5.65`), and *Frieren S1* (`9.24 / 7.45 / 6.40`).
+
+### Final Bangumi Sweep & Ceiling (`public/data/bangumi_ceiling_v181.json`)
+- **Anime (`data/bangumi_cache.json`: `3,592 → 3,604` unique, `3,354` active in catalog):** Probed `60` remaining non-OVA candidates and manually verified **`+12`** exact year/episode/platform matches (`36259`, `2147`, `9645`, `6560`, `783`, `33035`, `3356`, `11595`, `3008`, `45558`, `5023`, `5476`; rejected `36480`, `64505`, `50207`). Rebuilt all `83` collections (`unk_studios=0`, `no_ru=0`, `miss_pc=0`, `miss_wl_en=0`, `obs=4: 1,275 → 1,279`, `obs=3: 968 → 965`, `high: 2,165 → 2,167`, `true_unmatched_series: 60 → 49`, `structural: 112 (23.1%)`).
+- **Reading Edition (`906/1,024` Bangumi, `+4`):** Probed all `63` remaining `manga`, `light_novel`, and `manhua` gaps; verified **`+4`** matches (*Magus of the Library* `227320`, *NieR:Automata: Long Story Short* `227249`, *Dragon Quest: Adventure of Dai* `43561`, *Feng Shen Ji III* `77284`; rejected `10` volume/databook/wrong-series collisions). Remaining `118` gaps are dominated by `manhwa` (`50`) and `manhua` (`42`).
+
+### `v2-shadow` UI, Extension `v2.29.0`, Checkpoint Tool & Archive
+- **Read-only `v2.0` Shadow Preview (`v1.x` frozen):** Added `v2-shadow: OFF/ON` toggle in `GlobalCatalogView.svelte` / `globalCatalogFilter.js` (`half_under_6`), `v2-shadow Δ` pills on `AnimeDetailPage.astro` and **Extension / Userscript `v2.29.0`** (`0` `innerHTML`, `SCHEMA_VERSION=18`, synced `DEC_MEANS`/`REMAKE_INDEX`), plus batch `v2_shadow_biggest_shifts` inside `animetop_mcp.py:audit_mal_xml`.
+- **Winter 2027 Prep & Maintenance:** Added one-command `scripts/build_winter_2027_checkpoint_chart.py` (`--dry-run` verified in-memory), visually verified Chart `36` (`docs/release_v140/36_v181_newest_vs_suggested_powered_and_bangumi_ceiling.png`), archived `42` older bullets (`v1.28–v1.69`) from `README.md` into `docs/ARCHIVE_RELEASES.md`, executed both notebooks through `v1.81`, and mirrored `bangumi_ceiling_v181.json` and `v181_audit_impact_report.json` in `/api/v1/` (`78` resources, `6.12 MB`).
+
 ## [v1.80.0] — 2027-01-02 (Powered 3–5y sort=newest Check, Disjoint Overlap Fix, +9/+5 Verified Bangumi Matches, api_v1_manifest Split, Story Chapter 05 & Chart 35)
 
 ### Powered `sort=newest` Review Check & Self-Overlap Bug Fix (`scripts/audits/rev_newest_cause.py`)

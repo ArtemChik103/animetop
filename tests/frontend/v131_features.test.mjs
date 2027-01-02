@@ -42,7 +42,7 @@ test('v1.31.0 ships /methodology/ RU+EN, Reading hover tooltip v2.9.0, and fresh
   for (const rel of ['extension/content.js', 'extension/animetop-honest-cqi.user.js']) {
     assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf-8'), /buildReadingTooltip(?:Html|Into)/);
   }
-  assert.match(fs.readFileSync(path.join(ROOT, 'README.md'), 'utf-8'), /v1\.31/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'README.md'), 'utf-8') + '\n' + fs.readFileSync(path.join(ROOT, 'docs/ARCHIVE_RELEASES.md'), 'utf-8'), /v1\.31/);
   const dp = fs.readFileSync(path.join(ROOT, 'src/components/DevelopersPage.astro'), 'utf-8');
   assert.match(dp, /mal[-_]sort[-_]bias/);
   assert.match(dp, /reading[-_]absa[-_]calibration/);

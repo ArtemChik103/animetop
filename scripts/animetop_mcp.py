@@ -353,6 +353,24 @@ def audit_mal_xml(xml_path: str, limit: int = 8) -> Dict[str, Any]:
 
     avg_ew = round(sum(ew_diffs) / len(ew_diffs), 3) if ew_diffs else None
     lean = "East-leaning" if (avg_ew is not None and avg_ew > 0.1) else "West-leaning" if (avg_ew is not None and avg_ew < -0.1) else "Balanced"
+    # Batch v1.x vs v2.0-shadow (half_under_6) comparison across user's watched shelf
+    v2_shifts: List[Dict[str, Any]] = []
+    for r in matched:
+        yr = int(r.get("year") or 0)
+        age = max(0, 2027 - yr) if yr > 0 else 10
+        ra = _safe_float(r.get("rev_adj"), 0.0)
+        if age < 6 and abs(-0.5 * ra) >= 0.01:
+            v1_cqi = _cqi_effective(r)
+            delta_v2 = round(-0.5 * ra, 4)
+            v2_shifts.append({
+                "mal_id": str(r.get("mal_id") or r.get("id") or ""),
+                "en": _title_en(r),
+                "year": yr,
+                "cqi_v1": round(v1_cqi, 3),
+                "cqi_v2_half_under_6": round(v1_cqi + delta_v2, 3),
+                "delta_v2": delta_v2,
+            })
+    v2_shifts.sort(key=lambda x: abs(x["delta_v2"]), reverse=True)
     return {
         "xml_file": p.name,
         "watched_entries_in_xml": len(watched_ids),
@@ -362,6 +380,7 @@ def audit_mal_xml(xml_path: str, limit: int = 8) -> Dict[str, Any]:
         "mean_user_minus_cqi": round(sum(user_vs_cqi) / len(user_vs_cqi), 3) if user_vs_cqi else None,
         "top_genres": top_genres,
         "biggest_rev_adj_impacts": rev_impacts[:limit],
+        "v2_shadow_biggest_shifts": v2_shifts[:limit],
         "recommended_unwatched_gems": [_compact_anime(x) for x in unwatched_gems[:limit]],
         "reading_source_picks": reading_picks[:limit],
     }

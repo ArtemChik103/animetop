@@ -32,6 +32,7 @@ def _age_bucket(age: int) -> str:
 
 def build_rev_newest_vs_suggested(catalog: List[Dict[str, Any]]) -> Dict[str, Any]:
     newest = _load_gz_json("data/mal_reviews_newest_cache.json.gz")
+    suggested = _load_gz_json("data/mal_reviews_suggested_cache.json.gz")
     supp = _load_gz_json("data/jikan_reviews_supplement.json.gz")
 
     cat_map = {str(x.get("mal_id") or x.get("id") or ""): x for x in catalog}
@@ -47,8 +48,8 @@ def build_rev_newest_vs_suggested(catalog: List[Dict[str, Any]]) -> Dict[str, An
         n_scores = [float(r["score"]) for r in n_revs if r.get("score") is not None and 1 <= float(r["score"]) <= 10]
         if len(n_scores) < 3:
             continue
-        s_revs = supp.get(mid) or []
-        # Strictly disjoint helpful/suggested subset: exclude ALL usernames in n_revs (zero self-overlap)
+        # Prefer dedicated sort=suggested cache; fall back to supplement with strictly disjoint usernames
+        s_revs = suggested.get(mid) or supp.get(mid) or []
         n_users = {str(r.get("username") or "") for r in n_revs}
         h_scores = [
             float(r["score"]) for r in s_revs
@@ -109,6 +110,7 @@ def build_rev_newest_vs_suggested(catalog: List[Dict[str, Any]]) -> Dict[str, An
             "mean_low_review_pct_le5": round(float(lp.mean()), 1),
             "n_paired_helpful": len(nh),
             "mean_newest_minus_helpful": round(float(nh.mean()), 4) if len(nh) else None,
+            "ci95_newest_minus_helpful": boot_ci(nh, iters=1200) if len(nh) >= 5 else None,
         })
 
     # Find worst newest_minus_mal bucket
@@ -121,14 +123,15 @@ def build_rev_newest_vs_suggested(catalog: List[Dict[str, Any]]) -> Dict[str, An
         "schema": "rev_adj_newest_vs_suggested_v1",
         "generated_at": "2027-01-02",
         "newest_cache_keys": len(newest),
+        "suggested_cache_keys": len(suggested),
         "supplement_cache_keys": len(supp),
         "matched_catalog_titles": len(pairs),
         "worst_newest_gap_bucket": worst[0],
         "worst_newest_gap_value": worst[1],
         "buckets": buckets_out,
         "verdict": (
-            f"Across {len(pairs)} catalog titles in mal_reviews_newest_cache.json.gz, the steepest negative "
-            f"newest-review gap vs MAL score occurs in {worst[0]} ({worst[1]:+.3f} stars), directly illuminating "
-            f"why sort=newest sampling drags East-consensus agreement in recent post-hype cohorts."
+            f"Across {len(pairs)} catalog titles (newest={len(newest)}, dedicated sort=suggested={len(suggested)}), "
+            f"the steepest negative newest-review gap vs MAL score occurs in {worst[0]} ({worst[1]:+.3f} stars), "
+            f"directly illuminating why sort=newest sampling drags East-consensus agreement in recent post-hype cohorts."
         ),
     }
