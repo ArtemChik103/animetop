@@ -95,6 +95,9 @@ ARTIFACTS = [
     ("v180_audit_impact_report.json", "v1.80.0 pre-Winter-2027 powered newest-review check, verified Bangumi closure, and v1.x arc wrap-up"),
     ("bangumi_ceiling_v181.json", "Final Bangumi coverage ceiling audit across remaining anime and Reading Edition gaps"),
     ("v181_audit_impact_report.json", "v1.81.0 powered disjoint newest-vs-suggested audit (n=869), final Bangumi sweep, and v2-shadow UI/Ext v2.29.0"),
+    ("review_sort_mechanics_v182.json", "Apples-to-apples live HTML MAL review-sort mechanics across 5 age buckets and cross-corpus Reading Edition"),
+    ("reading_absa_ceiling_v182.json", "Honest local Reading Edition ABSA coverage ceiling audit (877/1,024)"),
+    ("v182_audit_impact_report.json", "v1.82.0 review-sort mechanics, Reading ABSA ceiling, Story Ch.06, Promotion Gate Scorecard & Ext v2.30.0"),
 ]
 
 

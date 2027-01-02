@@ -1,6 +1,6 @@
 # Scripts Inventory (`scripts/*.py`)
 
-Auto-generated index of **218** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
+Auto-generated index of **221** top-level Python scripts. Regenerate with `python scripts/generate_scripts_index.py`.
 
 ## Active CI & Weekly Automation (`workflows/*.yml`, `package.json`) (111)
 
@@ -178,7 +178,7 @@ Auto-generated index of **218** top-level Python scripts. Regenerate with `pytho
 | `translate_reading_complaints_en.py` | Translate: |
 | `translate_top500_pros_cons_en.py` | Translate Russian pros/cons bullets for All-Time Top-500 anime into concise natural English |
 
-## Build, Packaging, Export & Utilities (57)
+## Build, Packaging, Export & Utilities (60)
 
 | Script | Purpose |
 | --- | --- |
@@ -188,6 +188,7 @@ Auto-generated index of **218** top-level Python scripts. Regenerate with `pytho
 | `build_absa_llm_cache.py` | Multi-key concurrent offline LLM ABSA pipeline -> data/absa_llm_cache.json. |
 | `build_adaptation_paradox_report.py` | Build 'Adaptation Paradox' studio AND director cross-media report from Reading Edition |
 | `build_adaptation_v3_shadow.py` | Shadow v3 Source-to-Anime Adaptation Model (v1.75.0 track B). |
+| `build_all_scientific_audits.py` | Unified runner for all AnimeTop controlled scientific audits (v1.76–v1.82). |
 | `build_clean_candidate_pools.py` | — |
 | `build_era_evolution_report.py` | Build multi-decade historical anime evolution dataset (1970–2026) from catalog_index.json. |
 | `build_historical_reviews_cache.py` | Extract compact per-title MAL historical reviews cache from data/real_mal_reviews.parquet for active candidate |
@@ -218,6 +219,8 @@ Auto-generated index of **218** top-level Python scripts. Regenerate with `pytho
 | `build_v179_chart34.py` | Build Chart 34: Bangumi Missingness Taxonomy, Reading Platform Composition & newest-vs-helpful Gradient (v1.79 |
 | `build_v180_chart35.py` | Build Chart 35: Powered 3-5y sort=newest Check, v1.80 Verified Bangumi Recovery & v1.75-v1.80 Arc Summary. |
 | `build_v181_chart36.py` | Build Chart 36: Powered Disjoint newest-vs-suggested Gradient (n=869), Blockbuster Critiques & Final Bangumi C |
+| `build_v182_chart37.py` | Build Chart 37: Apples-to-Apples Live Review-Sort Mechanics (n=115), Reading Cross-Corpus Contrast & ABSA Ceil |
+| `build_v182_review_mechanics.py` | Build v1.82.0 apples-to-apples live MAL review-sort mechanics audit & Reading ABSA ceiling report: |
 | `build_winter_2027_checkpoint_chart.py` | One-command checkpoint chart & summary generator for Winter 2027 (Week 2 / Week 6 / Final). |
 | `candidate_pool_queries.py` | AniList GraphQL query strings and retry helper extracted from fetch_and_build_candidate_pools.py. |
 | `capture_store_screenshots.py` | Capture 1280x800 promo screenshots into docs/store/ for Chrome Web Store & Firefox AMO. |

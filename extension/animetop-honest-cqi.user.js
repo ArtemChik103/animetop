@@ -2,8 +2,8 @@
 // @name         AnimeTop — Honest CQI Overlay
 // @name:ru      AnimeTop — Honest CQI (честный рейтинг аниме и манги)
 // @namespace    https://artemchik103.github.io/animetop/
-// @version      2.29.0
-// @description  Honest CQI v2.29 overlay: safe DOM (0 innerHTML), v2-shadow Δ badge (2022-2024), eastern_combo (WEST_ONLY/BGM), era-equivalent MAL, Remake ΔCQI, HIGH/LOW confidence.
+// @version      2.30.0
+// @description  Honest CQI v2.30 overlay: safe DOM (0 innerHTML), v2-shadow Δ (0–5y suggested & newest drift), eastern_combo, era-equivalent MAL, Remake ΔCQI.
 // @description:ru Оценки Honest CQI, 5D-разбор отзывов, метка Bangumi ZH (+0.555), прогноз на 2–4 года и предупреждение Sort Bias на MAL, Shikimori, AniList, Bangumi, AniDB, Filmarks, MangaDex, RanobeDB и NovelUpdates.
 // @author       pechkurofff
 // @license      MIT
@@ -241,7 +241,7 @@
         href: `${SITE_BASE}/lab/#v2-rfc`,
         target: '_blank',
         rel: 'noopener noreferrer',
-        title: 'Read-only v2.0 shadow preview (half_under_6 age gate; v1.x stays frozen until Winter 2027 T+30)',
+        title: 'Read-only v2.0 shadow (half_under_6): on 0–5y hits both sort=suggested and sort=newest run lower than MAL headline; v1.x stays frozen until Winter 2027 T+30.',
         text: `v2-shadow ${v2d >= 0 ? '+' : ''}${v2d.toFixed(2)}`,
       }));
     }

@@ -11,6 +11,8 @@ import platComp from '../../public/data/platform_composition_audit.json';
 import rdPlatComp from '../../public/data/reading_platform_composition.json';
 import olmLofo from '../../public/data/studio_olm_lofo_audit.json';
 import revNewest from '../../public/data/rev_adj_newest_vs_suggested.json';
+import revMech from '../../public/data/review_sort_mechanics_v182.json';
+import v181Imp from '../../public/data/v181_audit_impact_report.json';
 import bgmTax from '../../public/data/bangumi_missingness_taxonomy.json';
 import RevAdjAgeCurveChart from './RevAdjAgeCurveChart.svelte';
 import EraScoreTranslator from './EraScoreTranslator.svelte';
@@ -70,6 +72,9 @@ const olmExPoke = olmRow?.lofo_top_franchises?.find((x: any) => String(x.label).
 const bonesRow = olmLofo.studios.find((s: any) => s.studio === 'bones') as any;
 const bonesExBsd = bonesRow?.lofo_top_franchises?.find((x: any) => !x.still_sig);
 const rev35 = revNewest.buckets.find((b: any) => String(b.bucket).startsWith('3–5y')) as any;
+const mech02 = revMech.anime_live_buckets.find((b: any) => String(b.bucket).startsWith('0–2y')) as any;
+const mech16 = revMech.anime_live_buckets.find((b: any) => String(b.bucket).startsWith('16+y')) as any;
+const flagshipEx = (v181Imp.flagship_examples || []) as Array<{ label: string; mal: number; newest: number; suggested: number }>;
 const axesOrder = ['characters', 'animation', 'plot', 'sound', 'pacing'] as const;
 const axisLabel = (a: string) =>
   isEn
@@ -301,6 +306,64 @@ const axisLabel = (a: string) =>
         <a href="https://github.com/ArtemChik103/animetop/blob/master/docs/V2_SPEC_RFC.md" target="_blank" rel="noopener noreferrer" class="ad-nav border-indigo-500/60 bg-indigo-950/50 hover:bg-indigo-900/60 text-indigo-100">{isEn ? 'Read V2_SPEC_RFC.md ↗' : 'Читать V2_SPEC_RFC.md ↗'}</a>
         <a href={`${basePrefix}${lp}/lab/#v179-audits`} class="ad-nav border-cyan-500/60 bg-cyan-950/50 hover:bg-cyan-900/60 text-cyan-100">{isEn ? 'Inspect v1.79–v1.80 Audits →' : 'Аудиты v1.79–v1.80 в Lab →'}</a>
         <a href={`${basePrefix}${lp}/winter-2027/`} class="ad-nav border-emerald-500/60 bg-emerald-950/50 hover:bg-emerald-900/60 text-emerald-100">{isEn ? 'Winter 2027 Live Tracker →' : 'Трекер Зима 2027 →'}</a>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Live MAL Review-Sort Mechanics & Scraper-Era Confound (v1.82.0) -->
+    <section id="review-sort-mechanics" class="story-step scroll-mt-20 space-y-4">
+      <div class="space-y-1">
+        <div class="text-xs font-mono font-bold text-purple-400">06 / {isEn ? 'INSIDE MAL REVIEW SORTS (v1.82)' : 'МЕХАНИКА СОРТИРОВОК РЕЦЕНЗИЙ MAL (v1.82)'}</div>
+        <h2 class="text-2xl font-black text-white">{isEn ? 'Why sort=suggested Makes Every Era Look Harsher' : 'Почему sort=suggested занижает оценки во всех эпохах'}</h2>
+        <p class="text-sm text-slate-300">
+          {isEn
+            ? `In v1.81, mixing live HTML scrapes (0–5y) with legacy Jikan reviews (6–16+y) made newest−suggested look like a sign reversal (+0.699★ to −0.383★). Testing strictly apples-to-apples live MAL HTML across all 5 age buckets (n=${revMech.total_live_paired_anime} disjoint pairs) overturned that artifact: newest−suggested stays positive everywhere (${mech02 ? '+' + mech02.newest_minus_suggested.toFixed(3) : '—'}★ on 0–2y, ${mech16 ? '+' + mech16.newest_minus_suggested.toFixed(3) : '—'}★ on 16+y). Why? MAL's sort=suggested algorithm rewards engaging critiques and nearly doubles ≤4★ reviews in every era (${mech02 ? mech02.newest_low4_pct : '—'}% → ${mech02 ? mech02.suggested_low4_pct : '—'}% on 0–2y; ${mech16 ? mech16.newest_low4_pct : '—'}% → ${mech16 ? mech16.suggested_low4_pct : '—'}% on 16+y). Meanwhile, Reading Edition (138 disjoint pairs) stays flat near −0.28★ across 6–16+y. That proves v2.0 should age-gate rev_adj itself for age < 6 instead of switching to sort=suggested.`
+            : `В v1.81 смешение живых HTML-пар (0–5y) со старым архивом Jikan (6–16+y) создавало иллюзию смены знака newest−suggested (+0.699★ → −0.383★). Чистое сравнение одинаковым живым парсером HTML по всем 5 возрастным корзинам (n=${revMech.total_live_paired_anime} disjoint-пар) опровергло артефакт: newest−suggested положителен везде (${mech02 ? '+' + mech02.newest_minus_suggested.toFixed(3) : '—'}★ на 0–2y, ${mech16 ? '+' + mech16.newest_minus_suggested.toFixed(3) : '—'}★ на 16+y). Алгоритм sort=suggested поднимает острые разборы и почти удваивает долю оценок ≤4★ в любой эпохе (${mech02 ? mech02.newest_low4_pct : '—'}% → ${mech02 ? mech02.suggested_low4_pct : '—'}% на 0–2y; ${mech16 ? mech16.newest_low4_pct : '—'}% → ${mech16 ? mech16.suggested_low4_pct : '—'}% на 16+y). В Reading Edition (138 пар) разрыв плоский — около −0.28★ на 6–16+y. Значит, v2.0 должен именно гасить rev_adj для age < 6, а не переходить на sort=suggested.`}
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
+        {flagshipEx.map((ex) => (
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 space-y-1.5">
+            <div class="font-sans text-xs font-bold text-white">{ex.label.replace('\n', ' ')}</div>
+            <div class="flex items-baseline justify-between gap-2 text-[11px]">
+              <span class="text-cyan-300">MAL {ex.mal.toFixed(2)}</span>
+              <span class="text-amber-300">new {ex.newest.toFixed(2)}</span>
+              <span class="text-rose-300">sug {ex.suggested.toFixed(2)}</span>
+            </div>
+            <div class="text-[10px] text-slate-400">sug − MAL = {(ex.suggested - ex.mal).toFixed(2)}★</div>
+          </div>
+        ))}
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/70">
+        <table class="w-full text-left text-xs font-mono">
+          <thead class="border-b border-slate-800 bg-slate-950/60 text-[10px] uppercase text-slate-400">
+            <tr>
+              <th class="px-3 py-2 font-sans">{isEn ? 'Age Bucket' : 'Возраст'}</th>
+              <th class="px-3 py-2">n</th>
+              <th class="px-3 py-2">new − MAL</th>
+              <th class="px-3 py-2">sug − MAL</th>
+              <th class="px-3 py-2">new − sug</th>
+              <th class="px-3 py-2">% ≤4★ (new / sug)</th>
+              <th class="px-3 py-2">std (new / sug)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70 text-slate-200">
+            {revMech.anime_live_buckets.map((b: any) => (
+              <tr>
+                <td class="px-3 py-2 font-sans font-semibold text-white">{b.bucket}</td>
+                <td class="px-3 py-2 text-slate-400">{b.n_live_paired}</td>
+                <td class="px-3 py-2 text-amber-300">{b.newest_minus_mal.toFixed(3)}★</td>
+                <td class="px-3 py-2 text-rose-300">{b.suggested_minus_mal.toFixed(3)}★</td>
+                <td class="px-3 py-2 text-cyan-300">+{b.newest_minus_suggested.toFixed(3)}★</td>
+                <td class="px-3 py-2">{b.newest_low4_pct}% / <strong class="text-rose-300">{b.suggested_low4_pct}%</strong></td>
+                <td class="px-3 py-2">{b.newest_score_std.toFixed(2)} / {b.suggested_score_std.toFixed(2)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a href={`${basePrefix}${lp}/winter-2027/#v2-promotion-gate`} class="ad-nav border-indigo-500/60 bg-indigo-950/50 hover:bg-indigo-900/60 text-indigo-100">{isEn ? 'v2.0 Promotion Gate Scorecard →' : 'Чеклист промоушена v2.0 →'}</a>
+        <a href={`${basePrefix}${lp}/lab/#v2-rfc`} class="ad-nav border-purple-500/60 bg-purple-950/50 hover:bg-purple-900/60 text-purple-100">{isEn ? 'Inspect v2.0 Shadow Diff →' : 'Сравнить v1.x и v2.0 shadow →'}</a>
       </div>
     </section>
   </main>

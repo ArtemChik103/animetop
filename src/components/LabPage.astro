@@ -52,6 +52,7 @@ import V176SciencePanel from './V176SciencePanel.astro';
 import V177SciencePanel from './V177SciencePanel.astro';
 import V178SciencePanel from './V178SciencePanel.astro';
 import V179SciencePanel from './V179SciencePanel.astro';
+import V2PromotionGateScorecard from './V2PromotionGateScorecard.astro';
 
 interface Props {
   lang?: 'ru' | 'en';
@@ -409,14 +410,15 @@ const ciRows = [
           <span>{isEn ? 'v1.78 / v2.0 RFC: Platform Composition, OLM LOFO & Interactive v1.x vs Shadow Diff' : 'v1.78 / v2.0 RFC: состав платформ, OLM LOFO и интерактивный diff v1.x vs Shadow'}</span>
           <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
         </summary>
-        <div class="px-4 pb-5 pt-1">
+        <div class="px-4 pb-5 pt-1 space-y-4">
           <V178SciencePanel {lang} {basePrefix} />
+          <V2PromotionGateScorecard {lang} />
         </div>
       </details>
 
       <details id="v179-audits" open class="group rounded-2xl border border-amber-700/50 bg-slate-900/75 open:bg-slate-900/90 overflow-hidden scroll-mt-20">
         <summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-white hover:bg-slate-800/40 select-none">
-          <span>{isEn ? 'v1.79 Audits: 496 Bangumi Missingness, Reading Composition & newest-vs-helpful Cause' : 'Аудиты v1.79: таксономия 496 пропусков Bangumi, состав Reading и newest-vs-helpful'}</span>
+          <span>{isEn ? 'v1.79–v1.82 Audits: Bangumi Taxonomy, Reading Composition & Disjoint newest-vs-suggested' : 'Аудиты v1.79–v1.82: таксономия пропусков Bangumi, состав Reading и newest-vs-suggested'}</span>
           <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
         </summary>
         <div class="px-4 pb-5 pt-1">

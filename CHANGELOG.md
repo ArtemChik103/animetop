@@ -2,6 +2,20 @@
 
 All notable changes to AnimeTop are documented in this file.
 
+## [v1.82.0] — 2027-01-02 (Apples-to-Apples Live Review-Sort Mechanics n=115, Reading ABSA Ceiling 877/1,024, Story Ch.06, Promotion Gate Scorecard, GlobalCatalogFilterBar, Ext v2.30.0 & Chart 37)
+
+### Live HTML Review-Sort Mechanics & Scraper-Era Confound Discovery (`scripts/build_v182_review_mechanics.py`)
+- **Expanded Dedicated `sort=suggested` Cache (`89 → 149` keys, `0` collisions):** Politely fetched `60` live HTML `sort=suggested` pages (`20` `6–10y`, `20` `11–15y`, `20` `16+y`, `1.7s` delay + jitter, `0` blocks) matching titles already in `mal_reviews_newest_cache.json.gz`.
+- **Confound Overturned (`review_sort_mechanics_v182.json`, `n=115` strictly disjoint live-HTML pairs):** Removing legacy Jikan mixing proves `newest − suggested` stays **positive in all 5 age buckets** (`0–2y: +0.699★`, `3–5y: +0.600★`, `6–10y: +0.245★`, `11–15y: +0.526★`, `16+y: +0.459★`). Across every era, MAL `sort=suggested` **nearly doubles `≤4★` reviews** (`12.5–13.5% → 21.2–25.8%`), raises score std (`1.96–2.17 → 2.24–2.45`), and lifts `helpful_count` `16×–60×` (`3–6 → 86–195`). The apparent negative dip on `11–16+y` in `v1.81`'s mixed curve came from warmer legacy Jikan reviews. Still, live `newest − MAL` drops steepest on `0–5y` hits (`−0.923★` to `−0.972★` vs `−0.534★` to `−0.668★` on `6–16+y`). Cross-corpus Reading Edition (`138` disjoint pairs) stays flat near `−0.28★` across `6–16+y`.
+- **Updated `docs/V2_SPEC_RFC.md` to `v1.1`:** Documents why `v2.0` must age-gate `rev_adj` itself for `age < 6` rather than switching to `sort=suggested`.
+
+### Honest Reading ABSA Ceiling (`public/data/reading_absa_ceiling_v182.json`)
+- **Zero-Network Verification (`877/1,024`, `85.6%`):** Confirmed `0/147` `no_absa` entries have `>=2` cached Bangumi comments (`31` have only `1` short comment, `116` have `0`), `0` have cached AniList reviews, and `0` have cached MAL reviews. No synthetic or 1-comment scores were fabricated.
+
+### Story Chapter `06`, Promotion Gate, Cleanup & `Ext v2.30.0`
+- **Product Showcase:** Added Chapter `06` (`#review-sort-mechanics`) to `src/components/StoryPage.astro` (EN & RU), mounted `src/components/V2PromotionGateScorecard.astro` on `/winter-2027/` and `/lab/#v2-rfc`, replaced stale hardcoded `496` in `LabPage.astro`, visually verified Chart `37` (`docs/release_v140/37_v182_review_mechanics_and_reading_ceiling.png`), and updated **Extension / Userscript `v2.30.0`** tooltip text (`0` `innerHTML`).
+- **Maintainability & Bundle:** Extracted `src/components/GlobalCatalogFilterBar.svelte` (`GlobalCatalogView.svelte: 619 → 475` lines), added unified `scripts/build_all_scientific_audits.py` runner, mirrored `review_sort_mechanics_v182.json`, `reading_absa_ceiling_v182.json`, and `v182_audit_impact_report.json` in `/api/v1/` (`81` resources, `6.13 MB`), and executed both notebooks through `v1.82`.
+
 ## [v1.81.0] — 2027-01-02 (Powered Disjoint newest-vs-suggested n=868, Final Bangumi Ceiling +12/+4, v2-shadow UI/Ext v2.29.0, Winter Checkpoint Chart & Chart 36)
 
 ### Powered Disjoint `sort=newest` vs `sort=suggested` Audit (`868` pairs)

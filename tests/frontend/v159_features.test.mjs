@@ -7,7 +7,8 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..');
 
 test('v1.59.0: extension v2.21.0 uses EN-default links, HIGH/LOW/SRC pills, Winter 2027 popup pulse, and 0 innerHTML', () => {
   const mf = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension/manifest.json'), 'utf8'));
-  assert.match(mf.version, /^2\.2[1-9]\.\d+$/);
+  const parts = mf.version.split('.').map(Number);
+  assert.ok(parts[0] > 2 || (parts[0] === 2 && parts[1] >= 21), `Expected extension >= 2.21.0, got ${mf.version}`);
   const content = fs.readFileSync(path.join(ROOT, 'extension/content.js'), 'utf8');
   assert.ok(!content.includes("activeLang === 'en' ? 'en/'"), 'No stale /en/ branch links left in content.js');
   assert.ok(content.includes("textContent = 'HIGH'"), 'Expected HIGH confidence pill');

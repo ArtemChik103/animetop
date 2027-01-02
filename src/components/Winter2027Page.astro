@@ -4,6 +4,7 @@ import path from 'node:path';
 import Layout from '../layouts/Layout.astro';
 import Winter2027Tracker from './Winter2027Tracker.svelte';
 import Spring2027RadarPanel from './Spring2027RadarPanel.svelte';
+import V2PromotionGateScorecard from './V2PromotionGateScorecard.astro';
 import winterV2 from '../../data/winter_2027_predictions_v2.json';
 import winterEval from '../../data/winter_2027_eval_report.json';
 import springRadar from '../../public/data/spring_2027_radar.json';
@@ -213,5 +214,6 @@ const statusLabel = (st: string) => {
         })}
       </div>
     </section>
+    <V2PromotionGateScorecard {lang} />
   </main>
 </Layout>

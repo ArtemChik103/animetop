@@ -188,7 +188,7 @@
         href: `${SITE_BASE}/lab/#v2-rfc`,
         target: '_blank',
         rel: 'noopener noreferrer',
-        title: 'Read-only v2.0 shadow preview (half_under_6 age gate; v1.x stays frozen until Winter 2027 T+30)',
+        title: 'Read-only v2.0 shadow (half_under_6): on 0–5y hits both sort=suggested and sort=newest run lower than MAL headline; v1.x stays frozen until Winter 2027 T+30.',
         text: `v2-shadow ${v2d >= 0 ? '+' : ''}${v2d.toFixed(2)}`,
       }));
     }

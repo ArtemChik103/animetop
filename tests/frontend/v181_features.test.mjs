@@ -17,7 +17,7 @@ test('v1.81.0: v2-shadow catalog preview, AnimeDetail badge, Ext v2.29.0, and ch
   assert.equal(r2._cqiRank, 8.1);
   assert.equal(c2._cqiRank, 9.0);
 
-  const gcv = fs.readFileSync('src/components/GlobalCatalogView.svelte', 'utf8');
+  const gcv = fs.readFileSync('src/components/GlobalCatalogView.svelte', 'utf8') + '\n' + fs.readFileSync('src/components/GlobalCatalogFilterBar.svelte', 'utf8');
   assert.match(gcv, /v2-shadow: ON/);
 
   const adp = fs.readFileSync('src/components/AnimeDetailPage.astro', 'utf8');
