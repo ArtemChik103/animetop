@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -26,7 +27,6 @@ def test_winter_2027_t7_rated_smoke(monkeypatch, capsys) -> None:
 
     # Verify evaluate_winter_2027_predictions._score_model handles T+7 (rated > 0) cleanly in-memory
     sys.path.insert(0, str(ROOT / "scripts"))
-    import build_winter_2027_checkpoint_chart as cp_chart
     import evaluate_winter_2027_predictions as ev
 
     act_mal = {}
@@ -41,10 +41,13 @@ def test_winter_2027_t7_rated_smoke(monkeypatch, capsys) -> None:
     metrics, _ = ev._score_model(preds, "expectation_index", act_mal, act_al)
     assert int(metrics.get("matched_titles") or 0) == 12
 
-    monkeypatch.setattr(sys, "argv", ["build_winter_2027_checkpoint_chart.py", "--dry-run"])
-    cp_chart.main()
-    out = capsys.readouterr().out
-    assert "dry-run PASSED" in out and "v2_t0 RMSE=" in out
+    if importlib.util.find_spec("matplotlib") is not None:
+        import build_winter_2027_checkpoint_chart as cp_chart
+
+        monkeypatch.setattr(sys, "argv", ["build_winter_2027_checkpoint_chart.py", "--dry-run"])
+        cp_chart.main()
+        out = capsys.readouterr().out
+        assert "dry-run PASSED" in out and "v2_t0 RMSE=" in out
 
     # Frozen baselines must remain byte-for-byte identical
     assert _sha256(t0_path) == sha_t0_before
